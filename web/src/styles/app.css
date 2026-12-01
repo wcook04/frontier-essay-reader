@@ -374,7 +374,7 @@ a.essay-switch__option[data-essay]:hover {
   position: fixed;
   inset: auto;
   z-index: 41;
-  width: min(23rem, calc(100vw - 24px));
+  width: min(24rem, calc(100vw - 24px));
   margin: 0;
   padding: 0.85rem 1rem 0.9rem;
   border: 1px solid var(--lit-line);
@@ -406,10 +406,25 @@ a.essay-switch__option[data-essay]:hover {
   text-wrap: pretty;
 }
 
+/* What to do yourself: one line, set apart from the description by a rule. */
+.tour__yours {
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
 .tour__keys {
-  display: grid;
-  gap: 0.3rem;
-  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+.tour__try {
+  margin-right: 0.3rem;
+  color: var(--lit);
+  font-weight: 650;
 }
 
 .tour__foot {

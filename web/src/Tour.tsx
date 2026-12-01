@@ -1,85 +1,216 @@
-// The guided tour: four steps, each a small card beside the thing it describes, with that thing
-// ringed in amber. It starts only when asked for (the "?" in the top bar, the invitation under an
-// essay's title, or the "?" key), it can be left at any step with Skip or Escape, and it ends
-// where it began. Steps three and four open the view they describe, so the card sits over the
-// real page. A step whose subject is not on this screen (a phone has no graph) is passed over.
+// The guided tour. Each step is a small card beside the thing it describes, with that thing ringed
+// in amber, and each step also does the thing once, so you see what it does before you try it: a
+// sentence is selected, a question is opened, a card of the graph is pointed at, a point of the
+// comparison is opened, a claim of the map is opened. The page under the card stays live, so every
+// step can be tried there and then.
+//
+// It starts only when asked for (the "?" in the top bar, "Show me around" under an essay's title,
+// or the "?" key), it can be left at any step with Skip or Escape, and it ends at the address it
+// began on. A step whose subject is not on this screen (a phone has no graph) is passed over.
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { href, useRoute, type Route } from "./router";
 import { place } from "./read/place";
 import { tour } from "./tourState";
 
+type Side = "below" | "above" | "left" | "right";
+
 interface Step {
   /** The address the step is shown at. */
   at(route: Route): string;
-  /** What the step describes: the first element this selector finds. */
-  target: string;
+  /** What the step describes. */
+  target(): HTMLElement | null;
+  /** Where the card goes, in order of preference: the first side with room. */
+  sides: Side[];
   title: string;
   body: ReactNode;
+  /** What to do yourself, in one line. */
+  yours: ReactNode;
+  /** Do the thing once, a moment after the step opens. What it returns undoes it when the step is left. */
+  show?(target: HTMLElement, route: Route): (() => void) | void;
 }
+
+const Key = ({ children }: { children: ReactNode }) => <kbd className="kbd">{children}</kbd>;
+const first = (selector: string) => () => document.querySelector<HTMLElement>(selector);
 
 /** The essay being read with its notes open, at the sentence in hand when there is one. */
 const reading = (route: Route): string =>
   route.view === "read" ? href({ view: "read", edition: route.edition, sentence: route.sentence, pane: "notes" }) : href({ view: "read", edition: place.edition, pane: "notes" });
 
-const Key = ({ children }: { children: ReactNode }) => <kbd className="kbd">{children}</kbd>;
-
-const STEPS: Step[] = [
-  {
-    at: reading,
-    target: ".mode-switch",
-    title: "Auto select and Manual",
-    body: (
-      <>
-        <p>This panel explains one sentence of the essay. On Auto select it shows the sentence you are reading and changes as you scroll. Click a sentence, or choose Manual, and it stays on that sentence.</p>
-        <p className="tour__keys">
-          <span>
-            <Key>←</Key> <Key>→</Key> move one sentence
-          </span>
-          <span>
-            <Key>1</Key>–<Key>4</Key> change the tab
-          </span>
-          <span>
-            <Key>Esc</Key> back to Auto select
-          </span>
-        </p>
-      </>
-    ),
-  },
-  {
-    at: reading,
-    target: ".dock",
-    title: "The graph",
-    body: <p>The framed card is the claim this sentence makes. On its left are the claims that back it, and on its right the claims it leads to. Click a card and the essay marks the sentences that make that claim. “Back to the sentence” returns you.</p>,
-  },
-  {
-    at: () => href({ view: "compare" }),
-    target: '.topbar__view[data-view="compare"]',
-    title: "Compare",
-    body: <p>Compare takes the two essays one point at a time. For each point it gives each essay’s position in a line and says where they agree and where they differ.</p>,
-  },
-  {
-    at: () => href({ view: "map" }),
-    target: '.topbar__view[data-view="map"]',
-    title: "Reasoning map",
-    body: <p>The reasoning map shows every claim of an essay and which claims support which. Click a claim to read it and to go to the sentences that make it.</p>,
-  },
-];
-
-const EDGE = 12;
-const GAP = 12;
-
 /** Change the address without adding to the history: a tour should not fill the Back button. */
-function show(hash: string) {
+function go(hash: string) {
   if (hash === window.location.hash) return;
   window.history.replaceState(null, "", hash);
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
 
-const boxOf = (selector: string): DOMRect | null => {
-  const rect = document.querySelector<HTMLElement>(selector)?.getBoundingClientRect();
-  return rect && rect.width > 0 && rect.height > 0 ? rect : null;
+const onScreen = (el: HTMLElement) => {
+  const rect = el.getBoundingClientRect();
+  const top = document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0;
+  return rect.width > 0 && rect.height > 0 && rect.top >= top && rect.bottom <= window.innerHeight;
 };
+
+/** The pointer arriving on an element, as the page's own listeners see it, and leaving again. */
+const point = (el: HTMLElement, on: boolean) => el.dispatchEvent(new PointerEvent(on ? "pointerover" : "pointerout", { bubbles: true, relatedTarget: document.body }));
+
+// The sentence the first step selects: one a few lines below the one the panel is already on.
+let picked: string | null = null;
+function aSentence(): HTMLElement | null {
+  const spans = [...document.querySelectorAll<HTMLElement>(".essay .s[data-s]")];
+  const kept = picked ? spans.find((el) => el.dataset.s === picked) : undefined;
+  if (kept) return kept;
+  const line = window.innerHeight * 0.42;
+  const free = spans.filter((el) => !el.hasAttribute("data-pin") && !el.hasAttribute("data-follow") && onScreen(el));
+  const chosen = free.find((el) => el.getBoundingClientRect().top >= line) ?? free[free.length - 1] ?? spans[0];
+  picked = chosen?.dataset.s ?? null;
+  return chosen ?? null;
+}
+
+const STEPS: Step[] = [
+  {
+    at: reading,
+    target: aSentence,
+    sides: ["below", "above", "right"],
+    title: "Every sentence opens",
+    body: <p>The essay is printed word for word. Select a sentence and the panel on the right explains it. The amber line shows which sentence the panel is on. This one has just been selected for you.</p>,
+    yours: "Click any other sentence.",
+    show(target, route) {
+      if (route.view === "read" && target.dataset.s) go(href({ view: "read", edition: route.edition, sentence: target.dataset.s, pane: "notes" }));
+    },
+  },
+  {
+    at: reading,
+    target: first(".mode-switch"),
+    sides: ["below", "left", "above"],
+    title: "Auto select and Manual",
+    body: <p>Selecting a sentence turns on Manual: the panel stays on that sentence while you scroll. On Auto select it follows whichever sentence you are reading.</p>,
+    yours: (
+      <>
+        <span className="tour__keys">
+          <Key>←</Key> <Key>→</Key>
+        </span>{" "}
+        step one sentence. <Key>Esc</Key> goes back to Auto select.
+      </>
+    ),
+  },
+  {
+    at: reading,
+    target: first(".pane__body"),
+    sides: ["left", "above", "below"],
+    title: "The notes on a sentence",
+    body: (
+      <p>
+        First a paragraph on what the sentence means. Under it, questions you might ask: the first has been opened for you. A word with a dotted line under it has a definition. The tabs above hold the dated events, the sources and what the other essay says; a grey tab has
+        nothing for this sentence.
+      </p>
+    ),
+    yours: (
+      <>
+        Open another question, or point at a dotted word.{" "}
+        <span className="tour__keys">
+          <Key>1</Key>–<Key>4</Key>
+        </span>{" "}
+        change the tab.
+      </>
+    ),
+    show(target) {
+      if (target.querySelector(".ask[data-open]")) return;
+      const question = target.querySelector<HTMLElement>(".asks .ask:not([data-quiet]) .ask__q");
+      question?.click();
+      return () => {
+        if (question?.getAttribute("aria-expanded") === "true") question.click();
+      };
+    },
+  },
+  {
+    at: reading,
+    target: first(".dock"),
+    sides: ["above", "left"],
+    title: "The graph of claims",
+    body: <p>The framed card is the claim this sentence makes. On its left are the claims that back it, on its right the claims it leads to. One card is being pointed at for you: the line under the graph says how the two claims are linked, and the essay marks the sentences that make that claim with a dashed line.</p>,
+    yours: "Click a card to go to its sentences. “Back to the sentence” brings you back.",
+    show(target) {
+      // The first card whose sentences are on screen, so the dashed line can be seen; else the first
+      // card. The page marks the sentences a moment after the pointer arrives, so each card is given one.
+      const cards = [...target.querySelectorAll<HTMLElement>(".lg__group .claim")];
+      let on: HTMLElement | undefined;
+      let timer = 0;
+      let next = 0;
+      const seek = () => {
+        if (on && [...document.querySelectorAll<HTMLElement>(".essay .s[data-claim-point]")].some(onScreen)) return;
+        if (on) point(on, false);
+        on = cards[next++];
+        if (!on) {
+          on = cards[0];
+          if (on) point(on, true);
+          return;
+        }
+        point(on, true);
+        timer = window.setTimeout(seek, 160);
+      };
+      seek();
+      return () => {
+        window.clearTimeout(timer);
+        if (on?.isConnected) point(on, false);
+      };
+    },
+  },
+  {
+    at: () => href({ view: "compare" }),
+    target: first(".pt .pt__row"),
+    sides: ["above", "below"],
+    title: "Compare",
+    body: <p>Each row is one point, with each essay’s position in a line. The rows are grouped by whether the essays differ, agree, or only one of them takes the point up. The first row has been opened for you: under it are each author’s own sentences.</p>,
+    yours: "Click a row to open it. Click a quoted sentence to read it in its essay.",
+    show(target) {
+      if (target.getAttribute("aria-expanded") !== "true") target.click();
+    },
+  },
+  {
+    at: () => href({ view: "map" }),
+    target() {
+      // The opened claim, or before one is opened a claim near the middle of the map.
+      const cards = [...document.querySelectorAll<HTMLElement>(".map-card")].filter(onScreen);
+      const canvas = document.querySelector(".map-canvas")?.getBoundingClientRect();
+      if (!canvas || !cards.length) return null;
+      const far = (card: HTMLElement) => {
+        const rect = card.getBoundingClientRect();
+        return Math.hypot(rect.left + rect.width / 2 - (canvas.left + canvas.width * 0.4), rect.top + rect.height / 2 - (canvas.top + canvas.height * 0.45));
+      };
+      return cards.find((card) => card.hasAttribute("data-selected")) ?? cards.sort((a, b) => far(a) - far(b))[0];
+    },
+    sides: ["below", "above", "right", "left"],
+    title: "Reasoning map",
+    body: <p>Every claim of an essay is a card, and a line joins a claim to the claim it supports. This claim has been opened for you: the panel beside the map gives the claim in full, the case for and against it, and the sentences that make it.</p>,
+    yours: "Click any claim. Drag to move the map, and scroll or pinch to zoom.",
+    show(target) {
+      if (target.dataset.claim && !target.hasAttribute("data-selected")) go(href({ view: "map", claim: target.dataset.claim }));
+    },
+  },
+  {
+    at: () => href({ view: "background" }),
+    target: first(".bg__piece"),
+    sides: ["below", "right", "above"],
+    title: "Background",
+    body: <p>What the essays assume you already know, in short pieces you can read in any order. Under the pieces is every term the site defines, with the sentences that use it.</p>,
+    yours: "Read a piece, or scroll to the terms and click one.",
+  },
+  {
+    at: () => href({ view: "background" }),
+    target: first(".topbar__more"),
+    sides: ["below"],
+    title: "More",
+    body: <p>Three more pages are in this menu: every question the notes answer, the timeline of dated events, and every source. Search and what this site is are there too.</p>,
+    yours: (
+      <>
+        <Key>/</Key> opens search from anywhere. <Key>?</Key> starts this tour again.
+      </>
+    ),
+  },
+];
+
+const EDGE = 12;
+const GAP = 12;
 
 export function Tour() {
   const route = useRoute();
@@ -89,12 +220,12 @@ export function Tour() {
   const [box, setBox] = useState<DOMRect | null>(null);
   const began = useRef(window.location.hash);
   const way = useRef<1 | -1>(1);
-  const card = useRef<HTMLDialogElement>(null);
+  const card = useRef<HTMLDivElement>(null);
   const step = STEPS[n];
 
   const end = () => {
     tour.end();
-    show(began.current || href({ view: "read", edition: place.edition, pane: "notes" }));
+    go(began.current || href({ view: "read", edition: place.edition, pane: "notes" }));
   };
   const move = (by: 1 | -1) => {
     way.current = by;
@@ -103,19 +234,35 @@ export function Tour() {
     setN(n + by);
   };
 
-  // Open the step's page, then find what it describes and keep its box current while the page settles.
+  // Open the step's page, find what it describes and keep its box current while the page settles.
+  // Once it is found, bring it into view if it is off screen and do the step's own action once.
   useEffect(() => {
-    show(step.at(latest.current));
+    if (n === 0) picked = null;
+    go(step.at(latest.current));
     setBox(null);
     let waited = 0;
+    let found = false;
+    let undo: (() => void) | void;
+    let showing = 0;
     const look = () => {
-      const found = boxOf(step.target);
-      if (found) return setBox((was) => (was && was.x === found.x && was.y === found.y && was.width === found.width && was.height === found.height ? was : found));
+      const el = step.target();
+      const rect = el?.getBoundingClientRect();
+      if (el && rect && rect.width > 0 && rect.height > 0) {
+        if (!found) {
+          found = true;
+          if (!onScreen(el) && rect.height < window.innerHeight * 0.6) el.scrollIntoView({ block: "center" });
+          showing = window.setTimeout(() => {
+            const now = step.target();
+            if (now && step.show) undo = step.show(now, latest.current);
+          }, 650);
+        }
+        const now = el.getBoundingClientRect();
+        return setBox((was) => (was && was.x === now.x && was.y === now.y && was.width === now.width && was.height === now.height ? was : now));
+      }
       waited += 1;
       // It is on the page but not shown (a phone has no graph), or two seconds have gone without
       // it: this screen does not have it. Pass on in the direction of travel.
-      const there = document.querySelector<HTMLElement>(step.target);
-      if ((there && getComputedStyle(there).display === "none") || waited > 16) {
+      if ((el && getComputedStyle(el).display === "none") || waited > 16) {
         const next = n + way.current;
         if (next < 0 || next >= STEPS.length) end();
         else setN(next);
@@ -127,47 +274,49 @@ export function Tour() {
     window.addEventListener("scroll", look, true);
     return () => {
       window.clearInterval(timer);
+      window.clearTimeout(showing);
       window.removeEventListener("resize", look);
       window.removeEventListener("scroll", look, true);
+      if (undo) undo();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [n]);
 
-  // The card goes under its subject when there is room, else over it, else beside it.
+  // The card goes on the first of the step's sides that has room, and stays inside the window.
   useLayoutEffect(() => {
     const node = card.current;
     if (!node || !box) return;
     const w = node.offsetWidth;
     const h = node.offsetHeight;
     const top = (document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0) + EDGE;
-    const within = (value: number, low: number, high: number) => Math.max(low, Math.min(value, high));
+    const within = (value: number, low: number, high: number) => Math.max(low, Math.min(value, Math.max(low, high)));
     const x = within(box.left, EDGE, window.innerWidth - w - EDGE);
     const y = within(box.top, top, window.innerHeight - h - EDGE);
-    const places = [
-      box.bottom + GAP + h <= window.innerHeight - EDGE && { left: x, top: box.bottom + GAP, side: "below" },
-      box.top - GAP - h >= top && { left: x, top: box.top - GAP - h, side: "above" },
-      box.left - GAP - w >= EDGE && { left: box.left - GAP - w, top: y, side: "left" },
-      box.right + GAP + w <= window.innerWidth - EDGE && { left: box.right + GAP, top: y, side: "right" },
-    ].filter(Boolean) as { left: number; top: number; side: string }[];
-    const at = places[0] ?? { left: x, top: within(box.bottom - h - GAP, top, window.innerHeight - h - EDGE), side: "over" };
-    node.style.left = `${Math.round(at.left)}px`;
-    node.style.top = `${Math.round(at.top)}px`;
-    node.dataset.side = at.side;
-  }, [box, n]);
+    const at: Record<Side, { left: number; top: number } | false> = {
+      below: box.bottom + GAP + h <= window.innerHeight - EDGE && { left: x, top: box.bottom + GAP },
+      above: box.top - GAP - h >= top && { left: x, top: box.top - GAP - h },
+      left: box.left - GAP - w >= EDGE && { left: box.left - GAP - w, top: y },
+      right: box.right + GAP + w <= window.innerWidth - EDGE && { left: box.right + GAP, top: y },
+    };
+    const side = step.sides.find((each) => at[each]);
+    // No side has room: the card sits inside its subject, at the foot.
+    const where = (side && at[side]) || { left: x, top: within(box.bottom - h - GAP, top, window.innerHeight - h - EDGE) };
+    node.style.left = `${Math.round(where.left)}px`;
+    node.style.top = `${Math.round(where.top)}px`;
+    node.dataset.side = side ?? "over";
+  }, [box, n, step.sides]);
 
+  const shown = box !== null;
   useEffect(() => {
-    if (box) card.current?.querySelector<HTMLElement>(".tour__next")?.focus({ preventScroll: true });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [n, box !== null]);
+    if (shown) card.current?.querySelector<HTMLElement>(".tour__next")?.focus({ preventScroll: true });
+  }, [n, shown]);
 
-  // Escape leaves; the arrows step. They are taken here so the page under the card does not also act on them.
+  // Escape leaves the tour. Every other key is the page's own, so that the arrows, the number keys
+  // and the rest can be tried while the card is up. Enter on Next goes on.
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
-      if (event.key === "Escape") end();
-      else if (event.key === "ArrowRight") move(1);
-      else if (event.key === "ArrowLeft") move(-1);
-      else return;
+      if (event.metaKey || event.ctrlKey || event.altKey || event.key !== "Escape") return;
+      end();
       event.preventDefault();
       event.stopPropagation();
     };
@@ -179,7 +328,8 @@ export function Tour() {
   return (
     <>
       <div className="tour-ring" aria-hidden="true" style={{ left: box.left - 5, top: box.top - 5, width: box.width + 10, height: box.height + 10 }} />
-      <dialog ref={card} open className="tour" aria-labelledby="tour-title">
+      {/* Not a dialog element: the page's keys stay live under it. */}
+      <div ref={card} className="tour" role="dialog" aria-modal="false" aria-labelledby="tour-title">
         <p className="tour__count num">
           {n + 1} of {STEPS.length}
         </p>
@@ -187,6 +337,9 @@ export function Tour() {
           {step.title}
         </h2>
         <div className="tour__body">{step.body}</div>
+        <p className="tour__yours">
+          <span className="tour__try">Try it</span> {step.yours}
+        </p>
         <p className="tour__foot">
           <button type="button" className="tour__skip" onClick={end}>
             Skip the tour
@@ -200,7 +353,7 @@ export function Tour() {
             {n + 1 === STEPS.length ? "Done" : "Next"}
           </button>
         </p>
-      </dialog>
+      </div>
     </>
   );
 }

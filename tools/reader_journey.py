@@ -167,18 +167,28 @@ with sync_playwright() as p:
     page.click(".topbar-menu [role=menuitem]:has-text('About this site')")
     print("about       ", page.evaluate("document.querySelector('dialog.about[open] .sheet__title')?.textContent"))
     page.keyboard.press("Escape")
-    # The guided tour: four steps from the "?" key, two of them on other pages, ending where it began.
+    # The guided tour, from the "?" key. Each step does its own thing once: a sentence is selected,
+    # a question opened, a card pointed at, a point and a claim opened. It ends where it began.
     page.goto(URL + "/#/read/amodei/risk-assessments.s04")
     page.wait_for_selector(".lg .lg__group .claim")
     page.keyboard.press("?")
-    seen = []
-    for _ in range(4):
+    seen, did = [], {}
+    for _ in range(12):
         page.wait_for_selector(".tour")
-        page.wait_for_timeout(350)
-        seen.append(page.evaluate("document.querySelector('.tour__title').textContent + ' @ ' + location.hash.split('/')[1]"))
+        page.wait_for_timeout(1500)
+        title = page.evaluate("document.querySelector('.tour__title').textContent")
+        seen.append(title)
+        did[title] = page.evaluate("""({pin: document.querySelector('.s[data-pin]')?.dataset.s ?? null, asked: document.querySelectorAll('.ask[data-open]').length,
+          pointed: document.querySelectorAll('.s[data-claim-point]').length, row: document.querySelectorAll('.pt[data-open]').length,
+          claim: document.querySelectorAll('.map-card[data-selected]').length, page: location.hash.split('/')[1].split('?')[0]})""")
+        last = page.evaluate("document.querySelector('.tour__next').textContent") == "Done"
         page.click(".tour__next")
+        if last:
+            break
     page.wait_for_timeout(500)
-    print("tour        ", {"steps": seen, "back_at": page.evaluate("location.hash"), "open": page.evaluate("!!document.querySelector('.tour')"),
+    print("tour        ", {"steps": seen, "selected": did["Every sentence opens"]["pin"] != "risk-assessments.s04", "question": did["The notes on a sentence"]["asked"],
+                           "pointed": did["The graph of claims"]["pointed"] > 0, "row": did["Compare"]["row"], "claim": did["Reasoning map"]["claim"],
+                           "pages": [did[title]["page"] for title in seen], "back_at": page.evaluate("location.hash"), "open": page.evaluate("!!document.querySelector('.tour')"),
                            "views": page.evaluate("[...document.querySelectorAll('.topbar__views > *')].map(e => e.textContent)")})
     # After the page settles nothing should keep changing.
     page.goto(URL + "/#/read/amodei/recursive-speed-limit.s07")
