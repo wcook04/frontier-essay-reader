@@ -10,6 +10,8 @@ import { reducedMotion } from "../theme";
 interface Props {
   edition: Edition;
   subject: string | null;
+  /** The sentence under the pointer, or else the one in hand: its topics head the key. */
+  lit: string | null;
   spot: string | null;
   onSpot(topic: string | null): void;
   onSentence(sentence: string): void;
@@ -19,7 +21,7 @@ interface Props {
 
 const go = (id: string) => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
 
-export function Contents({ edition, subject, spot, onSpot, onSentence, open, onClose }: Props) {
+export function Contents({ edition, subject, lit, spot, onSpot, onSentence, open, onClose }: Props) {
   const corpus = useCorpus();
   const current = subject ? (edition.sectionOf(subject)?.id ?? "footnotes") : null;
   const counts = useMemo(() => {
@@ -47,6 +49,15 @@ export function Contents({ edition, subject, spot, onSpot, onSentence, open, onC
         return <i key={id} data-tick={id} data-tone={row.topic_ids[0]} data-on={id === subject ? "" : undefined} title={edition.text(id)} onClick={() => onSentence(id)} />;
       })}
     </div>
+  );
+
+  const lifted = [...new Set([...(spot ? [spot] : []), ...(lit ? (edition.marks.get(lit)?.topic_ids ?? []) : [])])].filter((id) => counts.get(id));
+  const topicRow = (id: string, now: boolean) => (
+    <button key={id} type="button" className="topics__row" data-tone={id} data-now={now ? "" : undefined} aria-pressed={spot === id} onClick={() => onSpot(spot === id ? null : id)} title={spot === id ? "Show every topic again" : "Fade the sentences on other topics"}>
+      <span className="topic__dot" />
+      <span className="topics__label">{corpus.topic(id).label}</span>
+      <span className="count">{counts.get(id)}</span>
+    </button>
   );
 
   return (
@@ -118,19 +129,15 @@ export function Contents({ edition, subject, spot, onSpot, onSentence, open, onC
 
         <h2 className="contents__h">Topics</h2>
         <div className="topics">
+          {/* The topics of the sentence under the pointer or in hand come first, so the key reads from what you are looking at. */}
+          {lifted.length > 0 && <div className="topics__family topics__family--now">{lifted.map((id) => topicRow(id, true))}</div>}
           {corpus.topicGroups.map((group) => {
-            const shown = group.topics.filter((id) => counts.get(id));
+            const shown = group.topics.filter((id) => counts.get(id) && !lifted.includes(id));
             if (!shown.length) return null;
             return (
               <div key={group.id} className="topics__family">
                 <p className="topics__name">{group.name}</p>
-                {shown.map((id) => (
-                  <button key={id} type="button" className="topics__row" data-tone={id} aria-pressed={spot === id} onClick={() => onSpot(spot === id ? null : id)} title={spot === id ? "Show every topic again" : "Fade the other topics"}>
-                    <span className="topic__dot" />
-                    <span className="topics__label">{corpus.topic(id).label}</span>
-                    <span className="count">{counts.get(id)}</span>
-                  </button>
-                ))}
+                {shown.map((id) => topicRow(id, false))}
               </div>
             );
           })}

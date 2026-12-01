@@ -184,6 +184,9 @@ export interface Reading {
   other_essay: { relation: "addresses" | "does_not_mention"; sentence_ids: string[]; text: string };
 }
 
+/** Every term the site defines, by id: its name, the forms it takes in running text, and its definition. */
+export type GlossaryDoc = Record<string, { label: string; definition: string; forms: string[]; url?: string; source_title?: string }>;
+
 /** The kind of reader a question is for; empty is any reader. */
 export type ReaderKind = "" | "economics" | "law" | "technical" | "security" | "history" | "policy" | "international" | "business";
 export interface Question {

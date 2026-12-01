@@ -894,8 +894,34 @@ class Corpus:
                 "intake": receipt}
 
     def glossary(self) -> dict:
-        """Return shared definitions and terminology IDs."""
-        return self._glossary
+        """Every term the site defines, by id, with the forms it takes in running text.
+
+        The curated definitions come first. A term the research defined for one sentence is added
+        when no curated entry has its name, and so is an organisation or person the research
+        identified, unless the essays name it so often that marking it would mark half the page.
+        """
+        out = {key: {"label": row["label"], "definition": row["definition"], "forms": [row["label"]]} for key, row in self._glossary.items()}
+        taken = {row["label"].casefold() for row in out.values()}
+        texts = [self._sentences[sid]["original_text"].casefold() for sid in self._sentences]
+
+        def add(prefix: str, label: str, definition: str, row: dict) -> None:
+            if label.casefold() in taken or len(label) < 3:
+                return
+            taken.add(label.casefold())
+            key = prefix + re.sub(r"[^a-z0-9]+", "-", label.casefold()).strip("-")
+            out[key] = {"label": label, "definition": definition, "forms": [label],
+                        **({"url": row["url"], "source_title": row.get("source_title", "")} if row.get("url") else {})}
+
+        for row in self._reference.get("terms", []):
+            add("t-", row["term"], row["definition"], row)
+        # The essays' own authors and companies need no definition beside their own essays.
+        authors = {name.casefold() for edition in self._editions.values() for name in edition["authors"]} | {"anthropic"}
+        for row in self._reference.get("who", []):
+            parts = [part.strip().casefold() for part in re.split(r";|,| and ", row["name"]) if part.strip()]
+            if all(part in authors for part in parts) or sum(row["name"].casefold() in text for text in texts) > 6:
+                continue
+            add("n-", row["name"], row["what"], row)
+        return out
 
     def _prepare_search(self) -> None:
         self._reading_position = {sid: i for ids in self._edition_sentences.values() for i, sid in enumerate(ids)}

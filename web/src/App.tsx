@@ -5,6 +5,7 @@ import { SearchPalette } from "./SearchPalette";
 import { TopBar } from "./TopBar";
 import { KeysSheet } from "./KeysSheet";
 import { AboutSheet } from "./AboutSheet";
+import { TermTip } from "./glossary/TermTip";
 
 const ComparePage = lazy(() => import("./compare/ComparePage").then((m) => ({ default: m.ComparePage })));
 const MapPage = lazy(() => import("./map/MapPage").then((m) => ({ default: m.MapPage })));
@@ -60,6 +61,7 @@ export function App() {
       {search && <SearchPalette onClose={() => setSearch(false)} />}
       {keys && <KeysSheet onClose={() => setKeys(false)} />}
       {about && <AboutSheet onClose={() => setAbout(false)} />}
+      <TermTip />
     </div>
   );
 }

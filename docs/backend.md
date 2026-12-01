@@ -129,6 +129,8 @@ that sentence's note ids: `notes_first` come first in the Notes tab and `notes_d
 behind an opener. A note added by hand (`tools/round8_additions.json`) is never put aside. Sources
 the returns added are in `sources`; a source the site already held keeps its id.
 
+The `glossary` document lists every defined term by id with `label`, `definition`, the `forms` it takes in running text and, where the research gave one, the source of the definition. It joins the curated entries with the terms and the people and bodies the research defined for single sentences.
+
 A statement's `reading` carries the commentary, the questions with their sources resolved, and the
 links. `notes` come in reading order, with `aside: true` on those put aside. The search index
 carries each sentence's commentary and questions, which the Questions page lists. Corrections the

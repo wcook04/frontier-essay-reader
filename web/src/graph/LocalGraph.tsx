@@ -3,6 +3,9 @@
 // and a group's heading says the relation in two or three plain words ("Supported by",
 // "Examples", "Answers"), so a card holds a title and nothing else. One arrow per group points
 // right, toward the claim that the group bears on. Claims that go with the middle one sit under it.
+// A group shows three claims at most; a link under them opens the whole map for the rest. How a
+// neighbour is linked to the middle claim is said in a sentence under the drawing while the
+// pointer is on its card (onNote).
 //
 // After the Library reader's focus graph (lean-exposition site/src/map/FocusGraph.tsx, Apache-2.0):
 // the browser lays out the cards, the lines are measured from them afterwards, and the camera
@@ -19,6 +22,8 @@ interface Props {
   edges: readonly ClaimEdge[];
   /** The claim in the middle. */
   subject: string;
+  /** Where the claims a group has no room for can be seen: the whole map, on this claim. */
+  moreHref: string;
   onOpen(claim: string): void;
   /** What to say under the drawing: the claim under the pointer and why it is linked, or nothing. */
   onNote?(note: { title: string; text: string } | null): void;
@@ -30,7 +35,7 @@ interface Group {
   key: string;
   label: string;
   side: "before" | "after" | "beside";
-  rows: { node: ClaimNode; why: string; words?: string }[];
+  rows: { node: ClaimNode; why: string }[];
 }
 
 interface Wire {
@@ -47,6 +52,8 @@ const MIN_READ = 0.72;
 /** A small drawing grows to use its frame, up to this scale. */
 const FIT_MAX = 1.6;
 const MARGIN = 12;
+/** The most claims one group shows. */
+const MOST = 3;
 const ORDER: Relation[] = ["supports", "motivates", "addresses", "qualifies", "illustrates"];
 
 /** Both graph canvases share these wheel gestures (Library map/graphWheel.ts). */
@@ -62,7 +69,7 @@ function wheelGesture(event: WheelEvent, canvas: HTMLElement): { zoom: number } 
   return { panX: -(deltaX || (shiftKey ? deltaY : 0)) * unit };
 }
 
-export function LocalGraph({ nodes, edges, subject, onOpen, onNote, onHeight }: Props) {
+export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, onHeight }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const cam = useRef({ x: 0, y: 0, k: 1 });
@@ -78,7 +85,7 @@ export function LocalGraph({ nodes, edges, subject, onOpen, onNote, onHeight }: 
       if (seen.has(node.id)) return;
       seen.add(node.id);
       if (!groups.has(key)) groups.set(key, { key, label, side, rows: [] });
-      groups.get(key)!.rows.push({ node, why: edge.reads_as ?? edge.why, words: edge.label });
+      groups.get(key)!.rows.push({ node, why: edge.reads_as ?? edge.why });
     };
     for (const relation of ORDER)
       for (const edge of edges) {
@@ -266,7 +273,7 @@ export function LocalGraph({ nodes, edges, subject, onOpen, onNote, onHeight }: 
     setHot(node?.id ?? null);
     onNote?.(node ? { title: node.title, text: why ?? node.text } : null);
   };
-  const card = (node: ClaimNode, why?: string, center = false, words?: string) => (
+  const card = (node: ClaimNode, why?: string, center = false) => (
     <button
       key={node.id}
       type="button"
@@ -281,14 +288,18 @@ export function LocalGraph({ nodes, edges, subject, onOpen, onNote, onHeight }: 
       onFocus={() => point(node, why)}
       onBlur={() => point(null)}
     >
-      {words && <span className="lg__words">{words}</span>}
       <span className="claim__title">{node.title}</span>
     </button>
   );
   const group = (g: Group) => (
-    <div key={g.key} className="lg__group" data-group={g.key} data-side={g.side} data-many={g.rows.length > 4 ? "" : undefined}>
+    <div key={g.key} className="lg__group" data-group={g.key} data-side={g.side}>
       <p className="lg__label">{g.label}</p>
-      <div className="lg__cards">{g.rows.map((row) => card(row.node, row.why, false, row.words))}</div>
+      <div className="lg__cards">{g.rows.slice(0, MOST).map((row) => card(row.node, row.why))}</div>
+      {g.rows.length > MOST && (
+        <a className="lg__more" href={moreHref} title="See all of them on the whole map">
+          and {g.rows.length - MOST} more
+        </a>
+      )}
     </div>
   );
   if (!model.center) return null;

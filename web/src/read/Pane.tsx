@@ -1,9 +1,8 @@
 // The pane beside the essay holds one sentence. Its upper part answers one question at a time,
 // each a tab that fits without scrolling in the usual case:
 //   Context          the sentence explained: what it means and how the thing it describes works,
-//                    the questions a reader would ask here with their answers, and related sentences
-//   Notes            the research notes, each one fact with its source
-//   Sources          the author's own links, and the sources behind the notes and the answers
+//                    questions you might ask here with their answers, and related sentences
+//   Sources          the author's own links, then what the research found, one fact a row with its source
 //   OpenAI on this   what the other essay says on the same point (or "Amodei on this")
 // A tab the sentence has nothing for is greyed out. Under the tabs the graph stays in view: the
 // claim the sentence makes and the essay's other claims that bear on it.
@@ -15,13 +14,14 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { ClaimNode, Edition, EditionId, Mention, Note, SourceCard, SourceRow, Statement } from "../api";
 import { useCorpus, useGraph, useSources, useStatement } from "../corpus";
+import { Glossed } from "../glossary/gloss";
 import { LocalGraph } from "../graph/LocalGraph";
 import { href, type PaneView } from "../router";
 import { StanceMark } from "../compare/StanceMark";
 import { numberWord } from "../sources/where";
 import { SentenceTimeline } from "../timeline/SentenceTimeline";
 import { byPlace, placeLabels } from "../sources/where";
-import { BASIS, BEARS, COPY, PARTY, READER, RELATION, STANCE, dateWords, dayWords, host } from "../words";
+import { BASIS, BEARS, COPY, PARTY, READER, STANCE, dateWords, dayWords, host } from "../words";
 import { OutGlyph } from "./glyphs";
 import { Words } from "./Words";
 
@@ -47,19 +47,13 @@ interface Props {
   onClaim(claim: string | null): void;
 }
 
-const GRAPH_KEY = "fer-graph-7";
-/** The least of the pane the graph takes, and under which tabs it is open. It grows into any room
-    the tab leaves. Under Context it is open. Under the other tabs it opens by itself ("auto") when
-    the tab's content leaves room for it, and waits behind its bar when the tab is full. */
-interface GraphPrefs {
-  share: number;
-  open: Record<PaneView, boolean | "auto">;
-}
-const GRAPH_DEFAULT: GraphPrefs = { share: 0.24, open: { notes: true, evidence: "auto", timeline: "auto", sources: "auto", compare: "auto" } };
-const readGraph = (): GraphPrefs => {
+const GRAPH_KEY = "fer-graph-8";
+/** Under which tabs the graph is open. Under Context it is; under the others it waits behind its bar. */
+type GraphOpen = Record<PaneView, boolean>;
+const GRAPH_DEFAULT: GraphOpen = { notes: true, timeline: false, sources: false, compare: false };
+const readGraph = (): GraphOpen => {
   try {
-    const stored = JSON.parse(localStorage.getItem(GRAPH_KEY) ?? "{}") as Partial<GraphPrefs>;
-    return { share: Math.min(0.7, Math.max(0.2, Number(stored.share) || GRAPH_DEFAULT.share)), open: { ...GRAPH_DEFAULT.open, ...stored.open } };
+    return { ...GRAPH_DEFAULT, ...(JSON.parse(localStorage.getItem(GRAPH_KEY) ?? "{}") as Partial<GraphOpen>) };
   } catch {
     return GRAPH_DEFAULT;
   }
@@ -133,17 +127,6 @@ function NoteRow({ note, open, onOpen }: { note: Note; open: boolean; onOpen(): 
   );
 }
 
-/** A reference row's source, as a short link after its text. */
-function From({ row }: { row: { url?: string; source_title?: string } }) {
-  if (!row.url) return null;
-  return (
-    <a className="out refrow__from" href={row.url} target="_blank" rel="noopener" title={row.source_title}>
-      {host(row.url)}
-      <OutGlyph />
-    </a>
-  );
-}
-
 /** A link to a sentence of either essay, in this essay by selecting it and in the other by opening it. */
 function PlaceLink({ edition, sid, to, label, onSentence }: { edition: Edition; sid: string; to: EditionId; label: string; onSentence(id: string): void }) {
   const corpus = useCorpus();
@@ -185,7 +168,6 @@ function Fold({ label, aside, quiet, open, onToggle, children }: { label: ReactN
 function Context({ edition, statement, focus, ask, onSentence, onOther }: { edition: Edition; statement: Statement; focus: string | null; ask: number | null; onSentence(id: string): void; onOther(): void }) {
   const corpus = useCorpus();
   const reading = statement.reading;
-  const ref = statement.reference;
   const footnotes = statement.references.filter((each) => each.kind === "footnote" && each.footnote);
   // The open row: "q2" a question, "ref" names and terms, a footnote's id, "with", or "other".
   const [row, setRow] = useState<string | null>(null);
@@ -194,11 +176,6 @@ function Context({ edition, statement, focus, ask, onSentence, onOther }: { edit
     setRow(footnotes.find((each) => each.id === focus)?.id ?? (ask ? `q${ask - 1}` : null));
   }, [statement.id, focus, ask]); // eslint-disable-line react-hooks/exhaustive-deps
   const toggle = (id: string) => () => setRow(row === id ? null : id);
-  // A term the research defines for this sentence replaces the glossary's entry of the same name.
-  const terms = [
-    ...ref.terms.map((each) => ({ label: each.term, definition: each.definition, row: each as { url?: string; source_title?: string } })),
-    ...statement.terms.filter((each) => !ref.terms.some((term) => term.term.toLowerCase() === each.label.toLowerCase())).map((each) => ({ label: each.label, definition: each.definition, row: {} })),
-  ];
   const name = corpus.short(edition.info.id);
   const there = corpus.other(edition.info.id);
   const other = corpus.editions[there];
@@ -222,21 +199,20 @@ function Context({ edition, statement, focus, ask, onSentence, onOther }: { edit
     return `${prefix}${label}, sentence ${nth}`;
   };
   const linked = reading?.other_essay;
-  // "Names, numbers and terms", naming only what this sentence has.
-  const kinds = [ref.who.length > 0 && "names", ref.numbers.length > 0 && "numbers", ref.precedents.length > 0 && "precedents", terms.length > 0 && "terms"].filter((each): each is string => !!each);
-  const refLabel = kinds.length ? `${kinds.slice(0, -1).join(", ")}${kinds.length > 1 ? " and " : ""}${kinds[kinds.length - 1]}`.replace(/^./, (c) => c.toUpperCase()) : "";
   return (
     <div className="view context">
-      <p className="context__lead">{reading?.commentary ?? reading?.explains ?? <Linked text={statement.annotation.reader_context} mentions={statement.annotation.mentions.reader_context} />}</p>
+      <p className="context__lead">{reading?.commentary ? <Glossed text={reading.commentary} /> : (reading?.explains ?? <Linked text={statement.annotation.reader_context} mentions={statement.annotation.mentions.reader_context} />)}</p>
       {reading?.caveat && (
         <p className="context__caveat">
           <span className="context__caveat-lead">Keep in mind</span> {reading.caveat}
         </p>
       )}
-      <section className="asks" aria-label="Questions a reader would ask here, and more on the sentence">
+      <section className="asks" aria-label="Questions about this sentence, and more on it">
         {questions.map((item, index) => (
           <Fold key={item.q} label={item.q} aside={item.for ? READER[item.for] : undefined} open={row === `q${index}`} onToggle={toggle(`q${index}`)}>
-            <p>{item.a}</p>
+            <p>
+              <Glossed text={item.a} />
+            </p>
             {item.source && (
               <p className="snote__source">
                 <a className="out" href={item.source.url} target="_blank" rel="noopener">
@@ -249,44 +225,6 @@ function Context({ edition, statement, focus, ask, onSentence, onOther }: { edit
             )}
           </Fold>
         ))}
-        {refLabel && (
-          <Fold quiet label={refLabel} open={row === "ref"} onToggle={toggle("ref")}>
-            <dl className="refrows">
-              {ref.who.map((each) => (
-                <div key={`who:${each.name}`} className="refrow">
-                  <dt>{each.name}</dt>
-                  <dd>
-                    {each.what} <From row={each} />
-                  </dd>
-                </div>
-              ))}
-              {ref.numbers.map((each) => (
-                <div key={`n:${each.quantity}${each.counts}`} className="refrow">
-                  <dt>{each.quantity}</dt>
-                  <dd>
-                    {each.counts}. {each.context} <From row={each} />
-                  </dd>
-                </div>
-              ))}
-              {ref.precedents.map((each) => (
-                <div key={`p:${each.name}`} className="refrow">
-                  <dt>{each.name}</dt>
-                  <dd>
-                    {each.how_it_works} <From row={each} />
-                  </dd>
-                </div>
-              ))}
-              {terms.map((each) => (
-                <div key={`t:${each.label}`} className="refrow">
-                  <dt>{each.label}</dt>
-                  <dd>
-                    {each.definition} <From row={each.row} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Fold>
-        )}
         {footnotes.map((each) => (
           <Fold key={each.id} quiet label={`${name}’s footnote ${each.label}`} open={row === each.id} onToggle={toggle(each.id)}>
             <button type="button" className="quote extras__note" data-tone={edition.marks.get(each.footnote!.sentence_ids[0])?.topic_ids[0]} onClick={() => onSentence(each.footnote!.sentence_ids[0])} title="Open the notes on this footnote">
@@ -306,93 +244,27 @@ function Context({ edition, statement, focus, ask, onSentence, onOther }: { edit
             </ul>
           </Fold>
         )}
-        {linked?.relation === "addresses" && (
-          <Fold quiet label={`${corpus.short(there)}’s essay on this`} open={row === "other"} onToggle={toggle("other")}>
-            <p>
-              {linked.text}{" "}
-              <span className="other__places">
-                See{" "}
-                {byPlace(other, linked.sentence_ids).map(({ sid, label }, index, all) => (
-                  <span key={sid}>
-                    {index > 0 && (index === all.length - 1 ? " and " : ", ")}
-                    <a href={href({ view: "read", edition: there, sentence: sid, pane: "notes" })} title={other.text(sid)}>
-                      {label}
-                    </a>
-                  </span>
-                ))}{" "}
-                of {corpus.short(there)}’s essay.
-              </span>
-              {statement.comparisons.length > 0 && (
-                <>
-                  {" "}
-                  <button type="button" className="textlink" onClick={onOther}>
-                    Side by side
-                  </button>
-                </>
-              )}
-            </p>
-          </Fold>
-        )}
       </section>
-    </div>
-  );
-}
-
-/**
- * The research notes on the sentence: each one fact with its source, marked by how it bears on the
- * sentence. Under them, in grey: notes the commentary's author put aside as repeating a neighbour
- * or straying from the sentence, what the sources leave open, and what was looked for and not found.
- */
-function Evidence({ statement }: { statement: Statement }) {
-  const reading = statement.reading;
-  const notes = statement.notes.filter((each) => !each.aside);
-  const aside = statement.notes.filter((each) => each.aside);
-  const [open, setOpen] = useState<string | null>(null);
-  const [more, setMore] = useState<"aside" | "open" | "searched" | null>(null);
-  useEffect(() => {
-    setOpen(notes[0]?.id ?? null);
-    setMore(null);
-  }, [statement.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  const unsettled = reading?.open ?? [];
-  const searched = reading?.searched ?? [];
-  const toggle = (id: "aside" | "open" | "searched") => () => setMore(more === id ? null : id);
-  return (
-    <div className="view evidence">
-      <section className="snotes">
-        {notes.map((each) => (
-          <NoteRow key={each.id} note={each} open={open === each.id} onOpen={() => setOpen(open === each.id ? null : each.id)} />
-        ))}
-      </section>
-      {aside.length + unsettled.length + searched.length > 0 && (
-        <section className="asks evidence__more">
-          {aside.length > 0 && (
-            <Fold quiet label={aside.length === 1 ? "One more note" : `${aside.length} more notes`} open={more === "aside"} onToggle={toggle("aside")}>
-              <div className="snotes">
-                {aside.map((each) => (
-                  <NoteRow key={each.id} note={each} open={open === each.id} onOpen={() => setOpen(open === each.id ? null : each.id)} />
-                ))}
-              </div>
-            </Fold>
+      {linked?.relation === "addresses" && (
+        <p className="context__other">
+          <span className="context__other-lead">{corpus.short(there)}’s essay on this.</span> {linked.text}{" "}
+          {byPlace(other, linked.sentence_ids).map(({ sid, label }, index, all) => (
+            <span key={sid}>
+              {index > 0 && (index === all.length - 1 ? " and " : ", ")}
+              <a href={href({ view: "read", edition: there, sentence: sid, pane: "notes" })} title={other.text(sid)}>
+                {label}
+              </a>
+            </span>
+          ))}
+          {statement.comparisons.length > 0 && (
+            <>
+              {" · "}
+              <button type="button" className="textlink" onClick={onOther}>
+                Side by side
+              </button>
+            </>
           )}
-          {unsettled.length > 0 && (
-            <Fold quiet label="Left open by the sources" open={more === "open"} onToggle={toggle("open")}>
-              <ul className="unsettled__list">
-                {unsettled.map((each) => (
-                  <li key={each}>{each}</li>
-                ))}
-              </ul>
-            </Fold>
-          )}
-          {searched.length > 0 && (
-            <Fold quiet label="Looked for and not found" open={more === "searched"} onToggle={toggle("searched")}>
-              <ul className="unsettled__list">
-                {searched.map((each) => (
-                  <li key={each}>{each}</li>
-                ))}
-              </ul>
-            </Fold>
-          )}
-        </section>
+        </p>
       )}
     </div>
   );
@@ -440,8 +312,27 @@ function SourceLine({ source, detail, row, tag, flash, self }: LineProps) {
   );
 }
 
+/**
+ * Where everything beside the sentence comes from. First the author's own links in the sentence.
+ * Then what the research found, one fact a row with its source, marked by how it bears on the
+ * sentence. Then any source behind an answer that no row already cites. In grey at the foot:
+ * facts put aside as repeating a neighbour, what the sources leave open, and what was looked for
+ * and not found.
+ */
 function Sources({ edition, statement, focus }: { edition: Edition; statement: Statement; focus: string | null }) {
   const corpus = useCorpus();
+  const reading = statement.reading;
+  const notes = statement.notes.filter((each) => !each.aside);
+  const aside = statement.notes.filter((each) => each.aside);
+  const [open, setOpen] = useState<string | null>(null);
+  const [more, setMore] = useState<"aside" | "open" | "searched" | null>(null);
+  useEffect(() => {
+    setOpen(null);
+    setMore(null);
+  }, [statement.id]);
+  const unsettled = reading?.open ?? [];
+  const searched = reading?.searched ?? [];
+  const toggle = (id: "aside" | "open" | "searched") => () => setMore(more === id ? null : id);
   const all = useSources();
   const rows = useMemo(() => new Map((all ?? []).map((row) => [row.id, row])), [all]);
   const name = corpus.short(edition.info.id);
@@ -462,30 +353,53 @@ function Sources({ edition, statement, focus }: { edition: Edition; statement: S
           </ul>
         </section>
       )}
-      {behind.length > 0 && (
-        <section>
-          <p className="view__label">
-            Sources behind the notes
-            <span className="view__aside">added in research for this site</span>
-          </p>
-          <ul className="srcs">
-            {behind.map((each) => (
-              <SourceLine key={each.url} source={{ id: each.id, title: each.source_title ?? each.heading, url: each.url }} detail={each.locator} tag={[each.publisher, PARTY[each.party].toLowerCase(), each.date && dateWords(each.date)].filter(Boolean).join(", ")} />
-            ))}
-          </ul>
+      {notes.length > 0 && (
+        <section className="snotes">
+          <p className="view__label">Found in research for this site</p>
+          {notes.map((each) => (
+            <NoteRow key={each.id} note={each} open={open === each.id} onOpen={() => setOpen(open === each.id ? null : each.id)} />
+          ))}
         </section>
       )}
       {answered.length > 0 && (
         <section>
-          <p className="view__label">
-            Sources behind the answers
-            <span className="view__aside">added in research for this site</span>
-          </p>
+          <p className="view__label">Behind the answers to the questions</p>
           <ul className="srcs">
             {answered.map((each) => (
               <SourceLine key={each.source!.url} source={each.source!} detail={each.locator} tag={[each.source!.publisher, PARTY[each.source!.party].toLowerCase(), each.source!.date && dateWords(each.source!.date)].filter(Boolean).join(", ")} />
             ))}
           </ul>
+        </section>
+      )}
+      {aside.length + unsettled.length + searched.length > 0 && (
+        <section className="asks sources__more">
+          {aside.length > 0 && (
+            <Fold quiet label={aside.length === 1 ? "One more fact from the research" : `${aside.length} more facts from the research`} open={more === "aside"} onToggle={toggle("aside")}>
+              <div className="snotes">
+                {aside.map((each) => (
+                  <NoteRow key={each.id} note={each} open={open === each.id} onOpen={() => setOpen(open === each.id ? null : each.id)} />
+                ))}
+              </div>
+            </Fold>
+          )}
+          {unsettled.length > 0 && (
+            <Fold quiet label="Left open by the sources" open={more === "open"} onToggle={toggle("open")}>
+              <ul className="unsettled__list">
+                {unsettled.map((each) => (
+                  <li key={each}>{each}</li>
+                ))}
+              </ul>
+            </Fold>
+          )}
+          {searched.length > 0 && (
+            <Fold quiet label="Looked for and not found" open={more === "searched"} onToggle={toggle("searched")}>
+              <ul className="unsettled__list">
+                {searched.map((each) => (
+                  <li key={each}>{each}</li>
+                ))}
+              </ul>
+            </Fold>
+          )}
         </section>
       )}
     </div>
@@ -558,44 +472,18 @@ function Compare({ edition, sentence, statement, onSentence }: { edition: Editio
   );
 }
 
-/** The graph under the tabs: the claim this sentence makes, and the claims that bear on it. */
+/**
+ * The graph under the tabs, across the pane's whole width: the claim this sentence makes in the
+ * middle, what backs it on the left and what it leads to on the right. It is as tall as its
+ * drawing and no taller. One line under it says the claim in a sentence, or, while a card is
+ * under the pointer, how that claim and this one are linked.
+ */
 function GraphDock({ edition, statement, claim, tab, onSentence, onClaim }: { edition: Edition; statement: Statement; claim: string | null; tab: PaneView; onSentence(id: string): void; onClaim(id: string | null): void }) {
   const graph = useGraph();
   const [note, setNote] = useState<{ title: string; text: string } | null>(null);
-  const [prefs, setPrefs] = useState(readGraph);
+  const [open, setOpen] = useState(readGraph);
   const [drawn, setDrawn] = useState(0);
-  const dock = useRef<HTMLElement>(null);
-  // Is there room under the tab's content for the graph at its least height?
-  const [roomy, setRoomy] = useState(false);
-  useEffect(() => {
-    const pane = dock.current?.parentElement;
-    const body = pane?.querySelector<HTMLElement>(".pane__body");
-    if (!pane || !body) return;
-    const measure = () => {
-      const content = body.firstElementChild as HTMLElement | null;
-      const above = body.getBoundingClientRect().top - pane.getBoundingClientRect().top;
-      const room = pane.clientHeight - above - (content?.offsetHeight ?? 0);
-      setRoomy(room >= Math.max(200, prefs.share * pane.clientHeight + 8));
-    };
-    measure();
-    const watch = new ResizeObserver(measure);
-    watch.observe(pane);
-    if (body.firstElementChild) watch.observe(body.firstElementChild);
-    // The tab's content is replaced when the tab or the sentence changes.
-    const swap = new MutationObserver(() => {
-      watch.disconnect();
-      watch.observe(pane);
-      if (body.firstElementChild) watch.observe(body.firstElementChild);
-      measure();
-    });
-    swap.observe(body, { childList: true });
-    return () => {
-      watch.disconnect();
-      swap.disconnect();
-    };
-  }, [prefs.share]);
-  const mode = prefs.open[tab];
-  const hidden = mode === false || (mode === "auto" && !roomy);
+  const hidden = !open[tab];
   const roots = statement.argument.roots;
   const subject = claim ?? roots[0] ?? null;
   // The claims around the sentence arrive with it; a claim opened from the graph needs the whole graph.
@@ -611,36 +499,22 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim }: { ed
   }, [claim, graph, statement, subject]);
   useEffect(() => setNote(null), [subject]);
   useEffect(() => {
-    // The pane reads the share too: the text above the graph may take the rest, and no more.
-    dock.current?.parentElement?.style.setProperty("--dock", String(prefs.share));
     try {
-      localStorage.setItem(GRAPH_KEY, JSON.stringify(prefs));
+      localStorage.setItem(GRAPH_KEY, JSON.stringify(open));
     } catch {
       /* storage unavailable: the choice lasts until the page closes */
     }
-  }, [prefs]);
+  }, [open]);
   const center = local?.nodes.find((node) => node.id === subject);
   if (!subject || !local || !center) return null;
   const others = roots.filter((id) => id !== subject);
   const title = (id: string) => statement.argument.nodes.find((node) => node.id === id)?.title ?? graph?.nodes[id]?.title ?? id;
-  const resize = (event: React.PointerEvent<HTMLDivElement>) => {
-    if ((event.target as HTMLElement).closest("a, button") || hidden) return;
-    const pane = dock.current!.parentElement!.getBoundingClientRect();
-    const bar = event.currentTarget;
-    bar.setPointerCapture(event.pointerId);
-    const move = (e: PointerEvent) => setPrefs((was) => ({ ...was, share: Math.min(0.7, Math.max(0.2, (pane.bottom - e.clientY) / pane.height)) }));
-    const done = () => {
-      bar.removeEventListener("pointermove", move);
-      bar.removeEventListener("pointerup", done);
-      bar.removeEventListener("pointercancel", done);
-    };
-    bar.addEventListener("pointermove", move);
-    bar.addEventListener("pointerup", done);
-    bar.addEventListener("pointercancel", done);
-  };
+  // The link between the claim under the pointer and the one in the middle, for the line under the drawing.
+  const pointed = note ? local.nodes.find((node) => node.title === note.title && node.id !== subject) : undefined;
+  const link = pointed ? local.edges.find((edge) => (edge.from === subject && edge.to === pointed.id) || (edge.to === subject && edge.from === pointed.id)) : undefined;
   return (
-    <section className="dock" ref={dock} aria-label="Graph of the claims around this sentence" data-hidden={hidden ? "" : undefined}>
-      <div className="dock__bar" onPointerDown={resize}>
+    <section className="dock" aria-label="Graph of the claims around this sentence" data-hidden={hidden ? "" : undefined}>
+      <div className="dock__bar">
         <strong className="dock__name">Graph</strong>
         <span className="dock__lead">
           {claim ? (
@@ -669,62 +543,38 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim }: { ed
         <a className="dock__map" href={href({ view: "map", claim: subject })}>
           Whole map
         </a>
-        <button type="button" className="dock__toggle" aria-expanded={!hidden} onClick={() => setPrefs((was) => ({ ...was, open: { ...was.open, [tab]: hidden } }))}>
+        <button type="button" className="dock__toggle" aria-expanded={!hidden} onClick={() => setOpen((was) => ({ ...was, [tab]: hidden }))}>
           {hidden ? "Show" : "Hide"}
         </button>
       </div>
       {!hidden && (
         <>
-          <div className="dock__main">
-          <div className="dock__canvas" style={{ minHeight: `${Math.min(220, Math.max(104, drawn + 20))}px` }}>
-            <LocalGraph nodes={local.nodes} edges={local.edges} subject={subject} onOpen={(id) => (id === subject ? undefined : onClaim(id))} onNote={setNote} onHeight={setDrawn} />
+          <div className="dock__canvas" style={{ height: `clamp(6.5rem, ${drawn + 24}px, 30vh)` }}>
+            <LocalGraph nodes={local.nodes} edges={local.edges} subject={subject} moreHref={href({ view: "map", claim: subject })} onOpen={(id) => (id === subject ? undefined : onClaim(id))} onNote={setNote} onHeight={setDrawn} />
           </div>
-          <div className="dock__explain">
-            <p className="dock__claim">
-              <strong>{center.title}.</strong> {center.text}{" "}
-              <span className="dock__places">
-                From <Places edition={edition} sentences={center.sentence_ids} onSentence={onSentence} />.
-              </span>
-              {(center.cases ?? (center.case_for?.length ?? 0) + (center.case_against?.length ?? 0)) > 0 && (
-                <>
-                  {" "}
-                  <a className="dock__cases" href={href({ view: "map", claim: subject })}>
-                    The published case for and against it
-                  </a>
-                </>
-              )}
-            </p>
-            {local.edges.length > 0 && (
-              <ul className="dock__links">
-                {local.edges
-                  .filter((edge) => edge.from === subject || edge.to === subject)
-                  .map((edge) => {
-                    const out = edge.from === subject;
-                    const other = local.nodes.find((node) => node.id === (out ? edge.to : edge.from));
-                    if (!other) return null;
-                    return (
-                      <li key={`${edge.from}>${edge.to}:${edge.relation}`} data-lit={note?.title === other.title ? "" : undefined}>
-                        <span className="dock__rel">{RELATION[edge.relation][out ? "outgoing" : "incoming"]}</span>{" "}
-                        <button type="button" className="textlink dock__other" onClick={() => onClaim(other.id)}>
-                          {other.title}
-                        </button>
-                        . {edge.reads_as ?? edge.why}{" "}
-                        {edge.basis === "stated" ? (
-                          <span className="dock__basis" title="The author makes this link in the essay">
-                            Stated in <Places edition={edition} sentences={edge.stated_in.filter((id) => edition.marks.has(id))} onSentence={onSentence} />
-                          </span>
-                        ) : edge.basis === "reconstructed" ? (
-                          <span className="dock__basis" title="The author does not make this link in so many words. It is this site’s reading of the argument.">
-                            Our reading
-                          </span>
-                        ) : null}
-                      </li>
-                    );
-                  })}
-              </ul>
+          <p className="dock__explain" aria-live="polite">
+            {pointed && link ? (
+              <>
+                <strong>{pointed.title}.</strong> {link.reads_as ?? link.why}{" "}
+                {link.basis === "stated" ? (
+                  <span className="dock__basis" title="The author makes this link in the essay">
+                    Stated in <Places edition={edition} sentences={link.stated_in.filter((id) => edition.marks.has(id))} onSentence={onSentence} />
+                  </span>
+                ) : link.basis === "reconstructed" ? (
+                  <span className="dock__basis" title="The author does not make this link in so many words. It is this site’s reading of the argument.">
+                    Our reading
+                  </span>
+                ) : null}
+              </>
+            ) : (
+              <>
+                <strong>{center.title}.</strong> {center.text}{" "}
+                <span className="dock__places">
+                  From <Places edition={edition} sentences={center.sentence_ids} onSentence={onSentence} />.
+                </span>
+              </>
             )}
-          </div>
-          </div>
+          </p>
         </>
       )}
     </section>
@@ -746,11 +596,10 @@ export function Pane(props: Props) {
   const sourceCount = marks ? marks.links + marks.notes + marks.questions : 0;
   const compareCount = marks?.comparison_ids.length ?? 0;
   const eventCount = marks?.events ?? 0;
-  const has: Record<PaneView, boolean> = { notes: true, evidence: (marks?.notes ?? 0) > 0, timeline: eventCount > 0, sources: sourceCount > 0, compare: compareCount > 0 };
+  const has: Record<PaneView, boolean> = { notes: true, timeline: eventCount > 0, sources: sourceCount > 0, compare: compareCount > 0 };
   const shown: PaneView = has[view] ? view : "notes";
   const tabs: { id: PaneView; label: string; count?: number; none: string }[] = [
     { id: "notes", label: "Context", none: "" },
-    { id: "evidence", label: "Notes", count: marks?.notes, none: "The research has no separate note on this sentence" },
     { id: "timeline", label: "Timeline", count: eventCount, none: "The research ties no dated event to this sentence" },
     { id: "sources", label: "Sources", none: "No source is recorded for this sentence" },
     { id: "compare", label: marks?.comparison_stance === "disagree" ? `${there} disagrees` : marks?.comparison_stance === "differently" ? `${there} differs` : `${there} on this`, count: compareCount, none: `No point of the comparison includes this sentence` },
@@ -761,7 +610,6 @@ export function Pane(props: Props) {
   let body: ReactNode;
   if (!sentence || !marks) body = <p className="view view--empty">Scroll the essay or select a sentence. Its notes appear here.</p>;
   else if (!held) body = <div className="view" aria-busy="true" />;
-  else if (shown === "evidence") body = <Evidence statement={held} />;
   else if (shown === "timeline") body = <SentenceTimeline edition={edition} statement={held} />;
   else if (shown === "sources") body = <Sources edition={edition} statement={held} focus={focus} />;
   else if (shown === "compare") body = <Compare edition={edition} sentence={held.id} statement={held} onSentence={props.onSentence} />;

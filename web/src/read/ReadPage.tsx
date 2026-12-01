@@ -190,7 +190,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
         const sentence = pin ?? follow;
         if (sentence && edition.marks.get(sentence)!.comparison_ids.length) setView(route.pane === "compare" ? "notes" : "compare");
         else return;
-      } else if (event.key >= "1" && event.key <= "5") {
+      } else if (event.key >= "1" && event.key <= "4") {
         setView(PANES[Number(event.key) - 1]);
       } else if (event.key === "e") {
         navigate({ view: "read", edition: other, sentence: place.peer ?? undefined, pane: place.peer ? route.pane : "notes" });
@@ -204,7 +204,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
   return (
     <div className="read" data-contents={contents ? "open" : undefined}>
       {spot && <style>{`.essay .s:not([data-topics~="${spot}"]) { color: var(--ink-3); background: none; } .essay .rail i:not([data-tone="${spot}"]), .ribbon i:not([data-tone="${spot}"]) { opacity: 0.22; }`}</style>}
-      <Contents edition={edition} subject={subject} spot={spot} onSpot={setSpot} onSentence={(id) => select(id)} open={contents} onClose={() => setContents(false)} />
+      <Contents edition={edition} subject={subject} lit={point ?? pin ?? follow} spot={spot} onSpot={setSpot} onSentence={(id) => select(id)} open={contents} onClose={() => setContents(false)} />
       <div className="read__column" ref={column}>
         <button type="button" className="control read__contents" onClick={() => setContents(true)}>
           Contents and topics

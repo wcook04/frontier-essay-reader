@@ -50,7 +50,7 @@ export function QuestionsPage({ route }: { route: Route }) {
     <div className="page qsp">
       <h1 className="page__title">Questions</h1>
       <p className="page__lede">
-        {all.length} questions a reader would ask while reading the two essays. Each is answered beside its sentence, and an answer that gives a figure or a date names its source. Select a question to read its answer.
+        {all.length} questions you might ask while reading the two essays. Each is answered beside its sentence, and an answer that gives a figure or a date names its source. Select a question to read its answer.
       </p>
 
       <div className="qsp__tools">
@@ -59,7 +59,7 @@ export function QuestionsPage({ route }: { route: Route }) {
             All <span className="count">{all.length}</span>
           </button>
           {KINDS.filter((kind) => counts.get(kind)).map((kind) => (
-            <button key={kind} type="button" className="seg__side" aria-pressed={reader === kind} title={`Questions a reader with a background in ${READER[kind].toLowerCase()} would ask`} onClick={() => go({ reader: reader === kind ? undefined : kind })}>
+            <button key={kind} type="button" className="seg__side" aria-pressed={reader === kind} title={`Questions for readers who know ${READER[kind].toLowerCase()}`} onClick={() => go({ reader: reader === kind ? undefined : kind })}>
               {READER[kind]} <span className="count">{counts.get(kind)}</span>
             </button>
           ))}

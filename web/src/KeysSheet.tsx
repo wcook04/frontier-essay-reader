@@ -4,7 +4,7 @@ const KEYS: { keys: string[]; does: string }[] = [
   { keys: ["→", "j"], does: "Next sentence" },
   { keys: ["←", "k"], does: "Previous sentence" },
   { keys: ["Enter"], does: "Open the sentence that has focus" },
-  { keys: ["1", "2", "3", "4", "5"], does: "Context, Notes, Timeline, Sources, the other essay on this" },
+  { keys: ["1", "2", "3", "4"], does: "Context, Timeline, Sources, the other essay on this" },
   { keys: ["e"], does: "Switch to the other essay, at the matching passage when there is one" },
   { keys: ["Esc"], does: "Go back to Auto select, where the notes follow the sentence you are reading" },
   { keys: ["/"], does: "Search both essays and their notes" },

@@ -1,6 +1,6 @@
 // The address names the view and what is selected in it, so every state can be linked and Back works.
 //   #/read/amodei                     an essay, following the reading position
-//   #/read/amodei/<sentence>          a selected sentence (?v=evidence|timeline|sources|compare, ?c=<claim in the graph>)
+//   #/read/amodei/<sentence>          a selected sentence (?v=timeline|sources|compare, ?c=<claim in the graph>)
 //                                     (?q=<n> opens the nth question answered under the sentence)
 //   #/compare   #/map?c=<claim>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
 //   #/questions?for=<kind of reader>&e=<essay>
@@ -8,9 +8,9 @@
 import { useSyncExternalStore } from "react";
 import type { EditionId, ReaderKind } from "./api";
 
-/** The pane's views of a sentence. "notes" is the context, the one every sentence has; "evidence" is the research notes. */
-export type PaneView = "notes" | "evidence" | "timeline" | "sources" | "compare";
-export const PANES: readonly PaneView[] = ["notes", "evidence", "timeline", "sources", "compare"];
+/** The pane's views of a sentence. "notes" is the context, the one every sentence has. */
+export type PaneView = "notes" | "timeline" | "sources" | "compare";
+export const PANES: readonly PaneView[] = ["notes", "timeline", "sources", "compare"];
 
 export type Route =
   | { view: "read"; edition: EditionId; sentence?: string; pane: PaneView; claim?: string; ask?: number }
@@ -34,7 +34,8 @@ export function parse(hash: string): Route {
     view: "read",
     edition: parts[1] === "openai" ? "openai" : "amodei",
     sentence: parts[2],
-    pane: PANES.find((pane) => pane === params.get("v")) ?? "notes",
+    // An older link to the research notes opens Sources, which now holds them.
+    pane: PANES.find((pane) => pane === params.get("v")) ?? (params.get("v") === "evidence" ? "sources" : "notes"),
     claim: params.get("c") ?? undefined,
     ask: Number(params.get("q")) || undefined,
   };

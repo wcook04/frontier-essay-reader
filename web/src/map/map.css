@@ -423,7 +423,6 @@
 .map-words > span {
   position: absolute;
   bottom: 3px;
-  max-width: 130%;
   padding: 0 0.45em;
   border-radius: 999px;
   background: var(--ink);

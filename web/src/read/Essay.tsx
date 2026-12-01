@@ -9,6 +9,7 @@
 // React, after the Library reader's reader/page/statements.ts: scrolling must not re-render 30,000
 // characters of prose.
 
+import { useGloss } from "../glossary/gloss";
 import { memo, useLayoutEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { StanceMark } from "../compare/StanceMark";
 import type { Block, Edition, Marks, Reference } from "../api";
@@ -64,9 +65,12 @@ function BlockView({ block, edition, otherName, number }: { block: Block; editio
   const marks = edition.marks;
   const parts = pieces(block, marks);
   const children: ReactNode[] = [];
+  // A defined term is marked where it first occurs in the paragraph.
+  const gloss = useGloss();
+  const seen = new Set<string>();
   const inline = (piece: Piece, key: string): ReactNode => {
     const ref = piece.reference;
-    if (!ref) return piece.text;
+    if (!ref) return gloss(piece.text, seen, key);
     if (ref.kind === "footnote")
       return (
         <sup key={key} className="fnref">
@@ -240,7 +244,7 @@ export const Essay = memo(function Essay({ edition, otherName, onPick, onPoint }
           </a>
         </p>
         <p className="essay__how">
-          This is the essay, word for word. As you scroll, the panel on the right explains the sentence you are reading and answers the questions a reader would ask there. Click a sentence to keep the panel on it, and press ← or → to move one sentence at a time. A tag in the margin marks a sentence that {otherName} also addresses. The explanations and notes were written for this site with AI assistance.
+          This is the essay, word for word. As you scroll, the panel on the right explains the sentence you are reading and answers questions you might have about it. Click a sentence to keep the panel on it, and press ← or → to move one sentence at a time. A tag in the margin marks a sentence that {otherName} also addresses. The explanations and notes were written for this site with AI assistance.
         </p>
       </header>
       {edition.sections.map((section) => (

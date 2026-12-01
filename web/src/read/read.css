@@ -671,7 +671,6 @@
 /* The notes take the height they need, and the graph takes all the rest. With many notes the
    graph keeps the share the reader set with the bar, and the notes scroll. */
 .pane:has(.dock:not([data-hidden])) .pane__body {
-  flex: 0 1 auto;
   min-height: 9rem;
 }
 
@@ -1222,39 +1221,10 @@
 
 /* The graph, docked under the tabs. Its bar is the handle that sets how much of the pane it takes. */
 .dock {
-  flex: 1 1 calc(var(--dock, 0.24) * 100%);
+  flex: none;
   display: flex;
   flex-direction: column;
-  min-height: max(11rem, calc(var(--dock, 0.24) * 100%));
   border-top: 1px solid var(--rule-strong);
-  container-type: inline-size;
-}
-
-/* The drawing above its explanation; side by side when the pane is wide enough for both. */
-.dock__main {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  border-top: 1px solid var(--rule);
-}
-
-@container (min-width: 40rem) {
-  .dock__main {
-    flex-direction: row;
-  }
-
-  .dock__main .dock__canvas {
-    flex: 1 1 54%;
-    min-height: 9rem;
-  }
-
-  .dock__main .dock__explain {
-    flex: 1 1 46%;
-    max-height: none;
-    border-top: 0;
-    border-left: 1px solid var(--rule);
-  }
 }
 
 .dock[data-hidden] {
@@ -1270,26 +1240,6 @@
   gap: 0.2rem var(--space-3);
   padding: 0.5rem var(--space-3) 0.45rem var(--space-4);
   background: var(--surface);
-  cursor: row-resize;
-  touch-action: none;
-  user-select: none;
-}
-
-.dock[data-hidden] .dock__bar {
-  cursor: default;
-}
-
-/* A short grip in the middle of the bar's top edge. */
-.dock:not([data-hidden]) .dock__bar::before {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 50%;
-  width: 2.25rem;
-  height: 3px;
-  margin-left: -1.125rem;
-  border-radius: 2px;
-  background: var(--rule-strong);
 }
 
 .dock__name {
@@ -1326,22 +1276,28 @@
 }
 
 .dock__canvas {
-  flex: 1 1 auto;
-  min-height: 6.5rem;
+  flex: none;
+  border-top: 1px solid var(--rule);
 }
 
-/* Under the drawing: the claim in two sentences, then why each neighbour is linked to it. The
-   text takes the height it needs, up to half the graph's frame, and scrolls past that. */
+/* Under the drawing: the claim in a sentence, or how the claim under the pointer is linked to it. */
 .dock__explain {
-  flex: 0 1 auto;
-  min-height: 3.2rem;
-  padding: 0.55rem var(--space-4) 0.7rem;
+  flex: none;
+  max-height: 6.2rem;
+  margin: 0;
+  padding: 0.5rem var(--space-4) 0.65rem;
   overflow-y: auto;
   overscroll-behavior: contain;
   border-top: 1px solid var(--rule);
   color: var(--ink-2);
   font-size: var(--fs-ui);
   line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.dock__explain strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .dock__claim {
@@ -1696,4 +1652,58 @@
 
 .evidence .snote:first-child .snote__head {
   padding-top: 0;
+}
+
+/* What the other essay says on the point, as one quiet paragraph under the list. */
+.context__other {
+  margin-top: var(--space-4);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.context__other-lead {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.context__other a {
+  color: var(--ink);
+}
+
+/* Sources: the facts the research found, then the grey rows at the foot. */
+.sources .snotes {
+  margin-top: 0;
+}
+
+.sources section + section,
+.sources__more {
+  margin-top: var(--space-5);
+}
+
+/* A defined term: a dotted rule under it, and its definition on the pointer or the keyboard. */
+.term {
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  cursor: help;
+}
+
+.term:hover,
+.term:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* The topics of the sentence you are looking at, at the head of the key. */
+.topics__family--now {
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.topics__row[data-now] .topics__label {
+  color: var(--ink);
+  font-weight: 600;
 }

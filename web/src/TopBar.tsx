@@ -15,7 +15,7 @@ const VIEWS: { view: Route["view"]; label: string; title: string }[] = [
   { view: "read", label: "Read", title: "Read an essay with its notes" },
   { view: "compare", label: "Compare", title: "Where the two essays disagree and agree, point by point" },
   { view: "map", label: "Reasoning map", title: "Each essay’s claims and how one claim supports another" },
-  { view: "questions", label: "Questions", title: "The questions a reader would ask, each answered beside its sentence" },
+  { view: "questions", label: "Questions", title: "Questions about the essays, each answered beside its sentence" },
   { view: "timeline", label: "Timeline", title: "The dated events behind the two essays, each with its source" },
   { view: "sources", label: "Sources", title: "Every source: the ones the authors link and the ones added for this site" },
 ];

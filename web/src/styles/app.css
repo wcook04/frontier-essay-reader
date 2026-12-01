@@ -841,3 +841,53 @@ a.quote:hover {
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
 }
+
+/* ---- The definition of a term ------------------------------------------------------------ */
+
+.term-tip {
+  position: fixed;
+  z-index: 60;
+  width: 21rem;
+  max-width: calc(100vw - 1rem);
+  padding: 0.55rem 0.75rem 0.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sheet);
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+  animation: term-tip-in 80ms var(--ease-out);
+}
+
+.term-tip__label {
+  font-weight: 600;
+}
+
+.term-tip__text {
+  margin-top: 0.1rem;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.term-tip__from {
+  margin-top: 0.3rem;
+  font-size: var(--fs-sm);
+}
+
+.term-tip__from a {
+  color: var(--ink-2);
+}
+
+@keyframes term-tip-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .term-tip {
+    animation: none;
+  }
+}

@@ -85,13 +85,24 @@
   gap: 5px;
 }
 
-/* A long group sets its cards two abreast, so it is not taller than the frame. */
-.lg__group[data-many] .lg__cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+/* The claims a group has no room for are on the whole map. */
+.lg__more {
+  margin: 0 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.16em;
+  white-space: nowrap;
+}
+
+.lg__more:hover {
+  color: var(--ink);
 }
 
 .lg__card {
+  min-width: 6.5rem;
   max-width: 12.5rem;
   padding: 0.34rem 0.6rem 0.38rem 0.8rem;
 }
@@ -99,16 +110,6 @@
 .lg__card .claim__title {
   font-size: 0.875rem;
   line-height: 1.22;
-}
-
-/* The words on the arrow between this card and the claim in the middle. */
-.lg__words {
-  display: block;
-  margin-bottom: 0.12rem;
-  color: var(--ink-2);
-  font-size: var(--fs-xs);
-  font-style: italic;
-  line-height: 1.2;
 }
 
 .lg__subject {
