@@ -250,10 +250,11 @@
   outline-offset: 1px;
 }
 
-/* The author's own links keep a link's look: a dotted line of the ink, close under the words. */
+/* The author's own links keep a link's look: a thin solid line of the ink, close under the words.
+   A dotted line is a defined term and nothing else, so every dotted word has a definition. */
 .cite {
   color: inherit;
-  text-decoration: underline dotted 1.5px color-mix(in oklab, var(--ink) 55%, transparent);
+  text-decoration: underline solid 1px color-mix(in oklab, var(--ink) 55%, transparent);
   text-underline-offset: 0.16em;
 }
 

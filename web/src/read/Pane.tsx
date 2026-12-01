@@ -46,6 +46,10 @@ interface Props {
   onClaim(claim: string | null): void;
   /** The sentences of this essay that make a claim of the graph: `open` the claim opened in it, `point` the card under the pointer. */
   onPlaces(kind: "open" | "point", claim: string | null, sentences: readonly string[]): void;
+  /** The pointer has come onto the pane, or left it. */
+  onInside(inside: boolean): void;
+  /** Something in the notes of a previewed sentence was pressed: the pane should stay on that sentence. */
+  onEngage(): void;
 }
 
 const GRAPH_KEY = "fer-graph-8";
@@ -723,7 +727,14 @@ export function Pane(props: Props) {
   else body = <Context edition={edition} statement={held} focus={focus} ask={props.ask} onSentence={(id) => props.onSentence(id)} onOther={() => props.onView("compare")} onCite={(index) => { setCite(index); props.onView("sources"); }} />;
 
   return (
-    <aside className="pane" aria-label="Notes on the sentence in hand" data-state={state}>
+    <aside
+      className="pane"
+      aria-label="Notes on the sentence in hand"
+      data-state={state}
+      onPointerEnter={() => props.onInside(true)}
+      onPointerLeave={() => props.onInside(false)}
+      onPointerDownCapture={(event) => state === "preview" && !(event.target as HTMLElement).closest(".mode-switch") && props.onEngage()}
+    >
       <div className="pane__band">
         <div className="mode-switch" role="group" aria-label="What the pane follows">
           <button type="button" className={`mode-switch__side${state !== "selected" ? " is-on" : ""}`} aria-pressed={state !== "selected"} title="Auto select: the pane follows the sentence you are reading" aria-keyshortcuts="Escape" onClick={state === "selected" ? props.onAuto : undefined}>

@@ -167,6 +167,24 @@ with sync_playwright() as p:
     page.click(".topbar-menu [role=menuitem]:has-text('About this site')")
     print("about       ", page.evaluate("document.querySelector('dialog.about[open] .sheet__title')?.textContent"))
     page.keyboard.press("Escape")
+    # The pane shows the sentence under the pointer. What it shows can be reached: the preview is
+    # kept while the pointer crosses to the pane, so a dotted word there still opens its definition.
+    page.goto("about:blank")
+    page.goto(URL + "/#/read/amodei")
+    page.wait_for_selector(".essay .s")
+    page.wait_for_timeout(900)
+    spot = page.locator(".essay .s[data-s='personal-motivation.s04']").first.bounding_box()
+    page.mouse.move(spot["x"] - 80, spot["y"] - 60)
+    page.mouse.move(spot["x"] + 40, spot["y"] + 8, steps=4)
+    page.wait_for_timeout(500)
+    previewed = page.evaluate("document.querySelector('.context__lead')?.textContent.slice(0, 30)")
+    word = page.locator(".pane .context__lead .term[data-term]").first.bounding_box()
+    page.mouse.move(word["x"] + word["width"] / 2, word["y"] + word["height"] / 2, steps=25)
+    page.wait_for_timeout(700)
+    print("preview kept", {"same_notes": page.evaluate("document.querySelector('.context__lead')?.textContent.slice(0, 30)") == previewed,
+                           "definition": page.evaluate("document.querySelector('.term-tip .term-tip__label')?.textContent ?? null"),
+                           "author_links": page.evaluate("getComputedStyle(document.querySelector('.essay .cite')).textDecorationStyle")})
+    page.mouse.move(5, 300)
     # A topic in the contents key: pointing at it opens its card, and each click goes to its next
     # sentence, through this essay and then the other.
     page.goto(URL + "/#/read/amodei")

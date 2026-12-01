@@ -23,6 +23,8 @@ type ReadRoute = Extract<Route, { view: "read" }>;
 
 const editable = (target: EventTarget | null) => target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
 const POINT_DWELL = 160;
+/** How long a preview outlasts the pointer leaving its sentence: long enough to reach the pane that shows it. */
+const LEAVE_DWELL = 450;
 
 export function ReadPage({ route }: { route: ReadRoute }) {
   const corpus = useCorpus();
@@ -234,7 +236,14 @@ export function ReadPage({ route }: { route: ReadRoute }) {
   const onPoint = useCallback((sentence: string | null) => {
     if (sentence && !pointer.current.free) return;
     window.clearTimeout(dwell.current);
-    dwell.current = window.setTimeout(() => setPoint(sentence), sentence ? POINT_DWELL : 80);
+    dwell.current = window.setTimeout(() => setPoint(sentence), sentence ? POINT_DWELL : LEAVE_DWELL);
+  }, []);
+  // The pane shows the sentence under the pointer. So that what it shows can be reached (a dotted
+  // word, a question), the preview is kept while the pointer crosses to the pane and while it is
+  // there. It ends a moment after the pointer leaves the pane for anywhere but another sentence.
+  const overPane = useCallback((inside: boolean) => {
+    window.clearTimeout(dwell.current);
+    if (!inside) dwell.current = window.setTimeout(() => setPoint(null), 200);
   }, []);
   useEffect(() => () => window.clearTimeout(dwell.current), []);
 
@@ -343,6 +352,8 @@ export function ReadPage({ route }: { route: ReadRoute }) {
         onSentence={(id, view) => select(id, view ?? route.pane)}
         onClaim={setClaim}
         onPlaces={onPlaces}
+        onInside={overPane}
+        onEngage={() => point && !pin && select(point)}
       />
     </div>
   );
