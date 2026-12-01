@@ -9065,6 +9065,7 @@
  "topics": {
   "risk": {
    "label": "AI benefits and risk",
+   "says": "What AI could do for people, the harm it could cause, and whether the choices of the people who build and govern it can reduce that harm.",
    "color": {
     "light": "#990127",
     "dark": "#dd384e"
@@ -9074,6 +9075,7 @@
   },
   "competition": {
    "label": "Competition and common standards",
+   "says": "How AI companies compete, what that competition does for safety, and whether every company should be held to the same rules.",
    "color": {
     "light": "#039e6a",
     "dark": "#17d994"
@@ -9083,6 +9085,7 @@
   },
   "assessment": {
    "label": "Risk assessments and disclosure",
+   "says": "A company assessing the risks of a model before it trains or uses it, and what it should publish or share with reviewers.",
    "color": {
     "light": "#4116ac",
     "dark": "#6954e4"
@@ -9092,6 +9095,7 @@
   },
   "audit": {
    "label": "Testing and intervention",
+   "says": "Government or licensed bodies testing frontier models, and their power to stop a release or a training run.",
    "color": {
     "light": "#a26bdd",
     "dark": "#cfa9ff"
@@ -9101,6 +9105,7 @@
   },
   "independence": {
    "label": "Independent evaluators",
+   "says": "People from outside a company examining its models and its safety work from the inside.",
    "color": {
     "light": "#7045c5",
     "dark": "#a079fe"
@@ -9110,6 +9115,7 @@
   },
   "pace": {
    "label": "Research speed and waiting periods",
+   "says": "How fast AI research should go, and whether a company should wait before it uses a new model to speed up its own AI research.",
    "color": {
     "light": "#8a5c00",
     "dark": "#c98904"
@@ -9119,6 +9125,7 @@
   },
   "thresholds": {
    "label": "Capability, thresholds and measurement",
+   "says": "Measuring what a model can do, and the levels of capability at which stronger safeguards, a limit or a stop should apply.",
    "color": {
     "light": "#af8402",
     "dark": "#eeb502"
@@ -9128,6 +9135,7 @@
   },
   "law": {
    "label": "Legal scope and liability",
+   "says": "Which companies a law should cover, what states may add to a federal law, and who is liable when harm is done.",
    "color": {
     "light": "#0d4e00",
     "dark": "#1d8400"
@@ -9137,6 +9145,7 @@
   },
   "international": {
    "label": "Countries and coordination",
+   "says": "Other countries, China above all: whether rules at home let rivals catch up, export controls and security, and what a lead over rivals should be used for.",
    "color": {
     "light": "#007637",
     "dark": "#03af55"
@@ -9146,6 +9155,7 @@
   },
   "follow-through": {
    "label": "Company actions and what followed",
+   "says": "What a company says it has done or will do itself, such as postponing or pausing training, and what it expects that to show.",
    "color": {
     "light": "#0276ae",
     "dark": "#03aaf9"
@@ -9155,6 +9165,7 @@
   },
   "human-control": {
    "label": "Human agency and control",
+   "says": "People keeping the power to direct AI and to overrule it as it becomes more capable than they are.",
    "color": {
     "light": "#c8392d",
     "dark": "#ff7463"

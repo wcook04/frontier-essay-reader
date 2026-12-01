@@ -267,6 +267,27 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     [pin, point, follow, route.edition, route.pane],
   );
 
+  // A topic in the contents column is a way through the essays: selecting it fades the other
+  // topics and goes to its first sentence here, and each further click goes to its next one. After
+  // its last sentence in this essay comes its first in the other essay, and so on round.
+  const stepTopic = useCallback(
+    (topic: string, back: boolean) => {
+      const on = (id: typeof route.edition) => corpus.editions[id].order.filter((sid) => corpus.editions[id].marks.get(sid)!.topic_ids.includes(topic));
+      const here = on(route.edition);
+      const there = on(other);
+      const from = spot === topic ? (pin ?? follow) : null;
+      setSpot(topic);
+      const at = from ? (edition.position.get(from) ?? -1) : back ? Infinity : -1;
+      const next = back ? [...here].reverse().find((sid) => edition.position.get(sid)! < at) : here.find((sid) => edition.position.get(sid)! > at);
+      if (next) return select(next);
+      const across = back ? there[there.length - 1] : there[0];
+      if (across) return navigate({ view: "read", edition: other, sentence: across, pane: route.pane });
+      const round = back ? here[here.length - 1] : here[0];
+      if (round) select(round);
+    },
+    [corpus, route.edition, route.pane, other, edition, spot, pin, follow, select],
+  );
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || editable(event.target) || document.querySelector("dialog[open]")) return;
@@ -278,6 +299,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
       else if (event.key === "Escape") {
         if (route.claim) setClaim(null);
         else if (pin) release();
+        else if (spot) setSpot(null);
         else return;
       } else if (event.key === "c") {
         const sentence = pin ?? follow;
@@ -292,12 +314,12 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [step, release, setView, setClaim, pin, follow, edition, other, route.pane, route.claim]);
+  }, [step, release, setView, setClaim, pin, follow, edition, other, route.pane, route.claim, spot]);
 
   return (
     <div className="read" data-contents={contents ? "open" : undefined}>
       {spot && <style>{`.essay .s:not([data-topics~="${spot}"]) { color: var(--ink-3); background: none; } .essay .rail i:not([data-tone="${spot}"]), .ribbon i:not([data-tone="${spot}"]) { opacity: 0.22; }`}</style>}
-      <Contents edition={edition} subject={subject} lit={point ?? pin ?? follow} spot={spot} onSpot={setSpot} onSentence={(id) => select(id)} open={contents} onClose={() => setContents(false)} />
+      <Contents edition={edition} subject={subject} lit={point ?? pin ?? follow} spot={spot} onSpot={setSpot} onTopic={stepTopic} onSentence={(id) => select(id)} open={contents} onClose={() => setContents(false)} />
       <div className="read__column" ref={column}>
         <button type="button" className="control read__contents" onClick={() => setContents(true)}>
           Contents and topics

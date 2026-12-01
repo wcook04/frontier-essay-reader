@@ -7,6 +7,7 @@ import { Tour } from "./Tour";
 import { tour, useTour } from "./tourState";
 import { AboutSheet } from "./AboutSheet";
 import { TermTip } from "./glossary/TermTip";
+import { TopicTip } from "./TopicTip";
 
 const ComparePage = lazy(() => import("./compare/ComparePage").then((m) => ({ default: m.ComparePage })));
 const MapPage = lazy(() => import("./map/MapPage").then((m) => ({ default: m.MapPage })));
@@ -65,6 +66,7 @@ export function App() {
       {touring && <Tour />}
       {about && <AboutSheet onClose={() => setAbout(false)} />}
       <TermTip />
+      <TopicTip />
     </div>
   );
 }

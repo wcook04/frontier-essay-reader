@@ -177,7 +177,13 @@ export function TopBar({ route, onSearch, onAbout }: { route: Route; onSearch():
       <div className="topbar__tools">
         {/* Until this browser has been through the tour its button stands out; afterwards it is one quiet mark. */}
         <button type="button" className="control control--plain topbar__tour" data-new={done ? undefined : ""} onClick={tour.start} aria-label="How to use this site: a short tour" title="How to use this site: a tour of four steps (?)" aria-keyshortcuts="?">
-          ?
+          <svg width="21" height="21" viewBox="0 0 16 16" aria-hidden="true">
+            <g fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="8" cy="8" r="6.6" />
+              <path d="M6.2 6.4a1.85 1.85 0 1 1 2.75 1.6c-.6.36-.95.72-.95 1.35" />
+            </g>
+            <circle cx="8" cy="11.45" r="0.8" fill="currentColor" />
+          </svg>
         </button>
         <button
           type="button"

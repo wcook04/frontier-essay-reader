@@ -707,7 +707,7 @@
 /* Where the notes run on past an edge, a soft shade lies along that edge. The first two layers
    move with the notes and cover the shade once the notes' own end is reached. */
 .pane__body {
-  --shade: color-mix(in oklab, var(--ink) 20%, transparent);
+  --shade: color-mix(in oklab, var(--ink) 13%, transparent);
   flex: 1 1 0;
   min-height: 0;
   overflow-y: auto;
@@ -715,8 +715,8 @@
   background:
     linear-gradient(var(--surface) 40%, transparent) top / 100% 22px no-repeat local,
     linear-gradient(transparent, var(--surface) 60%) bottom / 100% 22px no-repeat local,
-    linear-gradient(var(--shade), transparent) top / 100% 9px no-repeat scroll,
-    linear-gradient(transparent, var(--shade)) bottom / 100% 9px no-repeat scroll;
+    linear-gradient(var(--shade), transparent) top / 100% 7px no-repeat scroll,
+    linear-gradient(transparent, var(--shade)) bottom / 100% 7px no-repeat scroll;
 }
 
 /* While the graph is open, the notes take the height they need and the graph takes all the rest,
@@ -1759,10 +1759,21 @@
 }
 
 /* The topics of the sentence you are looking at, at the head of the key. */
-.topics__family--now {
-  padding-bottom: var(--space-2);
-  margin-bottom: var(--space-3);
-  border-bottom: 1px solid var(--rule);
+/* Beside the heading while one topic is picked out: the way back to all of them. */
+.topics__clear {
+  margin-left: 0.7rem;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+.topics__row .count {
+  white-space: nowrap;
+}
+
+/* The topics of the sentence in hand: marked in place, in the topic's own tint. */
+.topics__row[data-now] {
+  background: color-mix(in oklab, var(--tone) 11%, transparent);
 }
 
 .topics__row[data-now] .topics__label {

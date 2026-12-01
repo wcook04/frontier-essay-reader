@@ -167,6 +167,23 @@ with sync_playwright() as p:
     page.click(".topbar-menu [role=menuitem]:has-text('About this site')")
     print("about       ", page.evaluate("document.querySelector('dialog.about[open] .sheet__title')?.textContent"))
     page.keyboard.press("Escape")
+    # A topic in the contents key: pointing at it opens its card, and each click goes to its next
+    # sentence, through this essay and then the other.
+    page.goto(URL + "/#/read/amodei")
+    page.wait_for_selector(".topics__row")
+    row = ".topics__row[data-topic-tip='thresholds']"
+    page.wait_for_timeout(900)
+    page.hover(row)
+    page.wait_for_timeout(600)
+    card = page.evaluate("document.querySelector('.topic-tip')?.innerText.replace(/\\n+/g, ' | ').slice(0, 90)")
+    stops = []
+    for _ in range(8):
+        page.click(row)
+        page.wait_for_timeout(700)
+        stops.append(page.evaluate("location.hash.split('/')[2] + ':' + (document.querySelector('.s[data-pin], .s[data-follow]')?.dataset.s ?? '')"))
+    print("topic       ", {"card": card, "stops": stops, "count": page.evaluate("document.querySelector('.topics__row[aria-pressed=true] .count')?.textContent")})
+    page.click(".topics__clear")
+    page.mouse.move(5, 300)
     # A link to a sentence, opened fresh, opens the essay on it in Auto select: the pane is on that
     # sentence, the address drops it, and the pane follows once the essay is scrolled.
     page.goto("about:blank")

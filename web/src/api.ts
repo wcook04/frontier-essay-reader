@@ -16,6 +16,8 @@ export type Stance = "disagree" | "amodei_only" | "openai_only" | "differently" 
 
 export interface Topic {
   label: string;
+  /** What the topic is about, in one sentence. */
+  says: string;
   family: string;
   order: number;
   color: { light: string; dark: string };

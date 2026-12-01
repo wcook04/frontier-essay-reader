@@ -136,6 +136,7 @@ export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNo
     const title = w.querySelector<HTMLElement>(".lg__group .claim__title") ?? w.querySelector<HTMLElement>(".claim__title");
     const size = title ? parseFloat(getComputedStyle(title).fontSize) : 14;
     let k = 0;
+    let over = 0;
     let last = 1;
     let need = 0;
     for (const each of FITS) {
@@ -150,8 +151,21 @@ export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNo
       last = each;
       if (across && (easy || each === 1)) need = need ? Math.min(need, tall) : tall;
       if (!k && across && tall <= room) k = each;
+      else if (!k) over = each;
     }
-    if (!k) k = last;
+    if (!k) {
+      k = last;
+      over = 0;
+    }
+    // The scales tried are steps. Between the last that did not fit and the first that did, four
+    // halvings find the largest that fits, so the drawing uses the frame it has.
+    for (let step = 0; over && step < 4; step++) {
+      const mid = (k + over) / 2;
+      w.style.width = `${Math.round(wide / mid)}px`;
+      const { left, right } = span();
+      if (right - left <= w.clientWidth - 2 * PAD + 1 && Math.ceil(w.offsetHeight * mid) <= room) k = mid;
+      else over = mid;
+    }
     w.style.width = `${Math.round(wide / k)}px`;
     onHeight?.(need || Math.ceil(w.offsetHeight * k));
     const { left, right } = span();

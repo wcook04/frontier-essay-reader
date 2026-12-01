@@ -393,6 +393,9 @@ class Corpus:
             _nonempty_text(family["name"], family["id"])
         for key, topic in self._topics.items():
             _nonempty_text(topic["label"], key)
+            # What the topic is about, in one sentence: the card a reader sees on pointing at the topic.
+            _nonempty_text(topic["says"], f"{key}.says")
+            require(len(topic["says"]) <= 200 and not re.search(r"(?i)\bsilen", topic["says"]), f"{key}.says: one sentence of 200 characters at most")
             require(set(topic["color"]) == {"light", "dark"}
                     and all(re.fullmatch(r"#[0-9a-f]{6}", color) for color in topic["color"].values()),
                     f"{key}: invalid topic color")

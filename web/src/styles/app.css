@@ -139,15 +139,6 @@ a.essay-switch__option[data-essay]:hover {
   font-weight: 600;
 }
 
-/* The other essay has a passage that matches the sentence in hand: the switch lands on it. */
-.essay-switch__option[data-peer]::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--lit-line);
-}
-
 .topbar__views {
   display: flex;
   align-items: stretch;
@@ -270,16 +261,21 @@ a.essay-switch__option[data-essay]:hover {
   margin-left: auto;
 }
 
-/* The "?" that starts the tour. Until the tour has been taken it has an amber edge. */
+/* The "?" that starts the tour, in the lamp's gold. Until the tour has been taken it also has a gold edge. */
 .topbar__tour {
-  min-width: 2rem;
+  min-width: 2.25rem;
   justify-content: center;
-  font-weight: 700;
+  padding: 0 0.3rem;
+  color: var(--lit);
+}
+
+.topbar__tour:hover {
+  color: var(--lit);
+  background: color-mix(in oklab, var(--lit-line) 14%, transparent);
 }
 
 .topbar__tour[data-new] {
   border-color: var(--lit-line);
-  color: var(--lit);
 }
 
 /* Will Cook's mark and name at the end of the bar open his home page. */
@@ -1057,6 +1053,45 @@ a.quote:hover {
 
 .term-tip__from .textlink {
   color: var(--ink-2);
+}
+
+/* The card for a topic: its name in its colour, what it is about, and each essay's share of it. */
+.topic-tip {
+  width: min(21rem, calc(100vw - 16px));
+}
+
+.topic-tip__essays {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0.45rem 0 0;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-sm);
+}
+
+.topic-tip__essays > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.topic-tip__essays dt {
+  color: var(--ink-2);
+}
+
+.topic-tip__essays dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-tip__essays dd[data-none] {
+  color: var(--ink-3);
+}
+
+.topic-tip__does {
+  margin-top: 0.4rem;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
 }
 
 .term-tip[data-more] {

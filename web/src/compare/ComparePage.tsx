@@ -79,8 +79,8 @@ export function ComparePage({ route }: { route: Route }) {
       <div className="pts" data-only={only ?? undefined}>
         <div className="pts__head" aria-hidden="true">
           <span />
-          <span>Amodei</span>
-          <span>OpenAI</span>
+          <span data-essay="amodei">Amodei</span>
+          <span data-essay="openai">OpenAI</span>
         </div>
         {groups.map(({ stance, rows: list }) => (
           <section key={stance} className="pts__group" data-stance={stance} aria-labelledby={`st-${stance}`}>

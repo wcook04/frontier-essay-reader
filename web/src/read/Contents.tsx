@@ -14,6 +14,8 @@ interface Props {
   lit: string | null;
   spot: string | null;
   onSpot(topic: string | null): void;
+  /** Go to the topic's next sentence (the one before it with `back`), in this essay and then the other. */
+  onTopic(topic: string, back: boolean): void;
   onSentence(sentence: string): void;
   open: boolean;
   onClose(): void;
@@ -21,7 +23,7 @@ interface Props {
 
 const go = (id: string) => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
 
-export function Contents({ edition, subject, lit, spot, onSpot, onSentence, open, onClose }: Props) {
+export function Contents({ edition, subject, lit, spot, onSpot, onTopic, onSentence, open, onClose }: Props) {
   const corpus = useCorpus();
   const current = subject ? (edition.sectionOf(subject)?.id ?? "footnotes") : null;
   const counts = useMemo(() => {
@@ -52,11 +54,13 @@ export function Contents({ edition, subject, lit, spot, onSpot, onSentence, open
   );
 
   const lifted = [...new Set([...(spot ? [spot] : []), ...(lit ? (edition.marks.get(lit)?.topic_ids ?? []) : [])])].filter((id) => counts.get(id));
+  // Which of a topic's sentences in this essay the one in hand is, counted from one.
+  const nth = (id: string) => (subject && edition.marks.get(subject)?.topic_ids.includes(id) ? edition.order.filter((sid) => edition.marks.get(sid)!.topic_ids.includes(id)).indexOf(subject) + 1 : 0);
   const topicRow = (id: string, now: boolean) => (
-    <button key={id} type="button" className="topics__row" data-tone={id} data-now={now ? "" : undefined} aria-pressed={spot === id} onClick={() => onSpot(spot === id ? null : id)} title={spot === id ? "Show every topic again" : "Fade the sentences on other topics"}>
+    <button key={id} type="button" className="topics__row" data-tone={id} data-now={now ? "" : undefined} aria-pressed={spot === id} onClick={(event) => onTopic(id, event.shiftKey)} data-topic-tip={id} data-topic-does="Click to go through its sentences one at a time, in this essay and then the other.">
       <span className="topic__dot" />
       <span className="topics__label">{corpus.topic(id).label}</span>
-      <span className="count">{counts.get(id)}</span>
+      <span className="count">{spot === id && nth(id) ? `${nth(id)} of ${counts.get(id)}` : counts.get(id)}</span>
     </button>
   );
 
@@ -124,17 +128,24 @@ export function Contents({ edition, subject, lit, spot, onSpot, onSentence, open
         </ol>
         {named && <p className="contents__note">{corpus.short(edition.info.id)}’s essay has no headings. The part names here were added for this site.</p>}
 
-        <h2 className="contents__h">Topics</h2>
+        <h2 className="contents__h">
+          Topics
+          {spot && (
+            <button type="button" className="textlink topics__clear" onClick={() => onSpot(null)}>
+              Show every topic
+            </button>
+          )}
+        </h2>
         <div className="topics">
-          {/* The topics of the sentence under the pointer or in hand come first, so the key reads from what you are looking at. */}
-          {lifted.length > 0 && <div className="topics__family topics__family--now">{lifted.map((id) => topicRow(id, true))}</div>}
+          {/* The list keeps its order while you read: the topics of the sentence under the pointer or in
+              hand are marked where they stand, so nothing moves as the essay scrolls. */}
           {corpus.topicGroups.map((group) => {
-            const shown = group.topics.filter((id) => counts.get(id) && !lifted.includes(id));
+            const shown = group.topics.filter((id) => counts.get(id));
             if (!shown.length) return null;
             return (
               <div key={group.id} className="topics__family">
                 <p className="topics__name">{group.name}</p>
-                {shown.map((id) => topicRow(id, false))}
+                {shown.map((id) => topicRow(id, lifted.includes(id)))}
               </div>
             );
           })}
