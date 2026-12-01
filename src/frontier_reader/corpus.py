@@ -1,0 +1,945 @@
+"""Load, validate and query the two essays and their shared editorial corpus."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from collections import defaultdict
+from collections.abc import Iterable
+from datetime import date
+from graphlib import CycleError, TopologicalSorter
+from pathlib import Path
+from urllib.parse import urlsplit
+
+SCHEMA = "frontier-reader.corpus.v1"
+DATA_DIR = Path(__file__).resolve().parent / "data"
+ID = re.compile(r"[a-z0-9][a-z0-9._-]*\Z")
+LINK = re.compile(r"\[([^\[\]]+)\]\((https?://[^\s()]+)\)")
+LIST_MARKER = re.compile(r"^\s*(?:\d+\. |[-] )")
+WORD = re.compile(r"[^\W_]+", re.UNICODE)
+STATUSES = {"documented", "attributed", "qualified", "open"}
+NOTE_STATUSES = {"on_record", "stated", "caveat", "open", "background"}
+NOTE_DATE = re.compile(r"(\d{4}(-\d{2}(-\d{2})?)?)?\Z")
+EVENT_KINDS = {"law", "policy", "publication", "statement", "test", "release", "agreement", "action"}
+EVENT_DATE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?\Z")
+RELATIONS = {"supports", "motivates", "addresses", "qualifies", "illustrates", "complements"}
+# What a sentence is doing, how a note bears on it, and whose document a note cites (Round 8).
+SENTENCE_KINDS = {"fact", "own_report", "forecast", "proposal", "argument", "value", "definition", "transition"}
+NOTE_BEARS = {"supports", "complicates", "against", "background"}
+NOTE_LENSES = {"economics", "law", "technical", "security", "history", "policy", "international", "business"}
+PARTIES = {"author", "company", "government", "independent", "academic", "press"}
+LINK_BASES = {"stated", "reconstructed"}
+# The kind of reader a question under a sentence is for; empty is any reader.
+QUESTION_READERS = {"", "economics", "law", "technical", "security", "history", "policy", "international", "business"}
+REFERENCE = {"who": ("name", "what"), "numbers": ("quantity", "context"), "precedents": ("name", "how_it_works"),
+             "terms": ("term", "definition")}
+# How the two essays stand on a point, strongest difference first: the positions conflict; both
+# address it and differ; only one author proposes it and the other does not mention it; agreement.
+COMPARISON_STANCES = ("disagree", "differently", "amodei_only", "openai_only", "agree")
+
+
+class CorpusError(ValueError):
+    """A corpus failed its source, identity or relationship contract."""
+
+
+def require(condition: bool, message: str) -> None:
+    """Reject a malformed source or editorial relation with a useful locator."""
+    if not condition:
+        raise CorpusError(message)
+
+
+def known(ids: Iterable[str], table: dict, label: str, *, empty: bool = False) -> None:
+    """Check a stable ID list without silently fixing orphaned or duplicate joins."""
+    values = list(ids)
+    require((empty or bool(values)) and len(set(values)) == len(values) and set(values) <= table.keys(),
+            f"{label}: expected distinct known IDs, got {values!r}")
+
+
+def _link_text(text: str) -> str:
+    return LINK.sub(r"\1", text)
+
+
+def _prefix_offsets(text: str, position: int) -> tuple[int, int]:
+    before = text[:position]
+    return len(before.encode("utf-8")), len(before.encode("utf-16-le")) // 2
+
+
+def span(text: str, start: int, end: int) -> dict:
+    """Emit half-open code point, UTF-8 and browser UTF-16 ranges in block text."""
+    byte_start, unit_start = _prefix_offsets(text, start)
+    byte_end, unit_end = _prefix_offsets(text, end)
+    return {"code_points": [start, end], "utf8": [byte_start, byte_end],
+            "utf16": [unit_start, unit_end]}
+
+
+def _nonempty_text(value: object, field: str) -> None:
+    require(isinstance(value, str) and bool(value.strip()), f"{field}: expected text")
+
+
+def _https(url: str, field: str) -> None:
+    parsed = urlsplit(url)
+    require(parsed.scheme == "https" and bool(parsed.hostname) and not parsed.username
+            and not parsed.password, f"{field}: expected a public HTTPS locator")
+
+
+def _words(text: str) -> list[str]:
+    return WORD.findall(text.casefold())
+
+
+def _same_page(url: str) -> str:
+    """One key for an address however it was written: no scheme, `www.`, fragment or closing slash."""
+    return re.sub(r"^https?://(www\.)?", "", url.split("#")[0]).rstrip("/").casefold()
+
+
+def _day_key(day: str) -> str:
+    """Order a year, a month and a day together: a year sorts before its months, a month before its days."""
+    return day + "-00-00"[len(day) - 4:]
+
+
+def _site(url: str) -> str:
+    return re.sub(r"^https?://(www\.)?", "", url).split("/")[0].casefold()
+
+
+class Corpus:
+    """An indexed, read-only view of an edition revision and its editorial record."""
+
+    @classmethod
+    def load(cls, data_dir: Path | None = None) -> Corpus:
+        """Open and verify the installed data, or an explicitly selected local edition."""
+        path = DATA_DIR if data_dir is None else Path(data_dir)
+        try:
+            payload = json.loads((path / "corpus.json").read_bytes())
+            editions = payload["editions"]
+            snapshots = {}
+            for key, row in editions.items():
+                require(bool(ID.fullmatch(key)), f"{key}: invalid edition ID")
+                filename = row["snapshot"]["file"]
+                require(filename == f"{key}.md", f"{key}: invalid original source filename")
+                snapshots[key] = (path / filename).read_bytes()
+            intake = json.loads((path / "intake.json").read_bytes())
+            notes = json.loads((path / "notes.json").read_bytes()) if (path / "notes.json").is_file() else None
+            events = json.loads((path / "events.json").read_bytes()) if (path / "events.json").is_file() else None
+            research = json.loads((path / "research.json").read_bytes()) if (path / "research.json").is_file() else None
+            commentary = json.loads((path / "commentary.json").read_bytes()) if (path / "commentary.json").is_file() else None
+            return cls(payload, snapshots, intake, notes, events, research, commentary)
+        except CorpusError:
+            raise
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+            raise CorpusError(f"invalid corpus in {path}: {error}") from error
+
+    def __init__(self, payload: dict, snapshots: dict[str, bytes], intake: dict, notes: dict | None = None,
+                 events: dict | None = None, research: dict | None = None, commentary: dict | None = None):
+        self._data = payload
+        self._events: list[dict] = (events or {}).get("events", [])
+        self._events_source = (events or {}).get("snapshots")
+        self._events_by_sentence: dict[str, dict[str, list[str]]] = {}
+        self._events_by_id: dict[str, dict] = {}
+        self._notes: dict[str, list[dict]] = (notes or {}).get("sentences", {})
+        self._notes_source = (notes or {}).get("snapshots")
+        self._research: dict[str, dict] = (research or {}).get("sentences", {})
+        self._research_source = (research or {}).get("snapshots")
+        self._reference: dict[str, list[dict]] = (research or {}).get("reference", {})
+        self._research_sources: dict[str, dict] = (research or {}).get("sources", {})
+        self._reference_by_sentence: dict[str, dict[str, list[dict]]] = {}
+        self._commentary: dict[str, dict] = (commentary or {}).get("sentences", {})
+        self._commentary_source = (commentary or {}).get("snapshots")
+        # Every source the research cites, by id: those behind the notes and those behind the answers.
+        self._cited_sources: dict[str, dict] = {**self._research_sources, **(commentary or {}).get("sources", {})}
+        self._snapshots = snapshots
+        self._editions = payload["editions"]
+        self._blocks = payload["blocks"]
+        self._sentences = payload["sentences"]
+        self._sources = payload["sources"]
+        self._topics = payload["topics"]
+        self._families = payload["families"]
+        self._glossary = payload["glossary"]
+        self._findings = payload["findings"]
+        self._argument = payload["argument"]
+        self._comparisons = payload["comparisons"]
+        self._packets = payload["packet_reviews"]
+        self._synthesis = payload["synthesis"]
+        self._intake = intake
+        self._text: dict[str, str] = {}
+        self._sections: dict[tuple[str, str], dict] = {}
+        self._edition_sentences: dict[str, tuple[str, ...]] = {}
+        self._checks_by_sentence: dict[str, list[str]] = defaultdict(list)
+        self._claims_by_sentence: dict[str, list[str]] = defaultdict(list)
+        self._comparisons_by_sentence: dict[str, list[str]] = defaultdict(list)
+        self._edges_by_claim: dict[str, list[dict]] = defaultdict(list)
+        self._claims_by_block: dict[str, list[str]] = defaultdict(list)
+        self._claims_by_topic: dict[tuple[str, str], list[str]] = defaultdict(list)
+        self._findings_by_source: dict[str, list[str]] = defaultdict(list)
+        self._citations_by_source: dict[str, list[dict]] = defaultdict(list)
+        self._mentions_by_source: dict[str, list[str]] = defaultdict(list)
+        self._names: list[tuple[str, str]] = []
+        self._validate_source()
+        self._validate_editorial()
+        self._validate_notes()
+        self._validate_events()
+        self._validate_research()
+        self._validate_commentary()
+        self.sentence_ids = tuple(key for values in self._edition_sentences.values() for key in values)
+        self.source_ids = tuple(self._sources)
+        self._prepare_search()
+
+    def _validate_source(self) -> None:
+        require(self._data["schema"] == SCHEMA, "unknown corpus schema")
+        date.fromisoformat(self._data["as_of"])
+        for table in (self._editions, self._blocks, self._sentences, self._sources, self._topics,
+                      self._glossary, self._findings, self._argument["nodes"], self._comparisons):
+            require(all(ID.fullmatch(key) for key in table), "invalid stable ID")
+        require(self._editions.keys() == self._snapshots.keys(), "original source inventory differs")
+        source_lines = {}
+        ownership = {}
+        for key, edition in self._editions.items():
+            original = self._snapshots[key]
+            actual = hashlib.sha256(original).hexdigest()
+            require(actual == edition["snapshot"]["sha256"], f"{key}: original source digest mismatch")
+            public_by = date.fromisoformat(edition["public_by"])
+            require(public_by <= date.fromisoformat(self._data["as_of"]), f"{key}: edition outside cutoff")
+            if edition["published"] is not None:
+                require(date.fromisoformat(edition["published"]) <= public_by, f"{key}: publication after capture")
+            source_lines[key] = original.decode("utf-8").splitlines()
+            known([edition["source_id"]], self._sources, key)
+            sections = edition["sections"]
+            require(bool(sections) and len({section["id"] for section in sections}) == len(sections),
+                    f"{key}: missing or duplicate sections")
+            block_order = []
+            for section in sections:
+                sid = section["id"]
+                require(bool(ID.fullmatch(sid)), f"{key}: invalid section ID")
+                require(section["title_by"] in {"author", "reader"}, f"{sid}: unknown heading origin")
+                self._sections[key, sid] = section
+                known(section["blocks"], self._blocks, sid)
+                for block_id in section["blocks"]:
+                    require(block_id not in ownership, f"{block_id}: block has multiple sections")
+                    ownership[block_id] = key, sid
+                block_order.extend(section["blocks"])
+            footnotes = edition["footnotes"]
+            known(footnotes, self._blocks, key, empty=True)
+            for block_id in footnotes:
+                require(block_id not in ownership, f"{block_id}: duplicate footnote")
+                ownership[block_id] = key, None
+            self._edition_sentences[key] = tuple(
+                sentence_id for block_id in block_order + footnotes
+                for sentence_id in self._blocks[block_id]["sentence_ids"]
+            )
+        require(ownership.keys() == self._blocks.keys(), "unassigned source blocks")
+        order = [sid for ids in self._edition_sentences.values() for sid in ids]
+        known(order, self._sentences, "corpus sentence coverage")
+        require(set(order) == self._sentences.keys(), "unassigned source sentences")
+        for key, block in self._blocks.items():
+            edition_id, section = ownership[key]
+            require((edition_id, section) == (block["edition"], block["section"]),
+                    f"{key}: block owner inconsistent")
+            source_line = block["source_line"]
+            lines = source_lines[edition_id]
+            require(type(source_line) is int and 1 <= source_line <= len(lines), f"{key}: invalid source line")
+            reference_targets = self._validate_block(key, block, lines[source_line - 1])
+            self._validate_sentences(key, block, reference_targets)
+
+    def _validate_block(self, key: str, block: dict, raw_line: str) -> dict:
+        kind = block["kind"]
+        if kind == "footnote":
+            number = block["number"]
+            prefix = f"{number}. {number} "
+            require(raw_line.startswith(prefix), f"{key}: footnote source label differs")
+            raw_line = raw_line.removeprefix(prefix)
+            raw_line = re.sub(r"\[↩︎\]\(https://[^\s()]+#fnref:\d+\)$", "", raw_line)
+        elif kind == "list_item":
+            marker = LIST_MARKER.match(raw_line)
+            require(marker is not None and marker.group().strip() == block["marker"],
+                    f"{key}: list marker differs")
+            raw_line = raw_line[marker.end():]
+        else:
+            require(kind == "paragraph", f"{key}: unknown block kind")
+        text = "".join(segment["text"] for segment in block["segments"])
+        require(bool(text) and _link_text(raw_line) == text, f"{key}: original source text differs")
+        self._text[key] = text
+        refs = {}
+        offset = 0
+        for segment in block["segments"]:
+            label = segment["text"]
+            if ref := segment.get("reference"):
+                ref_id, target = ref["id"], ref["target"]
+                require(bool(label) and ref_id not in refs and ref_id.startswith(f"{key}.ref-"),
+                        f"{key}: duplicate or malformed reference {ref_id}")
+                if ref["kind"] == "footnote":
+                    require(target in self._blocks and self._blocks[target]["kind"] == "footnote"
+                            and self._blocks[target]["edition"] == block["edition"]
+                            and str(self._blocks[target]["number"]) == label, f"{ref_id}: invalid footnote")
+                else:
+                    require(ref["kind"] == "source" and target in self._sources, f"{ref_id}: invalid source")
+                refs[ref_id] = ref, label, offset, offset + len(label)
+            offset += len(label)
+        raw_links = LINK.findall(raw_line)
+        linked = [
+            (label, self._blocks[ref["target"]]["source_url"] if ref["kind"] == "footnote"
+             else self._sources[ref["target"]]["url"])
+            for ref, label, _, _ in refs.values()
+        ]
+        require(raw_links == linked, f"{key}: authored inline reference differs")
+        return refs
+
+    def _validate_sentences(self, key: str, block: dict, block_refs: dict) -> None:
+        text = self._text[key]
+        label = block.get("list_label", "")
+        require(not label or text.startswith(label), f"{key}: sentence heading differs")
+        previous = len(label)
+        refs_seen = []
+        known(block["sentence_ids"], self._sentences, key)
+        for sid in block["sentence_ids"]:
+            row = self._sentences[sid]
+            start, end = row["start"], row["end"]
+            require(row["anchor"] == key and row["source_line"] == block["source_line"]
+                    and sid.startswith(f"{key}.s"), f"{sid}: wrong source block")
+            require(previous <= start < end <= len(text) and not text[previous:start].strip()
+                    and text[start:end] == row["original_text"], f"{sid}: invalid literal sentence span")
+            require(row["span"] == span(text, start, end), f"{sid}: encoded range differs")
+            for link in row["references"]:
+                ref_id = link["id"]
+                require(ref_id in block_refs, f"{sid}: unknown inline reference")
+                ref, label, lo, hi = block_refs[ref_id]
+                require(start <= lo < hi <= end and link == {
+                    **ref, "label": label, "start": lo - start, "end": hi - start,
+                }, f"{sid}: shifted inline reference {ref_id}")
+                refs_seen.append(ref_id)
+                if ref["kind"] == "source":
+                    self._citations_by_source[ref["target"]].append({"sentence_id": sid, "reference_id": ref_id})
+            previous = end
+        require(not text[previous:].strip() and refs_seen == list(block_refs),
+                f"{key}: sentence coverage or reference order differs")
+
+    def _validate_editorial(self) -> None:
+        for sid, row in self._sentences.items():
+            note = row["annotation"]
+            for name in ("plain_language", "reader_context", "kind"):
+                _nonempty_text(note[name], f"{sid}.{name}")
+            known(row["topic_ids"], self._topics, sid)
+            known(row["term_ids"], self._glossary, sid, empty=True)
+        families = [family["id"] for family in self._families]
+        require(len(set(families)) == len(families) and all(ID.fullmatch(key) for key in families),
+                "invalid or duplicate topic family")
+        for family in self._families:
+            _nonempty_text(family["name"], family["id"])
+        for key, topic in self._topics.items():
+            _nonempty_text(topic["label"], key)
+            require(set(topic["color"]) == {"light", "dark"}
+                    and all(re.fullmatch(r"#[0-9a-f]{6}", color) for color in topic["color"].values()),
+                    f"{key}: invalid topic color")
+            require(topic["family"] in families and type(topic["order"]) is int, f"{key}: invalid topic family")
+        require(sorted(topic["order"] for topic in self._topics.values()) == list(range(len(self._topics)))
+                and {topic["family"] for topic in self._topics.values()} == set(families),
+                "topic colour order or family coverage differs")
+        for key, term in self._glossary.items():
+            _nonempty_text(term["label"], key)
+            _nonempty_text(term["definition"], key)
+        for key, source in self._sources.items():
+            _nonempty_text(source["title"], key)
+            _https(source["url"], key)
+            if url := source.get("evidence_url"):
+                _https(url, key)
+            for name in [source["title"], *source.get("aliases", [])]:
+                _nonempty_text(name, f"{key}: source name")
+                self._names.append((name, key))
+        require(len({name for name, _ in self._names}) == len(self._names), "a source name belongs to two sources")
+        self._names.sort(key=lambda row: (-len(row[0]), row[0]))
+        for key, check in self._findings.items():
+            known(check["sentence_ids"], self._sentences, key)
+            require(check["status"] in STATUSES, f"{key}: invalid evidence status")
+            _nonempty_text(check["text"], key)
+            require(bool(check["sources"]), f"{key}: finding has no verification locator")
+            for ref in check["sources"]:
+                require(ref["source_id"] in self._sources, f"{key}: unknown evidence source")
+                _nonempty_text(ref["locator"], key)
+            for source in dict.fromkeys(ref["source_id"] for ref in check["sources"]):
+                self._findings_by_source[source].append(key)
+            for sid in check["sentence_ids"]:
+                self._checks_by_sentence[sid].append(key)
+        nodes = self._argument["nodes"]
+        known(self._argument["theses"], nodes, "argument theses")
+        for key, node in nodes.items():
+            _nonempty_text(node["title"], f"{key}.title")
+            _nonempty_text(node["text"], f"{key}.text")
+            known(node["sentence_ids"], self._sentences, key)
+            known(node["topic_ids"], self._topics, key)
+            for side in ("case_for", "case_against"):
+                for voice in node.get(side, []):
+                    for name in ("who", "role", "says", "locator", "source_title"):
+                        _nonempty_text(voice[name], f"{key}.{side}.{name}")
+                    _https(voice["url"], f"{key}.{side}")
+            for sid in node["sentence_ids"]:
+                self._claims_by_sentence[sid].append(key)
+            anchors = list(dict.fromkeys(self._sentences[sid]["anchor"] for sid in node["sentence_ids"]))
+            editions = {self._blocks[anchor]["edition"] for anchor in anchors}
+            require(len(editions) == 1, f"{key}: a claim must have one edition")
+            for anchor in anchors:
+                self._claims_by_block[anchor].append(key)
+            edition, = editions
+            for topic in node["topic_ids"]:
+                self._claims_by_topic[edition, topic].append(key)
+        signatures = set()
+        dependencies = TopologicalSorter({key: () for key in nodes})
+        for edge in self._argument["edges"]:
+            start, target = edge["from"], edge["to"]
+            signature = start, edge["relation"], target
+            known([start, target], nodes, "argument edge")
+            require(edge["relation"] in RELATIONS and signature not in signatures, "invalid argument edge")
+            _nonempty_text(edge["why"], "argument edge rationale")
+            if "label" in edge:
+                # The words on the arrow, the link read aloud, and whether the author makes it in the text.
+                _nonempty_text(edge["label"], "argument edge label")
+                require(len(edge["label"]) <= 28 and edge["reads_as"].endswith(".") and edge["basis"] in LINK_BASES,
+                        f"{start} to {target}: invalid words or basis")
+                known(edge["stated_in"], self._sentences, "argument edge", empty=True)
+                require((edge["basis"] == "stated") == bool(edge["stated_in"]), f"{start} to {target}: stated links name their sentences")
+            signatures.add(signature)
+            self._edges_by_claim[start].append(edge)
+            self._edges_by_claim[target].append(edge)
+            if edge["relation"] in {"supports", "motivates"}:
+                dependencies.add(target, start)
+        try:
+            tuple(dependencies.static_order())
+        except CycleError as error:
+            raise CorpusError("support and motivation edges contain a cycle") from error
+        for key, comparison in self._comparisons.items():
+            require(comparison["stance"] in COMPARISON_STANCES and comparison["topic_id"] in self._topics,
+                    f"{key}: invalid comparison label")
+            for row in comparison.get("elsewhere", []):
+                # What a company has said outside its essay, kept apart from the essay's own position.
+                require(row["edition"] in self._editions and bool(row["event_id"]), f"{key}: invalid outside statement")
+                _nonempty_text(row["text"], f"{key}: outside statement")
+            require(comparison["sides"].keys() == self._editions.keys() == comparison["positions"].keys()
+                    == comparison["short"].keys(), f"{key}: missing comparison side")
+            texts = [comparison["title"], comparison["crux"], *comparison["positions"].values(), *comparison["short"].values()]
+            require(max(len(line) for line in comparison["short"].values()) <= 90, f"{key}: a one-line position is too long")
+            for text in texts:
+                _nonempty_text(text, f"{key}: comparison text")
+            require(len(comparison["title"]) <= 72 and not re.search(r"[.:]$", comparison["title"]) and "—" not in "".join(texts),
+                    f"{key}: comparison title too long or punctuated, or an em dash")
+            for edition in self._editions:
+                values = comparison["sides"][edition]
+                known(values, self._sentences, key)
+                require(set(values) <= set(self._edition_sentences[edition]), f"{key}: crossed editions")
+                for sid in values:
+                    self._comparisons_by_sentence[sid].append(key)
+        owned = []
+        intake = {row["packet"]: row for row in self._intake["packets"]}
+        require(self._intake["source_sha256"] == self._editions["amodei"]["snapshot"]["sha256"],
+                "intake is for a different essay snapshot")
+        require(set(self._packets) == set(intake), "packet review and intake inventories differ")
+        for key, packet in self._packets.items():
+            known(packet["sentence_ids"], self._sentences, key)
+            require(packet["topic_id"] in self._topics, f"{key}: missing packet topic")
+            require(set(packet["sentence_ids"]) == set(intake[key]["scope"]["sentence_ids"]),
+                    f"{key}: packet review source scope differs")
+            known(packet["finding_ids"], self._findings, key, empty=True)
+            for sid in packet["sentence_ids"]:
+                require(self._sentences[sid]["annotation"].get("packet") == key,
+                        f"{sid}: packet provenance differs")
+            owned.extend(packet["sentence_ids"])
+        known(owned, self._sentences, "packet coverage")
+        require(set(owned) == set(self._edition_sentences["amodei"]), "packet coverage differs from essay")
+        for edition, summary in self._synthesis["in_brief"].items():
+            require(edition in self._editions and len(summary) == 5, f"{edition}: expected five summary rows")
+            for item in summary:
+                known(item["sentence_ids"], self._sentences, edition)
+                require(set(item["sentence_ids"]) <= set(self._edition_sentences[edition]),
+                        f"{edition}: summary has a foreign anchor")
+        require(self._synthesis["in_brief"].keys() == self._editions.keys(), "missing edition summary")
+        for item in self._synthesis["threads"]:
+            known(item["sentence_ids"], self._sentences, item["id"])
+            known(item["finding_ids"], self._findings, item["id"], empty=True)
+            known(item["comparison_ids"], self._comparisons, item["id"], empty=True)
+        for event in self._synthesis["timeline"]:
+            require(event["finding_id"] in self._findings, "timeline event has no finding")
+            if event["precision"] == "month":
+                date.fromisoformat(event["date"] + "-01")
+            else:
+                require(event["precision"] == "day", "invalid timeline precision")
+                date.fromisoformat(event["date"])
+
+    def _validate_events(self) -> None:
+        """Each event is a dated fact with its sources, tied to the sentences it bears on."""
+        if not self._events:
+            return
+        require(self._events_source == {key: edition["snapshot"]["sha256"] for key, edition in self._editions.items()},
+                "events are for different essay snapshots")
+        every = set(self._sentences)
+        seen = set()
+        last = ""
+        for event in self._events:
+            key = event["id"]
+            require(bool(ID.fullmatch(key)) and key not in seen, f"{key}: invalid or repeated event")
+            seen.add(key)
+            require(bool(EVENT_DATE.match(event["start"])) and _day_key(event["start"]) >= last,
+                    f"{key}: invalid or out-of-order date")
+            last = _day_key(event["start"])
+            for field in ("end", "public"):
+                require(event[field] == "" or bool(EVENT_DATE.match(event[field])), f"{key}.{field}: invalid date")
+            require(event["end"] == "" or _day_key(event["end"]) >= _day_key(event["start"]), f"{key}: ends before it starts")
+            require(event["kind"] in EVENT_KINDS and isinstance(event["planned"], bool), f"{key}: invalid kind")
+            for field in ("title", "text"):
+                _nonempty_text(event[field], f"{key}.{field}")
+            require(isinstance(event["actor"], str) and isinstance(event["limit"], str), f"{key}: actor and limit are text")
+            require(len(event["title"]) <= 72 and not re.search(r"[.?:]$", event["title"]), f"{key}: title too long or punctuated")
+            require("—" not in event["text"] + event["limit"] + event["title"], f"{key}: em dash")
+            for ref in event["sources"]:
+                _https(ref["url"], key)
+                require(isinstance(ref["title"], str) and isinstance(ref["locator"], str), f"{key}: source title and location are text")
+            direct, loose = event["sentences"], event["context"]
+            require(len(set(direct)) == len(direct) and len(set(loose)) == len(loose) and not set(direct) & set(loose),
+                    f"{key}: repeated sentence")
+            require(set(direct) | set(loose) <= every, f"{key}: unknown sentence")
+            require(event.get("essay") in (None, *self._editions), f"{key}: unknown essay")
+            self._events_by_id[key] = event
+            for sid in direct:
+                self._events_by_sentence.setdefault(sid, {"direct": [], "context": []})["direct"].append(key)
+            for sid in loose:
+                self._events_by_sentence.setdefault(sid, {"direct": [], "context": []})["context"].append(key)
+
+    def timeline(self) -> dict:
+        """Return every dated event in order, with the day each essay was published."""
+        return {"as_of": self._data["as_of"],
+                "essays": {key: edition["published"] for key, edition in self._editions.items()},
+                "events": self._events}
+
+    def _validate_notes(self) -> None:
+        """Each note adds one sourced fact to one sentence and names where in the source it is."""
+        if not self._notes:
+            return
+        require(self._notes_source == {key: edition["snapshot"]["sha256"] for key, edition in self._editions.items()},
+                "notes are for different essay snapshots")
+        seen = set()
+        for sid, notes in self._notes.items():
+            require(sid in self._sentences and bool(notes), f"{sid}: notes for an unknown sentence")
+            for note in notes:
+                key = note["id"]
+                require(key.startswith(f"{sid}#") and key not in seen, f"{key}: misplaced or repeated note")
+                seen.add(key)
+                for field in ("heading", "text", "locator"):
+                    _nonempty_text(note[field], f"{key}.{field}")
+                _https(note["url"], key)
+                require(note["status"] in NOTE_STATUSES and bool(NOTE_DATE.match(note["date"])), f"{key}: invalid status or date")
+                require(len(note["heading"]) <= 64 and "—" not in note["text"], f"{key}: heading too long or an em dash in the text")
+                require(note["bears"] in NOTE_BEARS and set(note["lens"]) <= NOTE_LENSES and note["party"] in PARTIES,
+                        f"{key}: invalid bearing, lens or party")
+                for field in ("source_title", "publisher"):
+                    _nonempty_text(note[field], f"{key}.{field}")
+
+    def _validate_research(self) -> None:
+        """Each sentence has a kind and an explanation; reference rows name the sentences they serve."""
+        for key, comparison in self._comparisons.items():
+            for row in comparison.get("elsewhere", []):
+                require(row["event_id"] in self._events_by_id, f"{key}: outside statement cites an unknown event")
+        if not self._research:
+            return
+        require(self._research_source == {key: edition["snapshot"]["sha256"] for key, edition in self._editions.items()},
+                "research is for different essay snapshots")
+        require(self._research.keys() == self._sentences.keys(), "research does not cover every sentence once")
+        for sid, row in self._research.items():
+            require(row["kind"] in SENTENCE_KINDS, f"{sid}: unknown sentence kind")
+            _nonempty_text(row["explains"], f"{sid}.explains")
+            require("—" not in row["explains"], f"{sid}: em dash")
+            for field in ("open", "searched"):
+                for item in row[field]:
+                    _nonempty_text(item, f"{sid}.{field}")
+            other = row["other_essay"]
+            edition = self._blocks[self._sentences[sid]["anchor"]]["edition"]
+            known(other["sentence_ids"], self._sentences, sid, empty=True)
+            require(other["relation"] in ("addresses", "does_not_mention")
+                    and (other["relation"] == "addresses") == bool(other["sentence_ids"])
+                    and all(self._blocks[self._sentences[peer]["anchor"]]["edition"] != edition for peer in other["sentence_ids"]),
+                    f"{sid}: invalid link to the other essay")
+        require(self._reference.keys() == REFERENCE.keys(), "reference lists differ")
+        for field, (name, body) in REFERENCE.items():
+            for row in self._reference[field]:
+                _nonempty_text(row[name], f"reference {field}")
+                _nonempty_text(row[body], f"reference {field}: {row[name]}")
+                known(row["sentence_ids"], self._sentences, f"reference {row[name]}")
+                if "url" in row:
+                    _https(row["url"], f"reference {row[name]}")
+                for sid in row["sentence_ids"]:
+                    self._reference_by_sentence.setdefault(sid, {key: [] for key in REFERENCE})[field].append(row)
+        for key, source in self._research_sources.items():
+            _https(source["url"], key)
+            _nonempty_text(source["title"], key)
+            require(source["party"] in PARTIES, f"{key}: unknown party")
+
+    def _validate_commentary(self) -> None:
+        """Each sentence has the paragraph a reader sees first, questions with answers, and links to other sentences."""
+        if not self._commentary:
+            return
+        require(self._commentary_source == {key: edition["snapshot"]["sha256"] for key, edition in self._editions.items()},
+                "commentary is for different essay snapshots")
+        require(self._commentary.keys() == self._sentences.keys(), "commentary does not cover every sentence once")
+        for sid, row in self._commentary.items():
+            _nonempty_text(row["commentary"], f"{sid}.commentary")
+            require("—" not in row["commentary"] + row["caveat"], f"{sid}: em dash")
+            for index, item in enumerate(row["questions"]):
+                label = f"{sid}.questions[{index}]"
+                _nonempty_text(item["q"], label)
+                _nonempty_text(item["a"], label)
+                require(item["for"] in QUESTION_READERS, f"{label}: unknown kind of reader")
+                require((item["source_id"] in self._cited_sources) if item["source_id"] else not item["locator"],
+                        f"{label}: cites an unknown source, or gives a place with no source")
+            for link in row["connects"]:
+                require(link["sentence_id"] in self._sentences and link["sentence_id"] != sid, f"{sid}: links to an unknown sentence")
+                _nonempty_text(link["how"], f"{sid}.connects")
+            mine = {note["id"] for note in self._notes.get(sid, [])}
+            first, aside = row["notes_first"], row["notes_drop"]
+            require(set(first) | set(aside) <= mine and not set(first) & set(aside), f"{sid}: note order names a note of another sentence")
+        for key, source in self._cited_sources.items():
+            _https(source["url"], key)
+            _nonempty_text(source["title"], key)
+            require(source["party"] in PARTIES, f"{key}: unknown party")
+
+    def _ordered_notes(self, key: str) -> list[dict]:
+        """A sentence's notes in reading order: those chosen to come first, the rest, then those put aside."""
+        notes = self._notes.get(key, [])
+        row = self._commentary.get(key)
+        if row is None:
+            return notes
+        first, aside = row["notes_first"], set(row["notes_drop"])
+        by_id = {note["id"]: note for note in notes}
+        ahead = [by_id[each] for each in first]
+        rest = [note for note in notes if note["id"] not in aside and note["id"] not in first]
+        return ahead + rest + [{**note, "aside": True} for note in notes if note["id"] in aside]
+
+    def catalog(self) -> dict:
+        """Return the small edition, topic and resource inventory."""
+        editions = []
+        for key, value in self._editions.items():
+            editions.append({
+                "id": key, "title": value["title"], "authors": value["authors"],
+                "display_date": value["display_date"], "published": value["published"],
+                "public_by": value["public_by"], "url": self._sources[value["source_id"]]["url"],
+                "snapshot_sha256": value["snapshot"]["sha256"],
+                "sections": [{k: s[k] for k in ("id", "title", "title_by", "source_url")}
+                             for s in value["sections"]],
+            })
+        return {"schema": SCHEMA, "as_of": self._data["as_of"], "editions": editions,
+                "topics": self._topics, "families": self._families,
+                "counts": {"editions": len(editions), "statements": len(self._sentences),
+                           "sources": len(self._sources), "findings": len(self._findings),
+                           "notes": sum(len(notes) for notes in self._notes.values()),
+                           "questions": sum(len(row["questions"]) for row in self._commentary.values()),
+                           "events": len(self._events),
+                           "claims": len(self._argument["nodes"]), "comparisons": len(self._comparisons)}}
+
+    def mentions(self, text: str) -> list[dict]:
+        """Find the first place a note names each source: whole words, longest names first, no overlaps."""
+        taken: list[tuple[int, int]] = []
+        found: dict[str, tuple[int, int]] = {}
+        for name, key in self._names:
+            if key in found:
+                continue
+            at = text.find(name)
+            while at >= 0:
+                end = at + len(name)
+                whole = (at == 0 or not text[at - 1].isalnum()) and (end == len(text) or not text[end].isalnum())
+                if whole and all(end <= lo or at >= hi for lo, hi in taken):
+                    taken.append((at, end))
+                    found[key] = at, end
+                    break
+                at = text.find(name, at + 1)
+        return [{"start": lo, "end": hi, "source_id": key, "title": self._sources[key]["title"],
+                 "url": self._sources[key]["url"]}
+                for key, (lo, hi) in sorted(found.items(), key=lambda row: row[1])]
+
+    def _note_mentions(self, key: str) -> dict:
+        note = self._sentences[key]["annotation"]
+        return {field: self.mentions(note[field]) for field in ("plain_language", "reader_context")}
+
+    def _named(self, key: str) -> list[str]:
+        """Sources a sentence's note names that its author does not link in the sentence itself."""
+        linked = {ref["target"] for ref in self._sentences[key]["references"] if ref["kind"] == "source"}
+        named = dict.fromkeys(row["source_id"] for rows in self._note_mentions(key).values() for row in rows)
+        return [source for source in named if source not in linked]
+
+    def _block_view(self, key: str) -> dict:
+        block = self._blocks[key]
+        return {"id": key, **block}
+
+    def _marks(self, key: str) -> dict:
+        """Summarize what a sentence opens, so a page can mark it before its detail is requested."""
+        sentence = self._sentences[key]
+        checks = self._checks_by_sentence.get(key, [])
+        return {"block": sentence["anchor"], "start": sentence["start"], "end": sentence["end"],
+                "topic_ids": sentence["topic_ids"],
+                "kind": self._research[key]["kind"] if key in self._research else sentence["annotation"]["kind"],
+                "finding_statuses": list(dict.fromkeys(self._findings[check]["status"] for check in checks)),
+                "findings": len(checks),
+                "notes": len(self._notes.get(key, [])) - len(self._commentary.get(key, {}).get("notes_drop", [])),
+                "questions": len(self._commentary.get(key, {}).get("questions", [])),
+                "events": len(self._events_by_sentence.get(key, {}).get("direct", [])),
+                "links": sum(1 for ref in sentence["references"] if ref["kind"] == "source"),
+                "named": len(self._named(key)),
+                "comparison_ids": self._comparisons_by_sentence.get(key, []),
+                "comparison_stance": min((self._comparisons[peer]["stance"] for peer in self._comparisons_by_sentence.get(key, [])),
+                                         key=COMPARISON_STANCES.index, default=None),
+                "claim_ids": self._claims_by_sentence.get(key, [])}
+
+    def section(self, edition_id: str, section_id: str) -> dict:
+        """Read one section in source order with the exact author segments and note IDs."""
+        section = self._sections[edition_id, section_id]
+        notes = dict.fromkeys(segment["reference"]["target"] for key in section["blocks"]
+                              for segment in self._blocks[key]["segments"]
+                              if segment.get("reference", {}).get("kind") == "footnote")
+        blocks = [*section["blocks"], *notes]
+        return {"edition_id": edition_id, "id": section_id, "title": section["title"],
+                "title_by": section["title_by"], "source_url": section["source_url"],
+                "blocks": [self._block_view(key) for key in section["blocks"]],
+                "footnotes": {key: self._block_view(key) for key in notes},
+                "sentences": {sid: self._marks(sid) for key in blocks
+                              for sid in self._blocks[key]["sentence_ids"]}}
+
+    def source(self, key: str) -> dict:
+        """Return a shared source and the passages or findings where it is used."""
+        return {"id": key, **self._sources[key],
+                "citations": self._citations_by_source.get(key, []),
+                "finding_ids": self._findings_by_source.get(key, [])}
+
+    def source_catalog(self) -> dict:
+        """List every source once, separating the authors' own links from sources added in review."""
+        essays = {edition["source_id"]: key for key, edition in self._editions.items()}
+        # Notes name their source by address. One page is one source however the address was written.
+        cited: dict[str, list[dict]] = {}
+        for sid in self.sentence_ids:
+            for note in self._notes.get(sid, []):
+                cited.setdefault(_same_page(note["url"]), []).append({**note, "sentence_id": sid})
+            # An answer to a reader's question cites its source the same way.
+            for index, item in enumerate(self._commentary.get(sid, {}).get("questions", [])):
+                if item["source_id"]:
+                    source = self._cited_sources[item["source_id"]]
+                    cited.setdefault(_same_page(source["url"]), []).append(
+                        {"id": f"{sid}?{index + 1}", "heading": item["q"], "sentence_id": sid, "url": source["url"],
+                         "source_title": source["title"], "source_id": item["source_id"]})
+        rows = []
+        for key, source in self._sources.items():
+            citations = self._citations_by_source.get(key, [])
+            findings = self._findings_by_source.get(key, [])
+            notes = cited.pop(_same_page(source["url"]), [])
+            linked_by = list(dict.fromkeys(
+                self._blocks[self._sentences[row["sentence_id"]]["anchor"]]["edition"] for row in citations))
+            used = list(dict.fromkeys(
+                [row["sentence_id"] for row in citations]
+                + [sid for finding in findings for sid in self._findings[finding]["sentence_ids"]]))
+            rows.append({"id": key, **{k: v for k, v in source.items() if k not in ("cited_in_essay", "aliases")},
+                         "essay_of": essays.get(key), "linked_by": linked_by, "citations": citations,
+                         "finding_ids": findings, "sentence_ids": used,
+                         "mentioned_in": self._mentions_by_source.get(key, []),
+                         "notes": [{"id": note["id"], "heading": note["heading"], "sentence_id": note["sentence_id"]}
+                                   for note in notes]})
+        # What is left was found in research on single sentences and is in no other list.
+        others = []
+        for page, notes in cited.items():
+            title = next((note["source_title"] for note in notes if note.get("source_title")), "")
+            known_as = self._cited_sources.get(notes[0].get("source_id", ""), {})
+            others.append({"url": notes[0]["url"], "title": title,
+                           **{field: known_as.get(field, "") for field in ("publisher", "date", "kind", "party")},
+                           "sentence_ids": list(dict.fromkeys(note["sentence_id"] for note in notes)),
+                           "notes": [{"id": note["id"], "heading": note["heading"], "sentence_id": note["sentence_id"]}
+                                     for note in notes]})
+        others.sort(key=lambda row: (_site(row["url"]), row["title"].casefold(), row["url"]))
+        return {"sources": rows, "cited_in_notes": others}
+
+    def source_bytes(self, edition_id: str) -> bytes:
+        """Return the captured original bytes for an edition."""
+        return self._snapshots[edition_id]
+
+    def _finding(self, key: str) -> dict:
+        finding = self._findings[key]
+        return {"id": key, **{k: v for k, v in finding.items() if k != "packet"},
+                "mentions": self.mentions(finding["text"]), "sources": [
+            {"id": ref["source_id"], "locator": ref["locator"],
+             **{field: self._sources[ref["source_id"]][field] for field in ("title", "url", "kind")}}
+            for ref in finding["sources"]
+        ]}
+
+    def _literal_ref(self, ref: dict) -> dict:
+        if ref["kind"] == "source":
+            return {**ref, "source": {"id": ref["target"], **self._sources[ref["target"]]}}
+        footnote = self._block_view(ref["target"])
+        source_ids = [s["reference"]["target"] for s in footnote["segments"]
+                      if s.get("reference", {}).get("kind") == "source"]
+        note_links = [{"id": key, **self._sources[key]} for key in dict.fromkeys(source_ids)]
+        return {**ref, "footnote": footnote, "sources": note_links}
+
+    def neighborhood(self, statement_id: str, *, hops: int = 1, limit: int = 12) -> dict:
+        """Traverse both directions of the argument, keeping bounded original edge types."""
+        if statement_id not in self._sentences:
+            raise KeyError(statement_id)
+        if not 0 <= hops <= 3 or not 1 <= limit <= 40:
+            raise ValueError("graph bounds are 0–3 hops and 1–40 nodes")
+        sentence = self._sentences[statement_id]
+        anchor = sentence["anchor"]
+        edition = self._blocks[anchor]["edition"]
+        roots = self._claims_by_sentence.get(statement_id, [])
+        root_basis = "literal_sentence"
+        if not roots:
+            roots = self._claims_by_block.get(anchor, [])
+            root_basis = "same_passage"
+        if not roots:
+            roots = list(dict.fromkeys(
+                claim for topic in sentence["topic_ids"]
+                for claim in self._claims_by_topic.get((edition, topic), [])[:2]
+            ))
+            root_basis = "edition_topic"
+        distances = dict.fromkeys(roots[:limit], 0)
+        queue = list(distances)
+        truncated = len(roots) > limit
+        for node in queue:
+            if distances[node] == hops:
+                continue
+            for edge in self._edges_by_claim[node]:
+                other = edge["to"] if edge["from"] == node else edge["from"]
+                if other in distances:
+                    continue
+                if len(distances) == limit:
+                    truncated = True
+                    continue
+                distances[other] = distances[node] + 1
+                queue.append(other)
+        nodes = self._argument["nodes"]
+        return {"roots": roots[:limit], "root_basis": root_basis if roots else "no_claim_context",
+                # The published case for and against each claim is in the whole graph, not repeated per sentence.
+                "nodes": [{"id": key, "distance": distance,
+                           **{field: value for field, value in nodes[key].items() if not field.startswith("case_")},
+                           "cases": sum(len(nodes[key].get(side, [])) for side in ("case_for", "case_against"))}
+                          for key, distance in distances.items()],
+                "edges": [edge for edge in self._argument["edges"]
+                          if edge["from"] in distances and edge["to"] in distances],
+                "hops": hops, "limit": limit, "truncated": truncated}
+
+    def statement(self, key: str) -> dict:
+        """Resolve one sentence into original wording, explanation, checks and its local graph."""
+        sentence = self._sentences[key]
+        anchor = sentence["anchor"]
+        block = self._blocks[anchor]
+        edition_id = block["edition"]
+        ids = self._edition_sentences[edition_id]
+        pos = self._reading_position[key]
+        peers = self._comparisons_by_sentence.get(key, [])
+        annotation = {k: sentence["annotation"][k] for k in ("plain_language", "reader_context", "kind")}
+        annotation["mentions"] = self._note_mentions(key)
+        return {"id": key, "edition_id": edition_id, "section_id": block["section"], **sentence,
+                "annotation": annotation,
+                "source_check": {"kind": "literal_snapshot_match",
+                                 "source_id": self._editions[edition_id]["source_id"],
+                                 "snapshot_sha256": self._editions[edition_id]["snapshot"]["sha256"],
+                                 "source_url": block.get("source_url")
+                                 or self._sources[self._editions[edition_id]["source_id"]]["url"]},
+                "references": [self._literal_ref(ref) for ref in sentence["references"]],
+                "checks": [self._finding(check) for check in self._checks_by_sentence.get(key, [])],
+                "notes": self._ordered_notes(key),
+                "reading": self._reading(key),
+                "reference": self._reference_by_sentence.get(key, {field: [] for field in REFERENCE}),
+                "events": self._events_by_sentence.get(key, {"direct": [], "context": []}),
+                "terms": [{"id": term, **self._glossary[term]} for term in sentence["term_ids"]],
+                "argument": self.neighborhood(key),
+                "comparisons": [self._comparison(peer) for peer in peers],
+                "previous": ids[pos - 1] if pos else None,
+                "next": ids[pos + 1] if pos + 1 < len(ids) else None}
+
+    def _reading(self, key: str) -> dict | None:
+        """What kind of statement the sentence is, an explanation of it, and what is left open."""
+        row = self._research.get(key)
+        if row is None:
+            return None
+        lead = self._commentary.get(key)
+        if lead is None:
+            return {field: row[field] for field in ("kind", "explains", "open", "searched", "other_essay")}
+        questions = []
+        for item in lead["questions"]:
+            source = self._cited_sources.get(item["source_id"])
+            questions.append({"q": item["q"], "a": item["a"], "for": item["for"], "locator": item["locator"],
+                              "source": None if source is None else {"id": item["source_id"], **{
+                                  field: source[field] for field in ("url", "title", "publisher", "date", "party")}}})
+        links = [{**link, "edition_id": self._blocks[self._sentences[link["sentence_id"]]["anchor"]]["edition"]} for link in lead["connects"]]
+        return {**{field: row[field] for field in ("kind", "open", "searched", "other_essay")},
+                "commentary": lead["commentary"], "questions": questions, "connects": links, "caveat": lead["caveat"]}
+
+    def _comparison(self, key: str) -> dict:
+        row = self._comparisons[key]
+        outside = [{**item, **{field: self._events_by_id[item["event_id"]][field] for field in ("start", "title")},
+                    "url": self._events_by_id[item["event_id"]]["sources"][0]["url"]} for item in row.get("elsewhere", [])]
+        return {"id": key, **row, "elsewhere": outside}
+
+    def comparison(self) -> dict:
+        """Read curated editorial cross-edition links with reciprocal sentence anchors."""
+        return {"editions": list(self._editions), "rows": [self._comparison(key) for key in self._comparisons]}
+
+    def full_graph(self) -> dict:
+        """Return the shared argument graph with distinct comparison relations."""
+        return {**self._argument, "comparisons": self.comparison()["rows"]}
+
+    def synthesis(self) -> dict:
+        """Return the reader-facing essay summaries, comparisons and evidence."""
+        overview = {key: value for key, value in self._synthesis.items() if key != "related_material"}
+        return {**overview, "findings": {key: self._finding(key) for key in self._findings}}
+
+    def research(self) -> dict:
+        """Return the review summaries and provenance for internal editorial use."""
+        return {**self.synthesis(), "related_material": self._synthesis["related_material"], "packet_reviews": [
+            {"id": key, **value} for key, value in self._packets.items()
+        ]}
+
+    def packet(self, key: str) -> dict:
+        """Read one return disposition and its scoped findings."""
+        review = self._packets[key]
+        receipt = next(item for item in self._intake["packets"] if item["packet"] == key)
+        return {"id": key, **review, "findings": [self._finding(f) for f in review["finding_ids"]],
+                "intake": receipt}
+
+    def glossary(self) -> dict:
+        """Return shared definitions and terminology IDs."""
+        return self._glossary
+
+    def _prepare_search(self) -> None:
+        self._reading_position = {sid: i for ids in self._edition_sentences.values() for i, sid in enumerate(ids)}
+        for key in self.sentence_ids:
+            for source in self._named(key):
+                self._mentions_by_source[source].append(key)
+        self._search_rows = []
+        self._search_tokens = []
+        for key in self.sentence_ids:
+            row = self._sentences[key]
+            note = row["annotation"]
+            edition_id = self._blocks[row["anchor"]]["edition"]
+            terms = [self._glossary[term]["label"] for term in row["term_ids"]]
+            lead = self._commentary.get(key, {})
+            asked = [{"q": item["q"], "for": item["for"]} for item in lead.get("questions", [])]
+            record = {"id": key, "edition_id": edition_id, "text": row["original_text"],
+                      "plain_language": note["plain_language"], "commentary": lead.get("commentary", ""), "questions": asked,
+                      "topic_ids": row["topic_ids"], "terms": terms}
+            self._search_rows.append(record)
+            explains = self._research.get(key, {}).get("explains", "")
+            answers = [item["a"] for item in lead.get("questions", [])]
+            self._search_tokens.append(set(_words(" ".join([record["text"], record["plain_language"], note["reader_context"], explains,
+                                                            record["commentary"], *(item["q"] for item in asked), *answers, *terms]))))
+
+    def search_index(self) -> list[dict]:
+        """Return the on-demand search payload using stable statement IDs."""
+        return self._search_rows
+
+    def search(self, query: str, *, edition_id: str | None = None, limit: int = 12) -> list[dict]:
+        """Rank exact article phrases before matches in explanatory notes."""
+        if not 1 <= limit <= 40:
+            raise ValueError("search limit must be 1–40")
+        if edition_id is not None and edition_id not in self._editions:
+            raise KeyError(edition_id)
+        tokens = set(_words(query))
+        if not tokens:
+            return []
+        normalized = " ".join(_words(query))
+        ranked = []
+        for i, (row, vocabulary) in enumerate(zip(self._search_rows, self._search_tokens, strict=True)):
+            if edition_id is not None and row["edition_id"] != edition_id or not tokens <= vocabulary:
+                continue
+            author = " ".join(_words(row["text"]))
+            note = " ".join(_words(" ".join([row["plain_language"], row["commentary"], *(item["q"] for item in row["questions"])])))
+            score = 2 if normalized in author else int(normalized in note)
+            ranked.append((-score, i, row))
+        return [row for _, _, row in sorted(ranked)[:limit]]

@@ -1,0 +1,234 @@
+// One essay beside its notes. Three things decide what the pane holds, in this order: a sentence
+// the reader selected (Manual), the sentence under the pointer (a preview), and the sentence on
+// the reading line as the essay scrolls (Auto select). The address holds only a selection, so a
+// link always opens on the sentence it names.
+
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { prefetch, useCorpus } from "../corpus";
+import { navigate, PANES, type PaneView, type Route } from "../router";
+import { reducedMotion } from "../theme";
+import { Contents } from "./Contents";
+import { Essay, sentenceAt, type Pick } from "./Essay";
+import { Pane, type PaneState } from "./Pane";
+import { place, setPeer } from "./place";
+import "./read.css";
+
+const EssaySources = lazy(() => import("../sources/EssaySources").then((m) => ({ default: m.EssaySources })));
+
+type ReadRoute = Extract<Route, { view: "read" }>;
+
+const editable = (target: EventTarget | null) => target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+const POINT_DWELL = 160;
+
+export function ReadPage({ route }: { route: ReadRoute }) {
+  const corpus = useCorpus();
+  const edition = corpus.editions[route.edition];
+  const other = corpus.other(route.edition);
+  const column = useRef<HTMLDivElement>(null);
+  const pin = route.sentence && edition.marks.has(route.sentence) ? route.sentence : null;
+  const [follow, setFollow] = useState<string | null>(null);
+  const [point, setPoint] = useState<string | null>(null);
+  const [focus, setFocus] = useState<string | null>(null);
+  const [spot, setSpot] = useState<string | null>(null);
+  const [contents, setContents] = useState(false);
+  const subject = pin ?? point ?? follow;
+  const state: PaneState = pin ? "selected" : point ? "preview" : "following";
+
+  const span = useCallback((sentence: string) => column.current?.querySelector<HTMLElement>(`.s[data-s="${CSS.escape(sentence)}"]`) ?? null, []);
+  const readingLine = () => {
+    const top = document.querySelector<HTMLElement>(".topbar")?.offsetHeight ?? 56;
+    return top + (window.innerHeight - top) * 0.3;
+  };
+
+  // Arriving in an essay: at the selected sentence, else where this essay was last read, else its top.
+  useLayoutEffect(() => {
+    place.edition = route.edition;
+    const target = pin ?? place.last[route.edition];
+    const el = target ? span(target) : null;
+    if (el) window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - readingLine() + 8) });
+    else window.scrollTo({ top: 0 });
+    setPoint(null);
+    setFollow(sentenceAt(column.current!, readingLine()));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [route.edition]);
+
+  // Auto select: the sentence on the reading line.
+  useEffect(() => {
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const root = column.current;
+      if (!root) return;
+      const next = window.scrollY < 24 ? edition.order[0] : sentenceAt(root, readingLine());
+      setFollow((was) => (was === next ? was : next));
+    };
+    const onScroll = () => {
+      // Scrolling ends a preview: the pane goes back to the reading line.
+      window.clearTimeout(dwell.current);
+      setPoint(null);
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [edition]);
+
+  // The three states are written onto the sentence spans directly; the essay itself never re-renders.
+  const lit = useRef<Record<string, HTMLElement[]>>({});
+  const light = useCallback((attr: string, sentence: string | null) => {
+    for (const el of lit.current[attr] ?? []) el.removeAttribute(attr);
+    const root = column.current;
+    lit.current[attr] = sentence && root ? [...root.querySelectorAll<HTMLElement>(`[data-s="${CSS.escape(sentence)}"], [data-band="${CSS.escape(sentence)}"], [data-sign="${CSS.escape(sentence)}"]`)] : [];
+    for (const el of lit.current[attr]) el.setAttribute(attr, "");
+  }, []);
+  useEffect(() => light("data-pin", pin), [light, pin, edition]);
+  useEffect(() => light("data-follow", pin ? null : follow), [light, follow, pin, edition]);
+  useEffect(() => light("data-point", pin ? null : point), [light, point, pin, edition]);
+
+  // A selection made off screen (a step, a search result, a link) is brought to the reading line.
+  useEffect(() => {
+    const el = pin ? span(pin) : null;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const top = (document.querySelector<HTMLElement>(".topbar")?.offsetHeight ?? 56) + 24;
+    if (rect.top < top || rect.bottom > window.innerHeight - 40) {
+      window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - readingLine()), behavior: reducedMotion() ? "auto" : "smooth" });
+    }
+  }, [pin, span]);
+
+  // Where the essay switch lands, and where this essay reopens.
+  useEffect(() => {
+    if (!subject) return;
+    place.last[route.edition] = subject;
+    const row = edition.marks.get(subject);
+    const comparison = row?.comparison_ids[0];
+    if (!comparison) return setPeer(null);
+    // The comparison rows are in each statement; the first peer is enough for the switch, and the
+    // sections already name the comparison, so read it from the other essay's marks.
+    const peer = corpus.editions[other].order.find((id) => corpus.editions[other].marks.get(id)!.comparison_ids.includes(comparison));
+    setPeer(peer ?? null);
+  }, [subject, route.edition, edition, corpus, other]);
+  useEffect(() => () => setPeer(null), []);
+
+  // The notes of the sentences either side are fetched ahead, so a step shows at once.
+  useEffect(() => {
+    if (!subject) return;
+    const at = edition.position.get(subject) ?? 0;
+    const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 120));
+    const handle = idle(() => {
+      for (const id of [edition.order[at + 1], edition.order[at - 1], edition.order[at + 2]]) if (id) prefetch(edition.statements.get(id));
+    });
+    return () => (window.cancelIdleCallback ?? window.clearTimeout)(handle as number);
+  }, [subject, edition]);
+
+  const dwell = useRef(0);
+  const select = useCallback(
+    (sentence: string, view: PaneView = route.pane, replace = false) => {
+      navigate({ view: "read", edition: route.edition, sentence, pane: view }, { replace });
+    },
+    [route.edition, route.pane],
+  );
+  const onPick = useCallback(
+    (pick: Pick) => {
+      setFocus(pick.reference ?? null);
+      // The author's link opens under Sources; a footnote mark opens its footnote under the explanation.
+      select(pick.sentence, pick.compare ? "compare" : pick.reference ? (pick.source ? "sources" : "notes") : route.pane);
+    },
+    [select, route.pane],
+  );
+  const onPoint = useCallback((sentence: string | null) => {
+    window.clearTimeout(dwell.current);
+    dwell.current = window.setTimeout(() => setPoint(sentence), sentence ? POINT_DWELL : 80);
+  }, []);
+  useEffect(() => () => window.clearTimeout(dwell.current), []);
+
+  const release = useCallback(() => {
+    setPoint(null);
+    navigate({ view: "read", edition: route.edition, pane: route.pane });
+  }, [route.edition, route.pane]);
+  const step = useCallback(
+    (by: 1 | -1) => {
+      const from = pin ?? follow;
+      const at = from ? (edition.position.get(from) ?? -1) : -1;
+      const next = edition.order[Math.min(edition.order.length - 1, Math.max(0, at + by))];
+      if (next && next !== pin) select(next, route.pane, !!pin);
+    },
+    [pin, follow, edition, select, route.pane],
+  );
+  const setView = useCallback(
+    (view: PaneView) => {
+      // Choosing a view keeps the sentence in hand: a followed sentence becomes the selection.
+      const sentence = pin ?? point ?? follow;
+      navigate({ view: "read", edition: route.edition, sentence: sentence ?? undefined, pane: view }, { replace: !!pin });
+    },
+    [pin, point, follow, route.edition],
+  );
+  const setClaim = useCallback(
+    (claim: string | null) => {
+      const sentence = pin ?? point ?? follow;
+      navigate({ view: "read", edition: route.edition, sentence: sentence ?? undefined, pane: route.pane, claim: claim ?? undefined });
+    },
+    [pin, point, follow, route.edition, route.pane],
+  );
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || editable(event.target) || document.querySelector("dialog[open]")) return;
+      if ((event.target as HTMLElement).closest?.(".lg")) return;
+      const onSentence = !!(event.target as HTMLElement).dataset?.s;
+      if (event.key === "ArrowRight" || event.key === "j" || (onSentence && event.key === "ArrowDown")) step(1);
+      else if (event.key === "ArrowLeft" || event.key === "k" || (onSentence && event.key === "ArrowUp")) step(-1);
+      else if (event.key === "Escape") {
+        if (route.claim) setClaim(null);
+        else if (pin) release();
+        else return;
+      } else if (event.key === "c") {
+        const sentence = pin ?? follow;
+        if (sentence && edition.marks.get(sentence)!.comparison_ids.length) setView(route.pane === "compare" ? "notes" : "compare");
+        else return;
+      } else if (event.key >= "1" && event.key <= "5") {
+        setView(PANES[Number(event.key) - 1]);
+      } else if (event.key === "e") {
+        navigate({ view: "read", edition: other, sentence: place.peer ?? undefined, pane: place.peer ? route.pane : "notes" });
+      } else return;
+      event.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [step, release, setView, setClaim, pin, follow, edition, other, route.pane, route.claim]);
+
+  return (
+    <div className="read" data-contents={contents ? "open" : undefined}>
+      {spot && <style>{`.essay .s:not([data-topics~="${spot}"]) { color: var(--ink-3); background: none; } .essay .rail i:not([data-tone="${spot}"]), .ribbon i:not([data-tone="${spot}"]) { opacity: 0.22; }`}</style>}
+      <Contents edition={edition} subject={subject} spot={spot} onSpot={setSpot} onSentence={(id) => select(id)} open={contents} onClose={() => setContents(false)} />
+      <div className="read__column" ref={column}>
+        <button type="button" className="control read__contents" onClick={() => setContents(true)}>
+          Contents and topics
+        </button>
+        <Essay edition={edition} otherName={corpus.short(other)} onPick={onPick} onPoint={onPoint} />
+        <Suspense fallback={null}>
+          <EssaySources edition={route.edition} />
+        </Suspense>
+      </div>
+      <Pane
+        edition={edition}
+        sentence={subject}
+        state={state}
+        view={route.pane}
+        claim={route.claim ?? null}
+        focus={focus}
+        ask={route.ask ?? null}
+        onAuto={release}
+        onManual={() => subject && select(subject)}
+        onStep={step}
+        onView={setView}
+        onSentence={(id, view) => select(id, view ?? route.pane)}
+        onClaim={setClaim}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,437 @@
+/* Dated events, in the pane's Timeline tab and on the Timeline page. A row is a date, a title and
+   a kind; it opens to its text, caveat and sources. Site words are sans; nothing here is amber
+   except the open row's edge, and hue is used only for topic dots. */
+
+.ev {
+  border-top: 1px solid var(--rule);
+}
+
+.ev__line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 var(--space-4);
+}
+
+.ev__head {
+  display: grid;
+  grid-template-columns: 4.1rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  width: 100%;
+  padding: 0.42rem 0.1rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ev__date {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.25;
+}
+
+.ev__head:hover .ev__title {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.ev[data-open] .ev__title {
+  font-weight: 600;
+}
+
+.ev__kind {
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+.ev[data-planned] .ev__kind {
+  padding: 0 0.45em;
+  border: 1px dashed var(--rule-control);
+  border-radius: 999px;
+  color: var(--ink-2);
+}
+
+.ev__body {
+  padding: 0 0.1rem 0.75rem calc(4.1rem + var(--space-3) + 0.1rem);
+}
+
+.ev__text {
+  text-wrap: pretty;
+}
+
+.ev__limit {
+  margin-top: 0.35rem;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.ev__limit strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ev__when,
+.ev__more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.8rem;
+  margin-top: 0.4rem;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+.ev__sources {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+.ev__sources li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.8rem;
+}
+
+.ev__sources a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The pane's tab: a year at the left, then a line down the rows with a dot at each event. */
+.stl__year {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0 var(--space-3);
+}
+
+.stl__y {
+  padding-top: 0.5rem;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-align: right;
+}
+
+.stl__rows {
+  position: relative;
+  padding: 0 0 0.35rem var(--space-4);
+  border-left: 1px solid var(--rule-strong);
+}
+
+.stl .ev {
+  position: relative;
+  border-top: 0;
+}
+
+.stl .ev + .ev,
+.stl .ev + .stl__essay,
+.stl .stl__essay + .ev {
+  border-top: 1px solid var(--rule);
+}
+
+/* The dot on the line: filled for something that happened, hollow for something planned. */
+.stl .ev::before,
+.stl__essay::before {
+  content: "";
+  position: absolute;
+  top: 0.95rem;
+  left: calc(-1 * var(--space-4) - 4px);
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 50%;
+  background: var(--ink-2);
+}
+
+.stl .ev[data-planned]::before {
+  background: var(--surface);
+}
+
+.stl .ev__head {
+  grid-template-columns: 3.3rem minmax(0, 1fr) auto;
+  padding: 0.5rem 0.1rem;
+}
+
+.stl .ev__body {
+  padding: 0 0.1rem 0.9rem;
+}
+
+/* The essay's own publication, in its place among the events. */
+.stl__essay {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.3rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  padding: 0.5rem 0.1rem;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.stl__essay::before {
+  top: 0.85rem;
+  left: calc(-1 * var(--space-4) - 6px);
+  width: 11px;
+  height: 11px;
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.stl__when {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+/* The same marker on the Timeline page. */
+.stl__essay--page {
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+  padding: 0.55rem 0.1rem;
+  border-top: 1px solid var(--ink-3);
+  border-bottom: 1px solid var(--ink-3);
+  margin-bottom: -1px;
+}
+
+.stl__essay--page::before {
+  content: none;
+}
+
+.stl__essay--page .num {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+/* The page. */
+.tlp__scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  max-width: var(--measure);
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border-left: 3px solid var(--lit-line);
+  background: var(--pin-wash);
+  font-size: var(--fs-ui);
+}
+
+.tlp__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.tlp__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+}
+
+.tlp__filter input {
+  width: 14rem;
+  min-height: 2rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--rule-control);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.tlp__empty {
+  padding: var(--space-5) 0;
+  color: var(--ink-2);
+}
+
+.tlp__years {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding: var(--space-3) 0 var(--space-2);
+  border-bottom: 1px solid var(--ink-3);
+  background: var(--ground);
+  overflow-x: auto;
+}
+
+.tlp__yr {
+  flex: 1 1 0;
+  display: grid;
+  gap: 3px;
+  min-width: 5.5rem;
+}
+
+.tlp__months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: 2px;
+  height: 40px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.tlp__bar {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 2px 2px 0 0;
+  background: var(--ink-3);
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.tlp__bar:hover,
+.tlp__bar:focus-visible {
+  background: var(--ink);
+}
+
+.tlp__bar--none {
+  height: 0;
+  cursor: default;
+}
+
+.tlp__yrname {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tlp__yrname:hover .num:first-child {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.tlp__month {
+  margin: 0;
+  padding: var(--space-3) 0.1rem 0.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  scroll-margin-top: calc(var(--topbar-h) + 5.5rem);
+}
+
+.tlp__year {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 0 var(--space-4);
+  margin-top: var(--space-5);
+  scroll-margin-top: calc(var(--topbar-h) + 5.5rem);
+}
+
+.tlp__y {
+  position: sticky;
+  top: calc(var(--topbar-h) + 5.6rem);
+  align-self: start;
+  padding-top: 0.3rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl, 1.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tlp__y .count {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+}
+
+.tlp__rows {
+  border-bottom: 1px solid var(--rule);
+}
+
+.tlp .ev {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 2.3rem;
+  scroll-margin-top: calc(var(--topbar-h) + 6rem);
+}
+
+.tlp .ev[data-open] {
+  border-left: 3px solid var(--lit-line);
+  background: var(--pin-wash);
+}
+
+.tlp .ev[data-open] .ev__head {
+  padding-left: calc(0.1rem + var(--space-2));
+}
+
+.tlp .ev__head {
+  grid-template-columns: 5.2rem minmax(0, 1fr) 6.5rem;
+  font-size: 1rem;
+}
+
+.tlp .ev__body {
+  max-width: calc(var(--measure) + 5.2rem);
+  padding-left: calc(5.2rem + var(--space-3) + 0.1rem + var(--space-2));
+  font-family: var(--font-sans);
+}
+
+.ev__places {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--space-2);
+  width: 15rem;
+  padding-right: var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 60em) {
+  .tlp__year {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tlp__y {
+    position: static;
+  }
+
+  .ev__places {
+    display: none;
+  }
+}
+
+/* Places in OpenAI's essay, set apart from Amodei's by a word. */
+.ev__side {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+}
+
+.ev__whose {
+  color: var(--ink-3);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}

@@ -1,0 +1,594 @@
+/* The reasoning map: one quiet row above a canvas that takes the whole width, and a panel that
+   opens over the canvas's right edge for a selection. The page fills the window under the top bar
+   and never scrolls; the canvas moves with its camera and the panel scrolls on its own. */
+
+.map {
+  --map-panel-w: clamp(24rem, 25vw, 26rem);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: calc(100dvh - var(--topbar-h));
+  overflow: hidden;
+}
+
+/* ---- The row above the canvas ------------------------------------------------------------- */
+
+.map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem var(--space-4);
+  border-bottom: 1px solid var(--rule);
+  background: var(--ground);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+}
+
+.map-head__say {
+  margin: 0;
+  color: var(--ink);
+}
+
+.map-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-key__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.map-key .rel-line {
+  width: 22px;
+}
+
+/* Answer is a long dash: four patterns in all, solid, dashed, dotted and long-dashed. */
+.map .wire[data-rel="addresses"] {
+  stroke-dasharray: 16 6;
+}
+
+.map .rel-line[data-rel="addresses"] {
+  background: repeating-linear-gradient(to right, currentColor 0 11px, transparent 11px 15px);
+}
+
+.map-head__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.map-head__btn {
+  min-height: 1.85rem;
+  padding: 0 0.7rem;
+  font-size: var(--fs-ui);
+  white-space: nowrap;
+}
+
+.map-head__btn--icon {
+  min-width: 1.9rem;
+  justify-content: center;
+  padding: 0 0.4rem;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.map-head__zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.map-topics {
+  position: relative;
+}
+
+.map-topics__pop {
+  position: absolute;
+  z-index: 15;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  gap: var(--space-3);
+  width: max-content;
+  max-width: min(30rem, calc(100vw - 2rem));
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-sheet);
+}
+
+.map-topics__family {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.9rem;
+}
+
+.map-topics__name {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+}
+
+.map-topics__topic {
+  align-items: center;
+  padding: 0.1rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  text-align: left;
+  cursor: default;
+}
+
+/* ---- Canvas ------------------------------------------------------------------------------ */
+
+.map-body {
+  position: relative;
+  min-height: 0;
+}
+
+.map-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--ground);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.map-canvas:focus-visible {
+  outline: 2px solid var(--lit);
+  outline-offset: -2px;
+}
+
+.map-canvas.is-panning,
+.map-canvas.is-panning .claim {
+  cursor: grabbing;
+}
+
+.map-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.map-wires {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.map-divider {
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-world .wire,
+.map-world .wire-head {
+  transition: opacity var(--t-state) var(--ease-out);
+}
+
+.map-world .wire-head[data-dimmed] {
+  opacity: 0.3;
+}
+
+.map-tree-head {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.6em;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.map-tree-head__count {
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+/* A card: the topic colour bar and the title, as in the small graph beside the essay. */
+.map-card {
+  justify-content: center;
+  padding: 0.32rem 0.55rem 0.36rem 0.8rem;
+}
+
+.map-world .map-card {
+  position: absolute;
+}
+
+.map-card .claim__title {
+  font-size: 0.9375rem;
+  line-height: 1.22;
+}
+
+.map-card__peer {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  display: inline-flex;
+  color: var(--ink-2);
+}
+
+.map-card[data-dimmed] {
+  opacity: 0.38;
+}
+
+.map-measurer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.map-measurer > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* The claim under the pointer, in one fixed strip: two lines are always kept, so nothing moves. */
+.map-caption {
+  position: absolute;
+  left: 12px;
+  bottom: 8px;
+  max-width: 46rem;
+  min-height: calc(2 * 1.4 * var(--fs-sm));
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  pointer-events: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---- Panel -------------------------------------------------------------------------------- */
+
+.map-panel {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--map-panel-w);
+  max-width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-3) var(--space-5) var(--space-6);
+  border-left: 1px solid var(--rule);
+  background: var(--surface);
+  box-shadow: -8px 0 18px -14px rgb(0 0 0 / 0.35);
+  animation: map-panel-in var(--t-panel) var(--ease-out);
+}
+
+@keyframes map-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+
+.map-panel__top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.map-panel__close {
+  min-height: 1.85rem;
+  padding: 0 0.7rem;
+  font-size: var(--fs-ui);
+}
+
+.map-panel__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  line-height: var(--lh-snug);
+  color: var(--ink);
+}
+
+.map-panel__text {
+  margin: var(--space-3) 0 0;
+  color: var(--ink);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.map-panel__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: var(--space-3) 0 0;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.map-panel__section {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.map-panel__h {
+  margin: 0 0 var(--space-3);
+  color: var(--ink);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+
+.map-panel__quotes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-panel__quote {
+  font-size: 1rem;
+}
+
+.map-panel__note {
+  margin: var(--space-6) 0 0;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+
+.map-link + .map-link {
+  margin-top: var(--space-3);
+}
+
+.map-panel__quotes + .map-link {
+  margin-top: var(--space-3);
+}
+
+.map-link,
+.map-link__line {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-base);
+  line-height: 1.45;
+}
+
+.map-link__claim {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-control);
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.map-link__claim:hover {
+  text-decoration-color: var(--ink);
+}
+
+.map-link__why {
+  margin: 0.15rem 0 0;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* The words on an arrow, over the claim at its far end from the claim in hand. */
+.map-words {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  height: 0;
+  pointer-events: none;
+}
+
+.map-words > span {
+  position: absolute;
+  bottom: 3px;
+  max-width: 130%;
+  padding: 0 0.45em;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ground);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* The link as one sentence, then why, then whether the author makes it. */
+.map-link__reads {
+  margin: 0.15rem 0 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.map-link__basis {
+  margin: 0.15rem 0 0;
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.map-panel__aside {
+  margin: 0 0 0.6rem;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+.map-panel__h4 {
+  margin: 0.8rem 0 0.35rem;
+  color: var(--ink);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+
+.map-voices,
+.map-searched {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-voice {
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--rule-strong);
+}
+
+.map-voice__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5em;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.map-voice__who strong {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.map-voice__says,
+.map-searched li {
+  margin: 0.15rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.map-voice__from {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.7em;
+  margin: 0.2rem 0 0;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.map-voice__from a {
+  color: var(--ink-2);
+}
+
+/* A place where the essays meet, as one row: what the two essays do, and the topic. */
+.map-rows {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+
+.map-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 0.5rem 0.4rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-row:hover,
+.map-row:focus-visible {
+  background: color-mix(in oklab, var(--tone) 10%, transparent);
+}
+
+.map-row__kind {
+  color: var(--ink);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+
+.map-row__topic {
+  align-items: center;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+/* The ten places where the essays meet, as a strip along the foot of the canvas: both trees stay
+   in view above it, and the map is not framed again when it opens. */
+.map-panel--list {
+  top: auto;
+  left: 0;
+  width: auto;
+  max-height: 42%;
+  padding: var(--space-2) var(--space-5) var(--space-3);
+  border-top: 1px solid var(--rule-strong);
+  border-left: 0;
+  box-shadow: 0 -8px 18px -14px rgb(0 0 0 / 0.35);
+}
+
+.map-panel--list .map-panel__top {
+  float: right;
+}
+
+.map-panel--list .map-panel__text {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-ui);
+}
+
+.map-panel--list .map-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0 var(--space-4);
+  margin-top: 0;
+  border-top: 0;
+}
+
+.map-panel--list .map-row {
+  padding: 0.3rem 0.4rem;
+  border-bottom: 0;
+  border-top: 1px solid var(--rule);
+}

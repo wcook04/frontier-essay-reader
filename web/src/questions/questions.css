@@ -1,0 +1,135 @@
+/* The Questions page: every question answered under a sentence, by essay and part. */
+
+.qsp__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.qsp__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+}
+
+.qsp__filter input {
+  width: 14rem;
+  min-height: 2rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--rule-control);
+  border-radius: var(--radius-m, 8px);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.qsp__empty {
+  margin-top: var(--space-6);
+  color: var(--ink-2);
+}
+
+.qsp__essay .page__h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.qsp__by {
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+}
+
+.qsp__essay .count {
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+}
+
+/* A part of the essay: its name on the left, its questions on the right. */
+.qsp__group {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 0 var(--space-5);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.qsp__part {
+  padding-top: 0.45rem;
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.qsp__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qsp__row {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--radius-s, 6px);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.qsp__row:hover {
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+
+.qsp__row:hover .qsp__q {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.qsp__place {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+.qsp__q {
+  font-size: 1rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.qsp__for {
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+@media (max-width: 52em) {
+  .qsp__group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qsp__filter {
+    margin-left: 0;
+  }
+  .qsp__row {
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+  }
+  .qsp__for {
+    display: none;
+  }
+}

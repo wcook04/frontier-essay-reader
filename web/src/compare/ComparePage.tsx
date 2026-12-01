@@ -1,0 +1,204 @@
+// The two essays compared point by point. Each point is one row: what it is about and each
+// author's position in a line. Selecting a row opens how they differ and the authors' own
+// sentences. The points where they differ come first. What a company has said outside its essay
+// is shown apart from the essay's position. The essay summaries and the themes wait behind
+// openers at the foot.
+
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import type { Comparison, EditionId } from "../api";
+import { useComparisons, useCorpus, useSynthesis } from "../corpus";
+import { Words } from "../read/Words";
+import { href, navigate, type Route } from "../router";
+import { numberWord } from "../sources/where";
+import { OutGlyph } from "../read/glyphs";
+import { STANCE, STANCE_ORDER, dayWords, host } from "../words";
+import { StanceMark } from "./StanceMark";
+import "./compare.css";
+
+const SIDES: EditionId[] = ["amodei", "openai"];
+
+const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+export function ComparePage({ route }: { route: Route }) {
+  const corpus = useCorpus();
+  const synthesis = useSynthesis();
+  const rows = useComparisons();
+  const open = route.view === "compare" ? route.row : undefined;
+
+  const groups = useMemo(
+    () => STANCE_ORDER.map((stance) => ({ stance, rows: (rows ?? []).filter((r) => r.stance === stance) })).filter((group) => group.rows.length > 0),
+    [rows],
+  );
+
+  // A linked point is brought into view once, when the page has its rows.
+  useEffect(() => {
+    if (!open || !groups.length) return;
+    const node = document.getElementById(`cmp-${open}`);
+    if (!node) return;
+    const box = node.getBoundingClientRect();
+    if (box.top < 70 || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [groups.length]);
+
+  if (!synthesis || !rows) return <p className="app-state">Loading the comparisons</p>;
+
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const count = (...stances: Comparison["stance"][]) => rows.filter((r) => stances.includes(r.stance)).length;
+  const disagreements = count("disagree");
+  const oneSided = count("amodei_only", "openai_only");
+  const toggle = (id: string) => navigate({ view: "compare", row: open === id ? undefined : id }, { replace: true });
+
+  return (
+    <div className="page cmp">
+      <h1 className="page__title">Where the essays differ and where they agree</h1>
+      <p className="page__lede">
+        {cap(numberWord(rows.length))} points.{" "}
+        {disagreements > 0 ? `They contradict each other on ${numberWord(disagreements)}.` : "On none of them does one essay contradict the other in so many words."}{" "}
+        They differ on {numberWord(count("differently"))}, {numberWord(oneSided)} are proposals only one of them makes, and they agree on{" "}
+        {numberWord(count("agree"))}. Amodei’s essay runs to {corpus.editions.amodei.order.length} sentences and OpenAI’s to{" "}
+        {corpus.editions.openai.order.length}, so a subject that only one essay raises is not a disagreement. Select a point to read each author’s
+        sentences.
+      </p>
+
+      <div className="pts">
+        <div className="pts__head" aria-hidden="true">
+          <span />
+          <span>Amodei</span>
+          <span>OpenAI</span>
+        </div>
+        {groups.map(({ stance, rows: list }) => (
+          <section key={stance} className="pts__group" data-stance={stance} aria-labelledby={`st-${stance}`}>
+            <h2 id={`st-${stance}`} className="pts__stance">
+              <StanceMark stance={stance} /> {STANCE[stance].heading} <span className="count">{list.length}</span>
+            </h2>
+            {list.map((comparison) => (
+              <Point key={comparison.id} comparison={comparison} open={comparison.id === open} onToggle={() => toggle(comparison.id)} />
+            ))}
+          </section>
+        ))}
+      </div>
+
+      <More label="Each essay in five sentences">
+        <div className="cmp__brief">
+          {SIDES.map((edition) => {
+            const info = corpus.editions[edition].info;
+            return (
+              <article key={edition} className="brief">
+                <h3 className="brief__title">
+                  <a href={href({ view: "read", edition, pane: "notes" })}>{info.title}</a>
+                </h3>
+                <p className="brief__by">
+                  {info.authors.join(", ").replace(/, ([^,]*)$/, " and $1")}, {info.display_date}
+                </p>
+                <ol className="brief__list">
+                  {synthesis.in_brief[edition].map((line) => (
+                    <li key={line.text}>
+                      <a href={href({ view: "read", edition, sentence: line.sentence_ids[0], pane: "notes" })}>{line.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </article>
+            );
+          })}
+        </div>
+      </More>
+
+      <More label="The points by theme">
+        <div className="themes">
+          {synthesis.threads.map((thread) => (
+            <article key={thread.id} className="theme">
+              <h3 className="theme__title">{thread.title}</h3>
+              <p className="theme__text">{thread.text}</p>
+              <ul className="theme__points">
+                {thread.comparison_ids
+                  .filter((id) => byId.has(id))
+                  .map((id) => (
+                    <li key={id}>
+                      <StanceMark stance={byId.get(id)!.stance} /> <a href={href({ view: "compare", row: id })}>{byId.get(id)!.title}</a>
+                    </li>
+                  ))}
+              </ul>
+              {thread.open_question && (
+                <p className="theme__open">
+                  <strong>Left open.</strong> {thread.open_question}
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+      </More>
+
+      <p className="cmp__note">The one-line positions and the comparisons were written for this site with AI assistance. The quotations are the authors’ words.</p>
+    </div>
+  );
+}
+
+/** One point: a row that is always shown, and what opens under it. */
+function Point({ comparison, open, onToggle }: { comparison: Comparison; open: boolean; onToggle(): void }) {
+  const corpus = useCorpus();
+  const tone = (sid: string) => corpus.editions[corpus.editionOf(sid) ?? "amodei"].marks.get(sid)?.topic_ids[0];
+  return (
+    <article id={`cmp-${comparison.id}`} className="pt" data-stance={comparison.stance} data-open={open ? "" : undefined}>
+      <button type="button" className="pt__row" aria-expanded={open} onClick={onToggle}>
+        <span className="pt__title">{comparison.title}</span>
+        {SIDES.map((edition) => (
+          <span key={edition} className="pt__short" data-absent={/doesn’t mention/.test(comparison.short[edition]) ? "" : undefined}>
+            <span className="pt__who">{corpus.short(edition)}</span>
+            {comparison.short[edition]}
+          </span>
+        ))}
+      </button>
+      {open && (
+        <div className="pt__more">
+          <p className="pt__crux">{comparison.crux}</p>
+          {SIDES.map((edition) => (
+              <div key={edition} className="pt__side">
+                <p className="pt__position">{comparison.positions[edition]}</p>
+                {comparison.elsewhere.some((each) => each.edition === edition) && (
+                  <ul className="elsewhere">
+                    {comparison.elsewhere
+                      .filter((each) => each.edition === edition)
+                      .map((each) => (
+                        <li key={each.event_id}>
+                          <span className="elsewhere__lead">Outside the essay</span> {each.text}{" "}
+                          <a className="out" href={each.url} target="_blank" rel="noopener" title={`${each.title}, ${dayWords(each.start)}`}>
+                            {host(each.url)}
+                            <OutGlyph />
+                          </a>
+                        </li>
+                      ))}
+                  </ul>
+                )}
+                <ul className="pt__quotes">
+                  {comparison.sides[edition].map((sid) => (
+                    <li key={sid}>
+                      <a className="quote" data-tone={tone(sid)} href={href({ view: "read", edition, sentence: sid, pane: "compare" })}>
+                        <Words edition={corpus.editions[edition]} sentence={sid} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+        </div>
+      )}
+    </article>
+  );
+}
+
+/** A heading that opens what is under it. Closed, the content is not rendered. */
+function More({ label, children }: { label: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <section className="more" data-open={open ? "" : undefined}>
+      <button type="button" className="more__head" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+          <path d="M4.5 2.5 8 6 4.5 9.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        {label}
+      </button>
+      {open && <div className="more__body">{children}</div>}
+    </section>
+  );
+}

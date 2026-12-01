@@ -1,0 +1,177 @@
+// Every label the interface prints for a stored code, in one place, so a code never reaches the page.
+
+import type { Bears, Party, ReaderKind, Relation, SentenceKind, Stance, Status } from "./api";
+
+/** "reported_action" → "Reported action". */
+export const plain = (code: string): string => {
+  const words = code.replace(/[_-]+/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+};
+
+/**
+ * A finding's status in the words a person would use, with one sentence on what it means. The four
+ * statuses are the backend's (docs/backend.md): documented, attributed, qualified and open.
+ */
+export const STATUS: Record<Status, { label: string; says: string }> = {
+  documented: { label: "On the record", says: "The cited document establishes this." },
+  attributed: { label: "Stated by the source", says: "The cited document shows that a person, company or institution said this." },
+  qualified: { label: "With a caveat", says: "The evidence holds within the limits described here." },
+  open: { label: "Unresolved", says: "The cited documents leave this question open." },
+};
+/** How far a note's source goes, in a few plain words, with one sentence on what that means. */
+export const NOTE_STATUS: Record<"on_record" | "stated" | "caveat" | "open" | "background", { label: string; says: string }> = {
+  on_record: { label: "On the record", says: "A public record, law, filing or publication documents this." },
+  stated: { label: "Their own account", says: "The source is the person or organisation concerned, describing itself or its plans." },
+  caveat: { label: "With a caveat", says: "The source supports this within the limits the note describes." },
+  open: { label: "Unresolved", says: "The sources leave this question open." },
+  background: { label: "Background", says: "Context for the sentence. It neither supports nor challenges it." },
+};
+
+export const STATUS_ORDER: Status[] = ["documented", "attributed", "qualified", "open"];
+
+export const STANCE_ORDER: Stance[] = ["disagree", "differently", "amodei_only", "openai_only", "agree"];
+
+/** How the essays stand on a point: the words beside a point, and the heading for a group of them. */
+export const STANCE: Record<Stance, { label: string; heading: string }> = {
+  disagree: { label: "They disagree", heading: "They disagree" },
+  differently: { label: "They differ", heading: "They differ" },
+  amodei_only: { label: "Only Amodei proposes this", heading: "Only Amodei proposes" },
+  openai_only: { label: "Only OpenAI proposes this", heading: "Only OpenAI proposes" },
+  agree: { label: "They agree", heading: "They agree" },
+};
+
+/** What a sentence is doing, in a word or two, with one line on how to read a sentence of that kind. */
+export const SENTENCE_KIND: Record<SentenceKind, { label: string; says: string }> = {
+  fact: { label: "Statement of fact", says: "A claim about the world that records can be checked against." },
+  own_report: { label: "The author’s own account", says: "The author reports what their own company did or plans. Other records may or may not confirm it." },
+  forecast: { label: "Forecast", says: "A prediction. Evidence can make it more or less likely and cannot yet settle it." },
+  proposal: { label: "Proposal", says: "Something the author wants done. The notes cover how it would work and what others say about it." },
+  argument: { label: "Argument", says: "A step of reasoning. The notes cover what it rests on and where it is contested." },
+  value: { label: "Statement of values", says: "What the author thinks matters. Evidence does not prove or disprove it." },
+  definition: { label: "Definition", says: "The author says what a word or phrase means here." },
+  transition: { label: "Linking sentence", says: "It moves the essay from one point to the next and makes no claim of its own." },
+};
+
+/** How a note bears on its sentence. The order is the order the groups are listed in, and is not a ranking. */
+export const BEARS_ORDER: Bears[] = ["supports", "complicates", "against", "background"];
+export const BEARS: Record<Bears, { label: string; says: string }> = {
+  supports: { label: "Supports", says: "A source that backs the sentence, within the limits the note gives." },
+  complicates: { label: "Complicates", says: "A source that adds a condition, a limit or a missing step." },
+  against: { label: "Cuts against", says: "A source that points the other way." },
+  background: { label: "Background", says: "What a reader needs to know to follow the sentence. It takes no side." },
+};
+
+/** The kind of reader a question under a sentence is for. A question for any reader has no tag. */
+export const READER: Record<Exclude<ReaderKind, "">, string> = {
+  economics: "Economics",
+  law: "Law",
+  technical: "Technical",
+  security: "Security",
+  history: "History",
+  policy: "Policy",
+  international: "International",
+  business: "Business",
+};
+
+/** Whose document a note cites, as the reader should weigh it. */
+export const PARTY: Record<Party, string> = {
+  author: "The author’s own writing",
+  company: "A company’s own account",
+  government: "Government record",
+  independent: "Independent body",
+  academic: "Research paper",
+  press: "Press report",
+};
+/**
+ * A relation between two claims in words. `name` is the line's name in a key. `incoming` and
+ * `outgoing` finish the sentence "This claim ..." before another claim's title: `incoming` for a
+ * claim that bears on this one, `outgoing` for a claim this one bears on. `above` and `below` are
+ * the headings over those two groups in the small graph.
+ */
+export const RELATION: Record<Relation, { name: string; incoming: string; outgoing: string; above: string; below: string }> = {
+  supports: { name: "Supports", incoming: "Is supported by", outgoing: "Supports", above: "Supports", below: "Supported by" },
+  motivates: { name: "Motivates", incoming: "Is motivated by", outgoing: "Motivates", above: "Motivates", below: "Motivated by" },
+  qualifies: { name: "Caveat", incoming: "Has a caveat in", outgoing: "Is a caveat on", above: "A caveat on", below: "Caveats" },
+  illustrates: { name: "Example", incoming: "Has an example in", outgoing: "Is an example of", above: "An example of", below: "Examples" },
+  addresses: { name: "Answer", incoming: "Is answered by", outgoing: "Answers", above: "Answers", below: "Answered by" },
+  complements: { name: "Goes with", incoming: "Goes with", outgoing: "Goes with", above: "Goes with", below: "Goes with" },
+};
+export const RELATION_ORDER: Relation[] = ["supports", "motivates", "qualifies", "illustrates", "addresses", "complements"];
+
+/** How the claim in the middle of the small graph was chosen for the sentence in hand. */
+export const BASIS: Record<string, string> = {
+  literal_sentence: "This sentence makes the claim in the amber frame.",
+  same_passage: "This paragraph makes the claim in the amber frame.",
+  edition_topic: "A claim the essay makes elsewhere on this topic.",
+  no_claim_context: "",
+};
+
+/** Source kinds in five groups, for the source list. */
+export const SOURCE_GROUPS: { id: string; name: string; kinds: string[] }[] = [
+  { id: "essays", name: "The essays and their authors", kinds: ["author_essay", "author_statement"] },
+  { id: "law", name: "Law and legal records", kinds: ["legal_record", "legislation", "annotated_legislation", "regulator_document"] },
+  { id: "government", name: "Government publications", kinds: ["government_publication", "government_statement", "agency_site"] },
+  {
+    id: "company",
+    name: "Company publications and filings",
+    kinds: ["company_publication", "company_statement", "company_report", "company_policy", "company_analysis", "company_document_index", "filed_issuer_statement", "voluntary_accord"],
+  },
+  {
+    id: "independent",
+    name: "Independent research and commentary",
+    kinds: ["independent_evaluation", "independent_analysis", "evaluator_site", "research_publication", "research_paper", "scientific_assessment", "reference", "critic_statement"],
+  },
+];
+
+export const sourceGroup = (kind: string) => SOURCE_GROUPS.find((group) => group.kinds.includes(kind)) ?? SOURCE_GROUPS[SOURCE_GROUPS.length - 1];
+
+/** How a source was read when the original could not be: the link beside it is the copy consulted. */
+export const COPY: Record<string, string> = {
+  official_copy: "Read from an official copy",
+  mirror: "Read from a mirror",
+  indirect: "Read through another report",
+};
+
+export const host = (url: string): string => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+};
+
+export const EVENT_KIND: Record<string, string> = {
+  law: "Law",
+  policy: "Policy",
+  publication: "Publication",
+  statement: "Statement",
+  test: "Test",
+  release: "Release",
+  agreement: "Agreement",
+  action: "Action",
+};
+
+export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** A year, a month or a day in words: "2023", "September 2023", "19 September 2023". */
+export function dayWords(iso: string): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  if (!month) return String(year);
+  return day ? `${day} ${MONTHS[month - 1]} ${year}` : `${MONTHS[month - 1]} ${year}`;
+}
+
+/** The same, short: "19 Sep", "Sep", or the year when that is all there is. */
+export function dayShort(iso: string, withYear: boolean): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  if (!month) return String(year);
+  const words = `${day ? `${day} ` : ""}${MONTHS[month - 1].slice(0, 3)}`;
+  return withYear ? `${words} ${year}` : words;
+}
+
+/** Orders a year before its months and a month before its days. */
+export const dayKey = (iso: string): string => iso + "-00-00".slice(iso.length - 4);
+
+/** A year, month or day as the notes and the source list print it. */
+export function dateWords(iso: string): string {
+  return dayWords(iso);
+}

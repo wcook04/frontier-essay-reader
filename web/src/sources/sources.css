@@ -1,0 +1,516 @@
+/* The Sources page and the source list at an essay's end. A source the essay's author linked and
+   a source this reader added never look alike: the added ones carry a dashed tag on a sunk ground,
+   and at the essay's end they sit on a separate sunk panel. */
+
+.srcp {
+  max-width: 84rem;
+}
+
+@media (min-width: 110em) {
+  .srcp {
+    max-width: 112rem;
+  }
+}
+
+.srcp__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.srcp__tools .seg {
+  flex-wrap: wrap;
+}
+
+.srcp__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-ui);
+  color: var(--ink-2);
+}
+
+.srcp__filter input {
+  width: 14rem;
+  min-height: 2rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--rule-control);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.srcp__list {
+  margin-top: var(--space-5);
+}
+
+.srcp__empty {
+  padding: var(--space-5) 0;
+  color: var(--ink-2);
+}
+
+/* One grid for the heading row and every source row: the source, then the two essay strips. */
+.srow__line,
+.srow--head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30rem 8rem;
+  grid-template-areas: "main amodei openai";
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+}
+
+@media (min-width: 110em) {
+  .srow__line,
+  .srow--head {
+    grid-template-columns: minmax(0, 1fr) 36rem 10rem;
+  }
+}
+
+.srow__main {
+  grid-area: main;
+  min-width: 0;
+}
+
+.srow__strip--amodei {
+  grid-area: amodei;
+}
+
+.srow__strip--openai {
+  grid-area: openai;
+}
+
+.srow--head {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 5;
+  align-items: end;
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--ink-3);
+  background: var(--ground);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+
+.srow--head .srow__strip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.srow--head .srow__strip > span:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.srow__headnote {
+  font-size: var(--fs-xs);
+}
+
+.sgroup__title {
+  margin-top: var(--space-6);
+  padding: 0 var(--space-3) var(--space-2);
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+}
+
+.sgroup__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.srow {
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: calc(var(--topbar-h) + 4.5rem);
+}
+
+.srow__line {
+  padding: var(--space-3);
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.srow__line:hover {
+  background: color-mix(in oklab, var(--ink) 4%, transparent);
+}
+
+.srow[data-open] > .srow__line {
+  border-left-color: var(--lit-line);
+  background: var(--pin-wash);
+}
+
+.srow__title {
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.srow__title:hover {
+  text-decoration: underline;
+}
+
+.srow__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--space-3);
+  margin-top: 3px;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.srow__prov {
+  padding: 0 0.45rem;
+  border: 1px solid var(--ink-3);
+  border-radius: var(--radius-s);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.srow__prov[data-added] {
+  border-style: dashed;
+  border-color: var(--rule-control);
+  background: var(--sunk);
+  color: var(--ink-2);
+}
+
+.srow__more {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.srow__more:hover {
+  color: var(--ink);
+}
+
+.strip {
+  display: block;
+  width: 100%;
+  height: 1.5rem;
+  overflow: visible;
+}
+
+.strip__rest {
+  fill: color-mix(in oklab, var(--rule-strong) 80%, transparent);
+}
+
+.strip a {
+  cursor: pointer;
+}
+
+.strip a:hover .strip__lit,
+.strip a:focus-visible .strip__lit {
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.strip a:focus-visible {
+  outline: none;
+}
+
+.strip a:focus-visible .strip__lit {
+  stroke: var(--lit);
+  stroke-width: 3px;
+}
+
+/* ---- A source's detail, under its row ---- */
+
+.sdetail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: var(--space-5) var(--space-7);
+  padding: var(--space-4) var(--space-4) var(--space-5) calc(var(--space-3) + 3px);
+  border-left: 3px solid var(--lit-line);
+  background: var(--surface);
+}
+
+.sdetail__about {
+  min-width: 0;
+  max-width: 42rem;
+}
+
+.sdetail__findings {
+  min-width: 0;
+  max-width: 50rem;
+}
+
+.sdetail__note {
+  font-size: var(--fs-base);
+  line-height: 1.55;
+}
+
+.sdetail__facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-ui);
+}
+
+.sdetail__facts dt {
+  color: var(--ink-2);
+}
+
+.sdetail__facts dd {
+  margin: 0;
+}
+
+.sdetail__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+.sdetail__h {
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+
+.sdetail__none {
+  margin-top: var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+}
+
+.sdetail__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sfind {
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.sfind:first-child {
+  margin-top: var(--space-2);
+}
+
+.sfind__status {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.sfind__text {
+  margin-top: var(--space-1);
+  line-height: 1.5;
+}
+
+.sfind__where {
+  margin-top: var(--space-1);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.sfind .sdetail__links {
+  margin-top: var(--space-1);
+}
+
+.sfind__covers {
+  color: var(--ink-2);
+}
+
+@media (max-width: 60em) {
+  .sdetail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 52em) {
+  .srow__line,
+  .srow--head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.38fr);
+    grid-template-areas:
+      "main main"
+      "amodei openai";
+    gap: var(--space-2) var(--space-4);
+  }
+  .srow--head .srow__main {
+    display: none;
+  }
+  .srow__headnote {
+    display: none;
+  }
+  .srcp__filter,
+  .srcp__filter input {
+    width: 100%;
+  }
+  .srcp__filter input {
+    flex: 1;
+  }
+}
+
+/* ---- The sources at an essay's end ---- */
+
+.esrc {
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 2px solid var(--ink);
+  font-size: var(--fs-ui);
+}
+
+.esrc__h {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+}
+
+.esrc__lede {
+  margin-top: var(--space-1);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.esrc__list {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.esrc__line {
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--rule);
+  line-height: 1.4;
+  break-inside: avoid;
+}
+
+.esrc__title {
+  text-decoration: none;
+}
+
+.esrc__title:hover {
+  text-decoration: underline;
+}
+
+.esrc__host,
+.esrc__at {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.esrc__at a {
+  color: var(--ink);
+}
+
+.esrc__open {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+.esrc__added {
+  margin-top: var(--space-6);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-m);
+  background: var(--sunk);
+}
+
+.esrc__added .esrc__lede {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-size: var(--fs-ui);
+}
+
+.esrc__group {
+  margin-top: var(--space-4);
+}
+
+.esrc__gh {
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+
+.esrc__list--cols {
+  margin-top: var(--space-1);
+}
+
+.esrc__added .esrc__line {
+  border-top-color: var(--rule-strong);
+}
+
+/* Sources that only a note cites: no strip, the places as links, and the notes on opening. */
+.sgroup__note {
+  max-width: var(--measure);
+  padding: 0 var(--space-3) var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.srow--cited {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 3.6rem;
+}
+
+.srow__places {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 2px var(--space-3);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.srcnotes {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.4;
+}
+
+.srcnotes__place {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+.sdetail--cited {
+  display: block;
+  padding: var(--space-3) var(--space-3) var(--space-4) calc(var(--space-3) + 3px);
+}
+
+.sdetail__h--notes {
+  margin-top: var(--space-4);
+}
+
+/* Places in OpenAI's essay, set apart from Amodei's by a word. */
+.srow__side {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 0.4em;
+}
+
+.srow__whose {
+  color: var(--ink-3);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}

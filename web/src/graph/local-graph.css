@@ -1,0 +1,169 @@
+/* The small graph under the notes. A canvas that pans and zooms and never scrolls (after the
+   Library's map/focus-graph.css). It reads left to right: what backs the claim, the claim, what
+   it leads to. A card is a title; a group's heading names the relation. */
+
+.lg {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  background-color: var(--ground);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+.lg.is-panning {
+  cursor: grabbing;
+}
+
+.lg__world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: fit-content(38%) auto fit-content(38%);
+  column-gap: 32px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 8px 14px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.lg__world[data-shape="before"],
+.lg__world[data-shape="after"] {
+  grid-template-columns: fit-content(56%) auto;
+}
+
+.lg__world[data-shape="after"] {
+  grid-template-columns: auto fit-content(56%);
+}
+
+.lg__world[data-shape="lone"] {
+  grid-template-columns: auto;
+}
+
+.lg__col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lg__col--mid {
+  align-items: center;
+  gap: 14px;
+}
+
+/* A group: the relation in words over the claims that stand in it. */
+.lg__group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 5px 6px 6px;
+  border: 1px solid var(--rule-strong);
+  border-radius: calc(var(--radius-card) + 3px);
+  background: color-mix(in oklab, var(--surface) 72%, transparent);
+}
+
+.lg__label {
+  margin: 0 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.lg__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* A long group sets its cards two abreast, so it is not taller than the frame. */
+.lg__group[data-many] .lg__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.lg__card {
+  max-width: 12.5rem;
+  padding: 0.34rem 0.6rem 0.38rem 0.8rem;
+}
+
+.lg__card .claim__title {
+  font-size: 0.875rem;
+  line-height: 1.22;
+}
+
+/* The words on the arrow between this card and the claim in the middle. */
+.lg__words {
+  display: block;
+  margin-bottom: 0.12rem;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.lg__subject {
+  max-width: 11.5rem;
+  padding: 0.5rem 0.75rem 0.55rem 0.95rem;
+}
+
+.lg__subject .claim__title {
+  font-size: 0.9375rem;
+}
+
+.lg__wires {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lg__tools {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  opacity: 0.55;
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+
+.lg:hover .lg__tools,
+.lg__tools:focus-within {
+  opacity: 1;
+}
+
+.lg__tool {
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.35rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lg__tool:hover {
+  background: color-mix(in oklab, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+
+.lg__tool--word {
+  font-size: var(--fs-sm);
+}

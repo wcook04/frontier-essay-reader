@@ -1,0 +1,843 @@
+/* The shell and the parts every view shares. Tokens: styles/tokens.css (the family palette the
+   Library readers use: warm paper and violet ink by day, violet ground and bone ink at night).
+   One channel per meaning, as in the Library's DESIGN.md:
+     topic        a hue (computed, corpus.json topics) on a rail, an underline, a dot, a card's bar
+     selection    amber, and nothing else is amber
+     a finding    a shape and a word (disc, half disc, diamond, ring), never a colour
+     an essay     its authors' short name in words; no essay has a colour
+     a relation   a line pattern and a word */
+
+html {
+  /* Type grows with the window, so a wide monitor is not a narrow strip of small text. */
+  font-size: clamp(100%, calc(62.5% + 0.42vw), 115%);
+}
+
+:root {
+  --measure: 37rem;
+  --col-contents: 14rem;
+  /* Wide enough for a paragraph number on the essay's left and the other essay's name on its right. */
+  --col-gap: 3.9rem;
+  --topbar-h: 3.5rem;
+  --read-fs: 1.125rem;
+  --note-fs: 1rem;
+}
+
+body {
+  overflow-y: scroll;
+}
+
+.app {
+  min-height: 100%;
+}
+
+main:focus {
+  outline: none;
+}
+
+.app-state {
+  margin: 20vh auto;
+  max-width: 30rem;
+  padding: 0 var(--space-5);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+/* ---- Top bar ------------------------------------------------------------------------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--topbar-h);
+  padding: 0 var(--space-5);
+  border-bottom: 1px solid var(--rule);
+  background: var(--ground);
+}
+
+/* The start of the bar, as on Will Cook's other reader sites: his reading library, then this site. */
+.topbar__library {
+  flex: none;
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topbar__library:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.18em;
+}
+
+.topbar__library-short {
+  display: none;
+}
+
+.topbar__rule {
+  flex: none;
+  width: 1px;
+  height: 1.35rem;
+  margin: 0 calc(var(--space-1) * -1);
+  background: var(--rule-strong);
+}
+
+.sitemark {
+  flex: none;
+  display: block;
+}
+
+.topbar__mark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* The two essays as one segmented pair, after the VP–VNP reader's paper switch
+   (vp-vnp-reader/web/paper-switch.css): the essay being read is a quiet tint with an ink rule,
+   the other is a link. */
+.essay-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rule-control);
+  border-radius: var(--radius-m);
+  font-size: var(--fs-ui);
+  line-height: 1;
+}
+
+.essay-switch__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius-m) - 3px);
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--t-press) var(--ease-out),
+    color var(--t-press) var(--ease-out),
+    transform var(--t-press) var(--ease-out);
+}
+
+a.essay-switch__option:hover {
+  color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+
+a.essay-switch__option:active {
+  transform: scale(0.97);
+}
+
+.essay-switch__option[aria-current="page"] {
+  border-color: color-mix(in oklab, var(--ink) 16%, transparent);
+  background: color-mix(in oklab, var(--ink) 7%, transparent);
+  box-shadow: inset 0 -2px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The other essay has a passage that matches the sentence in hand: the switch lands on it. */
+.essay-switch__option[data-peer]::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lit-line);
+}
+
+.topbar__views {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-1);
+  height: 100%;
+  margin-left: var(--space-3);
+}
+
+.topbar__view {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.7rem;
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: inset 0 -2px 0 transparent;
+  transition: color var(--t-press) var(--ease-out);
+}
+
+.topbar__view:hover {
+  color: var(--ink);
+}
+
+.topbar__view[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+
+.topbar__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+.topbar__search {
+  color: var(--ink-2);
+}
+
+.topbar__about {
+  margin-right: var(--space-2);
+  padding: 0.3rem 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--fs-ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.topbar__about:hover {
+  color: var(--ink);
+}
+
+/* Will Cook's mark and name at the end of the bar open his home page. */
+.topbar__owner {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.1rem;
+  margin-left: var(--space-2);
+  padding: 0 0.35rem 0 0.25rem;
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.topbar__owner:hover {
+  background: color-mix(in oklab, var(--ink) 7%, transparent);
+}
+
+.topbar__owner img {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* A laptop: the short name of the library, and the site's mark without its name once the bar is full. */
+@media (max-width: 100em) {
+  .topbar__library-long {
+    display: none;
+  }
+  .topbar__library-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 84em) {
+  .topbar__name {
+    display: none;
+  }
+}
+
+@media (max-width: 60em) {
+  .topbar {
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
+  }
+  .topbar__mark {
+    display: none;
+  }
+  .topbar__views {
+    margin-left: 0;
+  }
+  .topbar__view {
+    padding: 0 0.45rem;
+  }
+  .topbar__search .kbd,
+  .topbar__about,
+  .topbar__owner span,
+  .topbar__library,
+  .topbar__rule,
+  .topbar__tools .control--plain:first-of-type {
+    display: none;
+  }
+}
+
+/* A phone: the essays and the views share the bar's width, and the views scroll sideways inside it. */
+@media (max-width: 34em) {
+  .topbar {
+    height: auto;
+    min-height: var(--topbar-h);
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-top: 6px;
+  }
+
+  .topbar__views {
+    order: 3;
+    flex: 1 1 100%;
+    height: 2.4rem;
+    overflow-x: auto;
+  }
+
+  .topbar__search {
+    padding: 0 0.6rem;
+  }
+}
+
+/* ---- Shared parts --------------------------------------------------------------------- */
+
+/* A topic: its colour as a small square, always beside its name. */
+.topic {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45em;
+  min-width: 0;
+}
+
+.topic__dot {
+  flex: none;
+  align-self: center;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 2px;
+  background: var(--tone, var(--ink-3));
+}
+
+.glyph {
+  flex: none;
+  vertical-align: -0.08em;
+}
+
+/* A link that leaves the page says so. */
+.out {
+  white-space: normal;
+}
+
+.out .glyph--out {
+  margin-left: 0.25em;
+  white-space: nowrap;
+}
+
+/* A sentence quoted from an essay: the author's words in the reading face, with a rule in the
+   sentence's topic colour. As a button it opens that sentence in its essay. */
+.quote {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.15rem 0 0.15rem 0.8rem;
+  border: 0;
+  border-left: 2px solid var(--tone, var(--rule-strong));
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--quote-fs);
+  line-height: 1.5;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+button.quote,
+a.quote {
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+button.quote:hover,
+a.quote:hover {
+  background: color-mix(in oklab, var(--tone, var(--ink)) 9%, transparent);
+}
+
+.quote[data-here] {
+  border-left-color: var(--lit-line);
+  background: var(--pin-wash);
+}
+
+/* A segmented choice of views. */
+.seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rule-control);
+  border-radius: var(--radius-m);
+}
+
+.seg__side {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 1.75rem;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: calc(var(--radius-m) - 3px);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.seg__side:hover:not(:disabled):not([aria-pressed="true"]) {
+  color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+
+.seg__side[aria-pressed="true"],
+.seg__side[aria-current="true"] {
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 600;
+  cursor: default;
+}
+
+.seg__side:disabled {
+  color: color-mix(in oklab, var(--ink-3) 70%, transparent);
+  cursor: default;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+/* A page that is not the reading view: one centred column. */
+.page {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-5) var(--space-8);
+}
+
+.page__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.012em;
+}
+
+.page__lede {
+  max-width: 44rem;
+  margin-top: var(--space-3);
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.page__h2 {
+  margin-top: var(--space-7);
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  line-height: var(--lh-snug);
+}
+
+/* ---- Dialogs --------------------------------------------------------------------------- */
+
+.sheet {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: min(42rem, calc(100vh - 4rem));
+  padding: var(--space-5);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sheet);
+}
+
+.sheet::backdrop {
+  background: var(--scrim);
+}
+
+.sheet__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  margin-bottom: var(--space-4);
+}
+
+.keys {
+  margin: 0 0 var(--space-5);
+}
+
+/* About this site. */
+.about {
+  width: min(38rem, calc(100vw - 2rem));
+  font-size: 0.9688rem;
+  line-height: 1.55;
+}
+
+.about p {
+  margin-bottom: var(--space-3);
+  text-wrap: pretty;
+}
+
+.about a {
+  color: var(--ink);
+}
+
+.about__essays {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.about__essays li {
+  display: grid;
+  gap: 1px;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--rule-strong);
+}
+
+.about__essays a {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+}
+
+.about__essays span {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.about__h {
+  margin: var(--space-4) 0 var(--space-1);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+
+.about__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  margin: var(--space-4) 0 var(--space-5);
+  font-size: var(--fs-ui);
+}
+
+.keys__row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--space-3);
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-ui);
+}
+
+.keys__row dt {
+  display: flex;
+  gap: 4px;
+}
+
+.keys__row dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* Search: one field over a list of sentences from both essays. */
+.search {
+  width: min(44rem, calc(100vw - 2rem));
+  margin-top: 12vh;
+  padding: 0;
+  overflow: hidden;
+}
+
+.search__field {
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.0625rem;
+}
+
+.search__field:focus {
+  outline: none;
+}
+
+.search__list {
+  max-height: min(60vh, 34rem);
+  margin: 0;
+  padding: var(--space-2);
+  overflow-y: auto;
+  list-style: none;
+}
+
+.search__hit {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search__hit[aria-selected="true"] {
+  background: var(--pin-wash);
+}
+
+.search__where {
+  display: flex;
+  gap: var(--space-3);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.search__text {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+/* Where a hit was found, when it was not in the author's words. */
+.search__found {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.search__note {
+  padding: var(--space-4);
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+}
+
+/* ---- A claim card, and the lines between claims ----------------------------------------- */
+
+.claim {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 0.45rem 0.6rem 0.5rem 0.85rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--card-shadow);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--t-hover) var(--ease-out),
+    box-shadow var(--t-hover) var(--ease-out),
+    opacity var(--t-state) var(--ease-out);
+}
+
+/* The topic's colour: a bar down the card's left edge. */
+.claim::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  width: 5px;
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
+  background: var(--tone, var(--ink-3));
+}
+
+.claim:hover,
+.claim[data-lit] {
+  border-color: var(--ink-3);
+  box-shadow: var(--card-shadow-lift);
+}
+
+.claim[data-selected] {
+  outline: 2px solid var(--lit-line);
+  outline-offset: 1px;
+  box-shadow: var(--card-shadow-lift), 0 0 14px var(--lit-glow);
+}
+
+.claim[data-dimmed] {
+  opacity: 0.42;
+}
+
+.claim__lead {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 1rem;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  line-height: 1.25;
+}
+
+.claim__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.claim__text {
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* A relation between two claims is a line pattern and a word; hue belongs to topics.
+   Drawn lines: `.wire[data-rel]` on an SVG path. Samples in keys and lists: `.rel-line[data-rel]`. */
+.wire {
+  fill: none;
+  stroke: var(--rel-supports);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.wire[data-rel="qualifies"] {
+  stroke-dasharray: 6 4;
+}
+
+.wire[data-rel="illustrates"] {
+  stroke-dasharray: 0.1 4.5;
+  stroke-width: 2.2;
+}
+
+.wire[data-rel="addresses"] {
+  stroke-dasharray: 16 6;
+}
+
+.wire[data-rel="complements"] {
+  stroke-dasharray: 2.5 3;
+  stroke-width: 1.2;
+}
+
+.wire[data-lit] {
+  stroke: var(--lit-line);
+  stroke-width: 2.25;
+}
+
+.wire[data-dimmed] {
+  opacity: 0.3;
+}
+
+.wire-head {
+  fill: var(--rel-supports);
+}
+
+.wire-head[data-lit] {
+  fill: var(--lit-line);
+}
+
+.rel-line {
+  display: inline-block;
+  flex: none;
+  width: 26px;
+  height: 2px;
+  vertical-align: middle;
+  color: var(--rel-supports);
+  background: linear-gradient(to right, currentColor, currentColor) 0 50% / 100% 2px no-repeat;
+}
+
+.rel-line[data-rel="qualifies"] {
+  background: repeating-linear-gradient(to right, currentColor 0 6px, transparent 6px 10px);
+}
+
+.rel-line[data-rel="illustrates"] {
+  height: 2.5px;
+  background: radial-gradient(circle, currentColor 1.1px, transparent 1.4px) 0 50% / 5px 2.5px repeat-x;
+}
+
+.rel-line[data-rel="addresses"] {
+  background: repeating-linear-gradient(to right, currentColor 0 16px, transparent 16px 22px);
+}
+
+.rel-line[data-rel="complements"] {
+  background: repeating-linear-gradient(to right, currentColor 0 2.5px, transparent 2.5px 5.5px);
+}
+
+/* How the essays stand on a point: a sign and words. A disagreement is filled so it is the first
+   thing seen; the others are outlined or plain. */
+.stance-mark {
+  flex: none;
+  vertical-align: -0.1em;
+}
+
+.stance-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.05em 0.6em 0.1em;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.stance-tag[data-stance="disagree"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.stance-tag[data-stance="agree"] {
+  border-color: transparent;
+  padding-left: 0;
+  color: var(--ink-2);
+}
+
+/* What a company said outside its essay: beside the comparison, never inside a position. */
+.elsewhere {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.55rem 0 0;
+  padding: 0.45rem 0.7rem;
+  border-left: 2px solid var(--rule-control);
+  background: color-mix(in oklab, var(--ink) 3.5%, transparent);
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+  list-style: none;
+}
+
+.elsewhere__lead {
+  margin-right: 0.3em;
+  color: var(--ink);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}

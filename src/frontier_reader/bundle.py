@@ -1,0 +1,375 @@
+"""Write and verify immutable, content-addressed reader exports."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import stat
+import uuid
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Any, Iterator, Protocol, TypedDict
+
+SCHEMA = "frontier-reader.bundle.v1"
+MANIFEST_NAME = "manifest.json"
+_OBJECT_PATH = re.compile(r"objects/([0-9a-f]{64})\.(json|md)")
+_DOCUMENTS = ("graph", "comparison", "synthesis", "glossary", "search", "sources", "timeline")
+
+
+class BundleError(ValueError):
+    """The bundle could not be read or failed validation."""
+
+
+class Descriptor(TypedDict):
+    """Relative path, SHA-256 hex digest, and exact length of an object."""
+
+    path: str
+    sha256: str
+    bytes: int
+
+
+class ReaderCorpus(Protocol):
+    """Corpus operations needed to construct the static export."""
+
+    @property
+    def sentence_ids(self) -> tuple[str, ...]: ...
+    @property
+    def source_ids(self) -> tuple[str, ...]: ...
+    def catalog(self) -> dict[str, Any]: ...
+    def section(self, edition_id: str, section_id: str) -> dict[str, Any]: ...
+    def statement(self, sentence_id: str) -> dict[str, Any]: ...
+    def source(self, source_id: str) -> dict[str, Any]: ...
+    def full_graph(self) -> dict[str, Any]: ...
+    def comparison(self) -> dict[str, Any]: ...
+    def synthesis(self) -> dict[str, Any]: ...
+    def glossary(self) -> dict[str, Any]: ...
+    def search_index(self) -> list[dict[str, Any]]: ...
+    def source_catalog(self) -> dict[str, Any]: ...
+    def timeline(self) -> dict[str, Any]: ...
+    def source_bytes(self, edition_id: str) -> bytes: ...
+
+
+def _json_bytes(value: Any) -> bytes:
+    return json.dumps(
+        value, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+
+
+def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
+def _reject_constant(value: str) -> None:
+    raise ValueError(f"Invalid JSON constant {value}")
+
+
+def _json_mapping(data: bytes, label: str) -> dict[str, Any]:
+    try:
+        value = json.loads(
+            data.decode("utf-8"),
+            object_pairs_hook=_unique_object,
+            parse_constant=_reject_constant,
+        )
+    except ValueError as exc:
+        raise BundleError(f"{label} is not valid UTF-8 JSON: {exc}") from exc
+    return _mapping(value, label)
+
+
+def _mapping(value: Any, label: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise BundleError(f"{label} must be an object")
+    return value
+
+
+def _ids(items: Any, label: str) -> tuple[str, ...]:
+    if not isinstance(items, (tuple, list)):
+        raise BundleError(f"{label} must be an array")
+    if any(not isinstance(item, str) or not item for item in items):
+        raise BundleError(f"{label} must contain nonempty string IDs")
+    return tuple(items)
+
+
+def _catalog_sections(catalog: Any) -> dict[str, tuple[str, ...]]:
+    editions = _mapping(catalog, "catalog").get("editions")
+    if not isinstance(editions, list):
+        raise BundleError("catalog.editions must be an array")
+    result = {}
+    for edition in editions:
+        edition = _mapping(edition, "catalog edition")
+        edition_id, = _ids([edition.get("id")], "catalog edition ID")
+        sections = edition.get("sections")
+        if not isinstance(sections, list):
+            raise BundleError(f"catalog sections for {edition_id} must be an array")
+        section_ids = _ids(
+            [_mapping(section, "catalog section").get("id") for section in sections],
+            f"catalog section IDs for {edition_id}",
+        )
+        if edition_id in result or len(set(section_ids)) != len(section_ids):
+            raise BundleError(f"Duplicate edition or section ID for {edition_id}")
+        result[edition_id] = section_ids
+    return result
+
+
+def _section_sentence_ids(section: dict[str, Any]) -> set[str]:
+    blocks = section.get("blocks")
+    if not isinstance(blocks, list):
+        raise BundleError("section.blocks must be an array")
+    sentence_ids = set()
+    for block in blocks:
+        sentence_ids.update(
+            _ids(_mapping(block, "section block").get("sentence_ids", ()), "sentence IDs")
+        )
+    for note in _mapping(section.get("footnotes", {}), "section footnotes").values():
+        sentence_ids.update(_ids(_mapping(note, "footnote").get("sentence_ids", ()), "footnote sentence IDs"))
+    return sentence_ids
+
+
+@contextmanager
+def _directory(path: Path | str, parent: int | None = None) -> Iterator[int]:
+    # Directory-relative, no-follow operations keep bundle access anchored even
+    # if a file or directory name is replaced while verification is running.
+    try:
+        directory = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+    except OSError as exc:
+        raise BundleError(f"Cannot open bundle directory {path}: {exc.strerror}") from exc
+    try:
+        yield directory
+    finally:
+        os.close(directory)
+
+
+def _read_file(directory: int, filename: str, size: int | None = None) -> bytes:
+    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+    with os.fdopen(os.open(filename, flags, dir_fd=directory), "rb") as file:
+        info = os.fstat(file.fileno())
+        if not stat.S_ISREG(info.st_mode):
+            raise BundleError(f"{filename} must be a regular file")
+        if size is not None and info.st_size != size:
+            raise BundleError(f"Byte length mismatch for {filename}")
+        data = file.read() if size is None else file.read(size + 1)
+    if size is not None and len(data) != size:
+        raise BundleError(f"Byte length mismatch for {filename}")
+    return data
+
+
+def _publish_bytes(directory: int, filename: str, data: bytes, *, replace: bool) -> None:
+    if not replace:
+        try:
+            existing = _read_file(directory, filename, len(data))
+        except FileNotFoundError:
+            pass
+        else:
+            if existing != data:
+                raise BundleError(f"Existing immutable object has different bytes: {filename}")
+            return
+
+    temp_name = f".{uuid.uuid4().hex}.tmp"
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+    temp_fd = os.open(temp_name, flags, 0o644, dir_fd=directory)
+    try:
+        with os.fdopen(temp_fd, "wb") as temp:
+            temp.write(data)
+        if replace:
+            os.replace(temp_name, filename, src_dir_fd=directory, dst_dir_fd=directory)
+        else:
+            try:
+                os.link(
+                    temp_name, filename, src_dir_fd=directory, dst_dir_fd=directory,
+                    follow_symlinks=False,
+                )
+            except FileExistsError:
+                if _read_file(directory, filename, len(data)) != data:
+                    raise BundleError(f"Existing immutable object has different bytes: {filename}")
+    finally:
+        try:
+            os.unlink(temp_name, dir_fd=directory)
+        except FileNotFoundError:
+            pass
+
+
+def _put_object(directory: int, data: bytes, suffix: str) -> Descriptor:
+    digest = hashlib.sha256(data).hexdigest()
+    filename = f"{digest}.{suffix}"
+    _publish_bytes(directory, filename, data, replace=False)
+    return {"path": f"objects/{filename}", "sha256": digest, "bytes": len(data)}
+
+
+def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
+    """Export corpus objects and atomically publish manifest.json after them."""
+
+    catalog = corpus.catalog()
+    editions = _catalog_sections(catalog)
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    with _directory(output) as root:
+        try:
+            os.mkdir("objects", dir_fd=root)
+        except FileExistsError:
+            pass
+        with _directory("objects", root) as objects:
+            statements = {
+                sentence_id: _put_object(objects, _json_bytes(corpus.statement(sentence_id)), "json")
+                for sentence_id in corpus.sentence_ids
+            }
+            sources = {
+                source_id: _put_object(objects, _json_bytes(corpus.source(source_id)), "json")
+                for source_id in corpus.source_ids
+            }
+            sections = {}
+            originals = {}
+            for edition_id, section_ids in editions.items():
+                shards = {}
+                for section_id in section_ids:
+                    section = corpus.section(edition_id, section_id)
+                    statement_ids = _section_sentence_ids(section)
+                    missing = statement_ids - statements.keys()
+                    if missing:
+                        raise BundleError(
+                            f"{edition_id}/{section_id} has unknown sentences: {sorted(missing)}"
+                        )
+                    shard = {
+                        **section,
+                        "statements": {
+                            sentence_id: statements[sentence_id] for sentence_id in statement_ids
+                        },
+                    }
+                    shards[section_id] = _put_object(objects, _json_bytes(shard), "json")
+                sections[edition_id] = shards
+                originals[edition_id] = _put_object(objects, corpus.source_bytes(edition_id), "md")
+
+            documents = {
+                "graph": corpus.full_graph,
+                "comparison": corpus.comparison,
+                "synthesis": corpus.synthesis,
+                "glossary": corpus.glossary,
+                "search": corpus.search_index,
+                "sources": corpus.source_catalog,
+                "timeline": corpus.timeline,
+            }
+            manifest = {
+                "schema": SCHEMA,
+                "catalog": catalog,
+                "sections": sections,
+                "statement_index": _put_object(objects, _json_bytes(statements), "json"),
+                "source_index": _put_object(objects, _json_bytes(sources), "json"),
+                "originals": originals,
+                **{
+                    name: _put_object(objects, _json_bytes(read_document()), "json")
+                    for name, read_document in documents.items()
+                },
+            }
+        _publish_bytes(root, MANIFEST_NAME, _json_bytes(manifest), replace=True)
+    return manifest
+
+
+def _descriptor(value: Any, suffix: str, label: str) -> Descriptor:
+    descriptor = _mapping(value, label)
+    if descriptor.keys() != {"path", "sha256", "bytes"}:
+        raise BundleError(f"{label} must contain path, sha256, and bytes")
+    path = descriptor["path"]
+    match = _OBJECT_PATH.fullmatch(path) if isinstance(path, str) else None
+    if match is None or match.groups() != (descriptor["sha256"], suffix):
+        raise BundleError(f"Invalid {suffix} object path or digest for {label}")
+    size = descriptor["bytes"]
+    if type(size) is not int or size < 0:
+        raise BundleError(f"Invalid byte length for {label}")
+    return {"path": path, "sha256": match[1], "bytes": size}
+
+
+def _verified_bytes(objects: int, descriptor: Descriptor) -> bytes:
+    filename = descriptor["path"].removeprefix("objects/")
+    try:
+        data = _read_file(objects, filename, descriptor["bytes"])
+    except OSError as exc:
+        raise BundleError(f"Cannot read {descriptor['path']}: {exc.strerror}") from exc
+    if hashlib.sha256(data).hexdigest() != descriptor["sha256"]:
+        raise BundleError(f"SHA-256 mismatch for {descriptor['path']}")
+    return data
+
+
+def _bundle_snapshot(output: Path) -> tuple[dict[str, Any], bytes, dict[str, Descriptor]]:
+    allowed: dict[str, Descriptor] = {}
+    with _directory(output) as root:
+        try:
+            manifest_bytes = _read_file(root, MANIFEST_NAME)
+        except OSError as exc:
+            raise BundleError(f"Cannot read {MANIFEST_NAME}: {exc.strerror}") from exc
+        manifest = _json_mapping(manifest_bytes, MANIFEST_NAME)
+        if manifest.get("schema") != SCHEMA:
+            raise BundleError(f"Unknown schema in {MANIFEST_NAME}")
+        editions = _catalog_sections(manifest.get("catalog"))
+        catalog_editions = {row["id"]: row for row in manifest["catalog"]["editions"]}
+        sections = _mapping(manifest.get("sections"), "sections")
+        originals = _mapping(manifest.get("originals"), "originals")
+        if sections.keys() != editions.keys() or originals.keys() != editions.keys():
+            raise BundleError("Manifest editions differ between catalog, sections, and originals")
+
+        with _directory("objects", root) as objects:
+            def read_object(descriptor: Descriptor) -> bytes:
+                data = _verified_bytes(objects, descriptor)
+                allowed[descriptor["path"]] = descriptor
+                return data
+
+            def read_json(value: Any, label: str) -> dict[str, Any]:
+                return _json_mapping(read_object(_descriptor(value, "json", label)), label)
+
+            def admit(value: Any, suffix: str, label: str) -> Descriptor:
+                descriptor = _descriptor(value, suffix, label)
+                if allowed.get(descriptor["path"]) != descriptor:
+                    read_object(descriptor)
+                return descriptor
+
+            statement_index = {}
+            for key, value in read_json(manifest.get("statement_index"), "statement index").items():
+                descriptor = _descriptor(value, "json", f"statement {key}")
+                row = _json_mapping(read_object(descriptor), f"statement {key}")
+                if row.get("id") != key or row.get("edition_id") not in editions:
+                    raise BundleError(f"Statement object identity mismatch for {key}")
+                statement_index[key] = descriptor
+            for key, value in read_json(manifest.get("source_index"), "source index").items():
+                if read_json(value, f"source {key}").get("id") != key:
+                    raise BundleError(f"Source object identity mismatch for {key}")
+            for name in _DOCUMENTS:
+                admit(manifest.get(name), "json", name)
+
+            for edition_id, section_ids in editions.items():
+                descriptor = admit(originals[edition_id], "md", f"original {edition_id}")
+                if descriptor["sha256"] != catalog_editions[edition_id].get("snapshot_sha256"):
+                    raise BundleError(f"Original snapshot mismatch for {edition_id}")
+                edition_sections = _mapping(sections[edition_id], f"sections for {edition_id}")
+                if edition_sections.keys() != set(section_ids):
+                    raise BundleError(f"Catalog and shard sections differ for {edition_id}")
+                for section_id, descriptor in edition_sections.items():
+                    label = f"section {edition_id}/{section_id}"
+                    shard = read_json(descriptor, label)
+                    if (shard.get("edition_id"), shard.get("id")) != (edition_id, section_id):
+                        raise BundleError(f"Section object identity mismatch for {label}")
+                    embedded = _mapping(shard.get("statements"), f"statements for {label}")
+                    if embedded.keys() != _section_sentence_ids(shard):
+                        raise BundleError(f"Statement IDs differ between blocks and {label}")
+                    for sentence_id, value in embedded.items():
+                        if _descriptor(value, "json", label) != statement_index.get(sentence_id):
+                            raise BundleError(f"Statement descriptor mismatch in {label}: {sentence_id}")
+
+    return manifest, manifest_bytes, allowed
+
+
+def verify_bundle(output: Path) -> dict[str, Any]:
+    """Verify the manifest and every reachable object's path, size, and SHA-256."""
+
+    manifest, _, _ = _bundle_snapshot(Path(output))
+    return manifest
+
+
+def _read_bundle_object(output: Path, descriptor: Descriptor) -> bytes:
+    """Read a validated descriptor while guarding against files changed since startup."""
+
+    with _directory(output) as root, _directory("objects", root) as objects:
+        return _verified_bytes(objects, descriptor)

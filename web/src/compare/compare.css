@@ -1,0 +1,377 @@
+/* The Compare page: the essays in brief, facing pairs of quoted sentences grouped by thread, and a
+   timeline of dated events. Amodei is always the left column and OpenAI the right. */
+
+.cmp {
+  max-width: 80rem;
+}
+
+.cmp__note {
+  max-width: 44rem;
+  margin-top: var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+}
+
+/* ---- In brief ---- */
+
+.cmp__brief {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) 3rem;
+  margin-top: var(--space-5);
+}
+
+.brief {
+  min-width: 0;
+  max-width: 40rem;
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--ink);
+}
+
+.brief__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+}
+
+.brief__title a {
+  text-decoration: none;
+}
+
+.brief__title a:hover {
+  text-decoration: underline;
+}
+
+.brief__by {
+  margin-top: var(--space-1);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.brief__list {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: brief;
+}
+
+.brief__list li {
+  position: relative;
+  padding: 0.55rem 0 0.55rem 1.6rem;
+  border-top: 1px solid var(--rule);
+  counter-increment: brief;
+  line-height: 1.5;
+}
+
+.brief__list li::before {
+  content: counter(brief);
+  position: absolute;
+  left: 0;
+  top: 0.6rem;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.brief__list a {
+  text-decoration-color: color-mix(in oklab, currentColor 25%, transparent);
+}
+
+/* ---- Threads and facing pairs ---- */
+
+/* The points: one row each, grouped by how the essays stand on them. */
+.pts {
+  margin-top: var(--space-6);
+  font-family: var(--font-sans);
+}
+
+.pts__head,
+.pt__row,
+.pt__more {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 var(--space-5);
+}
+
+.pts__head {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 4;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--ink-3);
+  background: var(--ground);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.pts__stance {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: var(--space-6) 0 var(--space-2);
+  padding: 0 var(--space-3);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+
+.pts__group:first-of-type .pts__stance {
+  margin-top: var(--space-4);
+}
+
+.pts__group[data-stance="disagree"] .pts__stance {
+  width: fit-content;
+  padding: 0.15em 0.7em 0.2em;
+  margin-left: var(--space-3);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.pt {
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: calc(var(--topbar-h) + 3rem);
+}
+
+.pts__group .pt:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.pt__row {
+  width: 100%;
+  padding: 0.7rem var(--space-3);
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.pt__row:hover {
+  background: color-mix(in oklab, var(--ink) 4%, transparent);
+}
+
+.pt[data-stance="disagree"] .pt__row {
+  border-left-color: var(--ink);
+}
+
+.pt[data-open] .pt__row {
+  border-left-color: var(--lit-line);
+  background: color-mix(in oklab, var(--lit-line) 9%, transparent);
+}
+
+.pt__title {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.pt__short {
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.pt__short[data-absent] {
+  color: var(--ink-3);
+}
+
+/* The author's name sits in the column head; it is repeated in the row only where the columns stack. */
+.pt__who {
+  display: none;
+}
+
+/* Opened, a point keeps the three columns: how the two differ under the title, then each
+   author's fuller position and sentences under that author's line. */
+.pt__more {
+  align-items: start;
+  padding: var(--space-2) var(--space-3) var(--space-5);
+  border-left: 3px solid var(--lit-line);
+  background: color-mix(in oklab, var(--lit-line) 9%, transparent);
+}
+
+.pt__crux {
+  color: var(--ink);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.pt__position {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.pt__quotes {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt__quotes .quote {
+  display: block;
+}
+
+/* What waits at the foot: a heading that opens. */
+.more {
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.more + .more {
+  margin-top: 0;
+}
+
+.more__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: 100%;
+  padding: var(--space-3) var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.more__head svg {
+  transition: transform var(--t-hover) var(--ease-out);
+}
+
+.more[data-open] .more__head svg {
+  transform: rotate(90deg);
+}
+
+.more__body {
+  padding: 0 var(--space-3) var(--space-5);
+}
+
+.cmp > .cmp__note {
+  margin-top: var(--space-5);
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  gap: var(--space-5) 2.5rem;
+}
+
+.theme {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+
+.theme__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+}
+
+.theme__text,
+.theme__open {
+  margin-top: var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+}
+
+.theme__open strong {
+  color: var(--ink);
+}
+
+.theme__points {
+  display: grid;
+  gap: 0.2rem;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  line-height: 1.4;
+}
+
+@media (max-width: 56em) {
+  .pts__head {
+    display: none;
+  }
+
+  .pt__row,
+  .pt__more {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .pt__more {
+    gap: var(--space-4);
+  }
+
+  .pt__who {
+    display: inline;
+    margin-right: 0.5em;
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+}
+
+.thread__open {
+  max-width: 46rem;
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-m);
+  background: var(--sunk);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.thread__open strong {
+  font-weight: 600;
+}
+
+/* A wide window: the thread's title and text stay in a rail beside its pairs. */
+@media (min-width: 110em) {
+  .cmp {
+    max-width: 108rem;
+  }
+  .thread {
+    display: grid;
+    grid-template-columns: 19rem minmax(0, 1fr);
+    gap: 3rem;
+    padding-top: var(--space-5);
+    border-top: 2px solid var(--ink);
+  }
+  .thread__head {
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--space-5));
+    align-self: start;
+  }
+  .thread__body > .pair:first-child {
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 52em) {
+  .cmp__brief,
+  .pair__sides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pair {
+    padding-left: var(--space-3);
+  }
+}
+

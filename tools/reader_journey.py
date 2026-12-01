@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Drive the reading view as a reader would and print what each step did.
+
+Needs Playwright for Python and a running site: `python3 tools/reader_journey.py http://127.0.0.1:8770`.
+It scrolls, points, selects, steps with the arrow keys, opens a question, changes tabs, switches
+essay, opens a graph card and an author's link, follows a question from the Questions page, then
+counts changes to the page over two idle seconds (expected: 0).
+"""
+import sys
+
+from playwright.sync_api import sync_playwright
+
+URL = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:5190"
+STATE = """() => ({
+  hash: location.hash,
+  mode: document.querySelector('.mode-switch__side.is-on')?.textContent,
+  at: document.querySelector('.stepper__at')?.textContent,
+  tab: document.querySelector('.tabs__tab[aria-selected=true]')?.textContent,
+  disabled: [...document.querySelectorAll('.tabs__tab:disabled')].map(t => t.textContent),
+  pin: document.querySelector('.s[data-pin]')?.dataset.s ?? null,
+  follow: document.querySelector('.s[data-follow]')?.dataset.s ?? null,
+  lead: document.querySelector('.context__lead')?.textContent?.slice(0, 50) ?? null,
+  asks: document.querySelectorAll('.ask').length,
+  answer: document.querySelector('.ask[data-open] .ask__a p')?.textContent?.slice(0, 40) ?? null,
+  graph: [...document.querySelectorAll('.lg .claim__title')].map(t => t.textContent),
+  essay: document.querySelector('.essay__title')?.textContent,
+})"""
+
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    page = browser.new_page(viewport={"width": 1440, "height": 790})
+    errors = []
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(URL + "/#/read/amodei")
+    page.wait_for_selector(".essay .s")
+    page.wait_for_timeout(700)
+
+    def show(label):
+        page.wait_for_timeout(450)
+        print(label, page.evaluate(STATE))
+
+    show("open        ")
+    page.mouse.move(600, 500)
+    page.mouse.wheel(0, 1400)
+    show("scrolled    ")
+    page.hover(".s[data-s='race-to-the-top.s03']")
+    show("hover       ")
+    page.click(".s[data-s='race-to-the-top.s03']")
+    show("click       ")
+    page.keyboard.press("ArrowRight")
+    show("arrow right ")
+    page.keyboard.press("ArrowRight")
+    show("arrow right ")
+    page.click(".ask__q")
+    show("question    ")
+    page.keyboard.press("2")
+    show("key 2 notes ")
+    print("notes shown ", page.evaluate("document.querySelectorAll('.evidence .snote').length"))
+    page.keyboard.press("3")
+    show("key 3       ")
+    # Three events or fewer start open; with more, the first is opened here.
+    if page.query_selector(".stl .ev__head") and not page.query_selector(".stl .ev[data-open]"):
+        page.click(".stl .ev__head")
+    print("event opened", page.evaluate("document.querySelector('.stl .ev[data-open] .ev__sources a')?.textContent"))
+    page.keyboard.press("4")
+    show("key 4       ")
+    page.keyboard.press("5")
+    show("key 5       ")
+    page.keyboard.press("Escape")
+    show("escape      ")
+    page.goto(URL + "/#/read/amodei/recursive-speed-limit.s07")
+    show("deep link   ")
+    page.keyboard.press("e")
+    show("key e       ")
+    page.click(".lg .lg__group .claim")
+    show("graph card  ")
+    page.go_back()
+    show("back        ")
+    page.click(".cite")
+    show("author link ")
+    page.goto(URL + "/#/timeline")
+    page.wait_for_selector(".tlp .ev")
+    page.click(".tlp .ev__head")
+    print("timeline    ", page.evaluate("""({rows: document.querySelectorAll('.tlp .ev').length,
+      open: document.querySelector('.tlp .ev[data-open] .ev__title')?.textContent, hash: location.hash})"""))
+    page.click(".tlp .ev[data-open] .ev__more a")
+    show("to sentence ")
+    page.goto(URL + "/#/questions")
+    page.wait_for_selector(".qsp__row")
+    print("questions   ", page.evaluate("document.querySelectorAll('.qsp__row').length"))
+    page.click(".qsp__row >> nth=40")
+    show("to answer   ")
+    page.click(".topbar__about")
+    print("about       ", page.evaluate("document.querySelector('dialog.about[open] .sheet__title')?.textContent"))
+    page.keyboard.press("Escape")
+    # After the page settles nothing should keep changing.
+    page.goto(URL + "/#/read/amodei/recursive-speed-limit.s07")
+    page.wait_for_timeout(1500)
+    idle = page.evaluate("""() => new Promise(done => { let n = 0; const o = new MutationObserver(l => n += l.length);
+      o.observe(document.body, {subtree: true, childList: true, attributes: true, characterData: true});
+      setTimeout(() => { o.disconnect(); done(n); }, 2000); })""")
+    print("idle mutations", idle, "errors", errors[:5])
+    browser.close()

@@ -1,0 +1,136 @@
+# Backend contract
+
+## Editorial data
+
+All 188 sentence IDs are stable within their editions. Amodei’s 160 IDs retain the names from the original ten packets, including eight author footnotes. OpenAI’s 28 IDs use the `oa-` prefix. A sentence has a paragraph ID, exact displayed words, and half-open ranges in code points, UTF-8 bytes, and UTF-16 units. Coordinates are relative to the visible paragraph or footnote text and bound to the edition’s SHA-256. Inline references preserve the author’s labels and targets. A footnote can have references of its own.
+
+The two original essays are supplied as Markdown captures. Amodei’s capture is the exact earlier reader input, pinned to private source revision `5ade04302443a34553de97a88109e2d2dc2df3dd`. OpenAI’s capture uses the supplied article paragraphs and the publisher’s one inline link. Its date records the operator’s confirmation and dated launch post. The source page displays the year. The supplied launch post is described as related material in the synthesis.
+
+Each statement response keeps four pieces available together.
+
+| Field | What the reader can inspect |
+| --- | --- |
+| `original_text`, `source_check`, `span` | Literal text and offsets checked against the pinned source capture |
+| `annotation`, `terms`, `topic_ids` | A short explanation, context for a newcomer, and stable topic labels |
+| `references`, `checks` | The author’s reference occurrences and separate editorial findings with scoped source locators |
+| `argument`, `comparisons` | A bounded typed graph and explicit peer sentences from the other edition |
+
+A literal match verifies transcription. A finding’s status applies to its precise scope. `documented` means the record establishes the observation stated in that finding. `attributed` establishes an account or announcement. `qualified` states a limitation or condition on the evidence. `open` identifies a question the available record leaves unresolved. A disclosed company action can carry a date and exact source without independently measuring its effect.
+
+The annotation review compared both prose fields with each of the 188 source sentences. For a new annotation, name the person or institution, the action or rule, and the scope the cited material supports. Define unfamiliar terms where the reader encounters them and preserve whether the author is reporting, proposing, estimating, or asking a question.
+
+Argument arrows identify a relationship and its rationale. Support and motivation edges form an acyclic dependency subset. `root_basis` identifies exact claim anchors, same-paragraph context, or same-edition topic context. A topic owns a label and light/dark color values independent of the type of any arrow. Cross-essay comparisons carry a relation and exact IDs on both sides. The comparison layer records editorial readings with reciprocal links.
+
+## Comparisons
+
+`comparisons` holds thirteen points both essays address. A comparison has a `title` (the point at issue), a `stance`, each author’s position in one line in `short` and in a few sentences in `positions`, a `crux` saying what separates the positions or what they share, a `topic_id`, and the sentences on each side in `sides`. The stances, strongest difference first, are `disagree`, `amodei_only`, `openai_only`, `differently` and `agree`. The two `_only` stances mean one author proposes something the other does not mention. Two comparisons are disagreements: whether meeting safety requirements is enough or capability should also be capped, and whether the rules should be law or standards the developers agree. A sentence’s marks carry `comparison_stance`, the strongest stance among its comparisons.
+
+## What the reading interface needs first
+
+A section arrives with `sentences`: for each sentence, its range in its paragraph, its topics, how many findings cover it (`findings`), how many sources its author links in it (`links`), how many more its note names (`named`), and the comparisons and claims it belongs to. The page marks the essay and enables its tabs from these before it requests a sentence’s detail. A section’s `title_by` is `author` for a heading the author wrote and `reader` for a name this site gave an unheaded part.
+
+A source can list `aliases`, the exact names the notes use for it. `annotation.mentions` and each finding’s `mentions` give the first place a note names each source, as code-point ranges with the source’s title and address. Names match as whole words, longest first. The `sources` document lists every source once with `linked_by` (the essays whose authors link it), `essay_of`, the findings and sentences that use it, and `mentioned_in`. A source with an empty `linked_by` was added in research.
+
+Topics belong to `families`, and their colours are computed from the families by `npm run topic-colours` in `web/`. Each claim in the argument has a short `title` beside its sentence.
+
+## Sourced notes
+
+`src/frontier_reader/data/notes.json` holds 988 notes for 147 of Amodei’s sentences, one for each check in the ten Round 7 returns. A note adds one fact to its sentence and names its source: `heading`, `text`, `status`, `date`, `url`, `locator`, and the source’s title and kind where the return gave them. A check that gives no title takes the one the returns’ source registers record for the same address. Its `id` is `<sentence>#<n>`, the check’s position in the return. `python3 tools/import_notes.py --returns DIRECTORY` stages the returns’ own wording in `build/notes_raw.json` after confirming each archive against the intake receipt. The committed notes are those rows edited for readers: the wording was rewritten under the humanizer rules with every number kept, the status mapped to five values (`on_record`, `stated`, `caveat`, `open`, `background`), and the date reduced to the source’s own date. A statement carries its `notes`, and a section’s marks carry the count.
+
+## Dated events
+
+`src/frontier_reader/data/events.json` holds 231 dated events, drawn from the 485 chronology records in nine of the ten Round 7 returns (packet 03 has none). An event has a `start` that is a year, a month or a day, an optional `end`, the date the public record appeared where that is later (`public`), `planned` for something announced that had not been shown to happen when the essay was published, a `kind` (`law`, `policy`, `publication`, `statement`, `test`, `release`, `agreement`, `action`), an `actor`, a `title`, a `text`, a `limit` saying what the record does not show, its `sources` with title and location, the `sentences` the return ties it to directly, and `context` for sentences on the same subject. Direct events cover 146 of Amodei’s 160 sentences.
+
+`python3 -I tools/import_events.py --returns DIRECTORY` stages the returns’ own wording in `build/events_raw.json`, one row per event with every packet’s record of it as a variant. Records merge when they start on the same date and share a source address or a clearly matching title. The committed events are those rows edited for readers under the humanizer rules: one title and one text per event with every number kept, and rows the editors identified as one event folded together. A statement carries `events.direct` and `events.context` as ids, a section’s marks carry the direct count, and the `timeline` document holds every event in date order with the day each essay was published.
+
+The `sources` document also lists, under `cited_in_notes`, each source that only a note cites, with the notes that cite it. A source in the main list carries the `notes` that cite its address.
+
+## Research packets
+
+The scripts this section and the three after it name (`tools/build_packets.py`, the importers and the validators) build research packets and import their returns. They are kept in the working checkout and are not in the public repository, which holds the data they wrote.
+
+`python3 tools/build_packets.py` writes ten Round 8 research packets, one ZIP each, to `~/Downloads/frontier-essays-round-8`. Together they assign every sentence of both essays to one packet by subject; Round 7 covered Amodei’s essay only. A packet holds the request, a page on what good work looks like with a worked example, the owner’s direction in his words, both essays, pictures of the site, the ten Round 7 research memos, everything the reader holds for the packet’s sentences already in the return format, the reader’s complete data, and `validate_return.py`, a copy of `tools/packet_validator.py`.
+
+A return has three levels. For each sentence: its kind, an explanation that is not a rewording, and sourced notes marked as supporting, complicating or cutting against it. For the argument: claims and links, each link with words for the arrow, one sentence that says it aloud and whether the author states it, and each claim with the strongest published case for and against from named people. For the world the essays refer to: sources, dated events, and a reference file of who is named, what each number counts and how each precedent works. The comparisons and a memo complete it, and anything that fits no file goes in `EXTRAS/`. The validator checks form and cross-references and must print `0 problems`. The same inputs give the same bytes.
+
+## What the backend serves
+
+Run `frontier-reader build DIRECTORY`. The first file is `manifest.json` and the schema is `frontier-reader.bundle.v1`. Its catalog contains both outlines and the shared topic definitions. Each object descriptor has a relative `path`, SHA-256, and byte length. The object path contains the digest. Build writes objects before replacing the manifest and retains previous immutable objects for callers with older descriptors.
+
+| Read | Where to look |
+| --- | --- |
+| Open an essay section | `sections[edition_id][section_id]` in the manifest |
+| Select a sentence in that section | `statements[sentence_id]` in that section, including its attached footnotes |
+| Open a sentence from a cross-link | Resolve the `statement_index` once and look up the target ID |
+| Open a source and its uses | Resolve the `source_index` and look up the shared source ID |
+| Explore at essay or corpus scale | `graph`, `comparison`, `synthesis`, `glossary`, `sources`, or `search` from the manifest |
+| Read the complete captured original | `originals[edition_id]` |
+
+The statement payload includes compact citation cards. A source shard additionally returns the other citation occurrences and finding IDs. Whole-essay graph, synthesis and search are separate requests. The local server binds to IPv4 loopback and serves the manifest and its verified objects. It returns ETags and conditional responses. Restart it after building a new manifest to serve that revision.
+
+## Internal editorial views
+
+`frontier-reader research`, `frontier-reader packet 01` and `frontier-reader report` give maintainers the ten return summaries, archive provenance and review notes. The static build uses the curated reader synthesis and sentence annotations. Internal reports, return summaries and intake receipts stay in the local editorial views.
+
+The build reuses patterns from VP–VNP’s literal selectors and authored comparisons, Quantum’s statement-level evidence, and Quartic’s content-addressed publication. The implementation and package data are standalone.
+
+## Return audit
+
+The audit tool reads all ten current Round 7 ZIPs and their ten original assignments from selected directories. It checks declared archive members, source text and exact sentence ownership and emits `intake.json` plus staged text. Keep staging outside the package data.
+
+```sh
+python3 tools/audit_returns.py \
+  --inputs /path/to/original-packets \
+  --returns /path/to/round-7-returns \
+  --output build/intake
+```
+
+Review staged notes and public source locators before editing the corpus. The admitted findings cover the essay’s substantive claims in proportion to the evidence. Archive code, visualizations, inherited check payloads and earlier rounds stay with the original archives. Their inventory and digests are retained in the [intake receipt](../src/frontier_reader/data/intake.json). The original publishers retain rights in the captured essays.
+
+## Build measurements
+
+The initial comparison uses two reads per edition for the catalog and first section. In the build of 30 November 2026 with the sourced notes and dated events, these total 10,338 gzip bytes for Amodei and 4,553 for OpenAI at Python’s default gzip settings. The 188 sentence-detail objects have a median of 3,112 gzip bytes and a maximum of 9,587. The `timeline` document is 66,779 gzip bytes and the `sources` document 56,723; each is read once, when a reader first opens a Timeline or Sources view. These are file-size measurements. The suite checks a 25 KiB startup budget and a 12 KiB sentence-detail budget, and separately exercises the HTTP contract.
+
+## Round 8 returns
+
+`tools/import_round8.py` reads the ten Round 8 return ZIPs in place, checks each again with
+`tools/packet_validator.py`, and writes four files. `notes.json` holds every sentence's notes for
+both essays; each note says how it bears on its sentence (`supports`, `complicates`, `against`,
+`background`) and whose document it cites (`party`). `events.json` holds the dated events, with
+rows that several returns gave for one event joined. `research.json` holds each sentence's kind
+and explanation, the reference rows (who is named, what a number counts, how a precedent works,
+terms), the table of sources, and a receipt naming each archive by its digest. The `argument`
+part of `corpus.json` holds the claims and links as revised: each link has the words on its
+arrow (`label`), the link as a sentence (`reads_as`), and whether the author states it
+(`basis`, `stated_in`); each claim has the published case for and against it.
+
+`tools/round8_decisions.json` records the choices a rule cannot make: which same-day rows are one
+event, the ids and kinds of new claims, and which return's version of a claim wins.
+`tools/round8_additions.json` holds sources added by hand after the returns, in the same form.
+The comparisons in `corpus.json` are edited by hand from the returns' rows. A comparison may carry
+`elsewhere`: what a company said outside its essay, as a dated event, shown apart from the
+essay's own position.
+
+## Round 9 packets
+
+`tools/build_commentary_packets.py` writes ten packets asking for the commentary a reader sees
+first beside each sentence: what the sentence means, how the thing in it works, and what it does
+in the argument, with one to four questions a reader would ask and their answers. A return must
+pass `tools/commentary_validator.py`, which refuses disclaimer wording in the commentary.
+
+## Round 9 returns
+
+`tools/import_round9.py` reads the ten Round 9 return ZIPs in place, checks each with
+`tools/commentary_validator.py` against the packet it answers, and writes `commentary.json`. For
+every sentence of both essays it holds `commentary` (the paragraph the pane shows first),
+`questions` (each with its answer, the kind of reader it is for, and the source and place of the
+answer), `connects` (other sentences to read with this one, and how), `caveat`, and two lists of
+that sentence's note ids: `notes_first` come first in the Notes tab and `notes_drop` are put aside
+behind an opener. A note added by hand (`tools/round8_additions.json`) is never put aside. Sources
+the returns added are in `sources`; a source the site already held keeps its id.
+
+A statement's `reading` carries the commentary, the questions with their sources resolved, and the
+links. `notes` come in reading order, with `aside: true` on those put aside. The search index
+carries each sentence's commentary and questions, which the Questions page lists. Corrections the
+Round 9 researchers found in the Round 8 record (a source's title, where in a source a fact is)
+are in `tools/round8_decisions.json` under `corrections` and are applied by the Round 8 importer.

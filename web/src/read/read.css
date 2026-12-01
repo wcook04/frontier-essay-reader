@@ -1,0 +1,1699 @@
+/* The reading view: contents, the essay, the pane. The essay scrolls with the window; the two
+   columns beside it stay under the top bar. */
+
+.read {
+  display: grid;
+  grid-template-columns: var(--col-contents) minmax(24rem, var(--measure)) minmax(22rem, 1fr);
+  column-gap: var(--col-gap);
+  align-items: start;
+  /* The essay keeps its measure; the pane takes what is left, up to 46rem; a wider window centres all three. */
+  max-width: calc(var(--col-contents) + var(--measure) + 46rem + 2 * var(--col-gap) + var(--space-5));
+  margin: 0 auto;
+  padding: 0 0 0 var(--space-5);
+}
+
+.read__column {
+  min-width: 0;
+  padding: var(--space-7) 0 30vh;
+}
+
+.read__contents {
+  display: none;
+  margin-bottom: var(--space-5);
+}
+
+/* ---- The essay -------------------------------------------------------------------------- */
+
+.essay {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: var(--read-fs);
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.essay__head {
+  margin-bottom: var(--space-6);
+}
+
+.essay__title {
+  font-size: clamp(1.9rem, 1.4rem + 1.2vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.014em;
+}
+
+.essay__by {
+  margin-top: var(--space-3);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+
+/* How the page works, once, in the interface's own face. */
+.essay__how {
+  margin-top: var(--space-4);
+  padding: 0.6rem 0.85rem;
+  border-left: 2px solid var(--rule-strong);
+  background: color-mix(in oklab, var(--ink) 3.5%, transparent);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.essay__section {
+  scroll-margin-top: calc(var(--topbar-h) + 1.25rem);
+}
+
+.essay__h2 {
+  margin: 2.6rem 0 1.1rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.008em;
+}
+
+.blk {
+  position: relative;
+  margin: 0 0 1.05em;
+  scroll-margin-top: calc(var(--topbar-h) + 1.25rem);
+}
+
+.blk__text {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.blk--list_item,
+.blk--footnote {
+  padding-left: 1.9em;
+}
+
+.blk--list_item[data-depth="1"] {
+  margin-left: 1.9em;
+  margin-bottom: 0.6em;
+}
+
+.blk__marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.4em;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.blk__label {
+  font-weight: 600;
+}
+
+/* The paragraph's number, which the source lists cite as "¶12". */
+.blk__n {
+  position: absolute;
+  top: 0.42em;
+  right: calc(100% + 1.55rem);
+  color: var(--ink-3);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  user-select: none;
+}
+
+.blk--list_item[data-depth="1"] .blk__n {
+  right: calc(100% + 1.55rem + 1.9em);
+}
+
+.essay__notes {
+  margin-top: 3rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--rule-strong);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.essay__notes .essay__h2 {
+  margin-top: 1.4rem;
+  font-size: 1.25rem;
+}
+
+/* A sentence. At rest it is prose over the faintest line of its topic's colour; the pointer
+   tints it; amber marks the one the pane holds. After the Library's reader/phrases.css, where an
+   underline stops short of its phrase's end so two neighbouring sentences read as two. */
+.s {
+  --line: color-mix(in oklab, var(--tone, var(--ink-3)) 17%, transparent);
+  padding-bottom: 2px;
+  border-radius: 1px;
+  background-image: linear-gradient(var(--line), var(--line));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: calc(100% - 4px) 1px;
+  cursor: pointer;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .s:hover {
+    --line: color-mix(in oklab, var(--tone, var(--ink-3)) 70%, transparent);
+    background-color: color-mix(in oklab, var(--tone, var(--ink-3)) 12%, transparent);
+    background-size: calc(100% - 4px) 2px;
+  }
+}
+
+.s[data-point] {
+  --line: color-mix(in oklab, var(--tone, var(--ink-3)) 70%, transparent);
+  background-color: color-mix(in oklab, var(--tone, var(--ink-3)) 12%, transparent);
+  background-size: calc(100% - 4px) 2px;
+}
+
+.s[data-follow],
+.s[data-pin] {
+  --line: var(--lit-line);
+  background-color: var(--pin-wash);
+  background-size: calc(100% - 4px) 2px;
+}
+
+.s:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 1px;
+}
+
+/* The author's own links keep a link's look: a dotted line of the ink, close under the words. */
+.cite {
+  color: inherit;
+  text-decoration: underline dotted 1.5px color-mix(in oklab, var(--ink) 55%, transparent);
+  text-underline-offset: 0.16em;
+}
+
+.cite:hover {
+  text-decoration-color: var(--ink);
+}
+
+.fnref,
+.fnmark {
+  font-family: var(--font-sans);
+  font-size: 0.68em;
+  font-weight: 600;
+  line-height: 0;
+}
+
+.fnmark {
+  padding-left: 0.1em;
+  color: var(--ink-2);
+}
+
+.fnref a {
+  padding: 0 0.15em;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.fnref a:hover {
+  color: var(--ink);
+}
+
+/* The rail: one band per sentence in its topic's colour, at the paragraph's left edge. */
+.rail {
+  position: absolute;
+  left: -1.05rem;
+  top: 0.42em;
+  bottom: 0.42em;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 3px;
+}
+
+.rail i {
+  flex: 1 1 0;
+  min-height: 3px;
+  border-radius: 2px;
+  background: var(--tone, var(--ink-3));
+  opacity: 0.85;
+  cursor: pointer;
+}
+
+.rail i[data-follow],
+.rail i[data-pin] {
+  background: var(--lit-line);
+  opacity: 1;
+  box-shadow: 0 0 0 1px var(--lit-line);
+}
+
+/* The other essay's name, on the line where a sentence it also addresses begins. */
+.signs {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 0.55rem);
+  width: 3.2rem;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sign {
+  position: absolute;
+  left: 0;
+  display: none;
+  padding: 0 0.35em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-3);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    color var(--t-hover) var(--ease-out),
+    border-color var(--t-hover) var(--ease-out);
+}
+
+.sign[data-placed] {
+  display: block;
+}
+
+/* The other essay disagrees here: the tag is filled and carries the unequal sign. */
+.sign[data-stance="disagree"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.sign[data-stance="disagree"]:hover,
+.sign[data-stance="disagree"][data-point] {
+  border-color: var(--ink);
+  color: var(--ground);
+}
+
+.sign[data-stance="disagree"][data-follow],
+.sign[data-stance="disagree"][data-pin] {
+  border-color: var(--lit-line);
+  background: var(--lit-wash);
+  color: var(--ink);
+}
+
+.sign[data-stance="disagree"] .stance-mark {
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.2em;
+}
+
+.sign:hover,
+.sign[data-point] {
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+
+.sign[data-follow],
+.sign[data-pin] {
+  border-color: var(--lit-line);
+  background: var(--lit-wash);
+  color: var(--ink);
+}
+
+/* ---- Contents ----------------------------------------------------------------------------- */
+
+.contents {
+  position: sticky;
+  top: var(--topbar-h);
+  height: calc(100dvh - var(--topbar-h));
+  min-width: 0;
+  font-size: var(--fs-ui);
+}
+
+.contents__scroll {
+  height: 100%;
+  padding: var(--space-7) var(--space-2) var(--space-6) 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.contents__close {
+  display: none;
+}
+
+.contents__h {
+  margin: 0 0 var(--space-3);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.contents__h:not(:first-of-type) {
+  margin-top: var(--space-6);
+}
+
+.contents__note {
+  margin-top: var(--space-3);
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+}
+
+.toc,
+.toc__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc__section {
+  padding: 0.15rem 0 0.8rem 0.7rem;
+  border-left: 2px solid var(--rule);
+}
+
+.toc__section[data-current] {
+  border-left-color: var(--lit-line);
+}
+
+.toc__title {
+  display: block;
+  color: var(--ink-2);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+.toc__section[data-current] .toc__title,
+.toc__title:hover {
+  color: var(--ink);
+}
+
+.toc__items {
+  margin-top: 0.4rem;
+}
+
+.toc__items a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding: 0.14rem 0;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.toc__items a:hover {
+  color: var(--ink);
+}
+
+.toc__items .topic__dot {
+  align-self: center;
+}
+
+/* One tick per sentence. */
+.ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 0.5rem;
+}
+
+.ribbon i {
+  width: 5px;
+  height: 13px;
+  border-radius: 1.5px;
+  background: var(--tone, var(--ink-3));
+  cursor: pointer;
+  transition: transform var(--t-hover) var(--ease-out);
+}
+
+.ribbon i:hover {
+  transform: scaleY(1.3);
+}
+
+.ribbon i[data-on] {
+  position: relative;
+  z-index: 1;
+  background: var(--lit-line);
+  box-shadow:
+    0 0 0 1.5px var(--ground),
+    0 0 0 3px var(--lit-line);
+}
+
+.topics__family + .topics__family {
+  margin-top: 0.65rem;
+}
+
+.topics__name {
+  margin-bottom: 0.15rem;
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+}
+
+.topics__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  width: 100%;
+  margin-left: -0.3rem;
+  padding: 0.2rem 0.4rem 0.2rem 0.3rem;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.topics__row .topic__dot {
+  align-self: center;
+  width: 0.7em;
+  height: 0.7em;
+}
+
+.topics__row:hover {
+  color: var(--ink);
+  background: color-mix(in oklab, var(--tone) 10%, transparent);
+}
+
+.topics__row[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  background: color-mix(in oklab, var(--tone) 16%, transparent);
+}
+
+.topics__label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ---- The pane ----------------------------------------------------------------------------- */
+
+.pane {
+  position: sticky;
+  top: var(--topbar-h);
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--topbar-h));
+  min-width: 0;
+  border-left: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.pane__band {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.25rem;
+  padding: 0.4rem var(--space-3) 0.4rem var(--space-4);
+}
+
+.pane[data-state="selected"] {
+  box-shadow: inset 3px 0 0 var(--lit);
+}
+
+/* Auto select | Manual, from the Library reader (reader/page/map-pane.css). */
+.mode-switch {
+  flex: none;
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rule-control);
+  border-radius: 999px;
+  background: var(--sunk);
+}
+
+.mode-switch__side {
+  min-height: 1.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    color var(--t-hover) var(--ease-out);
+}
+
+.mode-switch__side:hover:not(.is-on):not(:disabled) {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.mode-switch__side:disabled {
+  color: var(--ink-3);
+  cursor: default;
+}
+
+.mode-switch__side.is-on {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--rule-strong);
+  cursor: default;
+}
+
+.pane__state {
+  flex: 1 1 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+
+.pane__words {
+  color: var(--ink);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.stepper {
+  flex: none;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.stepper__side {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.stepper__side:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+
+.stepper__side:disabled {
+  color: color-mix(in oklab, var(--ink-3) 55%, transparent);
+  cursor: default;
+}
+
+.stepper__at {
+  min-width: 4.6rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* The four views, as tabs: the open one carries the ink rule; one with nothing to show is greyed. */
+.tabs {
+  flex: none;
+  display: flex;
+  gap: var(--space-1);
+  padding: 0 var(--space-3) 0 var(--space-4);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.tabs__tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  margin-bottom: -1px;
+  padding: 0.55rem 0.7rem 0.6rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--t-hover) var(--ease-out);
+}
+
+.tabs__tab:first-child {
+  margin-left: -0.7rem;
+}
+
+.tabs__tab:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.tabs__tab[aria-selected="true"] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tabs__tab:disabled {
+  color: color-mix(in oklab, var(--ink-3) 55%, transparent);
+  cursor: default;
+}
+
+.pane__body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The notes take the height they need, and the graph takes all the rest. With many notes the
+   graph keeps the share the reader set with the bar, and the notes scroll. */
+.pane:has(.dock:not([data-hidden])) .pane__body {
+  flex: 0 1 auto;
+  min-height: 9rem;
+}
+
+/* A view: this site's words in the sans face. The authors' words are always serif. */
+.view {
+  padding: var(--space-4) var(--space-5) var(--space-5) var(--space-4);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.view--empty {
+  color: var(--ink-2);
+}
+
+.view__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.7em;
+  margin: 0 0 0.45rem;
+  color: var(--ink);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.view__aside {
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+.view__foot {
+  margin-top: var(--space-4);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.textlink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+
+.textlink:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Context: the background first, in the largest type in the pane. */
+.explain__kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.9rem;
+  margin-bottom: var(--space-3);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.context__lead {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* The research notes: every heading in view, one note open. */
+.context .snotes {
+  margin-top: var(--space-5);
+}
+
+.snote {
+  border-top: 1px solid var(--rule);
+}
+
+.snote:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.snote__head {
+  display: grid;
+  gap: 0.08rem;
+  width: 100%;
+  padding: 0.45rem 0.1rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.snote__head:hover .snote__heading {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.snote[data-open] .snote__heading {
+  font-weight: 600;
+}
+
+/* Under the heading: how the note bears on the sentence, who published the source, whose
+   document it is, and the year. A reader can weigh a note before opening it. */
+.snote__from {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.55em;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+
+.snote__whose {
+  min-width: 0;
+}
+
+/* How a note bears on its sentence: a shape and a word. The shapes are in ink, not in colours
+   that would read as good and bad. */
+.bears {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.38em;
+  color: var(--ink-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bears::before {
+  content: "";
+  flex: none;
+  width: 0.56em;
+  height: 0.56em;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  transform: translateY(-0.03em);
+}
+
+.bears[data-bears="supports"]::before {
+  background: currentColor;
+}
+
+.bears[data-bears="complicates"]::before {
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+.bears[data-bears="background"]::before {
+  height: 0;
+  border-width: 1.5px 0 0;
+  border-radius: 0;
+  transform: translateY(-0.28em);
+}
+
+.bearsbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.35rem;
+  margin: 0 0 0.5rem;
+  font-size: var(--fs-sm);
+}
+
+.bearsbar__each {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  padding: 0.08rem 0.55rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.bearsbar__each:hover,
+.bearsbar__each[aria-pressed="true"] {
+  border-color: var(--ink-3);
+  background: color-mix(in oklab, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+
+.bearsbar__each .num {
+  color: var(--ink-3);
+}
+
+.bearsbar__aside {
+  margin-left: 0.3rem;
+  color: var(--ink-3);
+}
+
+/* What kind of statement the sentence is, before its topics. */
+.kind {
+  margin-left: auto;
+  color: var(--ink-3);
+  white-space: nowrap;
+  cursor: help;
+}
+
+/* Who is named, what a number counts, how a precedent works. */
+.refrows {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.15rem 0 0;
+}
+
+.refrow dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.refrow dd {
+  margin: 0;
+}
+
+.refrow__from {
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+/* What the sources leave open, and what was looked for and not found. */
+.unsettled,
+.other {
+  margin-top: var(--space-5);
+}
+
+.unsettled .view__label + .unsettled__list + .view__label {
+  margin-top: var(--space-4);
+}
+
+.unsettled__list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  list-style: none;
+  text-wrap: pretty;
+}
+
+.unsettled__list li {
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--rule-strong);
+}
+
+.other__text {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.other__places {
+  white-space: normal;
+}
+
+.other__text a {
+  color: var(--ink);
+}
+
+.dock__basis {
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+.dock__cases {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+.snote__body {
+  padding: 0 0.1rem 0.7rem;
+}
+
+.snote__text {
+  text-wrap: pretty;
+}
+
+.snote__source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.8rem;
+  margin-top: 0.4rem;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+.snote__source a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.snote__status {
+  padding: 0 0.45em;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Terms and footnotes: one row of openers under the explanation. */
+.extras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  margin-top: var(--space-3);
+  font-size: var(--fs-ui);
+}
+
+.extras__lead {
+  color: var(--ink-2);
+}
+
+.extras__open {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font-size: var(--fs-ui);
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.extras__open:hover,
+.extras__open[aria-expanded="true"] {
+  border-color: var(--ink-3);
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+
+.extras__body {
+  flex: 1 1 100%;
+  margin-top: 0.15rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.extras__body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.extras__note {
+  flex: 1 1 100%;
+  margin-top: 0.15rem;
+  font-size: 1rem;
+}
+
+[data-flash] {
+  animation: flash 1.4s var(--ease-out) 1;
+}
+
+@keyframes flash {
+  0%,
+  35% {
+    background-color: var(--pin-wash);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Sources. */
+.finding + .finding {
+  border-top: 1px solid var(--rule);
+}
+
+.finding__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  width: 100%;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.finding__head:disabled {
+  cursor: default;
+}
+
+.finding[data-open] .finding__head {
+  padding-bottom: 0.15rem;
+}
+
+.finding__head .glyph {
+  align-self: center;
+}
+
+.finding__head strong {
+  flex: none;
+  font-weight: 600;
+}
+
+.finding__peek {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.finding__head:hover:not(:disabled) .finding__peek {
+  color: var(--ink);
+}
+
+.finding__body {
+  padding-bottom: 0.8rem;
+}
+
+.finding__text {
+  text-wrap: pretty;
+}
+
+.finding__also {
+  margin-top: 0.6rem;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.srcs {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.src {
+  display: grid;
+  gap: 1px;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--rule-strong);
+  font-size: var(--fs-ui);
+  line-height: 1.4;
+}
+
+.src__title {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+
+
+.src__meta {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.src__tag {
+  margin-left: 0.6em;
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+.src__where {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+/* The other essay on this. */
+.compare__row + .compare__row {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+}
+
+.compare__kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.9rem;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.compare__title {
+  margin: 0.45rem 0 0.5rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.compare__short {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.compare__short > div {
+  display: grid;
+  grid-template-columns: 4.2rem minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.compare__short dt {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.compare__short dd {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.compare__short [data-absent] dd {
+  color: var(--ink-3);
+}
+
+.compare__crux {
+  margin: var(--space-3) 0 var(--space-4);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.compare__quotes {
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* The graph, docked under the tabs. Its bar is the handle that sets how much of the pane it takes. */
+.dock {
+  flex: 1 1 calc(var(--dock, 0.24) * 100%);
+  display: flex;
+  flex-direction: column;
+  min-height: max(11rem, calc(var(--dock, 0.24) * 100%));
+  border-top: 1px solid var(--rule-strong);
+  container-type: inline-size;
+}
+
+/* The drawing above its explanation; side by side when the pane is wide enough for both. */
+.dock__main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-top: 1px solid var(--rule);
+}
+
+@container (min-width: 40rem) {
+  .dock__main {
+    flex-direction: row;
+  }
+
+  .dock__main .dock__canvas {
+    flex: 1 1 54%;
+    min-height: 9rem;
+  }
+
+  .dock__main .dock__explain {
+    flex: 1 1 46%;
+    max-height: none;
+    border-top: 0;
+    border-left: 1px solid var(--rule);
+  }
+}
+
+.dock[data-hidden] {
+  flex: none;
+  min-height: 0;
+}
+
+.dock__bar {
+  flex: none;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem var(--space-3);
+  padding: 0.5rem var(--space-3) 0.45rem var(--space-4);
+  background: var(--surface);
+  cursor: row-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.dock[data-hidden] .dock__bar {
+  cursor: default;
+}
+
+/* A short grip in the middle of the bar's top edge. */
+.dock:not([data-hidden]) .dock__bar::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 2.25rem;
+  height: 3px;
+  margin-left: -1.125rem;
+  border-radius: 2px;
+  background: var(--rule-strong);
+}
+
+.dock__name {
+  flex: none;
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+
+.dock__lead {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.dock__map,
+.dock__toggle {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.dock__map:hover,
+.dock__toggle:hover {
+  color: var(--ink);
+}
+
+.dock__canvas {
+  flex: 1 1 auto;
+  min-height: 6.5rem;
+}
+
+/* Under the drawing: the claim in two sentences, then why each neighbour is linked to it. The
+   text takes the height it needs, up to half the graph's frame, and scrolls past that. */
+.dock__explain {
+  flex: 0 1 auto;
+  min-height: 3.2rem;
+  padding: 0.55rem var(--space-4) 0.7rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+}
+
+.dock__claim {
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.dock__claim strong {
+  font-weight: 600;
+}
+
+.dock__places {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.dock__links {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+
+.dock__links li {
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--rule-strong);
+}
+
+.dock__links li[data-lit] {
+  border-left-color: var(--lit-line);
+  color: var(--ink);
+}
+
+.dock__rel {
+  color: var(--ink);
+}
+
+.dock__other {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* A source named in a note: a link to that source. */
+.mention {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.mention:hover {
+  text-decoration-color: currentColor;
+}
+
+.sources section + section {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+
+/* ---- Narrower windows ------------------------------------------------------------------- */
+
+/* Two columns: the contents fold into a sheet behind a button. */
+@media (max-width: 87.4em) {
+  .read {
+    grid-template-columns: minmax(24rem, var(--measure)) minmax(22rem, 1fr);
+    max-width: calc(var(--measure) + 46rem + var(--col-gap) + var(--space-5) + 2.4rem);
+    padding-left: calc(var(--space-5) + 2.4rem);
+  }
+
+  .read__contents {
+    display: inline-flex;
+  }
+
+  .contents {
+    position: fixed;
+    inset: var(--topbar-h) auto 0 0;
+    z-index: 15;
+    width: min(21rem, 88vw);
+    height: auto;
+    border-right: 1px solid var(--rule-strong);
+    background: var(--surface);
+    box-shadow: var(--shadow-sheet);
+    transform: translateX(-102%);
+    visibility: hidden;
+    transition:
+      transform var(--t-panel) var(--ease-out),
+      visibility 0s linear var(--t-panel);
+  }
+
+  .contents[data-open] {
+    transform: none;
+    visibility: visible;
+    transition: transform var(--t-panel) var(--ease-out);
+  }
+
+  .contents__scroll {
+    padding: var(--space-4) var(--space-4) var(--space-6);
+  }
+
+  .contents__close {
+    display: inline-flex;
+    margin-bottom: var(--space-4);
+  }
+}
+
+/* One column: the pane is the lower part of the window. */
+@media (max-width: 56em) {
+  .read {
+    display: block;
+    padding: 0 var(--space-4) 0 calc(var(--space-4) + 0.9rem);
+  }
+
+  .read__column {
+    padding-bottom: 58vh;
+  }
+
+  .signs,
+  .blk__n,
+  .pane__state {
+    display: none;
+  }
+
+  .pane__band {
+    justify-content: space-between;
+  }
+
+  .pane {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 10;
+    height: 46dvh;
+    border-top: 1px solid var(--rule-strong);
+    border-left: 0;
+    box-shadow: 0 -10px 30px -18px rgb(25 21 32 / 0.35);
+  }
+
+  .tabs {
+    overflow-x: auto;
+  }
+
+  .dock {
+    display: none;
+  }
+}
+
+/* The few keys worth knowing, at the foot of the contents column. */
+.contents__keys {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.contents__keys > div {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.contents__keys dt {
+  white-space: nowrap;
+}
+
+.contents__keys dd {
+  margin: 0;
+}
+
+/* One limit on the explanation, when there is one. */
+.context__caveat {
+  margin-top: var(--space-3);
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--rule-strong);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.context__caveat-lead {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Questions a reader would ask here: every question in view, one answer open. */
+.asks {
+  margin-top: var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+
+.ask {
+  border-top: 1px solid var(--rule);
+}
+
+.ask__q {
+  display: grid;
+  grid-template-columns: 0.9rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 0.55rem;
+  width: 100%;
+  padding: 0.5rem 0.1rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* A plus that turns to a minus when the answer is open. */
+.ask__mark {
+  position: relative;
+  align-self: center;
+  width: 0.7rem;
+  height: 0.7rem;
+  color: var(--ink-3);
+}
+
+.ask__mark::before,
+.ask__mark::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 0.75px) 0 auto 0;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform var(--t-hover) var(--ease-out);
+}
+
+.ask__mark::after {
+  transform: rotate(90deg);
+}
+
+.ask[data-open] .ask__mark::after {
+  transform: rotate(0deg);
+}
+
+.ask__q:hover .ask__mark,
+.ask[data-open] .ask__mark {
+  color: var(--ink);
+}
+
+.ask__q:hover .ask__text {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.ask[data-open] .ask__text {
+  font-weight: 600;
+}
+
+/* What is not a question (names and terms, the footnote, related sentences) is the same row in grey. */
+.ask[data-quiet] .ask__q {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.ask[data-quiet] .ask__for {
+  overflow: hidden;
+  max-width: 13rem;
+  text-overflow: ellipsis;
+}
+
+.ask[data-quiet][data-open] .ask__q {
+  color: var(--ink);
+}
+
+.ask__a .refrows {
+  margin: 0;
+}
+
+.ask__a .extras__note {
+  margin-top: 0;
+}
+
+.ask__a .snotes {
+  margin: 0;
+}
+
+.ask__for {
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+.ask__a {
+  padding: 0 0.1rem 0.75rem 1.45rem;
+  color: var(--ink);
+  font-size: 0.9688rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* The sentences to read with this one: the place as a link, then how the two connect. */
+.links__list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links__list li {
+  display: grid;
+  gap: 0;
+}
+
+.links__list li span {
+  color: var(--ink-2);
+}
+
+.link__place {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.link__place:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The Notes tab: the research notes, then what was put aside or left open behind openers. */
+.evidence .snotes {
+  margin-top: 0;
+}
+
+.evidence__more {
+  margin-top: var(--space-4);
+}
+
+.evidence .snote:first-child {
+  border-top: 0;
+}
+
+.evidence .snote:first-child .snote__head {
+  padding-top: 0;
+}

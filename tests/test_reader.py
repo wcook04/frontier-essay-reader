@@ -1,0 +1,157 @@
+"""Verify the installed corpus, joins, graph bounds and editorial provenance."""
+
+import copy
+import json
+import unittest
+
+from frontier_reader import Corpus, CorpusError
+from frontier_reader.corpus import DATA_DIR, span
+
+
+class ReaderTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.reader = Corpus.load()
+        cls.raw = json.loads((DATA_DIR / "corpus.json").read_bytes())
+        cls.intake = json.loads((DATA_DIR / "intake.json").read_bytes())
+        cls.snapshots = {key: cls.reader.source_bytes(key) for key in cls.raw["editions"]}
+
+    def assert_rejected(self, edit, message):
+        data = copy.deepcopy(self.raw)
+        edit(data)
+        with self.assertRaisesRegex(CorpusError, message):
+            Corpus(data, self.snapshots, self.intake)
+
+    def test_full_source_and_return_coverage(self):
+        c = self.reader
+        details = [c.statement(key) for key in c.sentence_ids]
+        groups = {edition: [row for row in details if row["edition_id"] == edition]
+                  for edition in ("amodei", "openai")}
+        self.assertEqual({key: len(rows) for key, rows in groups.items()}, {"amodei": 160, "openai": 28})
+        self.assertEqual(len(self.raw["editions"]["amodei"]["footnotes"]), 8)
+        self.assertEqual(len(self.raw["blocks"]), 56)
+        self.assertTrue(all(row["annotation"]["plain_language"] for row in details))
+        self.assertTrue(all(row["source_check"]["kind"] == "literal_snapshot_match" for row in details))
+        packets = c.research()["packet_reviews"]
+        self.assertEqual(len(packets), 10)
+        self.assertEqual(sum(row["raw_checks"] for row in packets), 988)
+        self.assertEqual({key for row in packets for key in row["sentence_ids"]},
+                         {row["id"] for row in groups["amodei"]})
+
+    def test_openai_publication_day_has_provenance(self):
+        edition = self.raw["editions"]["openai"]
+        self.assertEqual(edition["published"], "2026-11-30")
+        self.assertIn("launch post", edition["snapshot"]["date_basis"])
+        self.assertEqual(edition["authors"], ["Sam Altman", "Greg Brockman", "OpenAI"])
+
+    def test_references_keep_original_occurrences_and_share_catalog(self):
+        c = self.reader
+        a = c.statement("capability-measurement.s02")
+        b = c.statement("oa-measurement.s01")
+        r1, = a["references"]
+        r2, = b["references"]
+        self.assertNotEqual(r1["id"], r2["id"])
+        self.assertEqual(r1["source"]["id"], r2["source"]["id"])
+        self.assertEqual(r2["label"], "perplexity")
+        original = b["original_text"]
+        self.assertEqual(original[r2["start"]:r2["end"]], "perplexity")
+        self.assertEqual({r["sentence_id"] for r in c.source("openai-perplexity")["citations"]}, {a["id"], b["id"]})
+
+    def test_nested_footnote_and_locators_are_resolvable(self):
+        row = self.reader.statement("internal-risk-reports.s02")
+        note = next(occurrence for occurrence in row["references"] if occurrence["kind"] == "footnote")
+        self.assertEqual(note["footnote"]["id"], "fn-6")
+        self.assertEqual({row["id"] for row in note["sources"]},
+                         {"openai-internal-risk", "openai-training-safety-cases"})
+        self.assertIn("fn-6.s01", note["footnote"]["sentence_ids"])
+        self.assertTrue(any(check["status"] == "qualified"
+                            for check in self.reader.statement("fn-6.s01")["checks"]))
+
+    def test_exact_neighbors_have_bounded_typed_edges(self):
+        graph = self.reader.neighborhood("safety-thresholds.s04", hops=2, limit=3)
+        nodes = {row["id"] for row in graph["nodes"]}
+        self.assertEqual(len(nodes), 3)
+        self.assertTrue(graph["truncated"])
+        self.assertEqual(graph["root_basis"], "literal_sentence")
+        self.assertTrue(all(edge["from"] in nodes and edge["to"] in nodes for edge in graph["edges"]))
+        side = self.reader.neighborhood("legislation-intro.s01")
+        self.assertIn(side["root_basis"], {"same_passage", "edition_topic"})
+        self.assertTrue(side["nodes"])
+
+    def test_comparisons_resolve_in_both_directions(self):
+        for row in self.reader.comparison()["rows"]:
+            self.assertEqual(set(row["sides"]), {"amodei", "openai"})
+            for edition, ids in row["sides"].items():
+                for key in ids:
+                    detail = self.reader.statement(key)
+                    self.assertEqual(detail["edition_id"], edition)
+                    self.assertIn(row["id"], {peer["id"] for peer in detail["comparisons"]})
+
+    def test_a_comparison_states_both_positions_and_how_they_stand(self):
+        rows = {row["id"]: row for row in self.reader.comparison()["rows"]}
+        stances = [row["stance"] for row in rows.values()]
+        # The research found no point on which the essays contradict each other in so many words.
+        self.assertEqual(stances.count("disagree"), 0)
+        self.assertEqual({row["stance"] for row in rows.values()}, {"amodei_only", "openai_only", "differently", "agree"})
+        self.assertEqual(len({row["title"] for row in rows.values()}), len(rows))
+        for row in rows.values():
+            self.assertEqual(set(row["positions"]), {"amodei", "openai"})
+            self.assertTrue(row["positions"]["amodei"].startswith("Amodei"), row["id"])
+            self.assertTrue(row["positions"]["openai"].startswith("OpenAI"), row["id"])
+            self.assertEqual(set(row["short"]), {"amodei", "openai"})
+            self.assertNotRegex(json.dumps(row), r"(?i)silen", row["id"])
+            # What a company said outside its essay is a dated event, kept apart from the essay's position.
+            for outside in row["elsewhere"]:
+                self.assertIn(outside["edition"], {"amodei", "openai"})
+                self.assertRegex(outside["start"], r"^\d{4}")
+                self.assertTrue(outside["url"].startswith("https://"))
+        # A sentence carries the strongest stance among the comparisons it is in.
+        section = self.reader.section("openai", "two-principles")["sentences"]
+        self.assertEqual(section["oa-limits.s02"]["comparison_stance"], "differently")
+        self.assertEqual(section["oa-safeguards.s01"]["comparison_stance"], "differently")
+        self.assertEqual(section["oa-measurement.s02"]["comparison_stance"], "openai_only")
+        self.assertEqual(section["oa-safeguards.s02"]["comparison_stance"], "differently")
+        self.assertEqual(self.reader.section("openai", "purpose-and-competition")["sentences"]["oa-purpose.s01"]["comparison_stance"], "agree")
+        self.assertIsNone(section["oa-measurement.s03"]["comparison_stance"])
+        placed = [key for thread in self.reader.synthesis()["threads"] for key in thread["comparison_ids"]]
+        self.assertEqual(sorted(placed), sorted(rows))
+        self.assert_rejected(lambda p: p["comparisons"]["safe-or-capped"].update(stance="shared_position"), "invalid comparison label")
+        self.assert_rejected(lambda p: p["comparisons"]["safe-or-capped"]["positions"].pop("openai"), "missing comparison side")
+        self.assert_rejected(lambda p: p["comparisons"]["safe-or-capped"].update(crux=""), "comparison text")
+        self.assert_rejected(lambda p: p["comparisons"]["safe-or-capped"]["short"].update(openai="x" * 91), "too long")
+
+    def test_search_and_semantic_topic_are_separate(self):
+        matches = self.reader.search("perplexity")
+        self.assertEqual({x["edition_id"] for x in matches}, {"amodei", "openai"})
+        self.assertEqual(self.reader.search("perplexity", edition_id="openai", limit=1)[0]["id"], "oa-measurement.s01")
+        statement = self.reader.statement("oa-measurement.s01")
+        self.assertIn("perplexity", {term["id"] for term in statement["terms"]})
+        self.assertIn("thresholds", statement["topic_ids"])
+
+    def test_offsets_include_browser_units(self):
+        self.assertEqual(span("aπ🧪b", 1, 3), {"code_points": [1, 3], "utf8": [1, 7], "utf16": [1, 4]})
+        row = self.reader.statement("oa-measurement.s01")
+        block = self.raw["blocks"][row["anchor"]]
+        visible = "".join(s["text"] for s in block["segments"])
+        begin, end = row["span"]["utf16"]
+        self.assertEqual(visible.encode("utf-16-le")[2 * begin:2 * end].decode("utf-16-le"), row["original_text"])
+
+    def test_rejects_source_drift_and_crossed_comparison(self):
+        with self.assertRaisesRegex(CorpusError, "source digest mismatch"):
+            Corpus(self.raw, {**self.snapshots, "openai": self.snapshots["openai"] + b"\n"}, self.intake)
+        self.assert_rejected(lambda p: p["sentences"]["oa-measurement.s01"].update(start=1),
+                             "invalid literal sentence span")
+        self.assert_rejected(
+            lambda p: p["comparisons"]["perplexity-as-input"]["sides"]["openai"].append("capability-measurement.s01"),
+            "crossed editions",
+        )
+
+    def test_rejects_a_new_argument_cycle(self):
+        def add_cycle(p):
+            p["argument"]["edges"].append({"from": "pace-frontier", "relation": "supports", "to": "risk-shapeable",
+                                           "why": "A deliberately cyclic test relation."})
+        self.assert_rejected(add_cycle, "motivation edges contain a cycle")
+
+
+if __name__ == "__main__":
+    unittest.main()

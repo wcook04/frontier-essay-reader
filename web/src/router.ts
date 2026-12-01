@@ -1,0 +1,94 @@
+// The address names the view and what is selected in it, so every state can be linked and Back works.
+//   #/read/amodei                     an essay, following the reading position
+//   #/read/amodei/<sentence>          a selected sentence (?v=evidence|timeline|sources|compare, ?c=<claim in the graph>)
+//                                     (?q=<n> opens the nth question answered under the sentence)
+//   #/compare   #/map?c=<claim>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
+//   #/questions?for=<kind of reader>&e=<essay>
+
+import { useSyncExternalStore } from "react";
+import type { EditionId, ReaderKind } from "./api";
+
+/** The pane's views of a sentence. "notes" is the context, the one every sentence has; "evidence" is the research notes. */
+export type PaneView = "notes" | "evidence" | "timeline" | "sources" | "compare";
+export const PANES: readonly PaneView[] = ["notes", "evidence", "timeline", "sources", "compare"];
+
+export type Route =
+  | { view: "read"; edition: EditionId; sentence?: string; pane: PaneView; claim?: string; ask?: number }
+  | { view: "questions"; reader?: ReaderKind; edition?: EditionId }
+  | { view: "compare"; row?: string }
+  | { view: "map"; claim?: string }
+  | { view: "sources"; source?: string }
+  | { view: "timeline"; event?: string; sentence?: string };
+
+export function parse(hash: string): Route {
+  const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");
+  const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+  const params = new URLSearchParams(query);
+  if (parts[0] === "compare") return { view: "compare", row: params.get("r") ?? undefined };
+  if (parts[0] === "map") return { view: "map", claim: params.get("c") ?? undefined };
+  if (parts[0] === "sources") return { view: "sources", source: params.get("s") ?? undefined };
+  if (parts[0] === "questions")
+    return { view: "questions", reader: (params.get("for") as ReaderKind | null) ?? undefined, edition: params.get("e") === "amodei" || params.get("e") === "openai" ? (params.get("e") as EditionId) : undefined };
+  if (parts[0] === "timeline") return { view: "timeline", event: params.get("e") ?? undefined, sentence: params.get("s") ?? undefined };
+  return {
+    view: "read",
+    edition: parts[1] === "openai" ? "openai" : "amodei",
+    sentence: parts[2],
+    pane: PANES.find((pane) => pane === params.get("v")) ?? "notes",
+    claim: params.get("c") ?? undefined,
+    ask: Number(params.get("q")) || undefined,
+  };
+}
+
+export function href(route: Route): string {
+  const params = new URLSearchParams();
+  let path: string;
+  if (route.view === "read") {
+    path = `read/${route.edition}${route.sentence ? `/${encodeURIComponent(route.sentence)}` : ""}`;
+    if (route.pane !== "notes") params.set("v", route.pane);
+    if (route.claim) params.set("c", route.claim);
+    if (route.ask) params.set("q", String(route.ask));
+  } else {
+    path = route.view;
+    if (route.view === "compare" && route.row) params.set("r", route.row);
+    if (route.view === "map" && route.claim) params.set("c", route.claim);
+    if (route.view === "sources" && route.source) params.set("s", route.source);
+    if (route.view === "timeline" && route.event) params.set("e", route.event);
+    if (route.view === "timeline" && route.sentence) params.set("s", route.sentence);
+    if (route.view === "questions" && route.reader) params.set("for", route.reader);
+    if (route.view === "questions" && route.edition) params.set("e", route.edition);
+  }
+  const query = params.toString();
+  return `#/${path}${query ? `?${query}` : ""}`;
+}
+
+export function navigate(route: Route, options: { replace?: boolean } = {}): void {
+  const next = href(route);
+  if (next === window.location.hash) return;
+  if (options.replace) window.history.replaceState(null, "", next);
+  else window.history.pushState(null, "", next);
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+}
+
+const subscribe = (listener: () => void) => {
+  window.addEventListener("hashchange", listener);
+  window.addEventListener("popstate", listener);
+  return () => {
+    window.removeEventListener("hashchange", listener);
+    window.removeEventListener("popstate", listener);
+  };
+};
+
+let lastHash = "";
+let lastRoute: Route = parse("");
+
+export function useRoute(): Route {
+  return useSyncExternalStore(subscribe, () => {
+    const hash = window.location.hash;
+    if (hash !== lastHash) {
+      lastHash = hash;
+      lastRoute = parse(hash);
+    }
+    return lastRoute;
+  });
+}

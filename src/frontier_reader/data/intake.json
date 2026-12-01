@@ -1,0 +1,1119 @@
+{
+  "schema_version": 1,
+  "round": 7,
+  "source_sha256": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
+  "sentence_count": 160,
+  "raw_check_count": 988,
+  "packets": [
+    {
+      "packet": "01",
+      "packet_id": "01-why-pace-and-what-risk-means",
+      "input_archive": {
+        "name": "01-why-pace-and-what-risk-means.zip",
+        "mtime_utc": "2026-11-30T15:28:04.081821+00:00",
+        "sha256": "fc691da91d0caa5229e48f2d0ad42de25882d7268e0cf7d619a873a2f132371c",
+        "bytes": 22752
+      },
+      "return_archive": {
+        "name": "01-why-pace-and-what-risk-means-return-r7.zip",
+        "mtime_utc": "2026-11-30T18:45:56.248795+00:00",
+        "sha256": "6c355e962f61a627bc9626e9ae1e3d22f10438e501967abb961065e89491d2fb",
+        "bytes": 3761350
+      },
+      "artifacts": {
+        "annotations": {
+          "path": "01-why-pace-and-what-risk-means-return-r7/ANNOTATIONS.json",
+          "sha256": "d113a1567890b113adb7ec815e73653a74c267cef51b715c3bd1d1dfa79ef1c0",
+          "bytes": 88235
+        },
+        "essay": {
+          "path": "01-why-pace-and-what-risk-means-return-r7/ESSAY.md",
+          "sha256": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
+          "bytes": 30440
+        },
+        "sentences": {
+          "path": "01-why-pace-and-what-risk-means-return-r7/SENTENCES.json",
+          "sha256": "a87be152d0f2268d04c637874101815e9e972ed33e1757ae7cf14cddd530212f",
+          "bytes": 10202
+        },
+        "original_manifest": {
+          "path": "01-why-pace-and-what-risk-means-return-r7/MANIFEST.json",
+          "sha256": "c2dcee1c23389019f4ee57b9ee471060bbeede81159fa49c7e9abcb88e35cecb",
+          "bytes": 1878
+        },
+        "return_manifest": {
+          "path": "01-why-pace-and-what-risk-means-return-r7/RETURN_MANIFEST.json",
+          "sha256": "850471e87b6d2a994bd5c94e0187423a6823321f98579b6459d3fbe6194e75ab",
+          "bytes": 77065
+        },
+        "research": {
+          "path": "01-why-pace-and-what-risk-means-return-r7/RESEARCH.md",
+          "sha256": "04228971e931bdc41119bda4478ec9eed30c8d7321034a431df1fbead62eb1c9",
+          "bytes": 14026
+        }
+      },
+      "inventory": {
+        "declared_files_verified": 466
+      },
+      "scope": {
+        "passage_ids": [
+          "personal-motivation",
+          "risk-is-shaped",
+          "safety-levers",
+          "case-for-pacing",
+          "five-part-framework",
+          "policy-and-practice",
+          "legislation-intro",
+          "public-updates"
+        ],
+        "footnote_ids": [],
+        "sentence_ids": [
+          "personal-motivation.s01",
+          "personal-motivation.s02",
+          "personal-motivation.s03",
+          "personal-motivation.s04",
+          "personal-motivation.s05",
+          "risk-is-shaped.s01",
+          "risk-is-shaped.s02",
+          "risk-is-shaped.s03",
+          "risk-is-shaped.s04",
+          "safety-levers.s01",
+          "safety-levers.s02",
+          "safety-levers.s03",
+          "safety-levers.s04",
+          "safety-levers.s05",
+          "safety-levers.s06",
+          "case-for-pacing.s01",
+          "case-for-pacing.s02",
+          "case-for-pacing.s03",
+          "case-for-pacing.s04",
+          "five-part-framework.s01",
+          "five-part-framework.s02",
+          "policy-and-practice.s01",
+          "policy-and-practice.s02",
+          "legislation-intro.s01",
+          "public-updates.s01",
+          "public-updates.s02",
+          "public-updates.s03",
+          "public-updates.s04"
+        ],
+        "declared_counts": {
+          "validation.annotation_count": 28,
+          "validation.evidence_check_count": 108
+        },
+        "declarations": {}
+      },
+      "evidence_coverage": {
+        "raw_checks": 108,
+        "checks_with_returned_status": 108,
+        "sentences_with_checks": 22,
+        "sentences_without_checks": [
+          "personal-motivation.s04",
+          "risk-is-shaped.s02",
+          "risk-is-shaped.s03",
+          "safety-levers.s05",
+          "five-part-framework.s01",
+          "public-updates.s03"
+        ],
+        "checks_per_sentence": {
+          "personal-motivation.s01": 1,
+          "personal-motivation.s02": 3,
+          "personal-motivation.s03": 6,
+          "personal-motivation.s04": 0,
+          "personal-motivation.s05": 2,
+          "risk-is-shaped.s01": 3,
+          "risk-is-shaped.s02": 0,
+          "risk-is-shaped.s03": 0,
+          "risk-is-shaped.s04": 2,
+          "safety-levers.s01": 3,
+          "safety-levers.s02": 6,
+          "safety-levers.s03": 10,
+          "safety-levers.s04": 8,
+          "safety-levers.s05": 0,
+          "safety-levers.s06": 5,
+          "case-for-pacing.s01": 9,
+          "case-for-pacing.s02": 4,
+          "case-for-pacing.s03": 7,
+          "case-for-pacing.s04": 6,
+          "five-part-framework.s01": 0,
+          "five-part-framework.s02": 6,
+          "policy-and-practice.s01": 7,
+          "policy-and-practice.s02": 1,
+          "legislation-intro.s01": 5,
+          "public-updates.s01": 2,
+          "public-updates.s02": 6,
+          "public-updates.s03": 0,
+          "public-updates.s04": 6
+        }
+      }
+    },
+    {
+      "packet": "02",
+      "packet_id": "02-race-to-the-top-and-common-rules",
+      "input_archive": {
+        "name": "02-race-to-the-top-and-common-rules.zip",
+        "mtime_utc": "2026-11-30T15:28:04.084070+00:00",
+        "sha256": "605c888f38709514ea452ac949a163055e8f5128b93c20ccff8df90443dfddf5",
+        "bytes": 22601
+      },
+      "return_archive": {
+        "name": "02-race-to-the-top-and-common-rules-return-r07.zip",
+        "mtime_utc": "2026-11-30T18:46:01.663921+00:00",
+        "sha256": "b3d947bddc94271f8a4194d51b251ee715101658c68c37b11e737e85a221fb49",
+        "bytes": 1508466
+      },
+      "artifacts": {
+        "annotations": {
+          "path": "ANNOTATIONS.json",
+          "sha256": "53b092311762b2f4e872d5a6238dde65ec84b1461e170b85b3dd90c161a44e09",
+          "bytes": 124331
+        },
+        "essay": {
+          "path": "ESSAY.md",
+          "sha256": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
+          "bytes": 30440
+        },
+        "sentences": {
+          "path": "SENTENCES.json",
+          "sha256": "7a293b8e88d6c1bec5908a6063849de3c648629f0f3f17ba256647dd4e8695c1",
+          "bytes": 10103
+        },
+        "original_manifest": {
+          "path": "MANIFEST.json",
+          "sha256": "b8f3ff5a968da7222a0e7b1b7d3d55cba563b83eb703c28df19f2d759b0080f4",
+          "bytes": 1873
+        },
+        "return_manifest": {
+          "path": "RETURN_MANIFEST.json",
+          "sha256": "e41b8f534f2719e2d4646a473092a48d8dbe984602f746ea92377acb029190b6",
+          "bytes": 25013
+        },
+        "research": {
+          "path": "RESEARCH.md",
+          "sha256": "bdcba2002c1aa877763c77cf1c38fde54799ac91b50d48962d3aecf4520dd5f3",
+          "bytes": 20168
+        }
+      },
+      "inventory": {
+        "declared_files_verified": 139
+      },
+      "scope": {
+        "passage_ids": [
+          "race-to-the-top",
+          "competition-mechanism",
+          "leadership-tension",
+          "collective-action",
+          "legislative-commitment"
+        ],
+        "footnote_ids": [
+          "fn-1"
+        ],
+        "sentence_ids": [
+          "race-to-the-top.s01",
+          "race-to-the-top.s02",
+          "race-to-the-top.s03",
+          "race-to-the-top.s04",
+          "competition-mechanism.s01",
+          "competition-mechanism.s02",
+          "competition-mechanism.s03",
+          "competition-mechanism.s04",
+          "competition-mechanism.s05",
+          "competition-mechanism.s06",
+          "competition-mechanism.s07",
+          "competition-mechanism.s08",
+          "leadership-tension.s01",
+          "leadership-tension.s02",
+          "leadership-tension.s03",
+          "leadership-tension.s04",
+          "collective-action.s01",
+          "collective-action.s02",
+          "collective-action.s03",
+          "collective-action.s04",
+          "collective-action.s05",
+          "collective-action.s06",
+          "collective-action.s07",
+          "legislative-commitment.s01",
+          "fn-1.s01"
+        ],
+        "declared_counts": {
+          "counts.assigned_sentences": 25,
+          "counts.sentence_checks": 149
+        },
+        "declarations": {
+          "coverage": {
+            "whole_essay": "91 curated core author claims; not every unassigned sentence interpreted atomically",
+            "foreign_packets": "original sentence catalogs and check pointers; exact text routes; no automatic claim equivalence",
+            "source_inspection": "56 source handles in SOURCE_OBSERVATIONS; inherited evidence not all reopened",
+            "frontend": "compatibility inspector refreshed; new production frontend not built or tested"
+          }
+        }
+      },
+      "evidence_coverage": {
+        "raw_checks": 149,
+        "checks_with_returned_status": 149,
+        "sentences_with_checks": 24,
+        "sentences_without_checks": [
+          "collective-action.s01"
+        ],
+        "checks_per_sentence": {
+          "race-to-the-top.s01": 4,
+          "race-to-the-top.s02": 1,
+          "race-to-the-top.s03": 9,
+          "race-to-the-top.s04": 4,
+          "competition-mechanism.s01": 1,
+          "competition-mechanism.s02": 4,
+          "competition-mechanism.s03": 4,
+          "competition-mechanism.s04": 1,
+          "competition-mechanism.s05": 1,
+          "competition-mechanism.s06": 5,
+          "competition-mechanism.s07": 2,
+          "competition-mechanism.s08": 7,
+          "leadership-tension.s01": 10,
+          "leadership-tension.s02": 3,
+          "leadership-tension.s03": 7,
+          "leadership-tension.s04": 11,
+          "collective-action.s01": 0,
+          "collective-action.s02": 4,
+          "collective-action.s03": 13,
+          "collective-action.s04": 18,
+          "collective-action.s05": 4,
+          "collective-action.s06": 8,
+          "collective-action.s07": 6,
+          "legislative-commitment.s01": 15,
+          "fn-1.s01": 7
+        }
+      }
+    },
+    {
+      "packet": "03",
+      "packet_id": "03-risk-assessments-and-reporting",
+      "input_archive": {
+        "name": "03-risk-assessments-and-reporting.zip",
+        "mtime_utc": "2026-11-30T15:28:04.085855+00:00",
+        "sha256": "473cb036556f2024a67f6bf835e49fb61fffedcfd73eb9f47ee3995abf2445bc",
+        "bytes": 20805
+      },
+      "return_archive": {
+        "name": "03-risk-assessments-and-reporting-return-r7.zip",
+        "mtime_utc": "2026-11-30T18:46:04.806462+00:00",
+        "sha256": "38b38c6487c55af8d600ca2ebbba3b6737da0eebb0896a9538a5e6eff9db5698",
+        "bytes": 1825103
+      },
+      "artifacts": {
+        "annotations": {
+          "path": "03-risk-assessments-and-reporting-return-r7/ANNOTATIONS.json",
+          "sha256": "62ea9e857e7341edd012af57674b491a0dcc303c0434b9ff1d1ca2f883d6d5a3",
+          "bytes": 69866
+        },
+        "essay": {
+          "path": "03-risk-assessments-and-reporting-return-r7/ESSAY.md",
+          "sha256": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
+          "bytes": 30440
+        },
+        "sentences": {
+          "path": "03-risk-assessments-and-reporting-return-r7/SENTENCES.json",
+          "sha256": "d4d53539cdaa637c0be5bb08dcb6294bb19ccb714605229c720aefb0ba5ae24c",
+          "bytes": 5731
+        },
+        "original_manifest": {
+          "path": "03-risk-assessments-and-reporting-return-r7/MANIFEST.json",
+          "sha256": "2b0d72d417eb265810dafb879c0eeb769baf96be11803b08c98ffec1a474f76c",
+          "bytes": 1893
+        },
+        "return_manifest": {
+          "path": "03-risk-assessments-and-reporting-return-r7/RETURN_MANIFEST.json",
+          "sha256": "20f86366a276a9dbb678cd0a65f9135c254c3d2af02272f94a1356a9fb900d9d",
+          "bytes": 16333
+        },
+        "research": {
+          "path": "03-risk-assessments-and-reporting-return-r7/RESEARCH.md",
+          "sha256": "e774bfdede818d179a97361988d16799421ef1eeba74aebcb3e854c88fbcae95",
+          "bytes": 30069
+        }
+      },
+      "inventory": {
+        "declared_files_verified": 88
+      },
+      "scope": {
+        "passage_ids": [
+          "risk-assessments",
+          "internal-risk-reports"
+        ],
+        "footnote_ids": [
+          "fn-6"
+        ],
+        "sentence_ids": [
+          "risk-assessments.s01",
+          "risk-assessments.s02",
+          "risk-assessments.s03",
+          "risk-assessments.s04",
+          "risk-assessments.s05",
+          "internal-risk-reports.s01",
+          "internal-risk-reports.s02",
+          "internal-risk-reports.s03",
+          "internal-risk-reports.s04",
+          "fn-6.s01",
+          "fn-6.s02"
+        ],
+        "declared_counts": {
+          "sentence_count": 11,
+          "revised_annotations": 11,
+          "evidence_check_count": 105
+        },
+        "declarations": {}
+      },
+      "evidence_coverage": {
+        "raw_checks": 105,
+        "checks_with_returned_status": 105,
+        "sentences_with_checks": 10,
+        "sentences_without_checks": [
+          "fn-6.s02"
+        ],
+        "checks_per_sentence": {
+          "risk-assessments.s01": 6,
+          "risk-assessments.s02": 13,
+          "risk-assessments.s03": 12,
+          "risk-assessments.s04": 13,
+          "risk-assessments.s05": 12,
+          "internal-risk-reports.s01": 10,
+          "internal-risk-reports.s02": 7,
+          "internal-risk-reports.s03": 10,
+          "internal-risk-reports.s04": 13,
+          "fn-6.s01": 9,
+          "fn-6.s02": 0
+        }
+      }
+    },
+    {
+      "packet": "04",
+      "packet_id": "04-testing-audits-and-stop-decisions",
+      "input_archive": {
+        "name": "04-testing-audits-and-stop-decisions.zip",
+        "mtime_utc": "2026-11-30T15:28:04.087478+00:00",
+        "sha256": "a1f40352987207e7177329028236add99d6dbddbfb21d1d4c9d316cc1632d206",
+        "bytes": 20245
+      },
+      "return_archive": {
+        "name": "04-testing-audits-and-stop-decisions-RETURN-round-7.zip",
+        "mtime_utc": "2026-11-30T18:46:06.924913+00:00",
+        "sha256": "ddcf77439eab8bda51365a409aa45b7412640b44afa912b056ee93127909de52",
+        "bytes": 2976919
+      },
+      "artifacts": {
+        "annotations": {
+          "path": "ANNOTATIONS.json",
+          "sha256": "8eedb6faa8f4f0509aadcb02035f0137c7d563dffa3c390f158ee073cedbfff0",
+          "bytes": 67076
+        },
+        "essay": {
+          "path": "INPUT_SNAPSHOT/ESSAY.md",
+          "sha256": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
+          "bytes": 30440
+        },
+        "sentences": {
+          "path": "INPUT_SNAPSHOT/SENTENCES.json",
+          "sha256": "3309e1d95fb9f43870ae60c165e4c0c72f86a079f6c99fe6232645762b1a68a8",
+          "bytes": 4443
+        },
+        "original_manifest": {
+          "path": "INPUT_SNAPSHOT/MANIFEST.json",
+          "sha256": "0924e7da4fd4b89dd0be66d8497a67c0799aef23488fd1da52cd719233a880f3",
+          "bytes": 1766
+        },
+        "return_manifest": {
+          "path": "MANIFEST.json",
+          "sha256": "635d161263a012cbf6dfafa6794dac5af0a3e6d13b4f8f2b2c47092485299089",
+          "bytes": 11257
+        },
+        "research": {
+          "path": "RESEARCH.md",
+          "sha256": "3c3e211808b89ae15b586dca52f6f888e73e83e2f4fb04f2e459f1047c73baa1",
+          "bytes": 18123
+        }
+      },
+      "inventory": {
+        "declared_files_verified": 65
+      },
+      "scope": {
+        "passage_ids": [
+          "testing-and-auditing",
+          "release-and-use-delays"
+        ],
+        "footnote_ids": [],
+        "sentence_ids": [
+          "testing-and-auditing.s01",
+          "testing-and-auditing.s02",
+          "testing-and-auditing.s03",
+          "testing-and-auditing.s04",
+          "release-and-use-delays.s01",
+          "release-and-use-delays.s02",
+          "release-and-use-delays.s03",
+          "release-and-use-delays.s04",
+          "release-and-use-delays.s05"
+        ],
+        "declared_counts": {},
+        "declarations": {}
+      },
+      "evidence_coverage": {
+        "raw_checks": 100,
+        "checks_with_returned_status": 100,
+        "sentences_with_checks": 9,
+        "sentences_without_checks": [],
+        "checks_per_sentence": {
+          "testing-and-auditing.s01": 18,
+          "testing-and-auditing.s02": 10,
+          "testing-and-auditing.s03": 13,
+          "testing-and-auditing.s04": 8,
+          "release-and-use-delays.s01": 11,
+          "release-and-use-delays.s02": 10,
+          "release-and-use-delays.s03": 6,
+          "release-and-use-delays.s04": 10,
+          "release-and-use-delays.s05": 14
+        }
+      }
+    },
+    {
+      "packet": "05",
+      "packet_id": "05-embedded-evaluators-and-independence",
+      "input_archive": {
+        "name": "05-embedded-evaluators-and-independence.zip",
+        "mtime_utc": "2026-11-30T15:28:04.089016+00:00",
+        "sha256": "f3bffd23d525521bc4fe15536f70069231d6f1b922997708839ba8e3efab4c34",
+        "bytes": 19607
+      },
+      "return_archive": {
+        "name": "05-embedded-evaluators-and-independence-RETURN-r7.zip",
+        "mtime_utc": "2026-11-30T18:46:10.129804+00:00",
+        "sha256": "4372807ebeec7254db3c9a9335cce7060a42f13136a28beda58cf463c241298d",
+        "bytes": 2315235
+      },
+      "artifacts": {
+        "annotations": {
+          "path": "05-embedded-evaluators-and-independence-RETURN-r7/ANNOTATIONS.json",
+          "sha256": "dd1254e4f95951fdcc19281cf3250cd4af372ae92d448c53549e6db84ed3a2c6",
+          "bytes": 59250
+        },
+        "essay": {
+          "path": "05-embedded-evaluators-and-independence-RETURN-r7/ESSAY.md",
+          "sha256": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
+          "bytes": 30440
+        },
+        "sentences": {
+          "path": "05-embedded-evaluators-and-independence-RETURN-r7/SENTENCES.json",
+          "sha256": "1768ff630d690dea71a2a1e86a10413a8864b2c18daa92ac66c87e42cc1320f4",
+          "bytes": 3215
+        },
+        "original_manifest": {
+          "path": "05-embedded-evaluators-and-independence-RETURN-r7/MANIFEST.json",
+          "sha256": "f0db1ad344e767adccd76861921ab031c669caffc3e81116b72160bb688f9511",
+          "bytes": 1766
+        },
+        "return_manifest": {
+          "path": "05-embedded-evaluators-and-independence-RETURN-r7/RETURN_MANIFEST.json",
+          "sha256": "e5b068e1bd07833318093714b6ad069b58c6b0320dd3ca0405ccd0277e1f76f0",
+          "bytes": 23656
+        },
+        "research": {
+          "path": "05-embedded-evaluators-and-independence-RETURN-r7/RESEARCH.md",
+          "sha256": "81dcea1092a7d8f18720265cc5c69846fb101f595725a8cf7898ab902e8e4031",
+          "bytes": 21300
+        }
+      },
+      "inventory": {
+        "declared_files_verified": 154
+      },
+      "scope": {
+        "passage_ids": [
+          "embedded-evaluators",
+          "evaluator-access"
+        ],
+        "footnote_ids": [],
+        "sentence_ids": [
+          "embedded-evaluators.s01",
+          "embedded-evaluators.s02",
+          "embedded-evaluators.s03",
+          "embedded-evaluators.s04",
+          "evaluator-access.s01",
+          "evaluator-access.s02",
+          "evaluator-access.s03"
+        ],
+        "declared_counts": {},
+        "declarations": {
+          "scope": "Active packet05 R7; all ten R6 inputs indexed as research-only peer material. No peer reasoning edges merged."
+        }
+      },
+      "evidence_coverage": {
+        "raw_checks": 79,
+        "checks_with_returned_status": 79,
+        "sentences_with_checks": 7,
+        "sentences_without_checks": [],
+        "checks_per_sentence": {
+          "embedded-evaluators.s01": 13,
+          "embedded-evaluators.s02": 12,
+          "embedded-evaluators.s03": 14,
+          "embedded-evaluators.s04": 10,
+          "evaluator-access.s01": 5,
+          "evaluator-access.s02": 8,
+          "evaluator-access.s03": 17
+        }
+      }
+    },
+    {
+      "packet": "06",
+      "packet_id": "06-recursive-improvement-and-waiting-periods",
+      "input_archive": {
+        "name": "06-recursive-improvement-and-waiting-periods.zip",
+        "mtime_utc": "2026-11-30T15:28:04.090688+00:00",
+        "sha256": "8b2ceee71b69e7051e1a6efe7ca031d6aea6255f73f56f1f40a443d7b0967f03",
+        "bytes": 21239
+      },
+      "return_archive": {
+        "name": "06-recursive-improvement-and-waiting-periods-return-r07.zip",
+        "mtime_utc": "2026-11-30T18:46:13.359630+00:00",
+        "sha256": "218f54949b5d966013f5ade2861d2c7388763b1435d6850504dc09a8ca99fcf1",
+        "bytes": 1611638
+      },
+      "artifacts": {
+        "annotations": {
+          "path": "ANNOTATIONS.json",
+          "sha256": "6845647ae61447b3824637ef2e078354f6959389731b55ba89b143d350d90b2e",
+          "bytes": 68399
+        },
+        "essay": {
+          "path": "ESSAY.md",
+          "sha256": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
+          "bytes": 30440
+        },
+        "sentences": {
+          "path": "SENTENCES.json",
+          "sha256": "771cc148bf5e07cae4c4fd0e7ff838c141a4f58682f18bb6b65190a317e22346",
+          "bytes": 7862
+        },
+        "original_manifest": {
+          "path": "INPUT_MANIFEST.json",
+          "sha256": "60216abc6633bb6b5c0ed2cfc33db067b46d81d5dfed0744fd467c1efaa610fe",
+          "bytes": 1772
+        },
+        "return_manifest": {
+          "path": "MANIFEST.json",
+          "sha256": "10644a927c96ddadc7f9bc67efe3e97d3d79eac822861eab1c218eb2c277a75a",
+          "bytes": 24710
+        },
+        "research": {
+          "path": "RESEARCH.md",
+          "sha256": "23c219034c06e631770b08dc09c70ee7daa892f0bf2af9f958c1132d241ae07f",
+          "bytes": 18730
+        }
+      },
+      "inventory": {
+        "declared_files_verified": 152
+      },
+      "scope": {
+        "passage_ids": [
+          "recursive-speed-limit",
+          "fourteen-day-experiment"
+        ],
+        "footnote_ids": [
+          "fn-3",
+          "fn-7"
+        ],
+        "sentence_ids": [
+          "recursive-speed-limit.s01",
+          "recursive-speed-limit.s02",
+          "recursive-speed-limit.s03",
+          "recursive-speed-limit.s04",
+          "recursive-speed-limit.s05",
+          "recursive-speed-limit.s06",
+          "recursive-speed-limit.s07",
+          "recursive-speed-limit.s08",
+          "recursive-speed-limit.s09",
+          "fourteen-day-experiment.s01",
+          "fourteen-day-experiment.s02",
+          "fourteen-day-experiment.s03",
+          "fourteen-day-experiment.s04",
+          "fourteen-day-experiment.s05",
+          "fourteen-day-experiment.s06",
+          "fn-3.s01",
+          "fn-3.s02",
+          "fn-7.s01",
+          "fn-7.s02"
+        ],
+        "declared_counts": {
+          "annotation_count": 19,
+          "check_count": 90
+        },
+        "declarations": {}
+      },
+      "evidence_coverage": {
+        "raw_checks": 90,
+        "checks_with_returned_status": 90,
+        "sentences_with_checks": 19,
+        "sentences_without_checks": [],
+        "checks_per_sentence": {
+          "recursive-speed-limit.s01": 6,
+          "recursive-speed-limit.s02": 10,
+          "recursive-speed-limit.s03": 6,
+          "recursive-speed-limit.s04": 6,
+          "recursive-speed-limit.s05": 9,
+          "recursive-speed-limit.s06": 2,
+          "recursive-speed-limit.s07": 5,
+          "recursive-speed-limit.s08": 4,
+          "recursive-speed-limit.s09": 9,
+          "fourteen-day-experiment.s01": 5,
+          "fourteen-day-experiment.s02": 2,
+          "fourteen-day-experiment.s03": 1,
+          "fourteen-day-experiment.s04": 5,
+          "fourteen-day-experiment.s05": 1,
+          "fourteen-day-experiment.s06": 2,
+          "fn-3.s01": 3,
+          "fn-3.s02": 2,
+          "fn-7.s01": 2,
+          "fn-7.s02": 10
+        }
+      }
+    },
+    {
+      "packet": "07",
+      "packet_id": "07-pacing-thresholds-and-capability-measurement",
+      "input_archive": {
+        "name": "07-pacing-thresholds-and-capability-measurement.zip",
+        "mtime_utc": "2026-11-30T15:28:04.092423+00:00",
+        "sha256": "b1dd91751a70e8051323f6acf5027bb12e15cd14c54bc0e17196e15eb485c8ab",
+        "bytes": 20358
+      },
+      "return_archive": {
+        "name": "07-pacing-thresholds-and-capability-measurement-return-r7.zip",
+        "mtime_utc": "2026-11-30T18:46:16.799082+00:00",
+        "sha256": "45dc255ad85dfd5205ab69f89acdb8582f92c5e34fa215036e149a9dc6621e8d",
+        "bytes": 1075116
+      },
+      "artifacts": {
+        "annotations": {
+          "path": "07-pacing-thresholds-and-capability-measurement-return-r7/ANNOTATIONS.json",
+          "sha256": "b964d521b281d8bacde5e70eeb3a5bd6c1a526f8415a8dabed7b559b726d95ca",
+          "bytes": 34347
+        },
+        "essay": {
+          "path": "07-pacing-thresholds-and-capability-measurement-return-r7/source/ESSAY.md",
+          "sha256": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
+          "bytes": 30440
+        },
+        "sentences": {
+          "path": "07-pacing-thresholds-and-capability-measurement-return-r7/source/SENTENCES.json",
+          "sha256": "1fb5f68e9d5ff067ed07094a1a0446010f118d6d2726427800b2b6ea80816799",
+          "bytes": 3724
+        },
+        "original_manifest": {
+          "path": "07-pacing-thresholds-and-capability-measurement-return-r7/source/MANIFEST.json",
+          "sha256": "be710d952a4562ddc966c225fc53a8f08d702c6ff8bcb5c998dfac6ace2bc1b8",
+          "bytes": 1831
+        },
+        "return_manifest": {
+          "path": "07-pacing-thresholds-and-capability-measurement-return-r7/RETURN_MANIFEST.json",
+          "sha256": "309899fbc69e26f1f5d618c6f7c175a3e4055600637d8b8f2e1585b55843de83",
+          "bytes": 20035
+        },
+        "research": {
+          "path": "07-pacing-thresholds-and-capability-measurement-return-r7/RESEARCH.md",
+          "sha256": "33c0528a156e808df6deb9b73f9b952bfc08e73660b128d768fd9fce98190a06",
+          "bytes": 27233
+        }
+      },
+      "inventory": {
+        "declared_files_verified": 115
+      },
+      "scope": {
+        "passage_ids": [
+          "safety-thresholds",
+          "capability-measurement"
+        ],
+        "footnote_ids": [],
+        "sentence_ids": [
+          "safety-thresholds.s01",
+          "safety-thresholds.s02",
+          "safety-thresholds.s03",
+          "safety-thresholds.s04",
+          "safety-thresholds.s05",
+          "capability-measurement.s01",
+          "capability-measurement.s02"
+        ],
+        "declared_counts": {
+          "sentence_count": 7,
+          "check_count": 42
+        },
+        "declarations": {
+          "review_scope": "Whole supplied essay read; all ten packet returns compared; scoped measurement/math/cyber research and independent backend review. No independent complete reannotation, benchmark/proof execution or private operational verification."
+        }
+      },
+      "evidence_coverage": {
+        "raw_checks": 42,
+        "checks_with_returned_status": 42,
+        "sentences_with_checks": 7,
+        "sentences_without_checks": [],
+        "checks_per_sentence": {
+          "safety-thresholds.s01": 1,
+          "safety-thresholds.s02": 7,
+          "safety-thresholds.s03": 5,
+          "safety-thresholds.s04": 7,
+          "safety-thresholds.s05": 9,
+          "capability-measurement.s01": 4,
+          "capability-measurement.s02": 9
+        }
+      }
+    },
+    {
+      "packet": "08",
+      "packet_id": "08-federal-floor-frontier-scope-and-liability",
+      "input_archive": {
+        "name": "08-federal-floor-frontier-scope-and-liability.zip",
+        "mtime_utc": "2026-11-30T15:28:04.094469+00:00",
+        "sha256": "73b1fef993be3c377fc39a3da673122ac46c47009b8d027ea984a5ccf6537902",
+        "bytes": 20299
+      },
+      "return_archive": {
+        "name": "08-federal-floor-frontier-scope-and-liability-return-r7.zip",
+        "mtime_utc": "2026-11-30T18:46:19.783864+00:00",
+        "sha256": "cb77832179e709d8645a1c8ac1980e96ed09f1918afeaecf63d0c54593a6175b",
+        "bytes": 1346848
+      },
+      "artifacts": {
+        "annotations": {
+          "path": "08-federal-floor-frontier-scope-and-liability-return-r7/ANNOTATIONS.json",
+          "sha256": "b4dff35dd7433b21f11f4674d9a25cadc916fe9b75fe23d209f2ce20e88b4cba",
+          "bytes": 72724
+        },
+        "essay": {
+          "path": "08-federal-floor-frontier-scope-and-liability-return-r7/ESSAY.md",
+          "sha256": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
+          "bytes": 30440
+        },
+        "sentences": {
+          "path": "08-federal-floor-frontier-scope-and-liability-return-r7/SENTENCES.json",
+          "sha256": "4f7a5a1eabb1427967924a791931c9cdbe51761b7b4511929b6f8b40dfc9ac03",
+          "bytes": 5062
+        },
+        "original_manifest": {
+          "path": "08-federal-floor-frontier-scope-and-liability-return-r7/MANIFEST.json",
+          "sha256": "77e63acc8339e7670b3462920b83de46cb5ed1747f138a3cea556d5169e2c2ff",
+          "bytes": 1794
+        },
+        "return_manifest": {
+          "path": "08-federal-floor-frontier-scope-and-liability-return-r7/RETURN_MANIFEST.json",
+          "sha256": "559d85f903d3dbcaf2c58bfa13d4d6d78910d4e345f0590b76e93ebd581ab5e4",
+          "bytes": 21522
+        },
+        "research": {
+          "path": "08-federal-floor-frontier-scope-and-liability-return-r7/RESEARCH.md",
+          "sha256": "93c723e5dbe52b239a00e66ec5ce82ac6d8bafb21a3189f51a0149d8bf0d6e75",
+          "bytes": 35491
+        }
+      },
+      "inventory": {
+        "declared_files_verified": 107
+      },
+      "scope": {
+        "passage_ids": [
+          "frontier-scope",
+          "federal-floor",
+          "civil-liability"
+        ],
+        "footnote_ids": [
+          "fn-4"
+        ],
+        "sentence_ids": [
+          "frontier-scope.s01",
+          "frontier-scope.s02",
+          "frontier-scope.s03",
+          "frontier-scope.s04",
+          "federal-floor.s01",
+          "federal-floor.s02",
+          "federal-floor.s03",
+          "civil-liability.s01",
+          "civil-liability.s02",
+          "civil-liability.s03",
+          "civil-liability.s04",
+          "fn-4.s01",
+          "fn-4.s02"
+        ],
+        "declared_counts": {
+          "counts.assigned_annotations": 13,
+          "counts.annotation_checks": 94
+        },
+        "declarations": {}
+      },
+      "evidence_coverage": {
+        "raw_checks": 94,
+        "checks_with_returned_status": 94,
+        "sentences_with_checks": 12,
+        "sentences_without_checks": [
+          "frontier-scope.s01"
+        ],
+        "checks_per_sentence": {
+          "frontier-scope.s01": 0,
+          "frontier-scope.s02": 12,
+          "frontier-scope.s03": 3,
+          "frontier-scope.s04": 8,
+          "federal-floor.s01": 13,
+          "federal-floor.s02": 7,
+          "federal-floor.s03": 16,
+          "civil-liability.s01": 6,
+          "civil-liability.s02": 6,
+          "civil-liability.s03": 6,
+          "civil-liability.s04": 10,
+          "fn-4.s01": 6,
+          "fn-4.s02": 1
+        }
+      }
+    },
+    {
+      "packet": "09",
+      "packet_id": "09-geopolitics-export-controls-and-coordination",
+      "input_archive": {
+        "name": "09-geopolitics-export-controls-and-coordination.zip",
+        "mtime_utc": "2026-11-30T15:28:04.096273+00:00",
+        "sha256": "1e31c1978971192843c72c8ac9a780f8278b1f020a92656709c103d97cff5ff7",
+        "bytes": 21342
+      },
+      "return_archive": {
+        "name": "09-geopolitics-export-controls-and-coordination-return-r7.zip",
+        "mtime_utc": "2026-11-30T18:46:22.683497+00:00",
+        "sha256": "ba867b6d694eb17f6d73dad2f26257d04642e3d087806fc04f4242fd26a2c65e",
+        "bytes": 2083530
+      },
+      "artifacts": {
+        "annotations": {
+          "path": "ANNOTATIONS.json",
+          "sha256": "87c258fe57ca232a74743455686de8e0f6a803f5f23b9fe09c81a94056b7f495",
+          "bytes": 84193
+        },
+        "essay": {
+          "path": "ESSAY.md",
+          "sha256": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
+          "bytes": 30440
+        },
+        "sentences": {
+          "path": "SENTENCES.json",
+          "sha256": "771bf180c10edcb121f559bf300fcba03999d08aae0dc03c5c1f59f05bd2c109",
+          "bytes": 6325
+        },
+        "original_manifest": {
+          "path": "MANIFEST.json",
+          "sha256": "0f783a665a3c70adbf5f54d517ef3e6ae5e97b082c0e9954a3f52772d97c0d8d",
+          "bytes": 1917
+        },
+        "return_manifest": {
+          "path": "RETURN_MANIFEST.json",
+          "sha256": "57f2f35b2935a46526d8d41a3cf6c78a2e43b6fbe0f3b28cfc3a6f65b3f0926c",
+          "bytes": 24430
+        },
+        "research": {
+          "path": "RESEARCH.md",
+          "sha256": "90d8a77697d6ea343bd8cc5086062d1d101a025019258c3ee4a16fc1fb008a5e",
+          "bytes": 20394
+        }
+      },
+      "inventory": {
+        "declared_files_verified": 129
+      },
+      "scope": {
+        "passage_ids": [
+          "september-plan",
+          "geopolitical-buffer"
+        ],
+        "footnote_ids": [
+          "fn-2",
+          "fn-5"
+        ],
+        "sentence_ids": [
+          "september-plan.s01",
+          "september-plan.s02",
+          "geopolitical-buffer.s01",
+          "geopolitical-buffer.s02",
+          "geopolitical-buffer.s03",
+          "geopolitical-buffer.s04",
+          "geopolitical-buffer.s05",
+          "geopolitical-buffer.s06",
+          "fn-2.s01",
+          "fn-5.s01"
+        ],
+        "declared_counts": {
+          "counts.annotation_checks": 110,
+          "counts.annotation_sentences": 10
+        },
+        "declarations": {
+          "cross_packet_scope": "Exact text and source-address reconciliation of attached R6 packets; no imported argument relations."
+        }
+      },
+      "evidence_coverage": {
+        "raw_checks": 110,
+        "checks_with_returned_status": 110,
+        "sentences_with_checks": 10,
+        "sentences_without_checks": [],
+        "checks_per_sentence": {
+          "september-plan.s01": 2,
+          "september-plan.s02": 4,
+          "geopolitical-buffer.s01": 2,
+          "geopolitical-buffer.s02": 3,
+          "geopolitical-buffer.s03": 2,
+          "geopolitical-buffer.s04": 21,
+          "geopolitical-buffer.s05": 19,
+          "geopolitical-buffer.s06": 33,
+          "fn-2.s01": 15,
+          "fn-5.s01": 9
+        }
+      }
+    },
+    {
+      "packet": "10",
+      "packet_id": "10-anthropic-reported-actions-and-follow-through",
+      "input_archive": {
+        "name": "10-anthropic-reported-actions-and-follow-through.zip",
+        "mtime_utc": "2026-11-30T15:28:04.098240+00:00",
+        "sha256": "6a0747251884846dbae42f6be12a6db4e8b9523e21de3e78b24c13524d5857cf",
+        "bytes": 23413
+      },
+      "return_archive": {
+        "name": "10-anthropic-reported-actions-and-follow-through-return-r7.zip",
+        "mtime_utc": "2026-11-30T18:46:26.178837+00:00",
+        "sha256": "6aea37863ba97d5010ef9ef7d8f8212d0b0acff0b7607363d903ee459f3a83c7",
+        "bytes": 1474402
+      },
+      "artifacts": {
+        "annotations": {
+          "path": "ANNOTATIONS.json",
+          "sha256": "2fd40d63ed5a7bf68d17c44a9e82ee10148d4dd068b3dc413699a87b2f36f45b",
+          "bytes": 87840
+        },
+        "essay": {
+          "path": "ESSAY.md",
+          "sha256": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
+          "bytes": 30440
+        },
+        "sentences": {
+          "path": "SENTENCES.json",
+          "sha256": "b132b8cc283798ff70b658c5947ffe83c9ef2e1b8e75b425714ab11d5dee5092",
+          "bytes": 12461
+        },
+        "original_manifest": {
+          "path": "MANIFEST.json",
+          "sha256": "b2ebe03ab406bc51ecb6f471abd9cfed8cce91328ba739847c14657b9e858dcb",
+          "bytes": 2155
+        },
+        "return_manifest": {
+          "path": "RETURN_MANIFEST.json",
+          "sha256": "89b1cbadfebd1f96031d720b3a1eef537f6240f82f1031422c3fbe1fc1b75a87",
+          "bytes": 19332
+        },
+        "research": {
+          "path": "RESEARCH.md",
+          "sha256": "8c6510c0aa0ff5a81719e65600f3670a0787fbf6821c68cdb796792ed3eb1f57",
+          "bytes": 11694
+        }
+      },
+      "inventory": {
+        "declared_files_verified": 91
+      },
+      "scope": {
+        "passage_ids": [
+          "voluntary-action-rationale",
+          "provisional-experiments",
+          "training-delay",
+          "staffing-shift",
+          "restricted-computing",
+          "defensive-security-fixes",
+          "software-dependencies",
+          "training-data-review",
+          "algorithm-safety-review",
+          "delay-as-prototype",
+          "formalizing-commitments"
+        ],
+        "footnote_ids": [
+          "fn-8"
+        ],
+        "sentence_ids": [
+          "voluntary-action-rationale.s01",
+          "voluntary-action-rationale.s02",
+          "voluntary-action-rationale.s03",
+          "voluntary-action-rationale.s04",
+          "voluntary-action-rationale.s05",
+          "provisional-experiments.s01",
+          "provisional-experiments.s02",
+          "provisional-experiments.s03",
+          "training-delay.s01",
+          "training-delay.s02",
+          "training-delay.s03",
+          "training-delay.s04",
+          "training-delay.s05",
+          "training-delay.s06",
+          "staffing-shift.s01",
+          "staffing-shift.s02",
+          "restricted-computing.s01",
+          "restricted-computing.s02",
+          "restricted-computing.s03",
+          "restricted-computing.s04",
+          "defensive-security-fixes.s01",
+          "defensive-security-fixes.s02",
+          "software-dependencies.s01",
+          "training-data-review.s01",
+          "algorithm-safety-review.s01",
+          "delay-as-prototype.s01",
+          "delay-as-prototype.s02",
+          "formalizing-commitments.s01",
+          "formalizing-commitments.s02",
+          "fn-8.s01",
+          "fn-8.s02"
+        ],
+        "declared_counts": {
+          "annotation_count": 31,
+          "check_count": 111
+        },
+        "declarations": {}
+      },
+      "evidence_coverage": {
+        "raw_checks": 111,
+        "checks_with_returned_status": 111,
+        "sentences_with_checks": 27,
+        "sentences_without_checks": [
+          "voluntary-action-rationale.s04",
+          "voluntary-action-rationale.s05",
+          "provisional-experiments.s03",
+          "training-delay.s06"
+        ],
+        "checks_per_sentence": {
+          "voluntary-action-rationale.s01": 5,
+          "voluntary-action-rationale.s02": 2,
+          "voluntary-action-rationale.s03": 5,
+          "voluntary-action-rationale.s04": 0,
+          "voluntary-action-rationale.s05": 0,
+          "provisional-experiments.s01": 1,
+          "provisional-experiments.s02": 2,
+          "provisional-experiments.s03": 0,
+          "training-delay.s01": 3,
+          "training-delay.s02": 3,
+          "training-delay.s03": 7,
+          "training-delay.s04": 5,
+          "training-delay.s05": 3,
+          "training-delay.s06": 0,
+          "staffing-shift.s01": 3,
+          "staffing-shift.s02": 1,
+          "restricted-computing.s01": 3,
+          "restricted-computing.s02": 2,
+          "restricted-computing.s03": 1,
+          "restricted-computing.s04": 2,
+          "defensive-security-fixes.s01": 3,
+          "defensive-security-fixes.s02": 12,
+          "software-dependencies.s01": 4,
+          "training-data-review.s01": 6,
+          "algorithm-safety-review.s01": 9,
+          "delay-as-prototype.s01": 7,
+          "delay-as-prototype.s02": 6,
+          "formalizing-commitments.s01": 5,
+          "formalizing-commitments.s02": 1,
+          "fn-8.s01": 5,
+          "fn-8.s02": 5
+        }
+      }
+    }
+  ],
+  "staged_annotations_sha256": "69a4c189d4c13f019b5ded63a5c4b326f6ab2dbf83c6b2e3f2b159f99bc12a89"
+}

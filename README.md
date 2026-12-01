@@ -1,0 +1,66 @@
+# Frontier Essay Reader
+
+Frontier Essay Reader prints two essays word for word and puts an explanation beside every sentence: Dario Amodei’s [*We Must Pace the Frontier, Part 2*](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) and OpenAI’s *People must remain in control of the future*, both published on 30 November 2026. Read it at <https://wcook04.github.io/frontier-essay-reader/>.
+
+Beside each sentence the site gives a paragraph that explains it, the questions a reader would ask there with their answers, and research notes that each name a source. It also compares the essays point by point, maps each essay’s argument, and lists the dated events and the sources behind both.
+
+The essays belong to their authors. The explanations, notes, comparisons and maps were researched and written with AI for this site, and can be wrong; [report a mistake](https://github.com/wcook04/frontier-essay-reader/issues). Will Cook made the site as an experiment in applying [his funnel](https://www.youtube.com/watch?v=qxwZiW2ZYTQ), a set of instructions for explaining an AI-written mathematical proof at several levels, to writing that is not mathematics.
+
+The [backend contract](docs/backend.md) describes the data and how each research round entered it. [The reading interface](docs/reader.md) describes what each part of the page shows and the rules it follows.
+
+## Read it in a browser
+
+Node.js 22.12 or later, with the Python environment from the next section.
+
+```sh
+.venv/bin/python tools/site.py
+python3 -m http.server 8770 --bind 127.0.0.1 --directory build/site
+```
+
+Open [the local site](http://127.0.0.1:8770/). The essay is in the middle, its contents and topics are on the left, and the panel on the right explains the sentence you are reading: a paragraph, the questions a reader would ask with their answers, the research notes, a timeline of the dated events behind it, the sources, what the other essay says on the same point, and a graph of the claims the sentence connects to. While changing the interface, run `npm run dev` in [`web/`](web/package.json) after `frontier-reader build web/public/data`.
+
+## Run locally
+
+Python 3.11 or later on macOS or Linux. The installed package has zero third-party runtime dependencies.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install .
+.venv/bin/frontier-reader catalog
+.venv/bin/frontier-reader statement recursive-speed-limit.s07
+.venv/bin/frontier-reader statement oa-measurement.s01
+.venv/bin/frontier-reader packet 06
+.venv/bin/frontier-reader compare
+```
+
+Use `search "perplexity"`, `graph oa-limits.s01 --hops 2`, or `timeline` for other ways into the material. `source openai-perplexity` shows both uses of the same citation. The `research`, `packet`, and `report` commands are local editorial views.
+
+## Build and verify the JSON
+
+```sh
+.venv/bin/frontier-reader validate
+.venv/bin/frontier-reader build build/reader
+.venv/bin/frontier-reader verify build/reader
+.venv/bin/python -m unittest discover -s tests
+python3 tools/check_layout.py
+```
+
+`build/reader/manifest.json` points to immutable section, sentence, and source objects. For a local HTTP consumer, run `.venv/bin/frontier-reader serve build/reader` and fetch `http://127.0.0.1:8765/manifest.json`. The reading order arrives with each section. A selected sentence and its graph come in one further request.
+
+## Repository map
+
+| Path | Owns |
+| --- | --- |
+| [Amodei source](src/frontier_reader/data/amodei.md) and [OpenAI source](src/frontier_reader/data/openai.md) | The two essays as captured, with their original links |
+| [Edition corpus](src/frontier_reader/data/corpus.json) | Sentence anchors, topics, the argument graph and the comparisons |
+| [Commentary](src/frontier_reader/data/commentary.json) | The paragraph beside each sentence, the questions and answers, and links between sentences |
+| [Notes](src/frontier_reader/data/notes.json), [events](src/frontier_reader/data/events.json) and [research](src/frontier_reader/data/research.json) | Sourced notes, dated events, reference rows (names, numbers, precedents, terms) and the table of sources |
+| [Corpus queries](src/frontier_reader/corpus.py) and [bundle publisher](src/frontier_reader/bundle.py) | Validation, sentence queries, and the static JSON contract |
+| [Tests](tests/test_reader.py) and [reading tests](tests/test_reading.py) | Source identity, links, comparisons, the bundle, sentence marks, sourced notes, commentary and dated events |
+| [Interface](web/src/main.tsx) and [site builder](tools/site.py) | The page, its labels in [`words.ts`](web/src/words.ts), and the static site build |
+
+The research was done in rounds: packets of questions went out, and the returned notes were checked and imported. The scripts that built those packets and imported the returns are not in this repository. The data they wrote is, and [the backend contract](docs/backend.md) describes it.
+
+## Licence
+
+The code and the text written for this site are released under the Apache License 2.0 ([LICENSE](LICENSE)). The two essays in `src/frontier_reader/data/amodei.md` and `openai.md` belong to their authors and are not covered by that licence. They are reproduced so that each sentence can be read beside its explanation, with a link to the original at the top of each.

@@ -1,0 +1,264 @@
+// What the argument map draws, derived once from the graph: each claim with its essay, the
+// comparisons it takes part in and the claims it works alongside; then the two trees laid out by
+// the Library's layered engine and placed side by side, at the card width and band width that let
+// the whole map fit the canvas at the largest scale.
+
+import type { ClaimEdge, ClaimNode, Comparison, EditionId, Graph } from "../api";
+import type { Corpus } from "../corpus";
+import { layoutBounds, layoutTree } from "./engine/layout";
+import { polygonPath, roundedPath, route, type Plan } from "./engine/router";
+import { METRICS, type EngineEdge, type LinkKind, type Layout, type Rect } from "./engine/types";
+
+export const EDITIONS: EditionId[] = ["amodei", "openai"];
+
+export interface MapClaim extends ClaimNode {
+  edition: EditionId;
+  /** Comparisons whose sides share a sentence with this claim. */
+  comparisons: string[];
+  /** Claims joined to this one by `complements`, shown as a tag at the card's foot. */
+  alongside: string[];
+}
+
+export interface MapModel {
+  claims: Map<string, MapClaim>;
+  edges: ClaimEdge[];
+  /** Edges drawn as lines: every relation but `complements`. */
+  drawn: ClaimEdge[];
+  byEdition: Record<EditionId, string[]>;
+  roots: Record<EditionId, string>;
+  comparisons: Comparison[];
+  /** Comparison id → the claims on both sides that take part in it. */
+  members: Map<string, Set<string>>;
+}
+
+export const edgeKey = (e: Pick<ClaimEdge, "from" | "to">) => `${e.from}>${e.to}`;
+
+export function buildModel(graph: Graph, corpus: Corpus): MapModel {
+  const claims = new Map<string, MapClaim>();
+  const byEdition: Record<EditionId, string[]> = { amodei: [], openai: [] };
+  for (const [id, node] of Object.entries(graph.nodes)) {
+    const edition = corpus.editionOf(node.sentence_ids[0]) ?? "amodei";
+    claims.set(id, { id, ...node, edition, comparisons: [], alongside: [] });
+    byEdition[edition].push(id);
+  }
+  const members = new Map<string, Set<string>>();
+  for (const c of graph.comparisons) {
+    const sentences = new Set([...c.sides.amodei, ...c.sides.openai]);
+    const set = new Set<string>();
+    for (const claim of claims.values())
+      if (claim.sentence_ids.some((s) => sentences.has(s))) {
+        set.add(claim.id);
+        claim.comparisons.push(c.id);
+      }
+    members.set(c.id, set);
+  }
+  const drawn = graph.edges.filter((e) => e.relation !== "complements" && claims.has(e.from) && claims.has(e.to));
+  for (const e of graph.edges)
+    if (e.relation === "complements" && claims.has(e.from) && claims.has(e.to)) {
+      claims.get(e.from)!.alongside.push(e.to);
+      claims.get(e.to)!.alongside.push(e.from);
+    }
+  // A root is a thesis of the essay that bears on no other claim.
+  const bearsOn = new Set(drawn.map((e) => e.from));
+  const roots = {} as Record<EditionId, string>;
+  for (const edition of EDITIONS) {
+    const theses = graph.theses.filter((t) => claims.get(t)?.edition === edition && !bearsOn.has(t));
+    const sinks = byEdition[edition].filter((id) => !bearsOn.has(id));
+    roots[edition] = theses[0] ?? sinks[0] ?? byEdition[edition][0];
+  }
+  return { claims, edges: graph.edges, drawn, byEdition, roots, comparisons: graph.comparisons, members };
+}
+
+/**
+ * The engine's edges for one essay. "A supports B" draws B above A, so the engine's consumer
+ * (`from`, above) is the claim the relation points at. A part of the essay joined to the rest
+ * only by `complements` hangs, by a ghost edge that draws nothing, beside the claim it works
+ * alongside (beside it, under that claim's own consumer; or under it), so it sits next to it
+ * rather than floating free. The layout tries both and keeps the one that fits larger.
+ */
+export function engineEdges(model: MapModel, edition: EditionId, hang: "beside" | "under" = "beside"): EngineEdge[] {
+  const ids = new Set(model.byEdition[edition]);
+  const out: EngineEdge[] = model.drawn
+    .filter((e) => ids.has(e.from))
+    .map((e) => ({ key: edgeKey(e), from: e.to, to: e.from, kind: e.relation as LinkKind }));
+  const root = model.roots[edition];
+  const consumer = new Map<string, string>();
+  for (const e of out) if (!consumer.has(e.to)) consumer.set(e.to, e.from);
+  const reached = () => {
+    const seen = new Set([root]);
+    const stack = [root];
+    while (stack.length) {
+      const id = stack.pop()!;
+      for (const e of out) if (e.from === id && !seen.has(e.to)) (seen.add(e.to), stack.push(e.to));
+    }
+    return seen;
+  };
+  for (let guard = 0; guard < ids.size; guard++) {
+    const seen = reached();
+    // The top of a part the root does not reach: a claim that bears on nothing.
+    const top = model.byEdition[edition].find((id) => !seen.has(id) && !consumer.has(id));
+    if (!top) break;
+    const partner = model.claims.get(top)!.alongside.find((p) => seen.has(p));
+    const above = partner ? (hang === "beside" ? (consumer.get(partner) ?? partner) : partner) : root;
+    out.push({ key: `ghost:${above}>${top}`, from: above, to: top, kind: "supports", ghost: true });
+    consumer.set(top, above);
+  }
+  return out;
+}
+
+export interface Wire {
+  key: string;
+  rel: LinkKind;
+  /** The claims at the two ends, in the data's direction: `from` bears on `to`. */
+  from: string;
+  to: string;
+  d: string;
+}
+
+export interface Head {
+  key: string;
+  /** Edge keys whose line ends in this arrowhead. */
+  edges: string[];
+  d: string;
+}
+
+export interface Tree {
+  edition: EditionId;
+  root: string;
+  /** The tree's frame in world coordinates (cards and line columns). */
+  frame: Rect;
+  count: number;
+}
+
+export interface Scene {
+  cardW: number;
+  wrap: Record<EditionId, number>;
+  boxes: Map<string, Rect>;
+  wires: Wire[];
+  heads: Head[];
+  trees: Tree[];
+  /** The space above each tree for its heading, and the gap between the trees. */
+  headH: number;
+  treeGap: number;
+  bounds: { x0: number; y0: number; x1: number; y1: number };
+  /** The scale at which the scene fits the canvas it was chosen for. */
+  fitK: number;
+}
+
+interface Candidate {
+  layout: Layout;
+  plan: Plan;
+  w: number;
+  h: number;
+  wrap: number;
+}
+
+/**
+ * Lay out both trees for each card width and band width, and keep the combination whose whole
+ * drawing fits the canvas at the largest scale. Among drawings within a few per cent of that
+ * scale, and never below `readK` (the scale at which titles stay readable) when the best reaches
+ * it, the one with the fewest rows and then the fewest crossings wins: a little smaller and much
+ * calmer beats largest and tangled.
+ */
+export function chooseScene(
+  model: MapModel,
+  heights: Map<number, Map<string, number>>,
+  canvas: { w: number; h: number },
+  unit: number,
+  readK = 0,
+): Scene {
+  const headH = Math.round(2.3 * unit);
+  const treeGap = Math.round(3 * unit);
+  const metrics = { ...METRICS };
+  type Option = { score: number; bands: number; cross: number; cardW: number; pick: Record<EditionId, Candidate>; k: number };
+  const all: Option[] = [];
+  for (const [cardW, hs] of heights) {
+    const size = (id: string) => ({ w: cardW, h: hs.get(id) ?? 60 });
+    const options = {} as Record<EditionId, Candidate[]>;
+    for (const edition of EDITIONS) {
+      const nodes = model.byEdition[edition];
+      const list: Candidate[] = [];
+      const seen = new Set<string>();
+      for (const hang of ["beside", "under"] as const)
+      for (let wrap = 0; wrap <= 12; wrap++) {
+        const edges = engineEdges(model, edition, hang);
+        if (wrap === 1) continue;
+        const { layout, plan } = layoutTree({ root: model.roots[edition], nodes, edges, size, metrics, wrap: wrap || undefined });
+        const b = layoutBounds(layout);
+        const sig = `${Math.round(b.x1 - b.x0)}x${Math.round(b.y1 - b.y0)}`;
+        if (seen.has(sig)) continue;
+        seen.add(sig);
+        list.push({ layout, plan, w: b.x1 - b.x0, h: b.y1 - b.y0, wrap });
+      }
+      options[edition] = list;
+    }
+    for (const a of options.amodei)
+      for (const o of options.openai) {
+        const W = a.w + treeGap + o.w;
+        const H = headH + Math.max(a.h, o.h);
+        const k = Math.min(canvas.w / W, canvas.h / H);
+        const score = Math.min(k, FIT_MAX);
+        const bands = Math.max(a.layout.layers.length, o.layout.layers.length);
+        all.push({ score, bands, cross: a.layout.crossings + o.layout.crossings, cardW, pick: { amodei: a, openai: o }, k });
+      }
+  }
+  const top = Math.max(...all.map((x) => x.score));
+  const floor = top >= readK ? Math.max(top * 0.92, readK) : top - 1e-3;
+  const best = all
+    .filter((x) => x.score >= floor)
+    .sort((x, y) => x.bands - y.bands || x.cross - y.cross || y.score - x.score)[0];
+  const pick = best.pick;
+  const boxes = new Map<string, Rect>();
+  const wires: Wire[] = [];
+  const heads: Head[] = [];
+  const trees: Tree[] = [];
+  let x = 0;
+  const H = Math.max(pick.amodei.h, pick.openai.h);
+  for (const edition of EDITIONS) {
+    const c = pick[edition];
+    const b = layoutBounds(c.layout);
+    // Each tree is centred in its own column; the shorter one hangs from the same top line.
+    const dx = x - b.x0;
+    const dy = headH - b.y0;
+    const local = new Map<string, Rect>();
+    for (const [id, r] of c.layout.boxes) {
+      const moved = { x: r.x + dx, y: r.y + dy, w: r.w, h: r.h };
+      local.set(id, moved);
+      boxes.set(id, moved);
+    }
+    const routed = route(c.plan, { boxes: local, dummyX: (key) => c.layout.dummies.get(key)!.x + dx });
+    const r = c.plan.metrics.radius;
+    for (const pe of c.plan.edges.values()) {
+      const re = routed.edges.get(pe.key);
+      if (!re) continue;
+      const [to, from] = [pe.from, pe.to];
+      wires.push({ key: pe.key, rel: pe.kind, from, to, d: roundedPath(re.points, r) });
+      if (!pe.bus && pe.arrow) {
+        const head = routed.heads.get(pe.key);
+        if (head) heads.push({ key: `head:${pe.key}`, edges: [pe.key], d: polygonPath(head) });
+      }
+    }
+    for (const bus of c.plan.buses.values()) {
+      const rb = routed.buses.get(bus.parent);
+      if (rb) heads.push({ key: `bus:${bus.parent}`, edges: bus.edges, d: polygonPath(rb.head) });
+    }
+    trees.push({ edition, root: model.roots[edition], frame: { x, y: headH, w: c.w, h: H }, count: model.byEdition[edition].length });
+    x += c.w + treeGap;
+  }
+  const W = x - treeGap;
+  return {
+    cardW: best.cardW,
+    wrap: { amodei: pick.amodei.wrap, openai: pick.openai.wrap },
+    boxes,
+    wires,
+    heads,
+    trees,
+    headH,
+    treeGap,
+    bounds: { x0: 0, y0: 0, x1: W, y1: headH + H },
+    fitK: best.k,
+  };
+}
+
+/** The largest scale a fitted map opens at: past this a map with room to spare stays near reading size. */
+export const FIT_MAX = 1.35;
