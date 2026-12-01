@@ -118,7 +118,7 @@ export function MapPage({ route }: { route: Route }) {
   return (
     <div className="map" ref={page}>
       <div className="map-head">
-        <p className="map-head__say">Each card is a claim from an essay. An arrow points to the claim it bears on. Select a card to read it.</p>
+        <p className="map-head__say">Each card is a claim. An arrow points up to the claim it bears on, and its words read upward. Select a card to read it.</p>
         <ul className="map-key" aria-label="Lines">
           {KEY.map(({ rel, words }) => (
             <li key={rel} className="map-key__item">

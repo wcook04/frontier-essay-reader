@@ -185,6 +185,20 @@ with sync_playwright() as p:
                            "definition": page.evaluate("document.querySelector('.term-tip .term-tip__label')?.textContent ?? null"),
                            "author_links": page.evaluate("getComputedStyle(document.querySelector('.essay .cite')).textDecorationStyle")})
     page.mouse.move(5, 300)
+    # On the map the words of a link are on its line and read upward: whichever end is selected,
+    # they are between the two claims, with the claim they start from below them.
+    places = {}
+    for end in ("prototypes-provisional", "fourteen-days-example"):
+        page.goto(URL + "/#/map?c=" + end)
+        page.wait_for_selector(".map-card[data-selected]")
+        page.wait_for_timeout(900)
+        page.mouse.move(5, 400)
+        page.wait_for_timeout(200)
+        places[end] = page.evaluate("""() => { const box = s => document.querySelector(s).getBoundingClientRect();
+          const word = [...document.querySelectorAll('.map-words > span')].find(s => s.textContent.startsWith('in the hope that'))?.getBoundingClientRect();
+          const below = box('.map-card[data-claim="fourteen-days-example"]'), above = box('.map-card[data-claim="prototypes-provisional"]');
+          return word ? {text: 'in the hope that ↑', between: word.top >= above.bottom - 1 && word.bottom <= below.top + 1} : null; }""")
+    print("map words   ", places)
     # A topic in the contents key: pointing at it opens its card, and each click goes to its next
     # sentence, through this essay and then the other.
     page.goto(URL + "/#/read/amodei")

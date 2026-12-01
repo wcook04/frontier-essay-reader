@@ -15,7 +15,7 @@ import { PeerGlyph } from "../read/glyphs";
 import { reducedMotion } from "../theme";
 import { clampView, fitBounds, revealBox, zoomPath, travelMs, type Bounds, type View, type Viewport } from "./engine/camera";
 import { graphWheel } from "./graphWheel";
-import { chooseScene, FIT_MAX, type MapClaim, type MapModel, type Scene } from "./model";
+import { chooseScene, edgeKey, FIT_MAX, type MapClaim, type MapModel, type Scene } from "./model";
 
 export interface CameraApi {
   zoomBy(factor: number): void;
@@ -390,15 +390,39 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
   }
 
   const caption = hover ? model.claims.get(hover) : null;
-  // The words on each arrow that touches the claim in hand, shown over the claim at its other end.
+  // The words of each link that touches the claim in hand. They are set on the link's own line and
+  // read one way, the way the line runs: the claim below, the words, the claim above. So that two
+  // links never share a place, a link into the claim in hand has its words where its line leaves
+  // the claim below, and a link out of it has them where its line arrives under the claim above.
+  // Two claims that go with each other have no line: the other one is tagged "goes with".
   const hub = hover ?? selected;
-  const words = new Map<string, { text: string; out: boolean }>();
-  if (hub)
-    for (const edge of model.edges) {
-      if (!edge.label) continue;
-      if (edge.from === hub) words.set(edge.to, { text: edge.label, out: true });
-      else if (edge.to === hub) words.set(edge.from, { text: edge.label, out: false });
+  const words: { key: string; text: string; x: number; y: number; side: "leaves" | "arrives" | "beside" }[] = [];
+  if (hub && scene) {
+    const said = new Map(model.edges.map((edge) => [edgeKey(edge), edge.label]));
+    for (const wire of scene.wires) {
+      const text = said.get(wire.key);
+      if (!text || (wire.from !== hub && wire.to !== hub)) continue;
+      const side = wire.to === hub ? "leaves" : "arrives";
+      words.push({ key: wire.key, text: `${text} ↑`, x: wire[side].x, y: wire[side].y, side });
     }
+    for (const edge of model.edges) {
+      if (edge.relation !== "complements" || (edge.from !== hub && edge.to !== hub)) continue;
+      const box = scene.boxes.get(edge.from === hub ? edge.to : edge.from);
+      if (box) words.push({ key: edgeKey(edge), text: "goes with", x: box.x + box.w / 2, y: box.y, side: "beside" });
+    }
+    // Words on one level that would run into each other are moved apart along it.
+    const wide = (word: (typeof words)[number]) => word.text.length * unit * 0.41 + unit;
+    const level = [...words].sort((a, b) => a.y - b.y || a.x - b.x);
+    for (let i = 1; i < level.length; i++) {
+      const [left, right] = [level[i - 1], level[i]];
+      if (Math.abs(left.y - right.y) > unit * 1.4 || left.side === "arrives" !== (right.side === "arrives")) continue;
+      const over = left.x + wide(left) / 2 + 4 - (right.x - wide(right) / 2);
+      if (over > 0) {
+        left.x -= over / 2;
+        right.x += over / 2;
+      }
+    }
+  }
 
   return (
     <div
@@ -457,14 +481,11 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
               />
             );
           })}
-          {[...words].map(([id, word]) => {
-            const box = scene.boxes.get(id);
-            return box ? (
-              <span key={id} className="map-words" style={{ left: box.x, top: box.y, width: box.w }}>
-                <span>{word.out ? `→ ${word.text}` : `${word.text} →`}</span>
-              </span>
-            ) : null;
-          })}
+          {words.map((word) => (
+            <span key={word.key} className="map-words" data-side={word.side} style={{ left: word.x, top: word.y }}>
+              <span>{word.text}</span>
+            </span>
+          ))}
         </div>
       )}
       <p className="map-caption" aria-live="polite" style={{ right: INSET + cover }}>

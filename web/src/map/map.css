@@ -412,10 +412,14 @@
 }
 
 /* The words on an arrow, over the claim at its far end from the claim in hand. */
+/* The words of a link, set on its line at the point given: where the line leaves the claim below
+   (the words sit just above that claim) or where it arrives under the claim above (just below
+   that claim, under the arrowhead). The line runs through the words and on. */
 .map-words {
   position: absolute;
   display: flex;
   justify-content: center;
+  width: 0;
   height: 0;
   pointer-events: none;
 }
@@ -423,7 +427,7 @@
 .map-words > span {
   position: absolute;
   bottom: 3px;
-  padding: 0 0.45em;
+  padding: 0 0.5em;
   border-radius: 999px;
   background: var(--ink);
   color: var(--ground);
@@ -431,6 +435,20 @@
   font-weight: 600;
   line-height: 1.5;
   white-space: nowrap;
+}
+
+.map-words[data-side="arrives"] > span {
+  top: 2px;
+  bottom: auto;
+}
+
+/* Two claims that go with each other have no line between them: a plain tag over the other one. */
+.map-words[data-side="beside"] > span {
+  bottom: -5px;
+  border: 1px solid var(--lit-line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
 }
 
 /* The link as one sentence, then why, then whether the author makes it. */
