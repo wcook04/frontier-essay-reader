@@ -208,3 +208,13 @@ text that was read. A rewritten paragraph keeps its citations: each cited phrase
 in the new wording. Texts of `corpus.json` that no return of Round 10 touched (the five-sentence
 summaries, the themes, the voices on the map, the older findings) are reworded through `patches`
 in `revision.json`, a map from a place in `corpus.json` to its new text.
+
+The five returns were read before anything was applied. Ten reviewers compared every rewrite
+with the text it replaced, and the editor read each of their findings and each flag a researcher
+raised. `tools/round11_decisions.json` holds the outcome. `keep_old` drops a rewrite that changed
+the meaning. `amend` gives a rewrite's corrected text. `editor` corrects a claim a researcher
+flagged, which may change a fact, and five of those were checked on the cited pages first.
+`tools/import_round11.py` applies the decisions and holds an amended text to the same validator
+as a return. Seven questions whose answers repeated their paragraph were removed
+(`question_drop_round11` in `tools/round10_decisions.json`). A rewrite addressed to a later
+question at one of those sentences follows its text to the question's new place.

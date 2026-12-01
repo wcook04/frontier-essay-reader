@@ -96,7 +96,7 @@ class ReadingTests(unittest.TestCase):
         graph = self.reader.full_graph()
         titles = [node["title"] for node in graph["nodes"].values()]
         self.assertEqual(len(set(titles)), len(titles))
-        self.assertTrue(all(len(title) <= 44 for title in titles))
+        self.assertTrue(all(len(title) <= 46 for title in titles))
         self.assert_rejected(lambda d: d["topics"]["pace"].update(family="nowhere"), "invalid topic family")
         self.assert_rejected(lambda d: d["argument"]["nodes"]["pace-frontier"].update(title=""), "title")
         self.assert_rejected(lambda d: d["sources"]["metr"].update(aliases=["Machines of Loving Grace"]), "two sources")

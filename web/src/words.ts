@@ -58,7 +58,7 @@ export const BEARS: Record<Bears, { label: string; says: string }> = {
   supports: { label: "Supports", says: "A source that backs the sentence, within the limits the note gives." },
   complicates: { label: "Complicates", says: "A source that adds a condition, a limit or a missing step." },
   against: { label: "Cuts against", says: "A source that points the other way." },
-  background: { label: "Background", says: "What a reader needs to know to follow the sentence. It takes no side." },
+  background: { label: "Background", says: "What you need to know to follow the sentence. It takes no side." },
 };
 
 /** The kind of reader a question under a sentence is for. A question for any reader has no tag. */

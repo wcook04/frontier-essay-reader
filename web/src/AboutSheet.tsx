@@ -40,8 +40,8 @@ export function AboutSheet({ onClose }: { onClose(): void }) {
       </ul>
       <p>
         The essays belong to their authors. Everything else was written for this site: a paragraph that explains each sentence, with a source for each of {counts.cited_phrases} phrases in those paragraphs, answers to {counts.questions} questions you might ask,{" "}
-        {counts.notes} facts from research with what each tells you, {counts.events} dated events, {counts.terms} defined terms, a map of each essay’s argument, and {numberWord(counts.comparisons)} points where the two essays can be compared. Nothing here speaks for either
-        author, and the comparison takes no side.
+        {counts.notes} facts from research with what each tells you, {counts.events} dated events, {counts.terms} defined terms, a map of each essay’s argument, and {numberWord(counts.comparisons)} points where the two essays can be compared. Neither author wrote or
+        reviewed any of it, and the comparison takes no side.
       </p>
       <h3 className="about__h">How the notes were made</h3>
       <p>
