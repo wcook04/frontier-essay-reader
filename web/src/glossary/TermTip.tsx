@@ -3,9 +3,9 @@
 // word, over text already read, and below only when there is no room above. It stays while the
 // pointer is on the word or on the card, and Escape closes it.
 //
-// The card is one or two sentences. Where a term means something particular in the sentence
-// being read, that meaning comes first and the general one after it. "More" opens the longer
-// account, the source, and a link to every place the term is used.
+// The card is one or two sentences with no label on them. Where a term means something
+// particular in the sentence being read, the card gives that meaning. "More" opens the general
+// definition, the longer account, the source, and a link to every place the term is used.
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { OutGlyph } from "../read/glyphs";
@@ -95,21 +95,12 @@ export function TermTip() {
   return (
     <div ref={card} className="term-tip" role="tooltip" data-more={more ? "" : undefined}>
       <p className="term-tip__label">{entry.label}</p>
-      {here ? (
-        <>
-          <p className="term-tip__text">
-            <span className="term-tip__lead">Here.</span> {here}
-          </p>
-          <p className="term-tip__text term-tip__text--general">
-            <span className="term-tip__lead">In general.</span> {entry.definition}
-          </p>
-        </>
-      ) : (
-        <p className="term-tip__text">{entry.definition}</p>
-      )}
+      {/* Where the term means something particular in this sentence, that meaning is the definition. The general one waits behind More. */}
+      <p className="term-tip__text">{here ?? entry.definition}</p>
+      {more && here && <p className="term-tip__text term-tip__text--more">{entry.definition}</p>}
       {more && entry.more && <p className="term-tip__text term-tip__text--more">{entry.more}</p>}
       <p className="term-tip__from">
-        {!more && (entry.more || entry.source) && (
+        {!more && (entry.more || entry.source || here) && (
           <button type="button" className="textlink" onClick={() => setMore(true)}>
             More
           </button>

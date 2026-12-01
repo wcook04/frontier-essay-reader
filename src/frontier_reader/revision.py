@@ -73,4 +73,11 @@ def apply(payload: dict, notes: dict, events: dict, research: dict, commentary: 
     # A point added to the comparison joins the theme it belongs to.
     for thread in payload["synthesis"]["threads"]:
         thread["comparison_ids"] = [*thread["comparison_ids"], *revision.get("threads", {}).get(thread["id"], [])]
+    # Texts of the earlier record reworded since, by their place in corpus.json ("synthesis.threads.2.text").
+    for path, text in revision.get("patches", {}).items():
+        *parents, last = [int(part) if part.isdigit() else part for part in path.split(".")]
+        holder = payload
+        for part in parents:
+            holder = holder[part]
+        holder[last] = text
     return payload, notes, events, research, commentary

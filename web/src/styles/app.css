@@ -892,18 +892,8 @@ a.quote:hover {
   }
 }
 
-.term-tip__lead {
-  color: var(--ink-3);
-  font-size: var(--fs-sm);
-}
-
-.term-tip__text--general,
 .term-tip__text--more {
   margin-top: 0.35rem;
-}
-
-.term-tip__text--general {
-  font-size: var(--fs-sm);
 }
 
 .term-tip__from {

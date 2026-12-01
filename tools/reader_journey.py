@@ -100,7 +100,8 @@ with sync_playwright() as p:
     page.wait_for_selector(".essay .term[data-at]")
     page.hover(".essay .term[data-at]")
     page.wait_for_timeout(400)
-    print("local sense ", page.evaluate("document.querySelector('.term-tip .term-tip__lead')?.textContent"))
+    print("local sense ", page.evaluate("""(() => { const tip = document.querySelector('.term-tip'); return tip && {term: tip.querySelector('.term-tip__label').textContent,
+      text: tip.querySelector('.term-tip__text').textContent.slice(0, 60), labelled: /^(Here|In general)\\./.test(tip.querySelector('.term-tip__text').textContent)}; })()"""))
     page.mouse.move(5, 300)
     # A number after a phrase of the explanation opens the source for that phrase.
     page.goto(URL + "/#/read/amodei/training-delay.s02")
