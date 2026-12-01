@@ -12,16 +12,16 @@
 // (reader/page/ModeSwitch.tsx): Auto follows the sentence on the reading line; selecting holds it.
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { ClaimNode, Edition, EditionId, Mention, Note, SourceCard, SourceRow, Statement } from "../api";
+import type { Cite, ClaimNode, Edition, EditionId, Mention, Note, SourceCard, SourceRow, Statement } from "../api";
 import { useCorpus, useGraph, useSources, useStatement } from "../corpus";
-import { Glossed } from "../glossary/gloss";
+import { Glossed, useGloss } from "../glossary/gloss";
 import { LocalGraph } from "../graph/LocalGraph";
 import { href, type PaneView } from "../router";
 import { StanceMark } from "../compare/StanceMark";
 import { numberWord } from "../sources/where";
 import { SentenceTimeline } from "../timeline/SentenceTimeline";
 import { byPlace, placeLabels } from "../sources/where";
-import { BASIS, BEARS, COPY, PARTY, READER, STANCE, dateWords, dayWords, host } from "../words";
+import { BASIS, BEARS, COPY, PARTY, PRIMER_FOR, READER, STANCE, dateWords, dayWords, host } from "../words";
 import { OutGlyph } from "./glyphs";
 import { Words } from "./Words";
 
@@ -103,6 +103,7 @@ function NoteRow({ note, open, onOpen }: { note: Note; open: boolean; onOpen(): 
     <article className="snote" data-open={open ? "" : undefined} data-bears={note.bears}>
       <button type="button" className="snote__head" aria-expanded={open} onClick={onOpen}>
         <span className="snote__heading">{note.heading}</span>
+        {note.tells && <span className="snote__tells">{note.tells}</span>}
         <span className="snote__from">
           <span className="bears" data-bears={note.bears} title={BEARS[note.bears].says}>
             {BEARS[note.bears].label}
@@ -112,7 +113,9 @@ function NoteRow({ note, open, onOpen }: { note: Note; open: boolean; onOpen(): 
       </button>
       {open && (
         <div className="snote__body">
-          <p className="snote__text">{note.text}</p>
+          <p className="snote__text">
+            <Glossed text={note.text} />
+          </p>
           <p className="snote__source">
             <a className="out" href={note.url} target="_blank" rel="noopener">
               {where}
@@ -158,6 +161,62 @@ function Fold({ label, aside, quiet, open, onToggle, children }: { label: ReactN
   );
 }
 
+/** The sources behind a paragraph's cited phrases, numbered in the order they are first cited. */
+function numbered(cites: readonly Cite[]): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const cite of [...cites].sort((a, b) => a.start - b.start || a.end - b.end)) if (!out.has(cite.source.url)) out.set(cite.source.url, out.size + 1);
+  return out;
+}
+
+/**
+ * The paragraph beside the sentence. A small number follows each phrase a source backs. Pointing
+ * at the number shows which words it covers, and selecting it opens that source under Sources.
+ */
+function Lead({ text, cites, where, onCite }: { text: string; cites: readonly Cite[]; where: string; onCite(index: number): void }) {
+  const gloss = useGloss();
+  const [lit, setLit] = useState<number | null>(null);
+  const numbers = useMemo(() => numbered(cites), [cites]);
+  // A number sits after the comma or full stop that follows its phrase, as a footnote mark does.
+  const markAt = (cite: Cite) => (/[,.;:]/.test(text[cite.end] ?? "") ? cite.end + 1 : cite.end);
+  const cuts = [...new Set([0, text.length, ...cites.flatMap((cite) => [cite.start, cite.end, markAt(cite)])])].sort((a, b) => a - b);
+  const seen = new Set<string>();
+  const out: ReactNode[] = [];
+  for (let i = 0; i + 1 < cuts.length; i++) {
+    const [a, b] = [cuts[i], cuts[i + 1]];
+    const over = cites.flatMap((cite, index) => (cite.start <= a && b <= cite.end ? [index] : []));
+    const words = gloss(text.slice(a, b), seen, `l${a}`, where);
+    out.push(
+      over.length ? (
+        <span key={a} className="cited" data-lit={lit !== null && over.includes(lit) ? "" : undefined}>
+          {words}
+        </span>
+      ) : (
+        <span key={a}>{words}</span>
+      ),
+    );
+    cites.forEach((cite, index) => {
+      if (markAt(cite) !== b) return;
+      out.push(
+        <sup key={`n${index}`} className="cite-n">
+          <button
+            type="button"
+            onPointerEnter={() => setLit(index)}
+            onPointerLeave={() => setLit(null)}
+            onFocus={() => setLit(index)}
+            onBlur={() => setLit(null)}
+            onClick={() => onCite(index)}
+            title={`${cite.source.title}${cite.source.publisher ? `, ${cite.source.publisher}` : ""}. ${cite.locator}`}
+            aria-label={`Source ${numbers.get(cite.source.url)}: ${cite.source.title}`}
+          >
+            {numbers.get(cite.source.url)}
+          </button>
+        </sup>,
+      );
+    });
+  }
+  return <p className="context__lead">{out}</p>;
+}
+
 /**
  * What a reader needs beside the sentence, as one paragraph and one list. The paragraph explains
  * the sentence: what it means, the background it assumes and how the thing it describes works.
@@ -165,7 +224,7 @@ function Fold({ label, aside, quiet, open, onToggle, children }: { label: ReactN
  * source. Under them, in the same form and in grey: the names, numbers and terms in the sentence,
  * the author's footnote, the sentences to read with this one, and what the other essay says.
  */
-function Context({ edition, statement, focus, ask, onSentence, onOther }: { edition: Edition; statement: Statement; focus: string | null; ask: number | null; onSentence(id: string): void; onOther(): void }) {
+function Context({ edition, statement, focus, ask, onSentence, onOther, onCite }: { edition: Edition; statement: Statement; focus: string | null; ask: number | null; onSentence(id: string): void; onOther(): void; onCite(index: number): void }) {
   const corpus = useCorpus();
   const reading = statement.reading;
   const footnotes = statement.references.filter((each) => each.kind === "footnote" && each.footnote);
@@ -201,7 +260,11 @@ function Context({ edition, statement, focus, ask, onSentence, onOther }: { edit
   const linked = reading?.other_essay;
   return (
     <div className="view context">
-      <p className="context__lead">{reading?.commentary ? <Glossed text={reading.commentary} /> : (reading?.explains ?? <Linked text={statement.annotation.reader_context} mentions={statement.annotation.mentions.reader_context} />)}</p>
+      {reading?.commentary ? (
+        <Lead text={reading.commentary} cites={reading.cites ?? []} where={`${statement.id}/c`} onCite={onCite} />
+      ) : (
+        <p className="context__lead">{reading?.explains ?? <Linked text={statement.annotation.reader_context} mentions={statement.annotation.mentions.reader_context} />}</p>
+      )}
       {reading?.caveat && (
         <p className="context__caveat">
           <span className="context__caveat-lead">Keep in mind</span> {reading.caveat}
@@ -211,7 +274,7 @@ function Context({ edition, statement, focus, ask, onSentence, onOther }: { edit
         {questions.map((item, index) => (
           <Fold key={item.q} label={item.q} aside={item.for ? READER[item.for] : undefined} open={row === `q${index}`} onToggle={toggle(`q${index}`)}>
             <p>
-              <Glossed text={item.a} />
+              <Glossed text={item.a} where={`${statement.id}/a${index + 1}`} />
             </p>
             {item.source && (
               <p className="snote__source">
@@ -223,6 +286,16 @@ function Context({ edition, statement, focus, ask, onSentence, onOther }: { edit
                 <span>{[item.source.publisher, item.source.date && dateWords(item.source.date)].filter(Boolean).join(", ")}</span>
               </p>
             )}
+          </Fold>
+        ))}
+        {(reading?.background ?? []).map((piece) => (
+          <Fold key={piece.index} quiet label={`Background: ${piece.title}`} aside={piece.for === "newcomer" ? undefined : PRIMER_FOR[piece.for]} open={row === `b${piece.index}`} onToggle={toggle(`b${piece.index}`)}>
+            <p>
+              <Glossed text={piece.text} />
+            </p>
+            <p className="snote__source">
+              <a href={href({ view: "background" })}>All the background</a>
+            </p>
           </Fold>
         ))}
         {footnotes.map((each) => (
@@ -245,8 +318,8 @@ function Context({ edition, statement, focus, ask, onSentence, onOther }: { edit
           </Fold>
         )}
       </section>
-      {linked?.relation === "addresses" && (
-        <p className="context__other">
+      {linked?.text && (
+        <p className="context__other" data-absent={linked.relation === "addresses" ? undefined : ""}>
           <span className="context__other-lead">{corpus.short(there)}’s essay on this.</span> {linked.text}{" "}
           {byPlace(other, linked.sentence_ids).map(({ sid, label }, index, all) => (
             <span key={sid}>
@@ -319,11 +392,13 @@ function SourceLine({ source, detail, row, tag, flash, self }: LineProps) {
  * facts put aside as repeating a neighbour, what the sources leave open, and what was looked for
  * and not found.
  */
-function Sources({ edition, statement, focus }: { edition: Edition; statement: Statement; focus: string | null }) {
+function Sources({ edition, statement, focus, cite }: { edition: Edition; statement: Statement; focus: string | null; cite: number | null }) {
   const corpus = useCorpus();
   const reading = statement.reading;
-  const notes = statement.notes.filter((each) => !each.aside);
-  const aside = statement.notes.filter((each) => each.aside);
+  // A fact put aside repeats a neighbour. Where every fact was put aside there is no neighbour in view, so they are shown.
+  const inView = statement.notes.filter((each) => !each.aside);
+  const notes = inView.length ? inView : statement.notes;
+  const aside = inView.length ? statement.notes.filter((each) => each.aside) : [];
   const [open, setOpen] = useState<string | null>(null);
   const [more, setMore] = useState<"aside" | "open" | "searched" | null>(null);
   useEffect(() => {
@@ -339,8 +414,17 @@ function Sources({ edition, statement, focus }: { edition: Edition; statement: S
   const links = statement.references.filter((ref) => ref.kind === "source" && ref.source);
   // The sources behind the notes, once each, with what each was used for.
   const behind = [...new Map(statement.notes.map((each) => [each.url, each])).values()];
-  // The sources behind the answers that no note already cites.
-  const answered = [...new Map((statement.reading?.questions ?? []).filter((each) => each.source && !behind.some((note) => note.url === each.source!.url)).map((each) => [each.source!.url, each])).values()];
+  // The sources behind the paragraph's cited phrases, numbered as the paragraph numbers them.
+  const cites = reading?.cites ?? [];
+  const numbers = useMemo(() => numbered(cites), [cites]);
+  const lead = reading?.commentary ?? "";
+  const flashed = cite !== null ? cites[cite]?.source.url : undefined;
+  const at = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    if (flashed) at.current?.scrollIntoView({ block: "nearest" });
+  }, [flashed, statement.id]);
+  // The sources behind the answers that neither a note nor the paragraph already cites.
+  const answered = [...new Map((statement.reading?.questions ?? []).filter((each) => each.source && !numbers.has(each.source.url) && !behind.some((note) => note.url === each.source!.url)).map((each) => [each.source!.url, each])).values()];
   return (
     <div className="view sources">
       {links.length > 0 && (
@@ -351,6 +435,34 @@ function Sources({ edition, statement, focus }: { edition: Edition; statement: S
               <SourceLine key={ref.id} source={ref.source!} detail={ref.source!.note} row={rows.get(ref.source!.id)} tag={`on the words “${ref.label}”`} flash={focus === ref.id} />
             ))}
           </ul>
+        </section>
+      )}
+      {numbers.size > 0 && (
+        <section>
+          <p className="view__label">Behind the explanation under Context</p>
+          <ol className="srcs srcs--cited">
+            {[...numbers].map(([url, n]) => {
+              const mine = cites.filter((each) => each.source.url === url);
+              const source = mine[0].source;
+              return (
+                <li key={url} ref={url === flashed ? at : undefined} className="src" data-flash={url === flashed ? "" : undefined}>
+                  <span className="src__n num" aria-hidden="true">
+                    {n}
+                  </span>
+                  <a className="src__title out" href={source.url} target="_blank" rel="noopener">
+                    {source.title}
+                    <OutGlyph />
+                  </a>
+                  <span className="src__meta">{[source.publisher || host(source.url), PARTY[source.party].toLowerCase(), source.date && dateWords(source.date)].filter(Boolean).join(", ")}</span>
+                  {mine.map((each) => (
+                    <span key={each.start} className="src__where">
+                      <q>{lead.slice(each.start, each.end)}</q> {each.locator}
+                    </span>
+                  ))}
+                </li>
+              );
+            })}
+          </ol>
         </section>
       )}
       {notes.length > 0 && (
@@ -591,6 +703,9 @@ export function Pane(props: Props) {
   if (ready) last.current = ready;
   const held = ready ?? (sentence ? last.current : undefined);
   const marks = sentence ? edition.marks.get(sentence) : undefined;
+  // The cited phrase whose number was selected in the paragraph: its source is brought into view under Sources.
+  const [cite, setCite] = useState<number | null>(null);
+  useEffect(() => setCite(null), [sentence]);
   const there = corpus.short(corpus.other(edition.info.id));
   // The marks that came with the essay say what each tab holds, before the sentence's detail arrives.
   const sourceCount = marks ? marks.links + marks.notes + marks.questions : 0;
@@ -611,9 +726,9 @@ export function Pane(props: Props) {
   if (!sentence || !marks) body = <p className="view view--empty">Scroll the essay or select a sentence. Its notes appear here.</p>;
   else if (!held) body = <div className="view" aria-busy="true" />;
   else if (shown === "timeline") body = <SentenceTimeline edition={edition} statement={held} />;
-  else if (shown === "sources") body = <Sources edition={edition} statement={held} focus={focus} />;
+  else if (shown === "sources") body = <Sources edition={edition} statement={held} focus={focus} cite={cite} />;
   else if (shown === "compare") body = <Compare edition={edition} sentence={held.id} statement={held} onSentence={props.onSentence} />;
-  else body = <Context edition={edition} statement={held} focus={focus} ask={props.ask} onSentence={(id) => props.onSentence(id)} onOther={() => props.onView("compare")} />;
+  else body = <Context edition={edition} statement={held} focus={focus} ask={props.ask} onSentence={(id) => props.onSentence(id)} onOther={() => props.onView("compare")} onCite={(index) => { setCite(index); props.onView("sources"); }} />;
 
   return (
     <aside className="pane" aria-label="Notes on the sentence in hand" data-state={state}>

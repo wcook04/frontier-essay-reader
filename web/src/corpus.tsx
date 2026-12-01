@@ -16,6 +16,7 @@ import {
   type SearchRow,
   type SourceRow,
   type CitedRow,
+  type PrimerDoc,
   type TimelineDoc,
   type Statement,
   type Synthesis,
@@ -145,6 +146,7 @@ export const useSynthesis = () => useObject<Synthesis>(useCorpus().manifest.synt
 export const useSources = () => useObject<{ sources: SourceRow[] }>(useCorpus().manifest.sources)?.sources;
 export const useCited = () => useObject<{ cited_in_notes: CitedRow[] }>(useCorpus().manifest.sources)?.cited_in_notes;
 export const useTimeline = () => useObject<TimelineDoc>(useCorpus().manifest.timeline);
+export const usePrimer = () => useObject<PrimerDoc>(useCorpus().manifest.primer);
 export function useSearchRows(wanted: boolean) {
   const corpus = useCorpus();
   return useObject<SearchRow[]>(wanted ? corpus.manifest.search : null);

@@ -15,7 +15,7 @@ from typing import Any, Iterator, Protocol, TypedDict
 SCHEMA = "frontier-reader.bundle.v1"
 MANIFEST_NAME = "manifest.json"
 _OBJECT_PATH = re.compile(r"objects/([0-9a-f]{64})\.(json|md)")
-_DOCUMENTS = ("graph", "comparison", "synthesis", "glossary", "search", "sources", "timeline")
+_DOCUMENTS = ("graph", "comparison", "synthesis", "glossary", "primer", "search", "sources", "timeline")
 
 
 class BundleError(ValueError):
@@ -45,6 +45,7 @@ class ReaderCorpus(Protocol):
     def comparison(self) -> dict[str, Any]: ...
     def synthesis(self) -> dict[str, Any]: ...
     def glossary(self) -> dict[str, Any]: ...
+    def primer(self) -> dict[str, Any]: ...
     def search_index(self) -> list[dict[str, Any]]: ...
     def source_catalog(self) -> dict[str, Any]: ...
     def timeline(self) -> dict[str, Any]: ...
@@ -249,6 +250,7 @@ def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
                 "comparison": corpus.comparison,
                 "synthesis": corpus.synthesis,
                 "glossary": corpus.glossary,
+                "primer": corpus.primer,
                 "search": corpus.search_index,
                 "sources": corpus.source_catalog,
                 "timeline": corpus.timeline,

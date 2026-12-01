@@ -2,9 +2,14 @@
 // page, after the Plectis site's term tip (sites/microcosm/assets/docs.js): it opens above the
 // word, over text already read, and below only when there is no room above. It stays while the
 // pointer is on the word or on the card, and Escape closes it.
+//
+// The card is one or two sentences. Where a term means something particular in the sentence
+// being read, that meaning comes first and the general one after it. "More" opens the longer
+// account, the source, and a link to every place the term is used.
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { OutGlyph } from "../read/glyphs";
+import { href } from "../router";
 import { host } from "../words";
 import { useGlossary } from "./gloss";
 
@@ -13,7 +18,8 @@ const GAP = 7;
 
 export function TermTip() {
   const doc = useGlossary();
-  const [at, setAt] = useState<{ id: string; el: HTMLElement } | null>(null);
+  const [at, setAt] = useState<{ id: string; where: string; el: HTMLElement } | null>(null);
+  const [more, setMore] = useState(false);
   const card = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
 
@@ -21,7 +27,10 @@ export function TermTip() {
     const term = (target: EventTarget | null) => (target instanceof Element ? target.closest<HTMLElement>("[data-term]") : null);
     const show = (el: HTMLElement, wait: number) => {
       window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setAt({ id: el.dataset.term!, el }), wait);
+      timer.current = window.setTimeout(() => {
+        setMore(false);
+        setAt({ id: el.dataset.term!, where: el.dataset.at ?? "", el });
+      }, wait);
     };
     const hide = (wait: number) => {
       window.clearTimeout(timer.current);
@@ -33,16 +42,18 @@ export function TermTip() {
       else if (card.current?.contains(event.target as Node)) window.clearTimeout(timer.current);
     };
     const out = (event: PointerEvent) => {
-      if (term(event.target) || card.current?.contains(event.target as Node)) hide(160);
+      if (term(event.target) || card.current?.contains(event.target as Node)) hide(180);
     };
     const focus = (event: FocusEvent) => {
       const el = term(event.target);
       if (el && el.matches(":focus-visible")) show(el, 0);
     };
-    const blur = (event: FocusEvent) => term(event.target) && hide(0);
+    const blur = (event: FocusEvent) => term(event.target) && !card.current?.contains(event.relatedTarget as Node) && hide(0);
     const key = (event: KeyboardEvent) => event.key === "Escape" && hide(0);
-    // A scroll closes an open card. It does not cancel one about to open: the pointer may have just arrived.
-    const away = () => setAt(null);
+    // A scroll of the page closes an open card. It does not cancel one about to open: the pointer may have just arrived.
+    const away = (event: Event) => {
+      if (!(event.target instanceof Node) || !card.current?.contains(event.target)) setAt(null);
+    };
     document.addEventListener("pointerover", over);
     document.addEventListener("pointerout", out);
     document.addEventListener("focusin", focus);
@@ -73,24 +84,48 @@ export function TermTip() {
     const y = above >= top + EDGE ? above : Math.min(word.bottom + GAP, window.innerHeight - node.offsetHeight - EDGE);
     const x = Math.min(Math.max(EDGE, word.left - 10), window.innerWidth - node.offsetWidth - EDGE);
     node.style.left = `${Math.round(x)}px`;
-    node.style.top = `${Math.round(y)}px`;
+    node.style.top = `${Math.round(Math.max(top + EDGE, y))}px`;
     node.dataset.placement = above >= top + EDGE ? "above" : "below";
-  }, [at]);
+  }, [at, more]);
 
   const entry = at && doc ? doc[at.id] : null;
-  if (!entry) return null;
+  if (!entry || !at) return null;
+  const here = at.where ? entry.local?.[at.where] : undefined;
+  const places = entry.places?.length ?? 0;
   return (
-    <div ref={card} className="term-tip" role="tooltip">
+    <div ref={card} className="term-tip" role="tooltip" data-more={more ? "" : undefined}>
       <p className="term-tip__label">{entry.label}</p>
-      <p className="term-tip__text">{entry.definition}</p>
-      {entry.url && (
-        <p className="term-tip__from">
-          <a className="out" href={entry.url} target="_blank" rel="noopener" title={entry.source_title}>
-            {entry.source_title || host(entry.url)}
+      {here ? (
+        <>
+          <p className="term-tip__text">
+            <span className="term-tip__lead">Here.</span> {here}
+          </p>
+          <p className="term-tip__text term-tip__text--general">
+            <span className="term-tip__lead">In general.</span> {entry.definition}
+          </p>
+        </>
+      ) : (
+        <p className="term-tip__text">{entry.definition}</p>
+      )}
+      {more && entry.more && <p className="term-tip__text term-tip__text--more">{entry.more}</p>}
+      <p className="term-tip__from">
+        {!more && (entry.more || entry.source) && (
+          <button type="button" className="textlink" onClick={() => setMore(true)}>
+            More
+          </button>
+        )}
+        {more && entry.source && (
+          <a className="out" href={entry.source.url} target="_blank" rel="noopener" title={entry.locator || undefined}>
+            {entry.source.title || host(entry.source.url)}
             <OutGlyph />
           </a>
-        </p>
-      )}
+        )}
+        {places > 0 && (
+          <a href={href({ view: "background", term: at.id })}>
+            {places === 1 ? "Used at one sentence" : `Used at ${places} sentences`}
+          </a>
+        )}
+      </p>
     </div>
   );
 }

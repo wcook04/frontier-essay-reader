@@ -127,7 +127,7 @@ export function Panel({ model, selected, comparison, meet, onSelect, onPin, onHo
     const said = (e: ClaimEdge) => (
       <>
         <p className="map-link__reads">{e.reads_as ?? e.why}</p>
-        {e.reads_as && <p className="map-link__why">{e.why}</p>}
+        {e.reads_as && e.why !== e.reads_as && <p className="map-link__why">{e.why}</p>}
         {e.basis && (
           <p className="map-link__basis" title={e.basis === "stated" ? "The author makes this link in the essay" : "The author does not make this link in so many words. It is this site’s reading of the argument."}>
             {e.basis === "stated" ? "Stated by the author" : "Our reading of the argument"}

@@ -112,7 +112,9 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(section["oa-measurement.s02"]["comparison_stance"], "openai_only")
         self.assertEqual(section["oa-safeguards.s02"]["comparison_stance"], "differently")
         self.assertEqual(self.reader.section("openai", "purpose-and-competition")["sentences"]["oa-purpose.s01"]["comparison_stance"], "agree")
-        self.assertIsNone(section["oa-measurement.s03"]["comparison_stance"])
+        # A sentence in no point of the comparison carries no stance.
+        for marks in section.values():
+            self.assertEqual(marks["comparison_stance"] is None, not marks["comparison_ids"])
         placed = [key for thread in self.reader.synthesis()["threads"] for key in thread["comparison_ids"]]
         self.assertEqual(sorted(placed), sorted(rows))
         self.assert_rejected(lambda p: p["comparisons"]["safe-or-capped"].update(stance="shared_position"), "invalid comparison label")

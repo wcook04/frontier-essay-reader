@@ -55,6 +55,7 @@ export interface Manifest {
   comparison: Descriptor;
   synthesis: Descriptor;
   glossary: Descriptor;
+  primer: Descriptor;
   search: Descriptor;
   sources: Descriptor;
   timeline: Descriptor;
@@ -157,6 +158,8 @@ export interface Note {
   lens: string[];
   /** Put aside by the commentary's author as repeating a nearby note or straying from the sentence. Still a sourced fact. */
   aside?: boolean;
+  /** One sentence on what the fact tells you about this sentence of the essay. */
+  tells?: string;
 }
 
 export type Bears = "supports" | "complicates" | "against" | "background";
@@ -175,6 +178,10 @@ export interface Reading {
   connects?: { sentence_id: string; edition_id: EditionId; how: string }[];
   /** One limit on the commentary a reader should know, or empty. */
   caveat?: string;
+  /** The phrases of the commentary that a source backs, in the order they end. Offsets are UTF-16 units. */
+  cites?: Cite[];
+  /** Pieces of background that matter at this sentence. */
+  background?: { index: number; title: string; text: string; for: PrimerReader }[];
   /** The earlier explanation, shown only where there is no commentary. */
   explains?: string;
   /** Questions the sources leave open. */
@@ -184,8 +191,47 @@ export interface Reading {
   other_essay: { relation: "addresses" | "does_not_mention"; sentence_ids: string[]; text: string };
 }
 
-/** Every term the site defines, by id: its name, the forms it takes in running text, and its definition. */
-export type GlossaryDoc = Record<string, { label: string; definition: string; forms: string[]; url?: string; source_title?: string }>;
+/** A phrase of the paragraph beside a sentence, and the place in a source that backs it. */
+export interface Cite {
+  start: number;
+  end: number;
+  locator: string;
+  source: { id: string; url: string; title: string; publisher: string; date: string; party: Party };
+}
+
+export type TermKind = "term" | "body" | "person" | "law" | "document" | "measure";
+export interface GlossaryEntry {
+  label: string;
+  /** One or two sentences, short enough for a card over the text. */
+  definition: string;
+  /** A longer account, opened from the card. */
+  more?: string;
+  kind?: TermKind;
+  /** The forms the term takes in running text. A name is matched as written; a term in either case. */
+  forms: string[];
+  /** Forms that are ordinary words elsewhere. They are marked only in the places listed in `ok`. */
+  careful?: string[];
+  ok?: string[];
+  /** What the term means in one place only, by place: a sentence id, `<id>/c` its paragraph, `<id>/a<n>` its nth answer. */
+  local?: Record<string, string>;
+  source?: { url: string; title: string } | null;
+  locator?: string;
+  /** Every sentence at which the term is marked, in reading order. */
+  places?: string[];
+  /** Named in most paragraphs (an essay's own author or company): defined on the Background page, never marked in the text. */
+  quiet?: boolean;
+}
+/** Every term the site defines, by id. */
+export type GlossaryDoc = Record<string, GlossaryEntry>;
+
+/** Who a piece of background is written for. */
+export type PrimerReader = "newcomer" | "technical" | "security" | "law" | "economics";
+export interface PrimerDoc {
+  readers: PrimerReader[];
+  /** Each essay's argument in ten sentences. */
+  in_ten: Partial<Record<EditionId, string[]>>;
+  pieces: { title: string; text: string; for: PrimerReader; locator: string; source: Cite["source"] | null; sentences: { id: string; edition_id: EditionId }[] }[];
+}
 
 /** The kind of reader a question is for; empty is any reader. */
 export type ReaderKind = "" | "economics" | "law" | "technical" | "security" | "history" | "policy" | "international" | "business";

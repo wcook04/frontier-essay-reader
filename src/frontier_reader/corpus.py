@@ -12,6 +12,8 @@ from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from . import revision as revised_record
+
 SCHEMA = "frontier-reader.corpus.v1"
 DATA_DIR = Path(__file__).resolve().parent / "data"
 ID = re.compile(r"[a-z0-9][a-z0-9._-]*\Z")
@@ -37,6 +39,11 @@ REFERENCE = {"who": ("name", "what"), "numbers": ("quantity", "context"), "prece
 # How the two essays stand on a point, strongest difference first: the positions conflict; both
 # address it and differ; only one author proposes it and the other does not mention it; agreement.
 COMPARISON_STANCES = ("disagree", "differently", "amodei_only", "openai_only", "agree")
+TERM_KINDS = {"term", "body", "person", "law", "document", "measure"}
+# The kinds of glossary entry whose forms are names, matched with their capitals.
+NAMED_KINDS = {"body", "person", "law", "document"}
+# Who a page of background is written for.
+PRIMER_READERS = ("newcomer", "technical", "security", "law", "economics")
 
 
 class CorpusError(ValueError):
@@ -101,36 +108,96 @@ def _site(url: str) -> str:
     return re.sub(r"^https?://(www\.)?", "", url).split("/")[0].casefold()
 
 
+def term_marker(doc: dict):
+    """A function finding the defined terms in a text: `marks(text, where)` yields (start, end, entry id).
+
+    This is the rule the page follows (web/src/glossary/gloss.tsx), kept the same in both places.
+    A form matches as whole words, with or without a closing "s", longest form first. A name (a
+    person, body, law or document) matches only as it is written, capitals included. A form that is
+    an ordinary word elsewhere (`careful`) matches only in a place listed in `ok`. An entry marked
+    `quiet` (the essays' own authors and their companies, named in most paragraphs) is defined on
+    the Background page and never marked in running text.
+    """
+    by_form: dict[str, list[str]] = defaultdict(list)
+    for key, entry in doc.items():
+        for form in () if entry.get("quiet") else entry["forms"]:
+            if key not in by_form[form.casefold()]:
+                by_form[form.casefold()].append(key)
+    # Where a name and an ordinary term share a spelling ("FRONTIER", "frontier"), the name is tried first.
+    for keys in by_form.values():
+        keys.sort(key=lambda key: doc[key].get("kind") not in NAMED_KINDS)
+    forms = sorted(by_form, key=lambda form: (-len(form), form))
+    find = re.compile(r"(?<![\w-])(" + "|".join(re.escape(form) for form in forms) + r")(s?)(?![\w-])", re.I) if forms else None
+
+    def allowed(key: str, written: str, where: str) -> bool:
+        entry = doc[key]
+        if entry.get("kind") in NAMED_KINDS and written not in entry["forms"]:
+            return False
+        careful = {form.casefold() for form in entry.get("careful", [])}
+        return written.casefold() not in careful or where in entry.get("ok", [])
+
+    def marks(text: str, where: str = ""):
+        for found in find.finditer(text) if find else ():
+            key = next((each for each in by_form[found.group(1).casefold()] if allowed(each, found.group(1), where)), None)
+            if key is not None:
+                yield found.start(), found.end(), key
+
+    return marks
+
+
+def stored(data_dir: Path | None = None, *, revised: bool = True) -> dict[str, dict | None]:
+    """The record as it is stored, by file: `corpus`, `notes`, `events`, `research`, `commentary`, `revision`.
+
+    With `revised` (the default) the latest research round's `revision.json` is laid over the
+    earlier files, which is the record a reader sees. Without it they are as their importers wrote them.
+    """
+    path = DATA_DIR if data_dir is None else Path(data_dir)
+
+    def read(name: str) -> dict | None:
+        return json.loads((path / f"{name}.json").read_bytes()) if (path / f"{name}.json").is_file() else None
+
+    record = {name: read(name) for name in ("corpus", "notes", "events", "research", "commentary")}
+    record["revision"] = read("revision") if revised else None
+    if record["revision"] is not None:
+        record["corpus"], record["notes"], record["events"], record["research"], record["commentary"] = revised_record.apply(
+            record["corpus"], record["notes"], record["events"], record["research"], record["commentary"], record["revision"])
+    return record
+
+
 class Corpus:
     """An indexed, read-only view of an edition revision and its editorial record."""
 
     @classmethod
-    def load(cls, data_dir: Path | None = None) -> Corpus:
-        """Open and verify the installed data, or an explicitly selected local edition."""
+    def load(cls, data_dir: Path | None = None, *, revised: bool = True) -> Corpus:
+        """Open and verify the installed data, or an explicitly selected local edition.
+
+        `revised=False` reads the record as it stood before `revision.json` was laid over it,
+        which is what the last round's researchers were sent.
+        """
         path = DATA_DIR if data_dir is None else Path(data_dir)
         try:
-            payload = json.loads((path / "corpus.json").read_bytes())
-            editions = payload["editions"]
+            record = stored(path, revised=revised)
+            payload = record["corpus"]
             snapshots = {}
-            for key, row in editions.items():
+            for key, row in payload["editions"].items():
                 require(bool(ID.fullmatch(key)), f"{key}: invalid edition ID")
                 filename = row["snapshot"]["file"]
                 require(filename == f"{key}.md", f"{key}: invalid original source filename")
                 snapshots[key] = (path / filename).read_bytes()
             intake = json.loads((path / "intake.json").read_bytes())
-            notes = json.loads((path / "notes.json").read_bytes()) if (path / "notes.json").is_file() else None
-            events = json.loads((path / "events.json").read_bytes()) if (path / "events.json").is_file() else None
-            research = json.loads((path / "research.json").read_bytes()) if (path / "research.json").is_file() else None
-            commentary = json.loads((path / "commentary.json").read_bytes()) if (path / "commentary.json").is_file() else None
-            return cls(payload, snapshots, intake, notes, events, research, commentary)
+            return cls(payload, snapshots, intake, record["notes"], record["events"], record["research"], record["commentary"], record["revision"])
         except CorpusError:
             raise
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
             raise CorpusError(f"invalid corpus in {path}: {error}") from error
 
     def __init__(self, payload: dict, snapshots: dict[str, bytes], intake: dict, notes: dict | None = None,
-                 events: dict | None = None, research: dict | None = None, commentary: dict | None = None):
+                 events: dict | None = None, research: dict | None = None, commentary: dict | None = None,
+                 revision: dict | None = None):
         self._data = payload
+        self._revision = revision or {}
+        self._primer: list[dict] = self._revision.get("primer", [])
+        self._primer_by_sentence: dict[str, list[int]] = defaultdict(list)
         self._events: list[dict] = (events or {}).get("events", [])
         self._events_source = (events or {}).get("snapshots")
         self._events_by_sentence: dict[str, dict[str, list[str]]] = {}
@@ -179,6 +246,7 @@ class Corpus:
         self._validate_events()
         self._validate_research()
         self._validate_commentary()
+        self._validate_revision()
         self.sentence_ids = tuple(key for values in self._edition_sentences.values() for key in values)
         self.source_ids = tuple(self._sources)
         self._prepare_search()
@@ -527,6 +595,9 @@ class Corpus:
                         f"{key}: invalid bearing, lens or party")
                 for field in ("source_title", "publisher"):
                     _nonempty_text(note[field], f"{key}.{field}")
+                if "tells" in note:
+                    # One sentence on what the fact tells a reader about this sentence of the essay.
+                    require(isinstance(note["tells"], str) and 20 <= len(note["tells"]) <= 240 and "—" not in note["tells"], f"{key}.tells: one sentence")
 
     def _validate_research(self) -> None:
         """Each sentence has a kind and an explanation; reference rows name the sentences they serve."""
@@ -587,6 +658,14 @@ class Corpus:
             for link in row["connects"]:
                 require(link["sentence_id"] in self._sentences and link["sentence_id"] != sid, f"{sid}: links to an unknown sentence")
                 _nonempty_text(link["how"], f"{sid}.connects")
+            last = (0, 0)
+            for index, cite in enumerate(row.get("cites", [])):
+                # A cited phrase is a span of the paragraph. The spans are listed in the order they end.
+                start, end = cite["start"], cite["end"]
+                require(0 <= start < end <= len(row["commentary"]) and row["commentary"][start:end] == cite["quote"] and (end, start) >= last,
+                        f"{sid}.cites[{index}]: the phrase is not at its place in the paragraph, or out of order")
+                require(cite["source_id"] in self._cited_sources and bool(cite["locator"].strip()), f"{sid}.cites[{index}]: unknown source or no place in it")
+                last = end, start
             mine = {note["id"] for note in self._notes.get(sid, [])}
             first, aside = row["notes_first"], row["notes_drop"]
             require(set(first) | set(aside) <= mine and not set(first) & set(aside), f"{sid}: note order names a note of another sentence")
@@ -594,6 +673,57 @@ class Corpus:
             _https(source["url"], key)
             _nonempty_text(source["title"], key)
             require(source["party"] in PARTIES, f"{key}: unknown party")
+
+    def _validate_revision(self) -> None:
+        """The glossary and the pages of background the latest round wrote."""
+        if not self._revision:
+            return
+        require(self._revision["snapshots"] == {key: edition["snapshot"]["sha256"] for key, edition in self._editions.items()},
+                "the revision is for different essay snapshots")
+        places = set(self._texts())
+        for key, entry in self._revision["glossary"].items():
+            require(bool(ID.fullmatch(key)), f"glossary {key}: invalid ID")
+            _nonempty_text(entry["label"], f"glossary {key}")
+            require(20 <= len(entry["definition"]) <= 260 and "—" not in entry["definition"] + entry.get("more", ""), f"glossary {key}: a definition of one or two sentences")
+            require(entry.get("kind", "term") in TERM_KINDS and bool(entry["forms"]) and set(entry.get("careful", [])) <= set(entry["forms"]),
+                    f"glossary {key}: invalid kind or forms")
+            require(set(entry.get("local", {})) | set(entry.get("ok", [])) <= places, f"glossary {key}: a definition for a text the site does not have")
+            if entry.get("source"):
+                _https(entry["source"]["url"], f"glossary {key}")
+        for index, piece in enumerate(self._primer):
+            label = f"primer[{index}]"
+            _nonempty_text(piece["title"], label)
+            _nonempty_text(piece["text"], label)
+            require(piece["for"] in PRIMER_READERS and "—" not in piece["text"], f"{label}: unknown kind of reader, or an em dash")
+            known(piece["sentence_ids"], self._sentences, label)
+            require((piece["source_id"] in self._cited_sources) if piece["source_id"] else not piece["locator"], f"{label}: unknown source")
+            for sid in piece["sentence_ids"]:
+                self._primer_by_sentence[sid].append(index)
+
+    def _texts(self) -> dict[str, str]:
+        """Every text a term can be defined in, by place: a sentence, its paragraph (`/c`) and each answer (`/a1`, …)."""
+        out = {}
+        for sid, row in self._sentences.items():
+            out[sid] = row["original_text"]
+            lead = self._commentary.get(sid)
+            if lead:
+                out[f"{sid}/c"] = lead["commentary"]
+                for index, item in enumerate(lead["questions"]):
+                    out[f"{sid}/a{index + 1}"] = item["a"]
+        return out
+
+    def _source_view(self, key: str) -> dict:
+        source = self._cited_sources[key]
+        return {"id": key, **{field: source[field] for field in ("url", "title", "publisher", "date", "party")}}
+
+    def primer(self) -> dict:
+        """What to know before reading: short pieces of background, each with the sentences where it matters."""
+        rows = []
+        for piece in self._primer:
+            rows.append({**{field: piece[field] for field in ("title", "text", "for", "locator")},
+                         "source": self._source_view(piece["source_id"]) if piece["source_id"] else None,
+                         "sentences": [{"id": sid, "edition_id": self._blocks[self._sentences[sid]["anchor"]]["edition"]} for sid in piece["sentence_ids"]]})
+        return {"readers": list(PRIMER_READERS), "pieces": rows, "in_ten": self._revision.get("in_ten", {})}
 
     def _ordered_notes(self, key: str) -> list[dict]:
         """A sentence's notes in reading order: those chosen to come first, the rest, then those put aside."""
@@ -625,6 +755,9 @@ class Corpus:
                            "sources": len(self._sources), "findings": len(self._findings),
                            "notes": sum(len(notes) for notes in self._notes.values()),
                            "questions": sum(len(row["questions"]) for row in self._commentary.values()),
+                           "cited_phrases": sum(len(row.get("cites", [])) for row in self._commentary.values()),
+                           "terms": len(self._revision["glossary"]) if self._revision else len(self.glossary()),
+                           "background": len(self._primer),
                            "events": len(self._events),
                            "claims": len(self._argument["nodes"]), "comparisons": len(self._comparisons)}}
 
@@ -716,6 +849,12 @@ class Corpus:
                     cited.setdefault(_same_page(source["url"]), []).append(
                         {"id": f"{sid}?{index + 1}", "heading": item["q"], "sentence_id": sid, "url": source["url"],
                          "source_title": source["title"], "source_id": item["source_id"]})
+            # So does a phrase of the paragraph beside the sentence.
+            for index, cite in enumerate(self._commentary.get(sid, {}).get("cites", [])):
+                source = self._cited_sources[cite["source_id"]]
+                cited.setdefault(_same_page(source["url"]), []).append(
+                    {"id": f"{sid}~{index + 1}", "heading": cite["quote"], "sentence_id": sid, "url": source["url"],
+                     "source_title": source["title"], "source_id": cite["source_id"]})
         rows = []
         for key, source in self._sources.items():
             citations = self._citations_by_source.get(key, [])
@@ -858,8 +997,14 @@ class Corpus:
                               "source": None if source is None else {"id": item["source_id"], **{
                                   field: source[field] for field in ("url", "title", "publisher", "date", "party")}}})
         links = [{**link, "edition_id": self._blocks[self._sentences[link["sentence_id"]]["anchor"]]["edition"]} for link in lead["connects"]]
+        # The page counts a string in UTF-16 units, so the spans are given that way.
+        cites = [{"start": _prefix_offsets(lead["commentary"], cite["start"])[1], "end": _prefix_offsets(lead["commentary"], cite["end"])[1],
+                  "locator": cite["locator"], "source": self._source_view(cite["source_id"])} for cite in lead.get("cites", [])]
+        background = [{"index": index, "title": self._primer[index]["title"], "text": self._primer[index]["text"], "for": self._primer[index]["for"]}
+                      for index in self._primer_by_sentence.get(key, [])]
         return {**{field: row[field] for field in ("kind", "open", "searched", "other_essay")},
-                "commentary": lead["commentary"], "questions": questions, "connects": links, "caveat": lead["caveat"]}
+                "commentary": lead["commentary"], "cites": cites, "questions": questions, "connects": links, "caveat": lead["caveat"],
+                "background": background}
 
     def _comparison(self, key: str) -> dict:
         row = self._comparisons[key]
@@ -899,7 +1044,14 @@ class Corpus:
         The curated definitions come first. A term the research defined for one sentence is added
         when no curated entry has its name, and so is an organisation or person the research
         identified, unless the essays name it so often that marking it would mark half the page.
+
+        Once a research round has written the glossary (`revision.json`), that is the glossary:
+        each entry has a short definition, a longer one, its source, the definitions that hold in
+        one place only (`local`), the forms that are ordinary words elsewhere (`careful`) with the
+        places where they do mean the term (`ok`), and every sentence where the term is marked.
         """
+        if self._revision:
+            return self._researched_glossary()
         out = {key: {"label": row["label"], "definition": row["definition"], "forms": [row["label"]]} for key, row in self._glossary.items()}
         taken = {row["label"].casefold() for row in out.values()}
         texts = [self._sentences[sid]["original_text"].casefold() for sid in self._sentences]
@@ -922,6 +1074,21 @@ class Corpus:
                 continue
             add("n-", row["name"], row["what"], row)
         return out
+
+    def _researched_glossary(self) -> dict:
+        doc = self._revision["glossary"]
+        marks = term_marker(doc)
+        places: dict[str, dict[str, None]] = defaultdict(dict)
+        for where, text in self._texts().items():
+            for _start, _end, key in marks(text, where):
+                places[key][where.split("/")[0]] = None
+        # A research note is text no glossary researcher read, so only the safe forms are marked in it.
+        for sid, notes in self._notes.items():
+            for note in notes:
+                for _start, _end, key in marks(f"{note['text']} {note.get('tells', '')}"):
+                    places[key][sid] = None
+        order = {sid: index for index, sid in enumerate(self._sentences)}
+        return {key: {**entry, "places": sorted(places.get(key, {}), key=order.__getitem__)} for key, entry in doc.items()}
 
     def _prepare_search(self) -> None:
         self._reading_position = {sid: i for ids in self._edition_sentences.values() for i, sid in enumerate(ids)}

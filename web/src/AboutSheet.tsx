@@ -39,12 +39,14 @@ export function AboutSheet({ onClose }: { onClose(): void }) {
         })}
       </ul>
       <p>
-        The essays belong to their authors. Everything else was written for this site: a paragraph that explains each sentence, answers to {counts.questions} questions you might ask, {counts.notes} research notes, {counts.events} dated events,
-        a map of each essay’s argument, and {numberWord(counts.comparisons)} points where the two essays can be compared. Nothing here speaks for either author, and the comparison takes no side.
+        The essays belong to their authors. Everything else was written for this site: a paragraph that explains each sentence, with a source for each of {counts.cited_phrases} phrases in those paragraphs, answers to {counts.questions} questions you might ask,{" "}
+        {counts.notes} facts from research with what each tells you, {counts.events} dated events, {counts.terms} defined terms, a map of each essay’s argument, and {numberWord(counts.comparisons)} points where the two essays can be compared. Nothing here speaks for either
+        author, and the comparison takes no side.
       </p>
       <h3 className="about__h">How the notes were made</h3>
       <p>
-        The research and the writing were done with AI, working from the two essays and public sources. Every note names its source and where in it to look, and so does every answer that gives a figure or a date. An explanation can still be wrong. If you find a mistake,{" "}
+        The research and the writing were done with AI, working from the two essays and public sources, and no outside expert has reviewed them. Every fact names its source and where in it to look, and so does every answer that gives a figure or a date. A small number after a phrase
+        in an explanation opens the source for that phrase. An explanation can still be wrong. If you find a mistake,{" "}
         <a href={`${REPO}/issues`} target="_blank" rel="noopener">
           report it on GitHub
         </a>

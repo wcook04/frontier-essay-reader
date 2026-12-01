@@ -1,0 +1,221 @@
+/* The Background page: what to know before reading, then the glossary. */
+
+.bg__note {
+  max-width: 44rem;
+  margin-top: var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+}
+
+/* Pieces of background, two columns where the window allows. Each is a title, a paragraph and its places. */
+.bg__pieces {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  gap: var(--space-5) var(--space-6);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: piece;
+}
+
+.bg__piece {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule-strong);
+  counter-increment: piece;
+}
+
+.bg__title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.bg__pieces > .bg__piece > h3.bg__title::before {
+  content: counter(piece) ". ";
+  color: var(--ink-3);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.bg__text {
+  margin-top: 0.35rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.bg__foot,
+.gl__places {
+  margin-top: 0.5rem;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+}
+
+.gl__lead {
+  color: var(--ink-3);
+}
+
+.bg__where {
+  display: inline;
+  margin-right: 0.75rem;
+}
+
+.bg__essay {
+  margin-right: 0.35rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.bg__where a {
+  margin-right: 0.4rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.bg__where a:hover {
+  color: var(--ink);
+}
+
+.bg__field {
+  margin-top: var(--space-5);
+}
+
+.bg__reader {
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+
+.bg__field .bg__pieces {
+  margin-top: var(--space-2);
+}
+
+/* The glossary: a term and its definition on one row, opening to the rest. */
+.gl {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.gl__row {
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 5rem;
+}
+
+.gl__head {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 0 var(--space-5);
+  align-items: baseline;
+  width: 100%;
+  padding: 0.6rem 0.5rem;
+  border: 0;
+  border-radius: var(--radius-s, 6px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.gl__head:hover {
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+}
+
+.gl__label {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.gl__def {
+  color: var(--ink-2);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.gl__row[data-open] .gl__def {
+  color: var(--ink);
+}
+
+.gl__body {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 52rem;
+  margin: 0 0 0.9rem calc(17rem + var(--space-5) + 0.5rem);
+  line-height: 1.55;
+}
+
+.gl__local {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gl__local a {
+  margin-right: 0.3rem;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gl__source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.gl__source a {
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .gl__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gl__body {
+    margin-left: 0.5rem;
+  }
+}
+
+/* Each essay's argument in ten sentences, side by side where the window allows. */
+.bg__args {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--space-5) var(--space-7);
+  margin-top: var(--space-4);
+}
+
+.bg__args .bg__reader a {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.bg__ten {
+  display: grid;
+  gap: 0.5rem;
+  margin: var(--space-3) 0 0;
+  padding-left: 1.5rem;
+  line-height: 1.5;
+}
+
+.bg__ten li::marker {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.bg__ten li {
+  padding-left: 0.2rem;
+  text-wrap: pretty;
+}

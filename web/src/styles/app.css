@@ -891,3 +891,34 @@ a.quote:hover {
     animation: none;
   }
 }
+
+.term-tip__lead {
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+
+.term-tip__text--general,
+.term-tip__text--more {
+  margin-top: 0.35rem;
+}
+
+.term-tip__text--general {
+  font-size: var(--fs-sm);
+}
+
+.term-tip__from {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
+  color: var(--ink-2);
+}
+
+.term-tip__from .textlink {
+  color: var(--ink-2);
+}
+
+.term-tip[data-more] {
+  width: 25rem;
+  max-height: min(70vh, 32rem);
+  overflow-y: auto;
+}

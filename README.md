@@ -2,7 +2,7 @@
 
 Frontier Essay Reader prints two essays word for word and puts an explanation beside every sentence: Dario Amodei’s [*We Must Pace the Frontier, Part 2*](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) and OpenAI’s *People must remain in control of the future*, both published on 30 November 2026. Read it at <https://wcook04.github.io/frontier-essay-reader/>.
 
-Beside each sentence the site gives a paragraph that explains it, the questions a reader would ask there with their answers, and research notes that each name a source. It also compares the essays point by point, maps each essay’s argument, and lists the dated events and the sources behind both.
+Beside each sentence the site gives a paragraph that explains it, with a source for each phrase that states a fact, the questions you might ask there with their answers, and facts from research that each say what they tell you and name a source. Terms are defined where they are used, in the sense they have there. The site also compares the essays point by point, maps each essay’s argument, gives the background the essays assume, and lists the dated events and the sources behind both.
 
 The essays belong to their authors. The explanations, notes, comparisons and maps were researched and written with AI for this site, and can be wrong; [report a mistake](https://github.com/wcook04/frontier-essay-reader/issues). Will Cook made the site as an experiment in applying [his funnel](https://www.youtube.com/watch?v=qxwZiW2ZYTQ), a set of instructions for explaining an AI-written mathematical proof at several levels, to writing that is not mathematics.
 
@@ -17,7 +17,7 @@ Node.js 22.12 or later, with the Python environment from the next section.
 python3 -m http.server 8770 --bind 127.0.0.1 --directory build/site
 ```
 
-Open [the local site](http://127.0.0.1:8770/). The essay is in the middle, its contents and topics are on the left, and the panel on the right explains the sentence you are reading: a paragraph, the questions a reader would ask with their answers, the research notes, a timeline of the dated events behind it, the sources, what the other essay says on the same point, and a graph of the claims the sentence connects to. While changing the interface, run `npm run dev` in [`web/`](web/package.json) after `frontier-reader build web/public/data`.
+Open [the local site](http://127.0.0.1:8770/). The essay is in the middle, its contents and topics are on the left, and the panel on the right explains the sentence you are reading: a paragraph, the questions you might ask with their answers, the facts from research, a timeline of the dated events behind it, the sources, what the other essay says on the same point, and a graph of the claims the sentence connects to. While changing the interface, run `npm run dev` in [`web/`](web/package.json) after `frontier-reader build web/public/data`.
 
 ## Run locally
 
@@ -54,6 +54,7 @@ python3 tools/check_layout.py
 | [Amodei source](src/frontier_reader/data/amodei.md) and [OpenAI source](src/frontier_reader/data/openai.md) | The two essays as captured, with their original links |
 | [Edition corpus](src/frontier_reader/data/corpus.json) | Sentence anchors, topics, the argument graph and the comparisons |
 | [Commentary](src/frontier_reader/data/commentary.json) | The paragraph beside each sentence, the questions and answers, and links between sentences |
+| [Revision](src/frontier_reader/data/revision.json) and [how it is applied](src/frontier_reader/revision.py) | What the latest research round changed, laid over the files above when the corpus loads: revised paragraphs with a source for each cited phrase, questions, what each note tells you, new notes and events, the argument map, the comparison, the glossary and the background |
 | [Notes](src/frontier_reader/data/notes.json), [events](src/frontier_reader/data/events.json) and [research](src/frontier_reader/data/research.json) | Sourced notes, dated events, reference rows (names, numbers, precedents, terms) and the table of sources |
 | [Corpus queries](src/frontier_reader/corpus.py) and [bundle publisher](src/frontier_reader/bundle.py) | Validation, sentence queries, and the static JSON contract |
 | [Tests](tests/test_reader.py) and [reading tests](tests/test_reading.py) | Source identity, links, comparisons, the bundle, sentence marks, sourced notes, commentary and dated events |

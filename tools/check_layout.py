@@ -20,6 +20,7 @@ REQUIRED = ROOT_FILES | {
     "src/frontier_reader/data/corpus.json", "src/frontier_reader/data/intake.json",
     "src/frontier_reader/data/notes.json", "src/frontier_reader/data/events.json",
     "src/frontier_reader/data/research.json", "src/frontier_reader/data/commentary.json",
+    "src/frontier_reader/data/revision.json", "src/frontier_reader/revision.py",
     "src/frontier_reader/data/amodei.md", "src/frontier_reader/data/openai.md",
     "src/frontier_reader/cli.py", "tests/test_reader.py", "tests/test_reading.py",
     "docs/reader.md", "tools/site.py", "web/package.json", "web/package-lock.json",
@@ -32,6 +33,8 @@ RESEARCH = {
     "tools/import_round8.py", "tools/round8_decisions.json", "tools/round8_additions.json",
     "tools/build_commentary_packets.py", "tools/commentary_validator.py", "tools/import_round9.py",
     "tools/build_packets.py", "tools/packet_validator.py", "tools/publish.py",
+    "tools/build_round10_packets.py", "tools/round10_validator.py", "tools/import_round10.py", "tools/round10_decisions.json",
+    "tests/test_round10_packets.py", "tests/test_round10_import.py",
 }
 
 

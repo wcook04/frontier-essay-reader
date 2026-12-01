@@ -12,6 +12,7 @@
 import { useGloss } from "../glossary/gloss";
 import { memo, useLayoutEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { StanceMark } from "../compare/StanceMark";
+import { href } from "../router";
 import type { Block, Edition, Marks, Reference } from "../api";
 
 export interface Pick {
@@ -70,7 +71,7 @@ function BlockView({ block, edition, otherName, number }: { block: Block; editio
   const seen = new Set<string>();
   const inline = (piece: Piece, key: string): ReactNode => {
     const ref = piece.reference;
-    if (!ref) return gloss(piece.text, seen, key);
+    if (!ref) return gloss(piece.text, seen, key, piece.sentence ?? undefined);
     if (ref.kind === "footnote")
       return (
         <sup key={key} className="fnref">
@@ -244,7 +245,8 @@ export const Essay = memo(function Essay({ edition, otherName, onPick, onPoint }
           </a>
         </p>
         <p className="essay__how">
-          This is the essay, word for word. As you scroll, the panel on the right explains the sentence you are reading and answers questions you might have about it. Click a sentence to keep the panel on it, and press ← or → to move one sentence at a time. A tag in the margin marks a sentence that {otherName} also addresses. The explanations and notes were written for this site with AI assistance.
+          This is the essay, word for word. The panel on the right explains the sentence you are reading and answers questions you might have about it. Click a sentence to keep the panel on it, and press ← or → to step through. A dotted line under a word means the site defines
+          it: point at the word. A tag in the margin marks a sentence {otherName} also addresses. New to AI policy? <a href={href({ view: "background" })}>Read the background first</a>. The explanations were written for this site with AI assistance.
         </p>
       </header>
       {edition.sections.map((section) => (

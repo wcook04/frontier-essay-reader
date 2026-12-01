@@ -739,7 +739,7 @@
 }
 
 .context__lead {
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -1706,4 +1706,101 @@
 .topics__row[data-now] .topics__label {
   color: var(--ink);
   font-weight: 600;
+}
+
+/* A phrase of the explanation that a source backs, and the small number after it. Pointing at the
+   number washes the words it covers; selecting it opens the source under Sources. */
+.cited[data-lit] {
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--lit) 22%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--lit) 22%, transparent);
+}
+
+.cite-n {
+  margin-left: 0.04em;
+  font-size: 0.64em;
+  line-height: 0;
+  vertical-align: 0.6em;
+}
+
+.cite-n + .cite-n::before {
+  content: ",";
+  color: var(--ink-3);
+}
+
+.cite-n button {
+  padding: 0.3em 0.05em;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.cite-n button:hover,
+.cite-n button:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* What a fact tells you about the sentence, under its heading and before anything is opened. */
+.snote__tells {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.snote__head {
+  gap: 0.18rem;
+}
+
+.snote__head:has(.snote__tells) .snote__heading {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.snote__head:has(.snote__tells) {
+  padding-block: 0.6rem 0.65rem;
+}
+
+/* The sources behind the explanation, numbered as the paragraph numbers them. */
+.srcs--cited .src {
+  position: relative;
+  padding-left: 1.6rem;
+  border-left: 0;
+}
+
+.src__n {
+  position: absolute;
+  top: 0.05rem;
+  left: 0;
+  width: 1.1rem;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  text-align: right;
+}
+
+.src__where q {
+  color: var(--ink);
+  quotes: "“" "”";
+}
+
+.src[data-flash] {
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--lit) 14%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--lit) 14%, transparent);
+}
+
+/* The other essay does not take the point up: said once, in grey. */
+.context__other[data-absent] .context__other-lead {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.context__other[data-absent] {
+  color: var(--ink-3);
 }

@@ -126,7 +126,7 @@ every sentence of both essays it holds `commentary` (the paragraph the pane show
 `questions` (each with its answer, the kind of reader it is for, and the source and place of the
 answer), `connects` (other sentences to read with this one, and how), `caveat`, and two lists of
 that sentence's note ids: `notes_first` come first in the Notes tab and `notes_drop` are put aside
-behind an opener. A note added by hand (`tools/round8_additions.json`) is never put aside. Sources
+behind an opener. A note added by hand (`tools/round8_additions.json`) is never put aside or withdrawn. Sources
 the returns added are in `sources`; a source the site already held keeps its id.
 
 The `glossary` document lists every defined term by id with `label`, `definition`, the `forms` it takes in running text and, where the research gave one, the source of the definition. It joins the curated entries with the terms and the people and bodies the research defined for single sentences.
@@ -136,3 +136,54 @@ links. `notes` come in reading order, with `aside: true` on those put aside. The
 carries each sentence's commentary and questions, which the Questions page lists. Corrections the
 Round 9 researchers found in the Round 8 record (a source's title, where in a source a fact is)
 are in `tools/round8_decisions.json` under `corrections` and are applied by the Round 8 importer.
+
+## Round 10 packets
+
+`tools/build_round10_packets.py` writes fifteen packets, each improving the site along one line:
+three write the glossary (every term with the forms it takes in the text, a definition and its
+source, checked against a concordance of every place it occurs), six revise the paragraphs and
+questions by subject and tie the paragraph's words to sources (`cites`), two read the whole site as
+one kind of reader and return a primer, fixes and new questions, one reviews every claim and link
+of the argument map, two say what each research note tells the reader and add notes and dated
+events, and one reviews the comparison. A return must pass `tools/round10_validator.py`.
+
+## Round 10 returns and the revision
+
+`tools/import_round10.py` reads the fifteen return ZIPs in place, checks each against the packet
+it answers, and writes one file, `revision.json`. The files of the earlier rounds are left as
+their importers wrote them. [`revision.py`](../src/frontier_reader/revision.py) lays the revision
+over them when the corpus loads, so every importer can be run again and write the same bytes.
+`stored()` in `corpus.py` returns the record either way: as a reader sees it, or (`revised=False`)
+as the Round 10 researchers were sent it.
+
+| In `revision.json` | What it holds | What it replaces or adds to |
+| --- | --- | --- |
+| `sentences` | For every sentence: `commentary`, `cites` (each a span of the commentary with the source and place that back it), `questions` (eight at most), `connects`, `caveat` and `other_essay` | The same fields of `commentary.json`, and `other_essay` in `research.json` |
+| `notes` | `revised` (by note id: `tells`, one sentence on what the fact tells a reader, and any corrected heading, text, place or bearing), `dropped` (note ids withdrawn) and `added` (new notes by sentence) | `notes.json` |
+| `events`, `events_revised` | New dated events, and corrections to events already held | `events.json` |
+| `argument` | Every claim's `title` and `text`, added sentence anchors, and the whole list of links | `argument` in `corpus.json` |
+| `comparisons`, `threads` | Every point of the comparison, new points, and the theme each new point joins | `comparisons` and `synthesis.threads` in `corpus.json` |
+| `glossary` | Every defined term (see below) | The glossary that `corpus.json` and `research.json` gave |
+| `primer` | Pieces of background, each for a kind of reader (`for`) with the sentences where it matters | New |
+| `sources` | Sources the returns cite that the site did not hold, and corrected records of some it did | Added to the sources behind notes and answers |
+
+Where two returns touch the same text, and where a researcher's memo asks for a change its JSON
+could not carry, the choice is in `tools/round10_decisions.json`: the paragraph chosen between a
+subject researcher's version and a whole-site reader's fix, the final list of questions for a
+sentence, exact replacements, corrected source records, and whether a word that is also an
+ordinary word means the glossary term at each place it occurs in text no glossary researcher read.
+
+A glossary entry has `label`, `definition` (one or two sentences, for a card over the text),
+`more`, `kind` (term, measure, person, body, law or document), `forms`, `source` and `locator`.
+`local` gives the meaning that holds in one place only. A place is a sentence id, `<id>/c` for
+its commentary, or `<id>/a<n>` for its nth answer. `careful` lists forms that are ordinary words
+elsewhere, and `ok` the places where such a form does mean the term. `quiet` marks the essays' own
+authors and companies, which are defined and never marked in the text. `term_marker` in
+`corpus.py` is the matching rule, and the page follows the same rule: a form matches whole words,
+longest first, a name only as written, a careful form only at a place in `ok`. The `glossary`
+document adds `places`, every sentence at which the rule marks the term.
+
+A statement's `reading` now also carries `cites` (spans in UTF-16 units, each with its source)
+and `background` (the pieces of the primer that matter at the sentence). A note carries `tells`.
+The manifest has a `primer` document, and the catalog counts `cited_phrases`, `terms` and
+`background`.

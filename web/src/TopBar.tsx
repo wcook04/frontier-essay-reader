@@ -1,4 +1,4 @@
-// One line across the top: the two essays as a switch, the six views, what the site is, search and the scheme.
+// One line across the top: the two essays as a switch, the seven views, what the site is, search and the scheme.
 
 import type { EditionId } from "./api";
 import { useCorpus } from "./corpus";
@@ -16,6 +16,7 @@ const VIEWS: { view: Route["view"]; label: string; title: string }[] = [
   { view: "compare", label: "Compare", title: "Where the two essays disagree and agree, point by point" },
   { view: "map", label: "Reasoning map", title: "Each essay’s claims and how one claim supports another" },
   { view: "questions", label: "Questions", title: "Questions about the essays, each answered beside its sentence" },
+  { view: "background", label: "Background", title: "What to know before you read, and every term the site defines" },
   { view: "timeline", label: "Timeline", title: "The dated events behind the two essays, each with its source" },
   { view: "sources", label: "Sources", title: "Every source: the ones the authors link and the ones added for this site" },
 ];

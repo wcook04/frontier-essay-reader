@@ -4,6 +4,7 @@
 //                                     (?q=<n> opens the nth question answered under the sentence)
 //   #/compare   #/map?c=<claim>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
 //   #/questions?for=<kind of reader>&e=<essay>
+//   #/background?t=<term>             what to know before reading, and every defined term
 
 import { useSyncExternalStore } from "react";
 import type { EditionId, ReaderKind } from "./api";
@@ -15,6 +16,7 @@ export const PANES: readonly PaneView[] = ["notes", "timeline", "sources", "comp
 export type Route =
   | { view: "read"; edition: EditionId; sentence?: string; pane: PaneView; claim?: string; ask?: number }
   | { view: "questions"; reader?: ReaderKind; edition?: EditionId }
+  | { view: "background"; term?: string }
   | { view: "compare"; row?: string }
   | { view: "map"; claim?: string }
   | { view: "sources"; source?: string }
@@ -26,6 +28,7 @@ export function parse(hash: string): Route {
   const params = new URLSearchParams(query);
   if (parts[0] === "compare") return { view: "compare", row: params.get("r") ?? undefined };
   if (parts[0] === "map") return { view: "map", claim: params.get("c") ?? undefined };
+  if (parts[0] === "background") return { view: "background", term: params.get("t") ?? undefined };
   if (parts[0] === "sources") return { view: "sources", source: params.get("s") ?? undefined };
   if (parts[0] === "questions")
     return { view: "questions", reader: (params.get("for") as ReaderKind | null) ?? undefined, edition: params.get("e") === "amodei" || params.get("e") === "openai" ? (params.get("e") as EditionId) : undefined };
@@ -56,6 +59,7 @@ export function href(route: Route): string {
     if (route.view === "sources" && route.source) params.set("s", route.source);
     if (route.view === "timeline" && route.event) params.set("e", route.event);
     if (route.view === "timeline" && route.sentence) params.set("s", route.sentence);
+    if (route.view === "background" && route.term) params.set("t", route.term);
     if (route.view === "questions" && route.reader) params.set("for", route.reader);
     if (route.view === "questions" && route.edition) params.set("e", route.edition);
   }

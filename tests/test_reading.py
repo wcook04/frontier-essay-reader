@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 from frontier_reader import Corpus, CorpusError
-from frontier_reader.corpus import DATA_DIR
+from frontier_reader.corpus import DATA_DIR, stored, term_marker
 
 
 class ReadingTests(unittest.TestCase):
@@ -18,6 +18,8 @@ class ReadingTests(unittest.TestCase):
         cls.raw = json.loads((DATA_DIR / "corpus.json").read_bytes())
         cls.intake = json.loads((DATA_DIR / "intake.json").read_bytes())
         cls.snapshots = {key: cls.reader.source_bytes(key) for key in cls.raw["editions"]}
+        # The record a reader sees: the stored files with the latest research round laid over them.
+        cls.record = stored()
 
     def assert_rejected(self, edit, message):
         data = copy.deepcopy(self.raw)
@@ -101,7 +103,7 @@ class ReadingTests(unittest.TestCase):
 
     def test_every_returned_check_is_a_sourced_note(self):
         c = self.reader
-        notes = json.loads((DATA_DIR / "notes.json").read_bytes())
+        notes = self.record["notes"]
         self.assertEqual(notes["snapshots"], {key: row["snapshot"]["sha256"] for key, row in self.raw["editions"].items()})
         rows = [note for sentence in notes["sentences"].values() for note in sentence]
         # Both essays have notes, and each note says how it bears on its sentence and whose document it cites.
@@ -129,13 +131,15 @@ class ReadingTests(unittest.TestCase):
 
     def test_every_note_source_is_listed_once(self):
         catalog = self.reader.source_catalog()
-        notes = json.loads((DATA_DIR / "notes.json").read_bytes())
+        notes = self.record["notes"]
         listed = [note["id"] for row in catalog["sources"] + catalog["cited_in_notes"] for note in row["notes"]]
         # A source is listed for the notes that cite it ("sentence#n") and the answers that cite it ("sentence?n").
         self.assertEqual(sorted(each for each in listed if "#" in each), sorted(note["id"] for rows in notes["sentences"].values() for note in rows))
-        commentary = json.loads((DATA_DIR / "commentary.json").read_bytes())["sentences"]
+        commentary = self.record["commentary"]["sentences"]
         answers = [f"{sid}?{index + 1}" for sid, row in commentary.items() for index, item in enumerate(row["questions"]) if item["source_id"]]
-        self.assertEqual(sorted(each for each in listed if "#" not in each), sorted(answers))
+        # And for the phrases of a sentence's paragraph that cite it ("sentence~n").
+        phrases = [f"{sid}~{index + 1}" for sid, row in commentary.items() for index, _cite in enumerate(row.get("cites", []))]
+        self.assertEqual(sorted(each for each in listed if "#" not in each), sorted(answers + phrases))
         curated = {row["url"] for row in catalog["sources"]}
         for row in catalog["cited_in_notes"]:
             self.assertNotIn(row["url"], curated)
@@ -145,7 +149,7 @@ class ReadingTests(unittest.TestCase):
 
     def test_dated_events_are_sourced_and_tied_to_sentences(self):
         c = self.reader
-        stored = json.loads((DATA_DIR / "events.json").read_bytes())
+        stored = self.record["events"]
         self.assertEqual(stored["snapshots"], {key: row["snapshot"]["sha256"] for key, row in self.raw["editions"].items()})
         timeline = c.timeline()
         events = timeline["events"]
@@ -170,7 +174,7 @@ class ReadingTests(unittest.TestCase):
         for event in events:
             if "essay" in event:
                 self.assertFalse([sid for sid in event["sentences"] + event["context"] if c.statement(sid)["edition_id"] == event["essay"]])
-        notes = json.loads((DATA_DIR / "notes.json").read_bytes())
+        notes = self.record["notes"]
 
         def rejected(edit, message):
             data = copy.deepcopy(stored)
@@ -191,7 +195,7 @@ class ReadingTests(unittest.TestCase):
 
     def test_commentary_leads_every_sentence(self):
         c = self.reader
-        stored = json.loads((DATA_DIR / "commentary.json").read_bytes())
+        stored = self.record["commentary"]
         self.assertEqual(stored["snapshots"], {key: row["snapshot"]["sha256"] for key, row in self.raw["editions"].items()})
         self.assertEqual(set(stored["sentences"]), set(c.sentence_ids))
         self.assertEqual(sum(row["sentences"] for row in stored["returns"]), len(c.sentence_ids))
@@ -219,12 +223,93 @@ class ReadingTests(unittest.TestCase):
         self.assert_rejected_commentary(lambda d: d["sentences"]["oa-limits.s01"]["questions"][0].update(source_id="no-such-source"), "unknown source")
         self.assert_rejected_commentary(lambda d: d["sentences"]["oa-limits.s01"]["notes_drop"].append("oa-limits.s02#r8-1"), "another sentence")
 
+    def test_the_revision_is_laid_over_the_earlier_record(self):
+        c = self.reader
+        revision = self.record["revision"]
+        before = stored(revised=False)
+        self.assertEqual(revision["snapshots"], {key: row["snapshot"]["sha256"] for key, row in self.raw["editions"].items()})
+        self.assertEqual(set(revision["sentences"]), set(c.sentence_ids))
+        self.assertEqual(len(revision["returns"]), 15)
+        # A cited phrase is the words at its place in the paragraph, and the page is given the place in UTF-16 units.
+        cited = 0
+        for sid, row in revision["sentences"].items():
+            reading = c.statement(sid)["reading"]
+            self.assertEqual(len(reading["cites"]), len(row["cites"]))
+            for cite, shown in zip(row["cites"], reading["cites"], strict=True):
+                self.assertEqual(row["commentary"][cite["start"]:cite["end"]], cite["quote"])
+                units = row["commentary"].encode("utf-16-le")
+                self.assertEqual(units[shown["start"] * 2:shown["end"] * 2].decode("utf-16-le"), cite["quote"])
+                self.assertTrue(shown["source"]["url"].startswith("https://") and shown["locator"])
+                cited += 1
+            self.assertLessEqual(len(row["questions"]), 8)
+            self.assertNotRegex(row["other_essay"]["text"], r"(?i)\bsilen")
+        self.assertEqual(c.catalog()["counts"]["cited_phrases"], cited)
+        # A note says what it tells you, a withdrawn note is gone, and a note added by hand is never withdrawn.
+        held = {note["id"]: note for rows in before["notes"]["sentences"].values() for note in rows}
+        shown = {note["id"]: note for rows in self.record["notes"]["sentences"].values() for note in rows}
+        gone = set(revision["notes"]["dropped"])
+        self.assertEqual(set(shown), (set(held) - gone) | {note["id"] for rows in revision["notes"]["added"].values() for note in rows})
+        self.assertGreater(sum("tells" in note for note in shown.values()) / len(shown), 0.95)
+        additions = DATA_DIR.parents[2] / "tools" / "round8_additions.json"
+        if additions.is_file():
+            self.assertFalse(gone & {note["id"] for rows in json.loads(additions.read_bytes())["notes"].values() for note in rows})
+        # The earlier files are untouched: laying the revision over them changes a copy.
+        self.assertEqual(before["notes"], json.loads((DATA_DIR / "notes.json").read_bytes()))
+        # Every link of the map joins two claims once, and each point of the comparison keeps its topic.
+        graph = c.full_graph()
+        self.assertEqual(len({(edge["from"], edge["to"]) for edge in graph["edges"]}), len(graph["edges"]))
+        self.assertTrue(all(row["topic_id"] in c.catalog()["topics"] for row in c.comparison()["rows"]))
+
+    def test_a_term_is_marked_where_it_means_the_term(self):
+        c = self.reader
+        glossary = c.glossary()
+        self.assertEqual(c.catalog()["counts"]["terms"], len(glossary))
+        marks = term_marker(glossary)
+        texts = c._texts()
+        for key, entry in glossary.items():
+            self.assertLessEqual(set(entry["places"]), set(c.sentence_ids), key)
+            self.assertLessEqual(set(entry.get("ok", [])) | set(entry.get("local", {})), set(texts), key)
+            self.assertLessEqual(len(entry["definition"]), 260, key)
+        # A name is matched as written: the MATCH Act is not the verb, and a careful form is marked only where it was checked.
+        act = next(key for key, entry in glossary.items() if "MATCH" in entry["forms"])
+        self.assertEqual([key for _s, _e, key in marks("The MATCH Act would match allied controls.")], [act])
+        careful = next((key, entry) for key, entry in glossary.items() if entry.get("careful") and entry.get("ok"))
+        form = careful[1]["careful"][0]
+        self.assertNotIn(careful[0], [key for _s, _e, key in marks(f"A sentence about {form} of another kind.")])
+        self.assertIn(careful[0], [key for _s, _e, key in marks(f"A sentence about {form} of the right kind.", careful[1]["ok"][0])])
+        # The background is short pieces, each tied to sentences, and a sentence lists the pieces that matter at it.
+        primer = c.primer()
+        self.assertEqual(c.catalog()["counts"]["background"], len(primer["pieces"]))
+        for index, piece in enumerate(primer["pieces"]):
+            self.assertIn(piece["for"], primer["readers"])
+            for place in piece["sentences"]:
+                self.assertIn(index, [each["index"] for each in c.statement(place["id"])["reading"]["background"]])
+
+    def assert_rejected_revision(self, change, pattern):
+        revision = json.loads((DATA_DIR / "revision.json").read_bytes())
+        change(revision)
+        with tempfile.TemporaryDirectory() as scratch:
+            for path in DATA_DIR.iterdir():
+                if path.is_file():
+                    (Path(scratch) / path.name).write_bytes(path.read_bytes() if path.name != "revision.json" else json.dumps(revision).encode())
+            with self.assertRaisesRegex(CorpusError, pattern):
+                Corpus.load(Path(scratch))
+
+    def test_a_malformed_revision_is_rejected(self):
+        sid = next(sid for sid, row in self.record["revision"]["sentences"].items() if row["cites"])
+        self.assert_rejected_revision(lambda d: d["sentences"][sid]["cites"][0].update(quote="other words"), "not at its place")
+        self.assert_rejected_revision(lambda d: d["sentences"][sid]["cites"][0].update(source_id="no-such-source"), "unknown source")
+        self.assert_rejected_revision(lambda d: d["primer"][0].update(sentence_ids=["nowhere.s01"]), "distinct known IDs")
+        self.assert_rejected_revision(lambda d: next(iter(d["glossary"].values())).update(local={"nowhere.s01/c": "x" * 50}), "does not have")
+        self.assert_rejected_revision(lambda d: d["argument"]["edges"].append(dict(d["argument"]["edges"][0])), "invalid argument edge")
+
     def assert_rejected_commentary(self, change, pattern):
         stored = json.loads((DATA_DIR / "commentary.json").read_bytes())
         change(stored)
         with tempfile.TemporaryDirectory() as scratch:
+            # The rules for commentary.json are checked on it alone, without the later revision laid over it.
             for path in DATA_DIR.iterdir():
-                if path.is_file():
+                if path.is_file() and path.name != "revision.json":
                     (Path(scratch) / path.name).write_bytes(path.read_bytes() if path.name != "commentary.json" else json.dumps(stored).encode())
             with self.assertRaisesRegex(CorpusError, pattern):
                 Corpus.load(Path(scratch))

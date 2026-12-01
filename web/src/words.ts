@@ -1,6 +1,6 @@
 // Every label the interface prints for a stored code, in one place, so a code never reaches the page.
 
-import type { Bears, Party, ReaderKind, Relation, SentenceKind, Stance, Status } from "./api";
+import type { Bears, Party, PrimerReader, ReaderKind, Relation, SentenceKind, Stance, Status, TermKind } from "./api";
 
 /** "reported_action" → "Reported action". */
 export const plain = (code: string): string => {
@@ -72,6 +72,22 @@ export const READER: Record<Exclude<ReaderKind, "">, string> = {
   international: "International",
   business: "Business",
 };
+
+/** Who a piece of background is written for, when it is not for everyone. */
+export const PRIMER_FOR: Record<Exclude<PrimerReader, "newcomer">, string> = {
+  technical: "Technical",
+  security: "Security",
+  law: "Law",
+  economics: "Economics",
+};
+
+/** The kinds of glossary entry, as the Background page groups them. */
+export const TERM_GROUPS: { id: string; label: string; kinds: TermKind[] }[] = [
+  { id: "terms", label: "Terms", kinds: ["term", "measure"] },
+  { id: "people", label: "People", kinds: ["person"] },
+  { id: "bodies", label: "Organisations", kinds: ["body"] },
+  { id: "papers", label: "Laws and documents", kinds: ["law", "document"] },
+];
 
 /** Whose document a note cites, as the reader should weigh it. */
 export const PARTY: Record<Party, string> = {

@@ -92,7 +92,32 @@ with sync_playwright() as p:
     page.hover(".essay .term")
     page.wait_for_timeout(400)
     print("definition  ", page.evaluate("document.querySelector('.term-tip .term-tip__label')?.textContent"))
+    page.click(".term-tip .textlink")
+    print("more        ", page.evaluate("!!document.querySelector('.term-tip[data-more]')"))
     page.mouse.move(5, 300)
+    # A term that means something particular in one sentence says so first.
+    page.goto(URL + "/#/read/amodei/frontier-scope.s02")
+    page.wait_for_selector(".essay .term[data-at]")
+    page.hover(".essay .term[data-at]")
+    page.wait_for_timeout(400)
+    print("local sense ", page.evaluate("document.querySelector('.term-tip .term-tip__lead')?.textContent"))
+    page.mouse.move(5, 300)
+    # A number after a phrase of the explanation opens the source for that phrase.
+    page.goto(URL + "/#/read/amodei/training-delay.s02")
+    page.wait_for_selector(".context .cite-n button")
+    cited = page.evaluate("document.querySelectorAll('.context .cite-n').length")
+    page.hover(".context .cite-n button")
+    lit = page.evaluate("document.querySelectorAll('.context .cited[data-lit]').length")
+    page.click(".context .cite-n button")
+    page.wait_for_timeout(450)
+    print("cited phrase", {"numbers": cited, "lit": lit, "tab": page.evaluate("document.querySelector('.tabs__tab[aria-selected=true]')?.textContent"),
+                           "source": page.evaluate("document.querySelector('.sources .src[data-flash] .src__title')?.textContent"),
+                           "tells": page.evaluate("document.querySelectorAll('.sources .snote__tells').length")})
+    page.goto(URL + "/#/background")
+    page.wait_for_selector(".gl__row")
+    page.click(".gl__head >> nth=3")
+    print("background  ", page.evaluate("""({pieces: document.querySelectorAll('.bg__piece').length, terms: document.querySelectorAll('.gl__row').length,
+      open: document.querySelector('.gl__row[data-open] .gl__label')?.textContent, places: document.querySelectorAll('.gl__row[data-open] .gl__places a').length, hash: location.hash})"""))
     page.click(".topbar__about")
     print("about       ", page.evaluate("document.querySelector('dialog.about[open] .sheet__title')?.textContent"))
     page.keyboard.press("Escape")

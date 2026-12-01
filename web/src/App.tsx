@@ -11,6 +11,7 @@ const ComparePage = lazy(() => import("./compare/ComparePage").then((m) => ({ de
 const MapPage = lazy(() => import("./map/MapPage").then((m) => ({ default: m.MapPage })));
 const TimelinePage = lazy(() => import("./timeline/TimelinePage").then((m) => ({ default: m.TimelinePage })));
 const QuestionsPage = lazy(() => import("./questions/QuestionsPage").then((m) => ({ default: m.QuestionsPage })));
+const BackgroundPage = lazy(() => import("./background/BackgroundPage").then((m) => ({ default: m.BackgroundPage })));
 const SourcesPage = lazy(() => import("./sources/SourcesPage").then((m) => ({ default: m.SourcesPage })));
 
 const editable = (target: EventTarget | null) => target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
@@ -56,6 +57,7 @@ export function App() {
           {route.view === "sources" && <SourcesPage route={route} />}
           {route.view === "timeline" && <TimelinePage route={route} />}
           {route.view === "questions" && <QuestionsPage route={route} />}
+          {route.view === "background" && <BackgroundPage route={route} />}
         </Suspense>
       </main>
       {search && <SearchPalette onClose={() => setSearch(false)} />}
