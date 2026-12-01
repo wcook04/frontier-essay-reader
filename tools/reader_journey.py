@@ -141,6 +141,23 @@ with sync_playwright() as p:
               cards: cards.length, cut: cards.filter(c => c.top < frame.top || c.bottom > frame.bottom || c.left < frame.left || c.right > frame.right).length,
               foot: Math.round(box('.pane').bottom - box('.dock').bottom), under_list: document.querySelectorAll('.context > .context__other').length};
     })()"""))
+    # A card is a way into the essay: the pointer marks where its claim is made, selecting it opens
+    # the claim with a Back button and brings a marked sentence into view, and Back returns.
+    page.goto(URL + "/#/read/amodei/risk-assessments.s04")
+    page.wait_for_selector(".lg .lg__group .claim")
+    page.wait_for_timeout(500)
+    start = page.evaluate("scrollY")
+    marks = "({point: document.querySelectorAll('.s[data-claim-point]').length, open: document.querySelectorAll('.s[data-claim]').length, back: document.querySelector('.dock__back')?.innerText ?? null, home: document.querySelectorAll('.lg__card[data-home]').length, moved: Math.abs(scrollY - %d) > 400})" % start
+    page.hover(".lg .claim:has-text('Unreleased models')")
+    page.wait_for_timeout(250)
+    print("card pointed", page.evaluate(marks))
+    page.click(".lg .claim:has-text('Law should bind')")
+    page.wait_for_timeout(1200)
+    print("card opened ", page.evaluate(marks))
+    page.click(".dock__back")
+    page.wait_for_timeout(1200)
+    page.mouse.move(5, 300)
+    print("card back   ", page.evaluate(marks))
     page.set_viewport_size({"width": 1440, "height": 790})
     page.goto(URL + "/#/background")
     page.wait_for_selector(".gl__row")

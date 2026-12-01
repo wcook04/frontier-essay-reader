@@ -79,10 +79,11 @@ export function ReadPage({ route }: { route: ReadRoute }) {
 
   // The three states are written onto the sentence spans directly; the essay itself never re-renders.
   const lit = useRef<Record<string, HTMLElement[]>>({});
-  const light = useCallback((attr: string, sentence: string | null) => {
+  const light = useCallback((attr: string, sentence: string | readonly string[] | null) => {
     for (const el of lit.current[attr] ?? []) el.removeAttribute(attr);
     const root = column.current;
-    lit.current[attr] = sentence && root ? [...root.querySelectorAll<HTMLElement>(`[data-s="${CSS.escape(sentence)}"], [data-band="${CSS.escape(sentence)}"], [data-sign="${CSS.escape(sentence)}"]`)] : [];
+    const wanted = typeof sentence === "string" ? [sentence] : (sentence ?? []);
+    lit.current[attr] = root ? wanted.flatMap((id) => [...root.querySelectorAll<HTMLElement>(`[data-s="${CSS.escape(id)}"], [data-band="${CSS.escape(id)}"], [data-sign="${CSS.escape(id)}"]`)]) : [];
     for (const el of lit.current[attr]) el.setAttribute(attr, "");
   }, []);
   useEffect(() => light("data-pin", pin), [light, pin, edition]);
@@ -90,15 +91,50 @@ export function ReadPage({ route }: { route: ReadRoute }) {
   useEffect(() => light("data-point", pin ? null : point), [light, point, pin, edition]);
 
   // A selection made off screen (a step, a search result, a link) is brought to the reading line.
-  useEffect(() => {
-    const el = pin ? span(pin) : null;
-    if (!el) return;
+  const inView = useCallback((el: HTMLElement) => {
     const rect = el.getBoundingClientRect();
     const top = (document.querySelector<HTMLElement>(".topbar")?.offsetHeight ?? 56) + 24;
-    if (rect.top < top || rect.bottom > window.innerHeight - 40) {
-      window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - readingLine()), behavior: reducedMotion() ? "auto" : "smooth" });
+    return rect.top >= top && rect.bottom <= window.innerHeight - 40;
+  }, []);
+  const bring = useCallback(
+    (el: HTMLElement | null) => {
+      if (!el || inView(el)) return;
+      window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - readingLine()), behavior: reducedMotion() ? "auto" : "smooth" });
+    },
+    [inView],
+  );
+  useEffect(() => bring(pin ? span(pin) : null), [pin, span, bring]);
+
+  // The small graph is also a way into the essay. The sentences that make the claim opened in it
+  // are marked, and the nearest is brought into view unless one is on screen already. The
+  // sentences of the card under the pointer are marked while the pointer is there, without a
+  // scroll. Leaving the opened claim brings the sentence in hand back.
+  const [made, setMade] = useState<{ claim: string | null; sentences: readonly string[] }>({ claim: null, sentences: [] });
+  const onPlaces = useCallback(
+    (kind: "open" | "point", claim: string | null, sentences: readonly string[]) => {
+      if (kind === "point") light("data-claim-point", sentences);
+      else setMade((was) => (was.claim === claim && was.sentences.join(" ") === sentences.join(" ") ? was : { claim, sentences }));
+    },
+    [light],
+  );
+  const opened = route.claim ?? null;
+  useEffect(() => light("data-claim", opened && made.claim === opened ? made.sentences : []), [light, made, opened, edition]);
+  // A claim named in the address the page opened on does not move the essay off its sentence.
+  const shown = useRef<string | null>(opened);
+  useEffect(() => {
+    if (!opened) {
+      if (shown.current && pin) bring(span(pin));
+      shown.current = null;
+      return;
     }
-  }, [pin, span]);
+    if (made.claim !== opened || shown.current === opened) return;
+    shown.current = opened;
+    const spans = made.sentences.flatMap((id) => span(id) ?? []);
+    if (!spans.length || spans.some(inView)) return;
+    const from = edition.position.get(pin ?? "") ?? 0;
+    const nearest = [...made.sentences].sort((a, b) => Math.abs((edition.position.get(a) ?? 0) - from) - Math.abs((edition.position.get(b) ?? 0) - from))[0];
+    bring(span(nearest));
+  }, [opened, made, pin, edition, span, bring, inView]);
 
   // Where the essay switch lands, and where this essay reopens.
   useEffect(() => {
@@ -178,7 +214,8 @@ export function ReadPage({ route }: { route: ReadRoute }) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || editable(event.target) || document.querySelector("dialog[open]")) return;
-      if ((event.target as HTMLElement).closest?.(".lg")) return;
+      // Inside the graph the arrows and number keys belong to it. Escape still leaves an opened claim.
+      if ((event.target as HTMLElement).closest?.(".lg") && !(event.key === "Escape" && route.claim)) return;
       const onSentence = !!(event.target as HTMLElement).dataset?.s;
       if (event.key === "ArrowRight" || event.key === "j" || (onSentence && event.key === "ArrowDown")) step(1);
       else if (event.key === "ArrowLeft" || event.key === "k" || (onSentence && event.key === "ArrowUp")) step(-1);
@@ -228,6 +265,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
         onView={setView}
         onSentence={(id, view) => select(id, view ?? route.pane)}
         onClaim={setClaim}
+        onPlaces={onPlaces}
       />
     </div>
   );

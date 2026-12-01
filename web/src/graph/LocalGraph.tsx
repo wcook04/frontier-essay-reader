@@ -27,11 +27,13 @@ interface Props {
   edges: readonly ClaimEdge[];
   /** The claim in the middle. */
   subject: string;
+  /** The claims of the sentence in hand, while another claim is in the middle: their cards are marked as the way back. */
+  home?: readonly string[];
   /** Where the claims a group has no room for can be seen: the whole map, on this claim. */
   moreHref: string;
   onOpen(claim: string): void;
   /** What to say under the drawing: the claim under the pointer and why it is linked, or nothing. */
-  onNote?(note: { title: string; text: string } | null): void;
+  onNote?(note: { id: string; title: string; text: string } | null): void;
   /** The drawing's height at reading size and the frame's own width: the least height its frame is given. */
   onHeight?(height: number): void;
 }
@@ -54,11 +56,15 @@ const K_MIN = 0.4;
 const K_MAX = 2;
 /** A title is never fitted smaller than this on screen, in px: the fit stops there and the rest is a drag away. */
 const SMALLEST_TITLE = 10;
+/** A title this size on screen is still easy to read: the frame need be no taller than the drawing at that size. */
+const EASY_TITLE = 13;
 /** The scales the fit tries, largest first. The first keeps a title in a tall frame no larger than the notes above it. */
 const FITS = [1.1, 1.05, 1, 0.94, 0.88, 0.82, 0.77, 0.72, 0.68, 0.64, 0.6];
 const MARGIN = 12;
-/** The most claims one group shows. */
-const MOST = 3;
+/** The world's side padding in local-graph.css. */
+const PAD = 14;
+/** The most claims one group shows. No sentence's own graph has a larger group; a claim opened from the graph can. */
+const MOST = 5;
 const ORDER: Relation[] = ["supports", "motivates", "addresses", "qualifies", "illustrates"];
 
 /** Both graph canvases share these wheel gestures (Library map/graphWheel.ts). */
@@ -74,7 +80,7 @@ function wheelGesture(event: WheelEvent, canvas: HTMLElement): { zoom: number } 
   return { panX: -(deltaX || (shiftKey ? deltaY : 0)) * unit };
 }
 
-export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, onHeight }: Props) {
+export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNote, onHeight }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const cam = useRef({ x: 0, y: 0, k: 1 });
@@ -123,20 +129,31 @@ export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, on
       const cols = [...w.querySelectorAll<HTMLElement>(".lg__col")];
       return { left: Math.min(...cols.map((col) => col.offsetLeft)), right: Math.max(...cols.map((col) => col.offsetLeft + col.offsetWidth)) };
     };
-    // Its height at the frame's own width is what the frame is sized from, whatever scale is chosen.
-    w.style.width = `${wide}px`;
-    onHeight?.(w.offsetHeight);
     // The largest scale at which the whole drawing is inside the frame. At scale k it is laid out
-    // wide / k across, so that scaled it spans the frame.
-    const title = w.querySelector<HTMLElement>(".lg__group .claim__title");
-    const least = title ? SMALLEST_TITLE / parseFloat(getComputedStyle(title).fontSize) : 0.72;
-    let k = 1;
-    for (const each of FITS.filter((scale, index) => index === 0 || scale >= least)) {
+    // wide / k across, so that scaled it spans the frame. The same pass finds the least height the
+    // frame needs: the drawing's height at the smallest scale that keeps a title easy to read.
+    // That height depends on the frame's width alone, so the frame and the fit cannot chase each other.
+    const title = w.querySelector<HTMLElement>(".lg__group .claim__title") ?? w.querySelector<HTMLElement>(".claim__title");
+    const size = title ? parseFloat(getComputedStyle(title).fontSize) : 14;
+    let k = 0;
+    let last = 1;
+    let need = 0;
+    for (const each of FITS) {
+      const easy = each <= 1 && each * size >= EASY_TITLE;
+      if (k && !easy && each < 1) break;
+      if (each !== FITS[0] && each * size < SMALLEST_TITLE && !easy) break;
       w.style.width = `${Math.round(wide / each)}px`;
       const { left, right } = span();
-      k = each;
-      if (w.offsetHeight * each <= room && (right - left) * each <= wide - 2 * MARGIN) break;
+      // The columns are inside the world's own side padding unless their least widths overflow it.
+      const across = right - left <= w.clientWidth - 2 * PAD + 1;
+      const tall = Math.ceil(w.offsetHeight * each);
+      last = each;
+      if (across && (easy || each === 1)) need = need ? Math.min(need, tall) : tall;
+      if (!k && across && tall <= room) k = each;
     }
+    if (!k) k = last;
+    w.style.width = `${Math.round(wide / k)}px`;
+    onHeight?.(need || Math.ceil(w.offsetHeight * k));
     const { left, right } = span();
     const center = w.querySelector<HTMLElement>(".lg__subject");
     const tall = w.offsetHeight * k > room;
@@ -218,9 +235,14 @@ export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, on
   }, [frame, model]);
 
   // A new subject is framed afresh; a reader's own pan or zoom is kept until then.
+  const refocus = useRef(false);
   useLayoutEffect(() => {
     auto.current = true;
+    stage.current?.removeAttribute("data-moved");
     frame();
+    // The card that was selected is now the one in the middle: the keyboard stays on it.
+    if (refocus.current) world.current?.querySelector<HTMLElement>(".lg__subject")?.focus({ preventScroll: true });
+    refocus.current = false;
   }, [subject, frame]);
 
   const zoomBy = (factor: number, cx?: number, cy?: number) => {
@@ -230,6 +252,7 @@ export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, on
     const px = cx ?? s.clientWidth / 2;
     const py = cy ?? s.clientHeight / 2;
     auto.current = false;
+    stage.current?.setAttribute("data-moved", "");
     cam.current = { k: next, x: px - ((px - x) * next) / k, y: py - ((py - y) * next) / k };
     apply();
   };
@@ -244,6 +267,7 @@ export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, on
       if ("zoom" in gesture) zoomBy(gesture.zoom, event.clientX - rect.left, event.clientY - rect.top);
       else {
         auto.current = false;
+        stage.current?.setAttribute("data-moved", "");
         cam.current = { ...cam.current, x: cam.current.x + gesture.panX };
         apply();
       }
@@ -272,6 +296,7 @@ export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, on
       stage.current!.classList.add("is-panning");
     }
     auto.current = false;
+    stage.current?.setAttribute("data-moved", "");
     cam.current = { ...cam.current, x: d.cx + dx, y: d.cy + dy };
     apply();
   };
@@ -290,6 +315,7 @@ export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, on
     else if (event.key === "-" || event.key === "_") zoomBy(1 / 1.2);
     else if (event.key === "0") {
       auto.current = true;
+      stage.current?.removeAttribute("data-moved");
       frame();
     } else return;
     event.preventDefault();
@@ -297,7 +323,7 @@ export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, on
 
   const point = (node: ClaimNode | null, why?: string) => {
     setHot(node?.id ?? null);
-    onNote?.(node ? { title: node.title, text: why ?? node.text } : null);
+    onNote?.(node ? { id: node.id, title: node.title, text: why ?? node.text } : null);
   };
   const card = (node: ClaimNode, why?: string, center = false) => (
     <button
@@ -307,8 +333,14 @@ export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, on
       data-claim={node.id}
       data-tone={node.topic_ids[0]}
       data-selected={center ? "" : undefined}
+      data-home={!center && home?.includes(node.id) ? "" : undefined}
+      title={!center && home?.includes(node.id) ? "The claim of the sentence you were reading. Select it to go back." : undefined}
       data-lit={hot === node.id ? "" : undefined}
-      onClick={() => !suppress.current && onOpen(node.id)}
+      onClick={() => {
+        if (suppress.current) return;
+        refocus.current = !center;
+        onOpen(node.id);
+      }}
       onPointerEnter={() => point(node, why)}
       onPointerLeave={() => point(null)}
       onFocus={() => point(node, why)}
@@ -363,6 +395,7 @@ export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, on
           className="lg__tool lg__tool--word"
           onClick={() => {
             auto.current = true;
+            stage.current?.removeAttribute("data-moved");
             frame();
           }}
         >

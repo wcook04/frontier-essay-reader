@@ -124,6 +124,12 @@
   font-size: 0.9375rem;
 }
 
+/* The claim of the sentence in hand, while another claim is in the middle: the way back. */
+.lg__card[data-home] {
+  outline: 1.5px dashed var(--lit-line);
+  outline-offset: 1px;
+}
+
 .lg__wires {
   position: absolute;
   inset: 0;
@@ -141,13 +147,19 @@
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius-m);
   background: var(--surface);
-  opacity: 0.55;
+  opacity: 0;
   transition: opacity var(--t-hover) var(--ease-out);
 }
 
-.lg:hover .lg__tools,
-.lg__tools:focus-within {
+/* The zoom tools stay out of the drawing until the reader has moved it and may want Fit, or the
+   keyboard is on them. Dragging, the wheel and a pinch need no button. */
+.lg__tools:focus-within,
+.lg[data-moved] .lg__tools {
   opacity: 1;
+}
+
+.lg:not([data-moved]) .lg__tools:not(:focus-within) {
+  pointer-events: none;
 }
 
 .lg__tool {

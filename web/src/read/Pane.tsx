@@ -45,6 +45,8 @@ interface Props {
   onView(view: PaneView): void;
   onSentence(sentence: string, view?: PaneView): void;
   onClaim(claim: string | null): void;
+  /** The sentences of this essay that make a claim of the graph: `open` the claim opened in it, `point` the card under the pointer. */
+  onPlaces(kind: "open" | "point", claim: string | null, sentences: readonly string[]): void;
 }
 
 const GRAPH_KEY = "fer-graph-8";
@@ -571,10 +573,15 @@ function Compare({ edition, sentence, statement, onSentence }: { edition: Editio
  * the notes above it leave, and the drawing is fitted to that height. One line under it says the
  * claim in a sentence and where the essay makes it, or, while a card is under the pointer, how
  * that claim and this one are linked.
+ *
+ * A card is also a way into the essay. While the pointer is on it, the sentences that make its
+ * claim are marked in the essay. Selecting it opens its claim in the middle of the graph, marks
+ * those sentences and brings the nearest into view. "Back to the sentence" (or Escape, or the
+ * browser's Back) returns the graph and the essay to the sentence in hand.
  */
-function GraphDock({ edition, statement, claim, tab, onSentence, onClaim }: { edition: Edition; statement: Statement; claim: string | null; tab: PaneView; onSentence(id: string): void; onClaim(id: string | null): void }) {
+function GraphDock({ edition, statement, claim, tab, onSentence, onClaim, onPlaces }: { edition: Edition; statement: Statement; claim: string | null; tab: PaneView; onSentence(id: string): void; onClaim(id: string | null): void; onPlaces: Props["onPlaces"] }) {
   const graph = useGraph();
-  const [note, setNote] = useState<{ title: string; text: string } | null>(null);
+  const [note, setNote] = useState<{ id: string; title: string; text: string } | null>(null);
   const [open, setOpen] = useState(readGraph);
   const [drawn, setDrawn] = useState(0);
   const hidden = !open[tab];
@@ -600,9 +607,22 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim }: { ed
     }
   }, [open]);
   const center = local?.nodes.find((node) => node.id === subject);
+  const under = note ? local?.nodes.find((node) => node.id === note.id) : undefined;
+  // Where the essay being read makes the opened claim, and the claim under the pointer.
+  const opened = claim && center ? center.sentence_ids.filter((id) => edition.marks.has(id)).join(" ") : "";
+  const pointing = under ? under.sentence_ids.filter((id) => edition.marks.has(id)).join(" ") : "";
+  useEffect(() => onPlaces("open", claim, opened ? opened.split(" ") : []), [onPlaces, claim, opened]);
+  useEffect(() => onPlaces("point", null, pointing ? pointing.split(" ") : []), [onPlaces, pointing]);
+  useEffect(
+    () => () => {
+      onPlaces("open", null, []);
+      onPlaces("point", null, []);
+    },
+    [onPlaces],
+  );
   if (!subject || !local || !center) return null;
   // The link between the claim under the pointer and the one in the middle, for the line under the drawing.
-  const pointed = note ? local.nodes.find((node) => node.title === note.title && node.id !== subject) : undefined;
+  const pointed = under && under.id !== subject ? under : undefined;
   const link = pointed ? local.edges.find((edge) => (edge.from === subject && edge.to === pointed.id) || (edge.to === subject && edge.from === pointed.id)) : undefined;
   return (
     <section className="dock" aria-label="Graph of the claims around this sentence" data-hidden={hidden ? "" : undefined}>
@@ -610,8 +630,11 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim }: { ed
         <strong className="dock__name">Graph</strong>
         <span className="dock__lead">
           {claim && (
-            <button type="button" className="textlink" onClick={() => onClaim(null)}>
-              Back to this sentence’s claim
+            <button type="button" className="control dock__back" onClick={() => onClaim(null)} title="Back to the sentence you were reading and its claim (Esc)" aria-keyshortcuts="Escape">
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                <path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Back to the sentence
             </button>
           )}
         </span>
@@ -626,7 +649,7 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim }: { ed
         <>
           {/* The least the drawing is given. Whatever height the notes above leave is added to it (read.css). */}
           <div className="dock__canvas" style={{ height: `clamp(6.5rem, ${drawn + 26}px, 30vh)` }}>
-            <LocalGraph nodes={local.nodes} edges={local.edges} subject={subject} moreHref={href({ view: "map", claim: subject })} onOpen={(id) => (id === subject ? undefined : onClaim(id))} onNote={setNote} onHeight={setDrawn} />
+            <LocalGraph nodes={local.nodes} edges={local.edges} subject={subject} home={claim ? roots : []} moreHref={href({ view: "map", claim: subject })} onOpen={(id) => (id === subject ? undefined : onClaim(id === roots[0] ? null : id))} onNote={setNote} onHeight={setDrawn} />
           </div>
           {/* Every line this caption can show is laid in the same cell, so its height is that of the
               longest and the drawing above it never moves when the pointer crosses a card. */}
@@ -634,7 +657,7 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim }: { ed
             <p data-on={pointed && link ? undefined : ""}>
               <strong>{center.title}.</strong> {center.text}{" "}
               <span className="dock__places">
-                From <Places edition={edition} sentences={center.sentence_ids} onSentence={onSentence} />.
+                {claim ? "Marked with a dashed line at" : "From"} <Places edition={edition} sentences={center.sentence_ids} onSentence={onSentence} />.
               </span>
             </p>
             {local.nodes
@@ -739,7 +762,7 @@ export function Pane(props: Props) {
       <div className="pane__body" role="tabpanel">
         {body}
       </div>
-      {held && sentence && marks && <GraphDock edition={edition} statement={held} claim={claim} tab={shown} onSentence={(id) => props.onSentence(id)} onClaim={props.onClaim} />}
+      {held && sentence && marks && <GraphDock edition={edition} statement={held} claim={claim} tab={shown} onSentence={(id) => props.onSentence(id)} onClaim={props.onClaim} onPlaces={props.onPlaces} />}
     </aside>
   );
 }
