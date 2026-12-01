@@ -185,20 +185,26 @@ with sync_playwright() as p:
                            "definition": page.evaluate("document.querySelector('.term-tip .term-tip__label')?.textContent ?? null"),
                            "author_links": page.evaluate("getComputedStyle(document.querySelector('.essay .cite')).textDecorationStyle")})
     page.mouse.move(5, 300)
-    # On the map the words of a link are on its line and read upward: whichever end is selected,
-    # they are between the two claims, with the claim they start from below them.
+    # On the map each link of the selected claim is its own line with its words on it. Whichever
+    # end is selected, the words are between the two cards, and no two links' words overlap.
+    # Pointing at the card at a link's other end picks that link out.
     places = {}
-    for end in ("prototypes-provisional", "fourteen-days-example"):
+    for end, other in (("prototypes-provisional", "fourteen-days-example"), ("fourteen-days-example", "prototypes-provisional")):
         page.goto(URL + "/#/map?c=" + end)
-        page.wait_for_selector(".map-card[data-selected]")
+        page.wait_for_selector(".map-word")
         page.wait_for_timeout(900)
         page.mouse.move(5, 400)
         page.wait_for_timeout(200)
         places[end] = page.evaluate("""() => { const box = s => document.querySelector(s).getBoundingClientRect();
-          const word = [...document.querySelectorAll('.map-words > span')].find(s => s.textContent.startsWith('in the hope that'))?.getBoundingClientRect();
+          const all = [...document.querySelectorAll('.map-word')].map(s => s.getBoundingClientRect());
+          const word = [...document.querySelectorAll('.map-word')].find(s => s.textContent.startsWith('in the hope that'))?.getBoundingClientRect();
           const below = box('.map-card[data-claim="fourteen-days-example"]'), above = box('.map-card[data-claim="prototypes-provisional"]');
-          return word ? {text: 'in the hope that ↑', between: word.top >= above.bottom - 1 && word.bottom <= below.top + 1} : null; }""")
-    print("map words   ", places)
+          let overlaps = 0; for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) if (all[i].left < all[j].right - 1 && all[j].left < all[i].right - 1 && all[i].top < all[j].bottom - 1 && all[j].top < all[i].bottom - 1) overlaps++;
+          return {lines: document.querySelectorAll('.map-links g').length, words: all.length, overlaps, between: !!word && word.top >= above.bottom - 1 && word.bottom <= below.top + 1}; }""")
+        page.hover(f".map-card[data-claim='{other}']")
+        page.wait_for_timeout(300)
+        places[end]["pointed"] = page.evaluate("document.querySelector('.map-word[data-hot]')?.textContent ?? null")
+    print("map links   ", places)
     # A topic in the contents key: pointing at it opens its card, and each click goes to its next
     # sentence, through this essay and then the other.
     page.goto(URL + "/#/read/amodei")

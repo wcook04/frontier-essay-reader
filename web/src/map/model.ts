@@ -113,9 +113,6 @@ export interface Wire {
   from: string;
   to: string;
   d: string;
-  /** Where the line leaves the top of `from`, and where it arrives under `to`. A line always runs upward. */
-  leaves: { x: number; y: number };
-  arrives: { x: number; y: number };
 }
 
 export interface Head {
@@ -235,7 +232,7 @@ export function chooseScene(
       const re = routed.edges.get(pe.key);
       if (!re) continue;
       const [to, from] = [pe.from, pe.to];
-      wires.push({ key: pe.key, rel: pe.kind, from, to, d: roundedPath(re.points, r), leaves: re.points[0], arrives: re.points[re.points.length - 1] });
+      wires.push({ key: pe.key, rel: pe.kind, from, to, d: roundedPath(re.points, r) });
       if (!pe.bus && pe.arrow) {
         const head = routed.heads.get(pe.key);
         if (head) heads.push({ key: `head:${pe.key}`, edges: [pe.key], d: polygonPath(head) });

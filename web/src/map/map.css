@@ -412,42 +412,69 @@
 }
 
 /* The words on an arrow, over the claim at its far end from the claim in hand. */
-/* The words of a link, set on its line at the point given: where the line leaves the claim below
-   (the words sit just above that claim) or where it arrives under the claim above (just below
-   that claim, under the arrowhead). The line runs through the words and on. */
-.map-words {
+/* The links of the selected claim, each drawn as its own line over the dimmed map (links.ts). The
+   lines lie over the dimmed cards and under the lit ones, so a line is whole from card to card. */
+.map-links {
   position: absolute;
-  display: flex;
-  justify-content: center;
-  width: 0;
-  height: 0;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  overflow: visible;
   pointer-events: none;
 }
 
-.map-words > span {
+.map-world .map-card[data-lit],
+.map-world .map-card[data-selected] {
+  z-index: 3;
+}
+
+.map-links [data-hot] .wire {
+  stroke-width: 3.25;
+}
+
+.map-links [data-quiet] {
+  opacity: 0.4;
+}
+
+/* A link's words, in the middle of its line: the line runs into one side of them and out of the
+   other. The arrow after them points the way the line runs there. Selecting them selects the claim
+   at the link's other end. */
+.map-word {
   position: absolute;
-  bottom: 3px;
-  padding: 0 0.5em;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--ground);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-
-.map-words[data-side="arrives"] > span {
-  top: 2px;
-  bottom: auto;
-}
-
-/* Two claims that go with each other have no line between them: a plain tag over the other one. */
-.map-words[data-side="beside"] > span {
-  bottom: -5px;
-  border: 1px solid var(--lit-line);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  padding: 0;
+  border: 1.5px solid var(--lit-line);
+  border-radius: 7px;
   background: var(--surface);
   color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.map-word svg {
+  flex: none;
+  color: var(--lit);
+}
+
+.map-word[data-hot] {
+  background: var(--lit-wash);
+}
+
+.map-word[data-quiet] {
+  opacity: 0.45;
+}
+
+/* Two claims that go with each other: the link has no direction, so its words have no arrow. */
+.map-word[data-plain] {
+  border-style: dashed;
   font-weight: 500;
 }
 
@@ -608,4 +635,22 @@
   padding: 0.3rem 0.4rem;
   border-bottom: 0;
   border-top: 1px solid var(--rule);
+}
+
+/* The link under the pointer, once a claim is selected: the pointer on the words or on the card at
+   the link's other end. Its line is heavier, its words are washed, the card is ringed, and the
+   other links stand back. */
+.map-links [data-hot] .wire {
+  stroke-width: 3.75;
+}
+
+.map-word[data-hot] {
+  border-width: 2px;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--lit-line) 26%, transparent);
+}
+
+.map-world .map-card[data-hot] {
+  outline: 2px solid var(--lit-line);
+  outline-offset: 2px;
+  box-shadow: var(--card-shadow-lift), 0 0 14px var(--lit-glow);
 }

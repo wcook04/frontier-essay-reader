@@ -15,6 +15,7 @@ import { PeerGlyph } from "../read/glyphs";
 import { reducedMotion } from "../theme";
 import { clampView, fitBounds, revealBox, zoomPath, travelMs, type Bounds, type View, type Viewport } from "./engine/camera";
 import { graphWheel } from "./graphWheel";
+import { drawLinks, type Link } from "./links";
 import { chooseScene, edgeKey, FIT_MAX, type MapClaim, type MapModel, type Scene } from "./model";
 
 export interface CameraApi {
@@ -59,12 +60,14 @@ interface CardProps {
   selected?: boolean;
   lit?: boolean;
   dimmed?: boolean;
+  /** The claim at the other end of the link under the pointer: it is ringed, with its line and its words. */
+  hot?: boolean;
   style?: React.CSSProperties;
   onClick?(): void;
   onHover?(on: boolean): void;
 }
 
-function Card({ claim, peer, other, selected, lit, dimmed, style, onClick, onHover }: CardProps) {
+function Card({ claim, peer, other, selected, lit, dimmed, hot, style, onClick, onHover }: CardProps) {
   return (
     <button
       type="button"
@@ -74,6 +77,7 @@ function Card({ claim, peer, other, selected, lit, dimmed, style, onClick, onHov
       data-selected={selected ? "" : undefined}
       data-lit={lit ? "" : undefined}
       data-dimmed={dimmed ? "" : undefined}
+      data-hot={hot ? "" : undefined}
       style={style}
       onClick={onClick}
       onPointerEnter={onHover && (() => onHover(true))}
@@ -98,6 +102,7 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
   const [heights, setHeights] = useState<Map<number, Map<string, number>> | null>(null);
   const [scene, setScene] = useState<Scene | null>(null);
   const [hover, setHover] = useState<string | null>(null);
+  const [hot, setHot] = useState<string | null>(null);
   const view = useRef<View>({ x: 0, y: 0, k: 1 });
   const anim = useRef<number | null>(null);
   const coverRef = useRef(cover);
@@ -370,9 +375,30 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
     return [...scene.boxes.keys()].sort((a, b) => ed(a) - ed(b) || scene.boxes.get(a)!.y - scene.boxes.get(b)!.y || scene.boxes.get(a)!.x - scene.boxes.get(b)!.x);
   }, [scene, model]);
 
+  // The links of the selected claim, each drawn as its own line with its words on it (links.ts).
+  // They are drawn when the selection is what the map is showing, not a topic or a point of the
+  // comparison picked out over it.
+  const links = useMemo(() => {
+    if (!selected || !scene) return [];
+    const touching = model.edges.filter((edge) => (edge.from === selected || edge.to === selected) && scene.boxes.has(edge.from) && scene.boxes.has(edge.to));
+    const list: Link[] = touching.map((edge) =>
+      edge.relation === "complements"
+        ? { key: edgeKey(edge), from: edge.from, to: edge.to, rel: edge.relation, text: "goes with", reads: edge.reads_as, arrow: false }
+        : { key: edgeKey(edge), from: edge.from, to: edge.to, rel: edge.relation, text: edge.label || "bears on", reads: edge.reads_as, arrow: true },
+    );
+    const size = 0.8125 * unit;
+    const pen = document.createElement("canvas").getContext("2d");
+    if (pen) pen.font = `600 ${size}px ${getComputedStyle(document.body).fontFamily}`;
+    const wide = (text: string, arrow: boolean) => Math.ceil((pen ? pen.measureText(text).width : text.length * size * 0.55) + size * (arrow ? 2.2 : 1.1));
+    return drawLinks(selected, list, scene.boxes, wide, Math.round(size * 1.5));
+  }, [selected, scene, model, unit]);
+  const direct = links.length > 0 && !!focus?.cards.has(selected ?? "") && links.every((link) => focus.cards.has(link.other));
+  // The link under the pointer: its words, or the card at its other end.
+  const pointed = direct ? (links.find((link) => link.key === hot) ?? links.find((link) => link.other === hover)) : undefined;
+
   let svg: ReactNode = null;
   if (scene) {
-    const litEdge = (key: string) => !!focus?.edges.has(key);
+    const litEdge = (key: string) => !direct && !!focus?.edges.has(key);
     const wires = [...scene.wires].sort((a, b) => Number(litEdge(a.key)) - Number(litEdge(b.key)));
     const divider = scene.trees[0].frame.x + scene.trees[0].frame.w + scene.treeGap / 2;
     svg = (
@@ -389,40 +415,7 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
     );
   }
 
-  const caption = hover ? model.claims.get(hover) : null;
-  // The words of each link that touches the claim in hand. They are set on the link's own line and
-  // read one way, the way the line runs: the claim below, the words, the claim above. So that two
-  // links never share a place, a link into the claim in hand has its words where its line leaves
-  // the claim below, and a link out of it has them where its line arrives under the claim above.
-  // Two claims that go with each other have no line: the other one is tagged "goes with".
-  const hub = hover ?? selected;
-  const words: { key: string; text: string; x: number; y: number; side: "leaves" | "arrives" | "beside" }[] = [];
-  if (hub && scene) {
-    const said = new Map(model.edges.map((edge) => [edgeKey(edge), edge.label]));
-    for (const wire of scene.wires) {
-      const text = said.get(wire.key);
-      if (!text || (wire.from !== hub && wire.to !== hub)) continue;
-      const side = wire.to === hub ? "leaves" : "arrives";
-      words.push({ key: wire.key, text: `${text} ↑`, x: wire[side].x, y: wire[side].y, side });
-    }
-    for (const edge of model.edges) {
-      if (edge.relation !== "complements" || (edge.from !== hub && edge.to !== hub)) continue;
-      const box = scene.boxes.get(edge.from === hub ? edge.to : edge.from);
-      if (box) words.push({ key: edgeKey(edge), text: "goes with", x: box.x + box.w / 2, y: box.y, side: "beside" });
-    }
-    // Words on one level that would run into each other are moved apart along it.
-    const wide = (word: (typeof words)[number]) => word.text.length * unit * 0.41 + unit;
-    const level = [...words].sort((a, b) => a.y - b.y || a.x - b.x);
-    for (let i = 1; i < level.length; i++) {
-      const [left, right] = [level[i - 1], level[i]];
-      if (Math.abs(left.y - right.y) > unit * 1.4 || left.side === "arrives" !== (right.side === "arrives")) continue;
-      const over = left.x + wide(left) / 2 + 4 - (right.x - wide(right) / 2);
-      if (over > 0) {
-        left.x -= over / 2;
-        right.x += over / 2;
-      }
-    }
-  }
+  const caption = pointed ? pointed.reads : hover ? model.claims.get(hover)?.text : null;
 
   return (
     <div
@@ -475,21 +468,50 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
                 selected={selected === id}
                 lit={on && selected !== id}
                 dimmed={!!focus && !on}
+                hot={pointed?.other === id}
                 style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
                 onClick={() => onSelect(id)}
                 onHover={(on) => setHover((h) => (on ? id : h === id ? null : h))}
               />
             );
           })}
-          {words.map((word) => (
-            <span key={word.key} className="map-words" data-side={word.side} style={{ left: word.x, top: word.y }}>
-              <span>{word.text}</span>
-            </span>
-          ))}
+          {direct && (
+            <svg className="map-links" width={scene.bounds.x1} height={scene.bounds.y1} viewBox={`0 0 ${scene.bounds.x1} ${scene.bounds.y1}`} aria-hidden="true">
+              {links.map((link) => (
+                <g key={link.key} data-hot={pointed?.key === link.key ? "" : undefined} data-quiet={pointed && pointed.key !== link.key ? "" : undefined}>
+                  <path className="wire" data-rel={link.rel} data-lit="" d={link.d} />
+                  {link.head && <path className="wire-head" data-lit="" d={link.head} />}
+                </g>
+              ))}
+            </svg>
+          )}
+          {direct &&
+            links.map((link) => (
+              <button
+                key={link.key}
+                type="button"
+                className="map-word"
+                data-hot={pointed?.key === link.key ? "" : undefined}
+                data-quiet={pointed && pointed.key !== link.key ? "" : undefined}
+                data-plain={link.arrow ? undefined : ""}
+                style={{ left: link.label.x - link.label.w / 2, top: link.label.y - link.label.h / 2, width: link.label.w, height: link.label.h }}
+                title={link.reads}
+                onClick={() => onSelect(link.other)}
+                onPointerEnter={() => setHot(link.key)}
+                onPointerLeave={() => setHot((was) => (was === link.key ? null : was))}
+              >
+                {link.text}
+                {link.arrow && (
+                  <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" style={{ transform: `rotate(${Math.round(link.label.turn)}deg)` }}>
+                    <path d="M1.5 6h8.2M6.6 2.6 10 6 6.6 9.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                )}
+              </button>
+            ))}
         </div>
       )}
       <p className="map-caption" aria-live="polite" style={{ right: INSET + cover }}>
-        {caption?.text}
+        {caption}
       </p>
     </div>
   );
