@@ -25,23 +25,54 @@ export function ComparePage({ route }: { route: Route }) {
   const synthesis = useSynthesis();
   const rows = useComparisons();
   const open = route.view === "compare" ? route.row : undefined;
-  // A topic chosen in the key: the points on other topics step back.
+  // A topic chosen in the key: only its points are shown, so they stand together at the top. The
+  // rest come back when the topic is selected again, on Escape, or on a click anywhere that is not
+  // a topic or a point.
   const [only, setOnly] = useState<string | null>(null);
 
   const groups = useMemo(
-    () => STANCE_ORDER.map((stance) => ({ stance, rows: (rows ?? []).filter((r) => r.stance === stance) })).filter((group) => group.rows.length > 0),
-    [rows],
+    () =>
+      STANCE_ORDER.map((stance) => ({ stance, rows: (rows ?? []).filter((r) => r.stance === stance && (only === null || r.topic_id === only)) })).filter(
+        (group) => group.rows.length > 0,
+      ),
+    [rows, only],
   );
 
-  // A linked point is brought into view once, when the page has its rows.
   useEffect(() => {
-    if (!open || !groups.length) return;
+    if (only === null) return;
+    const key = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog[open], .tour")) return;
+      setOnly(null);
+      event.preventDefault();
+    };
+    const away = (event: PointerEvent) => {
+      if (!(event.target as HTMLElement).closest(".cmp__key, .pts, .topbar, .topbar-menu, dialog, .tour, a, button")) setOnly(null);
+    };
+    window.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", away);
+    return () => {
+      window.removeEventListener("keydown", key);
+      document.removeEventListener("pointerdown", away);
+    };
+  }, [only]);
+
+  // A point opened from elsewhere on the page (the themes at the foot) is shown even if a topic is chosen.
+  useEffect(() => {
+    const row = open ? rows?.find((each) => each.id === open) : undefined;
+    if (row && only !== null && row.topic_id !== only) setOnly(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  // A linked point is brought into view once, when the page has its rows.
+  const loaded = !!rows;
+  useEffect(() => {
+    if (!open || !loaded) return;
     const node = document.getElementById(`cmp-${open}`);
     if (!node) return;
     const box = node.getBoundingClientRect();
     if (box.top < 70 || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [groups.length]);
+  }, [loaded]);
 
   if (!synthesis || !rows) return <p className="app-state">Loading the comparisons</p>;
 
@@ -74,6 +105,11 @@ export function ComparePage({ route }: { route: Route }) {
               {corpus.topic(id).label}
             </button>
           ))}
+        {only && (
+          <button type="button" className="cmp__all" onClick={() => setOnly(null)} title="Show every point again (Escape)">
+            Show all {numberWord(rows.length)} points
+          </button>
+        )}
       </div>
 
       <div className="pts" data-only={only ?? undefined}>
@@ -88,7 +124,7 @@ export function ComparePage({ route }: { route: Route }) {
               <StanceMark stance={stance} /> {STANCE[stance].heading} <span className="count">{list.length}</span>
             </h2>
             {list.map((comparison) => (
-              <Point key={comparison.id} comparison={comparison} open={comparison.id === open} dim={only !== null && comparison.topic_id !== only} onToggle={() => toggle(comparison.id)} />
+              <Point key={comparison.id} comparison={comparison} open={comparison.id === open} onToggle={() => toggle(comparison.id)} />
             ))}
           </section>
         ))}
@@ -163,11 +199,11 @@ function Short({ text, mark }: { text: string; mark?: string }) {
   );
 }
 
-function Point({ comparison, open, dim, onToggle }: { comparison: Comparison; open: boolean; dim: boolean; onToggle(): void }) {
+function Point({ comparison, open, onToggle }: { comparison: Comparison; open: boolean; onToggle(): void }) {
   const corpus = useCorpus();
   const tone = (sid: string) => corpus.editions[corpus.editionOf(sid) ?? "amodei"].marks.get(sid)?.topic_ids[0];
   return (
-    <article id={`cmp-${comparison.id}`} className="pt" data-stance={comparison.stance} data-tone={comparison.topic_id} data-dim={dim ? "" : undefined} data-open={open ? "" : undefined}>
+    <article id={`cmp-${comparison.id}`} className="pt" data-stance={comparison.stance} data-tone={comparison.topic_id} data-open={open ? "" : undefined}>
       <button type="button" className="pt__row" aria-expanded={open} onClick={onToggle}>
         <span className="pt__title">{comparison.title}</span>
         {SIDES.map((edition) => (

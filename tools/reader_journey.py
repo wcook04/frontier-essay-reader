@@ -267,6 +267,20 @@ with sync_playwright() as p:
     page.mouse.wheel(0, 600)
     page.wait_for_timeout(700)
     print("link opens  ", {**linked, "after_scroll": page.evaluate("document.querySelector('.s[data-follow]')?.dataset.s ?? null")})
+    # Compare: a chosen topic shows only its points, and Escape or a click elsewhere brings the rest back.
+    page.goto(URL + "/#/compare")
+    page.wait_for_selector(".pt")
+    rows = "document.querySelectorAll('.pt').length"
+    every = page.evaluate(rows)
+    page.click(".cmp__topic >> nth=3")
+    chosen = page.evaluate("({topic: document.querySelector('.cmp__topic[aria-pressed=true]').dataset.tone, rows: [...document.querySelectorAll('.pt')].map(p => p.dataset.tone)})")
+    page.keyboard.press("Escape")
+    after_escape = page.evaluate(rows)
+    page.click(".cmp__topic >> nth=0")
+    one = page.evaluate(rows)
+    page.click(".page__title")
+    print("compare     ", {"all": every, "topic": chosen["topic"], "shown": len(chosen["rows"]), "only_that_topic": set(chosen["rows"]) == {chosen["topic"]},
+                           "after_escape": after_escape, "second_topic": one, "after_click_elsewhere": page.evaluate(rows)})
     # The guided tour, from the "?" key. Each step does its own thing once: a sentence is selected,
     # a question opened, a card pointed at, a point and a claim opened. It ends where it began.
     page.goto(URL + "/#/read/amodei/risk-assessments.s04")

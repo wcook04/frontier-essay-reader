@@ -172,8 +172,16 @@
   border-left-color: var(--tone, transparent);
 }
 
-.pt[data-dim] {
-  opacity: 0.32;
+/* A topic is chosen: its points are the only ones shown, and arrive together. */
+.pts[data-only] .pt {
+  animation: pt-in 220ms var(--ease-out) both;
+}
+
+@keyframes pt-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 
 .pt__short strong {
@@ -217,6 +225,23 @@
 .cmp__topic[aria-pressed="true"] {
   color: var(--ink);
   background: color-mix(in oklab, var(--tone) 16%, transparent);
+}
+
+/* Shown while a topic is chosen: brings every point back. */
+.cmp__all {
+  margin-left: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--rule-control);
+  border-radius: var(--radius-s, 6px);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.cmp__all:hover {
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
 }
 
 .cmp__key + .pts {
