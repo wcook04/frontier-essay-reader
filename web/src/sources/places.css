@@ -1,0 +1,36 @@
+/* A line of places in the two essays: a quiet lead ("Matters at", "Used at"), then each essay's
+   name and its paragraphs as links. */
+
+.where-line {
+  margin-top: 0.5rem;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+}
+
+.where-line__lead {
+  color: var(--ink-3);
+}
+
+.where-line__essay {
+  display: inline;
+  margin-right: 0.75rem;
+}
+
+.where-line__name {
+  margin-right: 0.35rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.where-line__essay a {
+  margin-right: 0.4rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.where-line__essay a:hover {
+  color: var(--ink);
+}

@@ -116,7 +116,7 @@ def term_marker(doc: dict):
     person, body, law or document) matches only as it is written, capitals included. A form that is
     an ordinary word elsewhere (`careful`) matches only in a place listed in `ok`. An entry marked
     `quiet` (the essays' own authors and their companies, named in most paragraphs) is defined on
-    the Background page and never marked in running text.
+    the Glossary page and never marked in running text.
     """
     by_form: dict[str, list[str]] = defaultdict(list)
     for key, entry in doc.items():

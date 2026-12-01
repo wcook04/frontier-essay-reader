@@ -189,18 +189,18 @@ const STEPS: Step[] = [
   },
   {
     at: () => href({ view: "background" }),
-    target: first(".bg__piece"),
+    target: first(".bg__row"),
     sides: ["below", "right", "above"],
     title: "Background",
-    body: <p>What the essays assume you already know, in short pieces you can read in any order. Under the pieces is every term the site defines, with the sentences that use it.</p>,
-    yours: "Read a piece, or scroll to the terms and click one.",
+    body: <p>What the essays assume you already know, as a list of short pieces. A line gives a piece’s title and its first sentence. Each essay’s argument in ten sentences is at the foot of the list.</p>,
+    yours: "Click a line to read the whole piece and to see the sentences where it matters.",
   },
   {
     at: () => href({ view: "background" }),
     target: first(".topbar__more"),
     sides: ["below"],
     title: "More",
-    body: <p>Three more pages are in this menu: every question the notes answer, the timeline of dated events, and every source. Search and what this site is are there too.</p>,
+    body: <p>Four more pages are in this menu: every question the notes answer, the glossary of every term the site defines, the timeline of dated events, and every source. Search and what this site is are there too.</p>,
     yours: (
       <>
         <Key>/</Key> opens search from anywhere. <Key>?</Key> starts this tour again.

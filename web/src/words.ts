@@ -81,7 +81,7 @@ export const PRIMER_FOR: Record<Exclude<PrimerReader, "newcomer">, string> = {
   economics: "Economics",
 };
 
-/** The kinds of glossary entry, as the Background page groups them. */
+/** The kinds of glossary entry, as the Glossary page groups them. */
 export const TERM_GROUPS: { id: string; label: string; kinds: TermKind[] }[] = [
   { id: "terms", label: "Terms", kinds: ["term", "measure"] },
   { id: "people", label: "People", kinds: ["person"] },

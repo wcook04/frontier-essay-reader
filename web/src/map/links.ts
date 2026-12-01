@@ -6,8 +6,13 @@
 // arrowhead at the claim the link points to and the link's words set in the middle of the curve.
 // A link is then one line between two cards, and its words are on that line and nowhere else.
 //
-// The words are placed where they cover no lit card and no other link's words: each is tried at
+// The words are placed where they cover no card and no other link's words: each is tried at
 // the middle of its curve first and then at points either side.
+//
+// Two cards side by side in one row leave a gap narrower than a link's words. That link is drawn
+// as an arch from the top of one card to the top of the other, and its words are set at the top
+// of the arch, in the space between the rows. So is a link between two cards of one row that have
+// another card between them, which a straight line would cross.
 
 import type { Rect } from "./engine/types";
 
@@ -86,9 +91,18 @@ export function drawLinks(hub: string, links: readonly Link[], boxes: ReadonlyMa
       const a = boxes.get(link.from);
       const b = boxes.get(link.to);
       if (!a || !b) return null;
-      const [fromSide, toSide] = sides(a, b);
+      let [fromSide, toSide] = sides(a, b);
       const other = link.from === hub ? link.to : link.from;
-      return { link, a, b, fromSide, toSide, other, hubSide: link.from === hub ? fromSide : toSide };
+      const first = centre(a).x < centre(b).x;
+      const gap = fromSide === "right" ? b.x - (a.x + a.w) : fromSide === "left" ? a.x - (b.x + b.w) : Infinity;
+      // A card of the same row that stands between the two is in the way of a straight line as well.
+      const between = [...boxes].some(([id, box]) => id !== link.from && id !== link.to && centre(box).x > Math.min(a.x + a.w, b.x + b.w) && centre(box).x < Math.max(a.x, b.x) && box.y < Math.max(a.y + a.h, b.y + b.h) && box.y + box.h > Math.min(a.y, b.y));
+      const arch = gap < wide(link.text, link.arrow) + 10 || (gap < Infinity && between);
+      if (arch) fromSide = toSide = "top";
+      // An arch leaves each card near the corner that faces the other card.
+      const fromAlong = arch ? (first ? 0.78 : 0.22) : 0.5;
+      const toAlong = arch ? (first ? 0.22 : 0.78) : 0.5;
+      return { link, a, b, fromSide, toSide, other, arch, fromAlong, toAlong, hubSide: link.from === hub ? fromSide : toSide };
     })
     .filter((each) => each !== null);
 
@@ -101,31 +115,36 @@ export function drawLinks(hub: string, links: readonly Link[], boxes: ReadonlyMa
     const across = side === "top" || side === "bottom";
     group.sort((p, q) => (across ? centre(boxes.get(p.other)!).x - centre(boxes.get(q.other)!).x : centre(boxes.get(p.other)!).y - centre(boxes.get(q.other)!).y));
     group.forEach((each, i) => {
-      along.set(each.link.key, group.length === 1 ? 0.5 : 0.14 + (0.72 * i) / (group.length - 1));
+      const alone = each.link.from === hub ? each.fromAlong : each.toAlong;
+      along.set(each.link.key, group.length === 1 ? alone : 0.14 + (0.72 * i) / (group.length - 1));
       fan.set(each.link.key, group.length);
     });
   }
 
   const lit = [here, ...drawn.map((each) => boxes.get(each.other)!)];
+  // The cards that are not lit are faded, and a link's words are kept off them too where there is room.
+  const ends = new Set([hub, ...drawn.map((each) => each.other)]);
+  const rest = [...boxes].filter(([id]) => !ends.has(id)).map(([, box]) => box);
   const placed: Rect[] = [];
   const out: DrawnLink[] = [];
   // The shortest links have the least room for their words, so they are placed first.
   const byLength = [...drawn].sort((p, q) => Math.hypot(centre(p.a).x - centre(p.b).x, centre(p.a).y - centre(p.b).y) - Math.hypot(centre(q.a).x - centre(q.b).x, centre(q.a).y - centre(q.b).y));
-  for (const { link, a, b, fromSide, toSide, other } of byLength) {
+  for (const { link, a, b, fromSide, toSide, other, arch, fromAlong, toAlong } of byLength) {
     const mine = along.get(link.key) ?? 0.5;
-    const start = on(a, fromSide, link.from === hub ? mine : 0.5);
-    const tip = on(b, toSide, link.to === hub ? mine : 0.5);
+    const start = on(a, fromSide, link.from === hub ? mine : fromAlong);
+    const tip = on(b, toSide, link.to === hub ? mine : toAlong);
     const into = OUT[toSide];
     // The line stops at the base of its arrowhead; the arrowhead's point is on the card's edge.
     const end = link.arrow ? { x: tip.x + into.x * (ARROW - 1), y: tip.y + into.y * (ARROW - 1) } : tip;
-    const reach = Math.max(18, (fromSide === "top" || fromSide === "bottom" ? Math.abs(end.y - start.y) : Math.abs(end.x - start.x)) * 0.5);
+    // An arch rises far enough that its words, at its top, are clear of the two cards under it.
+    const reach = arch ? (high / 2 + 5) / 0.75 : Math.max(18, (fromSide === "top" || fromSide === "bottom" ? Math.abs(end.y - start.y) : Math.abs(end.x - start.x)) * 0.5);
     const curve = [start, { x: start.x + OUT[fromSide].x * reach, y: start.y + OUT[fromSide].y * reach }, { x: end.x + into.x * reach, y: end.y + into.y * reach }, end];
     const w = wide(link.text, link.arrow);
     let best = { score: Infinity, at: bezier(curve, 0.5), t: 0.5 };
     // The curve runs from `from` to `to`; a share of the way from the claim in hand is turned into a place on it.
     // If none of the usual places is clear, every place along the curve is tried, in small steps.
     const every = Array.from({ length: 20 }, (_, i) => 0.1 + i * 0.042);
-    const tries = [...((fan.get(link.key) ?? 1) >= 3 ? FANNED : TRIES), ...every].map((share) => {
+    const tries = [...(arch ? TRIES : (fan.get(link.key) ?? 1) >= 3 ? FANNED : TRIES), ...every].map((share) => {
       const t = link.from === hub ? share : 1 - share;
       return { t, at: bezier(curve, t) };
     });
@@ -133,13 +152,13 @@ export function drawLinks(hub: string, links: readonly Link[], boxes: ReadonlyMa
     // are then set at the edge of the other card, centred on the point the line meets it, where
     // the cards beside it leave each link its own width.
     const apart = fromSide === "top" || fromSide === "bottom" ? Math.abs(tip.y - start.y) : Math.abs(tip.x - start.x);
-    if (apart < high * 2.6) {
+    if (!arch && apart < high * 2.6) {
       const far = link.from === hub ? { point: tip, side: toSide, t: 0.92 } : { point: start, side: fromSide, t: 0.08 };
       tries.unshift({ t: far.t, at: { x: far.point.x + OUT[far.side].x * (high / 2 + 2), y: far.point.y + OUT[far.side].y * (high / 2 + 2) } });
     }
     for (const { t, at } of tries) {
       const box = { x: at.x - w / 2, y: at.y - high / 2, w, h: high };
-      const score = lit.reduce((sum, card) => sum + overlap(box, card, 1), 0) + placed.reduce((sum, word) => sum + overlap(box, word, 3), 0);
+      const score = 4 * lit.reduce((sum, card) => sum + overlap(box, card, 1), 0) + 4 * placed.reduce((sum, word) => sum + overlap(box, word, 3), 0) + rest.reduce((sum, card) => sum + overlap(box, card, 1), 0);
       if (score < best.score) best = { score, at, t };
       if (score === 0) break;
     }

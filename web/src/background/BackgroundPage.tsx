@@ -1,107 +1,48 @@
-// What to know before reading, and every term the site defines.
+// What the two essays assume you already know, as a short list.
 //
-// The first part is short pieces of background: what a newcomer needs before the first sentence,
-// then a few pieces for people who know one field (machine learning, security, economics) and
-// want the rest. Each piece links the sentences where it matters.
+// Each piece of background is one row: its title and its first sentence. Selecting the row opens
+// the whole piece and the sentences in the essays where it matters. The pieces for a newcomer come
+// first, then the pieces for people who know one field, each with the field's name at the end of
+// its row. Last, each essay's argument in ten sentences, behind a row of its own.
 //
-// The second part is the glossary. A term's row gives the definition the page shows over the
-// text, and opens to the longer account, the source, any meaning that holds at one place only,
-// and every sentence where the term is marked, so each use can be read in its place.
+// The glossary is a page of its own (glossary/GlossaryPage.tsx).
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { Edition, EditionId, GlossaryEntry } from "../api";
+import { useEffect, useState, type ReactNode } from "react";
+import type { EditionId, PrimerDoc } from "../api";
 import { useCorpus, usePrimer } from "../corpus";
-import { useGlossary } from "../glossary/gloss";
-import { OutGlyph } from "../read/glyphs";
-import { href, navigate, type Route } from "../router";
-import { placeLabels } from "../sources/where";
-import { PRIMER_FOR, TERM_GROUPS, host } from "../words";
+import { href, type Route } from "../router";
+import { Where, SIDES } from "../sources/Places";
+import { PRIMER_FOR } from "../words";
 import "./background.css";
 
-const SIDES: EditionId[] = ["amodei", "openai"];
-
-/** Sentences as links to their places, grouped by essay: "Amodei ¶3, ¶5. OpenAI ¶2." */
-function Where({ ids }: { ids: readonly string[] }) {
-  const corpus = useCorpus();
-  const side = (edition: Edition) => {
-    const labels = placeLabels(edition);
-    const mine = ids.filter((id) => edition.marks.has(id));
-    // One link a paragraph: the first sentence of each place.
-    const first = new Map<string, string>();
-    for (const id of mine) if (!first.has(labels.get(id) ?? id)) first.set(labels.get(id) ?? id, id);
-    return [...first];
-  };
-  return (
-    <>
-      {SIDES.map((id) => {
-        const edition = corpus.editions[id];
-        const places = side(edition);
-        if (!places.length) return null;
-        return (
-          <span key={id} className="bg__where">
-            <span className="bg__essay">{corpus.short(id)}</span>
-            {places.map(([label, sid]) => (
-              <a key={sid} href={href({ view: "read", edition: id, sentence: sid, pane: "notes" })} title={edition.text(sid)}>
-                {label}
-              </a>
-            ))}
-          </span>
-        );
-      })}
-    </>
-  );
+/** A piece's first sentence, and the rest of it. */
+function lead(text: string): [string, string] {
+  const cut = text.match(/^(.+?[.?!])\s+(?=[A-Z‘“])/);
+  return cut ? [cut[1], text.slice(cut[0].length)] : [text, ""];
 }
 
-function Term({ id, entry, open, onToggle }: { id: string; entry: GlossaryEntry; open: boolean; onToggle(): void }) {
-  const corpus = useCorpus();
-  const row = useRef<HTMLLIElement>(null);
-  useEffect(() => {
-    if (open) row.current?.scrollIntoView({ block: "nearest" });
-  }, [open]);
-  const local = Object.entries(entry.local ?? {});
-  const edition = (sid: string) => SIDES.find((side) => corpus.editions[side].marks.has(sid))!;
+const Mark = ({ open }: { open: boolean }) => (
+  <svg className="bg__mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+    <path d={open ? "M2.5 6h7" : "M2.5 6h7M6 2.5v7"} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+  </svg>
+);
+
+function Row({ id, title, first, tag, essay, open, onToggle, children }: { id: string; title: string; first: string; tag?: string; /** The essay a row of ten sentences is of. */ essay?: EditionId; open: boolean; onToggle(): void; children: ReactNode }) {
   return (
-    <li ref={row} className="gl__row" data-open={open ? "" : undefined} id={`term-${id}`}>
-      <button type="button" className="gl__head" aria-expanded={open} onClick={onToggle}>
-        <span className="gl__label">{entry.label}</span>
-        <span className="gl__def">{entry.definition}</span>
+    <li className="bg__row" id={id} data-open={open ? "" : undefined}>
+      <button type="button" className="bg__head" aria-expanded={open} onClick={onToggle}>
+        <span className="bg__title">{title}</span>
+        <span className="bg__first" data-numbered={essay ? "" : undefined}>
+          {first}
+        </span>
+        {tag && (
+          <span className="bg__tag" data-essay={essay}>
+            {tag}
+          </span>
+        )}
+        <Mark open={open} />
       </button>
-      {open && (
-        <div className="gl__body">
-          {entry.more && <p>{entry.more}</p>}
-          {local.length > 0 && (
-            <ul className="gl__local">
-              {local.map(([where, text]) => {
-                const sid = where.split("/")[0];
-                const side = edition(sid);
-                const answer = where.includes("/a") ? Number(where.split("/a")[1]) : undefined;
-                return (
-                  <li key={where}>
-                    <a href={href({ view: "read", edition: side, sentence: sid, pane: "notes", ask: answer })} title={corpus.editions[side].text(sid)}>
-                      {corpus.short(side)} {placeLabels(corpus.editions[side]).get(sid)}
-                    </a>{" "}
-                    {text}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-          {(entry.places?.length ?? 0) > 0 && (
-            <p className="gl__places">
-              <span className="gl__lead">Used at</span> <Where ids={entry.places!} />
-            </p>
-          )}
-          {entry.source && (
-            <p className="gl__source">
-              <a className="out" href={entry.source.url} target="_blank" rel="noopener">
-                {entry.source.title || host(entry.source.url)}
-                <OutGlyph />
-              </a>
-              {entry.locator && <span>{entry.locator}</span>}
-            </p>
-          )}
-        </div>
-      )}
+      {open && <div className="bg__body">{children}</div>}
     </li>
   );
 }
@@ -109,126 +50,87 @@ function Term({ id, entry, open, onToggle }: { id: string; entry: GlossaryEntry;
 export function BackgroundPage({ route }: { route: Route }) {
   const corpus = useCorpus();
   const primer = usePrimer();
-  const glossary = useGlossary();
-  const wanted = route.view === "background" ? route.term : undefined;
-  const [query, setQuery] = useState("");
-  const [group, setGroup] = useState<string | null>(null);
-  const [open, setOpen] = useState<string | null>(wanted ?? null);
-  useEffect(() => setOpen(wanted ?? null), [wanted]);
+  const wanted = route.view === "background" && route.piece !== undefined ? `piece-${route.piece}` : null;
+  const [open, setOpen] = useState<ReadonlySet<string>>(new Set(wanted ? [wanted] : []));
+  useEffect(() => {
+    if (wanted) setOpen(new Set([wanted]));
+  }, [wanted]);
+  // A linked piece is brought into view once, when the page has its rows.
+  useEffect(() => {
+    if (wanted && primer) document.getElementById(wanted)?.scrollIntoView({ block: "center" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [!!primer]);
 
-  const entries = useMemo(
-    () => Object.entries(glossary ?? {}).sort(([, a], [, b]) => a.label.localeCompare(b.label, "en", { sensitivity: "base" })),
-    [glossary],
-  );
-  const shown = useMemo(() => {
-    const words = query.trim().toLowerCase();
-    const kinds = TERM_GROUPS.find((each) => each.id === group)?.kinds;
-    return entries.filter(
-      ([id, entry]) =>
-        id === open ||
-        ((!kinds || kinds.includes(entry.kind ?? "term")) && (!words || entry.label.toLowerCase().includes(words) || entry.forms.some((form) => form.toLowerCase().includes(words)) || entry.definition.toLowerCase().includes(words))),
+  if (!primer) return <p className="app-state">Loading</p>;
+  const toggle = (id: string) => () =>
+    setOpen((was) => {
+      const next = new Set(was);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+  const pieces = primer.pieces.map((piece, index) => ({ piece, id: `piece-${index}` }));
+  const everyone = pieces.filter(({ piece }) => piece.for === "newcomer");
+  const fields = primer.readers.filter((reader) => reader !== "newcomer");
+  const byField = fields.flatMap((reader) => pieces.filter(({ piece }) => piece.for === reader));
+  const essays = SIDES.filter((id) => primer.in_ten[id]?.length);
+
+  const piece = ({ piece, id }: { piece: PrimerDoc["pieces"][number]; id: string }, tag?: string) => {
+    const [first, rest] = lead(piece.text);
+    return (
+      <Row key={id} id={id} title={piece.title} first={first} tag={tag} open={open.has(id)} onToggle={toggle(id)}>
+        {rest && <p className="bg__text">{rest}</p>}
+        <p className="where-line">
+          <span className="where-line__lead">Matters at</span> <Where ids={piece.sentences.map((each) => each.id)} />
+        </p>
+      </Row>
     );
-  }, [entries, group, query, open]);
-
-  if (!primer || !glossary) return <p className="app-state">Loading</p>;
-  const everyone = primer.pieces.filter((piece) => piece.for === "newcomer");
-  const fields = primer.readers.filter((reader) => reader !== "newcomer" && primer.pieces.some((piece) => piece.for === reader));
-  const toggle = (id: string) => () => {
-    const next = open === id ? null : id;
-    setOpen(next);
-    navigate({ view: "background", term: next ?? undefined }, { replace: true });
   };
 
   return (
     <div className="page bg">
       <h1 className="page__title">Background</h1>
       <p className="page__lede">
-        The two essays were written for people who already follow AI policy. This page is what they assume you know: each argument in ten sentences, {everyone.length} short pieces to read first, and every term the site defines, with each sentence where it is used.
+        What the two essays assume you already know, in short pieces. Select a line to read the whole piece and to see where it matters in each essay. Every term the site defines is in the <a href={href({ view: "glossary" })}>glossary</a>.
       </p>
 
-      {SIDES.some((id) => primer.in_ten[id]) && (
+      <h2 className="bg__h">
+        Before you read <span className="count num">{everyone.length}</span>
+      </h2>
+      <ol className="bg__list">{everyone.map((each) => piece(each))}</ol>
+
+      {byField.length > 0 && (
         <>
-          <h2 className="page__h2">What each essay argues, in ten sentences</h2>
-          <div className="bg__args">
-            {SIDES.filter((id) => primer.in_ten[id]).map((id) => (
-              <section key={id}>
-                <h3 className="bg__reader">
-                  <a href={href({ view: "read", edition: id, pane: "notes" })}>{corpus.editions[id].info.title}</a>
-                </h3>
-                <ol className="bg__ten">
-                  {primer.in_ten[id]!.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ol>
-              </section>
-            ))}
-          </div>
-          <p className="bg__note">
-            These follow the <a href={href({ view: "map" })}>reasoning map</a>, which shows each claim and what it rests on. Where the two arguments meet is on the <a href={href({ view: "compare" })}>Compare</a> page.
-          </p>
+          <h2 className="bg__h">
+            If you know one of these fields <span className="count num">{byField.length}</span>
+          </h2>
+          <ol className="bg__list bg__list--tagged">{byField.map((each) => piece(each, PRIMER_FOR[each.piece.for as keyof typeof PRIMER_FOR]))}</ol>
         </>
       )}
 
-      <h2 className="page__h2">Before you read</h2>
-      <ol className="bg__pieces">
-        {everyone.map((piece) => (
-          <li key={piece.title} className="bg__piece">
-            <h3 className="bg__title">{piece.title}</h3>
-            <p className="bg__text">{piece.text}</p>
-            <p className="bg__foot">
-              <span className="gl__lead">Matters at</span> <Where ids={piece.sentences.map((each) => each.id)} />
-            </p>
-          </li>
-        ))}
-      </ol>
-
-      <h2 className="page__h2">If you know one of these fields</h2>
-      <p className="bg__note">Pieces written for people who work in one field and want what the others would tell them.</p>
-      {fields.map((reader) => (
-        <section key={reader} className="bg__field">
-          <h3 className="bg__reader">{PRIMER_FOR[reader as keyof typeof PRIMER_FOR]}</h3>
-          <ol className="bg__pieces">
-            {primer.pieces
-              .filter((piece) => piece.for === reader)
-              .map((piece) => (
-                <li key={piece.title} className="bg__piece">
-                  <h4 className="bg__title">{piece.title}</h4>
-                  <p className="bg__text">{piece.text}</p>
-                  <p className="bg__foot">
-                    <span className="gl__lead">Matters at</span> <Where ids={piece.sentences.map((each) => each.id)} />
+      {essays.length > 0 && (
+        <>
+          <h2 className="bg__h">Each argument in ten sentences</h2>
+          <ol className="bg__list bg__list--tagged">
+            {essays.map((id) => {
+              const lines = primer.in_ten[id]!;
+              return (
+                <Row key={id} id={`ten-${id}`} title={corpus.editions[id].info.title} first={lines[0]} tag={corpus.short(id)} essay={id} open={open.has(`ten-${id}`)} onToggle={toggle(`ten-${id}`)}>
+                  <ol className="bg__ten" start={2}>
+                    {lines.slice(1).map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ol>
+                  <p className="where-line bg__links">
+                    <a href={href({ view: "read", edition: id, pane: "notes" })}>Read the essay</a>
+                    <a href={href({ view: "map" })}>Each claim on the reasoning map</a>
+                    <a href={href({ view: "compare" })}>Where the two essays meet</a>
                   </p>
-                </li>
-              ))}
+                </Row>
+              );
+            })}
           </ol>
-        </section>
-      ))}
-
-      <h2 className="page__h2" id="glossary">
-        Glossary <span className="count num">{entries.length}</span>
-      </h2>
-      <p className="bg__note">A dotted line under a word in the essays or in the explanations marks one of these. Point at the word to read its definition where you are.</p>
-      <div className="qsp__tools">
-        <div className="seg" role="group" aria-label="Kind of entry">
-          <button type="button" className="seg__side" aria-pressed={!group} onClick={() => setGroup(null)}>
-            All
-          </button>
-          {TERM_GROUPS.map((each) => (
-            <button key={each.id} type="button" className="seg__side" aria-pressed={group === each.id} onClick={() => setGroup(group === each.id ? null : each.id)}>
-              {each.label} <span className="count">{entries.filter(([, entry]) => each.kinds.includes(entry.kind ?? "term")).length}</span>
-            </button>
-          ))}
-        </div>
-        <label className="qsp__filter">
-          <span>Filter</span>
-          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="A word or a name" />
-        </label>
-      </div>
-      {shown.length === 0 && <p className="qsp__empty">No term matches.</p>}
-      <ul className="gl">
-        {shown.map(([id, entry]) => (
-          <Term key={id} id={id} entry={entry} open={open === id} onToggle={toggle(id)} />
-        ))}
-      </ul>
+        </>
+      )}
     </div>
   );
 }

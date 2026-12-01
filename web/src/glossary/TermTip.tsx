@@ -112,7 +112,7 @@ export function TermTip() {
           </a>
         )}
         {places > 0 && (
-          <a href={href({ view: "background", term: at.id })}>
+          <a href={href({ view: "glossary", term: at.id })}>
             {places === 1 ? "Used at one sentence" : `Used at ${places} sentences`}
           </a>
         )}

@@ -220,7 +220,7 @@ export interface GlossaryEntry {
   locator?: string;
   /** Every sentence at which the term is marked, in reading order. */
   places?: string[];
-  /** Named in most paragraphs (an essay's own author or company): defined on the Background page, never marked in the text. */
+  /** Named in most paragraphs (an essay's own author or company): defined on the Glossary page, never marked in the text. */
   quiet?: boolean;
 }
 /** Every term the site defines, by id. */

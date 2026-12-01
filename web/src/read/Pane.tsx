@@ -300,7 +300,7 @@ function Context({ edition, statement, focus, ask, onSentence, onOther, onCite }
               <Glossed text={piece.text} />
             </p>
             <p className="snote__source">
-              <a href={href({ view: "background" })}>All the background</a>
+              <a href={href({ view: "background", piece: piece.index })}>All the background</a>
             </p>
           </Fold>
         ))}

@@ -159,10 +159,20 @@ with sync_playwright() as p:
     print("card back   ", page.evaluate(marks))
     page.set_viewport_size({"width": 1440, "height": 790})
     page.goto(URL + "/#/background")
+    page.wait_for_selector(".bg__row")
+    closed = page.evaluate("document.documentElement.scrollHeight")
+    page.click(".bg__head >> nth=3")
+    page.click("#ten-openai .bg__head")
+    print("background  ", page.evaluate("""({rows: document.querySelectorAll('.bg__row').length, open: [...document.querySelectorAll('.bg__row[data-open] .bg__title')].map(t => t.textContent),
+      places: document.querySelectorAll('.bg__row[data-open] .where-line a').length, ten: document.querySelectorAll('#ten-openai .bg__ten li').length + 1})"""), "page height closed", closed)
+    # The glossary is a page of its own under More. A link to a term on the old Background page opens it there.
+    page.goto(URL + "/#/background?t=alignment")
     page.wait_for_selector(".gl__row")
+    arrived = page.evaluate("({hash: location.hash, open: document.querySelector('.gl__row[data-open] .gl__label')?.textContent ?? null})")
     page.click(".gl__head >> nth=3")
-    print("background  ", page.evaluate("""({pieces: document.querySelectorAll('.bg__piece').length, terms: document.querySelectorAll('.gl__row').length,
-      open: document.querySelector('.gl__row[data-open] .gl__label')?.textContent, places: document.querySelectorAll('.gl__row[data-open] .gl__places a').length, hash: location.hash})"""))
+    print("glossary    ", arrived, page.evaluate("""({terms: document.querySelectorAll('.gl__row').length, open: document.querySelector('.gl__row[data-open] .gl__label')?.textContent,
+      places: document.querySelectorAll('.gl__row[data-open] .where-line a').length, filter: getComputedStyle(document.querySelector('.glp__filter input')).borderTopLeftRadius, hash: location.hash,
+      menu: document.querySelector('.topbar__more')?.textContent})"""))
     page.click(".topbar__more")
     page.click(".topbar-menu [role=menuitem]:has-text('About this site')")
     print("about       ", page.evaluate("document.querySelector('dialog.about[open] .sheet__title')?.textContent"))
@@ -205,6 +215,19 @@ with sync_playwright() as p:
         page.wait_for_timeout(300)
         places[end]["pointed"] = page.evaluate("document.querySelector('.map-word[data-hot]')?.textContent ?? null")
     print("map links   ", places)
+    covered = page.evaluate("""async () => {
+      const over = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+      const back = location.hash; const bad = []; let words = 0;
+      for (const id of [...document.querySelectorAll('.map-card')].map(c => c.dataset.claim)) {
+        location.hash = '#/map?c=' + id; await new Promise(r => setTimeout(r, 140));
+        const cards = [...document.querySelectorAll('.map-card')].map(c => c.getBoundingClientRect());
+        const boxes = [...document.querySelectorAll('.map-word')].map(w => w.getBoundingClientRect()); words += boxes.length;
+        if (boxes.some((w, i) => cards.some(c => over(w, c) > 2) || boxes.some((v, j) => j > i && over(w, v) > 2))) bad.push(id);
+      }
+      location.hash = back; await new Promise(r => setTimeout(r, 300));
+      return { words, claims_with_words_on_a_card_or_on_other_words: bad };
+    }""")
+    print("map words   ", covered)
     # The panel beside the map: three tabs with counts, and a row under Links picks its line out on the map.
     tabs = page.evaluate("[...document.querySelectorAll('.map-tabs__tab')].map(t => t.textContent)")
     page.locator(".map-tabs__tab", has_text="Links").click()

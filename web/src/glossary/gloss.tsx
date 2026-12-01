@@ -3,7 +3,7 @@
 // keyboard opens its definition (TermTip.tsx).
 //
 // The rule is the backend's (`term_marker` in src/frontier_reader/corpus.py), kept the same here,
-// because the Background page lists the sentences that rule marks. A form matches as whole words,
+// because the Glossary page lists the sentences that rule marks. A form matches as whole words,
 // with or without a closing "s", longest form first. A name (a person, body, law or document)
 // matches only as it is written, capitals included. A form that is an ordinary word elsewhere
 // (`careful`) is marked only in a place the glossary lists in `ok`. An entry marked `quiet` (the

@@ -1,0 +1,140 @@
+/* The Glossary page: the kinds of entry and a filter, then a term and its definition on one row,
+   opening to the rest. */
+
+.glp__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.glp__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+}
+
+.glp__filter input {
+  width: 15rem;
+  min-height: 2rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--rule-control);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.glp__filter input::placeholder {
+  color: var(--ink-3);
+}
+
+.glp__empty {
+  margin-top: var(--space-5);
+  color: var(--ink-2);
+}
+
+.gl {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.gl__row {
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 5rem;
+}
+
+.gl__head {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 0 var(--space-5);
+  align-items: baseline;
+  width: 100%;
+  padding: 0.6rem 0.5rem;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.gl__head:hover {
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+}
+
+.gl__label {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.gl__def {
+  color: var(--ink-2);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.gl__row[data-open] .gl__def {
+  color: var(--ink);
+}
+
+.gl__body {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 52rem;
+  margin: 0 0 0.9rem calc(17rem + var(--space-5) + 0.5rem);
+  line-height: 1.55;
+}
+
+.gl__body .where-line {
+  margin-top: 0;
+}
+
+.gl__local {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gl__local a {
+  margin-right: 0.3rem;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gl__source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.gl__source a {
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .glp__filter {
+    margin-left: 0;
+  }
+
+  .gl__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gl__body {
+    margin-left: 0.5rem;
+  }
+}
