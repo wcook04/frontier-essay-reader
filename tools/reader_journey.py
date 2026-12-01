@@ -167,6 +167,17 @@ with sync_playwright() as p:
     page.click(".topbar-menu [role=menuitem]:has-text('About this site')")
     print("about       ", page.evaluate("document.querySelector('dialog.about[open] .sheet__title')?.textContent"))
     page.keyboard.press("Escape")
+    # A link to a sentence, opened fresh, opens the essay on it in Auto select: the pane is on that
+    # sentence, the address drops it, and the pane follows once the essay is scrolled.
+    page.goto("about:blank")
+    page.goto(URL + "/#/read/amodei/fourteen-day-experiment.s01")
+    page.wait_for_selector(".essay .s")
+    page.wait_for_timeout(900)
+    linked = page.evaluate("({mode: document.querySelector('.mode-switch__side.is-on')?.textContent, on: document.querySelector('.s[data-follow]')?.dataset.s ?? null, hash: location.hash})")
+    page.mouse.move(600, 400)
+    page.mouse.wheel(0, 600)
+    page.wait_for_timeout(700)
+    print("link opens  ", {**linked, "after_scroll": page.evaluate("document.querySelector('.s[data-follow]')?.dataset.s ?? null")})
     # The guided tour, from the "?" key. Each step does its own thing once: a sentence is selected,
     # a question opened, a card pointed at, a point and a claim opened. It ends where it began.
     page.goto(URL + "/#/read/amodei/risk-assessments.s04")

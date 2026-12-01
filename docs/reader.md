@@ -23,7 +23,7 @@ The interface in [`web/`](../web/src/main.tsx) shows the two essays word for wor
 | Timeline page | Every dated event in order, a bar per month that jumps to it, a filter by kind, and for each event its sources and the sentences it bears on | `timeline` |
 | Sources page | All sources, split into the ones an author links and the ones found in research, with a strip showing which sentences each is used for. Sources that only a note cites come last, by site, each opening its notes | `sources` |
 
-**Auto select** follows the sentence on the reading line as the essay scrolls. Selecting a sentence switches to **Manual** and puts the sentence in the address, so a link opens on it. Escape returns to Auto select. The left and right arrow keys step one sentence, `1` to `4` choose a pane tab, and `e` switches essay and lands on the matching passage when there is one.
+**Auto select** follows the sentence on the reading line as the essay scrolls. Selecting a sentence switches to **Manual** and puts the sentence in the address. A link to a sentence, opened fresh or followed from another page, opens the essay at that sentence in Auto select: the pane is on the sentence, a question the link named is open, and the pane follows as soon as you scroll. A link that also names a claim opened in the graph opens in Manual. Escape returns to Auto select. The left and right arrow keys step one sentence, `1` to `4` choose a pane tab, and `e` switches essay and lands on the matching passage when there is one.
 
 ## Rules the page follows
 

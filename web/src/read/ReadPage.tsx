@@ -1,7 +1,11 @@
 // One essay beside its notes. Three things decide what the pane holds, in this order: a sentence
 // the reader selected (Manual), the sentence under the pointer (a preview), and the sentence on
-// the reading line as the essay scrolls (Auto select). The address holds only a selection, so a
-// link always opens on the sentence it names.
+// the reading line as the essay scrolls (Auto select). The address holds only a selection.
+//
+// A link to a sentence opens the essay at that sentence in Auto select: the pane is on the
+// sentence and the address then drops it, so the pane follows as soon as you scroll. Only a
+// selection made here, on this page, is Manual. A link that also names a claim opened in the
+// graph is left as it is, since that claim belongs to the sentence it was opened from.
 
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { prefetch, useCorpus } from "../corpus";
@@ -31,6 +35,12 @@ export function ReadPage({ route }: { route: ReadRoute }) {
   const [focus, setFocus] = useState<string | null>(null);
   const [spot, setSpot] = useState<string | null>(null);
   const [contents, setContents] = useState(false);
+  // The sentence a link opened on. While it is on the reading line the pane stays on it, though a
+  // neighbour may share that line, and a question the link named stays open. A pointer that was
+  // resting where the essay appeared previews nothing until it is moved.
+  const held = useRef<{ sentence: string; settled: number } | null>(null);
+  const pointer = useRef({ x: -1, y: -1, free: true });
+  const [arrived, setArrived] = useState<{ sentence: string; ask: number | null } | null>(null);
   const subject = pin ?? point ?? follow;
   const state: PaneState = pin ? "selected" : point ? "preview" : "following";
 
@@ -40,6 +50,17 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     return top + (window.innerHeight - top) * 0.3;
   };
 
+  /** Put a sentence on the reading line, at once. */
+  const placeOn = useCallback(
+    (sentence: string) => {
+      const el = span(sentence);
+      if (!el) return;
+      const top = Math.max(0, window.scrollY + el.getBoundingClientRect().top - readingLine() + 8);
+      if (Math.abs(top - window.scrollY) > 2) window.scrollTo({ top });
+    },
+    [span],
+  );
+
   // Arriving in an essay: at the selected sentence, else where this essay was last read, else its top.
   useLayoutEffect(() => {
     place.edition = route.edition;
@@ -48,9 +69,35 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     if (el) window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - readingLine() + 8) });
     else window.scrollTo({ top: 0 });
     setPoint(null);
-    setFollow(sentenceAt(column.current!, readingLine()));
+    if (pin && !route.claim) {
+      // For half a second the page is still settling (its typeface arrives, a scroll begun on the
+      // page before may still be running): the sentence is put back on the line if it is moved.
+      held.current = { sentence: pin, settled: performance.now() + 500 };
+      pointer.current = { x: -1, y: -1, free: false };
+      setArrived({ sentence: pin, ask: route.ask ?? null });
+      setFollow(pin);
+      navigate({ view: "read", edition: route.edition, pane: route.pane }, { replace: true });
+      const sentence = pin;
+      void document.fonts?.ready.then(() => held.current?.sentence === sentence && placeOn(sentence));
+    } else {
+      held.current = null;
+      setFollow(sentenceAt(column.current!, readingLine()));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route.edition]);
+  useEffect(() => {
+    const moved = (event: PointerEvent) => {
+      const was = pointer.current;
+      if (was.free) return;
+      if (was.x < 0) pointer.current = { x: event.clientX, y: event.clientY, free: false };
+      else if (Math.hypot(event.clientX - was.x, event.clientY - was.y) > 6) was.free = true;
+    };
+    window.addEventListener("pointermove", moved, { passive: true });
+    return () => window.removeEventListener("pointermove", moved);
+  }, []);
+  useEffect(() => {
+    if (arrived && subject && subject !== arrived.sentence) setArrived(null);
+  }, [arrived, subject]);
 
   // Auto select: the sentence on the reading line.
   useEffect(() => {
@@ -59,6 +106,14 @@ export function ReadPage({ route }: { route: ReadRoute }) {
       frame = 0;
       const root = column.current;
       if (!root) return;
+      if (held.current) {
+        if (performance.now() < held.current.settled) return placeOn(held.current.sentence);
+        // Still on the reading line, give or take a line: the pane stays on it.
+        const rects = span(held.current.sentence)?.getClientRects();
+        const line = readingLine();
+        if (rects?.length && rects[0].top <= line + 14 && rects[rects.length - 1].bottom >= line - 14) return;
+        held.current = null;
+      }
       const next = window.scrollY < 24 ? edition.order[0] : sentenceAt(root, readingLine());
       setFollow((was) => (was === next ? was : next));
     };
@@ -177,6 +232,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     [select, route.pane],
   );
   const onPoint = useCallback((sentence: string | null) => {
+    if (sentence && !pointer.current.free) return;
     window.clearTimeout(dwell.current);
     dwell.current = window.setTimeout(() => setPoint(sentence), sentence ? POINT_DWELL : 80);
   }, []);
@@ -258,7 +314,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
         view={route.pane}
         claim={route.claim ?? null}
         focus={focus}
-        ask={route.ask ?? null}
+        ask={route.ask ?? (arrived && subject === arrived.sentence ? arrived.ask : null)}
         onAuto={release}
         onManual={() => subject && select(subject)}
         onView={setView}
