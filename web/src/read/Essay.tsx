@@ -245,8 +245,8 @@ export const Essay = memo(function Essay({ edition, otherName, onPick, onPoint }
           </a>
         </p>
         <p className="essay__how">
-          This is the essay, word for word. The panel on the right explains the sentence you are reading and answers questions you might have about it. Click a sentence to keep the panel on it, and press ← or → to step through. A dotted line under a word means the site defines
-          it: point at the word. A tag in the margin marks a sentence {otherName} also addresses. New to AI policy? <a href={href({ view: "background" })}>Read the background first</a>. The explanations were written for this site with AI assistance.
+          The panel on the right explains each sentence as you read. Click a sentence to hold it there, or step with ← →. Hover a dotted word for its definition. <a href={href({ view: "background" })}>Background</a> covers what the essay assumes you know. The explanations are
+          this site’s, written with AI assistance.
         </p>
       </header>
       {edition.sections.map((section) => (

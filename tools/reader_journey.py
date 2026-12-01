@@ -113,6 +113,19 @@ with sync_playwright() as p:
     print("cited phrase", {"numbers": cited, "lit": lit, "tab": page.evaluate("document.querySelector('.tabs__tab[aria-selected=true]')?.textContent"),
                            "source": page.evaluate("document.querySelector('.sources .src[data-flash] .src__title')?.textContent"),
                            "tells": page.evaluate("document.querySelectorAll('.sources .snote__tells').length")})
+    # Pointing at a card in the graph changes the line under it. The drawing must not move when it does.
+    page.goto(URL + "/#/read/amodei/competition-mechanism.s08")
+    page.wait_for_selector(".lg .lg__group .claim")
+    page.wait_for_timeout(500)
+    tops = [page.evaluate("document.querySelector('.dock__canvas').getBoundingClientRect().top")]
+    said = set()
+    for index in range(page.locator(".lg .lg__group .claim").count()):
+        page.locator(".lg .lg__group .claim").nth(index).hover()
+        page.wait_for_timeout(200)
+        tops.append(page.evaluate("document.querySelector('.dock__canvas').getBoundingClientRect().top"))
+        said.add(page.evaluate("document.querySelector('.dock__explain p[data-on]')?.textContent.slice(0, 30)"))
+    page.mouse.move(5, 300)
+    print("graph steady", {"cards": len(tops) - 1, "captions": len(said), "moved": max(tops) - min(tops)})
     page.goto(URL + "/#/background")
     page.wait_for_selector(".gl__row")
     page.click(".gl__head >> nth=3")

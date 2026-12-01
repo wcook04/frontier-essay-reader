@@ -52,14 +52,15 @@
 
 /* How the page works, once, in the interface's own face. */
 .essay__how {
-  margin-top: var(--space-4);
-  padding: 0.6rem 0.85rem;
-  border-left: 2px solid var(--rule-strong);
-  background: color-mix(in oklab, var(--ink) 3.5%, transparent);
-  color: var(--ink-2);
+  margin-top: var(--space-3);
+  color: var(--ink-3);
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: var(--fs-sm);
   line-height: 1.5;
+}
+
+.essay__how a {
+  color: var(--ink-2);
 }
 
 .essay__section {
@@ -1282,6 +1283,7 @@
 
 /* Under the drawing: the claim in a sentence, or how the claim under the pointer is linked to it. */
 .dock__explain {
+  display: grid;
   flex: none;
   max-height: 6.2rem;
   margin: 0;
@@ -1293,6 +1295,16 @@
   font-size: var(--fs-ui);
   line-height: 1.45;
   text-wrap: pretty;
+}
+
+.dock__explain > p {
+  grid-area: 1 / 1;
+  margin: 0;
+  visibility: hidden;
+}
+
+.dock__explain > p[data-on] {
+  visibility: visible;
 }
 
 .dock__explain strong {

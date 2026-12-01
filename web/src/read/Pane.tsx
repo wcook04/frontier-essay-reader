@@ -389,8 +389,8 @@ function SourceLine({ source, detail, row, tag, flash, self }: LineProps) {
  * Where everything beside the sentence comes from. First the author's own links in the sentence.
  * Then what the research found, one fact a row with its source, marked by how it bears on the
  * sentence. Then any source behind an answer that no row already cites. In grey at the foot:
- * facts put aside as repeating a neighbour, what the sources leave open, and what was looked for
- * and not found.
+ * facts put aside as repeating a neighbour. The earlier rounds' lists of what was looked for and
+ * not found are no longer shown: later research found some of it, so a list of absences goes stale.
  */
 function Sources({ edition, statement, focus, cite }: { edition: Edition; statement: Statement; focus: string | null; cite: number | null }) {
   const corpus = useCorpus();
@@ -400,14 +400,12 @@ function Sources({ edition, statement, focus, cite }: { edition: Edition; statem
   const notes = inView.length ? inView : statement.notes;
   const aside = inView.length ? statement.notes.filter((each) => each.aside) : [];
   const [open, setOpen] = useState<string | null>(null);
-  const [more, setMore] = useState<"aside" | "open" | "searched" | null>(null);
+  const [more, setMore] = useState<"aside" | null>(null);
   useEffect(() => {
     setOpen(null);
     setMore(null);
   }, [statement.id]);
-  const unsettled = reading?.open ?? [];
-  const searched = reading?.searched ?? [];
-  const toggle = (id: "aside" | "open" | "searched") => () => setMore(more === id ? null : id);
+  const toggle = (id: "aside") => () => setMore(more === id ? null : id);
   const all = useSources();
   const rows = useMemo(() => new Map((all ?? []).map((row) => [row.id, row])), [all]);
   const name = corpus.short(edition.info.id);
@@ -483,7 +481,7 @@ function Sources({ edition, statement, focus, cite }: { edition: Edition; statem
           </ul>
         </section>
       )}
-      {aside.length + unsettled.length + searched.length > 0 && (
+      {aside.length > 0 && (
         <section className="asks sources__more">
           {aside.length > 0 && (
             <Fold quiet label={aside.length === 1 ? "One more fact from the research" : `${aside.length} more facts from the research`} open={more === "aside"} onToggle={toggle("aside")}>
@@ -492,24 +490,6 @@ function Sources({ edition, statement, focus, cite }: { edition: Edition; statem
                   <NoteRow key={each.id} note={each} open={open === each.id} onOpen={() => setOpen(open === each.id ? null : each.id)} />
                 ))}
               </div>
-            </Fold>
-          )}
-          {unsettled.length > 0 && (
-            <Fold quiet label="Left open by the sources" open={more === "open"} onToggle={toggle("open")}>
-              <ul className="unsettled__list">
-                {unsettled.map((each) => (
-                  <li key={each}>{each}</li>
-                ))}
-              </ul>
-            </Fold>
-          )}
-          {searched.length > 0 && (
-            <Fold quiet label="Looked for and not found" open={more === "searched"} onToggle={toggle("searched")}>
-              <ul className="unsettled__list">
-                {searched.map((each) => (
-                  <li key={each}>{each}</li>
-                ))}
-              </ul>
             </Fold>
           )}
         </section>
@@ -664,29 +644,37 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim }: { ed
           <div className="dock__canvas" style={{ height: `clamp(6.5rem, ${drawn + 24}px, 30vh)` }}>
             <LocalGraph nodes={local.nodes} edges={local.edges} subject={subject} moreHref={href({ view: "map", claim: subject })} onOpen={(id) => (id === subject ? undefined : onClaim(id))} onNote={setNote} onHeight={setDrawn} />
           </div>
-          <p className="dock__explain" aria-live="polite">
-            {pointed && link ? (
-              <>
-                <strong>{pointed.title}.</strong> {link.reads_as ?? link.why}{" "}
-                {link.basis === "stated" ? (
-                  <span className="dock__basis" title="The author makes this link in the essay">
-                    Stated in <Places edition={edition} sentences={link.stated_in.filter((id) => edition.marks.has(id))} onSentence={onSentence} />
-                  </span>
-                ) : link.basis === "reconstructed" ? (
-                  <span className="dock__basis" title="The author does not make this link in so many words. It is this site’s reading of the argument.">
-                    Our reading
-                  </span>
-                ) : null}
-              </>
-            ) : (
-              <>
-                <strong>{center.title}.</strong> {center.text}{" "}
-                <span className="dock__places">
-                  From <Places edition={edition} sentences={center.sentence_ids} onSentence={onSentence} />.
-                </span>
-              </>
-            )}
-          </p>
+          {/* Every line this caption can show is laid in the same cell, so its height is that of the
+              longest and the drawing above it never moves when the pointer crosses a card. */}
+          <div className="dock__explain" aria-live="polite">
+            <p data-on={pointed && link ? undefined : ""}>
+              <strong>{center.title}.</strong> {center.text}{" "}
+              <span className="dock__places">
+                From <Places edition={edition} sentences={center.sentence_ids} onSentence={onSentence} />.
+              </span>
+            </p>
+            {local.nodes
+              .filter((node) => node.id !== subject)
+              .map((node) => {
+                const edge = local.edges.find((each) => (each.from === subject && each.to === node.id) || (each.to === subject && each.from === node.id));
+                if (!edge) return null;
+                const on = pointed?.id === node.id;
+                return (
+                  <p key={node.id} data-on={on ? "" : undefined} aria-hidden={on ? undefined : true}>
+                    <strong>{node.title}.</strong> {edge.reads_as ?? edge.why}{" "}
+                    {edge.basis === "stated" ? (
+                      <span className="dock__basis" title="The author makes this link in the essay">
+                        Stated in <Places edition={edition} sentences={edge.stated_in.filter((id) => edition.marks.has(id))} onSentence={onSentence} />
+                      </span>
+                    ) : edge.basis === "reconstructed" ? (
+                      <span className="dock__basis" title="The author does not make this link in so many words. It is this site’s reading of the argument.">
+                        Our reading
+                      </span>
+                    ) : null}
+                  </p>
+                );
+              })}
+          </div>
         </>
       )}
     </section>

@@ -159,8 +159,59 @@
   background: color-mix(in oklab, var(--ink) 4%, transparent);
 }
 
-.pt[data-stance="disagree"] .pt__row {
-  border-left-color: var(--ink);
+/* A point's left edge is its topic's colour. */
+.pt .pt__row {
+  border-left-color: var(--tone, transparent);
+}
+
+.pt[data-dim] {
+  opacity: 0.32;
+}
+
+.pt__short strong {
+  font-weight: 650;
+}
+
+.pt__short[data-absent] strong {
+  font-weight: inherit;
+}
+
+/* The topics of the points, as a key that also picks one topic out. */
+.cmp__key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.15rem 0.2rem;
+  margin-top: var(--space-5);
+  font-family: var(--font-sans);
+}
+
+.cmp__topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.2rem 0.5rem;
+  border: 0;
+  border-radius: var(--radius-s, 6px);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.cmp__topic:hover {
+  color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+}
+
+.cmp__topic[aria-pressed="true"] {
+  color: var(--ink);
+  background: color-mix(in oklab, var(--tone) 16%, transparent);
+}
+
+.cmp__key + .pts {
+  margin-top: var(--space-3);
 }
 
 .pt[data-open] .pt__row {

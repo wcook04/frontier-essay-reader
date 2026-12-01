@@ -36,6 +36,11 @@ def apply(payload: dict, notes: dict, events: dict, research: dict, commentary: 
             lead[field] = row[field]
         if "other_essay" in row:
             research["sentences"][sid]["other_essay"] = row["other_essay"]
+        for field in ("open", "searched"):
+            if field in row:
+                research["sentences"][sid][field] = row[field]
+        if "notes_first" in row:
+            lead["notes_first"] = row["notes_first"]
 
     change = revision["notes"]
     withdrawn = set(change["dropped"])

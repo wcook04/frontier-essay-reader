@@ -327,6 +327,8 @@ export interface Comparison {
   title: string;
   /** Each author's position in one line, for a list. */
   short: Record<EditionId, string>;
+  /** The words of each one-line position that carry it, printed in bold. */
+  key?: Partial<Record<EditionId, string>>;
   /** Each author's position in a few sentences. */
   positions: Record<EditionId, string>;
   /** What separates the two positions, or what they share. */

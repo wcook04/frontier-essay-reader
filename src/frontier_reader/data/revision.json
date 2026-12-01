@@ -129,24 +129,38 @@
  ],
  "sentences": {
   "personal-motivation.s01": {
-   "commentary": "Amodei trained in biophysics, which uses physics and mathematical models to understand living systems, and later worked at Stanford’s medical school. He starts with the human purpose behind his move into AI. That matters when he later calls for slower development: the cost includes discoveries that patients might have to wait longer to benefit from.",
+   "commentary": "The illnesses were close to home. In the first part of this essay, Amodei wrote that his father died of a disease that was cured a few years after his death, and that he himself survived an early-stage cancer. Amodei trained in biophysics, which uses physics and mathematical models to understand living systems, and later worked at Stanford’s medical school. That history matters when he calls for slower development. For him the cost of delay includes treatments that arrive too late for someone.",
    "cites": [
     {
-     "start": 0,
-     "end": 28,
+     "start": 85,
+     "end": 208,
+     "quote": "his father died of a disease that was cured a few years after his death, and that he himself survived an early-stage cancer",
+     "source_id": "pace-frontier-part-1",
+     "locator": "Opening paragraph, before the heading Why Pace?"
+    },
+    {
+     "start": 210,
+     "end": 238,
      "quote": "Amodei trained in biophysics",
      "source_id": "r9p01-amodei-biography",
      "locator": "Biography, paragraph on his Princeton doctorate and Stanford School of Medicine postdoctoral work"
     },
     {
-     "start": 107,
-     "end": 148,
+     "start": 317,
+     "end": 358,
      "quote": "later worked at Stanford’s medical school",
      "source_id": "r9p01-amodei-biography",
      "locator": "Biography, paragraph on his Stanford School of Medicine postdoctoral work"
     }
    ],
    "questions": [
+    {
+     "q": "Which illnesses does he mean?",
+     "a": "His father’s and his own. In the first part of this essay he wrote that his father died of a disease that was cured a few years after his death. He also wrote that he survived an early-stage cancer that would not have been treatable fifty years earlier. Neither part of the essay names the disease or the cancer.",
+     "for": "",
+     "source_id": "pace-frontier-part-1",
+     "locator": "Opening paragraph, before the heading Why Pace?"
+    },
     {
      "q": "What is his scientific background?",
      "a": "His public biography records a doctorate in biophysics at Princeton and postdoctoral work at Stanford’s School of Medicine. Biophysicists use physical principles and mathematical models to investigate living systems, so computation was already close to the kind of research he describes.",
@@ -177,7 +191,13 @@
     "relation": "does_not_mention",
     "sentence_ids": [],
     "text": "OpenAI’s essay doesn’t discuss Amodei’s career or give a personal account of how its authors entered AI."
-   }
+   },
+   "open": [],
+   "searched": [],
+   "notes_first": [
+    "personal-motivation.s01#b1",
+    "personal-motivation.s01#b2"
+   ]
   },
   "personal-motivation.s02": {
    "commentary": "Researchers use AI to predict how molecules fit together and suggest candidates worth testing. That can narrow an enormous search for possible treatments. Laboratories and clinical trials then establish what happens in living bodies. Amodei’s larger bet is that improving the tool scientists use will accelerate work on many diseases at once, even though each treatment still has to make that journey.",
@@ -14898,6 +14918,40 @@
      "party": "author",
      "source_kind": "author_statement",
      "tells": "His move into AI followed biomedical research training, which explains why medical discovery frames his reasons for building the technology."
+    },
+    {
+     "id": "personal-motivation.s01#b1",
+     "heading": "Amodei names the illnesses in the first part of the essay",
+     "text": "In We Must Pace the Frontier, published in September 2026, Amodei wrote that his father died of a disease that was cured a few years after his death. He also wrote that he himself survived an early-stage cancer that would not have been treatable fifty years earlier. He names neither the disease nor the cancer there.",
+     "bears": "supports",
+     "lens": [],
+     "status": "stated",
+     "date": "2026-09",
+     "source_id": "pace-frontier-part-1",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier",
+     "source_title": "We Must Pace the Frontier",
+     "locator": "Opening paragraph, before the heading Why Pace?",
+     "publisher": "Dario Amodei",
+     "party": "author",
+     "source_kind": "author_essay",
+     "tells": "The diseases that affected his family and him are his father’s fatal illness and his own cancer, by his own account."
+    },
+    {
+     "id": "personal-motivation.s01#b2",
+     "heading": "A profile dates his father’s death to 2006",
+     "text": "Alex Kantrowitz’s July 2025 profile reports that Amodei’s father, Riccardo, died in 2006 after a long illness. It reports that within four years a new treatment took that illness from about 50% fatal to about 95% curable. Amodei told Kantrowitz that his father died for want of a cure that came a few years later.",
+     "bears": "supports",
+     "lens": [],
+     "status": "on_record",
+     "date": "2025-07-29",
+     "source_id": "bigtech-making-of-amodei",
+     "url": "https://www.bigtechnology.com/p/the-making-of-dario-amodei",
+     "source_title": "The Making Of Dario Amodei",
+     "locator": "Section A Curable Illness",
+     "publisher": "Big Technology",
+     "party": "press",
+     "source_kind": "independent_analysis",
+     "tells": "A cure that arrived a few years too late is the experience behind his sense that faster medical progress saves lives."
     }
    ],
    "personal-motivation.s02": [
@@ -18384,11 +18438,11 @@
     ]
    },
    "race-to-top": {
-    "title": "Spread safer practices through competition",
+    "title": "A company can encourage rivals to be safer",
     "text": "Amodei argues that a company can encourage rivals to adopt safer practices by publishing methods and attracting people who value safety. Recruitment, customer choices and public scrutiny can give other companies reasons to follow."
    },
    "leadership-tradeoff": {
-    "title": "Leading increases influence and speed",
+    "title": "Leading adds influence but speeds up AI",
     "text": "Amodei says a leading company can exert more pressure on rivals to improve safety, while also accelerating AI development. A company can still influence safety practices without being in the lead."
    },
    "speed-pressure": {
@@ -18396,7 +18450,7 @@
     "text": "Amodei says faster progress and growing AI capabilities make the trade-offs around safe development harder. He also worries that future models could build successive generations without human intervention or understanding."
    },
    "pace-frontier": {
-    "title": "Build AI with time for safety",
+    "title": "AI should be built with time for safety",
     "text": "Amodei wants AI development to continue, with enough time to build safely. He calls for slowing frontier progress through targeted waiting periods and blocks on training or deployment until the required safeguards are in place.",
     "sentence_ids": [
      "case-for-pacing.s04",
@@ -18407,7 +18461,7 @@
     ]
    },
    "common-rules": {
-    "title": "Law must bind every frontier developer",
+    "title": "Law should bind every frontier developer",
     "text": "Amodei wants his five safety requirements enforced by law on every frontier AI company. He argues that voluntary action alone cannot ensure that all companies follow them.",
     "sentence_ids": [
      "collective-action.s04",
@@ -18421,23 +18475,23 @@
     "text": "Amodei says the public can be put at risk by one company departing from safe practice even if its rivals operate safely. That possibility is his reason for requiring every frontier company to follow common rules."
    },
    "risk-assessment-policy": {
-    "title": "Assess internal work and report incidents",
+    "title": "Labs should assess risk and report incidents",
     "text": "Amodei wants risk assessments whenever a company starts training or internally deploying a new frontier model. He also calls for public disclosure of serious incidents, with sensitive assessment details shared with evaluators or regulators."
    },
    "independent-audit-policy": {
-    "title": "Require government or licensed testing",
+    "title": "Government or licensed bodies should test AI",
     "text": "Amodei wants mandatory tests by government agencies or organisations they license, alongside companies’ own risk assessments. Tests would cover biological and cyber threats and loss of control. Testers would also try to defeat protections against theft of model weights and confidential methods."
    },
    "evaluator-policy": {
-    "title": "Give outside evaluators internal access",
+    "title": "Outside evaluators should see internal work",
     "text": "Amodei wants frontier companies legally required to give embedded evaluators roughly employee-like access. Evaluators would check whether safeguards are adequate and work as described, and could be government staff or licensed private organisations."
    },
    "waiting-period-policy": {
-    "title": "Wait before using new AI to improve AI",
+    "title": "Labs should wait before AI improves AI",
     "text": "Amodei proposes waiting initially perhaps 60 to 90 days before using a significantly more capable frontier model to improve later frontier models. A qualified agency could lengthen the wait. He suggests narrow exceptions for safety work."
    },
    "safety-gate-policy": {
-    "title": "Block advances until safeguards catch up",
+    "title": "AI lacking safeguards should be blocked",
     "text": "Amodei wants capability thresholds tied to safety and security requirements. A qualified agency could block training or deployment when those requirements are unmet. He prefers this approach because it rewards safety improvements.",
     "sentence_ids": [
      "safety-thresholds.s02",
@@ -18451,15 +18505,15 @@
     "text": "Amodei remains open to limiting the computing resources used to improve AI capabilities. He prefers requiring stronger safeguards at capability thresholds because that gives developers a direct reason to make models safer."
    },
    "target-frontier": {
-    "title": "Apply these rules near the AI frontier",
+    "title": "Rules should cover firms near the frontier",
     "text": "Amodei would apply these requirements to companies at or relatively close to the most advanced AI capabilities. He presents that scope as his response to concerns about burdens on smaller firms."
    },
    "state-federal-floor": {
-    "title": "Let states usually require stronger safety",
+    "title": "States should usually be able to go further",
     "text": "Amodei wants federal AI legislation to set a minimum level of protection. States would remain free to demand stronger safeguards in most areas."
    },
    "liability-retained": {
-    "title": "Keep liability when safety rules are met",
+    "title": "Compliance should not remove civil liability",
     "text": "Amodei wants AI regulation to preserve existing civil liability for harm. A company’s compliance with AI legislation would not, by itself, protect it from being held liable."
    },
    "geopolitical-objection": {
@@ -18479,7 +18533,7 @@
     "text": "Amodei says Anthropic has begun risk assessments for frontier training and internal deployment. Its Responsible Scaling Officer must approve reports before substantially more powerful runs or deployments proceed. Independent audit before proceeding is a further aim."
    },
    "release-delay-example": {
-    "title": "Anthropic reports release and use delays",
+    "title": "Anthropic says it delayed models for testing",
     "text": "Amodei reports delaying frontier model releases while Anthropic improves the systems that detect misuse. He also reports limiting a model’s internal use while the company continues testing and strengthens monitoring and controls."
    },
    "embedded-access-example": {
@@ -18487,11 +18541,11 @@
     "text": "Amodei says Anthropic has begun giving embedded evaluators employee-like access. He plans to bring in evaluators with a wider range of expertise and deepen existing collaborations."
    },
    "fourteen-days-example": {
-    "title": "Anthropic will try a 14-day research wait",
+    "title": "Anthropic plans a 14-day research wait",
     "text": "Anthropic says it will withhold each new model that advances the frontier from work on future models’ capabilities for its first 14 days after training. Clearly safety-focused use could begin once the model is judged safe for internal use. Amodei calls this an experiment."
    },
    "six-week-delay-example": {
-    "title": "Anthropic reports a frontier training delay",
+    "title": "Anthropic says it delayed training six weeks",
     "text": "Amodei says Anthropic delayed its next pretraining run by at least six weeks, from November to January, to improve alignment and security. Smaller internal research continues. He says the delay will continue if progress on safety and security is insufficient."
    },
    "measurement-open": {
@@ -18499,7 +18553,7 @@
     "text": "Amodei says Anthropic may publish measures of model capability for use in pacing legislation. He welcomes OpenAI’s perplexity measure as a step towards measuring capabilities."
    },
    "ai-benefits": {
-    "title": "AI’s benefits are worth pursuing",
+    "title": "AI’s benefits are worth pursuing with care",
     "text": "Amodei expects AI to improve medicine, science and people’s lives. He wants to keep developing AI for those benefits, with the extraordinary care he believes achieving them requires.",
     "sentence_ids": [
      "personal-motivation.s03",
@@ -18513,7 +18567,7 @@
     "text": "Sam Altman, Greg Brockman and OpenAI want AI to expand people’s ability to act and choose. They make preserving individual freedom and humanity’s control over the future the purpose of AI development."
    },
    "oa-ai-benefits": {
-    "title": "Keep building AI to expand human ability",
+    "title": "Smarter AI should be built to empower people",
     "text": "OpenAI calls for smarter AI because it sees gains in science, business, medicine and national security. The authors say continued development should strengthen human agency and preserve control over the future.",
     "sentence_ids": [
      "oa-purpose.s02",
@@ -18523,11 +18577,11 @@
     ]
    },
    "oa-compete-coordinate": {
-    "title": "Compete under shared safety standards",
+    "title": "Labs should compete under shared standards",
     "text": "OpenAI wants commercial and national competition to continue alongside shared standards for superintelligence. The authors favour an industry in which many companies can succeed and propose two principles for the standards."
    },
    "oa-human-relative-limit": {
-    "title": "Limit how far AI gets ahead of people",
+    "title": "AI’s lead over people should be limited",
     "text": "OpenAI proposes a changing limit on how far superintelligence may exceed human ability. The permitted gap could change as confidence in safety, security and alignment grows and as people become more capable."
    },
    "oa-understanding-control": {
@@ -18535,7 +18589,7 @@
     "text": "OpenAI warns that AI far beyond human understanding could also be beyond human control. The authors say this could happen even if developers achieve perfect alignment."
    },
    "oa-safeguards-first": {
-    "title": "Require safeguards before stronger AI",
+    "title": "Safeguards should come before stronger AI",
     "text": "OpenAI wants developers to demonstrate adequate safeguards before crossing successive capability thresholds. The standards should allow different technical approaches and reduce misuse. The authors want consistent application while acknowledging that people will need to exercise judgement."
    },
    "oa-competitive-pressure": {
@@ -18543,15 +18597,15 @@
     "text": "OpenAI argues that shared safety standards let progress continue without disadvantaging developers who take greater care. The authors say they increasingly make safety decisions without knowing whether other labs follow comparable standards."
    },
    "oa-perplexity-plus": {
-    "title": "Use perplexity alongside other tests",
+    "title": "Perplexity and more tests can set thresholds",
     "text": "OpenAI favours perplexity, a measure of prediction performance, alongside other evaluations to help set shared capability thresholds. The authors say publishing their progress could help establish a common measure despite the competitive sensitivity of those figures."
    },
    "oa-monitorability": {
-    "title": "Make monitoring central to the first gate",
+    "title": "Monitorability should decide the first gate",
     "text": "OpenAI says more capable models have become harder to monitor. The authors want the criteria for crossing the first capability threshold to focus on whether models can be monitored."
    },
    "oa-september-pause": {
-    "title": "OpenAI reports a September training pause",
+    "title": "OpenAI says it paused training in September",
     "text": "OpenAI says it paused training and evaluation of its most capable models in September for safety and security work. The authors describe a competitive cost and give the pause as a reason to seek shared standards."
    },
    "bank-precedent": {
@@ -18559,19 +18613,19 @@
     "text": "Amodei suggests borrowing ideas from bank supervision when designing rules for embedded evaluators. He points to similar legally required functions in banking."
    },
    "blocking-authority": {
-    "title": "Let government stop unacceptably risky AI",
+    "title": "Regulators should stop unacceptably risky AI",
     "text": "Amodei wants government to be able to block commercial releases, frontier training and internal deployment when public risk is unacceptable. He also calls for a clear administrative process to prevent arbitrary or secret decisions."
    },
    "conditional-stop": {
-    "title": "Stop if safe AI no longer seems possible",
+    "title": "Anthropic would stop if AI could not be safe",
     "text": "Amodei’s case for continuing AI development depends on his belief that it can be done safely. He says Anthropic would stop if it came to believe otherwise."
    },
    "coordinate-with-controls": {
-    "title": "Coordinate with China and keep controls",
+    "title": "The US should pair China talks with controls",
     "text": "Amodei wants the United States to pursue AI safety cooperation with China while maintaining export controls. He expects a larger technological lead to strengthen the US position in negotiations about reducing risks."
    },
    "fault-based-responsibility": {
-    "title": "Assign liability according to fault",
+    "title": "Liability should follow failures of care",
     "text": "Amodei says AI companies should be responsible for harm they cause by failing to take reasonable care. He wants responsibility divided according to fault."
    },
    "internal-exposure": {
@@ -18596,7 +18650,7 @@
     ]
    },
    "prevention-and-redress": {
-    "title": "Use safety rules alongside liability",
+    "title": "Safety rules should work alongside liability",
     "text": "Amodei wants regulation to protect people before harm occurs, alongside existing product liability. He rejects both replacing liability with regulation and relying on liability alone."
    },
    "public-trust": {
@@ -18617,7 +18671,7 @@
     "text": "Amodei tentatively proposes narrow legal exceptions for alignment, security and safety testing. In Anthropic’s trial, clearly safety-focused work could begin once the model was judged safe for internal use. He thinks evaluators could help distinguish that work from research on capabilities."
    },
    "sensitive-review": {
-    "title": "Share sensitive evidence with reviewers",
+    "title": "Sensitive evidence should go to reviewers",
     "text": "Amodei would give independent evaluators or regulators key sensitive information from risk assessments. Security concerns could justify keeping some of those details out of public reports."
    },
    "small-residual-risk": {
@@ -18633,7 +18687,7 @@
     "text": "Amodei says Anthropic’s smaller internal research continues during the pretraining delay and can recover some of the lost time. He thinks later capability levels might justify pausing all internal research to avoid accumulating ways to get more capability from the same computing resources."
    },
    "spend-a-lead": {
-    "title": "Use part of a larger lead to build safely",
+    "title": "Part of the lead should buy time for safety",
     "text": "Amodei proposes using part of a wider AI lead to develop more slowly and carefully. He links this possibility to stronger export controls and better security."
    }
   },
@@ -18657,7 +18711,7 @@
     "from": "risk-shapeable",
     "relation": "supports",
     "to": "pace-frontier",
-    "label": "so consider how to",
+    "label": "including the choice that",
     "reads_as": "If development choices can reduce risk, choosing a pace that allows safety work is one option for developers to consider.",
     "why": "If development choices can reduce risk, choosing a pace that allows safety work is one option for developers to consider.",
     "basis": "reconstructed",
@@ -18667,7 +18721,7 @@
     "from": "leadership-tradeoff",
     "relation": "qualifies",
     "to": "race-to-top",
-    "label": "even as firms",
+    "label": "which shapes how far",
     "reads_as": "Amodei says leading strengthens a company’s influence on rivals’ safety practices while also speeding up the field, and that some influence remains possible without a lead.",
     "why": "Amodei says leading strengthens a company’s influence on rivals’ safety practices while also speeding up the field, and that some influence remains possible without a lead.",
     "basis": "stated",
@@ -18680,7 +18734,7 @@
     "from": "speed-pressure",
     "relation": "motivates",
     "to": "pace-frontier",
-    "label": "and so",
+    "label": "which is why",
     "reads_as": "Amodei gives faster progress and sharper safety trade-offs as reasons to slow frontier development enough to build carefully.",
     "why": "Amodei gives faster progress and sharper safety trade-offs as reasons to slow frontier development enough to build carefully.",
     "basis": "stated",
@@ -18707,7 +18761,7 @@
     "from": "common-rules",
     "relation": "supports",
     "to": "pace-frontier",
-    "label": "sets conditions for",
+    "label": "including the rule that",
     "reads_as": "Amodei wants law to make his pacing and safety requirements apply to every frontier company, including companies that would not adopt them voluntarily.",
     "why": "Amodei wants law to make his pacing and safety requirements apply to every frontier company, including companies that would not adopt them voluntarily.",
     "basis": "stated",
@@ -18721,7 +18775,7 @@
     "from": "risk-assessment-policy",
     "relation": "illustrates",
     "to": "common-rules",
-    "label": "under the principle that",
+    "label": "under the rule that",
     "reads_as": "Amodei includes risk assessments and incident reporting among the safety duties he wants enforced on every frontier company.",
     "why": "Amodei includes risk assessments and incident reporting among the safety duties he wants enforced on every frontier company.",
     "basis": "stated",
@@ -18735,7 +18789,7 @@
     "from": "independent-audit-policy",
     "relation": "illustrates",
     "to": "common-rules",
-    "label": "under the principle that",
+    "label": "as one way that",
     "reads_as": "Mandatory testing by government or licensed organisations is one of the duties Amodei proposes for all frontier developers.",
     "why": "Mandatory testing by government or licensed organisations is one of the duties Amodei proposes for all frontier developers.",
     "basis": "stated",
@@ -18749,7 +18803,7 @@
     "from": "evaluator-policy",
     "relation": "complements",
     "to": "independent-audit-policy",
-    "label": "and also",
+    "label": "and in addition",
     "reads_as": "Outside evaluators’ access to internal work could complement mandatory model tests by helping them check how safeguards operate in practice.",
     "why": "Outside evaluators’ access to internal work could complement mandatory model tests by helping them check how safeguards operate in practice.",
     "basis": "reconstructed",
@@ -18774,7 +18828,7 @@
     "from": "safety-gate-policy",
     "relation": "supports",
     "to": "pace-frontier",
-    "label": "as a way to",
+    "label": "which is one way",
     "reads_as": "Amodei favours blocking training or deployment until the required safeguards are in place as a way to pace frontier development.",
     "why": "Amodei favours blocking training or deployment until the required safeguards are in place as a way to pace frontier development.",
     "basis": "stated",
@@ -18789,7 +18843,7 @@
     "from": "waiting-period-policy",
     "relation": "complements",
     "to": "safety-gate-policy",
-    "label": "and also",
+    "label": "and separately",
     "reads_as": "The waiting period would delay specified research uses of a new model, while the safeguard rule would condition whether training or deployment may proceed.",
     "why": "The waiting period would delay specified research uses of a new model, while the safeguard rule would condition whether training or deployment may proceed.",
     "basis": "reconstructed",
@@ -18799,7 +18853,7 @@
     "from": "plain-cap-alternative",
     "relation": "supports",
     "to": "pace-frontier",
-    "label": "as a way to",
+    "label": "for how",
     "reads_as": "Amodei keeps limits on computing resources for AI research as another possible way to moderate capability growth, while preferring safety requirements.",
     "why": "Amodei keeps limits on computing resources for AI research as another possible way to moderate capability growth, while preferring safety requirements.",
     "basis": "stated",
@@ -18813,7 +18867,7 @@
     "from": "target-frontier",
     "relation": "qualifies",
     "to": "common-rules",
-    "label": "limits who is covered",
+    "label": "which limits how far",
     "reads_as": "Amodei would apply the proposed legal duties to companies at or near the AI capability frontier.",
     "why": "Amodei would apply the proposed legal duties to companies at or near the AI capability frontier.",
     "basis": "stated",
@@ -18825,7 +18879,7 @@
     "from": "state-federal-floor",
     "relation": "qualifies",
     "to": "common-rules",
-    "label": "allows stronger state rules",
+    "label": "even though",
     "reads_as": "Amodei wants federal safety law mainly to set minimum protection, with states free to require more in most areas.",
     "why": "Amodei wants federal safety law mainly to set minimum protection, with states free to require more in most areas.",
     "basis": "stated",
@@ -18838,7 +18892,7 @@
     "from": "liability-retained",
     "relation": "complements",
     "to": "common-rules",
-    "label": "adds civil accountability",
+    "label": "even where",
     "reads_as": "Amodei wants existing liability for harm to remain alongside AI safety regulation, including when a company has complied with that regulation.",
     "why": "Amodei wants existing liability for harm to remain alongside AI safety regulation, including when a company has complied with that regulation.",
     "basis": "stated",
@@ -18851,7 +18905,7 @@
     "from": "geopolitical-objection",
     "relation": "qualifies",
     "to": "pace-frontier",
-    "label": "even as developers",
+    "label": "but still",
     "reads_as": "Amodei accepts that domestic safety rules could help authoritarian rivals catch up and says democracies must balance that concern with building safely.",
     "why": "Amodei accepts that domestic safety rules could help authoritarian rivals catch up and says democracies must balance that concern with building safely.",
     "basis": "stated",
@@ -18865,7 +18919,7 @@
     "from": "export-buffer",
     "relation": "addresses",
     "to": "geopolitical-objection",
-    "label": "despite the concern that",
+    "label": "which eases fears that",
     "reads_as": "Amodei proposes stronger export controls and security to widen democracies’ lead and create room for domestic safety rules without losing that lead.",
     "why": "Amodei proposes stronger export controls and security to widen democracies’ lead and create room for domestic safety rules without losing that lead.",
     "basis": "stated",
@@ -18879,7 +18933,7 @@
     "from": "prototypes-provisional",
     "relation": "complements",
     "to": "common-rules",
-    "label": "could help shape",
+    "label": "which could inform how",
     "reads_as": "Amodei hopes lessons from company trials will help lawmakers design the safety duties he wants applied to every frontier company.",
     "why": "Amodei hopes lessons from company trials will help lawmakers design the safety duties he wants applied to every frontier company.",
     "basis": "stated",
@@ -18892,7 +18946,7 @@
     "from": "internal-assessment-example",
     "relation": "illustrates",
     "to": "risk-assessment-policy",
-    "label": "illustrating part of:",
+    "label": "which already shows how",
     "reads_as": "Amodei presents Anthropic’s reported internal assessments and approval gate as early company steps towards his proposed assessment requirements.",
     "why": "Amodei presents Anthropic’s reported internal assessments and approval gate as early company steps towards his proposed assessment requirements.",
     "basis": "stated",
@@ -18906,7 +18960,7 @@
     "from": "embedded-access-example",
     "relation": "illustrates",
     "to": "evaluator-policy",
-    "label": "illustrating the proposal:",
+    "label": "which illustrates how",
     "reads_as": "Amodei presents Anthropic’s reported evaluator access as an early example of the access he wants all frontier companies legally required to give.",
     "why": "Amodei presents Anthropic’s reported evaluator access as an early example of the access he wants all frontier companies legally required to give.",
     "basis": "stated",
@@ -18919,7 +18973,7 @@
     "from": "fourteen-days-example",
     "relation": "illustrates",
     "to": "waiting-period-policy",
-    "label": "as a shorter trial:",
+    "label": "which tries out how",
     "reads_as": "Amodei presents Anthropic’s announced 14-day experiment as a shorter first step towards his proposed legal wait of initially perhaps 60 to 90 days.",
     "why": "Amodei presents Anthropic’s announced 14-day experiment as a shorter first step towards his proposed legal wait of initially perhaps 60 to 90 days.",
     "basis": "stated",
@@ -18934,7 +18988,7 @@
     "from": "six-week-delay-example",
     "relation": "illustrates",
     "to": "safety-gate-policy",
-    "label": "illustrating the proposal:",
+    "label": "on the principle that",
     "reads_as": "Amodei presents postponing Anthropic’s next pretraining run as an example of holding back development until safety and security requirements are met.",
     "why": "Amodei presents postponing Anthropic’s next pretraining run as an example of holding back development until safety and security requirements are met.",
     "basis": "stated",
@@ -18946,7 +19000,7 @@
     "from": "measurement-open",
     "relation": "complements",
     "to": "safety-gate-policy",
-    "label": "by showing when to",
+    "label": "including when",
     "reads_as": "Amodei suggests capability measures as inputs for deciding when his proposed safety and security requirements would apply.",
     "why": "Amodei suggests capability measures as inputs for deciding when his proposed safety and security requirements would apply.",
     "basis": "stated",
@@ -18958,7 +19012,7 @@
     "from": "oa-understanding-control",
     "relation": "supports",
     "to": "oa-human-relative-limit",
-    "label": "and so",
+    "label": "which is why",
     "reads_as": "Because even perfectly aligned AI might exceed human control, OpenAI proposes limiting how far AI gets ahead of people.",
     "why": "Because even perfectly aligned AI might exceed human control, OpenAI proposes limiting how far AI gets ahead of people.",
     "basis": "stated",
@@ -18985,7 +19039,7 @@
     "from": "oa-perplexity-plus",
     "relation": "complements",
     "to": "oa-safeguards-first",
-    "label": "to decide when to",
+    "label": "at which",
     "reads_as": "OpenAI proposes perplexity with other tests to locate capability thresholds, with sufficient safeguards required before moving beyond them.",
     "why": "OpenAI proposes perplexity with other tests to locate capability thresholds, with sufficient safeguards required before moving beyond them.",
     "basis": "stated",
@@ -18998,7 +19052,7 @@
     "from": "oa-monitorability",
     "relation": "qualifies",
     "to": "oa-safeguards-first",
-    "label": "sets the first priority",
+    "label": "which specifies how",
     "reads_as": "OpenAI would focus the conditions for moving beyond the first capability threshold on how well models can be monitored.",
     "why": "OpenAI would focus the conditions for moving beyond the first capability threshold on how well models can be monitored.",
     "basis": "stated",
@@ -19011,7 +19065,7 @@
     "from": "oa-september-pause",
     "relation": "illustrates",
     "to": "oa-competitive-pressure",
-    "label": "illustrating that",
+    "label": "which shows how",
     "reads_as": "OpenAI offers its reported September pause as an example of the competitive cost of taking safety precautions.",
     "why": "OpenAI offers its reported September pause as an example of the competitive cost of taking safety precautions.",
     "basis": "stated",
@@ -19025,7 +19079,7 @@
     "from": "oa-safeguards-first",
     "relation": "complements",
     "to": "oa-human-relative-limit",
-    "label": "and also",
+    "label": "and alongside that",
     "reads_as": "OpenAI proposes both limits on AI’s advantage over people and checks that safeguards are sufficient before capability thresholds are crossed.",
     "why": "OpenAI proposes both limits on AI’s advantage over people and checks that safeguards are sufficient before capability thresholds are crossed.",
     "basis": "stated",
@@ -19040,7 +19094,7 @@
     "from": "oa-human-control",
     "relation": "motivates",
     "to": "oa-ai-benefits",
-    "label": "and so",
+    "label": "so",
     "reads_as": "OpenAI gives empowering people and preserving their control as reasons to keep developing smarter AI.",
     "why": "OpenAI gives empowering people and preserving their control as reasons to keep developing smarter AI.",
     "basis": "stated",
@@ -19053,7 +19107,7 @@
     "from": "small-residual-risk",
     "relation": "motivates",
     "to": "pace-frontier",
-    "label": "and so",
+    "label": "which helps explain why",
     "reads_as": "Amodei’s belief that the right choices can make AI risks very small helps explain why he wants careful development to continue.",
     "why": "Amodei’s belief that the right choices can make AI risks very small helps explain why he wants careful development to continue.",
     "basis": "stated",
@@ -19067,7 +19121,7 @@
     "from": "conditional-stop",
     "relation": "qualifies",
     "to": "pace-frontier",
-    "label": "limits the call to",
+    "label": "which qualifies why",
     "reads_as": "Amodei’s support for continuing development depends on believing that safe AI is possible, and he says Anthropic would stop if that belief changed.",
     "why": "Amodei’s support for continuing development depends on believing that safe AI is possible, and he says Anthropic would stop if that belief changed.",
     "basis": "stated",
@@ -19079,7 +19133,7 @@
     "from": "oa-conditional-stop",
     "relation": "qualifies",
     "to": "oa-ai-benefits",
-    "label": "limits the call to",
+    "label": "which caps how far",
     "reads_as": "OpenAI’s call to keep building smarter AI is conditional on preserving human control, even if that means forgoing superintelligence.",
     "why": "OpenAI’s call to keep building smarter AI is conditional on preserving human control, even if that means forgoing superintelligence.",
     "basis": "stated",
@@ -19092,7 +19146,7 @@
     "from": "oa-human-control",
     "relation": "motivates",
     "to": "oa-conditional-stop",
-    "label": "and so",
+    "label": "which is why",
     "reads_as": "Because people must retain control of their future, OpenAI says it would forgo superintelligence that surrendered that control.",
     "why": "Because people must retain control of their future, OpenAI says it would forgo superintelligence that surrendered that control.",
     "basis": "stated",
@@ -19119,7 +19173,7 @@
     "from": "common-rules",
     "relation": "complements",
     "to": "oa-compete-coordinate",
-    "label": "could work alongside",
+    "label": "and likewise",
     "reads_as": "Amodei’s enforceable legal requirements and OpenAI’s shared standards could work together, although the November essays give different levels of detail about enforcement.",
     "why": "Amodei’s enforceable legal requirements and OpenAI’s shared standards could work together, although the November essays give different levels of detail about enforcement.",
     "basis": "reconstructed",
@@ -19129,7 +19183,7 @@
     "from": "internal-exposure",
     "relation": "motivates",
     "to": "risk-assessment-policy",
-    "label": "and so",
+    "label": "so",
     "reads_as": "Because models can cause harm or be stolen before release, Amodei wants risk assessments to cover frontier training and internal deployment.",
     "why": "Because models can cause harm or be stolen before release, Amodei wants risk assessments to cover frontier training and internal deployment.",
     "basis": "stated",
@@ -19142,7 +19196,7 @@
     "from": "sensitive-review",
     "relation": "qualifies",
     "to": "risk-assessment-policy",
-    "label": "limits assessment disclosure",
+    "label": "which limits how publicly",
     "reads_as": "Amodei would share key sensitive assessment details with evaluators or regulators while allowing some assessment material to remain outside public reports for security reasons.",
     "why": "Amodei would share key sensitive assessment details with evaluators or regulators while allowing some assessment material to remain outside public reports for security reasons.",
     "basis": "stated",
@@ -19154,7 +19208,7 @@
     "from": "independent-audit-policy",
     "relation": "complements",
     "to": "blocking-authority",
-    "label": "can inform stop decisions",
+    "label": "which helps decide when",
     "reads_as": "Government or licensed testing could supply evidence for deciding whether to block frontier work that presents unacceptable public risk.",
     "why": "Government or licensed testing could supply evidence for deciding whether to block frontier work that presents unacceptable public risk.",
     "basis": "reconstructed",
@@ -19164,7 +19218,7 @@
     "from": "blocking-authority",
     "relation": "illustrates",
     "to": "common-rules",
-    "label": "under the principle that",
+    "label": "as part of how",
     "reads_as": "Government power to block unacceptably risky work is one part of the legislation Amodei wants to bind every frontier company.",
     "why": "Government power to block unacceptably risky work is one part of the legislation Amodei wants to bind every frontier company.",
     "basis": "stated",
@@ -19178,7 +19232,7 @@
     "from": "safety-gate-policy",
     "relation": "complements",
     "to": "blocking-authority",
-    "label": "adds a further trigger",
+    "label": "alongside the rule that",
     "reads_as": "Amodei would extend government stop powers to models that reach capability thresholds without required safeguards, alongside intervention for unacceptable public risk.",
     "why": "Amodei would extend government stop powers to models that reach capability thresholds without required safeguards, alongside intervention for unacceptable public risk.",
     "basis": "stated",
@@ -19192,7 +19246,7 @@
     "from": "bank-precedent",
     "relation": "illustrates",
     "to": "evaluator-policy",
-    "label": "offers a model for",
+    "label": "including how",
     "reads_as": "Amodei points to legally required bank supervision as a source of ideas for designing embedded AI evaluation.",
     "why": "Amodei points to legally required bank supervision as a source of ideas for designing embedded AI evaluation.",
     "basis": "stated",
@@ -19204,7 +19258,7 @@
     "from": "waiting-period-policy",
     "relation": "supports",
     "to": "review-time",
-    "label": "and so",
+    "label": "so",
     "reads_as": "Amodei expects the waiting period to give people time to test and secure a model before it begins the covered research on future models’ capabilities.",
     "why": "Amodei expects the waiting period to give people time to test and secure a model before it begins the covered research on future models’ capabilities.",
     "basis": "stated",
@@ -19217,7 +19271,7 @@
     "from": "fourteen-days-example",
     "relation": "supports",
     "to": "review-time",
-    "label": "and so",
+    "label": "which means",
     "reads_as": "Amodei expects even the 14-day trial to give people time to study a new model before it begins the covered capabilities research.",
     "why": "Amodei expects even the 14-day trial to give people time to study a new model before it begins the covered capabilities research.",
     "basis": "stated",
@@ -19231,7 +19285,7 @@
     "from": "safety-work-exception",
     "relation": "qualifies",
     "to": "waiting-period-policy",
-    "label": "limits the scope of",
+    "label": "which limits how strictly",
     "reads_as": "Amodei tentatively proposes narrow exceptions for alignment, security and safety testing during the legal waiting period.",
     "why": "Amodei tentatively proposes narrow exceptions for alignment, security and safety testing during the legal waiting period.",
     "basis": "stated",
@@ -19245,7 +19299,7 @@
     "from": "safety-work-exception",
     "relation": "qualifies",
     "to": "fourteen-days-example",
-    "label": "limits the scope of",
+    "label": "including where",
     "reads_as": "Anthropic would allow clearly safety-focused work during its 14-day trial once it judged the model safe for internal use.",
     "why": "Anthropic would allow clearly safety-focused work during its 14-day trial once it judged the model safe for internal use.",
     "basis": "stated",
@@ -19268,7 +19322,7 @@
     "from": "oa-society-chooses-limit",
     "relation": "qualifies",
     "to": "oa-human-relative-limit",
-    "label": "sets who decides",
+    "label": "which settles how far",
     "reads_as": "OpenAI gives society the decision about how far superintelligence should be allowed to exceed human intelligence.",
     "why": "OpenAI gives society the decision about how far superintelligence should be allowed to exceed human intelligence.",
     "basis": "stated",
@@ -19281,7 +19335,7 @@
     "from": "fault-based-responsibility",
     "relation": "qualifies",
     "to": "liability-retained",
-    "label": "specifies who is liable",
+    "label": "within the rule that",
     "reads_as": "Within the liability he wants to preserve, Amodei calls for responsibility for harm caused by a failure to take reasonable care, divided according to fault.",
     "why": "Within the liability he wants to preserve, Amodei calls for responsibility for harm caused by a failure to take reasonable care, divided according to fault.",
     "basis": "stated",
@@ -19294,7 +19348,7 @@
     "from": "prevention-and-redress",
     "relation": "complements",
     "to": "liability-retained",
-    "label": "and also",
+    "label": "and equally",
     "reads_as": "Amodei wants preventive safety regulation alongside existing liability and says reliance on liability alone is insufficient.",
     "why": "Amodei wants preventive safety regulation alongside existing liability and says reliance on liability alone is insufficient.",
     "basis": "stated",
@@ -19321,7 +19375,7 @@
     "from": "spend-a-lead",
     "relation": "supports",
     "to": "pace-frontier",
-    "label": "as a way to",
+    "label": "and in that way",
     "reads_as": "Amodei proposes using part of an enlarged lead to give democracies room to build more slowly and carefully while seeking to stay ahead.",
     "why": "Amodei proposes using part of an enlarged lead to give democracies room to build more slowly and carefully while seeking to stay ahead.",
     "basis": "stated",
@@ -19334,7 +19388,7 @@
     "from": "export-buffer",
     "relation": "supports",
     "to": "coordinate-with-controls",
-    "label": "and strengthen efforts to",
+    "label": "which is partly why",
     "reads_as": "Amodei expects a wider lead from export controls and security to strengthen US negotiating power in talks to reduce AI risks.",
     "why": "Amodei expects a wider lead from export controls and security to strengthen US negotiating power in talks to reduce AI risks.",
     "basis": "stated",
@@ -19347,7 +19401,7 @@
     "from": "coordinate-with-controls",
     "relation": "complements",
     "to": "pace-frontier",
-    "label": "while democracies",
+    "label": "and alongside that",
     "reads_as": "Amodei pairs domestic pacing with AI safety talks with China while maintaining export controls.",
     "why": "Amodei pairs domestic pacing with AI safety talks with China while maintaining export controls.",
     "basis": "stated",
@@ -19372,7 +19426,7 @@
     "from": "risk-shapeable",
     "relation": "motivates",
     "to": "race-to-top",
-    "label": "and so",
+    "label": "so it matters that",
     "reads_as": "Amodei’s belief that choices can reduce AI risk motivates a strategy of demonstrating safer practices for other companies to adopt.",
     "why": "Amodei’s belief that choices can reduce AI risk motivates a strategy of demonstrating safer practices for other companies to adopt.",
     "basis": "stated",
@@ -19388,7 +19442,7 @@
     "from": "pace-frontier",
     "relation": "supports",
     "to": "race-to-top",
-    "label": "to help",
+    "label": "which is one way",
     "reads_as": "Amodei includes careful pacing among the practices through which Anthropic hopes to encourage other companies to improve safety.",
     "why": "Amodei includes careful pacing among the practices through which Anthropic hopes to encourage other companies to improve safety.",
     "basis": "stated",
@@ -19401,7 +19455,7 @@
     "from": "risk-assessment-policy",
     "relation": "complements",
     "to": "independent-audit-policy",
-    "label": "and also",
+    "label": "while",
     "reads_as": "Amodei would add mandatory government or licensed outside tests to the risk assessments that companies produce themselves.",
     "why": "Amodei would add mandatory government or licensed outside tests to the risk assessments that companies produce themselves.",
     "basis": "stated",
@@ -19414,7 +19468,7 @@
     "from": "release-delay-example",
     "relation": "illustrates",
     "to": "independent-audit-policy",
-    "label": "illustrating part of:",
+    "label": "which previews how",
     "reads_as": "Amodei presents testing-related delays to Anthropic’s model use and releases as company steps towards his proposed testing and auditing rules.",
     "why": "Amodei presents testing-related delays to Anthropic’s model use and releases as company steps towards his proposed testing and auditing rules.",
     "basis": "stated",
@@ -19444,7 +19498,7 @@
     "from": "oa-safeguards-first",
     "relation": "illustrates",
     "to": "oa-compete-coordinate",
-    "label": "as one way to",
+    "label": "which is one way",
     "reads_as": "OpenAI offers requiring sufficient safeguards before each capability threshold as one principle for the shared standards it wants developers to agree.",
     "why": "OpenAI offers requiring sufficient safeguards before each capability threshold as one principle for the shared standards it wants developers to agree.",
     "basis": "stated",
@@ -19458,7 +19512,7 @@
     "from": "public-trust",
     "relation": "motivates",
     "to": "evaluator-policy",
-    "label": "and so",
+    "label": "so",
     "reads_as": "Because company safety claims are hard to trust without independent checks inside the company, Amodei wants outside evaluators to have roughly employee-like access.",
     "why": "Because company safety claims are hard to trust without independent checks inside the company, Amodei wants outside evaluators to have roughly employee-like access.",
     "basis": "stated",
@@ -19471,7 +19525,7 @@
     "from": "fourteen-days-example",
     "relation": "illustrates",
     "to": "prototypes-provisional",
-    "label": "with the hope that",
+    "label": "in the hope that",
     "reads_as": "Amodei presents the 14-day waiting period as one experiment within company efforts that he hopes will help refine future safety rules.",
     "why": "Amodei presents the 14-day waiting period as one experiment within company efforts that he hopes will help refine future safety rules.",
     "basis": "stated",
@@ -19509,6 +19563,10 @@
      "oa-limits.s03",
      "oa-safeguards.s01"
     ]
+   },
+   "key": {
+    "amodei": "safety requirements",
+    "openai": "limit how far AI can exceed people"
    }
   },
   "law-or-shared-standards": {
@@ -19535,6 +19593,10 @@
      "oa-competition.s05",
      "oa-safeguards.s03"
     ]
+   },
+   "key": {
+    "amodei": "by law",
+    "openai": "work together"
    }
   },
   "when-to-stop": {
@@ -19557,6 +19619,10 @@
      "oa-commitment.s01",
      "oa-commitment.s02"
     ]
+   },
+   "key": {
+    "amodei": "no longer believes AI can be built safely",
+    "openai": "surrender human control"
    }
   },
   "competition-with-leaders": {
@@ -19580,6 +19646,10 @@
      "oa-competition.s02",
      "oa-competition.s06"
     ]
+   },
+   "key": {
+    "amodei": "Use a lead",
+    "openai": "many companies can succeed"
    }
   },
   "competition-and-safety": {
@@ -19608,6 +19678,10 @@
      "oa-competition.s05",
      "oa-safeguards.s02"
     ]
+   },
+   "key": {
+    "amodei": "Recruitment and customer pressure",
+    "openai": "progress and choice"
    }
   },
   "company-pauses": {
@@ -19635,6 +19709,10 @@
      "oa-reported-pause.s02",
      "oa-reported-pause.s03"
     ]
+   },
+   "key": {
+    "amodei": "postponed its next pretraining run",
+    "openai": "paused training and evaluating"
    }
   },
   "perplexity-as-input": {
@@ -19658,6 +19736,10 @@
      "oa-measurement.s01",
      "oa-reported-pause.s04"
     ]
+   },
+   "key": {
+    "amodei": "a step towards measuring capability",
+    "openai": "help set shared capability thresholds"
    }
   },
   "national-and-shared": {
@@ -19684,6 +19766,9 @@
      "oa-competition.s04",
      "oa-competition.s05"
     ]
+   },
+   "key": {
+    "amodei": "export controls and security"
    }
   },
   "outside-checkers": {
@@ -19708,6 +19793,9 @@
      "oa-safeguards.s01",
      "oa-reported-pause.s01"
     ]
+   },
+   "key": {
+    "amodei": "access similar to an employee’s"
    }
   },
   "waiting-versus-capability": {
@@ -19736,11 +19824,14 @@
      "oa-limits.s01",
      "oa-safeguards.s01"
     ]
+   },
+   "key": {
+    "amodei": "60 to 90 days by law"
    }
   },
   "monitoring-control": {
    "title": "What should guide crossing the first capability threshold?",
-   "stance": "openai_only",
+   "stance": "differently",
    "short": {
     "amodei": "Assess monitoring risks and review changes to training methods.",
     "openai": "Focus the criteria for crossing the first threshold on monitorability."
@@ -19758,6 +19849,10 @@
     "openai": [
      "oa-measurement.s02"
     ]
+   },
+   "key": {
+    "amodei": "monitoring risks",
+    "openai": "monitorability"
    }
   },
   "benefit-and-control": {
@@ -19787,6 +19882,10 @@
      "oa-benefits.s02",
      "oa-benefits.s04"
     ]
+   },
+   "key": {
+    "amodei": "enough care and time",
+    "openai": "human agency and control"
    }
   },
   "cautious-companies": {
@@ -19813,6 +19912,10 @@
      "oa-reported-pause.s03",
      "oa-safeguards.s02"
     ]
+   },
+   "key": {
+    "amodei": "give up its lead",
+    "openai": "costing a competitive advantage"
    }
   },
   "conditioning-progress": {
@@ -19836,6 +19939,10 @@
      "oa-safeguards.s01",
      "oa-safeguards.s03"
     ]
+   },
+   "key": {
+    "amodei": "An agency should block",
+    "openai": "Developers should demonstrate"
    }
   },
   "compete-and-coordinate": {
@@ -19862,6 +19969,10 @@
      "oa-competition.s04",
      "oa-competition.s05"
     ]
+   },
+   "key": {
+    "amodei": "Maintain a lead",
+    "openai": "Compete nationally"
    }
   },
   "who-decides-the-limits": {
@@ -19887,7 +19998,11 @@
      "oa-competition.s05"
     ]
    },
-   "topic_id": "human-control"
+   "topic_id": "human-control",
+   "key": {
+    "amodei": "an agency",
+    "openai": "Society"
+   }
   },
   "what-companies-publish": {
    "title": "What should companies share with the public?",
@@ -19914,7 +20029,11 @@
      "oa-reported-pause.s04"
     ]
    },
-   "topic_id": "assessment"
+   "topic_id": "assessment",
+   "key": {
+    "amodei": "serious incidents",
+    "openai": "capability measurements"
+   }
   },
   "applying-safety-rules": {
    "title": "How should safety rules be applied?",
@@ -19936,7 +20055,11 @@
      "oa-safeguards.s03"
     ]
    },
-   "topic_id": "audit"
+   "topic_id": "audit",
+   "key": {
+    "amodei": "a clear process",
+    "openai": "apply standards consistently"
+   }
   }
  },
  "glossary": {
@@ -26295,6 +26418,14 @@
   ]
  },
  "sources": {
+  "bigtech-making-of-amodei": {
+   "url": "https://www.bigtechnology.com/p/the-making-of-dario-amodei",
+   "title": "The Making Of Dario Amodei",
+   "publisher": "Big Technology",
+   "date": "2025-07-29",
+   "kind": "independent_analysis",
+   "party": "press"
+  },
   "r10-02-fed-incentives": {
    "url": "https://www.federalreserveeducation.org/resources/lessons/lesson--incentives-are-all-around-us.pdf",
    "title": "Incentives Are All Around Us",

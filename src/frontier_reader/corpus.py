@@ -482,6 +482,8 @@ class Corpus:
                     == comparison["short"].keys(), f"{key}: missing comparison side")
             texts = [comparison["title"], comparison["crux"], *comparison["positions"].values(), *comparison["short"].values()]
             require(max(len(line) for line in comparison["short"].values()) <= 90, f"{key}: a one-line position is too long")
+            for edition, words in comparison.get("key", {}).items():
+                require(edition in self._editions and bool(words) and words in comparison["short"][edition], f"{key}: the words in bold are not in the position")
             for text in texts:
                 _nonempty_text(text, f"{key}: comparison text")
             require(len(comparison["title"]) <= 72 and not re.search(r"[.:]$", comparison["title"]) and "—" not in "".join(texts),
@@ -680,6 +682,12 @@ class Corpus:
             return
         require(self._revision["snapshots"] == {key: edition["snapshot"]["sha256"] for key, edition in self._editions.items()},
                 "the revision is for different essay snapshots")
+        # "Only one author proposes this" means the other's line says it is not mentioned, and the other way round.
+        for key, comparison in self._comparisons.items():
+            for edition, other in (("amodei", "openai"), ("openai", "amodei")):
+                absent = "doesn’t mention" in comparison["short"][other]
+                require((comparison["stance"] == f"{edition}_only") == absent,
+                        f"{key}: the stance and the one-line positions disagree about who proposes this")
         places = set(self._texts())
         for key, entry in self._revision["glossary"].items():
             require(bool(ID.fullmatch(key)), f"glossary {key}: invalid ID")

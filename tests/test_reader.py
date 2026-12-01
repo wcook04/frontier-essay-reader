@@ -92,7 +92,13 @@ class ReaderTests(unittest.TestCase):
         stances = [row["stance"] for row in rows.values()]
         # The research found no point on which the essays contradict each other in so many words.
         self.assertEqual(stances.count("disagree"), 0)
-        self.assertEqual({row["stance"] for row in rows.values()}, {"amodei_only", "openai_only", "differently", "agree"})
+        self.assertEqual({row["stance"] for row in rows.values()}, {"amodei_only", "differently", "agree"})
+        # "Only one author proposes this" holds exactly when the other author's line says the subject is not mentioned.
+        for row in rows.values():
+            for edition, other in (("amodei", "openai"), ("openai", "amodei")):
+                self.assertEqual(row["stance"] == f"{edition}_only", "doesn’t mention" in row["short"][other], row["id"])
+            for edition, words in row.get("key", {}).items():
+                self.assertIn(words, row["short"][edition])
         self.assertEqual(len({row["title"] for row in rows.values()}), len(rows))
         for row in rows.values():
             self.assertEqual(set(row["positions"]), {"amodei", "openai"})
@@ -109,7 +115,7 @@ class ReaderTests(unittest.TestCase):
         section = self.reader.section("openai", "two-principles")["sentences"]
         self.assertEqual(section["oa-limits.s02"]["comparison_stance"], "differently")
         self.assertEqual(section["oa-safeguards.s01"]["comparison_stance"], "differently")
-        self.assertEqual(section["oa-measurement.s02"]["comparison_stance"], "openai_only")
+        self.assertEqual(section["oa-measurement.s02"]["comparison_stance"], "differently")
         self.assertEqual(section["oa-safeguards.s02"]["comparison_stance"], "differently")
         self.assertEqual(self.reader.section("openai", "purpose-and-competition")["sentences"]["oa-purpose.s01"]["comparison_stance"], "agree")
         # A sentence in no point of the comparison carries no stance.

@@ -25,6 +25,8 @@ export function ComparePage({ route }: { route: Route }) {
   const synthesis = useSynthesis();
   const rows = useComparisons();
   const open = route.view === "compare" ? route.row : undefined;
+  // A topic chosen in the key: the points on other topics step back.
+  const [only, setOnly] = useState<string | null>(null);
 
   const groups = useMemo(
     () => STANCE_ORDER.map((stance) => ({ stance, rows: (rows ?? []).filter((r) => r.stance === stance) })).filter((group) => group.rows.length > 0),
@@ -61,7 +63,20 @@ export function ComparePage({ route }: { route: Route }) {
         sentences.
       </p>
 
-      <div className="pts">
+      {/* Each point carries its topic's colour on its left edge. The key names the colours and picks one topic out. */}
+      <div className="cmp__key" role="group" aria-label="Topics of the points">
+        {Object.keys(corpus.catalog.topics)
+          .filter((id) => rows.some((row) => row.topic_id === id))
+          .sort((a, b) => corpus.topic(a).order - corpus.topic(b).order)
+          .map((id) => (
+            <button key={id} type="button" className="cmp__topic" data-tone={id} aria-pressed={only === id} onClick={() => setOnly(only === id ? null : id)}>
+              <span className="topic__dot" />
+              {corpus.topic(id).label}
+            </button>
+          ))}
+      </div>
+
+      <div className="pts" data-only={only ?? undefined}>
         <div className="pts__head" aria-hidden="true">
           <span />
           <span>Amodei</span>
@@ -73,7 +88,7 @@ export function ComparePage({ route }: { route: Route }) {
               <StanceMark stance={stance} /> {STANCE[stance].heading} <span className="count">{list.length}</span>
             </h2>
             {list.map((comparison) => (
-              <Point key={comparison.id} comparison={comparison} open={comparison.id === open} onToggle={() => toggle(comparison.id)} />
+              <Point key={comparison.id} comparison={comparison} open={comparison.id === open} dim={only !== null && comparison.topic_id !== only} onToggle={() => toggle(comparison.id)} />
             ))}
           </section>
         ))}
@@ -135,17 +150,30 @@ export function ComparePage({ route }: { route: Route }) {
 }
 
 /** One point: a row that is always shown, and what opens under it. */
-function Point({ comparison, open, onToggle }: { comparison: Comparison; open: boolean; onToggle(): void }) {
+/** A one-line position with the words that carry it in bold, so a column can be read down at a glance. */
+function Short({ text, mark }: { text: string; mark?: string }) {
+  const at = mark ? text.indexOf(mark) : -1;
+  if (at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <strong>{mark}</strong>
+      {text.slice(at + mark!.length)}
+    </>
+  );
+}
+
+function Point({ comparison, open, dim, onToggle }: { comparison: Comparison; open: boolean; dim: boolean; onToggle(): void }) {
   const corpus = useCorpus();
   const tone = (sid: string) => corpus.editions[corpus.editionOf(sid) ?? "amodei"].marks.get(sid)?.topic_ids[0];
   return (
-    <article id={`cmp-${comparison.id}`} className="pt" data-stance={comparison.stance} data-open={open ? "" : undefined}>
+    <article id={`cmp-${comparison.id}`} className="pt" data-stance={comparison.stance} data-tone={comparison.topic_id} data-dim={dim ? "" : undefined} data-open={open ? "" : undefined}>
       <button type="button" className="pt__row" aria-expanded={open} onClick={onToggle}>
         <span className="pt__title">{comparison.title}</span>
         {SIDES.map((edition) => (
           <span key={edition} className="pt__short" data-absent={/doesn’t mention/.test(comparison.short[edition]) ? "" : undefined}>
             <span className="pt__who">{corpus.short(edition)}</span>
-            {comparison.short[edition]}
+            <Short text={comparison.short[edition]} mark={comparison.key?.[edition]} />
           </span>
         ))}
       </button>
