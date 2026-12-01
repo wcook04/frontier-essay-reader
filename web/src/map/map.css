@@ -654,3 +654,178 @@
   outline-offset: 2px;
   box-shadow: var(--card-shadow-lift), 0 0 14px var(--lit-glow);
 }
+
+/* ---- A claim in the panel ---------------------------------------------------------------
+   The title, its topic and one paragraph stay at the top. Under them one thing is shown at a
+   time, behind three tabs: the author's own sentences, the claim's links to other claims, and what
+   other people have published on it. Each tab's count says how much is behind it. */
+.map-panel--claim .map-panel__topics {
+  margin-top: var(--space-2);
+}
+
+.map-panel--claim .map-panel__text {
+  margin-top: var(--space-3);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.map-tabs {
+  position: sticky;
+  top: calc(var(--space-3) * -1);
+  z-index: 1;
+  display: flex;
+  gap: var(--space-1);
+  margin: var(--space-4) calc(var(--space-5) * -1) 0;
+  padding: 0 var(--space-5);
+  border-bottom: 1px solid var(--rule-strong);
+  background: var(--surface);
+}
+
+.map-tabs__tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  margin-bottom: -1px;
+  padding: 0.55rem 0.65rem 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--fs-ui);
+  white-space: nowrap;
+  box-shadow: inset 0 -2px 0 transparent;
+  cursor: pointer;
+}
+
+.map-tabs__tab:first-child {
+  margin-left: -0.65rem;
+}
+
+.map-tabs__tab:hover {
+  color: var(--ink);
+}
+
+.map-tabs__tab[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+
+.map-tabs__tab .count {
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
+
+.map-panel__body {
+  padding-top: var(--space-4);
+}
+
+/* A small heading over a group: a relation's name, or whose views follow. */
+.map-panel--claim .map-panel__h {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.map-panel__sub,
+.map-conns + .map-conns {
+  margin-top: var(--space-5);
+}
+
+/* The author's sentences, each with its paragraph in the margin. */
+.map-panel--claim .map-panel__quotes li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.map-panel__place {
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+
+/* One link: the claim at its other end, as on the map (its topic's colour down the left edge),
+   and the link in one sentence. Pointing at it picks the same link out on the map, and pointing
+   at the link on the map picks this row out. Selecting it selects that claim. */
+.map-conn {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem 0.6rem 0.8rem;
+  border: 1px solid var(--card-border, var(--rule));
+  border-left: 3px solid var(--tone, var(--ink-3));
+  border-radius: var(--radius-card);
+  background: var(--card, var(--surface));
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--t-hover) var(--ease-out),
+    background-color var(--t-hover) var(--ease-out);
+}
+
+.map-conn + .map-conn {
+  margin-top: 0.45rem;
+}
+
+.map-conn:hover,
+.map-conn:focus-visible,
+.map-conn[data-hot] {
+  border-color: var(--lit-line);
+  border-left-color: var(--tone, var(--lit-line));
+  background: color-mix(in oklab, var(--lit-line) 9%, var(--card, var(--surface)));
+}
+
+.map-conn__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.map-conn__says {
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.map-conn__basis {
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+}
+
+/* What one person has published: who, what they say, and where. */
+.map-panel--claim .map-voices {
+  gap: 0.45rem;
+}
+
+.map-panel--claim .map-voice {
+  padding: 0.55rem 0.75rem 0.6rem;
+  border: 1px solid var(--card-border, var(--rule));
+  border-radius: var(--radius-card);
+  background: var(--card, var(--surface));
+}
+
+.map-panel--claim .map-voice__says {
+  margin-top: 0.25rem;
+  font-size: var(--fs-ui);
+}
+
+.map-panel--claim .map-voice__from {
+  margin-top: 0.35rem;
+  font-size: var(--fs-xs);
+}
+
+.map-panel--claim .map-panel__aside {
+  margin-bottom: var(--space-4);
+}
+
+.map-panel--claim .map-panel__note {
+  margin-top: var(--space-5);
+  font-size: var(--fs-xs);
+}

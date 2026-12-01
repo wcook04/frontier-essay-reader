@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useCorpus, useGraph } from "../corpus";
 import { navigate, type Route } from "../router";
 import { RELATION } from "../words";
-import { Panel } from "./Inspector";
+import { Panel, type PanelTab } from "./Inspector";
 import { MapCanvas, type CameraApi, type MapFocus } from "./MapCanvas";
 import { buildModel, edgeKey } from "./model";
 import "./map.css";
@@ -33,6 +33,11 @@ export function MapPage({ route }: { route: Route }) {
   const [hoverRow, setHoverRow] = useState<string | null>(null);
   const [hoverTopic, setHoverTopic] = useState<string | null>(null);
   const [topicsOpen, setTopicsOpen] = useState(false);
+  // The panel's tab is kept from claim to claim: selecting another claim changes the claim, not the tab.
+  const [tab, setTab] = useState<PanelTab>("essay");
+  // The link under the pointer, on the map or in the panel's list: each shows it in the other.
+  const [hot, setHot] = useState<string | null>(null);
+  useEffect(() => setHot(null), [selected]);
 
   const open = !!(selected || pinned || meet);
 
@@ -183,7 +188,7 @@ export function MapPage({ route }: { route: Route }) {
         </div>
       </div>
       <div className="map-body">
-        <MapCanvas model={model} selected={selected} focus={focus} peers={meet} cover={cover} fitKey={fitKey} camera={camera} onSelect={select} onBackground={clearSelection} />
+        <MapCanvas model={model} selected={selected} focus={focus} peers={meet} cover={cover} fitKey={fitKey} camera={camera} hot={hot} onHot={setHot} onSelect={select} onBackground={clearSelection} />
         {open && (
           <Panel
             key={pinned ?? selected ?? "meet"}
@@ -191,6 +196,10 @@ export function MapPage({ route }: { route: Route }) {
             selected={selected}
             comparison={pinned}
             meet={meet}
+            tab={tab}
+            onTab={setTab}
+            hot={hot}
+            onHot={setHot}
             onSelect={select}
             onPin={pin}
             onHoverRow={setHoverRow}

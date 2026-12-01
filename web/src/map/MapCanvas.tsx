@@ -39,6 +39,9 @@ interface Props {
   /** Changes when the map should be framed again for the space the panel leaves. */
   fitKey: number;
   camera: RefObject<CameraApi | null>;
+  /** The link under the pointer, by its key, here or in the panel's list; and the way to say which. */
+  hot: string | null;
+  onHot(key: string | null): void;
   onSelect(id: string): void;
   onBackground(): void;
 }
@@ -94,7 +97,7 @@ function Card({ claim, peer, other, selected, lit, dimmed, hot, style, onClick, 
   );
 }
 
-export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera, onSelect, onBackground }: Props) {
+export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera, hot, onHot, onSelect, onBackground }: Props) {
   const corpus = useCorpus();
   const canvas = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
@@ -102,7 +105,6 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
   const [heights, setHeights] = useState<Map<number, Map<string, number>> | null>(null);
   const [scene, setScene] = useState<Scene | null>(null);
   const [hover, setHover] = useState<string | null>(null);
-  const [hot, setHot] = useState<string | null>(null);
   const view = useRef<View>({ x: 0, y: 0, k: 1 });
   const anim = useRef<number | null>(null);
   const coverRef = useRef(cover);
@@ -393,8 +395,9 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
     return drawLinks(selected, list, scene.boxes, wide, Math.round(size * 1.5));
   }, [selected, scene, model, unit]);
   const direct = links.length > 0 && !!focus?.cards.has(selected ?? "") && links.every((link) => focus.cards.has(link.other));
-  // The link under the pointer: its words, or the card at its other end.
-  const pointed = direct ? (links.find((link) => link.key === hot) ?? links.find((link) => link.other === hover)) : undefined;
+  // The link under the pointer: its words here, the card at its other end, or its row in the panel.
+  const pointed = direct ? links.find((link) => link.key === hot) : undefined;
+  const linkTo = (id: string) => (direct ? links.find((link) => link.other === id) : undefined);
 
   let svg: ReactNode = null;
   if (scene) {
@@ -471,7 +474,11 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
                 hot={pointed?.other === id}
                 style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
                 onClick={() => onSelect(id)}
-                onHover={(on) => setHover((h) => (on ? id : h === id ? null : h))}
+                onHover={(on) => {
+                  setHover((h) => (on ? id : h === id ? null : h));
+                  const link = linkTo(id);
+                  if (link) onHot(on ? link.key : null);
+                }}
               />
             );
           })}
@@ -497,8 +504,8 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
                 style={{ left: link.label.x - link.label.w / 2, top: link.label.y - link.label.h / 2, width: link.label.w, height: link.label.h }}
                 title={link.reads}
                 onClick={() => onSelect(link.other)}
-                onPointerEnter={() => setHot(link.key)}
-                onPointerLeave={() => setHot((was) => (was === link.key ? null : was))}
+                onPointerEnter={() => onHot(link.key)}
+                onPointerLeave={() => onHot(null)}
               >
                 {link.text}
                 {link.arrow && (

@@ -205,6 +205,17 @@ with sync_playwright() as p:
         page.wait_for_timeout(300)
         places[end]["pointed"] = page.evaluate("document.querySelector('.map-word[data-hot]')?.textContent ?? null")
     print("map links   ", places)
+    # The panel beside the map: three tabs with counts, and a row under Links picks its line out on the map.
+    tabs = page.evaluate("[...document.querySelectorAll('.map-tabs__tab')].map(t => t.textContent)")
+    page.locator(".map-tabs__tab", has_text="Links").click()
+    page.wait_for_timeout(250)
+    page.locator(".map-conn").first.hover()
+    page.wait_for_timeout(300)
+    print("map panel   ", {"tabs": tabs, "rows": page.evaluate("document.querySelectorAll('.map-conn').length"),
+                           "row": page.evaluate("document.querySelector('.map-conn[data-hot] .map-conn__title')?.textContent ?? null"),
+                           "card": page.evaluate("document.querySelector('.map-card[data-hot] .claim__title')?.textContent ?? null")})
+    page.locator(".map-tabs__tab").first.click()
+    page.mouse.move(5, 400)
     # A topic in the contents key: pointing at it opens its card, and each click goes to its next
     # sentence, through this essay and then the other.
     page.goto(URL + "/#/read/amodei")
