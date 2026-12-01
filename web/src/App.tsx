@@ -3,7 +3,8 @@ import { ReadPage } from "./read/ReadPage";
 import { useRoute } from "./router";
 import { SearchPalette } from "./SearchPalette";
 import { TopBar } from "./TopBar";
-import { KeysSheet } from "./KeysSheet";
+import { Tour } from "./Tour";
+import { tour, useTour } from "./tourState";
 import { AboutSheet } from "./AboutSheet";
 import { TermTip } from "./glossary/TermTip";
 
@@ -19,7 +20,7 @@ const editable = (target: EventTarget | null) => target instanceof HTMLElement &
 export function App() {
   const route = useRoute();
   const [search, setSearch] = useState(false);
-  const [keys, setKeys] = useState(false);
+  const touring = useTour().running;
   const [about, setAbout] = useState(false);
 
   useEffect(() => {
@@ -37,7 +38,7 @@ export function App() {
       if (event.key === "/") {
         event.preventDefault();
         setSearch(true);
-      } else if (event.key === "?") setKeys(true);
+      } else if (event.key === "?") tour.start();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -61,7 +62,7 @@ export function App() {
         </Suspense>
       </main>
       {search && <SearchPalette onClose={() => setSearch(false)} />}
-      {keys && <KeysSheet onClose={() => setKeys(false)} />}
+      {touring && <Tour />}
       {about && <AboutSheet onClose={() => setAbout(false)} />}
       <TermTip />
     </div>

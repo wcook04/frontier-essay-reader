@@ -122,10 +122,7 @@ export function Contents({ edition, subject, lit, spot, onSpot, onSentence, open
             </li>
           )}
         </ol>
-        <p className="contents__note">
-          Each tick is one sentence, in its topic’s colour.
-          {named && ` ${corpus.short(edition.info.id)}’s essay has no headings. The part names here were added for this site.`}
-        </p>
+        {named && <p className="contents__note">{corpus.short(edition.info.id)}’s essay has no headings. The part names here were added for this site.</p>}
 
         <h2 className="contents__h">Topics</h2>
         <div className="topics">
@@ -142,40 +139,6 @@ export function Contents({ edition, subject, lit, spot, onSpot, onSentence, open
             );
           })}
         </div>
-
-        <h2 className="contents__h">Keys</h2>
-        <dl className="contents__keys">
-          <div>
-            <dt>
-              <kbd className="kbd">←</kbd> <kbd className="kbd">→</kbd>
-            </dt>
-            <dd>One sentence back or on</dd>
-          </div>
-          <div>
-            <dt>
-              <kbd className="kbd">1</kbd>–<kbd className="kbd">4</kbd>
-            </dt>
-            <dd>Change the panel’s tab</dd>
-          </div>
-          <div>
-            <dt>
-              <kbd className="kbd">e</kbd>
-            </dt>
-            <dd>The other essay, at the matching passage</dd>
-          </div>
-          <div>
-            <dt>
-              <kbd className="kbd">Esc</kbd>
-            </dt>
-            <dd>Follow the scroll again</dd>
-          </div>
-          <div>
-            <dt>
-              <kbd className="kbd">?</kbd>
-            </dt>
-            <dd>All the keys</dd>
-          </div>
-        </dl>
       </div>
     </nav>
   );

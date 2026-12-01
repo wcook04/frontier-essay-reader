@@ -14,7 +14,6 @@ URL = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:5190"
 STATE = """() => ({
   hash: location.hash,
   mode: document.querySelector('.mode-switch__side.is-on')?.textContent,
-  at: document.querySelector('.stepper__at')?.textContent,
   tab: document.querySelector('.tabs__tab[aria-selected=true]')?.textContent,
   disabled: [...document.querySelectorAll('.tabs__tab:disabled')].map(t => t.textContent),
   pin: document.querySelector('.s[data-pin]')?.dataset.s ?? null,
@@ -164,9 +163,23 @@ with sync_playwright() as p:
     page.click(".gl__head >> nth=3")
     print("background  ", page.evaluate("""({pieces: document.querySelectorAll('.bg__piece').length, terms: document.querySelectorAll('.gl__row').length,
       open: document.querySelector('.gl__row[data-open] .gl__label')?.textContent, places: document.querySelectorAll('.gl__row[data-open] .gl__places a').length, hash: location.hash})"""))
-    page.click(".topbar__about")
+    page.click(".topbar__more")
+    page.click(".topbar-menu [role=menuitem]:has-text('About this site')")
     print("about       ", page.evaluate("document.querySelector('dialog.about[open] .sheet__title')?.textContent"))
     page.keyboard.press("Escape")
+    # The guided tour: four steps from the "?" key, two of them on other pages, ending where it began.
+    page.goto(URL + "/#/read/amodei/risk-assessments.s04")
+    page.wait_for_selector(".lg .lg__group .claim")
+    page.keyboard.press("?")
+    seen = []
+    for _ in range(4):
+        page.wait_for_selector(".tour")
+        page.wait_for_timeout(350)
+        seen.append(page.evaluate("document.querySelector('.tour__title').textContent + ' @ ' + location.hash.split('/')[1]"))
+        page.click(".tour__next")
+    page.wait_for_timeout(500)
+    print("tour        ", {"steps": seen, "back_at": page.evaluate("location.hash"), "open": page.evaluate("!!document.querySelector('.tour')"),
+                           "views": page.evaluate("[...document.querySelectorAll('.topbar__views > *')].map(e => e.textContent)")})
     # After the page settles nothing should keep changing.
     page.goto(URL + "/#/read/amodei/recursive-speed-limit.s07")
     page.wait_for_timeout(1500)

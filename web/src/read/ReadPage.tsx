@@ -261,7 +261,6 @@ export function ReadPage({ route }: { route: ReadRoute }) {
         ask={route.ask ?? null}
         onAuto={release}
         onManual={() => subject && select(subject)}
-        onStep={step}
         onView={setView}
         onSentence={(id, view) => select(id, view ?? route.pane)}
         onClaim={setClaim}

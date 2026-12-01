@@ -1,40 +1,144 @@
-// One line across the top: the two essays as a switch, the seven views, what the site is, search and the scheme.
+// One line across the top: the site's name, the two essays as a switch, the four views a reader
+// uses most, and a "More" menu that holds the other three views, search, what the site is and the
+// reading library. At the end: the "?" that starts the guided tour, the scheme, and whose site it is.
 
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { EditionId } from "./api";
 import { useCorpus } from "./corpus";
 import { href, type Route } from "./router";
 import { setScheme, useScheme } from "./theme";
 import { place, usePeer } from "./read/place";
 import { SiteMark } from "./SiteMark";
+import { tour, useTour } from "./tourState";
 
 /** Will Cook's home page and his reading library, as every one of his reader sites links them. */
 const HOME = "https://wcook04.github.io/";
 const LIBRARY = "https://wcook04.github.io/library/";
 
-const VIEWS: { view: Route["view"]; label: string; title: string }[] = [
+interface View {
+  view: Route["view"];
+  label: string;
+  title: string;
+}
+
+/** The views on the bar itself. */
+const VIEWS: View[] = [
   { view: "read", label: "Read", title: "Read an essay with its notes" },
   { view: "compare", label: "Compare", title: "Where the two essays disagree and agree, point by point" },
   { view: "map", label: "Reasoning map", title: "Each essay’s claims and how one claim supports another" },
-  { view: "questions", label: "Questions", title: "Questions about the essays, each answered beside its sentence" },
-  { view: "background", label: "Background", title: "What to know before you read, and every term the site defines" },
   { view: "timeline", label: "Timeline", title: "The dated events behind the two essays, each with its source" },
-  { view: "sources", label: "Sources", title: "Every source: the ones the authors link and the ones added for this site" },
 ];
+
+/** The views under "More", each with a line on what it holds. */
+const MORE: View[] = [
+  { view: "questions", label: "Questions", title: "Every question the notes answer, beside its sentence" },
+  { view: "background", label: "Background", title: "What to know before you read, and every term defined" },
+  { view: "sources", label: "Sources", title: "Every source the authors link and this site cites" },
+];
+
+const Chevron = () => (
+  <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">
+    <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+/**
+ * The menu at the end of the views. Closed, it reads "More", or the name of the view in hand when
+ * that view is one of its own. It is placed from its button's box and fixed to the window, so it
+ * opens whole even where the views scroll sideways on a phone.
+ */
+function More({ route, to, onSearch, onAbout }: { route: Route; to(view: Route["view"]): string; onSearch(): void; onAbout(): void }) {
+  const [open, setOpen] = useState(false);
+  const [at, setAt] = useState<{ top: number; left: number } | null>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const here = MORE.find((each) => each.view === route.view);
+
+  useLayoutEffect(() => {
+    if (!open || !button.current || !menu.current) return;
+    const box = button.current.getBoundingClientRect();
+    setAt({ top: Math.round(box.bottom + 6), left: Math.round(Math.max(8, Math.min(box.left, window.innerWidth - menu.current.offsetWidth - 8))) });
+    menu.current.querySelector<HTMLElement>("[role=menuitem]")?.focus({ preventScroll: true });
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    const outside = (event: PointerEvent) => {
+      if (!menu.current?.contains(event.target as Node) && !button.current?.contains(event.target as Node)) close();
+    };
+    const key = (event: KeyboardEvent) => {
+      const items = [...(menu.current?.querySelectorAll<HTMLElement>("[role=menuitem]") ?? [])];
+      const index = items.indexOf(document.activeElement as HTMLElement);
+      if (event.key === "Escape") {
+        close();
+        button.current?.focus();
+      } else if (event.key === "ArrowDown") items[(index + 1) % items.length]?.focus();
+      else if (event.key === "ArrowUp") items[(index - 1 + items.length) % items.length]?.focus();
+      else if (event.key === "Tab") return close();
+      else return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    document.addEventListener("pointerdown", outside);
+    window.addEventListener("keydown", key, true);
+    window.addEventListener("hashchange", close);
+    window.addEventListener("resize", close);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      window.removeEventListener("keydown", key, true);
+      window.removeEventListener("hashchange", close);
+      window.removeEventListener("resize", close);
+    };
+  }, [open]);
+
+  const run = (action: () => void) => () => {
+    setOpen(false);
+    action();
+  };
+  return (
+    <>
+      <button ref={button} type="button" className="topbar__view topbar__more" aria-haspopup="menu" aria-expanded={open} data-here={here ? "" : undefined} title="More views, search and what this site is" onClick={() => setOpen(!open)}>
+        {here ? here.label : "More"}
+        <Chevron />
+      </button>
+      {open && (
+        <div ref={menu} className="topbar-menu" role="menu" aria-label="More" style={at ? { top: at.top, left: at.left } : { visibility: "hidden" }}>
+          {MORE.map(({ view, label, title }) => (
+            <a key={view} role="menuitem" className="topbar-menu__item" href={to(view)} aria-current={route.view === view ? "page" : undefined} onClick={() => setOpen(false)}>
+              <span className="topbar-menu__label">{label}</span>
+              <span className="topbar-menu__says">{title}</span>
+            </a>
+          ))}
+          <hr className="topbar-menu__rule" />
+          <button type="button" role="menuitem" className="topbar-menu__item topbar-menu__item--row" onClick={run(onSearch)} aria-keyshortcuts="/">
+            <span className="topbar-menu__label">Search</span>
+            <span className="kbd">/</span>
+          </button>
+          <button type="button" role="menuitem" className="topbar-menu__item" onClick={run(onAbout)}>
+            <span className="topbar-menu__label">About this site</span>
+            <span className="topbar-menu__says">Who wrote what, and how the notes were made</span>
+          </button>
+          <a role="menuitem" className="topbar-menu__item" href={LIBRARY} onClick={() => setOpen(false)}>
+            <span className="topbar-menu__label">Reading library</span>
+            <span className="topbar-menu__says">Every paper and essay of Will Cook’s that has a reader like this one</span>
+          </a>
+        </div>
+      )}
+    </>
+  );
+}
 
 export function TopBar({ route, onSearch, onAbout }: { route: Route; onSearch(): void; onAbout(): void }) {
   const corpus = useCorpus();
   const scheme = useScheme();
   const matching = usePeer();
+  const { done } = useTour();
   const reading: EditionId = route.view === "read" ? route.edition : place.edition;
   const to = (view: Route["view"]): string =>
     view === "read" ? href({ view: "read", edition: reading, pane: "notes" }) : href({ view } as Route);
   return (
     <header className="topbar">
-      <a className="topbar__library" href={LIBRARY} title="Will Cook’s reading library: every paper and essay that has a reader like this one">
-        <span className="topbar__library-long">Reading library</span>
-        <span className="topbar__library-short">Library</span>
-      </a>
-      <span className="topbar__rule" aria-hidden="true" />
       <a className="topbar__mark" href={href({ view: "read", edition: reading, pane: "notes" })} translate="no" aria-label="Frontier Essay Reader">
         <SiteMark />
         <span className="topbar__name">Frontier Essay Reader</span>
@@ -64,17 +168,16 @@ export function TopBar({ route, onSearch, onAbout }: { route: Route; onSearch():
       </nav>
       <nav className="topbar__views" aria-label="Views">
         {VIEWS.map(({ view, label, title }) => (
-          <a key={view} className="topbar__view" href={to(view)} title={title} aria-current={route.view === view ? "page" : undefined}>
+          <a key={view} className="topbar__view" data-view={view} href={to(view)} title={title} aria-current={route.view === view ? "page" : undefined}>
             {label}
           </a>
         ))}
+        <More route={route} to={to} onSearch={onSearch} onAbout={onAbout} />
       </nav>
       <div className="topbar__tools">
-        <button type="button" className="topbar__about" onClick={onAbout} title="What this site is, who wrote what, and how the notes were made">
-          About
-        </button>
-        <button type="button" className="control topbar__search" onClick={onSearch} aria-keyshortcuts="/">
-          Search <span className="kbd">/</span>
+        {/* Until this browser has been through the tour its button stands out; afterwards it is one quiet mark. */}
+        <button type="button" className="control control--plain topbar__tour" data-new={done ? undefined : ""} onClick={tour.start} aria-label="How to use this site: a short tour" title="How to use this site: a tour of four steps (?)" aria-keyshortcuts="?">
+          ?
         </button>
         <button
           type="button"

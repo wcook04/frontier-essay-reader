@@ -138,6 +138,11 @@
   /* A recorded failed outcome, and only that. */
   --fail: #a04034;
 
+  /* The two essays' names in the switch, each in its publisher's own colour: Anthropic's orange
+     (deepened on paper to keep 4.5:1) and OpenAI's black, which is white on the night ground. */
+  --essay-amodei: #ae5630;
+  --essay-openai: #000000;
+
   /* Connectors. Each relation type has its own colour, at rest and lit, and its
      own pattern; every rest colour keeps at least 3:1 against the ground.
      A lit support route is amber (attention); lit assumptions and Lean
@@ -226,6 +231,8 @@
   --lit-line: #f3a43a;
   --lit-glow: rgb(243 164 58 / 0.28);
   --fail: #ea8470;
+  --essay-amodei: #d97757;
+  --essay-openai: #ffffff;
   --pin-wash: color-mix(in oklab, var(--lit-line) 28%, transparent);
   --rel-supports: #6a7581;
   --rel-supports-lit: #f3a43a;
@@ -276,6 +283,8 @@
     --lit-line: #f3a43a;
     --lit-glow: rgb(243 164 58 / 0.28);
     --fail: #ea8470;
+    --essay-amodei: #d97757;
+    --essay-openai: #ffffff;
     --pin-wash: color-mix(in oklab, var(--lit-line) 28%, transparent);
     --rel-supports: #6a7581;
     --rel-supports-lit: #f3a43a;

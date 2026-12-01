@@ -50,17 +50,72 @@
   font-size: 0.9375rem;
 }
 
-/* How the page works, once, in the interface's own face. */
+/* Whose the notes are, once, in the interface's own face. */
 .essay__how {
-  margin-top: var(--space-3);
+  margin-top: var(--space-1);
   color: var(--ink-3);
   font-family: var(--font-sans);
   font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
-.essay__how a {
+/* How to move around: each key and what it does, run on as one line that wraps. */
+.howto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.35rem;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) 0 0;
+  border-top: 1px solid var(--rule);
   color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  list-style: none;
+}
+
+.howto li {
+  white-space: nowrap;
+}
+
+.howto b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.howto__term {
+  border-bottom: 1px dotted currentColor;
+}
+
+/* A screen with no pointer or keyboard is told only what a touch does. */
+@media (hover: none) {
+  .howto__desk {
+    display: none;
+  }
+}
+
+/* The way into the tour, until it has been taken: the one amber-edged button on the page. */
+.howto__tour {
+  min-height: 28px;
+  padding: 0 0.7rem 0 0.45rem;
+  border-color: var(--lit-line);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.howto__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: var(--lit-line);
+  color: var(--ground);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1;
 }
 
 .essay__section {
@@ -346,11 +401,17 @@
   font-size: var(--fs-ui);
 }
 
+/* The column scrolls when it is taller than the window, without a scrollbar drawn beside it. */
 .contents__scroll {
   height: 100%;
   padding: var(--space-7) var(--space-2) var(--space-6) 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.contents__scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .contents__close {
@@ -595,43 +656,6 @@
   color: var(--ink);
   font-size: var(--fs-ui);
   font-weight: 600;
-  white-space: nowrap;
-}
-
-.stepper {
-  flex: none;
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  color: var(--ink-2);
-  font-size: var(--fs-sm);
-}
-
-.stepper__side {
-  display: inline-grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border: 0;
-  border-radius: var(--radius-m);
-  background: transparent;
-  color: var(--ink-2);
-  cursor: pointer;
-}
-
-.stepper__side:hover:not(:disabled) {
-  background: color-mix(in oklab, var(--ink) 6%, transparent);
-}
-
-.stepper__side:disabled {
-  color: color-mix(in oklab, var(--ink-3) 55%, transparent);
-  cursor: default;
-}
-
-.stepper__at {
-  min-width: 4.6rem;
-  text-align: center;
   white-space: nowrap;
 }
 
@@ -1508,31 +1532,6 @@
     flex: 1 1 0;
     min-height: 0;
   }
-}
-
-/* The few keys worth knowing, at the foot of the contents column. */
-.contents__keys {
-  display: grid;
-  gap: 0.3rem;
-  margin: 0;
-  color: var(--ink-2);
-  font-size: var(--fs-sm);
-  line-height: 1.4;
-}
-
-.contents__keys > div {
-  display: grid;
-  grid-template-columns: 3.6rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: var(--space-2);
-}
-
-.contents__keys dt {
-  white-space: nowrap;
-}
-
-.contents__keys dd {
-  margin: 0;
 }
 
 /* One limit on the explanation, when there is one. */

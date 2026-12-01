@@ -12,7 +12,7 @@
 import { useGloss } from "../glossary/gloss";
 import { memo, useLayoutEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { StanceMark } from "../compare/StanceMark";
-import { href } from "../router";
+import { tour, useTour } from "../tourState";
 import type { Block, Edition, Marks, Reference } from "../api";
 
 export interface Pick {
@@ -169,6 +169,50 @@ function placeSigns(root: HTMLElement) {
   }
 }
 
+/**
+ * Under the title: how to move around, as the keys and what each does. Until this browser has
+ * been through the guided tour, the way into it is here too, where a first visit begins.
+ */
+function HowTo() {
+  const { done } = useTour();
+  const Key = ({ children }: { children: ReactNode }) => <kbd className="kbd">{children}</kbd>;
+  return (
+    <ul className="howto" aria-label="How to move around">
+      {!done && (
+        <li>
+          <button type="button" className="control howto__tour" onClick={tour.start}>
+            <span className="howto__mark" aria-hidden="true">
+              ?
+            </span>
+            Show me around
+          </button>
+        </li>
+      )}
+      <li className="howto__desk">
+        <Key>←</Key> <Key>→</Key> next or previous sentence
+      </li>
+      <li>
+        <b>Click</b> a sentence to hold the notes on it
+      </li>
+      <li className="howto__desk">
+        <Key>Esc</Key> follow your reading again
+      </li>
+      <li className="howto__desk">
+        <Key>1</Key>–<Key>4</Key> change the panel’s tab
+      </li>
+      <li className="howto__desk">
+        <Key>e</Key> the other essay
+      </li>
+      <li className="howto__desk">
+        <Key>/</Key> search
+      </li>
+      <li className="howto__desk">
+        Hover a <span className="howto__term">dotted word</span> for its definition
+      </li>
+    </ul>
+  );
+}
+
 export const Essay = memo(function Essay({ edition, otherName, onPick, onPoint }: Props) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -244,10 +288,8 @@ export const Essay = memo(function Essay({ edition, otherName, onPick, onPoint }
             Read the original
           </a>
         </p>
-        <p className="essay__how">
-          The panel on the right explains each sentence as you read. Click a sentence to hold it there, or step with ← →. Hover a dotted word for its definition. <a href={href({ view: "background" })}>Background</a> covers what the essay assumes you know. The explanations are
-          this site’s, written with AI assistance.
-        </p>
+        <p className="essay__how">The notes beside the essay are this site’s, written with AI assistance.</p>
+        <HowTo />
       </header>
       {edition.sections.map((section) => (
         <section key={section.id} className="essay__section" id={`section-${section.id}`} data-section={section.id}>

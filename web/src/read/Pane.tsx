@@ -41,7 +41,6 @@ interface Props {
   ask: number | null;
   onAuto(): void;
   onManual(): void;
-  onStep(by: 1 | -1): void;
   onView(view: PaneView): void;
   onSentence(sentence: string, view?: PaneView): void;
   onClaim(claim: string | null): void;
@@ -714,8 +713,6 @@ export function Pane(props: Props) {
     { id: "sources", label: "Sources", none: "No source is recorded for this sentence" },
     { id: "compare", label: marks?.comparison_stance === "disagree" ? `${there} disagrees` : marks?.comparison_stance === "differently" ? `${there} differs` : `${there} on this`, count: compareCount, none: `No point of the comparison includes this sentence` },
   ];
-  const position = sentence ? (edition.position.get(sentence) ?? 0) + 1 : 0;
-  const place = sentence ? (placeLabels(edition).get(sentence) ?? "") : "";
 
   let body: ReactNode;
   if (!sentence || !marks) body = <p className="view view--empty">Scroll the essay or select a sentence. Its notes appear here.</p>;
@@ -734,21 +731,6 @@ export function Pane(props: Props) {
           </button>
           <button type="button" className={`mode-switch__side${state === "selected" ? " is-on" : ""}`} aria-pressed={state === "selected"} title="Manual: the pane stays on the sentence you selected" disabled={state !== "selected" && !sentence} onClick={state === "selected" ? undefined : props.onManual}>
             Manual
-          </button>
-        </div>
-        <div className="stepper" role="group" aria-label="Step through the essay">
-          <button type="button" className="stepper__side" onClick={() => props.onStep(-1)} disabled={position <= 1} aria-label="Previous sentence" title="Previous sentence (←)" aria-keyshortcuts="ArrowLeft">
-            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-              <path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-          <span className="stepper__at num" title={place ? `${place}, sentence ${position} of ${edition.order.length}` : undefined}>
-            {position} of {edition.order.length}
-          </span>
-          <button type="button" className="stepper__side" onClick={() => props.onStep(1)} disabled={position >= edition.order.length} aria-label="Next sentence" title="Next sentence (→)" aria-keyshortcuts="ArrowRight">
-            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-              <path d="M4.5 2.5 8 6 4.5 9.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
           </button>
         </div>
       </div>
