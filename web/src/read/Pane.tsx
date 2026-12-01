@@ -21,7 +21,7 @@ import { StanceMark } from "../compare/StanceMark";
 import { numberWord } from "../sources/where";
 import { SentenceTimeline } from "../timeline/SentenceTimeline";
 import { byPlace, placeLabels } from "../sources/where";
-import { BASIS, BEARS, COPY, PARTY, PRIMER_FOR, READER, STANCE, dateWords, dayWords, host } from "../words";
+import { BEARS, COPY, PARTY, PRIMER_FOR, READER, STANCE, dateWords, dayWords, host } from "../words";
 import { OutGlyph } from "./glyphs";
 import { Words } from "./Words";
 
@@ -221,14 +221,15 @@ function Lead({ text, cites, where, onCite }: { text: string; cites: readonly Ci
  * What a reader needs beside the sentence, as one paragraph and one list. The paragraph explains
  * the sentence: what it means, the background it assumes and how the thing it describes works.
  * The list is the questions a reader would ask here, each opening to its answer and the answer's
- * source. Under them, in the same form and in grey: the names, numbers and terms in the sentence,
- * the author's footnote, the sentences to read with this one, and what the other essay says.
+ * source. Under them, in the same form and in grey: the background, the author's footnote, and
+ * the sentences to read with this one. That last row also holds, when opened, one paragraph on
+ * what the other essay says on the point. Nothing follows the list, so the graph starts under it.
  */
 function Context({ edition, statement, focus, ask, onSentence, onOther, onCite }: { edition: Edition; statement: Statement; focus: string | null; ask: number | null; onSentence(id: string): void; onOther(): void; onCite(index: number): void }) {
   const corpus = useCorpus();
   const reading = statement.reading;
   const footnotes = statement.references.filter((each) => each.kind === "footnote" && each.footnote);
-  // The open row: "q2" a question, "ref" names and terms, a footnote's id, "with", or "other".
+  // The open row: "q2" a question, "b1" a piece of background, a footnote's id, or "with".
   const [row, setRow] = useState<string | null>(null);
   useEffect(() => {
     // A footnote mark clicked in the essay opens its footnote here; a question named in the address opens its answer.
@@ -305,7 +306,7 @@ function Context({ edition, statement, focus, ask, onSentence, onOther, onCite }
             </button>
           </Fold>
         ))}
-        {connects.length > 0 && (
+        {(connects.length > 0 || linked?.text) && (
           <Fold quiet label="Read with" aside={connects.map(joinLabel).join(", ")} open={row === "with"} onToggle={toggle("with")}>
             <ul className="links__list">
               {connects.map((each) => (
@@ -315,30 +316,30 @@ function Context({ edition, statement, focus, ask, onSentence, onOther, onCite }
                 </li>
               ))}
             </ul>
+            {linked?.text && (
+              <p className="context__other" data-absent={linked.relation === "addresses" ? undefined : ""}>
+                <span className="context__other-lead">{corpus.short(there)}’s essay on this.</span> {linked.text}{" "}
+                {byPlace(other, linked.sentence_ids).map(({ sid, label }, index, all) => (
+                  <span key={sid}>
+                    {index > 0 && (index === all.length - 1 ? " and " : ", ")}
+                    <a href={href({ view: "read", edition: there, sentence: sid, pane: "notes" })} title={other.text(sid)}>
+                      {label}
+                    </a>
+                  </span>
+                ))}
+                {statement.comparisons.length > 0 && (
+                  <>
+                    {" · "}
+                    <button type="button" className="textlink" onClick={onOther}>
+                      Side by side
+                    </button>
+                  </>
+                )}
+              </p>
+            )}
           </Fold>
         )}
       </section>
-      {linked?.text && (
-        <p className="context__other" data-absent={linked.relation === "addresses" ? undefined : ""}>
-          <span className="context__other-lead">{corpus.short(there)}’s essay on this.</span> {linked.text}{" "}
-          {byPlace(other, linked.sentence_ids).map(({ sid, label }, index, all) => (
-            <span key={sid}>
-              {index > 0 && (index === all.length - 1 ? " and " : ", ")}
-              <a href={href({ view: "read", edition: there, sentence: sid, pane: "notes" })} title={other.text(sid)}>
-                {label}
-              </a>
-            </span>
-          ))}
-          {statement.comparisons.length > 0 && (
-            <>
-              {" · "}
-              <button type="button" className="textlink" onClick={onOther}>
-                Side by side
-              </button>
-            </>
-          )}
-        </p>
-      )}
     </div>
   );
 }
@@ -566,9 +567,10 @@ function Compare({ edition, sentence, statement, onSentence }: { edition: Editio
 
 /**
  * The graph under the tabs, across the pane's whole width: the claim this sentence makes in the
- * middle, what backs it on the left and what it leads to on the right. It is as tall as its
- * drawing and no taller. One line under it says the claim in a sentence, or, while a card is
- * under the pointer, how that claim and this one are linked.
+ * middle, what backs it on the left and what it leads to on the right. It takes all the height
+ * the notes above it leave, and the drawing is fitted to that height. One line under it says the
+ * claim in a sentence and where the essay makes it, or, while a card is under the pointer, how
+ * that claim and this one are linked.
  */
 function GraphDock({ edition, statement, claim, tab, onSentence, onClaim }: { edition: Edition; statement: Statement; claim: string | null; tab: PaneView; onSentence(id: string): void; onClaim(id: string | null): void }) {
   const graph = useGraph();
@@ -599,8 +601,6 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim }: { ed
   }, [open]);
   const center = local?.nodes.find((node) => node.id === subject);
   if (!subject || !local || !center) return null;
-  const others = roots.filter((id) => id !== subject);
-  const title = (id: string) => statement.argument.nodes.find((node) => node.id === id)?.title ?? graph?.nodes[id]?.title ?? id;
   // The link between the claim under the pointer and the one in the middle, for the line under the drawing.
   const pointed = note ? local.nodes.find((node) => node.title === note.title && node.id !== subject) : undefined;
   const link = pointed ? local.edges.find((edge) => (edge.from === subject && edge.to === pointed.id) || (edge.to === subject && edge.from === pointed.id)) : undefined;
@@ -609,27 +609,10 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim }: { ed
       <div className="dock__bar">
         <strong className="dock__name">Graph</strong>
         <span className="dock__lead">
-          {claim ? (
+          {claim && (
             <button type="button" className="textlink" onClick={() => onClaim(null)}>
               Back to this sentence’s claim
             </button>
-          ) : (
-            statement.argument.root_basis !== "literal_sentence" && BASIS[statement.argument.root_basis]
-          )}
-          {!claim && others.length > 0 && (
-            <>
-              {" "}
-              Also here:{" "}
-              {others.map((id, index) => (
-                <span key={id}>
-                  {index > 0 && ", "}
-                  <button type="button" className="textlink" onClick={() => onClaim(id)}>
-                    {title(id)}
-                  </button>
-                </span>
-              ))}
-              .
-            </>
           )}
         </span>
         <a className="dock__map" href={href({ view: "map", claim: subject })}>
@@ -641,7 +624,8 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim }: { ed
       </div>
       {!hidden && (
         <>
-          <div className="dock__canvas" style={{ height: `clamp(6.5rem, ${drawn + 24}px, 30vh)` }}>
+          {/* The least the drawing is given. Whatever height the notes above leave is added to it (read.css). */}
+          <div className="dock__canvas" style={{ height: `clamp(6.5rem, ${drawn + 26}px, 30vh)` }}>
             <LocalGraph nodes={local.nodes} edges={local.edges} subject={subject} moreHref={href({ view: "map", claim: subject })} onOpen={(id) => (id === subject ? undefined : onClaim(id))} onNote={setNote} onHeight={setDrawn} />
           </div>
           {/* Every line this caption can show is laid in the same cell, so its height is that of the

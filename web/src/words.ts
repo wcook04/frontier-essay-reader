@@ -114,14 +114,6 @@ export const RELATION: Record<Relation, { name: string; incoming: string; outgoi
 };
 export const RELATION_ORDER: Relation[] = ["supports", "motivates", "qualifies", "illustrates", "addresses", "complements"];
 
-/** How the claim in the middle of the small graph was chosen for the sentence in hand. */
-export const BASIS: Record<string, string> = {
-  literal_sentence: "This sentence makes the claim in the amber frame.",
-  same_passage: "This paragraph makes the claim in the amber frame.",
-  edition_topic: "A claim the essay makes elsewhere on this topic.",
-  no_claim_context: "",
-};
-
 /** Source kinds in five groups, for the source list. */
 export const SOURCE_GROUPS: { id: string; name: string; kinds: string[] }[] = [
   { id: "essays", name: "The essays and their authors", kinds: ["author_essay", "author_statement"] },

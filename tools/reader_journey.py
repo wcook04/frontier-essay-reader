@@ -127,6 +127,21 @@ with sync_playwright() as p:
         said.add(page.evaluate("document.querySelector('.dock__explain p[data-on]')?.textContent.slice(0, 30)"))
     page.mouse.move(5, 300)
     print("graph steady", {"cards": len(tops) - 1, "captions": len(said), "moved": max(tops) - min(tops)})
+    # The graph starts directly under the notes and takes the height they leave. On a desktop
+    # monitor every card of the largest small graph is whole inside the frame.
+    page.set_viewport_size({"width": 1920, "height": 953})
+    page.goto(URL + "/#/read/amodei/collective-action.s01")
+    page.wait_for_selector(".lg .lg__group .claim")
+    page.wait_for_timeout(600)
+    print("graph fits  ", page.evaluate("""(() => {
+      const box = (s) => document.querySelector(s).getBoundingClientRect();
+      const frame = box('.dock__canvas');
+      const cards = [...document.querySelectorAll('.lg .claim')].map(c => c.getBoundingClientRect());
+      return {gap: Math.round(box('.dock').top - box('.pane__body').bottom), bar: document.querySelector('.dock__bar').innerText.replace(/\\s+/g, ' '),
+              cards: cards.length, cut: cards.filter(c => c.top < frame.top || c.bottom > frame.bottom || c.left < frame.left || c.right > frame.right).length,
+              foot: Math.round(box('.pane').bottom - box('.dock').bottom), under_list: document.querySelectorAll('.context > .context__other').length};
+    })()"""))
+    page.set_viewport_size({"width": 1440, "height": 790})
     page.goto(URL + "/#/background")
     page.wait_for_selector(".gl__row")
     page.click(".gl__head >> nth=3")

@@ -53,8 +53,10 @@
   min-width: 0;
 }
 
+/* The claim in the middle and the group under it are one width, so a line into or out of the claim
+   never crosses the group. */
 .lg__col--mid {
-  align-items: center;
+  align-items: stretch;
   gap: 14px;
 }
 
@@ -101,9 +103,10 @@
   color: var(--ink);
 }
 
+/* A card is as wide as its title when its column has the room, so the title is on one line. */
 .lg__card {
   min-width: 6.5rem;
-  max-width: 12.5rem;
+  max-width: 21rem;
   padding: 0.34rem 0.6rem 0.38rem 0.8rem;
 }
 
@@ -113,7 +116,7 @@
 }
 
 .lg__subject {
-  max-width: 11.5rem;
+  max-width: 21rem;
   padding: 0.5rem 0.75rem 0.55rem 0.95rem;
 }
 

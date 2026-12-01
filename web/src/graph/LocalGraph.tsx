@@ -11,6 +11,11 @@
 // the browser lays out the cards, the lines are measured from them afterwards, and the camera
 // (drag to pan, wheel and pinch to zoom, fit on a new subject) is that file's, reduced to what a
 // small graph needs.
+//
+// The fit chooses a width for the drawing as well as a scale. Laid out wider, the titles wrap onto
+// fewer lines (a card may be as wide as its title) and the drawing is shorter, so a frame that is
+// wide for its height shows the whole drawing a little smaller where the same drawing at the
+// frame's own width would be cut off.
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ClaimEdge, ClaimNode, Relation } from "../api";
@@ -27,7 +32,7 @@ interface Props {
   onOpen(claim: string): void;
   /** What to say under the drawing: the claim under the pointer and why it is linked, or nothing. */
   onNote?(note: { title: string; text: string } | null): void;
-  /** The drawing's height at reading size, so its frame need be no taller. */
+  /** The drawing's height at reading size and the frame's own width: the least height its frame is given. */
   onHeight?(height: number): void;
 }
 
@@ -47,10 +52,10 @@ interface Wire {
 
 const K_MIN = 0.4;
 const K_MAX = 2;
-/** Below this scale a title falls under 10px on screen: the fit stops here and the rest is a drag away. */
-const MIN_READ = 0.72;
-/** A small drawing grows to use its frame, up to this scale. */
-const FIT_MAX = 1.6;
+/** A title is never fitted smaller than this on screen, in px: the fit stops there and the rest is a drag away. */
+const SMALLEST_TITLE = 10;
+/** The scales the fit tries, largest first. The first keeps a title in a tall frame no larger than the notes above it. */
+const FITS = [1.1, 1.05, 1, 0.94, 0.88, 0.82, 0.77, 0.72, 0.68, 0.64, 0.6];
 const MARGIN = 12;
 /** The most claims one group shows. */
 const MOST = 3;
@@ -110,20 +115,38 @@ export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, on
   const fit = useCallback(() => {
     const s = stage.current;
     const w = world.current;
-    if (!s || !w || !w.offsetHeight) return;
-    // The drawing is the columns; the world around them is as wide as the stage.
-    const cols = [...w.querySelectorAll<HTMLElement>(".lg__col")];
-    const left = Math.min(...cols.map((col) => col.offsetLeft));
-    const right = Math.max(...cols.map((col) => col.offsetLeft + col.offsetWidth));
-    const room = Math.min((s.clientHeight - 2 * MARGIN) / w.offsetHeight, (s.clientWidth - 2 * MARGIN) / (right - left));
-    const k = Math.min(FIT_MAX, Math.max(MIN_READ, room));
+    if (!s || !w || !s.clientHeight || !s.clientWidth) return;
+    const wide = s.clientWidth;
+    const room = s.clientHeight - 2 * MARGIN;
+    // The drawing is the columns; the world around them is as wide as it is laid out.
+    const span = () => {
+      const cols = [...w.querySelectorAll<HTMLElement>(".lg__col")];
+      return { left: Math.min(...cols.map((col) => col.offsetLeft)), right: Math.max(...cols.map((col) => col.offsetLeft + col.offsetWidth)) };
+    };
+    // Its height at the frame's own width is what the frame is sized from, whatever scale is chosen.
+    w.style.width = `${wide}px`;
+    onHeight?.(w.offsetHeight);
+    // The largest scale at which the whole drawing is inside the frame. At scale k it is laid out
+    // wide / k across, so that scaled it spans the frame.
+    const title = w.querySelector<HTMLElement>(".lg__group .claim__title");
+    const least = title ? SMALLEST_TITLE / parseFloat(getComputedStyle(title).fontSize) : 0.72;
+    let k = 1;
+    for (const each of FITS.filter((scale, index) => index === 0 || scale >= least)) {
+      w.style.width = `${Math.round(wide / each)}px`;
+      const { left, right } = span();
+      k = each;
+      if (w.offsetHeight * each <= room && (right - left) * each <= wide - 2 * MARGIN) break;
+    }
+    const { left, right } = span();
     const center = w.querySelector<HTMLElement>(".lg__subject");
-    const tall = w.offsetHeight * k > s.clientHeight - 2 * MARGIN;
-    // A graph too tall to fit at reading size opens on its subject; the rest is a drag away.
-    const y = tall && center ? s.clientHeight / 2 - (center.offsetTop + center.offsetHeight / 2 + (center.offsetParent as HTMLElement).offsetTop) * k : (s.clientHeight - w.offsetHeight * k) / 2;
-    cam.current = { k, x: s.clientWidth / 2 - ((left + right) / 2) * k, y };
+    const tall = w.offsetHeight * k > room;
+    // A graph too tall to fit at reading size opens on its subject, moved no further than leaves
+    // the frame full: no empty band above the drawing while its foot is cut off. The rest is a drag away.
+    const onSubject = center ? s.clientHeight / 2 - (center.offsetTop + center.offsetHeight / 2 + (center.offsetParent as HTMLElement).offsetTop) * k : 0;
+    const y = tall ? Math.min(MARGIN, Math.max(s.clientHeight - MARGIN - w.offsetHeight * k, onSubject)) : (s.clientHeight - w.offsetHeight * k) / 2;
+    cam.current = { k, x: wide / 2 - ((left + right) / 2) * k, y };
     apply();
-  }, [apply]);
+  }, [apply, onHeight]);
 
   // Measure the boxes and draw one line per group.
   const measure = useCallback(() => {
@@ -169,33 +192,36 @@ export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, on
       list.push({ key: "beside", d: `M${x} ${c.y + c.h} V${beside.y}`, head: null, plain: true });
     }
     setWires({ w: w.offsetWidth, h: w.offsetHeight, list });
-    onHeight?.(w.offsetHeight);
-  }, [onHeight]);
+  }, []);
+
+  // Fit first, since the fit sets the width the cards are laid out in, then draw the lines.
+  const frame = useCallback(() => {
+    if (auto.current) fit();
+    measure();
+  }, [fit, measure]);
 
   useLayoutEffect(() => {
-    measure();
+    frame();
     const w = world.current;
     const s = stage.current;
     if (!w || !s) return;
-    const observer = new ResizeObserver(() => {
-      measure();
-      if (auto.current) fit();
-    });
+    // The frame changes height whenever the notes above it do: the drawing is fitted again each time.
+    const observer = new ResizeObserver(frame);
     observer.observe(w);
     observer.observe(s);
     const fonts = document.fonts;
-    fonts?.addEventListener("loadingdone", measure);
+    fonts?.addEventListener("loadingdone", frame);
     return () => {
       observer.disconnect();
-      fonts?.removeEventListener("loadingdone", measure);
+      fonts?.removeEventListener("loadingdone", frame);
     };
-  }, [measure, fit, model]);
+  }, [frame, model]);
 
   // A new subject is framed afresh; a reader's own pan or zoom is kept until then.
   useLayoutEffect(() => {
     auto.current = true;
-    fit();
-  }, [subject, fit]);
+    frame();
+  }, [subject, frame]);
 
   const zoomBy = (factor: number, cx?: number, cy?: number) => {
     const s = stage.current!;
@@ -264,7 +290,7 @@ export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, on
     else if (event.key === "-" || event.key === "_") zoomBy(1 / 1.2);
     else if (event.key === "0") {
       auto.current = true;
-      fit();
+      frame();
     } else return;
     event.preventDefault();
   };
@@ -337,7 +363,7 @@ export function LocalGraph({ nodes, edges, subject, moreHref, onOpen, onNote, on
           className="lg__tool lg__tool--word"
           onClick={() => {
             auto.current = true;
-            fit();
+            frame();
           }}
         >
           Fit

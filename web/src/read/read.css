@@ -669,9 +669,11 @@
   overscroll-behavior: contain;
 }
 
-/* The notes take the height they need, and the graph takes all the rest. With many notes the
-   graph keeps the share the reader set with the bar, and the notes scroll. */
+/* While the graph is open, the notes take the height they need and the graph takes all the rest,
+   so no empty band separates them. With many notes the graph keeps its least height (set on
+   .dock__canvas) and the notes scroll. */
 .pane:has(.dock:not([data-hidden])) .pane__body {
+  flex: 0 1 auto;
   min-height: 9rem;
 }
 
@@ -1220,11 +1222,12 @@
   gap: 0.6rem;
 }
 
-/* The graph, docked under the tabs. Its bar is the handle that sets how much of the pane it takes. */
+/* The graph, docked under the notes. Open, it grows into whatever height the notes leave. */
 .dock {
-  flex: none;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
+  min-height: 0;
   border-top: 1px solid var(--rule-strong);
 }
 
@@ -1276,9 +1279,18 @@
   color: var(--ink);
 }
 
+/* Its height in the markup is the least it is given; it grows with the dock. The drawing fills it
+   and is fitted again whenever its height changes (LocalGraph's fit). */
 .dock__canvas {
-  flex: none;
+  position: relative;
+  flex: 1 0 auto;
   border-top: 1px solid var(--rule);
+}
+
+.dock__canvas > .lg {
+  position: absolute;
+  inset: 0;
+  height: auto;
 }
 
 /* Under the drawing: the claim in a sentence, or how the claim under the pointer is linked to it. */
@@ -1456,6 +1468,11 @@
 
   .dock {
     display: none;
+  }
+
+  .pane:has(.dock:not([data-hidden])) .pane__body {
+    flex: 1 1 0;
+    min-height: 0;
   }
 }
 
@@ -1666,9 +1683,9 @@
   padding-top: 0;
 }
 
-/* What the other essay says on the point, as one quiet paragraph under the list. */
+/* What the other essay says on the point: one quiet paragraph inside "Read with", under the links. */
 .context__other {
-  margin-top: var(--space-4);
+  margin: 0.6rem 0 0;
   color: var(--ink-2);
   font-size: 0.9375rem;
   line-height: 1.5;
