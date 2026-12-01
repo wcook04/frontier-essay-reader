@@ -187,3 +187,24 @@ A statement's `reading` now also carries `cites` (spans in UTF-16 units, each wi
 and `background` (the pieces of the primer that matter at the sentence). A note carries `tells`.
 The manifest has a `primer` document, and the catalog counts `cited_phrases`, `terms` and
 `background`.
+
+## Round 11: the wording pass
+
+Every text the site prints as its own has an address that names what a reader sees:
+`commentary|<sentence>`, `a|<sentence>|<n>`, `note.tells|<note>`, `event.text|<event>`,
+`term.definition|<entry>`, `link|<from>><to>`, `cmp.short.openai|<point>`, `brief|amodei|2`.
+`Merge.prose` in `tools/import_round10.py` is the one list of them, with how each is read and
+written. `tools/build_round11_packets.py` cuts those texts into five packets: four cover the
+essays in reading order, each with every text shown at its sentences and the events tied to them,
+and the fifth holds the glossary, the argument map, the comparison and the background. A return
+gives new wording by address and changes no fact: `tools/round11_validator.py` refuses a rewrite
+that adds or loses a figure, drops a cited phrase from its paragraph, or loses the words the
+Compare page prints in bold.
+
+`tools/import_round11.py` checks the five returns and writes `tools/round11_wording.json`, each
+address with the text the researcher read and the text they propose. `tools/import_round10.py`
+applies it as its last step, after every other decision, and only where the text is still the
+text that was read. A rewritten paragraph keeps its citations: each cited phrase is found again
+in the new wording. Texts of `corpus.json` that no return of Round 10 touched (the five-sentence
+summaries, the themes, the voices on the map, the older findings) are reworded through `patches`
+in `revision.json`, a map from a place in `corpus.json` to its new text.

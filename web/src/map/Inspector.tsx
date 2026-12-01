@@ -156,7 +156,6 @@ export function Panel({ model, selected, comparison, meet, onSelect, onPin, onHo
     );
     const forIt = claim.case_for ?? [];
     const againstIt = claim.case_against ?? [];
-    const searched = claim.case_searched ?? [];
     rows.sort((a, b) => a.order - b.order);
     const goesWith = model.edges.filter((e) => e.relation === "complements" && (e.from === claim.id || e.to === claim.id));
     return (
@@ -214,7 +213,7 @@ export function Panel({ model, selected, comparison, meet, onSelect, onPin, onHo
             })}
           </section>
         )}
-        {(forIt.length > 0 || againstIt.length > 0 || searched.length > 0) && (
+        {(forIt.length > 0 || againstIt.length > 0) && (
           <section className="map-panel__section">
             <h3 className="map-panel__h">What others have published on it</h3>
             <p className="map-panel__aside">Named people, in their own published work. Most wrote before the essay and are not replying to it.</p>
@@ -228,16 +227,6 @@ export function Panel({ model, selected, comparison, meet, onSelect, onPin, onHo
               <>
                 <h4 className="map-panel__h4">Objections and qualifications</h4>
                 {voices(againstIt)}
-              </>
-            )}
-            {searched.length > 0 && (
-              <>
-                <h4 className="map-panel__h4">Looked for and not found</h4>
-                <ul className="map-searched">
-                  {searched.map((each) => (
-                    <li key={each}>{each}</li>
-                  ))}
-                </ul>
               </>
             )}
           </section>

@@ -35,7 +35,7 @@ RESEARCH = {
     "tools/build_packets.py", "tools/packet_validator.py", "tools/publish.py",
     "tools/build_round10_packets.py", "tools/round10_validator.py", "tools/import_round10.py", "tools/round10_decisions.json",
     "tests/test_round10_packets.py", "tests/test_round10_import.py",
-    "tools/build_round11_packets.py", "tools/round11_validator.py",
+    "tools/build_round11_packets.py", "tools/round11_validator.py", "tools/import_round11.py", "tests/test_round11.py",
 }
 
 
