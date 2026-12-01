@@ -274,7 +274,7 @@ with sync_playwright() as p:
     page.keyboard.press("?")
     seen, did = [], {}
     for _ in range(12):
-        page.wait_for_selector(".tour")
+        page.wait_for_selector(".tour:not([data-waiting])")
         page.wait_for_timeout(1500)
         title = page.evaluate("document.querySelector('.tour__title').textContent")
         seen.append(title)

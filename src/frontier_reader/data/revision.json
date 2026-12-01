@@ -27076,21 +27076,22 @@
  },
  "primer": [
   {
-   "title": "Who is speaking?",
-   "text": "Dario Amodei runs Anthropic, which makes Claude. Sam Altman, Greg Brockman and OpenAI sign the other essay. OpenAI makes ChatGPT. Both companies build advanced AI and argue for constraints on its development. Amodei sets out proposed laws and company experiments. OpenAI sets out principles for shared standards. Both developers have technical experience and a stake in the outcome of their proposals.",
+   "title": "Who wrote the two essays?",
+   "text": "Dario Amodei of Anthropic wrote one essay, and OpenAI published the other. Amodei is Anthropic’s chief executive, and OpenAI’s essay is signed by Sam Altman, Greg Brockman and OpenAI. Anthropic makes Claude and OpenAI makes ChatGPT. Both companies build frontier AI, and both essays argue for limits on how it is built. Amodei sets out five principles for legislation, then the steps Anthropic has taken on its own. OpenAI sets out two principles for standards that developers would share. Each company would be bound by what it proposes, and each competes with the other.",
    "for": "newcomer",
    "sentence_ids": [
     "race-to-the-top.s01",
     "five-part-framework.s02",
     "oa-purpose.s01",
-    "oa-principles.s01"
+    "oa-principles.s01",
+    "legislative-commitment.s01"
    ],
    "source_id": "amodei-part-2",
    "locator": "Author introduction, Race to the Top, and Proposed Principles for AI Legislation"
   },
   {
-   "title": "Models, the frontier and superintelligence",
-   "text": "A model is the trained software behind an AI service. Developers combine it with tools and access rules to make a usable system. Frontier models are among the most capable models across a wide range of tasks. Superintelligence means a proposed level of ability far beyond people across many tasks. A system can be at the frontier today without reaching that future level.",
+   "title": "What ‘model’, ‘frontier’ and ‘superintelligence’ mean",
+   "text": "A model is the trained software behind a service such as Claude or ChatGPT. A frontier model is one of the most capable. Superintelligence means AI far more capable than people across many tasks. A model can be at the frontier today without being superintelligent. Amodei writes about the frontier: he wants his rules to apply only to companies ‘at, or at least relatively close to, the frontier of AI capabilities’. OpenAI writes about superintelligence: it wants limits on ‘how capable superintelligence becomes relative to people’.",
    "for": "newcomer",
    "sentence_ids": [
     "frontier-scope.s02",
@@ -27101,8 +27102,8 @@
    "locator": "Key terms: AI system and frontier AI"
   },
   {
-   "title": "Building a model and using it",
-   "text": "During training, developers adjust a model’s numerical settings so it performs better on examples or tasks. Pretraining is the initial broad learning stage. Later training can change its behaviour and skills. Inference means running the trained model to produce an answer. Deployment means putting it to use, including by a company’s own staff. These are different stages at which a lab can require safety checks.",
+   "title": "Training, inference and deployment",
+   "text": "Training makes a model, inference runs it to get an answer, and deployment puts it to use. Pretraining is the first and largest stage of training. A model is deployed internally when the company’s own staff use it, and released when customers can. Both essays name stages at which work can be held back. Amodei’s rules would cover training, internal deployment and commercial release. OpenAI reports that it ‘paused training and evaluation’ of its most capable models.",
    "for": "newcomer",
    "sentence_ids": [
     "risk-assessments.s03",
@@ -27115,8 +27116,8 @@
    "locator": "Entries for training, pre-training and inference"
   },
   {
-   "title": "Why model weights need guarding",
-   "text": "Weights are the numbers a model learns during training. Someone with a copy, suitable software and enough computing power can run the model without using its developer’s service. The developer then loses control over access to that copy. Blocking an account cannot retrieve files already copied elsewhere, which is why theft is a concern. Safeguards built into the model can still require effort to remove.",
+   "title": "What model weights are, and why theft matters",
+   "text": "Whoever holds a copy of a model’s weights can run the model without its developer. Weights are the numbers a model learns in training, and running them takes only enough computing power. Blocking an account does not bring back a file that has already been copied. Amodei says theft of weights poses ‘national security risks’ and wants outside testers to attack companies’ protection of them. He says Anthropic delayed pretraining partly to improve ‘the security guarding its model weights’. OpenAI says it paused training and evaluation ‘to undertake safety and security work’.",
    "for": "newcomer",
    "sentence_ids": [
     "testing-and-auditing.s04",
@@ -27128,22 +27129,23 @@
    "locator": "Section 3.4, Open-weight models: safeguards are easier to remove and sharing model weights is irreversible"
   },
   {
-   "title": "Which dangers are being discussed?",
-   "text": "Misuse means a person uses AI to cause harm, such as carrying out a cyberattack. An AI system can also cause harm while its user wants an ordinary task completed. Risk depends on what could go wrong, how likely that is and how serious the harm would be. Both authors concentrate on powerful systems and serious threats. The wider debate also covers harms such as discrimination and loss of privacy.",
+   "title": "Which risks the essays are about",
+   "text": "Both essays are about two risks: people misusing AI, and people losing control of it. Both mean the most capable AI. Misuse means a person uses AI to do harm. Amodei’s examples are a cyberattack and a biological weapon, and OpenAI wants standards that ‘minimize opportunities for misuse by third parties’. Loss of control means people can no longer direct or stop a system. Amodei writes of losing control of a model, and OpenAI of ‘humanity’s control over its own future’. The wider debate also covers harms such as discrimination and loss of privacy.",
    "for": "newcomer",
    "sentence_ids": [
     "personal-motivation.s03",
     "safety-levers.s02",
     "safety-levers.s03",
     "testing-and-auditing.s02",
-    "oa-benefits.s04"
+    "oa-benefits.s04",
+    "oa-safeguards.s03"
    ],
    "source_id": "s-bbf722a547",
    "locator": "AI RMF 1.0, section 1.1 Understanding and Addressing Risks, Impacts, and Harms, and Figure 1"
   },
   {
-   "title": "Behaviour, observation and human control",
-   "text": "Alignment is work to make AI behave in line with intended goals and limits. Monitoring means watching its activity for signs of trouble. Human control also requires someone who can intervene and make an informed choice. OpenAI argues that AI vastly beyond people’s understanding may also be beyond their control, even if it is perfectly aligned. Good behaviour and people’s continuing ability to decide are related concerns.",
+   "title": "Alignment, monitoring and control",
+   "text": "Alignment is making an AI system behave as its developers intend. Monitoring is watching what it does. Both essays say that keeping control takes more than alignment. OpenAI says that even ‘perfectly aligned AI’, if it is ‘vastly beyond our understanding’, may also be beyond our control. It adds that models ‘have become increasingly difficult to monitor as they have grown more capable’. Amodei says control of a model depends on how carefully it is trained, ‘how well we can look inside it’, and whether its developers will hold it back ‘when something looks wrong’.",
    "for": "newcomer",
    "sentence_ids": [
     "safety-levers.s03",
@@ -27155,35 +27157,39 @@
    "locator": "First principle on alignment, understanding and control, and paragraph on monitorability"
   },
   {
-   "title": "Why rivals might want common rules",
-   "text": "A lab that spends longer testing can lose customers or research time to a rival that moves ahead. With shared requirements, a rival gains less by skipping that work. Amodei also argues that recruits and customers can reward responsible behaviour. Companies can face both pressures at once. Under common rules, they can take useful precautions without putting themselves at a disadvantage.",
+   "title": "Why both essays want the same standard for every lab",
+   "text": "Both essays say a careful company can lose ground to a less careful one. Both want every frontier company held to one standard. OpenAI says shared standards let progress continue ‘without putting those who exercise greater caution at a competitive disadvantage’. Amodei says ‘all it takes is the defection of one company to put the public at risk’, and that only a law can make every company comply. Each also sees a good side to competition. OpenAI says it ‘drives progress, gives people choice, and helps prevent a concentration of power’. Amodei says job candidates and customers reward responsible practices, which he calls a ‘Race to the Top’.",
    "for": "newcomer",
    "sentence_ids": [
     "competition-mechanism.s08",
     "collective-action.s05",
     "oa-safeguards.s02",
-    "oa-reported-pause.s03"
+    "oa-reported-pause.s03",
+    "oa-competition.s02",
+    "collective-action.s06",
+    "race-to-the-top.s03"
    ],
    "source_id": "amodei-part-2",
    "locator": "Race to the Top, competitive tension and collective-action discussion"
   },
   {
-   "title": "Checking risks and deciding whether work can proceed",
-   "text": "Evaluators test what a model can do or how a safeguard behaves. In a risk assessment, evidence is brought together to judge the danger of a particular activity. Auditors check evidence and procedures. Embedded evaluators work with access inside a lab. These checks provide information for decisions about the work. The power to block work depends on a separate company rule or legal authority. Amodei wants government to have that power.",
+   "title": "Who tests a model, and who can stop it",
+   "text": "Testing a model and having the power to stop it are separate things. An evaluator tests what a model can do or whether a safeguard works. Amodei proposes three checks: the company’s own risk assessment, mandatory tests by government agencies or bodies they license, and embedded evaluators with ‘roughly employee-like access’ inside the company. He wants government to be able to block a release, a training run or an internal deployment that presents ‘an unacceptable risk to the public’. OpenAI says progress past each capability threshold ‘should require demonstrating that sufficient safeguards are in place’.",
    "for": "newcomer",
    "sentence_ids": [
     "risk-assessments.s01",
     "testing-and-auditing.s01",
     "testing-and-auditing.s03",
     "embedded-evaluators.s01",
-    "internal-risk-reports.s04"
+    "internal-risk-reports.s04",
+    "oa-safeguards.s01"
    ],
    "source_id": "amodei-part-2",
    "locator": "Proposed principles 1 to 3, especially testing and auditing, government blocking powers and embedded evaluators"
   },
   {
-   "title": "A proposal, a company rule or a law?",
-   "text": "A proposal describes what an author wants to happen. A reported action describes what a company says it has done. A company commitment says how that company promises to act. A law can impose duties on every company it covers, including unwilling ones. Amodei says most of his new voluntary measures are experiments or individual actions. Read each measure with its status in mind before treating it as a lasting obligation.",
+   "title": "Proposal, reported action, commitment or law",
+   "text": "The essays mix proposals, reported actions, commitments and proposed laws. A proposal is what an author wants. A reported action is what a company says it has done. A commitment is what it promises. Only a law binds a company that has not agreed to it. Amodei’s five principles are proposals for legislation, and he says most of Anthropic’s own steps are ‘experiments or individual actions rather than permanent commitments’. OpenAI’s two principles are proposals for shared standards, and its September pause is a reported action. Its statement that it ‘would rather never build superintelligence’ than give up humanity’s control is a commitment, which it says every frontier lab should make.",
    "for": "newcomer",
    "sentence_ids": [
     "policy-and-practice.s01",
@@ -27191,14 +27197,16 @@
     "provisional-experiments.s01",
     "formalizing-commitments.s01",
     "oa-reported-pause.s02",
-    "oa-commitment.s01"
+    "oa-commitment.s01",
+    "oa-principles.s01",
+    "oa-commitment.s02"
    ],
    "source_id": "amodei-part-2",
    "locator": "Introduction to voluntary actions, beginning ‘To be clear’, and Going Forward"
   },
   {
-   "title": "What exactly has been paused?",
-   "text": "A lab can delay creating a new model, restrict staff use of a finished model, postpone a public release, or stop a particular research activity. Each affects different work. Anthropic’s announced waiting period concerns using a new model to improve future models. Its pretraining delay concerns creating the next model. OpenAI reports a pause in training and evaluation. Compare the work restricted before comparing the lengths.",
+   "title": "What each company says it paused",
+   "text": "The two companies report pausing different work. Compare the work before comparing the lengths. OpenAI says that in September it ‘paused training and evaluation of our most capable models to undertake safety and security work’. Anthropic says it paused the general release of new frontier models until its misuse classifiers improve, and limited one model’s use inside the company. It says it delayed pretraining of its next model ‘by at least six weeks, from November to January’, while smaller-scale internal research continued. It also plans a 14-day wait before a new frontier model is used on research to improve future models.",
    "for": "newcomer",
    "sentence_ids": [
     "release-and-use-delays.s04",
@@ -27212,74 +27220,83 @@
    "locator": "Voluntary actions 2, 4 and 5, with footnotes 7 and 8"
   },
   {
-   "title": "How AI can help build the next AI",
-   "text": "Researchers can use one model to write training code or suggest experiments for its successor. If the successor is better at that work, the process can repeat. This is recursive self-improvement. People can still direct and check each step. Amodei uses ‘full RSI’ for the further possibility of models producing successors without human intervention or understanding. He proposes a waiting period to slow how quickly a new model joins that work.",
+   "title": "Recursive self-improvement: using AI to build the next AI",
+   "text": "Recursive self-improvement, or RSI, is using AI to build the next generation of AI. Amodei defines it as ‘the process of using AI models to improve the next generation of AI models’ and says it is a spectrum. At one end, companies have for years used models for routine work such as writing code to filter data. At the other end is ‘full RSI’, where a model builds its successor ‘without any human intervention and understanding’. He says AI cannot do this yet and that no company should. His proposal is a waiting period, ‘perhaps 60 to 90 days initially’, before a much more capable model is used to improve future models. OpenAI’s proposal concerns how capable models become: ‘evolving limits on how smart superintelligence becomes relative to people’.",
    "for": "newcomer",
    "sentence_ids": [
     "recursive-speed-limit.s01",
     "recursive-speed-limit.s04",
     "recursive-speed-limit.s07",
-    "fourteen-day-experiment.s02"
+    "fourteen-day-experiment.s02",
+    "recursive-speed-limit.s03",
+    "recursive-speed-limit.s05",
+    "oa-limits.s01"
    ],
    "source_id": "amodei-part-2",
    "locator": "Proposed principle 4, A Speed Limit to Prevent Full Recursive Self-Improvement"
   },
   {
-   "title": "A capability threshold and a ceiling",
-   "text": "A capability threshold is a level of ability at which extra requirements apply. Under these proposals, developers would have to show the required safeguards before going further. Both authors support conditions of this kind. OpenAI also proposes a limit on how far AI should exceed human abilities. That limit could rise as people become more capable and safeguards improve. Ask both what protection is required and how much capability is permitted.",
+   "title": "Capability thresholds, and OpenAI’s limit on capability",
+   "text": "Both essays propose capability thresholds. A threshold is a level of ability that a model may not pass until its developer shows the required safeguards. Amodei would have a government agency set the thresholds and block the training or deployment of models that do not meet the requirements. OpenAI would have developers work together on common standards. OpenAI’s first principle is a second kind of limit: ‘evolving limits on how smart superintelligence becomes relative to people’. It says those limits can change as confidence in safety, security and alignment techniques increases and as human capabilities grow, and that society must decide how far AI should exceed human intelligence.",
    "for": "newcomer",
    "sentence_ids": [
     "safety-thresholds.s04",
     "oa-principles.s01",
     "oa-limits.s01",
     "oa-limits.s03",
-    "oa-safeguards.s01"
+    "oa-safeguards.s01",
+    "safety-thresholds.s02",
+    "oa-measurement.s03",
+    "oa-competition.s05"
    ],
    "source_id": "openai-human-control",
    "locator": "First and second principles"
   },
   {
-   "title": "What a perplexity score measures",
-   "text": "Perplexity measures how well a model predicts the next piece of text in a chosen test. Lower scores mean better predictions. Ordinary perplexity has a mathematical minimum of 1. OpenAI’s graph uses log-perplexity, whose minimum is 0. At either minimum, the model would predict the test text perfectly. OpenAI proposes using perplexity alongside other evaluations. People still have to decide which capabilities need stronger safeguards and how much risk is acceptable.",
+   "title": "Perplexity, the measure OpenAI published",
+   "text": "Perplexity measures how well a model predicts the next piece of text. A lower score means better prediction. OpenAI calls it ‘our closest approximation of model IQ’ and proposes it, ‘used alongside other evaluations’, as the basis for shared capability thresholds. It has published its own perplexity over time. Amodei welcomes that as ‘one step towards a capabilities yardstick’ and says Anthropic may release measures of its own. Ordinary perplexity cannot go below 1. Log-perplexity, which OpenAI’s graph uses, cannot go below 0. A score does not say which capabilities need stronger safeguards. People still decide that.",
    "for": "newcomer",
    "sentence_ids": [
     "capability-measurement.s02",
     "oa-measurement.s01",
     "oa-measurement.s03",
-    "oa-reported-pause.s04"
+    "oa-reported-pause.s04",
+    "capability-measurement.s01"
    ],
    "source_id": "openai-perplexity",
    "locator": "Definition of perplexity, 'Perplexity as a shared metric has challenges’, and footnotes 2 and 3"
   },
   {
-   "title": "Congress, the states and claims for harm",
-   "text": "Congress makes federal law. Each US state also has its own legislature. Federal law can prevent states from applying particular rules, which is called pre-emption. Amodei wants national minimum safeguards with room for stronger state protection. He also wants people harmed by careless conduct to retain claims for compensation in court. Those civil claims are a separate route from a regulator ordering a lab to stop.",
+   "title": "Federal law, state law and lawsuits",
+   "text": "Amodei’s proposal depends on three parts of US law: federal law, state law and lawsuits. Congress makes federal law and each state has its own legislature. A federal law can stop states applying their own rules, which is called preemption. Amodei wants a federal bill to be ‘a floor rather than a ceiling’, with states ‘free to go further in most areas’. He also wants a company to stay liable in court for harm it causes when it fails ‘to exercise reasonable care’, even if it complied with AI legislation. OpenAI’s two principles are for ‘common standards’ that AI developers work together to establish.",
    "for": "newcomer",
    "sentence_ids": [
     "federal-floor.s01",
     "federal-floor.s03",
     "civil-liability.s01",
     "civil-liability.s03",
-    "fn-4.s02"
+    "fn-4.s02",
+    "civil-liability.s02"
    ],
    "source_id": "s-97abb57757",
    "locator": "Current Doctrine on the Supremacy Clause, paragraphs on express, field and conflict pre-emption"
   },
   {
-   "title": "Learned behaviour and enforced permissions",
-   "text": "Training can make a model more likely to follow instructions and refuse harmful requests. Its surrounding software controls which files, tools and networks it can reach. A model can be trained to respect a rule without the application reliably enforcing that rule. To assess security, consider both how the model behaves and what damage its permitted actions could cause.",
+   "title": "What a model is trained to do, and what its software permits",
+   "text": "Training shapes what a model tends to do, and the software around it limits what it can reach. Training makes a model more likely to follow instructions and refuse harmful requests. The software decides which files, tools and networks it can use. A model can be trained to respect a rule that the software does not enforce. Amodei’s essay names both kinds of protection: ‘how carefully it is trained’, and ‘highly restricted computing clusters’ for Anthropic’s most sensitive models. OpenAI’s essay names ‘safety, security, and alignment techniques’. To judge security, ask both how the model behaves and what damage its permitted actions could do.",
    "for": "security",
    "sentence_ids": [
     "safety-levers.s03",
     "risk-is-shaped.s01",
-    "restricted-computing.s01"
+    "restricted-computing.s01",
+    "oa-limits.s03"
    ],
    "source_id": "r10-sec-ncsc-prompt-injection-2025",
    "locator": "Sections No data, no instructions; Secure design"
   },
   {
-   "title": "A test result belongs to a particular setup",
-   "text": "A model gets a test score under particular conditions: its version, test tasks, tools and limits on attempts or computing time. Changing those conditions can change the result. The UK’s AI Security Institute varies its methods to match the threat being assessed. For a legal decision, ask which activity the tested setup actually represents.",
+   "title": "What a model’s test score depends on",
+   "text": "A model’s score on a test depends on how the test was run. It changes with the model’s version, the tasks, the tools it was given, and how many attempts or how much computing time it had. The UK’s AI Security Institute varies its methods to match the threat being assessed. This matters to both proposals, because each ties a decision to a measurement. Amodei’s thresholds would block models that do not meet set requirements. OpenAI wants standards that ‘promote consistent application’ and says their interpretation ‘will inevitably require some degree of judgment’.",
    "for": "technical",
    "sentence_ids": [
     "testing-and-auditing.s02",
@@ -27290,74 +27307,83 @@
    "locator": "Section 5, Capability elicitation; applying the tested setup to a legal decision is an inference."
   },
   {
-   "title": "Internal use can reach the outside world",
-   "text": "An AI used only by employees can still act through company systems. OpenAI describes separate stages for research, internal use and public deployment, with different tools and access. An isolated experiment and an assistant allowed to change production code expose different things to harm. That is why legal duties tied only to a public launch can miss consequential uses inside a lab.",
+   "title": "A model used only inside a lab can still cause harm",
+   "text": "A model that only employees use can still act through the company’s systems, or be stolen. Amodei says internal models can cause alignment incidents, or be stolen and misused, ‘just as easily as externally released ones’. His rules would therefore cover training and internal deployment as well as release. OpenAI has described separate stages for research, internal use and public deployment, each with different tools and access. The pause it reports was of ‘training and evaluation’, which come before any public release.",
    "for": "security",
    "sentence_ids": [
     "risk-assessments.s02",
     "testing-and-auditing.s03",
-    "oa-commitment.s01"
+    "oa-commitment.s01",
+    "risk-assessments.s03"
    ],
    "source_id": "s-16cd912d30",
    "locator": "Defense in depth across the model lifecycle; Research deployment; Internal deployment"
   },
   {
-   "title": "Who can stop the work",
-   "text": "An evaluator can find a serious problem without having power to stop a training run. Amodei proposes government authority to block dangerous work, with licensed specialists supplying evidence. He describes a separate company process for his voluntary measures. Ask who must respond to a finding, who can require a pause and what permits work to resume.",
+   "title": "Finding a problem is not the power to stop work",
+   "text": "An evaluator who finds a serious problem cannot stop a training run just by finding it. Someone must hold that power. Amodei would give it to government, through ‘a well-defined administrative process’. Inside Anthropic today, he says, approval by its Responsible Scaling Officer ‘acts as a gate on substantially more powerful training runs or deployments’. OpenAI says progress past a threshold ‘should require demonstrating that sufficient safeguards are in place’. For any such rule, ask who must act on a finding, who can order a pause, and what allows work to resume.",
    "for": "technical",
    "sentence_ids": [
     "testing-and-auditing.s03",
     "embedded-evaluators.s03",
-    "internal-risk-reports.s04"
+    "internal-risk-reports.s04",
+    "oa-safeguards.s01"
    ],
    "source_id": "amodei-part-2",
    "locator": "Proposed Principles, points 2, 3 and 5; Voluntary Actions, risk assessment approval"
   },
   {
-   "title": "Compliance and responsibility",
-   "text": "Passing a required safety test means meeting that test’s requirements. Amodei also wants people harmed by careless conduct to keep their existing route to compensation through the courts. If engineers discover a danger the official test misses, passing the test and responding responsibly to that danger remain separate actions.",
-   "for": "technical",
+   "title": "Amodei: passing the tests does not end liability",
+   "text": "Amodei says complying with AI legislation ‘should not protect AI companies from liability’. A company would still answer in court for harm it causes when it fails ‘to exercise reasonable care’. So if engineers find a danger that the required test misses, passing the test and dealing with the danger are two separate duties. He also says liability alone is not enough, and wants ‘regulation in addition to existing product liability rules’.",
+   "for": "law",
    "sentence_ids": [
     "civil-liability.s01",
     "civil-liability.s02",
-    "civil-liability.s03"
+    "civil-liability.s03",
+    "civil-liability.s04"
    ],
    "source_id": "amodei-part-2",
    "locator": "Proposed Principles, general point on existing tort liability and reasonable care"
   },
   {
-   "title": "What each delay postpones",
-   "text": "Training creates or changes a model. Internal use puts it to work inside a lab. A release makes it available to customers. Holding back each stage postpones a different benefit. Anthropic’s waiting experiment withholds a new model from improving successors, while its pretraining delay postpones the next large training run.",
+   "title": "Delaying training, internal use or release",
+   "text": "A company can delay three things, and each delay postpones something different. A delay to training postpones the next model. A delay to internal use postpones the help a finished model would give the company’s own researchers. A delay to release postpones customers’ use of it and the company’s sales. Anthropic reports all three: a pretraining delay of at least six weeks, limited internal use of one model, and paused general release of new frontier models. OpenAI reports pausing ‘training and evaluation’ of its most capable models.",
    "for": "economics",
    "sentence_ids": [
     "release-and-use-delays.s03",
     "fourteen-day-experiment.s02",
-    "training-delay.s02"
+    "training-delay.s02",
+    "release-and-use-delays.s04",
+    "release-and-use-delays.s05"
    ],
    "source_id": "amodei-part-2",
    "locator": "Voluntary Actions, items 2, 4 and 5"
   },
   {
-   "title": "Safety work during a research delay",
-   "text": "A waiting period can restrict how a new model contributes to its successor while allowing work to protect the current system. Amodei permits security and alignment work after an internal safety decision, while excluding work aimed at improving future capabilities. He also acknowledges borderline cases. Reviewers need to understand what a project produces and how the result will be used. Calling a project security research does not answer those questions.",
+   "title": "Which work continues during a delay",
+   "text": "Both companies describe delays during which safety work goes on. OpenAI says it paused training and evaluation ‘to undertake safety and security work’. Amodei’s waiting period stops a new model being used to make future models more capable, and he says a model judged safe for internal use should be ‘swiftly deployed for security, alignment, and other squarely safety-targeted work’. He adds that ‘these lines are not always sharp’ and that any exception must be narrow, so that it ‘cannot be gamed’. A reviewer has to look at what a project produces and how the result is used. Calling it security research does not answer that.",
    "for": "security",
    "sentence_ids": [
     "recursive-speed-limit.s07",
     "fn-3.s01",
     "fn-7.s01",
-    "fn-7.s02"
+    "fn-7.s02",
+    "oa-reported-pause.s02",
+    "fn-3.s02"
    ],
    "source_id": "amodei-part-2",
    "locator": "A Speed Limit to Prevent Full RSI; footnotes 3 and 7"
   },
   {
-   "title": "Private and public costs",
-   "text": "A delay can cost a developer sales while customers obtain similar help from a rival. It can also postpone useful work for which no substitute is available. Those are different losses. To assess the economic effects, ask who loses what, who benefits from the precaution, and what would have happened without it. The company’s reported commercial cost is only part of that comparison.",
-   "for": "technical",
+   "title": "What a delay costs the company, and the public",
+   "text": "Both companies say their delays cost them. A cost to a company is different from a cost to the public. OpenAI says its September pause came ‘at a real competitive cost to OpenAI’. Amodei calls Anthropic’s delays ‘costly’ and its six-week delay ‘very substantial’, because US frontier companies ‘are rarely more than a few months apart’. Those are costs to the company: sales and position lost to a rival. A delay can also postpone useful work that nobody else supplies, which is a cost to the public. To weigh a delay, ask who loses what, who gains from the precaution, and what would have happened without it.",
+   "for": "economics",
    "sentence_ids": [
     "release-and-use-delays.s03",
     "oa-reported-pause.s03",
-    "oa-competition.s02"
+    "oa-competition.s02",
+    "oa-reported-pause.s02",
+    "training-delay.s03"
    ],
    "source_id": "openai-human-control",
    "locator": "Competition and reported delay paragraphs. The distinction between private and public costs is explanatory analysis using hypothetical substitutes."

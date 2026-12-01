@@ -354,39 +354,149 @@ a.essay-switch__option[data-essay]:hover {
 
 /* ---- The guided tour ------------------------------------------------------------------ */
 
-/* What the step describes, ringed in amber. The ring takes no clicks. */
+/* What the step describes, ringed in amber. The ring takes no clicks. Its outermost shadow dims
+   the rest of the page a little, so the ring is where the eye goes. */
 .tour-ring {
+  --tour-dim: rgb(36 26 12 / 0.16);
   position: fixed;
   z-index: 40;
   border: 2px solid var(--lit-line);
   border-radius: 10px;
   box-shadow:
     0 0 0 4px color-mix(in oklab, var(--lit-line) 22%, transparent),
-    0 0 26px var(--lit-glow);
+    0 0 26px var(--lit-glow),
+    0 0 0 200vmax var(--tour-dim);
   pointer-events: none;
+  animation: tour-ring-in 320ms var(--ease-out) both;
+}
+
+:root[data-theme="dark"] .tour-ring {
+  --tour-dim: rgb(8 6 14 / 0.34);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tour-ring {
+    --tour-dim: rgb(8 6 14 / 0.34);
+  }
+}
+
+/* Going to the next subject the ring travels there. Once it has landed it keeps to its subject
+   as the page scrolls, with no transition to lag behind. */
+.tour-ring[data-travel] {
+  transition:
+    left 460ms var(--ease-move),
+    top 460ms var(--ease-move),
+    width 460ms var(--ease-move),
+    height 460ms var(--ease-move);
+}
+
+.tour-ring__pulse {
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--lit-line);
+  border-radius: inherit;
+  opacity: 0;
+  animation: tour-pulse 900ms 380ms var(--ease-out) both;
+}
+
+@keyframes tour-ring-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes tour-pulse {
+  from {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.035, 1.22);
+  }
+}
+
+/* Where the tour clicked for you. */
+.tour-tap {
+  position: fixed;
+  z-index: 42;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  border: 2px solid var(--lit-line);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--lit-line) 30%, transparent);
+  pointer-events: none;
+  animation: tour-tap 620ms var(--ease-out) both;
+}
+
+@keyframes tour-tap {
+  from {
+    opacity: 1;
+    transform: scale(0.25);
+  }
+  60% {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
 }
 
 .tour {
   position: fixed;
   inset: auto;
   z-index: 41;
-  width: min(24rem, calc(100vw - 24px));
+  width: min(19.5rem, calc(100vw - 24px));
   margin: 0;
-  padding: 0.85rem 1rem 0.9rem;
+  padding: 0.8rem 0.95rem 0.8rem;
   border: 1px solid var(--lit-line);
   border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-sheet);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 260ms var(--ease-out);
 }
 
-.tour__count {
-  color: var(--ink-3);
-  font-size: var(--fs-xs);
+/* Between steps the card is out of sight. It comes back beside the ring, rising a little. */
+.tour[data-waiting] {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition-duration: 110ms;
+}
+
+/* The steps as dots: done, the one in hand, and to come. */
+.tour__dots {
+  display: flex;
+  gap: 4px;
+}
+
+.tour__dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--ink-3) 45%, transparent);
+  transition:
+    width 260ms var(--ease-move),
+    background-color 260ms var(--ease-out);
+}
+
+.tour__dots span[data-done] {
+  background: color-mix(in oklab, var(--lit-line) 60%, transparent);
+}
+
+.tour__dots span[data-on] {
+  width: 16px;
+  background: var(--lit-line);
 }
 
 .tour__title {
-  margin-top: 0.1rem;
+  margin-top: 0.55rem;
   font-size: 1.0625rem;
   font-weight: 650;
   line-height: 1.3;
@@ -395,17 +505,17 @@ a.essay-switch__option[data-essay]:hover {
 .tour__body {
   display: grid;
   gap: 0.6rem;
-  margin-top: 0.4rem;
+  margin-top: 0.25rem;
   color: var(--ink-2);
   font-size: var(--fs-ui);
-  line-height: 1.5;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
 /* What to do yourself: one line, set apart from the description by a rule. */
 .tour__yours {
-  margin-top: 0.65rem;
-  padding-top: 0.6rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
   border-top: 1px solid var(--rule);
   color: var(--ink);
   font-size: var(--fs-ui);
@@ -427,7 +537,7 @@ a.essay-switch__option[data-essay]:hover {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  margin-top: 0.85rem;
+  margin-top: 0.7rem;
 }
 
 .tour__skip {

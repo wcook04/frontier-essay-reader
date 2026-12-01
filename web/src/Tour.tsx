@@ -4,6 +4,11 @@
 // comparison is opened, a claim of the map is opened. The page under the card stays live, so every
 // step can be tried there and then.
 //
+// A card is a title, one or two short sentences and one line on what to try. Between steps the
+// ring travels from the last thing to the next and the rest of the page is dimmed a little, so the
+// eye is led there; the card fades out and comes back beside the ring. Where a step clicks
+// something for you, a small ripple marks the place it clicked.
+//
 // It starts only when asked for (the "?" in the top bar, "Show me around" under an essay's title,
 // or the "?" key), it can be left at any step with Skip or Escape, and it ends at the address it
 // began on. A step whose subject is not on this screen (a phone has no graph) is passed over.
@@ -53,6 +58,20 @@ const onScreen = (el: HTMLElement) => {
 /** The pointer arriving on an element, as the page's own listeners see it, and leaving again. */
 const point = (el: HTMLElement, on: boolean) => el.dispatchEvent(new PointerEvent(on ? "pointerover" : "pointerout", { bubbles: true, relatedTarget: document.body }));
 
+/** A ripple where the tour clicks or points for you, so the change that follows has a visible cause. */
+function tap(el: HTMLElement | null | undefined) {
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const mark = document.createElement("span");
+  mark.className = "tour-tap";
+  mark.setAttribute("aria-hidden", "true");
+  mark.style.left = `${Math.round(rect.left + Math.min(rect.width / 2, 120))}px`;
+  mark.style.top = `${Math.round(rect.top + rect.height / 2)}px`;
+  document.body.append(mark);
+  window.setTimeout(() => mark.remove(), 900);
+}
+
 // The sentence the first step selects: one a few lines below the one the panel is already on.
 let picked: string | null = null;
 function aSentence(): HTMLElement | null {
@@ -72,9 +91,10 @@ const STEPS: Step[] = [
     target: aSentence,
     sides: ["below", "above", "right"],
     title: "Every sentence opens",
-    body: <p>The essay is printed word for word. Select a sentence and the panel on the right explains it. The amber line shows which sentence the panel is on. This one has just been selected for you.</p>,
-    yours: "Click any other sentence.",
+    body: <p>Click a sentence and the panel on the right explains it. One has been selected for you.</p>,
+    yours: "Click another sentence.",
     show(target, route) {
+      tap(target);
       if (route.view === "read" && target.dataset.s) go(href({ view: "read", edition: route.edition, sentence: target.dataset.s, pane: "notes" }));
     },
   },
@@ -83,13 +103,13 @@ const STEPS: Step[] = [
     target: first(".mode-switch"),
     sides: ["below", "left", "above"],
     title: "Auto select and Manual",
-    body: <p>Selecting a sentence turns on Manual: the panel stays on that sentence while you scroll. On Auto select it follows whichever sentence you are reading.</p>,
+    body: <p>Auto select follows the sentence you are reading. Manual stays on the one you clicked.</p>,
     yours: (
       <>
         <span className="tour__keys">
           <Key>←</Key> <Key>→</Key>
         </span>{" "}
-        step one sentence. <Key>Esc</Key> goes back to Auto select.
+        step a sentence. <Key>Esc</Key> returns to Auto select.
       </>
     ),
   },
@@ -98,15 +118,10 @@ const STEPS: Step[] = [
     target: first(".pane__body"),
     sides: ["left", "above", "below"],
     title: "The notes on a sentence",
-    body: (
-      <p>
-        First a paragraph on what the sentence means. Under it, questions you might ask: the first has been opened for you. A word with a dotted line under it has a definition. The tabs above hold the dated events, the sources and what the other essay says; a grey tab has
-        nothing for this sentence.
-      </p>
-    ),
+    body: <p>What the sentence means, then questions that open. A dotted word has a definition.</p>,
     yours: (
       <>
-        Open another question, or point at a dotted word.{" "}
+        Open a question.{" "}
         <span className="tour__keys">
           <Key>1</Key>–<Key>4</Key>
         </span>{" "}
@@ -116,6 +131,7 @@ const STEPS: Step[] = [
     show(target) {
       if (target.querySelector(".ask[data-open]")) return;
       const question = target.querySelector<HTMLElement>(".asks .ask:not([data-quiet]) .ask__q");
+      tap(question);
       question?.click();
       return () => {
         if (question?.getAttribute("aria-expanded") === "true") question.click();
@@ -127,8 +143,8 @@ const STEPS: Step[] = [
     target: first(".dock"),
     sides: ["above", "left"],
     title: "The graph of claims",
-    body: <p>The framed card is the claim this sentence makes. On its left are the claims that back it, on its right the claims it leads to. One card is being pointed at for you: the line under the graph says how the two claims are linked, and the essay marks the sentences that make that claim with a dashed line.</p>,
-    yours: "Click a card to go to its sentences. “Back to the sentence” brings you back.",
+    body: <p>The framed card is this sentence’s claim, between the claims that back it and the claims it leads to.</p>,
+    yours: "Click a card to go to its sentences.",
     show(target) {
       // The first card whose sentences are on screen, so the dashed line can be seen; else the first
       // card. The page marks the sentences a moment after the pointer arrives, so each card is given one.
@@ -147,6 +163,7 @@ const STEPS: Step[] = [
         }
         point(on, true);
         timer = window.setTimeout(seek, 160);
+        if (next === 1) tap(on);
       };
       seek();
       return () => {
@@ -160,9 +177,10 @@ const STEPS: Step[] = [
     target: first(".pt .pt__row"),
     sides: ["above", "below"],
     title: "Compare",
-    body: <p>Each row is one point, with each essay’s position in a line. The rows are grouped by whether the essays differ, agree, or only one of them takes the point up. The first row has been opened for you: under it are each author’s own sentences.</p>,
-    yours: "Click a row to open it. Click a quoted sentence to read it in its essay.",
+    body: <p>One row for each point, with each essay’s position. A row opens to the authors’ own sentences.</p>,
+    yours: "Click a row.",
     show(target) {
+      tap(target);
       if (target.getAttribute("aria-expanded") !== "true") target.click();
     },
   },
@@ -181,9 +199,10 @@ const STEPS: Step[] = [
     },
     sides: ["below", "above", "right", "left"],
     title: "Reasoning map",
-    body: <p>Every claim of an essay is a card, and a line joins a claim to the claim it supports. This claim has been opened for you: the panel beside the map gives the claim in full, the case for and against it, and the sentences that make it.</p>,
-    yours: "Click any claim. Drag to move the map, and scroll or pinch to zoom.",
+    body: <p>Each card is a claim. A line joins it to the claim it supports.</p>,
+    yours: "Click a claim. Drag to move, scroll to zoom.",
     show(target) {
+      tap(target);
       if (target.dataset.claim && !target.hasAttribute("data-selected")) go(href({ view: "map", claim: target.dataset.claim }));
     },
   },
@@ -192,18 +211,18 @@ const STEPS: Step[] = [
     target: first(".bg__row"),
     sides: ["below", "right", "above"],
     title: "Background",
-    body: <p>What the essays assume you already know, as a list of short pieces. A line gives a piece’s title and its first sentence. Each essay’s argument in ten sentences is at the foot of the list.</p>,
-    yours: "Click a line to read the whole piece and to see the sentences where it matters.",
+    body: <p>What the essays assume you already know, in short pieces.</p>,
+    yours: "Click a line to open it.",
   },
   {
     at: () => href({ view: "background" }),
     target: first(".topbar__more"),
     sides: ["below"],
     title: "More",
-    body: <p>Four more pages are in this menu: every question the notes answer, the glossary of every term the site defines, the timeline of dated events, and every source. Search and what this site is are there too.</p>,
+    body: <p>Questions, the glossary, the timeline and the sources.</p>,
     yours: (
       <>
-        <Key>/</Key> opens search from anywhere. <Key>?</Key> starts this tour again.
+        <Key>/</Key> searches. <Key>?</Key> starts this tour again.
       </>
     ),
   },
@@ -218,6 +237,15 @@ export function Tour() {
   latest.current = route;
   const [n, setN] = useState(0);
   const [box, setBox] = useState<DOMRect | null>(null);
+  // The step whose subject has been found. Until the step in hand is that one, the ring is still on
+  // the last subject and the card is out of sight.
+  const [found, setFound] = useState(-1);
+  // True for the moment the ring is travelling to a new subject. After it, the ring follows the
+  // page as it scrolls without lagging behind.
+  const [travel, setTravel] = useState(false);
+  // False from the moment a step is left until its successor's card may show: the card fades out
+  // where it is, and comes back beside the ring once the ring is well on its way.
+  const [ready, setReady] = useState(false);
   const began = useRef(window.location.hash);
   const way = useRef<1 | -1>(1);
   const card = useRef<HTMLDivElement>(null);
@@ -239,11 +267,13 @@ export function Tour() {
   useEffect(() => {
     if (n === 0) picked = null;
     go(step.at(latest.current));
-    setBox(null);
+    setReady(false);
     let waited = 0;
     let found = false;
     let undo: (() => void) | void;
     let showing = 0;
+    let landing = 0;
+    let reveal = 0;
     const look = () => {
       const el = step.target();
       const rect = el?.getBoundingClientRect();
@@ -251,10 +281,14 @@ export function Tour() {
         if (!found) {
           found = true;
           if (!onScreen(el) && rect.height < window.innerHeight * 0.6) el.scrollIntoView({ block: "center" });
+          setFound(n);
+          setTravel(true);
+          landing = window.setTimeout(() => setTravel(false), 520);
+          reveal = window.setTimeout(() => setReady(true), 240);
           showing = window.setTimeout(() => {
             const now = step.target();
             if (now && step.show) undo = step.show(now, latest.current);
-          }, 650);
+          }, 780);
         }
         const now = el.getBoundingClientRect();
         return setBox((was) => (was && was.x === now.x && was.y === now.y && was.width === now.width && was.height === now.height ? was : now));
@@ -275,6 +309,8 @@ export function Tour() {
     return () => {
       window.clearInterval(timer);
       window.clearTimeout(showing);
+      window.clearTimeout(landing);
+      window.clearTimeout(reveal);
       window.removeEventListener("resize", look);
       window.removeEventListener("scroll", look, true);
       if (undo) undo();
@@ -285,7 +321,8 @@ export function Tour() {
   // The card goes on the first of the step's sides that has room, and stays inside the window.
   useLayoutEffect(() => {
     const node = card.current;
-    if (!node || !box) return;
+    // The card keeps its place while it fades out, and is placed anew as it comes back.
+    if (!node || !box || !ready) return;
     const w = node.offsetWidth;
     const h = node.offsetHeight;
     const top = (document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0) + EDGE;
@@ -304,9 +341,9 @@ export function Tour() {
     node.style.left = `${Math.round(where.left)}px`;
     node.style.top = `${Math.round(where.top)}px`;
     node.dataset.side = side ?? "over";
-  }, [box, n, step.sides]);
+  }, [box, n, ready, step.sides]);
 
-  const shown = box !== null;
+  const shown = box !== null && found === n && ready;
   useEffect(() => {
     if (shown) card.current?.querySelector<HTMLElement>(".tour__next")?.focus({ preventScroll: true });
   }, [n, shown]);
@@ -327,11 +364,16 @@ export function Tour() {
   if (!box) return null;
   return (
     <>
-      <div className="tour-ring" aria-hidden="true" style={{ left: box.left - 5, top: box.top - 5, width: box.width + 10, height: box.height + 10 }} />
+      <div className="tour-ring" aria-hidden="true" data-travel={travel ? "" : undefined} style={{ left: box.left - 5, top: box.top - 5, width: box.width + 10, height: box.height + 10 }}>
+        {/* One pulse each time the ring lands on a new subject. */}
+        <span key={found} className="tour-ring__pulse" />
+      </div>
       {/* Not a dialog element: the page's keys stay live under it. */}
-      <div ref={card} className="tour" role="dialog" aria-modal="false" aria-labelledby="tour-title">
-        <p className="tour__count num">
-          {n + 1} of {STEPS.length}
+      <div ref={card} className="tour" role="dialog" aria-modal="false" aria-labelledby="tour-title" data-waiting={shown ? undefined : ""}>
+        <p className="tour__dots" role="img" aria-label={`Step ${n + 1} of ${STEPS.length}`}>
+          {STEPS.map((each, index) => (
+            <span key={each.title} data-on={index === n ? "" : undefined} data-done={index < n ? "" : undefined} />
+          ))}
         </p>
         <h2 id="tour-title" className="tour__title">
           {step.title}
@@ -342,7 +384,7 @@ export function Tour() {
         </p>
         <p className="tour__foot">
           <button type="button" className="tour__skip" onClick={end}>
-            Skip the tour
+            Skip
           </button>
           {n > 0 && (
             <button type="button" className="control" onClick={() => move(-1)}>
