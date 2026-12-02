@@ -25,8 +25,65 @@ STATE = """() => ({
   essay: document.querySelector('.essay__title')?.textContent,
 })"""
 
+def check_graph_ports(browser):
+    """Measure the painted wire ends in screen space, including the arrow tips."""
+    ports = """root => {
+      const targets = [...root.querySelectorAll('.lg__group[data-side="after"]')];
+      const subject = root.querySelector(".lg__subject").getBoundingClientRect();
+      const wires = [...root.querySelectorAll(".lg__wires g")];
+      if (targets.length !== 2 || wires.length !== 2) throw new Error("Expected both outgoing relations");
+      const projected = path => path.getPointAtLength(0).matrixTransform(path.getScreenCTM());
+      return wires.flatMap((wire, index) => {
+        const tail = projected(wire.querySelector(".wire"));
+        const tip = projected(wire.querySelector(".wire-head"));
+        const target = targets[index].getBoundingClientRect();
+        return [Math.abs(tail.x - subject.right), Math.abs(tip.x - target.left),
+          Math.abs(tip.y - (target.top + target.height / 2)),
+          Math.max(0, subject.top - tail.y, tail.y - subject.bottom)];
+      });
+    }"""
+    for width, height, motion in [(1280, 790, "reduce"), (1440, 860, "reduce"), (2560, 1236, "reduce"), (1440, 860, "no-preference")]:
+        page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion=motion)
+        try:
+            page.goto(URL + "/#/read/amodei", wait_until="domcontentloaded")
+            page.locator(".s[data-s]").nth(6).click()
+            graph = page.locator(".lg__world")
+            subject = graph.locator(".lg__subject", has_text="Choices can reduce AI risk")
+            subject.wait_for()
+            graph.locator(".wire-head").nth(1).wait_for(state="attached")
+            assert graph.locator(".lg__group .claim__title").all_text_contents() == [
+                "AI should be built with time for safety", "A company can encourage rivals to be safer",
+            ]
+            page.evaluate("document.fonts.ready")
+
+            def attached():
+                page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                distances = graph.evaluate(ports)
+                assert max(distances) < 1.5, (width, motion, distances)
+
+            attached()
+            for key in ["+", "+", "-", "0"]:
+                before = graph.evaluate("el => getComputedStyle(el).transform")
+                subject.press(key)
+                attached()
+                assert graph.evaluate("el => getComputedStyle(el).transform") != before
+            resting = subject.bounding_box()
+            for card in graph.locator(".lg__group .claim").all():
+                card.hover()
+                attached()
+                box = subject.bounding_box()
+                assert all(abs(box[k]-resting[k]) < 1 for k in ["x","y","width","height"]), (width, motion, resting, box)
+            print("connected graph", {"width": width, "height": height, "motion": motion})
+        finally:
+            page.close()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
+    check_graph_ports(browser)
+    if "--graph-only" in sys.argv:
+        browser.close()
+        sys.exit(0)
     page = browser.new_page(viewport={"width": 1440, "height": 790})
     errors = []
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)

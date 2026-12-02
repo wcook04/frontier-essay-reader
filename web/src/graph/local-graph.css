@@ -131,10 +131,21 @@
 }
 
 .lg__wires {
+  width: 100%;
+  height: 100%;
   position: absolute;
   inset: 0;
   overflow: visible;
   pointer-events: none;
+}
+
+/* The fitter measures several trial widths within one frame. Keep these
+   coordinates synchronous even when the reduced-motion rule sets a duration
+   on every element. The overlay and cards use the same CSS-pixel space. */
+.lg__world,
+.lg__wires,
+.lg__wires path {
+  transition-property: none;
 }
 
 .lg__tools {

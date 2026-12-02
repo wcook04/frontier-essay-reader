@@ -85,7 +85,7 @@ export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNo
   const world = useRef<HTMLDivElement>(null);
   const cam = useRef({ x: 0, y: 0, k: 1 });
   const auto = useRef(true);
-  const [wires, setWires] = useState<{ w: number; h: number; list: Wire[] } | null>(null);
+  const [wires, setWires] = useState<Wire[]>([]);
   const [hot, setHot] = useState<string | null>(null);
 
   const model = useMemo(() => {
@@ -183,18 +183,15 @@ export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNo
   const measure = useCallback(() => {
     const w = world.current;
     if (!w) return;
+    const origin = w.getBoundingClientRect();
+    const scale = new DOMMatrixReadOnly(getComputedStyle(w).transform).a;
     const box = (el: HTMLElement | null) => {
       if (!el) return null;
-      let x = 0;
-      let y = 0;
-      for (let node: HTMLElement | null = el; node && node !== w; node = node.offsetParent as HTMLElement | null) {
-        x += node.offsetLeft;
-        y += node.offsetTop;
-      }
-      return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+      const rect = el.getBoundingClientRect();
+      return { x: (rect.left - origin.left) / scale, y: (rect.top - origin.top) / scale, w: rect.width / scale, h: rect.height / scale };
     };
     const c = box(w.querySelector<HTMLElement>(".lg__subject"));
-    if (!c) return setWires(null);
+    if (!c) return;
     const head = 7;
     const arrow = (x: number, y: number) => `M${x.toFixed(1)} ${y.toFixed(1)} l${-head} ${(-head * 0.6).toFixed(1)} v${(head * 1.2).toFixed(1)} z`;
     // From (x1, y1) rightward to (x2, y2): leaves and arrives level, with the arrowhead on a straight run.
@@ -222,7 +219,7 @@ export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNo
       const x = c.x + c.w / 2;
       list.push({ key: "beside", d: `M${x} ${c.y + c.h} V${beside.y}`, head: null, plain: true });
     }
-    setWires({ w: w.offsetWidth, h: w.offsetHeight, list });
+    setWires((prior) => prior.length === list.length && prior.every((wire, i) => wire.key === list[i].key && wire.d === list[i].d && wire.head === list[i].head) ? prior : list);
   }, []);
 
   // Fit first, since the fit sets the width the cards are laid out in, then draw the lines.
@@ -386,9 +383,9 @@ export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNo
           {model.beside && group(model.beside)}
         </div>
         {model.after.length > 0 && <div className="lg__col lg__col--after">{model.after.map(group)}</div>}
-        {wires && (
-          <svg className="lg__wires" width={wires.w} height={wires.h} viewBox={`0 0 ${wires.w} ${wires.h}`} aria-hidden="true">
-            {wires.list.map((wire) => (
+        {wires.length > 0 && (
+          <svg className="lg__wires" aria-hidden="true">
+            {wires.map((wire) => (
               <g key={wire.key}>
                 <path className="wire" data-rel={wire.plain ? "complements" : undefined} d={wire.d} />
                 {wire.head && <path className="wire-head" d={wire.head} />}
