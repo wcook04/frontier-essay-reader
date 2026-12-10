@@ -1,5 +1,5 @@
 // One line across the top: the site's name, the two essays as a switch, four views (Read, Compare,
-// Reasoning map, Background), and a "More" menu that holds the other four views, search, what the site is and the
+// Reasoning map, Timeline), and a "More" menu that holds the other four views, search, what the site is and the
 // reading library. At the end: the "?" that starts the guided tour, the scheme, and whose site it is.
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -26,14 +26,14 @@ const VIEWS: View[] = [
   { view: "read", label: "Read", title: "Read an essay with its notes" },
   { view: "compare", label: "Compare", title: "Where the two essays disagree and agree, point by point" },
   { view: "map", label: "Reasoning map", title: "Each essay’s claims and how one claim supports another" },
-  { view: "background", label: "Background", title: "What the two essays assume you already know, in short pieces" },
+  { view: "timeline", label: "Timeline", title: "The dated events behind the two essays, each with its source" },
 ];
 
 /** The views under "More", each with a line on what it holds. */
 const MORE: View[] = [
   { view: "questions", label: "Questions", title: "Every question the notes answer, beside its sentence" },
   { view: "glossary", label: "Glossary", title: "Every term, person, organisation and law the site defines" },
-  { view: "timeline", label: "Timeline", title: "The dated events behind the two essays, each with its source" },
+  { view: "background", label: "Background", title: "What the two essays assume you already know, in short pieces" },
   { view: "sources", label: "Sources", title: "Every source the authors link and this site cites" },
 ];
 

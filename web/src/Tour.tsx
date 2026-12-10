@@ -215,11 +215,11 @@ const STEPS: Step[] = [
     yours: "Click a line to open it.",
   },
   {
-    at: () => href({ view: "background" }),
+    at: () => href({ view: "timeline" }),
     target: first(".topbar__more"),
     sides: ["below"],
     title: "More",
-    body: <p>Questions, the glossary, the timeline and the sources.</p>,
+    body: <p>Background, questions, the glossary and sources are under More.</p>,
     yours: (
       <>
         <Key>/</Key> searches. <Key>?</Key> starts this tour again.
