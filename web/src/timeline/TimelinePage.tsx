@@ -1,4 +1,4 @@
-// Every dated event the research recorded for Amodei's essay, in order. The strip at the top has
+// Every dated event the research recorded for the two essays, newest first. The strip at the top has
 // one bar per month, grouped by year, and jumps to that month. A crowded year is listed under
 // month headings. Each event names its sources and links to the sentences it bears on; the dots
 // beside it are those sentences' topics.
@@ -39,7 +39,7 @@ export function TimelinePage({ route }: { route: Route }) {
         (!sentence || event.sentences.includes(sentence) || event.context.includes(sentence)) &&
         (!kind || event.kind === kind) &&
         (!words || `${event.title} ${event.actor} ${event.text}`.toLowerCase().includes(words)),
-    );
+    ).reverse();
   }, [doc, sentence, kind, query]);
 
   const years = useMemo(() => {
@@ -138,7 +138,7 @@ export function TimelinePage({ route }: { route: Route }) {
                 ) : (
                   <span key={name} className="tlp__bar tlp__bar--none" />
                 );
-              })}
+              }).reverse()}
             </div>
             <button type="button" className="tlp__yrname" onClick={() => jump(`y-${year}`)} title={`${plural(events.length, "event")} in ${year}`}>
               <span className="num">{year}</span> <span className="count num">{events.length}</span>
@@ -203,13 +203,13 @@ export function TimelinePage({ route }: { route: Route }) {
               {year} <span className="count">{events.length}</span>
             </h2>
             <div className="tlp__rows">
-              {before.map((event, index) => [heading(year, events, event, before[index - 1]), row(event)])}
+              {after.map((event, index) => [heading(year, events, event, after[index - 1]), row(event)])}
               {year === essayYear && !kind && !query.trim() && (
                 <p className="stl__essay stl__essay--page">
                   <span className="num">{dayWords(essayDay)}</span> Both essays are published
                 </p>
               )}
-              {after.map((event, index) => [heading(year, events, event, index ? after[index - 1] : before[before.length - 1]), row(event)])}
+              {before.map((event, index) => [heading(year, events, event, index ? before[index - 1] : after[after.length - 1]), row(event)])}
             </div>
           </section>
         );

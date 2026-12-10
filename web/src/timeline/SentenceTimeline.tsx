@@ -1,4 +1,4 @@
-// The pane's Timeline tab: the dated events the research ties to the sentence in hand, oldest
+// The pane's Timeline tab: the dated events the research ties to the sentence in hand, newest
 // first under year headings, with the essay's own publication marked in its place so the reader
 // sees what came before it and what is planned for after.
 
@@ -37,7 +37,7 @@ export function SentenceTimeline({ edition, statement }: { edition: Edition; sta
     const at = items.findIndex((item) => !item.essay && dayKey(item.event.start) > dayKey(day));
     items.splice(at < 0 ? items.length : at, 0, { essay: true, day });
     const out = new Map<string, Item[]>();
-    for (const item of items) {
+    for (const item of items.reverse()) {
       const year = (item.essay ? item.day : item.event.start).slice(0, 4);
       out.set(year, [...(out.get(year) ?? []), item]);
     }
