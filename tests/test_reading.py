@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from frontier_reader import Corpus, CorpusError
+from frontier_reader.bundle import export_bundle, verify_bundle
 from frontier_reader.corpus import DATA_DIR, stored, term_marker
 
 
@@ -79,10 +80,10 @@ class ReadingTests(unittest.TestCase):
 
     def test_source_catalog_keeps_author_links_apart_from_added_sources(self):
         rows = {row["id"]: row for row in self.reader.source_catalog()["sources"]}
-        self.assertEqual(set(rows), set(self.raw["sources"]))
+        self.assertGreaterEqual(set(rows), set(self.raw["sources"]))
         self.assertEqual({key for key, row in rows.items() if row["essay_of"]}, {"amodei-part-2", "openai-human-control"})
         for key, row in rows.items():
-            self.assertEqual(bool(row["linked_by"]), self.raw["sources"][key].get("cited_in_essay") is True, key)
+            self.assertEqual(bool(row["linked_by"]), self.raw["sources"].get(key, {}).get("cited_in_essay") is True, key)
             self.assertNotIn("aliases", row)
         self.assertEqual(rows["openai-perplexity"]["linked_by"], ["amodei", "openai"])
         self.assertEqual(rows["machines-of-loving-grace"]["linked_by"], [])
@@ -224,8 +225,8 @@ class ReadingTests(unittest.TestCase):
         self.assert_rejected_commentary(lambda d: d["sentences"]["oa-limits.s01"]["notes_drop"].append("oa-limits.s02#r8-1"), "another sentence")
 
     def test_the_revision_is_laid_over_the_earlier_record(self):
-        c = self.reader
-        revision = self.record["revision"]
+        c, record = self._load_edition()
+        revision = record["revision"]
         before = stored(revised=False)
         self.assertEqual(revision["snapshots"], {key: row["snapshot"]["sha256"] for key, row in self.raw["editions"].items()})
         self.assertEqual(set(revision["sentences"]), set(c.sentence_ids))
@@ -246,7 +247,7 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(c.catalog()["counts"]["cited_phrases"], cited)
         # A note says what it tells you, a withdrawn note is gone, and a note added by hand is never withdrawn.
         held = {note["id"]: note for rows in before["notes"]["sentences"].values() for note in rows}
-        shown = {note["id"]: note for rows in self.record["notes"]["sentences"].values() for note in rows}
+        shown = {note["id"]: note for rows in record["notes"]["sentences"].values() for note in rows}
         gone = set(revision["notes"]["dropped"])
         self.assertEqual(set(shown), (set(held) - gone) | {note["id"] for rows in revision["notes"]["added"].values() for note in rows})
         self.assertGreater(sum("tells" in note for note in shown.values()) / len(shown), 0.95)
@@ -290,7 +291,7 @@ class ReadingTests(unittest.TestCase):
         change(revision)
         with tempfile.TemporaryDirectory() as scratch:
             for path in DATA_DIR.iterdir():
-                if path.is_file():
+                if path.is_file() and path.name != "editorial.json":
                     (Path(scratch) / path.name).write_bytes(path.read_bytes() if path.name != "revision.json" else json.dumps(revision).encode())
             with self.assertRaisesRegex(CorpusError, pattern):
                 Corpus.load(Path(scratch))
@@ -309,10 +310,119 @@ class ReadingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             # The rules for commentary.json are checked on it alone, without the later revision laid over it.
             for path in DATA_DIR.iterdir():
-                if path.is_file() and path.name != "revision.json":
+                if path.is_file() and path.name not in {"revision.json", "editorial.json"}:
                     (Path(scratch) / path.name).write_bytes(path.read_bytes() if path.name != "commentary.json" else json.dumps(stored).encode())
             with self.assertRaisesRegex(CorpusError, pattern):
                 Corpus.load(Path(scratch))
+
+    def _load_edition(self, editorial=None, *, revised=True):
+        with tempfile.TemporaryDirectory() as scratch:
+            folder = Path(scratch)
+            for path in DATA_DIR.iterdir():
+                if path.is_file() and path.name != "editorial.json":
+                    (folder / path.name).write_bytes(path.read_bytes())
+            if editorial is not None:
+                (folder / "editorial.json").write_text(json.dumps(editorial), encoding="utf-8")
+            return Corpus.load(folder, revised=revised), stored(folder, revised=revised)
+
+    def _editorial(self):
+        return {"schema": "frontier-reader.editorial.v1", "snapshots": self.record["revision"]["snapshots"]}
+
+    def test_editorial_clips_reach_the_reader_and_the_reverse_index(self):
+        editorial = self._editorial()
+        sid = "oa-limits.s01"
+        url = "https://www.youtube.com/watch?v=qXwZiW2ZYTQ"
+        other_url = "https://www.youtube.com/watch?v=qxwZiW2ZYTQ"
+        video = {"url": url, "title": "Recorded interview", "publisher": "Interviewer", "date": "2026-12-01",
+                 "kind": "video", "party": "press"}
+        clip = {"start": 3670, "end": 3681}
+        ref = {"source_id": "interview", "clip": clip}
+        other_ref = {"source_id": "second-interview", "clip": {"start": 2, "end": 10}}
+        note_id = f"{sid}#editorial-1"
+        event = {"id": "interview-event", "start": "2026-12-01", "end": "", "public": "", "planned": False,
+                 "kind": "statement", "actor": "Interviewer", "title": "The interview airs", "text": "The interviewer published the discussion.",
+                 "limit": "", "sources": [ref, other_ref], "sentences": [sid], "context": []}
+        graph = self.record["corpus"]["argument"]
+        claim, = graph["theses"][:1]
+        source = next(key for key in graph["nodes"] if key != claim and
+                      not any(edge["from"] == key and edge["to"] == claim for edge in graph["edges"]))
+        edge = {"from": source, "to": claim, "relation": "complements", "why": "The claims give two reasons for the proposal."}
+        editorial.update(sources={"interview": video, "second-interview": {**video, "url": other_url}},
+                         sentences={sid: {"commentary": "🌐 The interview adds context.", "cites": [
+                             {**ref, "start": 2, "end": 15, "quote": "The interview"}], "questions_add": [
+                             {**ref, "q": "What was discussed?", "a": "The interviewer asked about safeguards.",
+                              "for": "", "locator": "Discussion of safeguards"}], "notes_first": [note_id]}},
+                         notes={sid: [{**ref, "id": note_id, "heading": "An interview about safeguards", "text": "They discussed safeguards.",
+                                       "status": "stated", "bears": "background", "lens": []}]},
+                         notes_revised={note_id: {"locator": "Government oversight"}},
+                         events=[event], events_revised={self.record["events"]["events"][0]["id"]: {"limit": "This is the revised limit."}},
+                         argument={"nodes": {claim: {"text": "This is a revised claim."}}, "edges": [edge]},
+                         comparisons={"safe-or-capped": {"elsewhere": [{"edition": "openai", "event_id": event["id"],
+                                                                        "text": "The other interview is relevant.", "source_index": 1}]}})
+        reader, _record = self._load_edition(editorial)
+        original, bare = self._load_edition(editorial, revised=False)
+        self.assertIsNone(bare["editorial"])
+        self.assertNotIn(event["id"], original.statement(sid)["events"]["direct"])
+        self.assertEqual(reader.source_bytes("openai"), original.source_bytes("openai"))
+        statement = reader.statement(sid)
+        self.assertEqual(statement["reading"]["cites"][0]["start"], 3)
+        shown = statement["reading"]["cites"][0]
+        timed = f"{url}&t=3670s"
+        self.assertEqual((shown["source"]["id"], shown["source"]["url"], shown["locator"]), ("interview", timed, "1:01:10–1:01:21"))
+        answered = statement["reading"]["questions"][-1]
+        self.assertEqual(answered["source"]["url"], timed)
+        self.assertEqual(answered["locator"], "1:01:10–1:01:21 · Discussion of safeguards")
+        note = statement["notes"][0]
+        self.assertEqual((note["id"], note["url"], note["source_title"]), (note_id, timed, video["title"]))
+        self.assertEqual(note["locator"], "1:01:10–1:01:21 · Government oversight")
+        self.assertIn(event["id"], statement["events"]["direct"])
+        recorded = next(row for row in reader.timeline()["events"] if row["id"] == event["id"])
+        self.assertEqual(recorded["sources"][0]["url"], timed)
+        self.assertEqual(reader.timeline()["events"][0]["limit"], "This is the revised limit.")
+        self.assertEqual(reader.full_graph()["nodes"][claim]["text"], "This is a revised claim.")
+        self.assertIn(edge, reader.full_graph()["edges"])
+        comparison = next(row for row in reader.comparison()["rows"] if row["id"] == "safe-or-capped")
+        self.assertEqual(comparison["elsewhere"][0]["url"], f"{other_url}&t=2s")
+        for key, canonical, uses in (("interview", url, 3), ("second-interview", other_url, 0)):
+            sources = reader.source_catalog()
+            row, = [item for item in sources["sources"] + sources["cited_in_notes"] if item.get("id") == key]
+            self.assertEqual(row["url"], canonical)
+            self.assertEqual(row["event_ids"], [event["id"]])
+            self.assertEqual(row["sentence_ids"], [sid])
+            self.assertEqual(len(row["notes"]), uses)
+            self.assertEqual(reader.source(key)["url"], canonical)
+        with tempfile.TemporaryDirectory() as scratch:
+            folder = Path(scratch)
+            manifest = export_bundle(reader, folder)
+            verify_bundle(folder)
+            source_index = json.loads((folder / manifest["source_index"]["path"]).read_bytes())
+            self.assertIn("interview", source_index)
+            self.assertIn("second-interview", source_index)
+
+    def test_malformed_editorial_data_is_rejected(self):
+        sid = "oa-limits.s01"
+        video = {"url": "https://www.youtube.com/watch?v=qxwZiW2ZYTQ", "title": "Interview",
+                 "publisher": "Interviewer", "date": "", "kind": "video", "party": "press"}
+        question = {"q": "What happened?", "a": "An interview was published.", "for": "", "source_id": "interview",
+                    "clip": {"start": 2, "end": 4}}
+        note_id = self.record["notes"]["sentences"][sid][0]["id"]
+        elsewhere = {"edition": "openai", "event_id": self.record["events"]["events"][0]["id"], "text": "A statement.", "source_index": 999}
+        for edit, reason in (
+            ({"snapshots": {}}, "different essay snapshots"),
+            ({"sentences": {sid: {"typo": []}}}, "unknown fields typo"),
+            ({"sentences": {sid: {"questions_add": [{**question, "clips": []}]}}}, "unknown fields clips"),
+            ({"events_revised": {"unknown": {"title": "Revised event"}}}, "unknown ID unknown"),
+            ({"notes_revised": {f"{sid}#unknown": {"text": "Revised note."}}}, "unknown ID"),
+            ({"notes_revised": {note_id: {"source_id": "unknown"}}}, "must name the registered address"),
+            ({"sources": {"interview": video}}, "unused source IDs interview"),
+            ({"sentences": {sid: {"questions_add": [question]}}}, "unknown source"),
+            ({"sources": {"interview": video}, "sentences": {sid: {"questions_add": [
+                {**question, "clip": {"start": False, "end": 4}}]}}}, "clip needs integer seconds"),
+            ({"sources": {"interview": video, "duplicate": video}}, "video is already registered"),
+            ({"comparisons": {"safe-or-capped": {"elsewhere": [elsewhere]}}}, "outside event's sources"),
+        ):
+            with self.subTest(reason=reason), self.assertRaisesRegex(CorpusError, reason):
+                self._load_edition({**self._editorial(), **edit})
 
 
 if __name__ == "__main__":

@@ -16,7 +16,21 @@ from __future__ import annotations
 import copy
 
 SCHEMA = "frontier-reader.revision.v1"
+EDITORIAL_SCHEMA = "frontier-reader.editorial.v1"
 NOTE_FIELDS = ("heading", "text", "locator", "bears", "tells", "source_id", "url", "source_title", "publisher", "party", "date")
+EDITORIAL_FIELDS = {
+    "schema", "snapshots", "sources", "sentences", "notes", "notes_revised", "events", "events_revised", "argument",
+    "comparisons",
+}
+READING_FIELDS = {"commentary", "cites", "questions", "questions_add", "connects", "caveat", "other_essay", "notes_first"}
+CITE_FIELDS = {"start", "end", "quote", "source_id", "locator", "clip"}
+QUESTION_FIELDS = {"q", "a", "for", "source_id", "locator", "clip"}
+READING_LISTS = {"cites": CITE_FIELDS, "questions": QUESTION_FIELDS, "questions_add": QUESTION_FIELDS,
+                 "connects": {"sentence_id", "how"}}
+SOURCE_FIELDS = {"url", "title", "publisher", "date", "kind", "party"}
+EVENT_FIELDS = {"start", "end", "public", "planned", "kind", "actor", "title", "text", "limit", "sources", "sentences", "context", "essay"}
+NODE_FIELDS = {"title", "text", "sentence_ids", "topic_ids", "case_for", "case_against", "case_searched", "kind"}
+COMPARISON_FIELDS = {"title", "stance", "short", "positions", "crux", "sides", "topic_id", "key", "elsewhere"}
 
 
 def _day_key(day: str) -> str:
@@ -80,4 +94,85 @@ def apply(payload: dict, notes: dict, events: dict, research: dict, commentary: 
         for part in parents:
             holder = holder[part]
         holder[last] = text
+    return payload, notes, events, research, commentary
+
+
+def _fields(row: object, fields: set[str], path: str) -> None:
+    if not isinstance(row, dict):
+        raise ValueError(f"{path}: expected an object")
+    if unknown := row.keys() - fields:
+        raise ValueError(f"{path}: unknown fields {', '.join(sorted(unknown))}")
+
+
+def _updates(rows: dict, changes: dict, fields: set[str], path: str) -> None:
+    for key, row in changes.items():
+        if key not in rows:
+            raise ValueError(f"{path}: unknown ID {key}")
+        _fields(row, fields, f"{path}.{key}")
+        rows[key].update(row)
+
+
+def apply_editorial(payload: dict, notes: dict, events: dict, research: dict, commentary: dict,
+                    editorial: dict) -> tuple[dict, dict, dict, dict, dict]:
+    """Lay the optional, snapshot-pinned editorial changes over the generated revision."""
+    _fields(editorial, EDITORIAL_FIELDS, "editorial")
+    if editorial.get("schema") != EDITORIAL_SCHEMA:
+        raise ValueError("unknown editorial schema")
+    if editorial.get("snapshots") != {key: row["snapshot"]["sha256"] for key, row in payload["editions"].items()}:
+        raise ValueError("editorial is for different essay snapshots")
+    payload, notes, events, research, commentary = copy.deepcopy((payload, notes, events, research, commentary))
+
+    sources = commentary.setdefault("sources", {})
+    for key, row in editorial.get("sources", {}).items():
+        _fields(row, SOURCE_FIELDS, f"editorial.sources.{key}")
+        merged = {**research.get("sources", {}).get(key, {}), **sources.get(key, {}), **row}
+        if missing := SOURCE_FIELDS - merged.keys():
+            raise ValueError(f"editorial.sources.{key}: missing fields {', '.join(sorted(missing))}")
+        sources[key] = merged
+
+    for sid, row in editorial.get("sentences", {}).items():
+        if sid not in commentary["sentences"]:
+            raise ValueError(f"editorial.sentences: unknown ID {sid}")
+        path = f"editorial.sentences.{sid}"
+        _fields(row, READING_FIELDS, path)
+        for field, fields in READING_LISTS.items():
+            if field not in row:
+                continue
+            if not isinstance(row[field], list):
+                raise ValueError(f"{path}.{field}: expected an array")
+            for index, entry in enumerate(row[field]):
+                _fields(entry, fields, f"{path}.{field}[{index}]")
+        lead = commentary["sentences"][sid]
+        lead.update({field: value for field, value in row.items() if field not in {"questions_add", "other_essay"}})
+        if "questions_add" in row:
+            lead["questions"] = [*lead["questions"], *row["questions_add"]]
+        if "other_essay" in row:
+            research["sentences"][sid]["other_essay"] = row["other_essay"]
+
+    for sid, rows in editorial.get("notes", {}).items():
+        if sid not in payload["sentences"]:
+            raise ValueError(f"editorial.notes: unknown ID {sid}")
+        if not isinstance(rows, list) or not rows:
+            raise ValueError(f"editorial.notes.{sid}: expected an array of notes")
+        for row in rows:
+            _fields(row, {*NOTE_FIELDS, "id", "status", "lens", "source_kind", "clip"}, f"editorial.notes.{sid}")
+        notes["sentences"].setdefault(sid, []).extend(copy.deepcopy(rows))
+
+    if "notes_revised" in editorial:
+        note_rows = {row["id"]: row for rows in notes["sentences"].values() for row in rows}
+        _updates(note_rows, editorial["notes_revised"], set(NOTE_FIELDS), "editorial.notes_revised")
+
+    event_rows = {row["id"]: row for row in events["events"]}
+    _updates(event_rows, editorial.get("events_revised", {}), EVENT_FIELDS, "editorial.events_revised")
+    added = editorial.get("events", [])
+    for row in added:
+        _fields(row, EVENT_FIELDS | {"id"}, "editorial.events")
+    events["events"] = sorted([*events["events"], *added], key=lambda row: _day_key(row["start"]))
+
+    changes = editorial.get("argument", {})
+    _fields(changes, {"nodes", "edges"}, "editorial.argument")
+    argument = payload["argument"]
+    _updates(argument["nodes"], changes.get("nodes", {}), NODE_FIELDS, "editorial.argument.nodes")
+    argument["edges"].extend(changes.get("edges", []))
+    _updates(payload["comparisons"], editorial.get("comparisons", {}), COMPARISON_FIELDS, "editorial.comparisons")
     return payload, notes, events, research, commentary

@@ -20,6 +20,7 @@ ID = re.compile(r"[a-z0-9][a-z0-9._-]*\Z")
 LINK = re.compile(r"\[([^\[\]]+)\]\((https?://[^\s()]+)\)")
 LIST_MARKER = re.compile(r"^\s*(?:\d+\. |[-] )")
 WORD = re.compile(r"[^\W_]+", re.UNICODE)
+YOUTUBE_VIDEO = re.compile(r"https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}\Z")
 STATUSES = {"documented", "attributed", "qualified", "open"}
 NOTE_STATUSES = {"on_record", "stated", "caveat", "open", "background"}
 NOTE_DATE = re.compile(r"(\d{4}(-\d{2}(-\d{2})?)?)?\Z")
@@ -96,6 +97,8 @@ def _words(text: str) -> list[str]:
 
 def _same_page(url: str) -> str:
     """One key for an address however it was written: no scheme, `www.`, fragment or closing slash."""
+    if YOUTUBE_VIDEO.fullmatch(url):
+        return url
     return re.sub(r"^https?://(www\.)?", "", url.split("#")[0]).rstrip("/").casefold()
 
 
@@ -106,6 +109,82 @@ def _day_key(day: str) -> str:
 
 def _site(url: str) -> str:
     return re.sub(r"^https?://(www\.)?", "", url).split("/")[0].casefold()
+
+
+def _timestamp(seconds: int) -> str:
+    hours, remainder = divmod(seconds, 3600)
+    minutes, seconds = divmod(remainder, 60)
+    return f"{hours}:{minutes:02}:{seconds:02}" if hours else f"{minutes}:{seconds:02}"
+
+
+def _clip_fields(ref: dict, source: dict, label: str) -> dict:
+    """Validate a source-relative clip and derive values understood by existing readers."""
+    clip = ref["clip"]
+    require(isinstance(clip, dict) and clip.keys() == {"start", "end"}
+            and all(type(value) is int for value in clip.values()) and 0 <= clip["start"] < clip["end"],
+            f"{label}: clip needs integer seconds with 0 <= start < end")
+    require(source.get("kind") == "video" and bool(YOUTUBE_VIDEO.fullmatch(source["url"])),
+            f"{label}: clip needs a canonical YouTube video source")
+    start, end = clip["start"], clip["end"]
+    context = ref.get("locator", "")
+    require(isinstance(context, str), f"{label}: locator must be text")
+    locator = f"{_timestamp(start)}–{_timestamp(end)}"
+    if context.strip():
+        locator += f" · {context.strip()}"
+    return {"url": f"{source['url']}&t={start}s", "locator": locator}
+
+
+def _named_reference(ref: dict, sources: dict, label: str, *, note: bool = False) -> dict:
+    """Resolve attribution for a note or event that names its source by ID."""
+    key = ref.get("source_id")
+    require(key in sources, f"{label}: unknown source {key!r}")
+    source = sources[key]
+    fields = {"url": "url", "title": "title"}
+    if note:
+        fields = {"url": "url", "source_title": "title", "publisher": "publisher",
+                  "party": "party", "date": "date", "source_kind": "kind"}
+    attributed = {field: source[name] for field, name in fields.items()}
+    for field, value in attributed.items():
+        require(field not in ref or ref[field] == value, f"{label}: {field} differs from source {key}")
+    clip = _clip_fields(ref, source, label) if "clip" in ref else {}
+    return {**ref, **attributed, **clip}
+
+
+def _resolve_named_references(record: dict) -> None:
+    """Keep the stored overlay and the note and timeline queries in the same shape."""
+    sources = {**(record["research"] or {}).get("sources", {}), **(record["commentary"] or {}).get("sources", {})}
+    editorial = record["editorial"] or {}
+    additions = editorial.get("notes", {})
+    added_notes = {note["id"] for rows in additions.values() for note in rows}
+    revised_sources = {
+        note_id for note_id, changes in editorial.get("notes_revised", {}).items() if "source_id" in changes
+    }
+    by_sentence = (record["notes"] or {}).get("sentences", {})
+    for sid, notes in by_sentence.items():
+        by_sentence[sid] = [
+            _named_reference(note, sources, note["id"], note=True)
+            if "clip" in note or (note["id"] in added_notes and note.get("source_id")) else note
+            for note in notes
+        ]
+        for note in by_sentence[sid]:
+            key = note.get("source_id")
+            if note["id"] in revised_sources and key and "clip" not in note:
+                require(key in sources and _same_page(note["url"]) == _same_page(sources[key]["url"]),
+                        f"{note['id']}: revised source {key!r} must name the registered address")
+    for event in (record["events"] or {}).get("events", []):
+        event["sources"] = [
+            _named_reference(ref, sources, f"{event['id']}.sources[{index}]")
+            if "clip" in ref or "source_id" in ref else ref
+            for index, ref in enumerate(event["sources"])
+        ]
+
+
+def _editorial_object(pairs: list[tuple[str, object]]) -> dict:
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"editorial.json: duplicate key {key!r}")
+        result[key] = value
+    return result
 
 
 def term_marker(doc: dict):
@@ -146,10 +225,10 @@ def term_marker(doc: dict):
 
 
 def stored(data_dir: Path | None = None, *, revised: bool = True) -> dict[str, dict | None]:
-    """The record as it is stored, by file: `corpus`, `notes`, `events`, `research`, `commentary`, `revision`.
+    """The record by file, including the optional revision and editorial layers.
 
-    With `revised` (the default) the latest research round's `revision.json` is laid over the
-    earlier files, which is the record a reader sees. Without it they are as their importers wrote them.
+    By default the generated revision is applied first, then the editorial changes.
+    With `revised=False` the files are returned as their importers wrote them.
     """
     path = DATA_DIR if data_dir is None else Path(data_dir)
 
@@ -161,6 +240,14 @@ def stored(data_dir: Path | None = None, *, revised: bool = True) -> dict[str, d
     if record["revision"] is not None:
         record["corpus"], record["notes"], record["events"], record["research"], record["commentary"] = revised_record.apply(
             record["corpus"], record["notes"], record["events"], record["research"], record["commentary"], record["revision"])
+    record["editorial"] = None
+    editorial_path = path / "editorial.json"
+    if revised and editorial_path.is_file():
+        record["editorial"] = json.loads(editorial_path.read_bytes(), object_pairs_hook=_editorial_object)
+        record["corpus"], record["notes"], record["events"], record["research"], record["commentary"] = revised_record.apply_editorial(
+            record["corpus"], record["notes"], record["events"], record["research"], record["commentary"], record["editorial"])
+    if revised:
+        _resolve_named_references(record)
     return record
 
 
@@ -171,8 +258,7 @@ class Corpus:
     def load(cls, data_dir: Path | None = None, *, revised: bool = True) -> Corpus:
         """Open and verify the installed data, or an explicitly selected local edition.
 
-        `revised=False` reads the record as it stood before `revision.json` was laid over it,
-        which is what the last round's researchers were sent.
+        `revised=False` skips both the revision and editorial layers.
         """
         path = DATA_DIR if data_dir is None else Path(data_dir)
         try:
@@ -185,7 +271,8 @@ class Corpus:
                 require(filename == f"{key}.md", f"{key}: invalid original source filename")
                 snapshots[key] = (path / filename).read_bytes()
             intake = json.loads((path / "intake.json").read_bytes())
-            return cls(payload, snapshots, intake, record["notes"], record["events"], record["research"], record["commentary"], record["revision"])
+            return cls(payload, snapshots, intake, record["notes"], record["events"], record["research"],
+                       record["commentary"], record["revision"], record["editorial"])
         except CorpusError:
             raise
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
@@ -193,7 +280,7 @@ class Corpus:
 
     def __init__(self, payload: dict, snapshots: dict[str, bytes], intake: dict, notes: dict | None = None,
                  events: dict | None = None, research: dict | None = None, commentary: dict | None = None,
-                 revision: dict | None = None):
+                 revision: dict | None = None, editorial: dict | None = None):
         self._data = payload
         self._revision = revision or {}
         self._primer: list[dict] = self._revision.get("primer", [])
@@ -213,6 +300,7 @@ class Corpus:
         self._commentary_source = (commentary or {}).get("snapshots")
         # Every source the research cites, by id: those behind the notes and those behind the answers.
         self._cited_sources: dict[str, dict] = {**self._research_sources, **(commentary or {}).get("sources", {})}
+        self._editorial_sources = (editorial or {}).get("sources", {})
         self._snapshots = snapshots
         self._editions = payload["editions"]
         self._blocks = payload["blocks"]
@@ -248,7 +336,8 @@ class Corpus:
         self._validate_commentary()
         self._validate_revision()
         self.sentence_ids = tuple(key for values in self._edition_sentences.values() for key in values)
-        self.source_ids = tuple(self._sources)
+        self._prepare_source_uses()
+        self.source_ids = (*self._sources, *self._supplemental_sources)
         self._prepare_search()
 
     def _validate_source(self) -> None:
@@ -558,6 +647,7 @@ class Corpus:
             require(isinstance(event["actor"], str) and isinstance(event["limit"], str), f"{key}: actor and limit are text")
             require(len(event["title"]) <= 72 and not re.search(r"[.?:]$", event["title"]), f"{key}: title too long or punctuated")
             require("—" not in event["text"] + event["limit"] + event["title"], f"{key}: em dash")
+            require(isinstance(event["sources"], list) and bool(event["sources"]), f"{key}: event has no source")
             for ref in event["sources"]:
                 _https(ref["url"], key)
                 require(isinstance(ref["title"], str) and isinstance(ref["locator"], str), f"{key}: source title and location are text")
@@ -608,7 +698,11 @@ class Corpus:
         """Each sentence has a kind and an explanation; reference rows name the sentences they serve."""
         for key, comparison in self._comparisons.items():
             for row in comparison.get("elsewhere", []):
-                require(row["event_id"] in self._events_by_id, f"{key}: outside statement cites an unknown event")
+                event = self._events_by_id.get(row["event_id"])
+                require(event is not None, f"{key}: outside statement cites an unknown event")
+                index = row.get("source_index", 0)
+                require(type(index) is int and 0 <= index < len(event["sources"]),
+                        f"{key}: outside statement source_index is outside event's sources")
         if not self._research:
             return
         require(self._research_source == {key: edition["snapshot"]["sha256"] for key, edition in self._editions.items()},
@@ -658,8 +752,11 @@ class Corpus:
                 _nonempty_text(item["q"], label)
                 _nonempty_text(item["a"], label)
                 require(item["for"] in QUESTION_READERS, f"{label}: unknown kind of reader")
-                require((item["source_id"] in self._cited_sources) if item["source_id"] else not item["locator"],
+                source = self._cited_sources.get(item["source_id"])
+                require(source is not None if item["source_id"] else not item.get("locator") and "clip" not in item,
                         f"{label}: cites an unknown source, or gives a place with no source")
+                if "clip" in item:
+                    _clip_fields(item, source, label)
             for link in row["connects"]:
                 require(link["sentence_id"] in self._sentences and link["sentence_id"] != sid, f"{sid}: links to an unknown sentence")
                 _nonempty_text(link["how"], f"{sid}.connects")
@@ -669,7 +766,13 @@ class Corpus:
                 start, end = cite["start"], cite["end"]
                 require(0 <= start < end <= len(row["commentary"]) and row["commentary"][start:end] == cite["quote"] and (end, start) >= last,
                         f"{sid}.cites[{index}]: the phrase is not at its place in the paragraph, or out of order")
-                require(cite["source_id"] in self._cited_sources and bool(cite["locator"].strip()), f"{sid}.cites[{index}]: unknown source or no place in it")
+                label = f"{sid}.cites[{index}]"
+                source = self._cited_sources.get(cite["source_id"])
+                require(source is not None, f"{label}: unknown source")
+                if "clip" in cite:
+                    _clip_fields(cite, source, label)
+                else:
+                    _nonempty_text(cite.get("locator"), f"{label}.locator")
                 last = end, start
             mine = {note["id"] for note in self._notes.get(sid, [])}
             first, aside = row["notes_first"], row["notes_drop"]
@@ -727,6 +830,14 @@ class Corpus:
         source = self._cited_sources[key]
         return {"id": key, **{field: source[field] for field in ("url", "title", "publisher", "date", "party")}}
 
+    def _citation(self, ref: dict) -> dict:
+        key = ref["source_id"]
+        source = self._source_view(key) if key else None
+        if "clip" in ref:
+            clipped = _clip_fields(ref, self._cited_sources[key], key)
+            return {"source": {**source, "url": clipped["url"]}, "locator": clipped["locator"], "clip": ref["clip"]}
+        return {"source": source, "locator": ref.get("locator", "")}
+
     def primer(self) -> dict:
         """What to know before reading: short pieces of background, each with the sentences where it matters."""
         rows = []
@@ -763,7 +874,7 @@ class Corpus:
         return {"schema": SCHEMA, "as_of": self._data["as_of"], "editions": editions,
                 "topics": self._topics, "families": self._families,
                 "counts": {"editions": len(editions), "statements": len(self._sentences),
-                           "sources": len(self._sources), "findings": len(self._findings),
+                           "sources": len(self.source_ids), "findings": len(self._findings),
                            "notes": sum(len(notes) for notes in self._notes.values()),
                            "questions": sum(len(row["questions"]) for row in self._commentary.values()),
                            "cited_phrases": sum(len(row.get("cites", [])) for row in self._commentary.values()),
@@ -841,57 +952,121 @@ class Corpus:
 
     def source(self, key: str) -> dict:
         """Return a shared source and the passages or findings where it is used."""
+        if key in self._supplemental_sources:
+            source = self._supplemental_sources[key]
+            return {"id": key, **source, **self._source_usage(_same_page(source["url"])),
+                    "citations": [], "finding_ids": []}
         return {"id": key, **self._sources[key],
                 "citations": self._citations_by_source.get(key, []),
                 "finding_ids": self._findings_by_source.get(key, [])}
 
+    def _prepare_source_uses(self) -> None:
+        """Index where each canonical source appears, keeping clips on their individual references."""
+        videos = {}
+        for key, source in {**self._sources, **self._cited_sources}.items():
+            if key in self._editorial_sources:
+                require(bool(ID.fullmatch(key)), f"{key}: invalid editorial source ID")
+                for field in ("publisher", "kind"):
+                    _nonempty_text(source[field], f"{key}.{field}")
+                require(isinstance(source["date"], str) and bool(NOTE_DATE.fullmatch(source["date"])),
+                        f"{key}: invalid editorial source date")
+            if source.get("kind") == "video":
+                url = source["url"]
+                require(bool(YOUTUBE_VIDEO.fullmatch(url)), f"{key}: expected a canonical YouTube watch URL for a video")
+                require(url not in videos, f"{key}: video is already registered as {videos.get(url)}")
+                videos[url] = key
+        self._source_uses: dict[str, list[dict]] = {}
+        self._events_by_source: dict[str, dict[str, None]] = defaultdict(dict)
+        used = set()
+        event_sources = {}
+
+        def add(ref: dict, sid: str) -> None:
+            key = ref.get("source_id")
+            used.add(key)
+            url = self._cited_sources[key]["url"] if "clip" in ref else ref["url"]
+            self._source_uses.setdefault(_same_page(url), []).append({**ref, "sentence_id": sid})
+
+        for sid in self.sentence_ids:
+            for note in self._notes.get(sid, []):
+                add(note, sid)
+            for index, item in enumerate(self._commentary.get(sid, {}).get("questions", [])):
+                if item["source_id"]:
+                    add(self._citation_use(item, f"{sid}?{index + 1}", item["q"]), sid)
+            for index, cite in enumerate(self._commentary.get(sid, {}).get("cites", [])):
+                add(self._citation_use(cite, f"{sid}~{index + 1}", cite["quote"]), sid)
+        for event in self._events:
+            for ref in event["sources"]:
+                if key := ref.get("source_id"):
+                    require(key in self._cited_sources, f"{event['id']}: unknown source {key!r}")
+                    used.add(key)
+                    page = _same_page(self._cited_sources[key]["url"])
+                    self._source_uses.setdefault(page, [])
+                    self._events_by_source[page][event["id"]] = None
+                    event_sources[key] = self._cited_sources[key]
+        require(self._editorial_sources.keys() <= used,
+                f"editorial.sources: unused source IDs {', '.join(sorted(self._editorial_sources.keys() - used))}")
+        primary_pages = {_same_page(source["url"]) for source in self._sources.values()}
+        self._supplemental_sources = {}
+        for key in dict.fromkeys([*self._editorial_sources, *videos.values(), *event_sources]):
+            if key not in self._sources:
+                source = self._cited_sources[key]
+                page = _same_page(source["url"])
+                if page not in primary_pages:
+                    self._supplemental_sources[key] = source
+                    primary_pages.add(page)
+
+    def _citation_use(self, ref: dict, reference_id: str, heading: str) -> dict:
+        citation = self._citation(ref)
+        source = citation["source"]
+        return {"id": reference_id, "heading": heading, "url": source["url"], "source_title": source["title"],
+                "source_id": source["id"], **{field: citation[field] for field in ("clip", "locator") if "clip" in citation}}
+
+    @staticmethod
+    def _source_note(ref: dict) -> dict:
+        fields = ["id", "heading", "sentence_id"]
+        if "clip" in ref:
+            fields.extend(("url", "locator", "clip"))
+        return {field: ref[field] for field in fields}
+
+    def _source_usage(self, page: str) -> dict:
+        notes = self._source_uses.get(page, [])
+        event_ids = list(self._events_by_source.get(page, ()))
+        sentence_ids = [note["sentence_id"] for note in notes]
+        for event_id in event_ids:
+            event = self._events_by_id[event_id]
+            sentence_ids.extend([*event["sentences"], *event["context"]])
+        return {**({"event_ids": event_ids} if event_ids else {}),
+                "sentence_ids": list(dict.fromkeys(sentence_ids)), "notes": [self._source_note(note) for note in notes]}
+
     def source_catalog(self) -> dict:
         """List every source once, separating the authors' own links from sources added in review."""
         essays = {edition["source_id"]: key for key, edition in self._editions.items()}
-        # Notes name their source by address. One page is one source however the address was written.
-        cited: dict[str, list[dict]] = {}
-        for sid in self.sentence_ids:
-            for note in self._notes.get(sid, []):
-                cited.setdefault(_same_page(note["url"]), []).append({**note, "sentence_id": sid})
-            # An answer to a reader's question cites its source the same way.
-            for index, item in enumerate(self._commentary.get(sid, {}).get("questions", [])):
-                if item["source_id"]:
-                    source = self._cited_sources[item["source_id"]]
-                    cited.setdefault(_same_page(source["url"]), []).append(
-                        {"id": f"{sid}?{index + 1}", "heading": item["q"], "sentence_id": sid, "url": source["url"],
-                         "source_title": source["title"], "source_id": item["source_id"]})
-            # So does a phrase of the paragraph beside the sentence.
-            for index, cite in enumerate(self._commentary.get(sid, {}).get("cites", [])):
-                source = self._cited_sources[cite["source_id"]]
-                cited.setdefault(_same_page(source["url"]), []).append(
-                    {"id": f"{sid}~{index + 1}", "heading": cite["quote"], "sentence_id": sid, "url": source["url"],
-                     "source_title": source["title"], "source_id": cite["source_id"]})
+        cited = self._source_uses.copy()
         rows = []
-        for key, source in self._sources.items():
+        for key, source in {**self._sources, **self._supplemental_sources}.items():
             citations = self._citations_by_source.get(key, [])
             findings = self._findings_by_source.get(key, [])
-            notes = cited.pop(_same_page(source["url"]), [])
+            page = _same_page(source["url"])
+            cited.pop(page, None)
+            usage = self._source_usage(page)
             linked_by = list(dict.fromkeys(
                 self._blocks[self._sentences[row["sentence_id"]]["anchor"]]["edition"] for row in citations))
             used = list(dict.fromkeys(
                 [row["sentence_id"] for row in citations]
-                + [sid for finding in findings for sid in self._findings[finding]["sentence_ids"]]))
+                + [sid for finding in findings for sid in self._findings[finding]["sentence_ids"]]
+                + (usage["sentence_ids"] if key in self._supplemental_sources else [])))
             rows.append({"id": key, **{k: v for k, v in source.items() if k not in ("cited_in_essay", "aliases")},
                          "essay_of": essays.get(key), "linked_by": linked_by, "citations": citations,
+                         **usage,
                          "finding_ids": findings, "sentence_ids": used,
-                         "mentioned_in": self._mentions_by_source.get(key, []),
-                         "notes": [{"id": note["id"], "heading": note["heading"], "sentence_id": note["sentence_id"]}
-                                   for note in notes]})
+                         "mentioned_in": self._mentions_by_source.get(key, [])})
         # What is left was found in research on single sentences and is in no other list.
         others = []
         for page, notes in cited.items():
             title = next((note["source_title"] for note in notes if note.get("source_title")), "")
-            known_as = self._cited_sources.get(notes[0].get("source_id", ""), {})
-            others.append({"url": notes[0]["url"], "title": title,
-                           **{field: known_as.get(field, "") for field in ("publisher", "date", "kind", "party")},
-                           "sentence_ids": list(dict.fromkeys(note["sentence_id"] for note in notes)),
-                           "notes": [{"id": note["id"], "heading": note["heading"], "sentence_id": note["sentence_id"]}
-                                     for note in notes]})
+            source = self._cited_sources.get(notes[0].get("source_id", ""), {})
+            others.append({"url": notes[0]["url"], "title": title, **self._source_usage(page),
+                           **{field: source.get(field, "") for field in ("publisher", "date", "kind", "party")}})
         others.sort(key=lambda row: (_site(row["url"]), row["title"].casefold(), row["url"]))
         return {"sources": rows, "cited_in_notes": others}
 
@@ -1001,16 +1176,12 @@ class Corpus:
         lead = self._commentary.get(key)
         if lead is None:
             return {field: row[field] for field in ("kind", "explains", "open", "searched", "other_essay")}
-        questions = []
-        for item in lead["questions"]:
-            source = self._cited_sources.get(item["source_id"])
-            questions.append({"q": item["q"], "a": item["a"], "for": item["for"], "locator": item["locator"],
-                              "source": None if source is None else {"id": item["source_id"], **{
-                                  field: source[field] for field in ("url", "title", "publisher", "date", "party")}}})
+        questions = [{**{field: item[field] for field in ("q", "a", "for")}, **self._citation(item)}
+                     for item in lead["questions"]]
         links = [{**link, "edition_id": self._blocks[self._sentences[link["sentence_id"]]["anchor"]]["edition"]} for link in lead["connects"]]
         # The page counts a string in UTF-16 units, so the spans are given that way.
         cites = [{"start": _prefix_offsets(lead["commentary"], cite["start"])[1], "end": _prefix_offsets(lead["commentary"], cite["end"])[1],
-                  "locator": cite["locator"], "source": self._source_view(cite["source_id"])} for cite in lead.get("cites", [])]
+                  **self._citation(cite)} for cite in lead.get("cites", [])]
         background = [{"index": index, "title": self._primer[index]["title"], "text": self._primer[index]["text"], "for": self._primer[index]["for"]}
                       for index in self._primer_by_sentence.get(key, [])]
         return {**{field: row[field] for field in ("kind", "open", "searched", "other_essay")},
@@ -1020,7 +1191,8 @@ class Corpus:
     def _comparison(self, key: str) -> dict:
         row = self._comparisons[key]
         outside = [{**item, **{field: self._events_by_id[item["event_id"]][field] for field in ("start", "title")},
-                    "url": self._events_by_id[item["event_id"]]["sources"][0]["url"]} for item in row.get("elsewhere", [])]
+                    "url": self._events_by_id[item["event_id"]]["sources"][item.get("source_index", 0)]["url"]}
+                   for item in row.get("elsewhere", [])]
         return {"id": key, **row, "elsewhere": outside}
 
     def comparison(self) -> dict:

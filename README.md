@@ -55,6 +55,7 @@ python3 tools/check_layout.py
 | [Edition corpus](src/frontier_reader/data/corpus.json) | Sentence anchors, topics, the argument graph and the comparisons |
 | [Commentary](src/frontier_reader/data/commentary.json) | The paragraph beside each sentence, the questions and answers, and links between sentences |
 | [Revision](src/frontier_reader/data/revision.json) and [how it is applied](src/frontier_reader/revision.py) | What the latest research round changed, laid over the files above when the corpus loads: revised paragraphs with a source for each cited phrase, questions, what each note tells you, new notes and events, the argument map, the comparison, the glossary and the background |
+| [Editorial updates](src/frontier_reader/data/editorial.json) | The December sentence review, timestamped interview and hearing citations, later events and corrections, and changes to the argument and comparisons |
 | [Notes](src/frontier_reader/data/notes.json), [events](src/frontier_reader/data/events.json) and [research](src/frontier_reader/data/research.json) | Sourced notes, dated events, reference rows (names, numbers, precedents, terms) and the table of sources |
 | [Corpus queries](src/frontier_reader/corpus.py) and [bundle publisher](src/frontier_reader/bundle.py) | Validation, sentence queries, and the static JSON contract |
 | [Tests](tests/test_reader.py) and [reading tests](tests/test_reading.py) | Source identity, links, comparisons, the bundle, sentence marks, sourced notes, commentary and dated events |

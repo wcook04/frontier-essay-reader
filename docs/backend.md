@@ -23,7 +23,7 @@ Argument arrows identify a relationship and its rationale. Support and motivatio
 
 ## Comparisons
 
-`comparisons` holds thirteen points both essays address. A comparison has a `title` (the point at issue), a `stance`, each author’s position in one line in `short` and in a few sentences in `positions`, a `crux` saying what separates the positions or what they share, a `topic_id`, and the sentences on each side in `sides`. The stances, strongest difference first, are `disagree`, `amodei_only`, `openai_only`, `differently` and `agree`. The two `_only` stances mean one author proposes something the other does not mention. Two comparisons are disagreements: whether meeting safety requirements is enough or capability should also be capped, and whether the rules should be law or standards the developers agree. A sentence’s marks carry `comparison_stance`, the strongest stance among its comparisons.
+`comparisons` records the two essays’ positions on shared questions. A comparison has a `title`, a `stance`, each author’s position in one line in `short` and in a few sentences in `positions`, a `crux` explaining what the proposals have in common or where they diverge, a `topic_id` and the sentences on each side in `sides`. Use `disagree` for conflicting positions and `differently` for proposals that take distinct approaches. The two `_only` stances mark proposals made by one essay while the other is silent on that point. A sentence’s marks carry `comparison_stance`, the strongest stance among its comparisons.
 
 ## What the reading interface needs first
 
@@ -218,3 +218,25 @@ flagged, which may change a fact, and five of those were checked on the cited pa
 as a return. Seven questions whose answers repeated their paragraph were removed
 (`question_drop_round11` in `tools/round10_decisions.json`). A rewrite addressed to a later
 question at one of those sentences follows its text to the question's new place.
+
+## December editorial review
+
+[`editorial.json`](../src/frontier_reader/data/editorial.json) applies after the research
+revision and is pinned to both essay digests. The sentence review uses the same IDs and verifies
+commentary citation spans against the text the reader receives. Earlier research imports can
+still be replayed. `Corpus.load(revised=False)` reads the pre-revision corpus.
+
+Each recording has one source entry. A citation, question, note or event source can identify a
+passage with a `clip` containing integer `start` and `end` seconds in the published video.
+The backend gives readers the complete time range and a link that opens at the start. An event
+can cite a registered source by ID without a clip. A comparison can select which of an event’s
+sources it opens with `source_index`, counted from zero.
+
+The five supplied interview transcripts and CNN’s hearing coverage use their own editions’
+elapsed time. The hearing link uses CNN’s chapter for Huang’s opening statement. CNN’s broadcast
+transcript and Huang’s Senate submission supply the wording. The timeline dates events and later
+publication separately where the record supports both. Comparisons use “Outside the essay” for
+later statements, while the argument map continues to anchor claims and stated links in the
+essays themselves.
+
+`notes_revised` makes targeted corrections by note ID, including corrections to a source address.
