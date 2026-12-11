@@ -1,12 +1,20 @@
 /* The reasoning map: one quiet row above a canvas that takes the whole width, and a panel that
-   opens over the canvas's right edge for a selection. The page fills the window under the top bar
+   opens beside the canvas or below it for a selection. The page fills the window under the top bar
    and never scrolls; the canvas moves with its camera and the panel scrolls on its own. */
+
+html[data-view="map"] .app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+}
 
 .map {
   --map-panel-w: clamp(24rem, 25vw, 26rem);
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  height: calc(100dvh - var(--topbar-h));
+  height: 100%;
   overflow: hidden;
 }
 
@@ -61,8 +69,26 @@
   background: repeating-linear-gradient(to right, currentColor 0 11px, transparent 11px 15px);
 }
 
+.map-jump {
+  position: relative;
+}
+
+.map-jump select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.map-jump:focus-within {
+  outline: 2px solid var(--lit-line);
+}
+
 .map-head__tools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   margin-left: auto;
@@ -137,13 +163,20 @@
 /* ---- Canvas ------------------------------------------------------------------------------ */
 
 .map-body {
-  position: relative;
+  display: flex;
   min-height: 0;
+  min-width: 0;
+}
+
+.map-body:has(.map-panel--list) {
+  flex-direction: column;
 }
 
 .map-canvas {
-  position: absolute;
-  inset: 0;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
   overflow: hidden;
   background-color: var(--ground);
   background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px);
@@ -278,11 +311,10 @@
 /* ---- Panel -------------------------------------------------------------------------------- */
 
 .map-panel {
-  position: absolute;
+  position: relative;
+  flex-shrink: 0;
+  min-height: 0;
   z-index: 5;
-  top: 0;
-  right: 0;
-  bottom: 0;
   width: var(--map-panel-w);
   max-width: 100%;
   overflow-y: auto;
@@ -630,8 +662,6 @@
 /* The ten places where the essays meet, as a strip along the foot of the canvas: both trees stay
    in view above it, and the map is not framed again when it opens. */
 .map-panel--list {
-  top: auto;
-  left: 0;
   width: auto;
   max-height: 42%;
   padding: var(--space-2) var(--space-5) var(--space-3);
@@ -640,8 +670,62 @@
   box-shadow: 0 -8px 18px -14px rgb(0 0 0 / 0.35);
 }
 
-.map-panel--list .map-panel__top {
+.map-panel:not(.map-panel--claim) .map-panel__top {
   float: right;
+}
+
+@media (max-width: 56em) {
+  .map-body {
+    flex-direction: column;
+  }
+
+  .map-head__say {
+    display: none;
+  }
+
+  .map-body .map-panel {
+    width: 100%;
+    height: 52%;
+    max-height: none;
+    padding: var(--space-2) var(--space-4) var(--space-5);
+    border-top: 1px solid var(--rule-strong);
+    border-left: 0;
+    box-shadow: 0 -8px 18px -14px rgb(0 0 0 / 0.35);
+  }
+
+  .map-panel__top {
+    float: right;
+    margin-left: var(--space-2);
+  }
+
+  .map-panel__title {
+    font-size: 1.2rem;
+  }
+
+  .map-panel__topics, .map-panel__text {
+    margin-top: var(--space-1);
+  }
+
+  .map-topics__pop {
+    position: fixed;
+    top: min(12rem, 32dvh);
+    right: 1rem;
+    max-height: 62dvh;
+    overflow-y: auto;
+  }
+
+  .map-head__tools {
+    gap: 0.3rem;
+  }
+
+  .map-head__btn {
+    padding-inline: 0.45rem;
+  }
+
+  .map-head {
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-1) var(--space-3);
+  }
 }
 
 .map-panel--list .map-panel__text {

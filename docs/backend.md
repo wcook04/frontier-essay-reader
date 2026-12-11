@@ -268,3 +268,22 @@ A relationship reconstructed by the editors has an empty `stated_in`.
   Each side of that comparison must quote a sentence from the corresponding claim. The map
   draws the selected pairs for that point. Two claims that happen to share a topic or appear
   in a long list of quotations do not acquire a link automatically.
+
+### Locating evidence from the reader
+
+The search index keeps each question and answer together in the same order as the
+statement. The reader can open a match with the one-based question number in `?q=`.
+It loads the source catalogue when search opens and uses the publisher category
+(`party`) to distinguish company material, reporting and outside research. Legal records
+keep their own group. A missing category falls back to the source kind.
+
+Each entry in a comparison’s `elsewhere` list selects a dated event and the zero-based
+index of a source on that event. Compare returns that source’s title, URL and locator
+together. Two items may cite different pages of one document or different accounts
+of the same event. The event date can describe a planned milestone. The text should say
+when the source reported it if that distinction matters.
+
+The editorial layer can update an existing note’s viewer page with `notes_revised`.
+The registered PDF length still bounds the page. An entry in `primer_text` replaces the
+text under one uniquely named background question, preserving the original sentence
+anchors and the order of the pieces.

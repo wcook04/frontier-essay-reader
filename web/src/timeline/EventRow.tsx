@@ -55,7 +55,7 @@ export function EventRow({ event, open, onOpen, underYear = false, id, aside, ch
           </p>
           <ul className="ev__sources">
             {event.sources.map((source) => (
-              <li key={source.url}>
+              <li key={source.url + source.locator}>
                 <a className="out" href={source.url} target="_blank" rel="noopener">
                   {source.title || host(source.url)}
                   <OutGlyph />

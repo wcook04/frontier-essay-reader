@@ -19,6 +19,8 @@ python3 -m http.server 8770 --bind 127.0.0.1 --directory build/site
 
 Open [the local site](http://127.0.0.1:8770/). The essay is in the middle, its contents and topics are on the left, and the panel on the right explains the sentence you are reading: a paragraph, the questions you might ask with their answers, the facts from research, a timeline of the dated events behind it, the sources, what the other essay says on the same point, and a graph of the claims the sentence connects to. While changing the interface, run `npm run dev` in [`web/`](web/package.json) after `frontier-reader build web/public/data`.
 
+Press `/` to find a phrase in an essay, explanation, question, answer or source title. A result opens the matching question or source when possible. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
+
 ## Run locally
 
 Python 3.11 or later on macOS or Linux. The installed package has zero third-party runtime dependencies.
@@ -43,6 +45,7 @@ Use `search "perplexity"`, `graph oa-limits.s01 --hops 2`, or `timeline` for oth
 .venv/bin/frontier-reader verify build/reader
 .venv/bin/python -m unittest discover -s tests
 python3 tools/check_layout.py
+npm --prefix web test
 ```
 
 `build/reader/manifest.json` points to immutable section, sentence, and source objects. For a local HTTP consumer, run `.venv/bin/frontier-reader serve build/reader` and fetch `http://127.0.0.1:8765/manifest.json`. The reading order arrives with each section. A selected sentence and its graph come in one further request.
@@ -65,6 +68,7 @@ For example, [the pauses](https://wcook04.github.io/frontier-essay-reader/#/map?
 | [Notes](src/frontier_reader/data/notes.json), [events](src/frontier_reader/data/events.json) and [research](src/frontier_reader/data/research.json) | Sourced notes, dated events, reference rows (names, numbers, precedents, terms) and the table of sources |
 | [Corpus queries](src/frontier_reader/corpus.py) and [bundle publisher](src/frontier_reader/bundle.py) | Validation, sentence queries, and the static JSON contract |
 | [Tests](tests/test_reader.py) and [reading tests](tests/test_reading.py) | Source identity, links, comparisons, the bundle, sentence marks, sourced notes, commentary and dated events |
+| [Search and source grouping tests](web/src/SearchPalette.test.ts) and [browser checks](tools/reader_journey.py) | Ranking, evidence links, publisher groups and navigation on narrow and wide screens |
 | [Interface](web/src/main.tsx) and [site builder](tools/site.py) | The page, its labels in [`words.ts`](web/src/words.ts), and the static site build |
 
 The research was done in rounds: packets of questions went out, and the returned notes were checked and imported. The scripts that built those packets and imported the returns are not in this repository. The data they wrote is, and [the backend contract](docs/backend.md) describes it.

@@ -164,14 +164,57 @@ export function drawLinks(hub: string, links: readonly Link[], boxes: ReadonlyMa
       if (score < best.score) best = { score, at, t };
       if (score === 0) break;
     }
+    // In crowded rows several curves can pass through the same narrow gap.
+    // First slide a label along its width, keeping the line under the label.
+    // If even its ends won't fit, bend the line through the closest clear gap.
+    let bend = false;
+    if (best.score > 0) {
+      const blocked = [...boxes.values(), ...placed];
+      const clear = (x: number, y: number) => {
+        const bounds = { x: x - w / 2, y: y - high / 2, w, h: high };
+        return !blocked.some((other) => overlap(bounds, other, 2) > 0);
+      };
+      // Each obstacle edge gives a possible label centre. Checking the nearest
+      // free interval on each row also covers layouts with very long captions.
+      const ys = new Set(blocked.flatMap((r) => [r.y - high / 2 - 3, r.y + r.h + high / 2 + 3]));
+      let cost = Infinity;
+      for (const { t } of tries) {
+        const point = bezier(curve, t);
+        for (const y of [point.y, ...ys]) {
+          const dy = Math.abs(y - point.y);
+          if (dy >= cost) continue;
+          const near = blocked.filter((r) => r.y < y + high / 2 + 2 && r.y + r.h > y - high / 2 - 2);
+          const xs = [point.x, ...near.flatMap((r) => [r.x - w / 2 - 3, r.x + r.w + w / 2 + 3])];
+          for (const x of xs) {
+            const dx = Math.abs(x - point.x);
+            const shift = dx < w / 2 - 4 && dy < high / 2 - 2;
+            const distance = Math.hypot(dx, dy) + (shift ? 0 : high);
+            if (distance >= cost || !clear(x, y)) continue;
+            cost = distance;
+            best = { at: { x, y }, t, score: 0 };
+            bend = !shift;
+          }
+        }
+      }
+    }
     placed.push({ x: best.at.x - w / 2, y: best.at.y - high / 2, w, h: high });
     const run = slope(curve, best.t);
     const side = { x: -into.y, y: into.x };
     const base = { x: tip.x + into.x * ARROW, y: tip.y + into.y * ARROW };
+    const xy = (p: Pt) => `${f(p.x)},${f(p.y)}`;
+    let d = `M${xy(start)} C${xy(curve[1])} ${xy(curve[2])} ${xy(end)}`;
+    if (bend) {
+      // Split the cubic at t and shift its join, preserving both card tangents
+      // and the direction of the small arrow printed beside the words.
+      const step = (p: Pt, v: Pt, scale: number) => xy({ x: p.x + scale * v.x, y: p.y + scale * v.y });
+      const { t, at } = best;
+      d = `M${xy(start)} C${step(start, OUT[fromSide], reach * t)} ${step(at, run, -t / 3)} ${xy(at)}` +
+        ` C${step(at, run, (1 - t) / 3)} ${step(end, into, reach * (1 - t))} ${xy(end)}`;
+    }
     out.push({
       ...link,
       other,
-      d: `M${f(curve[0].x)},${f(curve[0].y)} C${f(curve[1].x)},${f(curve[1].y)} ${f(curve[2].x)},${f(curve[2].y)} ${f(curve[3].x)},${f(curve[3].y)}`,
+      d,
       head: link.arrow ? `M${f(tip.x)},${f(tip.y)} L${f(base.x + side.x * WING)},${f(base.y + side.y * WING)} L${f(base.x - side.x * WING)},${f(base.y - side.y * WING)} Z` : null,
       label: { x: best.at.x, y: best.at.y, w, h: high, turn: (Math.atan2(run.y, run.x) * 180) / Math.PI },
     });

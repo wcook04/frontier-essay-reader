@@ -477,6 +477,35 @@ class ReadingTests(unittest.TestCase):
         }.items():
             self.assertEqual(c.statement(sid)["argument"]["roots"][0], focus, sid)
 
+    def test_search_answers_follow_the_order_in_the_reader(self):
+        for row in self.reader.search_index():
+            reading = self.reader.statement(row["id"])["reading"]
+            self.assertEqual(row["questions"], [{key: item[key] for key in ("q", "a", "for")}
+                                                for item in reading["questions"]], row["id"])
+
+    def test_comparison_references_follow_the_selected_event_source(self):
+        events = {event["id"]: event for event in self.reader.timeline()["events"]}
+        rows = {row["id"]: row for row in self.reader.comparison()["rows"]}
+        for row in rows.values():
+            for item in row["elsewhere"]:
+                source = events[item["event_id"]]["sources"][item.get("source_index", 0)]
+                self.assertEqual((item["url"], item["locator"], item["source_title"]),
+                                 (source["url"], source["locator"], source["title"]))
+        reviews = rows["outside-checkers"]["elsewhere"]
+        self.assertEqual({item["url"].split("#")[-1] for item in reviews
+                          if item["event_id"] == "anthropic-rd-risk-update-2026-12-10"}, {"page=21", "page=35"})
+        self.assertIn("training-delay.s04", rows["company-pauses"]["sides"]["amodei"])
+        self.assertTrue(any(item["url"].endswith("#page=24") for item in rows["company-pauses"]["elsewhere"]))
+
+    def test_background_revisions_retain_the_original_piece_and_anchors(self):
+        title = "Who wrote the two essays?"
+        pieces = {piece["title"]: piece for piece in self.reader.primer()["pieces"]}
+        self.assertEqual(pieces[title]["text"], self.record["editorial"]["primer_text"][title])
+        original = json.loads((DATA_DIR / "revision.json").read_bytes())["primer"]
+        revised = next(piece for piece in self.record["revision"]["primer"] if piece["title"] == title)
+        before = next(piece for piece in original if piece["title"] == title)
+        self.assertEqual(revised, {**before, "text": pieces[title]["text"]})
+
     def test_system_card_links_retain_the_page_at_each_use(self):
         c = self.reader
         key = "openai-gpt-6-3-astra-system-card"
@@ -540,6 +569,7 @@ class ReadingTests(unittest.TestCase):
         elsewhere = {"edition": "openai", "event_id": self.record["events"]["events"][0]["id"], "text": "A statement.", "source_index": 999}
         for edit, reason in (
             ({"snapshots": {}}, "different essay snapshots"),
+            ({"primer_text": {"No such question": "An answer."}}, "expected one known title"),
             ({"sentences": {sid: {"typo": []}}}, "unknown fields typo"),
             ({"sentences": {sid: {"questions_add": [{**question, "clips": []}]}}}, "unknown fields clips"),
             ({"events_revised": {"unknown": {"title": "Revised event"}}}, "unknown ID unknown"),

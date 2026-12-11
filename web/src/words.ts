@@ -112,7 +112,34 @@ export const RELATION: Record<Relation, { name: string; incoming: string; outgoi
   addresses: { name: "Answer", incoming: "Is answered by", outgoing: "Answers", above: "Answers", below: "Answered by" },
   complements: { name: "Goes with", incoming: "Goes with", outgoing: "Goes with", above: "Goes with", below: "Goes with" },
 };
+export const SEARCH = {
+  prompt: "Search both essays and their notes",
+  help: "Search the essays, explanations, questions, answers and source titles. Select a result to open the passage or source.",
+  empty: "No result contains all those words.",
+  loading: "Loading the index",
+  matches: "Search results",
+  source: "Source",
+  author: "Essay",
+  commentary: "Explanation",
+  question: "Question",
+  answer: "Answer",
+  term: "Term",
+};
+
+export const COMPARISON = {
+  intro: (agree: string, differ: string, single: string, oppose: string | null) =>
+    `The essays agree on ${agree} points and take different approaches on ${differ}. Only one essay raises each of ${single} further proposals. ${oppose ? `They contradict each other on ${oppose} points. ` : ""}Select a point to compare the authors’ words and check the evidence.`,
+  quotes: (name: string, count: number) => `${name}’s words · ${count} ${count === 1 ? "sentence" : "sentences"}`,
+  record: "Outside the essay",
+  planned: "Planned for",
+  timeline: "View the timeline entry",
+  detail: "Read the full comparison and sources",
+};
+
 export const MAP_COMPARE = {
+  claims: "Claims",
+  jump: "Find a claim",
+  pairs: "Why these claims connect",
   guide: "Select a claim to see its argument. Blue links open Compare.",
   key: "Across essays",
   label: "Compare",
@@ -132,7 +159,12 @@ export const MAP_EVIDENCE = {
 };
 export const RELATION_ORDER: Relation[] = ["supports", "motivates", "qualifies", "illustrates", "addresses", "complements"];
 
-/** Source kinds in five groups, for the source list. */
+export const TIMELINE = {
+  intro: (count: number, first: string, last: string, cutoff: string) =>
+    `Explore ${count} events from ${first} to ${last}. Select an event to see its sources, or a paragraph number to read the passage it helps explain. “Planned” marks a target or deadline in the record as of ${cutoff}.`,
+};
+
+/** Source groups for the source list. */
 export const SOURCE_GROUPS: { id: string; name: string; kinds: string[] }[] = [
   { id: "essays", name: "The essays and their authors", kinds: ["author_essay", "author_statement"] },
   { id: "law", name: "Law and legal records", kinds: ["legal_record", "legislation", "annotated_legislation", "regulator_document"] },
@@ -147,9 +179,18 @@ export const SOURCE_GROUPS: { id: string; name: string; kinds: string[] }[] = [
     name: "Independent research and commentary",
     kinds: ["independent_evaluation", "independent_analysis", "evaluator_site", "research_publication", "research_paper", "scientific_assessment", "reference", "critic_statement"],
   },
+  { id: "press", name: "Reporting and interviews", kinds: [] },
+  { id: "other", name: "Other sources", kinds: [] },
 ];
 
-export const sourceGroup = (kind: string) => SOURCE_GROUPS.find((group) => group.kinds.includes(kind)) ?? SOURCE_GROUPS[SOURCE_GROUPS.length - 1];
+// A report or recording can come from a company, a journalist or an outside
+// evaluator. Use the publisher when known, keeping legislation under Law.
+export const sourceGroup = (kind: string, party?: Party) => {
+  const byKind = SOURCE_GROUPS.find((group) => group.kinds.includes(kind));
+  if (byKind?.id === "law" || !party) return byKind ?? SOURCE_GROUPS[SOURCE_GROUPS.length - 1];
+  const id = party === "author" ? "essays" : party === "academic" ? "independent" : party;
+  return SOURCE_GROUPS.find((group) => group.id === id)!;
+};
 
 /** How a source was read when the original could not be: the link beside it is the copy consulted. */
 export const COPY: Record<string, string> = {

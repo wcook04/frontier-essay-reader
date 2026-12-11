@@ -14,7 +14,6 @@ import { byPlace, firstWords, inGroups, isAdded, placeLabels, plural, provenance
 import "./sources.css";
 
 const EDITIONS: EditionId[] = ["amodei", "openai"];
-const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function rank(row: SourceRow): number {
   return row.essay_of ? 0 : row.linked_by.length ? 1 : 2;
@@ -69,12 +68,12 @@ export function SourcesPage({ route }: { route: Route }) {
   }, [selected, sources]);
 
   useEffect(() => {
-    if (!selected || !sources) return;
+    if (!selected || !sources || !synthesis || !cited) return;
     const node = document.getElementById(`src-${selected}`);
     if (!node) return;
     const box = node.getBoundingClientRect();
-    if (box.top < 60 || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
-  }, [selected, sources]);
+    if (box.top < 60 || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [selected, sources, synthesis, cited, shown]);
 
   if (!sources || !synthesis || !cited) return <p className="app-state">Loading the sources</p>;
 

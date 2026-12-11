@@ -340,7 +340,7 @@ export interface Comparison {
   crux: string;
   sides: Record<EditionId, string[]>;
   /** What a company has said outside its essay, as a dated event. Never part of the essay's position. */
-  elsewhere: { edition: EditionId; text: string; event_id: string; start: string; title: string; url: string }[];
+  elsewhere: { edition: EditionId; text: string; event_id: string; start: string; title: string; url: string; source_title?: string; locator?: string; planned?: boolean }[];
 }
 
 export interface StatementRef {
@@ -474,6 +474,8 @@ export interface CitedRow {
 }
 
 export interface SourceRow extends SourceCard {
+  party?: Party;
+  date?: string;
   /** The edition this source is the text of, when it is one of the two essays. */
   essay_of: EditionId | null;
   /** The essays whose authors link this source in their own text. Empty: added in review. */
@@ -496,7 +498,7 @@ export interface SearchRow {
   plain_language: string;
   /** The paragraph beside the sentence, and the questions answered under it. */
   commentary: string;
-  questions: { q: string; for: ReaderKind }[];
+  questions: { q: string; a: string; for: ReaderKind }[];
   topic_ids: string[];
   terms: string[];
 }

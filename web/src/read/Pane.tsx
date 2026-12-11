@@ -18,10 +18,9 @@ import { Glossed, useGloss } from "../glossary/gloss";
 import { LocalGraph } from "../graph/LocalGraph";
 import { href, type PaneView } from "../router";
 import { StanceMark } from "../compare/StanceMark";
-import { numberWord } from "../sources/where";
 import { SentenceTimeline } from "../timeline/SentenceTimeline";
 import { byPlace, placeLabels } from "../sources/where";
-import { BEARS, COPY, MAP_COMPARE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, dayWords, host } from "../words";
+import { BEARS, COMPARISON, COPY, MAP_COMPARE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, dayWords, host } from "../words";
 import { OutGlyph } from "./glyphs";
 import { Words } from "./Words";
 
@@ -240,6 +239,13 @@ function Context({ edition, statement, focus, ask, onSentence, onOther, onCite }
     // A footnote mark clicked in the essay opens its footnote here; a question named in the address opens its answer.
     setRow(footnotes.find((each) => each.id === focus)?.id ?? (ask ? `q${ask - 1}` : null));
   }, [statement.id, focus, ask]); // eslint-disable-line react-hooks/exhaustive-deps
+  const context = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!ask || row !== `q${ask - 1}`) return;
+    const question = context.current?.querySelector<HTMLElement>(".ask[data-open]");
+    const body = question?.closest<HTMLElement>(".pane__body");
+    if (question && body) body.scrollTop += question.getBoundingClientRect().top - body.getBoundingClientRect().top;
+  }, [row, ask, statement.id]);
   const toggle = (id: string) => () => setRow(row === id ? null : id);
   const name = corpus.short(edition.info.id);
   const there = corpus.other(edition.info.id);
@@ -265,7 +271,7 @@ function Context({ edition, statement, focus, ask, onSentence, onOther, onCite }
   };
   const linked = reading?.other_essay;
   return (
-    <div className="view context">
+    <div className="view context" ref={context}>
       {reading?.commentary ? (
         <Lead text={reading.commentary} cites={reading.cites ?? []} where={`${statement.id}/c`} onCite={onCite} />
       ) : (
@@ -537,7 +543,7 @@ function Compare({ edition, sentence, statement, onSentence }: { edition: Editio
             {row.elsewhere.length > 0 && (
               <ul className="elsewhere">
                 {row.elsewhere.map((each) => (
-                  <li key={each.event_id}>
+                  <li key={each.event_id + each.url}>
                     <span className="elsewhere__lead">Outside the essay</span> {each.text}{" "}
                     <a className="out" href={each.url} target="_blank" rel="noopener" title={`${each.title}, ${dayWords(each.start)}`}>
                       {host(each.url)}
@@ -561,7 +567,7 @@ function Compare({ edition, sentence, statement, onSentence }: { edition: Editio
                   Paired with this sentence and <Places edition={edition} sentences={mine} onSentence={(id) => onSentence(id, "compare")} /> of {corpus.short(here)}’s essay.{" "}
                 </>
               )}
-              <a href={href({ view: "compare", row: row.id })}>See all {numberWord(corpus.catalog.counts.comparisons)} points</a>
+              <a href={href({ view: "compare", row: row.id })}>{COMPARISON.detail}</a>
             </p>
           </article>
         );

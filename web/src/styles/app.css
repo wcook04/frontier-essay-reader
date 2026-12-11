@@ -869,9 +869,19 @@ a.quote:hover {
 
 .search__where {
   display: flex;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
   color: var(--ink-2);
   font-size: var(--fs-sm);
+}
+
+.search__hit mark {
+  background: var(--lit-wash);
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--lit-line);
+  text-underline-offset: 0.16em;
 }
 
 .search__text {

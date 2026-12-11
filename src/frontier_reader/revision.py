@@ -20,7 +20,7 @@ EDITORIAL_SCHEMA = "frontier-reader.editorial.v1"
 NOTE_FIELDS = ("heading", "text", "locator", "bears", "tells", "source_id", "url", "source_title", "publisher", "party", "date")
 EDITORIAL_FIELDS = {
     "schema", "snapshots", "as_of", "sources", "sentences", "notes", "notes_revised", "events", "events_revised", "argument",
-    "comparisons",
+    "comparisons", "primer_text",
 }
 READING_FIELDS = {"commentary", "cites", "questions", "questions_add", "connects", "caveat", "other_essay", "notes_first"}
 CITE_FIELDS = {"start", "end", "quote", "source_id", "locator", "clip", "pdf_page"}
@@ -166,7 +166,7 @@ def apply_editorial(payload: dict, notes: dict, events: dict, research: dict, co
 
     if "notes_revised" in editorial:
         note_rows = {row["id"]: row for rows in notes["sentences"].values() for row in rows}
-        _updates(note_rows, editorial["notes_revised"], set(NOTE_FIELDS), "editorial.notes_revised")
+        _updates(note_rows, editorial["notes_revised"], {*NOTE_FIELDS, "pdf_page"}, "editorial.notes_revised")
 
     event_rows = {row["id"]: row for row in events["events"]}
     _updates(event_rows, editorial.get("events_revised", {}), EVENT_FIELDS, "editorial.events_revised")

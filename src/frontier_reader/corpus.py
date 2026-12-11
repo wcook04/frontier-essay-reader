@@ -259,6 +259,17 @@ def stored(data_dir: Path | None = None, *, revised: bool = True) -> dict[str, d
         record["editorial"] = json.loads(editorial_path.read_bytes(), object_pairs_hook=_editorial_object)
         record["corpus"], record["notes"], record["events"], record["research"], record["commentary"] = revised_record.apply_editorial(
             record["corpus"], record["notes"], record["events"], record["research"], record["commentary"], record["editorial"])
+        # Background pieces are addressed by title, so a reordered research
+        # import cannot silently put new text under the wrong question.
+        updates = record["editorial"].get("primer_text", {})
+        pieces = (record["revision"] or {}).get("primer", [])
+        if not isinstance(updates, dict):
+            raise ValueError("editorial.primer_text: expected a mapping of titles to text")
+        for title, text in updates.items():
+            match = [piece for piece in pieces if piece["title"] == title]
+            if len(match) != 1 or not isinstance(text, str) or not text.strip():
+                raise ValueError(f"editorial.primer_text: expected one known title and text for {title!r}")
+            match[0]["text"] = text
     if revised:
         _resolve_named_references(record)
     return record
@@ -1278,16 +1289,21 @@ class Corpus:
                 "commentary": lead["commentary"], "cites": cites, "questions": questions, "connects": links, "caveat": lead["caveat"],
                 "background": background}
 
-    def _comparison(self, key: str) -> dict:
+    def _comparison(self, key: str, *, details: bool = False) -> dict:
         row = self._comparisons[key]
-        outside = [{**item, **{field: self._events_by_id[item["event_id"]][field] for field in ("start", "title")},
-                    "url": self._events_by_id[item["event_id"]]["sources"][item.get("source_index", 0)]["url"]}
-                   for item in row.get("elsewhere", [])]
+        outside = []
+        for item in row.get("elsewhere", []):
+            event = self._events_by_id[item["event_id"]]
+            source = event["sources"][item.get("source_index", 0)]
+            link = {**item, "start": event["start"], "title": event["title"], "url": source["url"]}
+            if details:
+                link.update(source_title=source["title"], locator=source["locator"], planned=event["planned"])
+            outside.append(link)
         return {"id": key, **row, "elsewhere": outside}
 
     def comparison(self) -> dict:
         """Read curated editorial cross-edition links with reciprocal sentence anchors."""
-        return {"editions": list(self._editions), "rows": [self._comparison(key) for key in self._comparisons]}
+        return {"editions": list(self._editions), "rows": [self._comparison(key, details=True) for key in self._comparisons]}
 
     def full_graph(self) -> dict:
         """Return the shared argument graph with distinct comparison relations."""
@@ -1378,7 +1394,7 @@ class Corpus:
             edition_id = self._blocks[row["anchor"]]["edition"]
             terms = [self._glossary[term]["label"] for term in row["term_ids"]]
             lead = self._commentary.get(key, {})
-            asked = [{"q": item["q"], "for": item["for"]} for item in lead.get("questions", [])]
+            asked = [{"q": item["q"], "a": item["a"], "for": item["for"]} for item in lead.get("questions", [])]
             record = {"id": key, "edition_id": edition_id, "text": row["original_text"],
                       "plain_language": note["plain_language"], "commentary": lead.get("commentary", ""), "questions": asked,
                       "topic_ids": row["topic_ids"], "terms": terms}
@@ -1407,7 +1423,7 @@ class Corpus:
             if edition_id is not None and row["edition_id"] != edition_id or not tokens <= vocabulary:
                 continue
             author = " ".join(_words(row["text"]))
-            note = " ".join(_words(" ".join([row["plain_language"], row["commentary"], *(item["q"] for item in row["questions"])])))
+            note = " ".join(_words(" ".join([row["plain_language"], row["commentary"], *(item[field] for item in row["questions"] for field in ("q", "a"))])))
             score = 2 if normalized in author else int(normalized in note)
             ranked.append((-score, i, row))
         return [row for _, _, row in sorted(ranked)[:limit]]

@@ -1,88 +1,128 @@
-// Search both essays: the authors' sentences first, then the explanation beside each sentence and
-// the questions answered under it. A hit found outside the author's words shows where it was found.
-// The index is fetched when the palette first opens.
-
+// Match and display the same field. The question number and the source id are
+// retained so a result opens the evidence that actually contains the words.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useCorpus, useSearchRows } from "./corpus";
+import type { SearchRow, SourceRow } from "./api";
+import { useCorpus, useSearchRows, useSources } from "./corpus";
 import { navigate } from "./router";
+import { SEARCH, host } from "./words";
 
-const words = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+export const words = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+
+function passage(text: string, label: string, priority: number, ask?: number) {
+  return { text, label, priority, ask, normalized: words(text).join(" ") };
+}
+
+type Passage = ReturnType<typeof passage>;
+type Entry = { row: SearchRow; fields: Passage[] } | { source: SourceRow; fields: Passage[] };
+
+function excerpt(text: string, tokens: string[]) {
+  const parts = text.split(/([\p{L}\p{N}]+)/gu);
+  const matches = parts.map((word, i) => i % 2 === 1 && tokens.some((token) => word.toLowerCase().includes(token)));
+  const first = matches.indexOf(true);
+  const start = Math.max(0, first - 15);
+  const end = Math.min(parts.length, Math.max(start + 56, matches.lastIndexOf(true) + 15));
+  return <>
+    {start > 0 && "…"}
+    {parts.slice(start, end).map((part, i) => matches[start + i] ? <mark key={i}>{part}</mark> : part)}
+    {end < parts.length && "…"}
+  </>;
+}
+
+export function buildSearchIndex(rows: SearchRow[] = [], sources: SourceRow[] = []) {
+  const entries: Entry[] = rows.map((row) => ({
+    row,
+    fields: [
+      passage(row.text, SEARCH.author, 6),
+      passage(row.commentary, SEARCH.commentary, 4),
+      ...row.questions.flatMap(({ q, a }, i) => [passage(q, SEARCH.question, 3, i + 1), passage(a, SEARCH.answer, 2, i + 1)]),
+      ...row.terms.map((term) => passage(term, SEARCH.term, 1)),
+    ],
+  }));
+  const newest = [...sources].sort((a, b) => (b.date ?? b.published ?? "").localeCompare(a.date ?? a.published ?? ""));
+  for (const source of newest) entries.push({ source, fields: [passage(source.title, SEARCH.source, 5)] });
+  return entries;
+}
+
+export function findMatches(index: Entry[], tokens: string[]) {
+  if (!tokens.length) return [];
+  const phrase = tokens.join(" ");
+  return index.flatMap((entry) => {
+    // Prefer a contiguous phrase. If the terms are split between a question
+    // and its answer, show both parts and open that question.
+    const candidates = entry.fields.filter((field) => tokens.some((token) => field.normalized.includes(token)));
+    const score = (field: Passage) => (field.normalized.includes(phrase) ? 10 : 0) + field.priority;
+    const direct = candidates.filter((field) => tokens.every((token) => field.normalized.includes(token)));
+    const best = direct.sort((a, b) => score(b) - score(a))[0];
+    if (best) return [{ entry, fields: [best], score: score(best), ask: best.ask }];
+    const pending = new Set(tokens);
+    const fields = candidates.filter((field) => {
+      const count = pending.size;
+      for (const word of pending) if (field.normalized.includes(word)) pending.delete(word);
+      return count !== pending.size;
+    });
+    return pending.size ? [] : [{ entry, fields, score: 0, ask: fields.find((field) => field.ask)?.ask }];
+  }).sort((a, b) => b.score - a.score).slice(0, 24);
+}
 
 export function SearchPalette({ onClose }: { onClose(): void }) {
   const corpus = useCorpus();
   const rows = useSearchRows(true);
+  const sources = useSources();
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [at, setAt] = useState(0);
+  useEffect(() => { dialog.current?.showModal(); }, []);
+  const index = useMemo(() => buildSearchIndex(rows, sources), [rows, sources]);
+  const tokens = useMemo(() => words(query), [query]);
+  const hits = useMemo(() => findMatches(index, tokens), [index, tokens]);
+  const active = hits[at] ? `result-${at}` : undefined;
   useEffect(() => {
-    dialog.current?.showModal();
-  }, []);
-  const hits = useMemo(() => {
-    const tokens = words(query);
-    if (!rows || !tokens.length) return [];
-    const phrase = tokens.join(" ");
-    const scored: { score: number; index: number }[] = [];
-    rows.forEach((row, index) => {
-      const author = words(row.text).join(" ");
-      const note = words(`${row.commentary} ${row.questions.map((each) => each.q).join(" ")} ${row.terms.join(" ")}`).join(" ");
-      if (!tokens.every((token) => author.includes(token) || note.includes(token))) return;
-      scored.push({ score: author.includes(phrase) ? 2 : note.includes(phrase) ? 1 : 0, index });
-    });
-    return scored.sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 14).map(({ index }) => rows[index]);
-  }, [rows, query]);
-  useEffect(() => setAt(0), [query]);
-  // For a hit whose words are not all in the author's sentence: the question that has them, or the start of the explanation.
-  const found = (row: (typeof hits)[number]): string => {
-    const tokens = words(query);
-    const author = words(row.text).join(" ");
-    if (tokens.every((token) => author.includes(token))) return "";
-    const asked = row.questions.find((each) => tokens.some((token) => each.q.toLowerCase().includes(token)));
-    if (asked) return asked.q;
-    const start = row.commentary.split(/(?<=[.?!])\s/)[0];
-    return start;
-  };
-  const open = (index: number) => {
-    const hit = hits[index];
+    if (active) document.getElementById(active)?.scrollIntoView({ block: "nearest" });
+  }, [active, query]);
+  const open = (i: number) => {
+    const hit = hits[i];
     if (!hit) return;
     onClose();
-    navigate({ view: "read", edition: hit.edition_id, sentence: hit.id, pane: "notes" });
+    if ("source" in hit.entry) navigate({ view: "sources", source: hit.entry.source.id });
+    else navigate({ view: "read", edition: hit.entry.row.edition_id, sentence: hit.entry.row.id, pane: "notes", ask: hit.ask });
   };
   return (
-    <dialog ref={dialog} className="sheet search" onClose={onClose} onClick={(event) => event.target === dialog.current && onClose()} aria-label="Search both essays">
+    <dialog ref={dialog} className="sheet search" onClose={onClose} onClick={(event) => event.target === dialog.current && onClose()} aria-label={SEARCH.prompt}>
       <input
-        className="search__field"
-        type="search"
-        placeholder="Search both essays and their notes"
-        aria-label="Search both essays and their notes"
-        autoFocus
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
+        className="search__field" type="search" role="combobox" aria-autocomplete="list"
+        aria-expanded={!!hits.length} aria-controls={hits.length ? "search-results" : undefined} aria-activedescendant={active}
+        placeholder={SEARCH.prompt} aria-label={SEARCH.prompt}
+        autoFocus value={query}
+        onChange={(event) => { setAt(0); setQuery(event.target.value); }}
         onKeyDown={(event) => {
-          if (event.key === "ArrowDown") setAt((n) => Math.min(hits.length - 1, n + 1));
+          if (event.key === "ArrowDown" && hits.length) setAt((n) => Math.min(hits.length - 1, n + 1));
           else if (event.key === "ArrowUp") setAt((n) => Math.max(0, n - 1));
           else if (event.key === "Enter") open(at);
           else return;
           event.preventDefault();
         }}
       />
-      {query.trim() === "" ? (
-        <p className="search__note">Type a word or a phrase. Matches in the essays come first, then matches in the explanations and questions.</p>
-      ) : hits.length === 0 ? (
-        <p className="search__note">{rows ? "No sentence or note has all of those words." : "Loading the index"}</p>
+      {!hits.length ? (
+        <p className="search__note" role="status">{!tokens.length ? SEARCH.help : rows && sources ? SEARCH.empty : SEARCH.loading}</p>
       ) : (
-        <ul className="search__list" role="listbox" aria-label="Matching sentences">
-          {hits.map((hit, index) => (
-            <li key={hit.id} role="presentation">
-              <button type="button" className="search__hit" role="option" aria-selected={index === at} onMouseEnter={() => setAt(index)} onClick={() => open(index)}>
+        <ul className="search__list" id="search-results" role="listbox" aria-label={SEARCH.matches}>
+          {hits.map(({ entry, fields }, i) => (
+            <li key={"row" in entry ? entry.row.id : entry.source.id} role="presentation">
+              <button type="button" id={`result-${i}`} className="search__hit" role="option" tabIndex={-1} aria-selected={i === at} onPointerMove={() => setAt(i)} onClick={() => open(i)}>
                 <span className="search__where">
-                  <strong>{corpus.short(hit.edition_id)}</strong>
-                  <span className="topic" data-tone={hit.topic_ids[0]}>
-                    <span className="topic__dot" />
-                    {corpus.topic(hit.topic_ids[0]).label}
-                  </span>
+                  {"row" in entry ? <>
+                    <strong>{corpus.short(entry.row.edition_id)}</strong>
+                    <span className="topic" data-tone={entry.row.topic_ids[0]}>
+                      <span className="topic__dot" />{corpus.topic(entry.row.topic_ids[0]).label}
+                    </span>
+                  </> : <strong>{host(entry.source.url)}</strong>}
+                  {fields[0].label}
                 </span>
-                <span className="search__text">{hit.text}</span>
-                {found(hit) && <span className="search__found">{found(hit)}</span>}
+                {fields.map((field, j) => (
+                  <span className={j ? "search__found" : "search__text"} key={j}>
+                    {j > 0 && <strong>{field.label} · </strong>}{excerpt(field.text, tokens)}
+                  </span>
+                ))}
               </button>
             </li>
           ))}

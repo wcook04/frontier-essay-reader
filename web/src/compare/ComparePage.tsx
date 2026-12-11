@@ -11,14 +11,14 @@ import { Words } from "../read/Words";
 import { href, navigate, type Route } from "../router";
 import { numberWord } from "../sources/where";
 import { OutGlyph } from "../read/glyphs";
-import { MAP_COMPARE, STANCE, STANCE_ORDER, dayWords, host } from "../words";
+import { COMPARISON, MAP_COMPARE, STANCE, STANCE_ORDER, dayWords, host } from "../words";
 import { StanceMark } from "./StanceMark";
 import "./compare.css";
 
 const SIDES: EditionId[] = ["amodei", "openai"];
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 
 export function ComparePage({ route }: { route: Route }) {
   const corpus = useCorpus();
@@ -63,16 +63,15 @@ export function ComparePage({ route }: { route: Route }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  // A linked point is brought into view once, when the page has its rows.
-  const loaded = !!rows;
+  // A link can arrive before either of the two data requests completes.
+  const loaded = !!rows && !!synthesis;
   useEffect(() => {
     if (!open || !loaded) return;
     const node = document.getElementById(`cmp-${open}`);
     if (!node) return;
     const box = node.getBoundingClientRect();
-    if (box.top < 70 || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loaded]);
+    if (box.top < (document.querySelector(".topbar")?.clientHeight ?? 70) || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
+  }, [loaded, open, only]);
 
   if (!synthesis || !rows) return <p className="app-state">Loading the comparisons</p>;
 
@@ -86,12 +85,7 @@ export function ComparePage({ route }: { route: Route }) {
     <div className="page cmp">
       <h1 className="page__title">Where the essays differ and where they agree</h1>
       <p className="page__lede">
-        {cap(numberWord(rows.length))} points.{" "}
-        {disagreements > 0 ? `They contradict each other on ${numberWord(disagreements)}.` : "On none of them does one essay contradict the other in so many words."}{" "}
-        They differ on {numberWord(count("differently"))}, {numberWord(oneSided)} are proposals only one of them makes, and they agree on{" "}
-        {numberWord(count("agree"))}. Amodei’s essay runs to {corpus.editions.amodei.order.length} sentences and OpenAI’s to{" "}
-        {corpus.editions.openai.order.length}, so a subject that only one essay raises is not a disagreement. Select a point to read each author’s
-        sentences.
+        {COMPARISON.intro(numberWord(count("agree")), numberWord(count("differently")), numberWord(oneSided), disagreements ? numberWord(disagreements) : null)}
       </p>
 
       {/* Each point carries its topic's colour on its left edge. The key names the colours and picks one topic out. */}
@@ -208,7 +202,7 @@ function Point({ comparison, open, onToggle }: { comparison: Comparison; open: b
         <span className="pt__title">{comparison.title}</span>
         {SIDES.map((edition) => (
           <span key={edition} className="pt__short" data-absent={/doesn’t mention/.test(comparison.short[edition]) ? "" : undefined}>
-            <span className="pt__who">{corpus.short(edition)}</span>
+            {!comparison.short[edition].startsWith(corpus.short(edition)) && <span className="pt__who">{corpus.short(edition)}</span>}
             <Short text={comparison.short[edition]} mark={comparison.key?.[edition]} />
           </span>
         ))}
@@ -221,31 +215,36 @@ function Point({ comparison, open, onToggle }: { comparison: Comparison; open: b
           </p>
           {SIDES.map((edition) => (
               <div key={edition} className="pt__side">
-                <p className="pt__position">{comparison.positions[edition]}</p>
+                <p className="pt__position">{!comparison.positions[edition].startsWith(corpus.short(edition)) && <span className="pt__who">{corpus.short(edition)}</span>}{comparison.positions[edition]}</p>
                 {comparison.elsewhere.some((each) => each.edition === edition) && (
                   <ul className="elsewhere">
                     {comparison.elsewhere
                       .filter((each) => each.edition === edition)
                       .map((each) => (
-                        <li key={each.event_id}>
-                          <span className="elsewhere__lead">Outside the essay</span> {each.text}{" "}
-                          <a className="out" href={each.url} target="_blank" rel="noopener" title={`${each.title}, ${dayWords(each.start)}`}>
-                            {host(each.url)}
+                        <li key={each.url + each.event_id}>
+                          <a className="elsewhere__lead" href={href({ view: "timeline", event: each.event_id })} title={COMPARISON.timeline}>
+                            {COMPARISON.record} · {each.planned && COMPARISON.planned + " "}{dayWords(each.start)}
+                          </a>{" "}{each.text}{" "}
+                          <a className="out" href={each.url} target="_blank" rel="noopener" title={each.source_title ?? each.title}>
+                            {host(each.url)}{each.locator && ` · ${each.locator}`}
                             <OutGlyph />
                           </a>
                         </li>
                       ))}
                   </ul>
                 )}
-                <ul className="pt__quotes">
-                  {comparison.sides[edition].map((sid) => (
-                    <li key={sid}>
-                      <a className="quote" data-tone={tone(sid)} href={href({ view: "read", edition, sentence: sid, pane: "compare" })}>
-                        <Words edition={corpus.editions[edition]} sentence={sid} />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <details className="pt__passages" open={comparison.sides[edition].length <= 3}>
+                  <summary>{COMPARISON.quotes(corpus.short(edition), comparison.sides[edition].length)}</summary>
+                  <ul className="pt__quotes">
+                    {comparison.sides[edition].map((sid) => (
+                      <li key={sid}>
+                        <a className="quote" data-tone={tone(sid)} href={href({ view: "read", edition, sentence: sid, pane: "compare" })}>
+                          <Words edition={corpus.editions[edition]} sentence={sid} />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               </div>
             ))}
         </div>

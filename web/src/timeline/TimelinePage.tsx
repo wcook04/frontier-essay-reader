@@ -8,7 +8,7 @@ import type { DatedEvent, EventKind } from "../api";
 import { useCorpus, useTimeline } from "../corpus";
 import { href, navigate, type Route } from "../router";
 import { byPlace, firstWords, placeLabels, plural } from "../sources/where";
-import { EVENT_KIND, MONTHS, dayKey, dayWords } from "../words";
+import { EVENT_KIND, MONTHS, TIMELINE, dayKey, dayWords } from "../words";
 import { EventRow } from "./EventRow";
 import "./timeline.css";
 
@@ -38,7 +38,7 @@ export function TimelinePage({ route }: { route: Route }) {
       (event) =>
         (!sentence || event.sentences.includes(sentence) || event.context.includes(sentence)) &&
         (!kind || event.kind === kind) &&
-        (!words || `${event.title} ${event.actor} ${event.text}`.toLowerCase().includes(words)),
+        (!words || `${event.title} ${event.actor} ${event.text} ${event.limit} ${event.sources.map((source) => source.title).join(" ")}`.toLowerCase().includes(words)),
     ).reverse();
   }, [doc, sentence, kind, query]);
 
@@ -60,14 +60,18 @@ export function TimelinePage({ route }: { route: Route }) {
     if (!shown.some((event) => event.id === selected)) {
       setKind(null);
       setQuery("");
-      return;
     }
+    // A filter edited after opening an event should still be able to hide it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected, doc]);
+  const visible = shown.some((event) => event.id === selected);
+  useEffect(() => {
+    if (!visible || !selected) return;
     const node = document.getElementById(`ev-${selected}`);
     if (!node) return;
     const box = node.getBoundingClientRect();
-    if (box.top < 110 || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected, doc]);
+    if (box.top < 110 || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [selected, visible]);
 
   if (!doc) return <p className="app-state">Loading the timeline</p>;
 
@@ -95,9 +99,7 @@ export function TimelinePage({ route }: { route: Route }) {
     <div className="page tlp">
       <h1 className="page__title">Timeline</h1>
       <p className="page__lede">
-        {doc.events.length} dated events related to the two essays, from {first} to {last}, each with its source. Select an event to read it. The
-        numbers on the right are the paragraphs it bears on, with OpenAI’s marked “OpenAI”. Both essays came out on {dayWords(essayDay)}, and an
-        event marked Planned had not happened by then.
+        {TIMELINE.intro(doc.events.length, first, last, dayWords(doc.as_of))}
       </p>
 
       {sentence && essay.position.has(sentence) && (

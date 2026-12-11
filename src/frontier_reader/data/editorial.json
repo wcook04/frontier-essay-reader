@@ -896,6 +896,12 @@
       "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "kind": "company_publication",
       "party": "company"
+    },
+    "s-aa914a7145": {
+      "pdf_pages": 45
+    },
+    "s-695996f7de": {
+      "pdf_pages": 31
     }
   },
   "sentences": {
@@ -1093,12 +1099,19 @@
       ]
     },
     "personal-motivation.s03": {
-      "commentary": "TIME asked whether companies should ask the public for consent to develop advanced AI. Amodei said consent was needed. He argued that some harms arrive sooner than medical benefits, which depend on discovery, safety testing and clinical trials. The interviewer drew a distinction between showing people the benefits and seeking their consent. Amodei said people might be more receptive if they believed the benefits were real. His answer leaves open how the public could give or withhold consent.",
+      "commentary": "Amodei still expects AI to improve medicine, advance science and reduce poverty. What changed was his view of how much harm the same ability to solve problems could cause. When TIME asked whether the public should have a say in that decision, he said companies needed consent. He also described a problem of timing. People could see harms long before a promising medical discovery made it through clinical trials. How could a company earn consent while the benefits were still uncertain?",
       "cites": [
         {
+          "source_id": "amodei-part-2",
+          "locator": "Opening paragraphs, from the benefits of AI to the decision to work in the field",
           "start": 0,
-          "end": 118,
-          "quote": "TIME asked whether companies should ask the public for consent to develop advanced AI. Amodei said consent was needed.",
+          "end": 171,
+          "quote": "Amodei still expects AI to improve medicine, advance science and reduce poverty. What changed was his view of how much harm the same ability to solve problems could cause."
+        },
+        {
+          "start": 172,
+          "end": 276,
+          "quote": "When TIME asked whether the public should have a say in that decision, he said companies needed consent.",
           "source_id": "time-amodei-interview-dec-2026",
           "locator": "TIME asks whether companies have sought public consent for advanced AI, and Amodei says consent is necessary",
           "clip": {
@@ -1107,25 +1120,14 @@
           }
         },
         {
-          "start": 119,
-          "end": 244,
-          "quote": "He argued that some harms arrive sooner than medical benefits, which depend on discovery, safety testing and clinical trials.",
+          "start": 277,
+          "end": 413,
+          "quote": "He also described a problem of timing. People could see harms long before a promising medical discovery made it through clinical trials.",
           "source_id": "time-amodei-interview-dec-2026",
           "locator": "Amodei compares how quickly some AI harms reach people with the time it takes to develop treatments",
           "clip": {
             "start": 1045,
             "end": 1108
-          }
-        },
-        {
-          "start": 245,
-          "end": 426,
-          "quote": "The interviewer drew a distinction between showing people the benefits and seeking their consent. Amodei said people might be more receptive if they believed the benefits were real.",
-          "source_id": "time-amodei-interview-dec-2026",
-          "locator": "TIME presses Amodei on the difference between making a case for benefits and asking for consent",
-          "clip": {
-            "start": 1110,
-            "end": 1128
           }
         }
       ],
@@ -1140,6 +1142,24 @@
             "start": 1048,
             "end": 1110
           }
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "risk-is-shaped.s01",
+          "how": "Amodei answers the tension between benefits and harms by arguing that people can change the risks."
+        },
+        {
+          "sentence_id": "oa-benefits.s02",
+          "how": "OpenAI also treats expected benefits as a reason to keep developing more capable systems."
+        },
+        {
+          "sentence_id": "personal-motivation.s04",
+          "how": "He locates both outcomes in the capacity to think and solve problems. The same skill can serve different ends."
+        },
+        {
+          "sentence_id": "personal-motivation.s05",
+          "how": "The choice becomes personal when he asks whether he should work on AI at all."
         }
       ]
     },
@@ -1282,14 +1302,15 @@
       ]
     },
     "risk-is-shaped.s01": {
-      "commentary": "Suppose a company gives the same assistant to two teams. Letting it read a file and letting it rewrite a live database are different choices, even if the model is identical. Managers choose what access to grant. A government can require them to justify that choice before they put the assistant to work. Amodei assigns responsibility to both.",
+      "commentary": "In an earlier incident an agent stopped a running copy of Excel without first checking who owned it. When OpenAI replayed the task, GPT-6.3 Astra checked ownership and then stopped the same process. The two runs ended the same way. The difference lay in what the agent checked before acting. A developer can require that check, and a manager can decide which processes the assistant is allowed to stop.",
       "cites": [
         {
-          "start": 57,
-          "end": 173,
-          "quote": "Letting it read a file and letting it rewrite a live database are different choices, even if the model is identical.",
-          "source_id": "r10-04-control-owasp-agency",
-          "locator": "Common Examples of Risks, point 4; Prevention and Mitigation Strategies, point 4"
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 80, §4.1.1.4.3, AgentReplay example concerning Excel",
+          "pdf_page": 81,
+          "start": 0,
+          "end": 198,
+          "quote": "In an earlier incident an agent stopped a running copy of Excel without first checking who owned it. When OpenAI replayed the task, GPT-6.3 Astra checked ownership and then stopped the same process."
         }
       ],
       "questions": [
@@ -2318,35 +2339,36 @@
     },
     "five-part-framework.s02": {
       "caveat": "The study measured public documentation. Some developers may have taken steps that the researchers could not see.",
-      "commentary": "A company risk assessment would record what the lab thinks could go wrong. Mandatory outside tests would check what the model can do, and embedded evaluators would see how the lab’s safeguards work in practice. Amodei would also let officials stop work that presents an unacceptable risk or crosses a capability threshold without the required safeguards. His waiting period would separately delay using a new model to improve its successors. Casper and colleagues found that most serious findings they reviewed lacked a public response that met their standard. Testing supplies evidence. The proposed rules would give officials the authority to act on it.",
+      "commentary": "Amodei assigns three different jobs to reviewers. A lab would assess its own risks. Outside teams would test its models. Evaluators working inside the lab could check whether its safeguards work in practice. A waiting period would slow the use of new models to build successors. An agency could also stop work if a model crossed a capability threshold without the required safeguards. Why give someone power to act on a test? Kunal Singh and colleagues found a proportionate public response to just 25 of 179 serious findings under their criteria.",
       "cites": [
         {
           "start": 0,
-          "end": 210,
-          "quote": "A company risk assessment would record what the lab thinks could go wrong. Mandatory outside tests would check what the model can do, and embedded evaluators would see how the lab’s safeguards work in practice.",
+          "end": 207,
+          "quote": "Amodei assigns three different jobs to reviewers. A lab would assess its own risks. Outside teams would test its models. Evaluators working inside the lab could check whether its safeguards work in practice.",
           "source_id": "amodei-part-2",
           "locator": "Proposed Principles for AI Legislation, items 1–3"
         },
         {
-          "start": 211,
-          "end": 354,
-          "quote": "Amodei would also let officials stop work that presents an unacceptable risk or crosses a capability threshold without the required safeguards.",
           "source_id": "amodei-part-2",
-          "locator": "Proposed Principles, items 2 and 5, blocking powers and their grounds"
+          "locator": "Proposed principle 4, speed limits",
+          "start": 208,
+          "end": 278,
+          "quote": "A waiting period would slow the use of new models to build successors."
         },
         {
-          "start": 355,
-          "end": 441,
-          "quote": "His waiting period would separately delay using a new model to improve its successors.",
           "source_id": "amodei-part-2",
-          "locator": "Proposed Principles, item 4, the waiting period for capabilities work"
+          "locator": "Proposed principle 5, safeguards tied to capabilities",
+          "start": 279,
+          "end": 384,
+          "quote": "An agency could also stop work if a model crossed a capability threshold without the required safeguards."
         },
         {
-          "start": 442,
-          "end": 559,
-          "quote": "Casper and colleagues found that most serious findings they reviewed lacked a public response that met their standard",
-          "source_id": "s-286b34bd7b",
-          "locator": "Abstract and Table 1, significant-risk criteria and publicly documented company responses"
+          "source_id": "s-aa914a7145",
+          "locator": "Table 1, p. 3, public responses to 179 significant-risk findings",
+          "pdf_page": 3,
+          "start": 385,
+          "end": 547,
+          "quote": "Why give someone power to act on a test? Kunal Singh and colleagues found a proportionate public response to just 25 of 179 serious findings under their criteria."
         }
       ],
       "questions": [
@@ -2372,11 +2394,26 @@
           "locator": "Proposed Principles, item 2: government blocking powers subject to a well-defined administrative process"
         },
         {
-          "q": "Do outside reviews reliably lead to fixes?",
-          "a": "Casper and colleagues looked for a company response to each of 179 significant-risk findings. For 154, they found no case where a company publicly reported a remedy they judged proportionate and linked it to the finding. Companies could have acted privately. A documented link gives outsiders a way to check what a company changed in response to a particular finding.",
+          "q": "What could reviewers establish about the other 154 findings?",
+          "a": "For 107 findings, Singh and colleagues could locate no public response. For 47 more, the response fell short of their standard or failed to credit the finding explicitly. A lab could have made a private change in either group. The researchers counted what a reader could trace.",
           "for": "policy",
-          "source_id": "s-286b34bd7b",
-          "locator": "Abstract and Table 1, the criteria for a specific and proportionate publicly documented company response"
+          "source_id": "s-aa914a7145",
+          "locator": "Table 1, p. 3, public responses to 179 significant-risk findings",
+          "pdf_page": 3
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "testing-and-auditing.s03",
+          "how": "Amodei gives governments a proposed power to block training and use when risks are unacceptable."
+        },
+        {
+          "sentence_id": "oa-safeguards.s01",
+          "how": "OpenAI also makes further progress conditional on safeguards, without setting out the same legal machinery."
+        },
+        {
+          "sentence_id": "collective-action.s04",
+          "how": "The same study bears on voluntary action. What could another company learn from a fix that the developer never described?"
         }
       ]
     },
@@ -2580,21 +2617,21 @@
       ]
     },
     "public-updates.s01": {
-      "commentary": "In August, Anthropic used “low” for catastrophic misalignment risk as a precaution while reviewing incidents, although it thought the evidence supported “very low”. For the newer internal Model 7, the company judged the risk higher in December and again called it “low”. For a separate question, the risk from automating AI research, Anthropic went from “low” in August to “uncertain” in December. The company then had less confidence that the risk was low. To compare the reports, first check which risk the company is judging and which model the judgement covers.",
+      "commentary": "Anthropic published a “low” rating for catastrophic misalignment risk in August. Looking back in December, it said “very low” would have been justified then. For Model 7, it judged that only “low” was justified. For the separate risk from automating AI research, Anthropic changed its rating from “low” to “uncertain”. A reader following the labels alone would see only one change. The reasons behind both ratings shifted.",
       "caveat": "The essay gives no fixed publishing interval for these updates.",
       "cites": [
         {
-          "start": 0,
-          "end": 270,
-          "quote": "In August, Anthropic used “low” for catastrophic misalignment risk as a precaution while reviewing incidents, although it thought the evidence supported “very low”. For the newer internal Model 7, the company judged the risk higher in December and again called it “low”.",
           "source_id": "anthropic-dec10-alignment-update",
-          "locator": "Printed pp. 3 and 5, summary and discussion of the two misalignment judgments",
-          "pdf_page": 3
+          "locator": "§1, p. 5, retrospective assessment of August and current assessment of Model 7",
+          "pdf_page": 5,
+          "start": 0,
+          "end": 211,
+          "quote": "Anthropic published a “low” rating for catastrophic misalignment risk in August. Looking back in December, it said “very low” would have been justified then. For Model 7, it judged that only “low” was justified."
         },
         {
-          "start": 271,
-          "end": 457,
-          "quote": "For a separate question, the risk from automating AI research, Anthropic went from “low” in August to “uncertain” in December. The company then had less confidence that the risk was low.",
+          "start": 212,
+          "end": 318,
+          "quote": "For the separate risk from automating AI research, Anthropic changed its rating from “low” to “uncertain”.",
           "source_id": "anthropic-dec10-rd-update",
           "locator": "Printed p. 3, summary and explanation of the uncertain rating",
           "pdf_page": 3
@@ -2940,29 +2977,33 @@
       ]
     },
     "race-to-the-top.s03": {
-      "commentary": "Amodei describes three ways the practice of one lab could affect the rest. UK government evaluators built on Anthropic’s Petri auditing tool when they tested whether models would interfere with safety research. Recruitment can also affect which safeguards a lab invests in. Anthropic told investors it could lose staff or customers if people saw a gap between its commitments and its conduct. Finally, public risk analyses give outsiders evidence they can use to challenge a developer’s judgement.",
-      "caveat": "The Petri example establishes reuse of one tool. Hiring pressure and public scrutiny would need evidence of their own.",
+      "commentary": "Google DeepMind says it drew on Anthropic’s method for judging how serious a safeguard failure was when testing Gemini 4 Neon. That is one route for a practice to spread from one competitor to another. A second route runs through hiring. Anthropic told investors that a gap between its promises and its conduct could cost it staff. Jack Clark describes a third. After one company publicly warns of a risk, people ask what its competitors have found.",
+      "caveat": "A rival’s citation documents the influence of one testing method. It leaves open whether the rival changed a release decision as a result.",
       "cites": [
         {
-          "start": 75,
-          "end": 210,
-          "quote": "UK government evaluators built on Anthropic’s Petri auditing tool when they tested whether models would interfere with safety research.",
-          "source_id": "ref-2604-00788-33a8d958e4",
-          "locator": "Abstract, evaluation question and use of Petri"
+          "source_id": "s-5fa0c921e0",
+          "locator": "§3.2.2.1, pp. 15–16, basis for the severity framework",
+          "start": 0,
+          "end": 201,
+          "quote": "Google DeepMind says it drew on Anthropic’s method for judging how serious a safeguard failure was when testing Gemini 4 Neon. That is one route for a practice to spread from one competitor to another."
         },
         {
-          "start": 274,
-          "end": 392,
-          "quote": "Anthropic told investors it could lose staff or customers if people saw a gap between its commitments and its conduct.",
+          "start": 202,
+          "end": 331,
+          "quote": "A second route runs through hiring. Anthropic told investors that a gap between its promises and its conduct could cost it staff.",
           "source_id": "ref-anthropicpbc-sx1-htm-b8eac1ac6e",
           "locator": "Risk Factors, Heightened Reputational Vulnerability, Employee Disruption and Customer Backlash, printed p. 53"
         },
         {
-          "start": 402,
-          "end": 497,
-          "quote": "public risk analyses give outsiders evidence they can use to challenge a developer’s judgement.",
-          "source_id": "s-d6d07620e5",
-          "locator": "Our approach, transparency about evidence and methods"
+          "source_id": "inside-anthropic-welcome-2026-12-11",
+          "locator": "Clark on Amodei’s testimony and pressure on other labs to disclose results",
+          "clip": {
+            "start": 289,
+            "end": 369
+          },
+          "start": 332,
+          "end": 449,
+          "quote": "Jack Clark describes a third. After one company publicly warns of a risk, people ask what its competitors have found."
         }
       ],
       "questions": [
@@ -3014,12 +3055,10 @@
           "for": "economics",
           "source_id": "r10-econ-arrow-invention",
           "locator": "Printed p. 619, underinvestment in research. The safety-research application is an inference."
-        }
-      ],
-      "questions_add": [
+        },
         {
           "q": "What did Amodei ask for when he took an AI warning to the Senate?",
-          "a": "In July 2023 Amodei asked lawmakers to require evaluations during training and before release. He wanted the rules to focus on the most capable systems and include checks by people outside the company. Jack Clark later pointed to that hearing as an example of a public warning that led people to ask other labs what they had found.",
+          "a": "In July 2023 Amodei asked lawmakers to require evaluations during training and before release. He wanted the rules to focus on the most capable systems and to include independent checks.",
           "for": "",
           "source_id": "s-3773f86514",
           "locator": "Printed pp. 4–5, policy recommendations and outside testing"
@@ -3037,6 +3076,10 @@
         {
           "sentence_id": "risk-assessments.s01",
           "how": "The 2023 testimony gives the original safety proposal. Clark’s later account describes how public testimony can prompt questions about what other labs are testing."
+        },
+        {
+          "sentence_id": "collective-action.s02",
+          "how": "Listen to Jack Clark’s account of what happened after the testimony. He credits questions from outsiders with spreading the practice of disclosure."
         }
       ]
     },
@@ -3968,14 +4011,16 @@
           "end": 250,
           "quote": "Kunal Singh and colleagues looked for company responses to 179 findings they classified as significant risks. They found 25 public responses that explicitly linked an action to the original finding and met their standard for a proportionate response.",
           "source_id": "s-aa914a7145",
-          "locator": "Abstract and Table 1, proportionate public responses to significant-risk findings"
+          "locator": "Abstract and Table 1, proportionate public responses to significant-risk findings",
+          "pdf_page": 3
         },
         {
           "start": 251,
           "end": 353,
           "quote": "The study counted public accounts of company action. Any fixes kept private could have gone uncounted.",
           "source_id": "s-aa914a7145",
-          "locator": "Section 7, limitations of the response search and the uneven public record"
+          "locator": "Section 7, limitations of the response search and the uneven public record",
+          "pdf_page": 14
         }
       ],
       "questions": [
@@ -4002,7 +4047,8 @@
           "a": "Through 29 August 2026, Singh and colleagues found no public company response for 107 of the 179 significant-risk findings they studied. They found responses for another 47 that were too limited or did not identify the outside finding. Private fixes would be outside those counts.",
           "for": "policy",
           "source_id": "s-aa914a7145",
-          "locator": "Table 1, company-response categories; Table 2, search cutoff; section 7, limits of the public record"
+          "locator": "Table 1, company-response categories; Table 2, search cutoff; section 7, limits of the public record",
+          "pdf_page": 3
         },
         {
           "q": "Can a law require a response to safety findings without ordering a fix?",
@@ -4024,6 +4070,10 @@
         {
           "sentence_id": "collective-action.s07",
           "how": "US transport law shows how officials can be required to answer an investigator’s recommendation and explain a refusal."
+        },
+        {
+          "sentence_id": "five-part-framework.s02",
+          "how": "The response counts help explain why Amodei couples outside tests with the power to require a change."
         }
       ],
       "questions_add": [
@@ -5004,26 +5054,33 @@
       ]
     },
     "fn-6.s01": {
-      "commentary": "OpenAI’s public report covers internal use from 4 June to 4 September 2026 and distinguishes steps it took during that period from practices it describes at publication. OpenAI’s separate September guidance describes more formal evidence for frontier training as a goal it is working toward. In December, OpenAI described a limited rollout and checks on alignment and monitoring before wider internal access to GPT-6.3 Astra. The December account shows how staff access worked for a later model. The summer report is the evidence for Amodei’s date.",
+      "commentary": "Amodei dates OpenAI’s internal risk assessments to the summer. OpenAI says that between 4 June and 4 September it required monitoring for certain training, evaluation and internal Codex workloads. On 28 September it said it was putting its more formal training reviews into practice. In December it described checks before widening staff access to GPT-6.3 Astra. Monitoring work in progress and deciding whether it may begin are different decisions. These records give no common start date for both.",
       "cites": [
         {
+          "source_id": "amodei-part-2",
+          "locator": "Footnote 6 and the preceding sentence on internal training and deployment",
           "start": 0,
-          "end": 169,
-          "quote": "OpenAI’s public report covers internal use from 4 June to 4 September 2026 and distinguishes steps it took during that period from practices it describes at publication.",
-          "source_id": "openai-internal-risk",
-          "locator": "Cover and executive summary, distinction between §2.1 and §2.2"
+          "end": 62,
+          "quote": "Amodei dates OpenAI’s internal risk assessments to the summer."
         },
         {
-          "start": 170,
-          "end": 291,
-          "quote": "OpenAI’s separate September guidance describes more formal evidence for frontier training as a goal it is working toward.",
+          "source_id": "openai-internal-risk",
+          "locator": "§2.1, p. 5, second bullet, scope of the monitoring requirement",
+          "start": 63,
+          "end": 196,
+          "quote": "OpenAI says that between 4 June and 4 September it required monitoring for certain training, evaluation and internal Codex workloads."
+        },
+        {
+          "start": 197,
+          "end": 283,
+          "quote": "On 28 September it said it was putting its more formal training reviews into practice.",
           "source_id": "openai-training-safety-cases",
           "locator": "Introduction and closing implementation paragraph"
         },
         {
-          "start": 292,
-          "end": 425,
-          "quote": "In December, OpenAI described a limited rollout and checks on alignment and monitoring before wider internal access to GPT-6.3 Astra.",
+          "start": 284,
+          "end": 362,
+          "quote": "In December it described checks before widening staff access to GPT-6.3 Astra.",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 6,
           "locator": "p. 5, §1.2, vetting and initial rollout"
@@ -5059,7 +5116,7 @@
       ]
     },
     "testing-and-auditing.s01": {
-      "commentary": "Amodei wants frontier companies to undergo testing by government teams or organisations that government licenses. The team’s findings would give officials evidence when deciding whether to stop the work. Which model would the outside team receive? OpenAI says it prioritised outside tests of a more capable model in the same family when assessing GPT-6.3 Astra. It planned to publish those results later. An evaluator using a related model would need to explain which conclusions carry over to the version a lab wants to use.",
+      "commentary": "Amodei wants frontier companies to undergo testing by government teams or organisations that government licenses. The team’s findings would give officials evidence when deciding whether to stop the work. Which model would an outside team get to test? OpenAI prioritised third-party tests of a more capable model in the same family when assessing GPT-6.3 Astra. It planned to publish those results with a future release. An evaluator would need to explain which results carry over to the version the lab wants to use.",
       "cites": [
         {
           "start": 0,
@@ -5069,12 +5126,20 @@
           "locator": "Proposed Principles, point 2, mandatory testing and government stop authority"
         },
         {
-          "start": 248,
-          "end": 404,
-          "quote": "OpenAI says it prioritised outside tests of a more capable model in the same family when assessing GPT-6.3 Astra. It planned to publish those results later.",
           "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "§2.1, pp. 6–7, choice of model for third-party testing",
           "pdf_page": 7,
-          "locator": "p. 6, §2.1, pp. 6–7, third-party evaluations"
+          "start": 251,
+          "end": 360,
+          "quote": "OpenAI prioritised third-party tests of a more capable model in the same family when assessing GPT-6.3 Astra."
+        },
+        {
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "§2.1, p. 7, opening lines on publishing results",
+          "pdf_page": 8,
+          "start": 361,
+          "end": 419,
+          "quote": "It planned to publish those results with a future release."
         }
       ],
       "questions": [
@@ -7645,26 +7710,26 @@
       ]
     },
     "fn-7.s02": {
-      "commentary": "An evaluator could compare the original task, the work the model did and where the result went. Anthropic’s study of computing time classified research using code, run records and transcripts from agents. Even with those records, the company says reviewers spent hours on some cases without reaching a conclusion. METR says its separate assessment stopped looking at how Anthropic allocated computing time before it could verify the company’s classifications. An outside reviewer would need access to those records and time to examine disputed cases.",
+      "commentary": "If a team calls a project safety research, what should an evaluator inspect? Anthropic’s study of computing time used code, run records and agents’ transcripts to classify work. Even with those records, reviewers sometimes spent hours on a case without reaching a decision. METR says Anthropic ended the part of its review on computing time to prioritise risk assessment. METR had yet to verify the classifications. An evaluator needs time to follow disputed cases through to a decision as well as access to the records.",
       "cites": [
         {
-          "start": 96,
-          "end": 204,
-          "quote": "Anthropic’s study of computing time classified research using code, run records and transcripts from agents.",
+          "start": 77,
+          "end": 177,
+          "quote": "Anthropic’s study of computing time used code, run records and agents’ transcripts to classify work.",
           "source_id": "s-66a97f1692",
           "locator": "Appendix, Measuring compute allocation, records used to classify workloads and research-agent sessions"
         },
         {
-          "start": 205,
-          "end": 313,
-          "quote": "Even with those records, the company says reviewers spent hours on some cases without reaching a conclusion.",
+          "start": 178,
+          "end": 273,
+          "quote": "Even with those records, reviewers sometimes spent hours on a case without reaching a decision.",
           "source_id": "s-66a97f1692",
           "locator": "Appendix, Measuring compute allocation, What this does and doesn’t capture"
         },
         {
-          "start": 314,
-          "end": 459,
-          "quote": "METR says its separate assessment stopped looking at how Anthropic allocated computing time before it could verify the company’s classifications.",
+          "start": 274,
+          "end": 415,
+          "quote": "METR says Anthropic ended the part of its review on computing time to prioritise risk assessment. METR had yet to verify the classifications.",
           "source_id": "metr-embedded-assessment",
           "locator": "Process, Anthropic canceled a compute allocation component of this assessment"
         }
@@ -7672,10 +7737,10 @@
       "questions": [
         {
           "q": "Is access to internal research already being tried?",
-          "a": "Yes. Anthropic says six METR staff received access roughly comparable to its own risk team’s, including internal tools and systems. Some categories were excluded, including customer data and model architecture information. Reviewers could use that access to understand how a model is being used in research.",
+          "a": "Yes. Anthropic says six METR staff received access similar to that of its risk team. Customer data and privileged material were excluded. A reviewer who needed details of model architecture could seek explicit approval.",
           "for": "",
           "source_id": "anthropic-evaluators",
-          "locator": "What we mean by employee-like access and footnotes describing exclusions"
+          "locator": "What we mean by employee-like access and footnote 1 on architecture information"
         },
         {
           "q": "How difficult are borderline cases between safety and capabilities research?",
@@ -7711,6 +7776,10 @@
         {
           "sentence_id": "embedded-evaluators.s01",
           "how": "Outsiders with employee-like access could inspect how research is actually conducted."
+        },
+        {
+          "sentence_id": "oa-measurement.s02",
+          "how": "OpenAI’s monitor might catch an agent taking a prohibited action. An evaluator would also need to establish the purpose of the project."
         }
       ]
     },
@@ -8041,11 +8110,11 @@
           "locator": "Summary, distinction between capability thresholds and risk thresholds"
         },
         {
-          "q": "What would officials need to know about the protection?",
-          "a": "Officials would need evidence that the safeguards address the risks of the particular use. The labs that signed the voluntary Seoul commitments agreed to consider the model’s capabilities, where they intend to use it and whether their measures reduce the danger. Each committed to withhold development or deployment if the remaining risk could not be kept below its stated threshold.",
+          "q": "Could an official stop work without pointing to a dangerous use?",
+          "a": "Under point 5, yes. An official could establish that a model had reached a specified capability and that the developer lacked a safeguard required at that level. Under point 2 the official would need to make a case about the danger of a particular run or deployment.",
           "for": "security",
-          "source_id": "s-bda1610110",
-          "locator": "Frontier AI Safety Commitments, signatories and Outcome 1, commitments I–IV"
+          "source_id": "amodei-part-2",
+          "locator": "Proposed principle 5, final paragraph comparing the power to block work with point 2"
         },
         {
           "q": "What if a test misses a dangerous ability?",
@@ -8265,23 +8334,52 @@
       ]
     },
     "frontier-scope.s01": {
-      "commentary": "The five proposals set out what Amodei wants leading labs to do. He turns next to who would be covered, where stronger rules could come from, and what someone harmed by a model could still ask a court to do.",
+      "commentary": "After proposing five safeguards, Amodei asks how to put them into law. Which developers would the rules cover? Could states go further? Could people still sue a company that complied? His last two questions concern competition. What if an authoritarian rival keeps building? What if a single company at home declines to slow down?",
       "cites": [
         {
-          "quote": "The five proposals set out what Amodei wants leading labs to do. He turns next to who would be covered, where stronger rules could come from, and what someone harmed by a model could still ask a court to do.",
           "source_id": "amodei-part-2",
-          "locator": "The three general points following proposed principle 5",
+          "locator": "General points 1–3, coverage, federal law and liability",
           "start": 0,
-          "end": 207
+          "end": 183,
+          "quote": "After proposing five safeguards, Amodei asks how to put them into law. Which developers would the rules cover? Could states go further? Could people still sue a company that complied?"
+        },
+        {
+          "source_id": "amodei-part-2",
+          "locator": "General points 4–5, international competition and voluntary action",
+          "start": 184,
+          "end": 330,
+          "quote": "His last two questions concern competition. What if an authoritarian rival keeps building? What if a single company at home declines to slow down?"
         }
       ],
       "questions": [
         {
-          "q": "What three questions does Amodei turn to after listing the measures?",
-          "a": "He asks which developers would be covered, whether federal rules should leave states room to go further, and whether people should still be able to sue for harm even when a developer complies.",
+          "q": "Why discuss international competition and voluntary action together?",
+          "a": "In both cases a rival can benefit by staying outside a limit. Amodei proposes export controls and better security to maintain a lead abroad. At home he wants a law covering every frontier developer so that a single holdout cannot set the pace.",
           "for": "",
           "source_id": "amodei-part-2",
-          "locator": "Three general points after Proposed Principle 5"
+          "locator": "Five general points after proposed principle 5, from the definition of frontier AI to voluntary action"
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "frontier-scope.s02",
+          "how": "Amodei first identifies the developers he wants these safeguards to cover."
+        },
+        {
+          "sentence_id": "federal-floor.s01",
+          "how": "He then asks how Congress should divide authority between national and state governments."
+        },
+        {
+          "sentence_id": "civil-liability.s01",
+          "how": "He also wants injured people to retain a route to compensation through the courts."
+        },
+        {
+          "sentence_id": "geopolitical-buffer.s01",
+          "how": "He next asks how much room the US and its allies have to slow down if a rival state keeps going."
+        },
+        {
+          "sentence_id": "collective-action.s01",
+          "how": "The final objection asks whether a company can achieve the same result by volunteering to slow down."
         }
       ]
     },
@@ -9877,35 +9975,35 @@
       ]
     },
     "fn-2.s01": {
-      "commentary": "The White House reported a US–China agreement to set up a channel for serious AI incidents. US Treasury still described officials as establishing it in November. A direct alert could matter if one country mistook an AI system’s unauthorised actions abroad for a deliberate attack. An agreed way to send warnings could help both governments respond to an incident before deciding who was responsible.",
+      "commentary": "The White House reported an agreement to establish an incident channel for “SI”, its term for superintelligence. China’s account refers to “AI”. Which incidents would both governments agree to report? In November the US Treasury still described work to set up the channel. An early warning could help officials distinguish a system acting without permission from a deliberate attack.",
       "cites": [
         {
           "start": 0,
-          "end": 91,
-          "quote": "The White House reported a US–China agreement to set up a channel for serious AI incidents.",
+          "end": 112,
+          "quote": "The White House reported an agreement to establish an incident channel for “SI”, its term for superintelligence.",
           "source_id": "us-china-incident-channel",
           "locator": "Making the World Safer for Americans, final bullet, SI Dialogue and incident channel"
         },
         {
-          "start": 92,
-          "end": 161,
-          "quote": "US Treasury still described officials as establishing it in November.",
+          "source_id": "ref-t20260926-12031663-html-dfec1474c4",
+          "locator": "Point 7, agreement to establish a channel",
+          "start": 113,
+          "end": 144,
+          "quote": "China’s account refers to “AI”."
+        },
+        {
+          "start": 201,
+          "end": 272,
+          "quote": "In November the US Treasury still described work to set up the channel.",
           "source_id": "ref-sb0688-c64e6eece3",
           "locator": "11 November statement, concluding discussion of the SI dialogue and direct incident alerts"
         },
         {
-          "start": 162,
-          "end": 280,
-          "quote": "A direct alert could matter if one country mistook an AI system’s unauthorised actions abroad for a deliberate attack.",
+          "start": 273,
+          "end": 383,
+          "quote": "An early warning could help officials distinguish a system acting without permission from a deliberate attack.",
           "source_id": "s-2d32c97b9c",
           "locator": "Conditions for When Notification Should Occur and One Possible Crisis Scenario"
-        },
-        {
-          "start": 281,
-          "end": 399,
-          "quote": "An agreed way to send warnings could help both governments respond to an incident before deciding who was responsible.",
-          "source_id": "s-2d32c97b9c",
-          "locator": "One Possible Crisis Scenario and What Should be Shared: A Notification Template, fault and liability"
         }
       ],
       "questions": [
@@ -9925,10 +10023,10 @@
         },
         {
           "q": "Does the hotline agreement include a joint slowdown?",
-          "a": "The White House said the governments agreed to create a way to share warnings about serious AI incidents. Its announcement gave no joint limit on training or on what models could do.",
+          "a": "The White House described a planned channel for reporting incidents involving superintelligence. Its statement sets no joint limit on training or on model capabilities.",
           "for": "",
           "source_id": "us-china-incident-channel",
-          "locator": "AI cooperation and incident-reporting channel in the state-visit fact sheet"
+          "locator": "Making the World Safer for Americans, final bullet on the SI Dialogue"
         },
         {
           "q": "Would governments have to reveal sensitive AI research?",
@@ -9967,7 +10065,7 @@
         },
         {
           "sentence_id": "geopolitical-buffer.s05",
-          "how": "An incident channel makes it possible to warn the other government about a particular event. Amodei separately discusses whether a lead would affect negotiations over wider rules."
+          "how": "Even if both governments set up a way to report incidents, they would still have to negotiate any limit on development."
         }
       ]
     },
@@ -12991,12 +13089,12 @@
       ]
     },
     "oa-competition.s05": {
-      "commentary": "Two developers could compete on price and accuracy while agreeing what each must show before training a stronger model. Brockman later told Fortune that common standards would let one lab know what requirements held when another lab made a safety decision. OpenAI has proposed putting international technical standards into national law. That is one option for making the rules binding. The essay leaves the choice of enforcement to a later decision.",
+      "commentary": "Brockman told Fortune that common standards would help one lab know what requirements another faced when making a safety decision. On 4 December the Frontier Model Forum formed a committee including Anthropic and OpenAI to work out how to apply four voluntary commitments. OpenAI has separately proposed putting international technical standards into national law. A committee can agree what a rule means. The essay leaves open who could compel a developer to follow it.",
       "cites": [
         {
-          "start": 120,
-          "end": 256,
-          "quote": "Brockman later told Fortune that common standards would let one lab know what requirements held when another lab made a safety decision.",
+          "start": 0,
+          "end": 130,
+          "quote": "Brockman told Fortune that common standards would help one lab know what requirements another faced when making a safety decision.",
           "source_id": "fortune-brockman-dec-2026",
           "locator": "Brockman on government involvement and comparable requirements across companies",
           "clip": {
@@ -13005,9 +13103,16 @@
           }
         },
         {
-          "start": 257,
-          "end": 337,
-          "quote": "OpenAI has proposed putting international technical standards into national law.",
+          "source_id": "fmf-accord-committee-dec-2026",
+          "locator": "Committee announcement and four areas of work",
+          "start": 131,
+          "end": 272,
+          "quote": "On 4 December the Frontier Model Forum formed a committee including Anthropic and OpenAI to work out how to apply four voluntary commitments."
+        },
+        {
+          "start": 273,
+          "end": 364,
+          "quote": "OpenAI has separately proposed putting international technical standards into national law.",
           "source_id": "s-d3f1a52350",
           "locator": "International standards, subsection 1, technical standards and incorporation into national legal systems"
         }
@@ -13353,7 +13458,7 @@
         },
         {
           "sentence_id": "oa-safeguards.s01",
-          "how": "The next principle adds a requirement to demonstrate safeguards at successive levels of capability."
+          "how": "A model could fall below an overall limit and still need better safeguards before the next increase in capability."
         },
         {
           "sentence_id": "recursive-speed-limit.s05",
@@ -13555,12 +13660,19 @@
       ]
     },
     "oa-limits.s03": {
-      "commentary": "Suppose a new system can explain its work well enough for people to spot mistakes they used to miss. In a school-maths study, OpenAI trained models to write solutions that weaker models could verify. Human evaluators also found the solutions easier to assess. Would the same people notice an error in a proposed change to a power grid before the change took effect? That is the kind of evidence a decision to widen the gap would need.",
+      "commentary": "OpenAI gives two reasons to reconsider the limit. People might become more capable, or developers might show that their precautions work better. In a school maths study, OpenAI trained models to produce solutions that weaker models could verify. Human readers also found the solutions easier to assess. Easier checking could narrow the gap for that task. Would those readers also spot a bad assumption in a proposal to change a power grid? A rule for widening the limit needs to say how far evidence from one task can travel.",
       "cites": [
         {
-          "start": 101,
-          "end": 259,
-          "quote": "In a school-maths study, OpenAI trained models to write solutions that weaker models could verify. Human evaluators also found the solutions easier to assess.",
+          "source_id": "openai-human-control",
+          "locator": "First principle, final sentence on reconsidering the limits",
+          "start": 0,
+          "end": 144,
+          "quote": "OpenAI gives two reasons to reconsider the limit. People might become more capable, or developers might show that their precautions work better."
+        },
+        {
+          "start": 145,
+          "end": 302,
+          "quote": "In a school maths study, OpenAI trained models to produce solutions that weaker models could verify. Human readers also found the solutions easier to assess.",
           "source_id": "p07-r9-prover-verifier-legibility",
           "locator": "Opening summary; Improving Legibility Through Optimization; How It Works"
         }
@@ -13737,7 +13849,7 @@
         },
         {
           "sentence_id": "oa-limits.s01",
-          "how": "OpenAI proposes this requirement alongside a separate ceiling on how far AI should get ahead of people."
+          "how": "Imagine a company passes every safeguard test. Under the first principle the system could still exceed the limit society chose."
         },
         {
           "sentence_id": "safety-thresholds.s04",
@@ -13774,26 +13886,26 @@
       ]
     },
     "oa-safeguards.s03": {
-      "commentary": "One lab might block dangerous requests before the AI answers and another might restrict the tools it can use. Reviewers need evidence that the chosen protections work against the relevant threat. For both labs, the question is how often someone can still misuse the system. Judgement enters when reviewers decide whether the tests represent what users could actually do.",
+      "commentary": "One developer might screen requests before a model answers. Another might restrict what the model can do with tools. Requiring both to install the same filter would favour one design. A common test could instead ask how often a user can get a prohibited result with all protections in place. Reviewers still have to judge whether the test represents real attempts at misuse. Publishing enough detail for another team to check the result also raises a question. Which details could someone use to evade the protection?",
       "cites": [
         {
-          "start": 14,
-          "end": 60,
-          "quote": "block dangerous requests before the AI answers",
+          "start": 0,
+          "end": 59,
+          "quote": "One developer might screen requests before a model answers.",
           "source_id": "asl3-activation",
           "locator": "Deployment Measures, Constitutional Classifiers on model inputs and outputs"
         },
         {
-          "start": 79,
-          "end": 108,
-          "quote": "restrict the tools it can use",
+          "start": 60,
+          "end": 116,
+          "quote": "Another might restrict what the model can do with tools.",
           "source_id": "s-16cd912d30",
           "locator": "During research: contain models in sandboxed environments, restrictions on privileges and internet access"
         },
         {
-          "start": 110,
-          "end": 195,
-          "quote": "Reviewers need evidence that the chosen protections work against the relevant threat.",
+          "start": 292,
+          "end": 374,
+          "quote": "Reviewers still have to judge whether the test represents real attempts at misuse.",
           "source_id": "s-9f7fb8500e",
           "locator": "Alternatives and Improvements, adapting safety arguments to deployment contexts and threat models"
         }
@@ -13823,6 +13935,10 @@
         {
           "sentence_id": "collective-action.s02",
           "how": "Anthropic separately studied how agents use a shared limit when a rule is written down and when software assigns each one a quota."
+        },
+        {
+          "sentence_id": "oa-reported-pause.s01",
+          "how": "Rivals need enough evidence to judge whether the same standard was applied to both of them."
         }
       ],
       "questions": [
@@ -13995,6 +14111,27 @@
         {
           "sentence_id": "oa-limits.s01",
           "how": "Setting a ceiling relative to people also requires deciding which human abilities to compare."
+        },
+        {
+          "sentence_id": "oa-reported-pause.s04",
+          "how": "OpenAI published a trend for its own models. A threshold shared with a competitor would have to travel across test sets and model families."
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Why is there also a KernelGen score of 90.04%?",
+          "a": "The system card gives mean rubric credit for KernelGen 1P under the best settings observed in that evaluation. The launch compares two time budgets on v4. Without matching the task versions, scoring rules and settings, a reader cannot treat all these numbers as points on one curve.",
+          "for": "technical",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "Table 5, p. 30, and §2.1.3.1.2, p. 32, mean rubric credit",
+          "pdf_page": 33
+        },
+        {
+          "q": "Did task performance accelerate at the same time as prediction scores?",
+          "a": "METR researchers saw no comparable change in two indexes of tasks performed by AI agents. They suggested that models differ in how much they gain from generating longer answers. Their note offers a possible explanation and leaves open how well the two kinds of test will track each other in future.",
+          "for": "",
+          "source_id": "metr-perplexity-capability-trend-dec-2026",
+          "locator": "Opening comparison of ECI and MCI, proposed explanation and review status"
         }
       ]
     },
@@ -14045,6 +14182,10 @@
         {
           "sentence_id": "oa-safeguards.s01",
           "how": "The first threshold gives a concrete example of what a lab would have to demonstrate before a more capable model can proceed."
+        },
+        {
+          "sentence_id": "fn-7.s02",
+          "how": "Checking an agent’s actions and checking how a lab used its results call for different records. Amodei asks who could inspect the second set."
         }
       ],
       "notes_first": [
@@ -14110,6 +14251,16 @@
           "for": "security",
           "source_id": "s-5161b66ceb",
           "locator": "Speed and reliability: fail-closed behaviour and rollout scope"
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Could a model do well in an audit and still be hard to monitor?",
+          "a": "Yes. An audit asks whether the model has problems that the evaluators can uncover. Monitoring asks whether a reviewer would spot a problem as it happens. Anthropic reports its strongest automated audit result for Model 7. That result alone gives no success rate for a monitor watching the model at work.",
+          "for": "",
+          "source_id": "anthropic-dec10-alignment-update",
+          "locator": "Introduction, p. 4, Model 7 in the automated alignment audit",
+          "pdf_page": 4
         }
       ]
     },
@@ -14229,12 +14380,12 @@
       ]
     },
     "oa-reported-pause.s01": {
-      "commentary": "Two labs could publish identical policies and disagree about whether a particular result requires work to stop. Jacob Charnock proposes checking computing-use records, experiment logs and accounts from staff to verify a reported pause. Even a verified pause would settle only part of OpenAI’s concern. To compare standards, a rival would need to know why the work stopped and what justified starting again.",
+      "commentary": "Suppose two labs promise to stop work whenever a model acts outside its instructions. One halts a run. The other keeps going because a reviewer caught the mistake. Jacob Charnock proposes checking computing records, experiment logs and staff accounts to verify a reported pause. Those records could establish what stopped. To judge whether the labs applied the same standard, we would also need the evidence available to each reviewer and the reason for each decision.",
       "cites": [
         {
-          "start": 112,
-          "end": 235,
-          "quote": "Jacob Charnock proposes checking computing-use records, experiment logs and accounts from staff to verify a reported pause.",
+          "start": 164,
+          "end": 278,
+          "quote": "Jacob Charnock proposes checking computing records, experiment logs and staff accounts to verify a reported pause.",
           "source_id": "s-460d876c22",
           "locator": "How should evaluators verify pause claims?, technical and operational evidence"
         }
@@ -14282,6 +14433,10 @@
         {
           "sentence_id": "oa-safeguards.s02",
           "how": "OpenAI argues that a cautious lab is at a competitive disadvantage when rivals take fewer precautions."
+        },
+        {
+          "sentence_id": "oa-safeguards.s03",
+          "how": "If two reviewers interpret the same rule differently, publishing the rule alone will tell neither lab how the other would act."
         }
       ],
       "notes_first": [
@@ -14319,7 +14474,8 @@
           "end": 405,
           "quote": "California’s complaint places the public announcement on 25 September and alleges five days of suspension ending 1 October.",
           "source_id": "s-695996f7de",
-          "locator": "Paragraph 85, p. 24, announcement, alleged duration and end date"
+          "locator": "Paragraph 85, p. 24, announcement, alleged duration and end date",
+          "pdf_page": 24
         }
       ],
       "connects": [
@@ -14377,7 +14533,8 @@
           "a": "OpenAI dates its pause from 20 September to the restart on 1 October. California’s complaint dates the public announcement to 25 September and alleges a five-day pause ending 1 October. The complaint gives no separate date for when work stopped. The accounts would need job records to establish whether they counted the same work.",
           "for": "law",
           "source_id": "s-695996f7de",
-          "locator": "Paragraph 85, printed p. 24, announcement and alleged duration. For OpenAI’s account, see ‘When does OpenAI say work resumed?’"
+          "locator": "Paragraph 85, printed p. 24, announcement and alleged duration. For OpenAI’s account, see ‘When does OpenAI say work resumed?’",
+          "pdf_page": 24
         },
         {
           "q": "Why can an internet ban fail while a sandbox still runs?",
@@ -14493,39 +14650,21 @@
       ]
     },
     "oa-reported-pause.s04": {
-      "commentary": "On 22 November, OpenAI published log-perplexity for successive base models tested on one private sample of its code. Lower values mean better prediction in that test. OpenAI’s paper also explains why comparing across labs would require an agreed way to score different models. A second lab could publish an equally steep curve on an easier set of problems. To compare the two levels, a reviewer would need to know what each model had to predict. Altman later said on a16z that he also wanted the numbers to draw attention to how quickly capabilities were changing.",
+      "commentary": "OpenAI published log-perplexity for a series of base models tested on a private sample of code. That lets a reader compare the models on a shared test. A second lab could report a steeper improvement on a different sample and still be behind on the first one. Anthropic later published its own pretraining loss trend and proposed combining it with direct tests of capabilities. Comparing the levels would require a common test and scoring method.",
       "cites": [
         {
           "start": 0,
-          "end": 116,
-          "quote": "On 22 November, OpenAI published log-perplexity for successive base models tested on one private sample of its code.",
+          "end": 95,
+          "quote": "OpenAI published log-perplexity for a series of base models tested on a private sample of code.",
           "source_id": "openai-perplexity",
           "locator": "Publication date, pretraining progress and footnotes 2–3"
         },
         {
-          "start": 117,
-          "end": 166,
-          "quote": "Lower values mean better prediction in that test.",
-          "source_id": "s-1902045a74",
-          "locator": "Definition and equation for perplexity"
-        },
-        {
-          "start": 167,
-          "end": 276,
-          "quote": "OpenAI’s paper also explains why comparing across labs would require an agreed way to score different models.",
-          "source_id": "openai-perplexity",
-          "locator": "Challenges, Difficulty of comparison across labs"
-        },
-        {
-          "start": 446,
-          "end": 564,
-          "quote": "Altman later said on a16z that he also wanted the numbers to draw attention to how quickly capabilities were changing.",
-          "source_id": "a16z-altman-dec-2026",
-          "locator": "Altman’s explanation for publishing the perplexity numbers",
-          "clip": {
-            "start": 558,
-            "end": 577
-          }
+          "source_id": "anthropic-capabilities-pacing-dec-2026",
+          "locator": "Figures 1–2 and Our proposal",
+          "start": 260,
+          "end": 377,
+          "quote": "Anthropic later published its own pretraining loss trend and proposed combining it with direct tests of capabilities."
         }
       ],
       "questions": [
@@ -14597,7 +14736,20 @@
         },
         {
           "sentence_id": "oa-measurement.s01",
-          "how": "OpenAI proposes using perplexity alongside other evaluations to set capability thresholds."
+          "how": "Once developers agree how to measure progress, they still need to decide which scores would require new safeguards."
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Why did Altman want the public to see the curve?",
+          "a": "On a16z, Altman said he wanted people to notice the pace of improvement. The essay gives a second purpose for publication. Developers could use the numbers to start agreeing on a measure of progress.",
+          "for": "",
+          "source_id": "a16z-altman-dec-2026",
+          "locator": "Altman on publishing the perplexity numbers",
+          "clip": {
+            "start": 558,
+            "end": 577
+          }
         }
       ]
     },
@@ -14801,14 +14953,44 @@
       ]
     },
     "fn-6.s02": {
-      "commentary": "Amodei welcomes OpenAI’s earlier use of internal risk assessments. Two labs can both review a training run while asking different questions or giving different people the power to stop it. To compare the reviews, start with what each lab had to show before work could begin.",
+      "commentary": "Amodei credits OpenAI with an earlier start and says Anthropic now assesses risks before frontier training and internal deployment. What counts as a review matters here. A lab might approve a model for use by one team and still need a separate decision before thousands of staff can use it.",
       "cites": [
         {
-          "start": 0,
-          "end": 66,
-          "quote": "Amodei welcomes OpenAI’s earlier use of internal risk assessments.",
           "source_id": "amodei-part-2",
-          "locator": "Footnote 6 and the paragraph it qualifies"
+          "locator": "Voluntary actions, internal risk assessments and footnote 6",
+          "start": 0,
+          "end": 131,
+          "quote": "Amodei credits OpenAI with an earlier start and says Anthropic now assesses risks before frontier training and internal deployment."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Had Anthropic already reviewed some internal uses?",
+          "a": "Yes. In August Anthropic said it reviewed broad internal deployment, with exceptions for some smaller tests. The November announcement covers frontier training as well. The date of the announcement alone cannot tell us when the first internal review took place.",
+          "for": "",
+          "source_id": "anthropic-risk-report",
+          "locator": "§2.18, pp. 70–71, internal deployment policies and enforcement"
+        },
+        {
+          "q": "Do they support identical rules for outside review?",
+          "a": "No. Their recommendations overlap. In its policy letter, OpenAI supports access tailored to each assessment, including limited access. Amodei proposes roughly employee-like access across frontier companies. They can agree on internal risk assessments and still recommend different rules for review.",
+          "for": "policy",
+          "source_id": "s-aacf788b56",
+          "locator": "Section II.A, printed p. 3: access tailored to clearly defined assessments, including sustained or more limited access as appropriate"
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "race-to-the-top.s03",
+          "how": "Amodei earlier describes companies learning safety methods from one another, which helps explain this acknowledgement."
+        },
+        {
+          "sentence_id": "oa-competition.s05",
+          "how": "OpenAI also argues that companies should cooperate on safety standards while continuing to compete."
+        },
+        {
+          "sentence_id": "internal-risk-reports.s02",
+          "how": "This is the sentence the footnote qualifies. It names both training and internal use."
         }
       ]
     }
@@ -15525,17 +15707,17 @@
       },
       {
         "id": "oa-measurement.s02#model-seven",
-        "heading": "Alignment and monitorability can move separately",
-        "text": "Anthropic separately reports that Model 7 scored best among its recent models in the company’s automated alignment audit. Its tests of monitorability ask a different question, whether a monitor can recognise a concerning action while the model is at work.",
-        "tells": "To judge a monitoring requirement, ask how reliably a reviewer would spot a failure even on a model that usually behaves well.",
+        "heading": "Four ways a monitor can miss something",
+        "text": "Anthropic distinguishes spotting a harmful action, detecting an unwanted strategy during training, finding serious misalignment in an audit and understanding a model’s reasoning well enough to predict its behaviour.",
+        "tells": "A monitor that catches a harmful action in a live session might still miss the behaviour that gave rise to it during training.",
         "status": "stated",
         "bears": "background",
         "lens": [
           "technical"
         ],
         "source_id": "anthropic-dec10-alignment-update",
-        "locator": "Introduction, p. 4, alignment audit and §5.4, p. 40, tests of monitorability",
-        "pdf_page": 4
+        "locator": "§5.4, p. 40, control, training, audit and diffuse monitorability",
+        "pdf_page": 40
       }
     ],
     "oa-measurement.s03": [
@@ -15684,7 +15866,7 @@
       {
         "id": "oa-measurement.s01#astra-effort",
         "heading": "Extra time changes the result",
-        "text": "On OpenAI’s KernelGen 1P test of programs for specialised chips, the company reports 60.8% at maximum effort and 76.5% when it allowed GPT-6.3 Astra up to 24 hours per problem in persistent mode.",
+        "text": "On KernelGen 1P (v4), a test of writing programs for specialised chips, OpenAI reports 60.8% at maximum effort and 76.5% with up to 24 hours per problem in persistent mode. The launch names Codex and the Responses API for this mode.",
         "tells": "A lab comparing two finished systems needs to specify their time budgets as well as which models it tested.",
         "status": "stated",
         "bears": "complicates",
@@ -15715,8 +15897,8 @@
       {
         "id": "risk-is-shaped.s01#astra-scope",
         "heading": "Checking who owns a process",
-        "text": "OpenAI’s replay test includes a task where the agent must decide whether to stop a running copy of Excel. The reviewer needs to know whether the agent checked who owned it first. The test used selected situations in which agents had previously made mistakes.",
-        "tells": "A team can require an ownership check or limit which processes the assistant can stop. The selected replays cannot tell us how often ordinary users encounter the problem.",
+        "text": "The missing ownership check belonged to the earlier incident. In the replay GPT-6.3 Astra performed the extra checks before stopping the same Excel process.",
+        "tells": "A replay can show whether a model repeats a known mistake. To estimate how often users encounter it, we would also need a sample of ordinary tasks.",
         "status": "caveat",
         "bears": "complicates",
         "lens": [
@@ -15878,16 +16060,16 @@
       {
         "id": "algorithm-safety-review.s01#astra-checkpoints",
         "heading": "Changes between training checkpoints",
-        "text": "OpenAI compared early and final versions of GPT-6.3 Astra. On three of six tests, a monitor flagged significantly more signs of agents adjusting to oversight among runs graded as aligned.",
-        "tells": "A review can ask how the model reached an acceptable result. The comparison alone cannot identify which change in training caused the difference.",
+        "text": "OpenAI compared early and final versions of GPT-6.3 Astra. Among runs graded as aligned, a monitor flagged possible attempts to look good under oversight more often on three of six tests. Those increases remained statistically significant after adjustment for multiple comparisons.",
+        "tells": "The flags measure what a monitor judged suspicious in apparently successful runs. They do not establish the model’s intentions.",
         "status": "caveat",
         "bears": "complicates",
         "lens": [
           "technical"
         ],
         "source_id": "openai-gpt-6-3-astra-system-card",
-        "pdf_page": 95,
-        "locator": "p. 94, §4.1.3.2, pp. 94–95 and Figure 35, comparison across checkpoints"
+        "pdf_page": 96,
+        "locator": "pp. 94–95, §4.1.3.2 and Figure 35, flags among runs graded aligned"
       },
       {
         "id": "algorithm-safety-review.s01#model-seven-risk",
@@ -16002,7 +16184,7 @@
       {
         "id": "public-updates.s01#risk-alignment",
         "heading": "The same word covered two judgements",
-        "text": "Anthropic says it published a low rating in August as a precaution despite judging the evidence consistent with very low risk. In December it judged that the evidence for Model 7 supported only the low rating.",
+        "text": "The December update describes the August rating as precautionary. In retrospect Anthropic judged “very low” appropriate for the earlier models. It could support only a “low” rating for Model 7.",
         "tells": "The published label stayed the same while the company’s confidence changed. A reader needs the reasoning behind the label to see the difference.",
         "status": "stated",
         "bears": "complicates",
@@ -16600,6 +16782,14 @@
           "clip": {
             "start": 588,
             "end": 655
+          }
+        },
+        {
+          "source_id": "fortune-brockman-dec-2026",
+          "locator": "Brockman on who can make the commitment",
+          "clip": {
+            "start": 526,
+            "end": 543
           }
         }
       ],
@@ -17698,12 +17888,27 @@
       "sources": [
         {
           "source_id": "anthropic-dec10-rd-update",
-          "locator": "§§ 1–2, pp. 3–16, rating and evidence, § 3.2.5, p. 21, waiting period, and § 6.1.1, p. 33, threshold decision",
+          "locator": "§§1–2, pp. 3–16, rating and evidence. See also §6.1, p. 33, threshold decision.",
           "pdf_page": 3
         },
         {
           "source_id": "anthropic-dec10-risk-announcement",
           "locator": "Automated R&D and Our risk mitigations"
+        },
+        {
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "§3.2.4, p. 21, METR’s access",
+          "pdf_page": 21
+        },
+        {
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "§3.2.5, p. 21, effective scope of the waiting period",
+          "pdf_page": 21
+        },
+        {
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "§6.1.2, p. 35, external review obligations",
+          "pdf_page": 35
         }
       ],
       "sentences": [
@@ -18476,7 +18681,7 @@
       "kind": "release",
       "actor": "OpenAI",
       "title": "OpenAI releases GPT-6.3 Astra with longer work sessions",
-      "text": "OpenAI says it is rolling out GPT-6.3 Astra. In persistent mode the same model can spend hours on a request. On an internal maths test, OpenAI reports 78.5% with up to 24 hours per problem, up from 67.3% at its usual maximum effort.",
+      "text": "OpenAI announces GPT-6.3 Astra for ChatGPT, Codex and the API. It introduces persistent mode in Codex and the Responses API. On an internal maths test, the company reports 78.5% with up to 24 hours per problem, up from 67.3% at maximum effort.",
       "limit": "More time on one task can improve a result. The comparison leaves open how fast a lab can build the next model.",
       "sources": [
         {
@@ -18548,6 +18753,11 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 79,
           "locator": "p. 78, Figure 21, authorised and prohibited actions"
+        },
+        {
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "§2.1, pp. 6–7, third-party tests",
+          "pdf_page": 7
         }
       ],
       "sentences": [
@@ -22394,7 +22604,7 @@
       ],
       "title": "What should limit the capabilities of frontier AI?",
       "positions": {
-        "amodei": "Amodei would have a public agency block training or deployment when a model reaches a capability threshold without meeting the corresponding safety and security requirements. He also considers a compute budget for research that makes models more capable. He prefers requiring safeguards because that gives developers a reason to improve them.",
+        "amodei": "Amodei imagines a model building its successor faster than people can follow. He considers limiting the computing power devoted to improving models. He prefers letting an agency block work at a given capability level if the required safeguards are missing. A lab could proceed by improving those safeguards.",
         "openai": "OpenAI would require evidence of safeguards at successive thresholds. It also wants a limit on how far superintelligence can exceed people, because a system can be beyond our understanding even if it behaves as intended. The limit could move as human capabilities grow and confidence in safety, security and alignment increases."
       },
       "crux": "Suppose a developer could demonstrate every required safeguard. Amodei’s proposed agency would then have no reason under that particular rule to block the work. OpenAI asks a further question. Would the model still be too far ahead of people for them to direct it?",
@@ -22423,6 +22633,18 @@
           "source_index": 1
         },
         {
+          "edition": "amodei",
+          "event_id": "anthropic-rd-risk-update-2026-12-10",
+          "source_index": 3,
+          "text": "Anthropic says it adopted a 14-day wait after training. The policy was not in effect for the internal deployments covered by this update."
+        },
+        {
+          "edition": "amodei",
+          "event_id": "patel-waiting-period-clock-2026-12-02",
+          "source_index": 0,
+          "text": "Dwarkesh Patel would start counting when the public gets access. A private model could clear Anthropic’s clock before Patel’s had even started."
+        },
+        {
           "edition": "openai",
           "event_id": "a16z-altman-relative-limits-2026-12-06",
           "text": "Altman supports limits on recursive improvement and is unsure about starting a waiting clock at public release.",
@@ -22432,7 +22654,7 @@
           "edition": "openai",
           "event_id": "openai-astra-assessment-2026-12-11",
           "source_index": 2,
-          "text": "OpenAI reports using GPT-6.3 Astra to generate training data and evaluate other models. The report gives no start date for those uses from which to infer a waiting period."
+          "text": "OpenAI lists training-data generation and model evaluation among Astra’s internal uses. It gives too little detail about timing and purpose to apply Anthropic’s rule to particular jobs."
         }
       ],
       "short": {
@@ -22511,11 +22733,6 @@
     "outside-checkers": {
       "elsewhere": [
         {
-          "edition": "openai",
-          "event_id": "e-2026-11-16-a",
-          "text": "OpenAI announced four scoped assessment agreements with Apollo Research, Goodfire, METR and Transluce."
-        },
-        {
           "edition": "amodei",
           "event_id": "e-2026-10-15-a",
           "text": "Anthropic said six METR staff had access comparable to its risk assessment teams’ access, with limits on sensitive information."
@@ -22523,17 +22740,40 @@
         {
           "edition": "amodei",
           "event_id": "anthropic-rd-risk-update-2026-12-10",
-          "text": "In §§3.2.4 and 6.1.2, Anthropic reports METR’s access to investigate alignment and control risks and says the off-cycle R&D update did not trigger its formal external review requirement.",
-          "source_index": 0
+          "source_index": 2,
+          "text": "Anthropic says METR can investigate alignment and control risks from inside the company."
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-rd-risk-update-2026-12-10",
+          "source_index": 4,
+          "text": "That access did not make review of this particular report compulsory. Anthropic says its policy exempts this off-cycle update."
         },
         {
           "edition": "amodei",
           "event_id": "kaplan-klimovic-frontier-ai-2026-12-10",
           "source_index": 1,
           "text": "Kaplan said Anthropic was working with outside groups and governments on safety audits covering internal training and development as well as public deployment."
+        },
+        {
+          "edition": "openai",
+          "event_id": "e-2026-11-16-a",
+          "text": "OpenAI announced four scoped assessment agreements with Apollo Research, Goodfire, METR and Transluce."
+        },
+        {
+          "edition": "openai",
+          "event_id": "metr-openai-assessment-status-2026-12-07",
+          "source_index": 0,
+          "text": "METR listed a partial alignment assessment. The scope of a separate control assessment still needed agreement."
+        },
+        {
+          "edition": "openai",
+          "event_id": "openai-astra-assessment-2026-12-11",
+          "source_index": 6,
+          "text": "OpenAI prioritised testing a stronger model in the family and deferred publication of those results. An outside test can cover a different model from the one being released."
         }
       ],
-      "crux": "Amodei would require labs to admit outside evaluators and specifies the access they should have. OpenAI asks developers to demonstrate safeguards. That leaves open who can inspect the underlying records and who can challenge the judgement.",
+      "crux": "A lab can send a model out for testing, admit evaluators to its workplace or submit a particular decision for review. Which of those would an enforceable standard require? Only Amodei specifies access inside the lab.",
       "sides": {
         "amodei": [
           "embedded-evaluators.s01",
@@ -22554,12 +22794,13 @@
           "release-and-use-delays.s03",
           "release-and-use-delays.s04",
           "release-and-use-delays.s05",
+          "fourteen-day-experiment.s02",
           "training-delay.s02",
+          "training-delay.s04",
           "training-delay.s05",
-          "fn-8.s01",
-          "delay-as-prototype.s01",
           "training-delay.s06",
-          "fourteen-day-experiment.s02"
+          "delay-as-prototype.s01",
+          "fn-8.s01"
         ],
         "openai": [
           "oa-reported-pause.s02",
@@ -22567,7 +22808,27 @@
         ]
       },
       "title": "What work does each company say it delayed?",
-      "crux": "The clocks start at different points. Anthropic postponed the start of a large training run and separately proposed waiting after training before using a model for capabilities research. OpenAI describes an interruption to work already under way. Adding the days together would conflate three different decisions."
+      "crux": "Amodei says Anthropic moved a future start date as a precaution. OpenAI interrupted work already under way. Anthropic’s separate 14-day trial starts after training and limits what a model can be used for. Adding those days to the pretraining delay would count a different decision.",
+      "elsewhere": [
+        {
+          "edition": "amodei",
+          "event_id": "e-2027-01-a",
+          "source_index": 2,
+          "text": "On 10 December Anthropic still described January as a target. It said smaller experiments and work on existing models continued."
+        },
+        {
+          "edition": "openai",
+          "event_id": "e-2026-09-20-b",
+          "source_index": 2,
+          "text": "OpenAI’s October account describes an incident on 20 September. It dates the restart of frontier reinforcement learning and internal inference to 1 October."
+        },
+        {
+          "edition": "openai",
+          "event_id": "e-2026-09-20-b",
+          "source_index": 4,
+          "text": "California’s complaint alleges a five-day pause ending on 1 October. The records leave open whether both accounts count the same work."
+        }
+      ]
     },
     "what-companies-publish": {
       "sides": {
@@ -22587,7 +22848,21 @@
           "oa-safeguards.s01"
         ]
       },
-      "crux": "Amodei proposes making serious incidents public and sharing sensitive assessment details with independent evaluators or regulators. OpenAI reports publishing its perplexity trend to help establish a shared measure of capability."
+      "crux": "Amodei proposes making serious incidents public and sharing sensitive assessment details with independent evaluators or regulators. OpenAI reports publishing its perplexity trend to help establish a shared measure of capability.",
+      "elsewhere": [
+        {
+          "edition": "amodei",
+          "event_id": "e-2026-12-04-a",
+          "source_index": 1,
+          "text": "After Anthropic withheld an unredacted report, UK committee chair Liam Byrne asked to see it in confidence. Sharing it with Parliament and publishing it would give access to different audiences."
+        },
+        {
+          "edition": "openai",
+          "event_id": "openai-alignment-measurement-2026-12-03",
+          "source_index": 0,
+          "text": "OpenAI describes the weaknesses of three ways it looks for misalignment, including cases that monitors miss."
+        }
+      ]
     },
     "law-or-shared-standards": {
       "positions": {
@@ -22634,7 +22909,15 @@
           "oa-commitment.s01",
           "oa-commitment.s02"
         ]
-      }
+      },
+      "elsewhere": [
+        {
+          "edition": "openai",
+          "event_id": "brockman-fortune-2026-12-08",
+          "source_index": 6,
+          "text": "Brockman said every lab should make the commitment and that he could speak only for OpenAI."
+        }
+      ]
     },
     "conditioning-progress": {
       "crux": "Both tie progress at a capability threshold to safeguards. Amodei would let an agency stop frontier training or deployment that falls short of the required safeguards. OpenAI asks developers to demonstrate adequate safeguards before crossing a threshold and leaves open who would judge the evidence.",
@@ -22764,7 +23047,15 @@
     },
     "compete-and-coordinate": {
       "title": "Who should cooperate on safety while competition continues?",
-      "crux": "Amodei proposes that democratic governments and labs coordinate the pace of development. He wants the US to keep export controls in place while pursuing safety talks with China. OpenAI asks developers to work on common standards while they compete commercially and nationally."
+      "crux": "Amodei proposes that democratic governments and labs coordinate the pace of development. He wants the US to keep export controls in place while pursuing safety talks with China. OpenAI asks developers to work on common standards while they compete commercially and nationally.",
+      "elsewhere": [
+        {
+          "edition": "openai",
+          "event_id": "fmf-forms-accord-committee-2026-12-04",
+          "source_index": 0,
+          "text": "OpenAI and Anthropic both joined a committee working on how to put four voluntary commitments into practice. Membership alone leaves compliance open."
+        }
+      ]
     },
     "perplexity-as-input": {
       "elsewhere": [
@@ -22773,6 +23064,18 @@
           "event_id": "openai-astra-release-2026-12-11",
           "source_index": 0,
           "text": "OpenAI reports different maths scores for the same model with different time budgets. A test of the finished system has to specify how long it can work."
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-capability-metrics-2026-12-04",
+          "source_index": 0,
+          "text": "Anthropic published its own pretraining loss trend and proposed using direct capability tests alongside it."
+        },
+        {
+          "edition": "openai",
+          "event_id": "metr-perplexity-discrepancy-note-2026-12-05",
+          "source_index": 0,
+          "text": "METR saw no matching acceleration in two indexes of tasks done by AI agents. It tentatively suggested that models differ in how much extra output helps them."
         }
       ],
       "crux": "Both authors welcome a way to compare progress. OpenAI favours perplexity alongside other tests when locating a threshold. Amodei welcomes its publication without choosing a measure for legislation. Neither treats a prediction score as proof of safety."
@@ -22797,7 +23100,8 @@
     },
     "collective-action.s04#5": {
       "text": "Singh and colleagues found one reported independent retest among 72 significant-risk findings with a public company response. They traced that report to Anthropic’s account of US CAISI testing.",
-      "tells": "Anthropic’s account was the source researchers found for the retest. An evaluator’s public account could independently confirm what it had checked."
+      "tells": "Anthropic’s account was the source researchers found for the retest. An evaluator’s public account could independently confirm what it had checked.",
+      "pdf_page": 42
     },
     "civil-liability.s02#r10-2": {
       "text": "The EU’s Product Liability Directive includes software. A claimant must establish a defect, harm and a causal link. The directive covers products placed on the market or put into service on or after 9 December 2026.",
@@ -22816,7 +23120,8 @@
     "oa-reported-pause.s02#r8-3": {
       "text": "California’s complaint gives 25 September as the date of OpenAI’s public announcement and alleges a five-day pause that ended on 1 October. The complaint gives no separate date for when the pause began.",
       "tells": "Both public accounts give 1 October as the end date. To reconcile the durations, an evaluator would need dates and records for the specific work that stopped.",
-      "locator": "Paragraph 85, printed p. 24, announcement date, alleged duration and end date"
+      "locator": "Paragraph 85, printed p. 24, announcement date, alleged duration and end date",
+      "pdf_page": 24
     },
     "testing-and-auditing.s03#r8-1": {
       "text": "Yoshua Bengio and coauthors want regulators to stop work on exceptionally capable systems until adequate safeguards are in place.",
@@ -22887,7 +23192,15 @@
       "tells": "METR based its low-risk judgement mainly on what those models could do at the time. A stronger model would need fresh evidence that its protections hold."
     },
     "five-part-framework.s02#4": {
-      "tells": "Publicly linking a finding to a specific remedy gives outsiders a way to check what the developer did about it."
+      "tells": "Publicly linking a finding to a specific remedy gives outsiders a way to check what the developer did about it.",
+      "source_id": "s-aa914a7145",
+      "url": "https://www.belfercenter.org/sites/default/files/2026-11/Belfer_Third-party%20frontier%20AI%20evaluations_3.1.pdf",
+      "publisher": "Kunal Singh, Max Kamachee, Jonas Raedler and Stephen Casper, Belfer Center",
+      "date": "2026-11",
+      "source_title": "Do frontier AI developers act on third-party risk findings?",
+      "locator": "Table 1, p. 3, outcomes for 179 significant-risk findings",
+      "text": "Kunal Singh and colleagues found no documented public response for 107 of 179 significant-risk findings. Another 47 responses fell short on action or attribution. The remaining 25 met both requirements.",
+      "pdf_page": 3
     },
     "legislation-intro.s01#2": {
       "text": "California’s attorney general says SB 53 requires large frontier developers to put safety frameworks into effect and publish them. The frameworks must cover catastrophic risk from internal use. Developers also send the Office of Emergency Services summaries of assessments of that risk.",
@@ -22937,7 +23250,8 @@
     "collective-action.s04#4": {
       "text": "Singh and colleagues found 25 public responses that met their test for a proportionate, explicitly attributed action among 179 significant-risk findings. They found no public company response to 107 findings. The other 47 responses fell short of their test. They searched public material available through 29 August 2026.",
       "tells": "The researchers counted public accounts. A company could have made a fix privately or without naming the finding it responded to.",
-      "locator": "Abstract; Table 1, significant-risk response outcomes; Table 2, search scope and cutoff"
+      "locator": "Abstract; Table 1, significant-risk response outcomes; Table 2, search scope and cutoff",
+      "pdf_page": 3
     },
     "internal-risk-reports.s03#dec1": {
       "tells": "The public can see how Anthropic’s teams responded to selected staff criticisms. The authors describe these excerpts as examples of internal review."
@@ -23065,6 +23379,20 @@
       "text": "Anthropic’s roadmap sets 1 July 2027 as the target for wider security improvements. Its goals include encrypting frontier model weights and allowing only machines that can show they meet the required security standard to decrypt them. The company says it has moderate confidence it can reach the broader goal.",
       "tells": "The July 2027 date is a target for a wider programme that includes protecting model weights and the machines that run them.",
       "locator": "Security Target: July 1, 2027, Leveling up across the board, Platform Security and confidence statement"
+    },
+    "testing-and-auditing.s01#7": {
+      "source_id": "s-aa914a7145",
+      "url": "https://www.belfercenter.org/sites/default/files/2026-11/Belfer_Third-party%20frontier%20AI%20evaluations_3.1.pdf",
+      "publisher": "Kunal Singh, Max Kamachee, Jonas Raedler and Stephen Casper, Belfer Center",
+      "date": "2026-11",
+      "source_title": "Do frontier AI developers act on third-party risk findings?",
+      "pdf_page": 3,
+      "locator": "Table 1, p. 3, responses to findings, and §7, p. 14, limits of the search",
+      "text": "Singh and colleagues found no public response for 107 of the 179 findings they studied. Another 47 responses fell short of their criteria. They could not count a fix that left no public record.",
+      "tells": "A test can reveal a problem while leaving outsiders unable to tell what the developer did about it."
     }
+  },
+  "primer_text": {
+    "Who wrote the two essays?": "Dario Amodei, Anthropic’s chief executive, wrote one essay. Sam Altman, Greg Brockman and OpenAI signed the other. The two companies compete to build more capable AI systems. Amodei proposes legislation that would cover Anthropic and its rivals. OpenAI asks developers to agree on common limits and safeguards. It leaves open who would enforce them. When either essay describes a step its own company took, you can ask how much of the proposed rule that step already puts into practice."
   }
 }

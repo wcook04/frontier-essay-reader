@@ -90,7 +90,6 @@ export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHo
   const c = comparison ? model.comparisons.find((x) => x.id === comparison) : null;
   if (c) {
     const pairs = model.pairs.get(c.id);
-    const members = pairs ? new Set(pairs.flatMap((e) => [e.from, e.to])) : model.members.get(c.id) ?? new Set<string>();
     return (
       <aside className="map-panel" aria-label="Where the essays meet">
         <div className="map-panel__top">{close}</div>
@@ -108,8 +107,28 @@ export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHo
         </p>
         <p className="map-panel__text">{c.crux}</p>
         <a className="comparison-link textlink" href={href({ view: "compare", row: c.id })}>{MAP_COMPARE.open}</a>
+        {pairs && (
+          <section className="map-conns">
+            <h3 className="map-panel__h">{MAP_COMPARE.pairs}</h3>
+            {pairs.map((pair) => {
+              const key = edgeKey(pair);
+              return (
+                <div className="map-conn" key={key} data-compare={c.id} data-hot={hot === key ? "" : undefined}
+                  onPointerEnter={() => onHot(key)} onPointerLeave={() => onHot(null)}
+                  onFocus={() => onHot(key)} onBlur={() => onHot(null)}>
+                  {[pair.from, pair.to].map((id) => {
+                    const member = model.claims.get(id)!;
+                    return <button type="button" key={id} className="map-link__claim" onClick={() => onSelect(id)}>
+                      {corpus.short(member.edition)} · {member.title}
+                    </button>;
+                  })}
+                  <span className="map-conn__says">{pair.reads_as ?? pair.why}</span>
+                </div>
+              );
+            })}
+          </section>
+        )}
         {(["amodei", "openai"] as EditionId[]).map((e) => {
-          const claims = [...members].filter((id) => model.claims.get(id)!.edition === e);
           return (
             <section key={e} className="map-panel__section">
               <h3 className="map-panel__h">{corpus.short(e)}’s essay</h3>
@@ -118,11 +137,6 @@ export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHo
                   <Quote key={s} sentence={s} />
                 ))}
               </ul>
-              {claims.map((id) => (
-                <p key={id} className="map-link">
-                  On the map: <button type="button" className="map-link__claim" onClick={() => onSelect(id)}>{model.claims.get(id)!.title}</button>
-                </p>
-              ))}
             </section>
           );
         })}

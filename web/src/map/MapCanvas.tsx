@@ -38,10 +38,6 @@ interface Props {
   focus: MapFocus | null;
   /** Show the facing-pages sign on claims the other essay also addresses. */
   peers: boolean;
-  /** The width the panel covers at the canvas's right edge, 0 when it is closed. */
-  cover: number;
-  /** Changes when the map should be framed again for the space the panel leaves. */
-  fitKey: number;
   camera: RefObject<CameraApi | null>;
   /** The link under the pointer, by its key, here or in the panel's list; and the way to say which. */
   hot: string | null;
@@ -52,7 +48,7 @@ interface Props {
 
 /** Card widths tried, in rem: the layout keeps the one that lets the whole map fit largest. */
 const WIDTHS_REM = [7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 12, 13];
-const K_MIN = 0.12;
+const K_MIN = 0.04;
 const K_MAX = 2.5;
 const INSET = 12;
 /** Room kept under the drawing for the caption: two lines of small type. */
@@ -103,7 +99,7 @@ function Card({ claim, peer, comparison, other, selected, lit, dimmed, hot, styl
   );
 }
 
-export function MapCanvas({ model, selected, focus, pinned, peers, cover, fitKey, camera, hot, onHot, onSelect, onBackground }: Props) {
+export function MapCanvas({ model, selected, focus, pinned, peers, camera, hot, onHot, onSelect, onBackground }: Props) {
   const corpus = useCorpus();
   const canvas = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
@@ -113,8 +109,17 @@ export function MapCanvas({ model, selected, focus, pinned, peers, cover, fitKey
   const [hover, setHover] = useState<string | null>(null);
   const view = useRef<View>({ x: 0, y: 0, k: 1 });
   const anim = useRef<number | null>(null);
-  const coverRef = useRef(cover);
-  coverRef.current = cover;
+  // The inspector can sit beside the canvas or below it. Measure the actual
+  // space left by the layout, including changes to the toolbar and text size.
+  const [size, setSize] = useState("");
+  useLayoutEffect(() => {
+    const el = canvas.current!;
+    const measure = () => setSize(`${el.clientWidth}x${el.clientHeight}`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const otherName = (claim: MapClaim) => corpus.short(corpus.other(claim.edition));
 
   // 1. Measure every card at every candidate width, once the fonts have arrived.
@@ -141,12 +146,12 @@ export function MapCanvas({ model, selected, focus, pinned, peers, cover, fitKey
   const bottom = Math.round(CAPTION_REM * unit);
 
   const viewport = useCallback(
-    (withCover = true): Viewport => {
+    (): Viewport => {
       const el = canvas.current!;
       return {
         width: el.clientWidth,
         height: el.clientHeight,
-        insets: { top: INSET, right: INSET + (withCover ? coverRef.current : 0), bottom: INSET + bottom, left: INSET },
+        insets: { top: INSET, right: INSET, bottom: INSET + bottom, left: INSET },
       };
     },
     [bottom],
@@ -181,7 +186,7 @@ export function MapCanvas({ model, selected, focus, pinned, peers, cover, fitKey
 
   const sceneRef = useRef<Scene | null>(null);
   sceneRef.current = scene;
-  const clamp = useCallback((v: View) => (sceneRef.current ? clampView(v, sceneRef.current.bounds, viewport(false)) : v), [viewport]);
+  const clamp = useCallback((v: View) => (sceneRef.current ? clampView(v, sceneRef.current.bounds, viewport()) : v), [viewport]);
 
   const fit = useCallback(
     (animate: boolean) => {
@@ -195,7 +200,7 @@ export function MapCanvas({ model, selected, focus, pinned, peers, cover, fitKey
     (factor: number, px?: number, py?: number) => {
       stop();
       const v = view.current;
-      const vp = viewport(false);
+      const vp = viewport();
       const x0 = px ?? vp.width / 2;
       const y0 = py ?? vp.height / 2;
       const k = Math.min(K_MAX, Math.max(K_MIN, v.k * factor));
@@ -236,7 +241,7 @@ export function MapCanvas({ model, selected, focus, pinned, peers, cover, fitKey
   // 2. Lay out once the cards are measured, for the canvas as it is now (the panel closed).
   useLayoutEffect(() => {
     if (!heights || scene || !canvas.current) return;
-    const vp = viewport(false);
+    const vp = viewport();
     const avail = { w: vp.width - vp.insets.left - vp.insets.right, h: vp.height - vp.insets.top - vp.insets.bottom };
     // Titles are 0.9375rem; 12.5px on screen is the smallest a title may be.
     setScene(chooseScene(model, heights, avail, unit, 12.5 / (0.9375 * unit)));
@@ -249,7 +254,7 @@ export function MapCanvas({ model, selected, focus, pinned, peers, cover, fitKey
     if (!scene) return;
     const first = !fitted.current;
     fitted.current = true;
-    if (first) apply(fitBounds(scene.bounds, viewport(false), { min: K_MIN, max: FIT_MAX }));
+    if (first) apply(fitBounds(scene.bounds, viewport(), { min: K_MIN, max: FIT_MAX }));
     const edges = pinned ? model.pairs.get(pinned) ?? []
       : selected ? model.edges.filter((edge) => edge.from === selected || edge.to === selected) : [];
     if (!edges.length) {
@@ -266,14 +271,7 @@ export function MapCanvas({ model, selected, focus, pinned, peers, cover, fitKey
       ? fitBounds(bounds, viewport(), { min: K_MIN, max: 1 })
       : revealBox(bounds, viewport(), view.current, K_MIN);
     if (next) moveTo(next, !first);
-  }, [scene, pinned, selected, model, cover, viewport, moveTo, reveal, fit, apply]);
-
-  const lastFit = useRef(fitKey);
-  useEffect(() => {
-    if (!scene || fitKey === lastFit.current) return;
-    lastFit.current = fitKey;
-    fit(true);
-  }, [fitKey, scene, fit]);
+  }, [scene, pinned, selected, model, size, viewport, moveTo, reveal, fit, apply]);
 
   useEffect(() => stop, []);
 
@@ -541,7 +539,7 @@ export function MapCanvas({ model, selected, focus, pinned, peers, cover, fitKey
             ))}
         </div>
       )}
-      <p className="map-caption" aria-live="polite" style={{ right: INSET + cover }}>
+      <p className="map-caption" aria-live="polite" style={{ right: INSET }}>
         {caption}
       </p>
     </div>

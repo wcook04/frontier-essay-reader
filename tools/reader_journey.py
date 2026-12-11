@@ -87,8 +87,48 @@ def check_graph_ports(browser):
             page.close()
 
 
+def check_linked_views(browser):
+    """Open a pair on a narrow screen, change views and find evidence by its words."""
+    page = browser.new_page(viewport={"width": 531, "height": 717}, reduced_motion="reduce")
+    try:
+        page.goto(URL + "/#/map")
+        page.get_by_label("Find a claim").select_option("oa-monitorability")
+        page.wait_for_selector(".map-panel--claim")
+        page.get_by_role("button", name="Where the essays meet").click()
+        page.locator(".map-row", has_text="What work does each company").click()
+        page.wait_for_selector(".map-conn[data-compare=company-pauses]")
+        canvas = page.locator(".map-canvas").bounding_box()
+        panel = page.locator(".map-panel").bounding_box()
+        assert canvas["width"] == panel["width"] and canvas["y"] + canvas["height"] <= panel["y"] + 1
+        page.get_by_text("Read the comparison", exact=True).click()
+        point = page.locator("#cmp-company-pauses[data-open]")
+        page.wait_for_function("""() => {
+          const top = document.querySelector('#cmp-company-pauses[data-open]')?.getBoundingClientRect().top;
+          return top >= document.querySelector('.topbar').offsetHeight && top < innerHeight * 0.6;
+        }""")
+        assert point.locator('a[href$="#page=24"]').count() == 1
+        page.keyboard.press("/")
+        field = page.locator(".search__field")
+        field.fill("Astra")
+        page.wait_for_selector(".search__hit mark")
+        assert page.locator(".search__hit").evaluate_all("rows => rows.every(row => row.querySelector('mark'))")
+        field.fill("same time as prediction")
+        field.press("Enter")
+        page.locator(".ask[data-open]", has_text="METR researchers").wait_for()
+        page.keyboard.press("/")
+        field.fill("GPT-6.3 Astra System Card")
+        page.locator(".search__hit", has_text="deploymentsafety.openai.com").first.click()
+        source = page.locator("#src-openai-gpt-6-3-astra-system-card")
+        source.wait_for()
+        assert "Company publications" in source.evaluate("e => e.closest('section').querySelector('h2,h3').textContent")
+        print("linked views", "map, comparison, matching answers and source titles")
+    finally:
+        page.close()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
+    check_linked_views(browser)
     check_graph_ports(browser)
     if "--graph-only" in sys.argv:
         browser.close()

@@ -141,7 +141,7 @@
 
 .pt {
   border-top: 1px solid var(--rule);
-  scroll-margin-top: calc(var(--topbar-h) + 3rem);
+  scroll-margin-top: 1.5rem;
 }
 
 .pts__group .pt:last-child {
@@ -292,6 +292,21 @@
   font-size: 0.9375rem;
   line-height: 1.5;
   text-wrap: pretty;
+}
+
+.pt__passages {
+  margin-top: var(--space-3);
+}
+
+.pt__passages summary {
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.pt__side .out {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .pt__quotes {

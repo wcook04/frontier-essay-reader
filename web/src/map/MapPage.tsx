@@ -1,6 +1,6 @@
 // The reasoning map: both essays' claims side by side on one canvas that takes the whole width,
 // one quiet row above it (what a card and an arrow are, the four kinds of line, topics, where the
-// essays meet, zoom), and a panel over the right edge that opens only for a selected claim, a
+// essays meet, zoom), and a panel beside or below the diagram that opens only for a selected claim, a
 // comparison, or the list of places where the essays meet. The address holds the selected claim.
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -76,16 +76,12 @@ export function MapPage({ route }: { route: Route }) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  // The width the panel covers (map.css: clamp(24rem, 25vw, 26rem)), so the camera keeps cards clear of it.
-  const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  // The list of places where the essays meet lies along the bottom and covers no card's width, so
-  // only a selected claim or comparison, whose panel is on the right, moves the camera.
-  const cover = selected || pinned ? Math.round(Math.min(26 * unit, Math.max(24 * unit, window.innerWidth * 0.25))) : 0;
-  const [fitKey] = useState(0);
-
   // The topics popover closes on a click outside it.
   useEffect(() => {
-    if (!topicsOpen) return;
+    if (!topicsOpen) {
+      setHoverTopic(null);
+      return;
+    }
     const away = (e: PointerEvent) => {
       if (!(e.target as HTMLElement).closest(".map-topics")) setTopicsOpen(false);
     };
@@ -142,6 +138,21 @@ export function MapPage({ route }: { route: Route }) {
           </li>
         </ul>
         <div className="map-head__tools">
+          <label className="control map-head__btn map-jump">
+            {MAP_COMPARE.claims}
+            <select aria-label={MAP_COMPARE.jump} value={selected ?? ""} onChange={(event) => {
+              setTopicsOpen(false);
+              setMeet(false);
+              select(event.target.value);
+            }}>
+              <option disabled value="">{MAP_COMPARE.jump}</option>
+              {(["amodei", "openai"] as const).map((id) => (
+                <optgroup key={id} label={corpus.short(id)}>
+                  {model.byEdition[id].map((claim) => <option key={claim} value={claim}>{model.claims.get(claim)!.title}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </label>
           <div className="map-topics">
             <button type="button" className="control map-head__btn" aria-expanded={topicsOpen} onClick={() => setTopicsOpen((o) => !o)}>
               Topics
@@ -196,7 +207,7 @@ export function MapPage({ route }: { route: Route }) {
         </div>
       </div>
       <div className="map-body">
-        <MapCanvas model={model} selected={selected} focus={focus} pinned={pinned} peers={meet && !pinned && !selected} cover={cover} fitKey={fitKey} camera={camera} hot={hot} onHot={setHot} onSelect={select} onBackground={clearSelection} />
+        <MapCanvas model={model} selected={selected} focus={focus} pinned={pinned} peers={meet && !pinned && !selected} camera={camera} hot={hot} onHot={setHot} onSelect={select} onBackground={clearSelection} />
         {open && (
           <Panel
             key={pinned ?? selected ?? "meet"}
