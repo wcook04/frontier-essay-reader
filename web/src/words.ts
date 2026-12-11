@@ -140,7 +140,11 @@ export const EVIDENCE = {
 
 export const SEARCH = {
   prompt: "Search both essays and their notes",
-  help: "Search both essays, explanations, questions, answers, research note headings, timeline entries and source titles.",
+  help: "Search both essays, explanations, questions, answers, map claims, comparisons, research note headings, timeline entries and source titles.",
+  claim: "Reasoning map",
+  both: "Amodei and OpenAI",
+  comparison: "Compare",
+  outside: "Compare · Outside the essays",
   note: "Research note",
   event: "Timeline",
   planned: "Planned",
@@ -160,6 +164,11 @@ export const COMPARISON = {
     `The essays agree on ${agree} points and take different approaches on ${differ}. Only one essay raises each of ${single} further proposals. ${oppose ? `They contradict each other on ${oppose} points. ` : ""}Select a point to compare the authors’ words and check the evidence.`,
   quotes: (name: string, count: number) => `${name}’s words · ${count} ${count === 1 ? "sentence" : "sentences"}`,
   record: "Outside the essay",
+  records: (n: number) => n === 1 ? "One citation outside the essays" : `Outside the essays · ${n} citations`,
+  public: (date: string) => `Public from ${date}`,
+  passages: "Read the evidence for this passage",
+  usedIn: "Compared in",
+  sources: "Sources",
   planned: "Planned for",
   timeline: "View the timeline entry",
   detail: "Read the full comparison and sources",
@@ -167,6 +176,10 @@ export const COMPARISON = {
 
 export const MAP_COMPARE = {
   claims: "Claims",
+  roots: "Claims connected to this sentence",
+  choose: "Open a claim on the map",
+  short: "Map",
+  peer: (other: string) => `Compare this passage with ${other}’s essay`,
   jump: "Find a claim",
   pairs: "Why these claims connect",
   guide: "Select a claim to see its argument. Blue links open Compare.",
@@ -180,7 +193,8 @@ export const MAP_COMPARE = {
 
 export const MAP_EVIDENCE = {
   tab: "Evidence",
-  notes: "Research notes for this claim",
+  notes: "Evidence for individual sentences",
+  passage: (who: string, place: string) => `Read this note beside ${who} ${place}`,
   stated: "Stated by the author",
   reading: "Our reading of the argument",
   other: "Other views",

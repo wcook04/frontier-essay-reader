@@ -35,7 +35,13 @@ export function MapPage({ route }: { route: Route }) {
   const [hoverTopic, setHoverTopic] = useState<string | null>(null);
   const [topicsOpen, setTopicsOpen] = useState(false);
   // The panel's tab is kept from claim to claim: selecting another claim changes the claim, not the tab.
-  const [tab, setTab] = useState<PanelTab>("essay");
+  const panel = route.view === "map" ? route.panel : undefined;
+  const tab: PanelTab = panel === "evidence" ? "others" : panel ?? "essay";
+  const note = route.view === "map" ? route.note : undefined;
+  const setTab = (next: PanelTab, note?: string) => {
+    if (selected) navigate({ view: "map", claim: selected,
+      panel: next === "others" ? "evidence" : next === "links" ? "links" : undefined, note }, { replace: true });
+  };
   // The link under the pointer, on the map or in the panel's list: each shows it in the other.
   const [hot, setHot] = useState<string | null>(null);
   useEffect(() => {
@@ -47,7 +53,7 @@ export function MapPage({ route }: { route: Route }) {
 
   const select = (id: string) => {
     setHoverRow(null);
-    navigate({ view: "map", claim: id });
+    navigate({ view: "map", claim: id, panel });
   };
   const pin = (id: string) => {
     setHoverRow(null);
@@ -93,7 +99,7 @@ export function MapPage({ route }: { route: Route }) {
     if (!model) return null;
     const between = (cards: Set<string>) => new Set(model.drawn.filter((e) => cards.has(e.from) && cards.has(e.to)).map(edgeKey));
     if (hoverTopic) {
-      const cards = new Set([...model.claims.values()].filter((c) => c.topic_ids[0] === hoverTopic).map((c) => c.id));
+      const cards = new Set([...model.claims.values()].filter((c) => c.topic_ids.includes(hoverTopic)).map((c) => c.id));
       return { cards, edges: between(cards) };
     }
     const comparison = hoverRow ?? pinned;
@@ -216,6 +222,7 @@ export function MapPage({ route }: { route: Route }) {
             comparison={pinned}
             meet={meet}
             tab={tab}
+            noteOpen={note}
             onTab={setTab}
             hot={hot}
             onHot={setHot}

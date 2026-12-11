@@ -9,9 +9,9 @@ import type { Comparison, EditionId } from "../api";
 import { useComparisons, useCorpus, useSynthesis } from "../corpus";
 import { Words } from "../read/Words";
 import { href, navigate, type Route } from "../router";
-import { numberWord } from "../sources/where";
-import { OutGlyph } from "../read/glyphs";
-import { COMPARISON, MAP_COMPARE, STANCE, STANCE_ORDER, dayWords, host } from "../words";
+import { numberWord, sentenceLabel } from "../sources/where";
+import { OutsideEvidence } from "./OutsideEvidence";
+import { COMPARISON, MAP_COMPARE, STANCE, STANCE_ORDER } from "../words";
 import { StanceMark } from "./StanceMark";
 import "./compare.css";
 
@@ -139,7 +139,15 @@ export function ComparePage({ route }: { route: Route }) {
                 <ol className="brief__list">
                   {synthesis.in_brief[edition].map((line) => (
                     <li key={line.text}>
-                      <a href={href({ view: "read", edition, sentence: line.sentence_ids[0], pane: "notes" })}>{line.text}</a>
+                      {line.text}
+                      <span className="brief__places">
+                        {line.sentence_ids.map((sid) => (
+                          <a key={sid} className="textlink num" title={corpus.editions[edition].text(sid)}
+                            href={href({ view: "read", edition, sentence: sid, pane: "notes" })}>
+                            {sentenceLabel(corpus.editions[edition], sid)}
+                          </a>
+                        ))}
+                      </span>
                     </li>
                   ))}
                 </ol>
@@ -216,31 +224,17 @@ function Point({ comparison, open, onToggle }: { comparison: Comparison; open: b
           {SIDES.map((edition) => (
               <div key={edition} className="pt__side">
                 <p className="pt__position">{!comparison.positions[edition].startsWith(corpus.short(edition)) && <span className="pt__who">{corpus.short(edition)}</span>}{comparison.positions[edition]}</p>
-                {comparison.elsewhere.some((each) => each.edition === edition) && (
-                  <ul className="elsewhere">
-                    {comparison.elsewhere
-                      .filter((each) => each.edition === edition)
-                      .map((each) => (
-                        <li key={each.url + each.event_id}>
-                          <a className="elsewhere__lead" href={href({ view: "timeline", event: each.event_id })} title={COMPARISON.timeline}>
-                            {COMPARISON.record} · {each.planned && COMPARISON.planned + " "}{dayWords(each.start)}
-                          </a>{" "}{each.text}{" "}
-                          <a className="out" href={each.url} target="_blank" rel="noopener" title={each.source_title ?? each.title}>
-                            {host(each.url)}{each.locator && ` · ${each.locator}`}
-                            <OutGlyph />
-                          </a>
-                        </li>
-                      ))}
-                  </ul>
-                )}
+                <OutsideEvidence point={comparison} side={edition} />
                 <details className="pt__passages" open={comparison.sides[edition].length <= 3}>
                   <summary>{COMPARISON.quotes(corpus.short(edition), comparison.sides[edition].length)}</summary>
                   <ul className="pt__quotes">
                     {comparison.sides[edition].map((sid) => (
                       <li key={sid}>
-                        <a className="quote" data-tone={tone(sid)} href={href({ view: "read", edition, sentence: sid, pane: "compare" })}>
+                        <a className="quote" data-tone={tone(sid)} href={href({ view: "read", edition, sentence: sid, pane: "compare", row: comparison.id })}>
                           <Words edition={corpus.editions[edition]} sentence={sid} />
                         </a>
+                        <a className="pt__sources textlink" href={href({ view: "read", edition, sentence: sid, pane: "sources" })}
+                          title={COMPARISON.passages}>{COMPARISON.sources}</a>
                       </li>
                     ))}
                   </ul>

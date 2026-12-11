@@ -22,6 +22,14 @@ export function placeLabels(edition: Edition): Map<string, string> {
   return hit;
 }
 
+/** Disambiguate sentences in a paragraph, including footnotes. */
+export function sentenceLabel(edition: Edition, sid: string): string {
+  const label = placeLabels(edition).get(sid) ?? "";
+  const mark = edition.marks.get(sid);
+  const block = mark && edition.blocks.get(mark.block);
+  return block && block.sentence_ids.length > 1 ? label + "." + (block.sentence_ids.indexOf(sid) + 1) : label;
+}
+
 /** The first words of a sentence, for a link's title. */
 export function firstWords(text: string, count = 12): string {
   const words = text.split(/\s+/).filter(Boolean);

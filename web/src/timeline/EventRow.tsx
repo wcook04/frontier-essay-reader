@@ -6,7 +6,7 @@ import type { DatedEvent } from "../api";
 import { OutGlyph } from "../read/glyphs";
 import { useTimeline } from "../corpus";
 import { href } from "../router";
-import { EVIDENCE, EVENT_KIND, dayShort, dayWords, host } from "../words";
+import { COMPARISON, EVIDENCE, EVENT_KIND, dayShort, dayWords, host } from "../words";
 
 interface Props {
   event: DatedEvent;
@@ -56,10 +56,23 @@ export function EventRow({ event, open, onOpen, underYear = false, id, aside, ch
             {event.public && <span>On the public record from {dayWords(event.public)}</span>}
           </p>
           <EventSources event={event} />
+          <EventComparisons event={event} />
           {children}
         </div>
       )}
     </article>
+  );
+}
+
+function EventComparisons({ event }: { event: DatedEvent }) {
+  const points = useTimeline()?.compared_in[event.id];
+  if (!points?.length) return null;
+  return (
+    <div className="ev__comparisons">
+      <strong>{COMPARISON.usedIn}</strong>
+      {points.map(({ id, title }) =>
+        <a className="comparison-link" key={id} href={href({ view: "compare", row: id })}>{title}</a>)}
+    </div>
   );
 }
 

@@ -300,7 +300,7 @@ export interface ClaimNode {
   topic_ids: string[];
   distance?: number;
   /** The published case for and against the claim. Only the whole graph carries these. */
-  evidence?: Note[];
+  evidence?: (Note & { sentence_id: string })[];
   case_for?: Voice[];
   case_against?: Voice[];
   /** What was looked for when no named case was found. */
@@ -340,7 +340,7 @@ export interface Comparison {
   crux: string;
   sides: Record<EditionId, string[]>;
   /** What a company has said outside its essay, as a dated event. Never part of the essay's position. */
-  elsewhere: { edition: EditionId; text: string; event_id: string; start: string; title: string; url: string; source_title?: string; locator?: string; planned?: boolean }[];
+  elsewhere: { edition: EditionId; text: string; event_id: string; start: string; title: string; url: string; source_id?: string; source_title?: string; locator?: string; planned?: boolean; public?: string }[];
 }
 
 export interface StatementRef {
@@ -445,6 +445,8 @@ export interface DatedEvent {
 }
 
 export interface TimelineDoc {
+  /** Only comparisons which explicitly cite this event, once per point. */
+  compared_in: Record<string, Pick<Comparison, "id" | "title">[]>;
   /** Catalogue IDs in the order of the sources listed on each event. */
   source_ids: Record<string, string[]>;
   as_of: string;

@@ -83,3 +83,34 @@ describe("following a source", () => {
     expect(parse("#/read/amodei/%ef?q=-1&cite=2.5")).toMatchObject({ view: "read", ask: undefined, cite: undefined });
   });
 });
+
+describe("following an argument", () => {
+  it("keeps the comparison, event or selected map note across refreshes", () => {
+    for (const url of ["#/read/openai/a?v=compare&r=wait", "#/read/amodei/b?v=timeline&e=trial",
+      "#/map?c=duration&v=evidence&n=b%23first", "#/map?c=duration&v=links"]) {
+      expect(href(parse(url))).toBe(url);
+    }
+    expect(href(parse("#/read/openai/a?r=wait&e=trial"))).toBe("#/read/openai/a");
+    expect(href(parse("#/map?c=duration&v=links&n=wrong"))).toBe("#/map?c=duration&v=links");
+  });
+
+  it("distinguishes a claim, an editorial comparison and a dated record", () => {
+    const index = buildSearchIndex([], [], [{
+      id: "rollout", start: "2026", title: "A report", text: "The experiment began", limit: "No date for staff access",
+      actor: "Lab", public: "", end: "", planned: false, sentences: [], context: [], sources: [], kind: "publication",
+    }], {
+      nodes: { timing: { title: "Deciding when to start", text: "A lab waits for a review", kind: "proposal",
+        sentence_ids: ["a"], topic_ids: ["wait"] } }, edges: [], theses: [],
+      comparisons: [{ id: "wait", title: "How long should a lab wait?", topic_id: "wait", crux: "A threshold could be met immediately",
+        sides: { amodei: ["a"], openai: ["b"] }, short: { amodei: "Wait", openai: "Check" },
+        stance: "differently", positions: { amodei: "Fixed time", openai: "Check safeguards" },
+        elsewhere: [{ edition: "amodei", event_id: "rollout", title: "A report", start: "2026", url: "https://example.com/",
+          text: "The rule excluded earlier deployments" }] }],
+    });
+    const first = (s: string) => findMatches(index, words(s))[0].entry;
+    expect(first("deciding when")).toHaveProperty("target.claim", "timing");
+    expect(first("met immediately")).toHaveProperty("target.row", "wait");
+    expect(first("earlier deployments")).toHaveProperty("target.row", "wait");
+    expect(first("staff access")).toHaveProperty("event.id", "rollout");
+  });
+});

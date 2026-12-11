@@ -492,3 +492,11 @@
 .ev__sources li + li {
   margin-top: var(--space-2);
 }
+
+.ev__comparisons {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  margin-block: var(--space-2);
+  font-size: var(--fs-sm);
+}

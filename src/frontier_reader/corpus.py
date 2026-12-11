@@ -362,7 +362,7 @@ class Corpus:
         self._evidence_by_claim = {}
         for key, ids in self._claim_evidence.items():
             require(key in self._argument["nodes"], f"unknown evidence claim: {key}")
-            available = {note["id"]: note for sid in self._argument["nodes"][key]["sentence_ids"]
+            available = {note["id"]: {**note, "sentence_id": sid} for sid in self._argument["nodes"][key]["sentence_ids"]
                          for note in self._notes.get(sid, [])}
             require(isinstance(ids, list), f"{key}: expected a list of evidence IDs")
             known(ids, available, f"{key}: evidence must belong to an anchored sentence")
@@ -742,7 +742,14 @@ class Corpus:
 
     def timeline(self) -> dict:
         """Return every dated event in order, with the day each essay was published."""
+        # An event may supply two passages for one point. Link back to the
+        # comparison once, without inferring links from shared topics.
+        compared_in: dict[str, list[dict]] = defaultdict(list)
+        for key, point in self._comparisons.items():
+            for event_id in dict.fromkeys(item["event_id"] for item in point.get("elsewhere", [])):
+                compared_in[event_id].append({"id": key, "title": point["title"]})
         return {"as_of": self._data["as_of"],
+                "compared_in": dict(compared_in),
                 "essays": {key: edition["published"] for key, edition in self._editions.items()},
                 "events": self._events,
                 "source_ids": {key: [self._catalog_ids[page] for page in pages]
@@ -1326,10 +1333,12 @@ class Corpus:
         outside = []
         for item in row.get("elsewhere", []):
             event = self._events_by_id[item["event_id"]]
-            source = event["sources"][item.get("source_index", 0)]
+            index = item.get("source_index", 0)
+            source = event["sources"][index]
             link = {**item, "start": event["start"], "title": event["title"], "url": source["url"]}
             if details:
-                link.update(source_title=source["title"], locator=source["locator"], planned=event["planned"])
+                link.update(source_title=source["title"], locator=source["locator"], planned=event["planned"],
+                            public=event["public"], source_id=self._catalog_ids[self._event_pages[event["id"]][index]])
             outside.append(link)
         return {"id": key, **row, "elsewhere": outside}
 

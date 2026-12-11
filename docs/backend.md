@@ -262,7 +262,9 @@ A relationship reconstructed by the editors has an empty `stated_in`.
   includes all its roots and all links incident to that first claim. The bounded `graph` query
   still traverses all roots in both directions. The complete map holds all the evidence.
 * `evidence` selects note IDs from the sentences quoted by a claim. The backend resolves the
-  current text and source once the notes have been corrected. The note’s assessment concerns
+  current text and source once the notes have been corrected. Each resolved note carries the
+  original `sentence_id` so the map can link to its precise location in the essay.
+  The note’s assessment concerns
   its original sentence. A later report can inform the reader without changing the essay.
 * An across-essay link carries a `comparison_id` on a reconstructed `complements` edge.
   Each side of that comparison must quote a sentence from the corresponding claim. The map
@@ -278,10 +280,21 @@ It loads the source catalogue when search opens and uses the publisher category
 keep their own group. A missing category falls back to the source kind.
 
 Each entry in a comparison’s `elsewhere` list selects a dated event and the zero-based
-index of a source on that event. Compare returns that source’s title, URL and locator
-together. Two items may cite different pages of one document or different accounts
+index of a source on that event. The detailed comparison returns its catalogue `source_id`,
+title, URL and locator alongside the event’s `start`, `public` and `planned` fields. Two items may cite different pages of one document or different accounts
 of the same event. The event date can describe a planned milestone. The text should say
 when the source reported it if that distinction matters.
+
+The timeline’s `compared_in` maps event IDs to the titles and IDs of the comparisons that
+cite them in `elsewhere`. It counts each comparison once per event, even if two sources
+are cited. Sharing a topic does not create a citation.
+
+The reader keeps a selected comparison in `?v=compare&r=<point>` and a dated event in
+`?v=timeline&e=<event>` on a sentence address. On the map, `?c=<claim>&v=evidence&n=<note>`
+opens a note by its URL-encoded ID. A link beside the note opens the same ID under
+`?v=sources&n=<note>` on the original sentence. The search palette reads claims,
+comparisons and their cited accounts from the graph. It also searches the timeline’s event
+descriptions and qualifications.
 
 The editorial layer can update an existing note’s viewer page with `notes_revised`.
 The registered PDF length still bounds the page. An entry in `primer_text` replaces the

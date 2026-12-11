@@ -2,6 +2,7 @@
 //   #/read/amodei                     an essay, following the reading position
 //   #/read/amodei/<sentence>          a selected sentence (?v=timeline|sources|compare, ?c=<claim in the graph>)
 //                                     (?q=<n> for an answer, ?v=sources&n=<id> for a note or &cite=<n> for a phrase)
+//                                     (?v=compare&r=<point> or ?v=timeline&e=<event> to keep a specific result open)
 //   #/compare   #/map?c=<claim>   #/map?r=<comparison>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
 //   #/questions?for=<kind of reader>&e=<essay>
 //   #/background?p=<piece>            what to know before reading; p opens one piece
@@ -15,12 +16,12 @@ export type PaneView = "notes" | "timeline" | "sources" | "compare";
 export const PANES: readonly PaneView[] = ["notes", "timeline", "sources", "compare"];
 
 export type Route =
-  | { view: "read"; edition: EditionId; sentence?: string; pane: PaneView; claim?: string; ask?: number; note?: string; cite?: number }
+  | { view: "read"; edition: EditionId; sentence?: string; pane: PaneView; claim?: string; ask?: number; note?: string; cite?: number; row?: string; event?: string }
   | { view: "questions"; reader?: ReaderKind; edition?: EditionId }
   | { view: "background"; piece?: number }
   | { view: "glossary"; term?: string }
   | { view: "compare"; row?: string }
-  | { view: "map"; claim?: string; row?: string }
+  | { view: "map"; claim?: string; row?: string; panel?: "links" | "evidence"; note?: string }
   | { view: "sources"; source?: string; from?: string }
   | { view: "timeline"; event?: string; sentence?: string };
 
@@ -43,7 +44,13 @@ export function parse(hash: string): Route {
   });
   const params = new URLSearchParams(query);
   if (parts[0] === "compare") return { view: "compare", row: params.get("r") ?? undefined };
-  if (parts[0] === "map") return { view: "map", claim: params.get("c") ?? undefined, row: params.get("r") ?? undefined };
+  if (parts[0] === "map") {
+    const claim = params.get("c") || undefined;
+    const panel = claim && params.get("v");
+    return { view: "map", claim, row: claim ? undefined : params.get("r") || undefined,
+      panel: panel === "links" || panel === "evidence" ? panel : undefined,
+      note: panel === "evidence" ? params.get("n") || undefined : undefined };
+  }
   if (parts[0] === "glossary") return { view: "glossary", term: params.get("t") ?? undefined };
   // The glossary was once the foot of the Background page: an older link to a term there opens the glossary.
   if (parts[0] === "background" && params.get("t")) return { view: "glossary", term: params.get("t")! };
@@ -62,6 +69,8 @@ export function parse(hash: string): Route {
     ask: ordinal(params.get("q")),
     note: params.get("n") || undefined,
     cite: ordinal(params.get("cite")),
+    row: params.get("v") === "compare" ? params.get("r") || undefined : undefined,
+    event: params.get("v") === "timeline" ? params.get("e") || undefined : undefined,
   };
 }
 
@@ -75,10 +84,16 @@ export function href(route: Route): string {
     if (route.ask) params.set("q", String(route.ask));
     if (route.note) params.set("n", route.note);
     if (route.cite) params.set("cite", String(route.cite));
+    if (route.pane === "compare" && route.row) params.set("r", route.row);
+    if (route.pane === "timeline" && route.event) params.set("e", route.event);
   } else {
     path = route.view;
     if ((route.view === "compare" || route.view === "map") && route.row) params.set("r", route.row);
-    if (route.view === "map" && route.claim) params.set("c", route.claim);
+    if (route.view === "map" && route.claim) {
+      params.set("c", route.claim);
+      if (route.panel) params.set("v", route.panel);
+      if (route.panel === "evidence" && route.note) params.set("n", route.note);
+    }
     if (route.view === "sources" && route.source) {
       params.set("s", route.source);
       if (route.from) params.set("from", route.from);

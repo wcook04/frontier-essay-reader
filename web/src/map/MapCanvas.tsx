@@ -36,7 +36,7 @@ interface Props {
   selected: string | null;
   pinned: string | null;
   focus: MapFocus | null;
-  /** Show the facing-pages sign on claims the other essay also addresses. */
+  /** Show the facing-pages sign on claims with an editorial comparison. */
   peers: boolean;
   camera: RefObject<CameraApi | null>;
   /** The link under the pointer, by its key, here or in the panel's list; and the way to say which. */
@@ -90,9 +90,9 @@ function Card({ claim, peer, comparison, other, selected, lit, dimmed, hot, styl
     >
       <span className="claim__title">{claim.title}</span>
       {peer && (
-        <span className="map-card__peer" title={`${other}’s essay also takes this up`}>
+        <span className="map-card__peer" title={MAP_COMPARE.peer(other)}>
           <PeerGlyph size={11} />
-          <span className="sr-only">{`${other}’s essay also takes this up.`}</span>
+          <span className="sr-only">{MAP_COMPARE.peer(other)}</span>
         </span>
       )}
     </button>

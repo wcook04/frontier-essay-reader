@@ -13,14 +13,15 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Cite, ClaimNode, Edition, EditionId, Mention, Note, SourceCard, SourceRow, Statement } from "../api";
-import { useCitationSource, useCorpus, useGraph, useSources, useStatement } from "../corpus";
+import { useCitationSource, useComparisons, useCorpus, useGraph, useSources, useStatement } from "../corpus";
 import { Glossed, useGloss } from "../glossary/gloss";
 import { LocalGraph } from "../graph/LocalGraph";
-import { href, type PaneView } from "../router";
+import { href, navigate, type PaneView } from "../router";
+import { OutsideEvidence } from "../compare/OutsideEvidence";
 import { StanceMark } from "../compare/StanceMark";
 import { SentenceTimeline } from "../timeline/SentenceTimeline";
 import { byPlace, placeLabels } from "../sources/where";
-import { EVIDENCE, BEARS, COMPARISON, COPY, MAP_COMPARE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, dayWords, host } from "../words";
+import { EVIDENCE, BEARS, COMPARISON, COPY, MAP_COMPARE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, NOTE_STATUS, host } from "../words";
 import { OutGlyph } from "./glyphs";
 import { Words } from "./Words";
 
@@ -40,6 +41,8 @@ interface Props {
   ask: number | null;
   note?: string;
   cite?: number;
+  comparison?: string;
+  event?: string;
   onAuto(): void;
   onManual(): void;
   onView(view: PaneView): void;
@@ -108,7 +111,7 @@ function CitationLink({ occurrence }: { occurrence: string }) {
 }
 
 /** One sourced note. Closed, it shows its heading, how it bears on the sentence and whose document it cites. */
-export function NoteRow({ note, open, onOpen }: { note: Note; open: boolean; onOpen(): void }) {
+export function NoteRow({ note, open, onOpen, passage }: { note: Note; passage?: { label: string; href: string }; open: boolean; onOpen(): void }) {
   const where = note.source_title ?? host(note.url);
   return (
     <article className="snote" data-open={open ? "" : undefined} data-bears={note.bears}>
@@ -119,6 +122,8 @@ export function NoteRow({ note, open, onOpen }: { note: Note; open: boolean; onO
           <span className="bears" data-bears={note.bears} title={BEARS[note.bears].says}>
             {BEARS[note.bears].label}
           </span>
+          {((note.status === "caveat" && note.bears === "supports") || note.status === "open" || (note.status === "background" && note.bears !== "background")) &&
+            <span title={NOTE_STATUS[note.status].says}>{NOTE_STATUS[note.status].label}</span>}
           <span className="snote__whose">{[note.publisher || host(note.url), PARTY[note.party].toLowerCase(), note.date.slice(0, 4)].filter(Boolean).join("\u00a0· ")}</span>
         </span>
       </button>
@@ -134,6 +139,7 @@ export function NoteRow({ note, open, onOpen }: { note: Note; open: boolean; onO
             </a>
             <span>{note.locator}</span>
             {note.date && <span>{dateWords(note.date)}</span>}
+            {passage && <a href={passage.href}>{passage.label}</a>}
             <CitationLink occurrence={note.id} />
           </p>
         </div>
@@ -533,14 +539,24 @@ function Sources({ edition, statement, focus, cite, note }: { edition: Edition; 
   );
 }
 
-function Compare({ edition, sentence, statement, onSentence }: { edition: Edition; sentence: string; statement: Statement; onSentence(id: string, view?: PaneView): void }) {
+function Compare({ edition, sentence, statement, onSentence, point }: { point?: string; edition: Edition; sentence: string; statement: Statement; onSentence(id: string, view?: PaneView): void }) {
   const corpus = useCorpus();
   const here = edition.info.id;
   const there = corpus.other(here);
   const other = corpus.editions[there];
+  // Fetch the fuller source locators only when the comparison tab is open.
+  const full = useComparisons();
+  const comparisons = statement.comparisons.map((row) => full?.find((each) => each.id === row.id) ?? row);
+  const first = comparisons.findIndex((row) => row.id === point);
+  if (first > 0) comparisons.unshift(...comparisons.splice(first, 1));
+  const view = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const body = view.current?.closest<HTMLElement>(".pane__body");
+    if (body) body.scrollTop = 0;
+  }, [sentence, point]);
   return (
-    <div className="view compare">
-      {statement.comparisons.map((row) => {
+    <div className="view compare" ref={view}>
+      {comparisons.map((row) => {
         const mine = row.sides[here].filter((id) => id !== sentence);
         return (
           <article key={row.id} className="compare__row" data-stance={row.stance}>
@@ -563,23 +579,11 @@ function Compare({ edition, sentence, statement, onSentence }: { edition: Editio
               ))}
             </dl>
             <p className="compare__crux">{row.crux}</p>
-            {row.elsewhere.length > 0 && (
-              <ul className="elsewhere">
-                {row.elsewhere.map((each) => (
-                  <li key={each.event_id + each.url}>
-                    <span className="elsewhere__lead">Outside the essay</span> {each.text}{" "}
-                    <a className="out" href={each.url} target="_blank" rel="noopener" title={`${each.title}, ${dayWords(each.start)}`}>
-                      {host(each.url)}
-                      <OutGlyph />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <OutsideEvidence point={row} />
             <p className="view__label">In {corpus.short(there)}’s words</p>
             <div className="compare__quotes">
               {row.sides[there].map((id) => (
-                <a key={id} className="quote" data-tone={other.marks.get(id)?.topic_ids[0]} href={href({ view: "read", edition: there, sentence: id, pane: "compare" })} title={`Open this sentence in ${corpus.short(there)}’s essay`}>
+                <a key={id} className="quote" data-tone={other.marks.get(id)?.topic_ids[0]} href={href({ view: "read", edition: there, sentence: id, pane: "compare", row: row.id })} title={`Open this sentence in ${corpus.short(there)}’s essay`}>
                   <Words edition={other} sentence={id} />
                 </a>
               ))}
@@ -661,8 +665,16 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim, onPlac
     <section className="dock" aria-label="Graph of the claims around this sentence" data-hidden={hidden ? "" : undefined}>
       <div className="dock__bar">
         <strong className="dock__name">Graph</strong>
+        {!hidden && roots.length > 1 && subject && roots.includes(subject) && (
+          <select className="dock__claims" aria-label={MAP_COMPARE.roots} value={subject} title={center.title}
+            onChange={(event) => onClaim(event.target.value === roots[0] ? null : event.target.value)}>
+            {roots.map((id) => (
+              <option key={id} value={id}>{statement.argument.nodes.find((node) => node.id === id)?.title}</option>
+            ))}
+          </select>
+        )}
         <span className="dock__lead">
-          {claim && (
+          {claim && !roots.includes(claim) && (
             <button type="button" className="control dock__back" onClick={() => onClaim(null)} title="Back to the sentence you were reading and its claim (Esc)" aria-keyshortcuts="Escape">
               <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
                 <path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -753,9 +765,9 @@ export function Pane(props: Props) {
   let body: ReactNode;
   if (!sentence || !marks) body = <p className="view view--empty">Scroll the essay or select a sentence. Its notes appear here.</p>;
   else if (!held) body = <div className="view" aria-busy="true" />;
-  else if (shown === "timeline") body = <SentenceTimeline edition={edition} statement={held} />;
+  else if (shown === "timeline") body = <SentenceTimeline selected={props.event} edition={edition} statement={held} />;
   else if (shown === "sources") body = <Sources edition={edition} statement={held} focus={focus} cite={props.cite ? props.cite - 1 : cite} note={props.note} />;
-  else if (shown === "compare") body = <Compare edition={edition} sentence={held.id} statement={held} onSentence={props.onSentence} />;
+  else if (shown === "compare") body = <Compare point={props.comparison} edition={edition} sentence={held.id} statement={held} onSentence={props.onSentence} />;
   else body = <Context edition={edition} statement={held} focus={focus} ask={props.ask} onSentence={(id) => props.onSentence(id)} onOther={() => props.onView("compare")} onCite={(index) => { setCite(index); props.onView("sources"); }} />;
 
   return (
@@ -776,6 +788,17 @@ export function Pane(props: Props) {
             Manual
           </button>
         </div>
+        {ready && ready.argument.roots.length > 0 && (
+          <label className="control map-jump pane__map">
+            {MAP_COMPARE.short}
+            <select value="" aria-label={MAP_COMPARE.choose} onChange={(event) => navigate({ view: "map", claim: event.target.value })}>
+              <option value="" disabled>{MAP_COMPARE.choose}</option>
+              {ready.argument.roots.map((id) => (
+                <option key={id} value={id}>{ready.argument.nodes.find((node) => node.id === id)?.title}</option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
       <div className="tabs" role="tablist" aria-label="What to show for this sentence">
         {tabs.map((tab, index) => (
@@ -784,7 +807,8 @@ export function Pane(props: Props) {
           </button>
         ))}
       </div>
-      <div className="pane__body" role="tabpanel">
+      {/* A new passage starts at the top. A linked answer, source or event then positions itself. */}
+      <div key={held?.id + ":" + shown} className="pane__body" role="tabpanel">
         {body}
       </div>
       {held && sentence && marks && <GraphDock edition={edition} statement={held} claim={claim} tab={shown} onSentence={(id) => props.onSentence(id)} onClaim={props.onClaim} onPlaces={props.onPlaces} />}

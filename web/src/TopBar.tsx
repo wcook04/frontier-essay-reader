@@ -160,7 +160,7 @@ export function TopBar({ route, onSearch, onAbout }: { route: Route; onSearch():
               data-essay={id}
               data-peer={peer ? "" : undefined}
               title={peer ? `Read the matching passage in ${corpus.short(id)}’s essay` : info.title}
-              href={href({ view: "read", edition: id, sentence: peer ?? undefined, pane: peer && route.view === "read" ? route.pane : "notes" })}
+              href={href({ view: "read", edition: id, sentence: peer ?? undefined, pane: peer && route.view === "read" ? route.pane : "notes", row: peer && route.view === "read" ? route.row : undefined })}
             >
               {corpus.short(id)}
             </a>

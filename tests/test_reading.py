@@ -469,10 +469,36 @@ class ReadingTests(unittest.TestCase):
             for note in node["evidence"]:
                 original = notes[note["id"]]
                 # Only the sentence pane distinguishes notes that it puts aside.
-                self.assertEqual(note, {field: value for field, value in original.items() if field != "aside"})
+                self.assertIn(note["sentence_id"], node["sentence_ids"])
+                self.assertIn(note["id"], {n["id"] for n in c.statement(note["sentence_id"])["notes"]})
+                self.assertEqual(note, {"sentence_id": note["sentence_id"],
+                                        **{field: value for field, value in original.items() if field != "aside"}})
         self.assertEqual({edge["from"] for edge in graph["edges"] if edge["to"] == "five-principles"},
                          {"risk-assessment-policy", "independent-audit-policy", "evaluator-policy",
                           "waiting-period-policy", "safety-gate-policy"})
+
+    def test_comparisons_and_timeline_agree_on_records_and_pages(self):
+        c = self.reader
+        doc = c.timeline()
+        events = {event["id"]: event for event in doc["events"]}
+        expected = {}
+        for row in c.comparison()["rows"]:
+            for record in row["elsewhere"]:
+                eid = record["event_id"]
+                event = events[eid]
+                index = record.get("source_index", 0)
+                self.assertEqual(record["source_id"], doc["source_ids"][eid][index])
+                self.assertEqual(record["url"], event["sources"][index]["url"])
+                self.assertEqual(record["locator"], event["sources"][index]["locator"])
+                for field in ("planned", "start", "public"):
+                    self.assertEqual(record[field], event[field])
+                expected.setdefault(eid, {})[row["id"]] = row["title"]
+        self.assertEqual(set(expected), set(doc["compared_in"]))
+        for eid, points in doc["compared_in"].items():
+            self.assertEqual(len(points), len(expected[eid]))
+            self.assertEqual({row["id"]: row["title"] for row in points}, expected[eid])
+        self.assertGreater(len(expected["openai-astra-assessment-2026-12-11"]), 1)
+        self.assertIn("company-pauses", expected["e-2026-09-20-b"])
 
     def test_cross_essay_links_open_points_quoting_both_claims(self):
         graph = self.reader.full_graph()
@@ -559,7 +585,9 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(sum(row["url"] == url for row in c.source_catalog()["sources"]), 1)
         target = url + "#page=98"
         reading = c.statement("oa-measurement.s02")["reading"]
-        cite, = [item for item in reading["cites"] if item["source"]["id"] == key]
+        cite, external = [item for item in reading["cites"] if item["source"]["id"] == key]
+        self.assertEqual((external["pdf_page"], external["source"]["url"]), (50, url + "#page=50"))
+        self.assertIn("p. 49", external["locator"])
         self.assertEqual((cite["pdf_page"], cite["source"]["url"]), (98, target))
         self.assertIn("p. 97", cite["locator"])
         self.assertIn(target, [row.get("url") for row in source["notes"]])

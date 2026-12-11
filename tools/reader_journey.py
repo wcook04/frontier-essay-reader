@@ -144,7 +144,32 @@ def check_linked_views(browser):
         page.locator(".search__hit", has_text="Article 51").first.click()
         page.locator('.srow--cited[data-open] a[href*="q=4"]').click()
         page.locator(".ask[data-open]", has_text="Can legislation allow technical thresholds to change?").wait_for()
-        print("linked views", "map, comparison, search, source occurrences, event and answer")
+
+        # This sentence belongs to several comparisons. Follow one specific point
+        # through a dated source and across both essays, including a page reload.
+        page.goto(URL + "/#/map?r=waiting-versus-capability")
+        page.locator(".map-records summary").click()
+        assert page.locator('.map-records a[href$="#page=29"]').count() == 1
+        page.locator('.map-records a[href*="timeline?e=anthropic-institute"]').click()
+        page.locator('.ev[data-open] .ev__more a[href*="recursive-speed-limit.s08"]').first.click()
+        page.locator('.stl .ev[data-open] .ev__comparisons a[href*="waiting-versus"]').click()
+        page.locator('.pt[data-open] a[href*="oa-safeguards.s01?v=compare"]').first.click()
+        title = page.locator(".compare__title").first
+        assert title.inner_text().startswith("Should new models wait")
+        page.reload()
+        assert title.inner_text().startswith("Should new models wait")
+        page.keyboard.press("e")
+        page.wait_for_url("**/read/amodei/**")
+        assert title.inner_text().startswith("Should new models wait")
+
+        page.goto(URL + "/#/map?c=speed-pressure&v=evidence&n=case-for-pacing.s01%23slope")
+        page.locator('.map-panel .snote[data-open] a[href*="read/amodei/"]').click()
+        page.locator('.pane .snote[data-open] a[href$="#page=39"]').wait_for()
+        page.goto(URL + "/#/read/amodei/safety-thresholds.s02")
+        page.locator(".pane__map select").select_option("safety-gate-policy")
+        page.wait_for_selector('.map-card[data-selected][data-claim="safety-gate-policy"]')
+        page.wait_for_selector('.map-word[data-compare="safe-or-capped"]')
+        print("linked views", "map, comparison, search, source occurrences, event, answer and linked notes")
     finally:
         page.close()
 

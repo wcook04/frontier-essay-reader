@@ -2,7 +2,7 @@
 // first under year headings, with the essay's own publication marked in its place so the reader
 // sees what came before it and what is planned for after.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { DatedEvent, Edition, Statement } from "../api";
 import { useTimeline } from "../corpus";
 import { href } from "../router";
@@ -12,13 +12,26 @@ import "./timeline.css";
 
 type Item = { essay: true; day: string } | { essay?: false; event: DatedEvent };
 
-export function SentenceTimeline({ edition, statement }: { edition: Edition; statement: Statement }) {
+export function SentenceTimeline({ edition, statement, selected }: { selected?: string; edition: Edition; statement: Statement }) {
   const doc = useTimeline();
   // With three events or fewer there is room to show each in full, so they start open.
   const [open, setOpen] = useState<Set<string>>(new Set());
+  const target = selected && statement.events.direct.includes(selected) ? selected : undefined;
+  const view = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    setOpen(new Set(statement.events.direct.length <= 3 ? statement.events.direct : []));
-  }, [statement.id]); // eslint-disable-line react-hooks/exhaustive-deps
+    setOpen(new Set(target ? [target] : statement.events.direct.length <= 3 ? statement.events.direct : []));
+  }, [target, statement]);
+  const pending = useRef<string | undefined>(undefined);
+  useEffect(() => { pending.current = target; }, [target, statement]);
+  useEffect(() => {
+    if (!target || pending.current !== target || !open.has(target)) return;
+    const event = view.current?.querySelector<HTMLElement>("#" + CSS.escape("timeline-" + target) + "[data-open]");
+    const body = event?.closest<HTMLElement>(".pane__body");
+    if (event && body) {
+      body.scrollTop += event.getBoundingClientRect().top - body.getBoundingClientRect().top;
+      pending.current = undefined;
+    }
+  }, [target, doc, open]);
   const toggle = (id: string) =>
     setOpen((was) => {
       const next = new Set(was);
@@ -47,7 +60,7 @@ export function SentenceTimeline({ edition, statement }: { edition: Edition; sta
   if (!doc) return <div className="view" aria-busy="true" />;
   const loose = statement.events.context.length;
   return (
-    <div className="view stl">
+    <div className="view stl" ref={view}>
       {years.map(([year, items]) => (
         <section key={year} className="stl__year" aria-label={year}>
           <h3 className="stl__y num">{year}</h3>
@@ -55,11 +68,11 @@ export function SentenceTimeline({ edition, statement }: { edition: Edition; sta
             {items.map((item) =>
               item.essay ? (
                 <p key="essay" className="stl__essay">
-                  <span className="stl__when num">{dayShort(item.day.slice(0, 7), false)}</span>
+                  <span className="stl__when num">{dayShort(item.day, false)}</span>
                   <span>This essay is published</span>
                 </p>
               ) : (
-                <EventRow key={item.event.id} event={item.event} underYear open={open.has(item.event.id)} onOpen={() => toggle(item.event.id)}>
+                <EventRow id={"timeline-" + item.event.id} key={item.event.id} event={item.event} underYear open={open.has(item.event.id)} onOpen={() => toggle(item.event.id)}>
                   <p className="ev__more">
                     <a href={href({ view: "timeline", event: item.event.id })}>See it among all the events</a>
                   </p>

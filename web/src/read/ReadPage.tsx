@@ -43,6 +43,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
   const held = useRef<{ sentence: string; settled: number } | null>(null);
   const pointer = useRef({ x: -1, y: -1, free: true });
   const subject = pin ?? point ?? follow;
+  const comparison = route.row && pin && edition.marks.get(pin)?.comparison_ids.includes(route.row) ? route.row : undefined;
   const state: PaneState = pin ? "selected" : point ? "preview" : "following";
 
   const span = useCallback((sentence: string) => column.current?.querySelector<HTMLElement>(`.s[data-s="${CSS.escape(sentence)}"]`) ?? null, []);
@@ -70,7 +71,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     if (el) window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - readingLine() + 8) });
     else window.scrollTo({ top: 0 });
     setPoint(null);
-    if (pin && !route.claim && !route.note && !route.cite && !route.ask) {
+    if (pin && !route.claim && !route.note && !route.cite && !route.ask && !comparison && !route.event) {
       // For half a second the page is still settling (its typeface arrives, a scroll begun on the
       // page before may still be running): the sentence is put back on the line if it is moved.
       held.current = { sentence: pin, settled: performance.now() + 500 };
@@ -193,13 +194,13 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     if (!subject) return;
     place.last[route.edition] = subject;
     const row = edition.marks.get(subject);
-    const comparison = row?.comparison_ids[0];
-    if (!comparison) return setPeer(null);
+    const point = comparison ?? row?.comparison_ids[0];
+    if (!point) return setPeer(null);
     // The comparison rows are in each statement; the first peer is enough for the switch, and the
     // sections already name the comparison, so read it from the other essay's marks.
-    const peer = corpus.editions[other].order.find((id) => corpus.editions[other].marks.get(id)!.comparison_ids.includes(comparison));
+    const peer = corpus.editions[other].order.find((id) => corpus.editions[other].marks.get(id)!.comparison_ids.includes(point));
     setPeer(peer ?? null);
-  }, [subject, route.edition, edition, corpus, other]);
+  }, [subject, route.edition, edition, corpus, other, comparison]);
   useEffect(() => () => setPeer(null), []);
 
   // The notes of the sentences either side are fetched ahead, so a step shows at once.
@@ -312,13 +313,13 @@ export function ReadPage({ route }: { route: ReadRoute }) {
       } else if (event.key >= "1" && event.key <= "4") {
         setView(PANES[Number(event.key) - 1]);
       } else if (event.key === "e") {
-        navigate({ view: "read", edition: other, sentence: place.peer ?? undefined, pane: place.peer ? route.pane : "notes" });
+        navigate({ view: "read", edition: other, sentence: place.peer ?? undefined, pane: place.peer ? route.pane : "notes", row: comparison });
       } else return;
       event.preventDefault();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [step, release, setView, setClaim, pin, follow, edition, other, route.pane, route.claim, spot]);
+  }, [step, release, setView, setClaim, pin, follow, edition, other, route.pane, route.claim, spot, comparison]);
 
   return (
     <div className="read" data-contents={contents ? "open" : undefined}>
@@ -343,6 +344,8 @@ export function ReadPage({ route }: { route: ReadRoute }) {
         ask={route.ask ?? null}
         note={route.note}
         cite={route.cite}
+        comparison={comparison}
+        event={route.event}
         onAuto={release}
         onManual={() => subject && select(subject)}
         onView={setView}

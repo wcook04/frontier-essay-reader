@@ -19,7 +19,7 @@ python3 -m http.server 8770 --bind 127.0.0.1 --directory build/site
 
 Open [the local site](http://127.0.0.1:8770/). The essay is in the middle, its contents and topics are on the left, and the panel on the right explains the sentence you are reading: a paragraph, the questions you might ask with their answers, the facts from research, a timeline of the dated events behind it, the sources, what the other essay says on the same point, and a graph of the claims the sentence connects to. While changing the interface, run `npm run dev` in [`web/`](web/package.json) after `frontier-reader build web/public/data`.
 
-Press `/` to search the essays, explanations, questions, answers and the titles of research notes, events and sources. On the [Astra system card](https://wcook04.github.io/frontier-essay-reader/#/sources?s=openai-gpt-6-3-astra-system-card), try filtering the passages by “parentheses”. Follow the explanation to see what the monitor missed, or open the linked PDF page. **Where this source is used** takes you back to the same passage in Sources. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
+Press `/` to search both essays and their annotations, map claims, comparisons, timeline entries and the titles of notes and sources. On the [Astra system card](https://wcook04.github.io/frontier-essay-reader/#/sources?s=openai-gpt-6-3-astra-system-card), try filtering the passages by “parentheses”. Follow the explanation to see what the monitor missed, or open the linked PDF page. **Where this source is used** takes you back to the same passage in Sources. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
 
 ## Run locally
 
@@ -54,6 +54,8 @@ npm --prefix web test
 
 On the [reasoning map](https://wcook04.github.io/frontier-essay-reader/#/map), select a claim and open **Links**. Paragraph and sentence numbers lead back to the author’s words. **Evidence** shows the research notes chosen for that claim, including later reports. A blue line joins claims across essays. Follow its label into Compare, or choose **Show on the reasoning map** in an open comparison.
 
+Try [the note on how Anthropic scored progress](https://wcook04.github.io/frontier-essay-reader/#/map?c=speed-pressure&v=evidence&n=case-for-pacing.s01%23slope). Open the report at page 39, or follow the note back to the sentence it qualifies. From [OpenAI’s passage on safeguards](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s01?v=compare&r=waiting-versus-capability), press `e` to read Amodei’s answer to the same question.
+
 For example, [the pauses](https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses) separate a launch, staff access, the start of training and research use after training. [Monitoring](https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control) connects what an observer can see with the decision to let work proceed.
 
 ## Repository map
@@ -67,6 +69,7 @@ For example, [the pauses](https://wcook04.github.io/frontier-essay-reader/#/map?
 | [Editorial updates](src/frontier_reader/data/editorial.json) | The December sentence review, recording timestamps, PDF pages, later events, claim evidence and links between the essays |
 | [Notes](src/frontier_reader/data/notes.json), [events](src/frontier_reader/data/events.json) and [research](src/frontier_reader/data/research.json) | Sourced notes, dated events, reference rows (names, numbers, precedents, terms) and the table of sources |
 | [Corpus queries](src/frontier_reader/corpus.py) and [bundle publisher](src/frontier_reader/bundle.py) | Validation, sentence queries, and the static JSON contract |
+| [Comparison evidence](web/src/compare/OutsideEvidence.tsx) | Dated sources shared by the comparison page, the reasoning map and the notes beside each essay |
 | [Tests](tests/test_reader.py) and [reading tests](tests/test_reading.py) | Source identity, links, comparisons, the bundle, sentence marks, sourced notes, commentary and dated events |
 | [Search and source grouping tests](web/src/SearchPalette.test.ts) and [browser checks](tools/reader_journey.py) | Ranking, evidence links, publisher groups and navigation on narrow and wide screens |
 | [Interface](web/src/main.tsx) and [site builder](tools/site.py) | The page, its labels in [`words.ts`](web/src/words.ts), and the static site build |

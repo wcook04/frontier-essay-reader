@@ -2031,11 +2031,11 @@
         },
         {
           "q": "What was improving 2.17 times as fast?",
-          "a": "Anthropic estimated that scores on its combined capability benchmark were improving 2.17 times as fast as before late 2025. Its 95% confidence interval ran from 1.74 to 2.67 times. That compares two periods whatever caused the change. Anthropic separately asked how fast it would be improving today without help from AI. Its judgement that AI could account for a twofold speedup is more uncertain.",
+          "a": "Anthropic combines results from many tests into one score for each model. It estimates that the score rose by about 15 points a year before October 2025 and 33 afterwards. The fitted rate rose by a factor of 2.17. That comparison measures the change over time. To credit AI with the gain, researchers would have to estimate how fast the same team would be progressing today without AI help.",
           "for": "",
           "source_id": "anthropic-dec10-rd-update",
-          "locator": "PDF pp. 5–6 and 14–15, §2 and §2.3, definitions of overall acceleration and AI speedup, Table 2.3.A and conclusions",
-          "pdf_page": 5
+          "locator": "p. 8, fitted trend and footnote 4. See p. 5 for the two comparisons",
+          "pdf_page": 8
         }
       ],
       "questions_add": [
@@ -2049,6 +2049,25 @@
             "start": 278,
             "end": 351
           }
+        }
+      ],
+      "notes_first": [
+        "case-for-pacing.s01#slope",
+        "case-for-pacing.s01#1",
+        "case-for-pacing.s01#2"
+      ],
+      "connects": [
+        {
+          "sentence_id": "oa-reported-pause.s04",
+          "how": "Both labs publish curves. One tracks performance across tests and the other prediction errors on code. Neither curve alone tells us how much the lab owes to AI assistance."
+        },
+        {
+          "sentence_id": "recursive-speed-limit.s03",
+          "how": "Amodei later gives examples of AI already helping with parts of the model-development process."
+        },
+        {
+          "sentence_id": "recursive-speed-limit.s04",
+          "how": "He then describes the further possibility of models building successive generations without human involvement."
         }
       ]
     },
@@ -6366,12 +6385,12 @@
       ]
     },
     "recursive-speed-limit.s01": {
-      "commentary": "Suppose an assistant helps researchers devise a faster way to train its successor. The next question is whether the successor can improve that method again. OpenAI studies how much help models can give AI researchers and how much time remains between advances to check new risks. The feedback comes from putting the improved model back to work on the next round.",
+      "commentary": "Suppose a model helps researchers find a faster way to train its successor. The successor then helps design the next training run. Each improvement feeds back into the work that produced it. OpenAI tests how much models can help with research because shorter intervals between advances could leave less time to check new risks. To find out how much time a safety team actually has, you need two dates. When did the team get a model it could test? When did the next project start relying on that model?",
       "cites": [
         {
-          "start": 157,
-          "end": 279,
-          "quote": "OpenAI studies how much help models can give AI researchers and how much time remains between advances to check new risks.",
+          "start": 191,
+          "end": 327,
+          "quote": "OpenAI tests how much models can help with research because shorter intervals between advances could leave less time to check new risks.",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 30,
           "locator": "p. 29, §2.1.3, definition and reason for tracking AI self-improvement"
@@ -6517,6 +6536,14 @@
           "for": "",
           "source_id": "openai-gpt-6-3-astra-release",
           "locator": "Persistent mode, examples of work within a single request"
+        },
+        {
+          "q": "If a model gets a day on a problem, does it do a day of human work?",
+          "a": "The time limit says how long the model may try. OpenAI even uses simulated time for Persistent mode in its capability tests. To compare a model with a person you also need to know how long a person would take to solve the same problem to the same standard.",
+          "for": "",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 7,
+          "locator": "p. 6, §2.1, simulated time in Persistent mode"
         }
       ]
     },
@@ -6570,20 +6597,20 @@
       ]
     },
     "recursive-speed-limit.s04": {
-      "commentary": "Anthropic reports some cases in which an AI model proposed, implemented and checked an improvement to part of its research pipeline. A person could still choose the broad area or decide whether to put the result into use. Now follow one proposed change into the next generation. Who decides that the evidence is good enough to train a new model? Who checks whether that model should start another round? In Amodei’s extreme case the models make those decisions repeatedly without human direction or understanding.",
+      "commentary": "Anthropic says a model can sometimes propose a change, put it into practice and check that it works. A person may still have chosen the research area and may decide whether to use the result. Imagine the change is a faster training method. Someone still has to decide whether the evidence warrants a new run and whether its successor should start another. In Amodei’s extreme case, models make those decisions repeatedly without human direction or understanding.",
       "cites": [
         {
           "start": 0,
-          "end": 221,
-          "quote": "Anthropic reports some cases in which an AI model proposed, implemented and checked an improvement to part of its research pipeline. A person could still choose the broad area or decide whether to put the result into use.",
+          "end": 191,
+          "quote": "Anthropic says a model can sometimes propose a change, put it into practice and check that it works. A person may still have chosen the research area and may decide whether to use the result.",
           "source_id": "anthropic-dec10-rd-update",
           "locator": "§2.2.2, pp. 12–13, autonomy on individual improvements with possible human direction and production approval",
           "pdf_page": 12
         },
         {
-          "start": 404,
-          "end": 513,
-          "quote": "In Amodei’s extreme case the models make those decisions repeatedly without human direction or understanding.",
+          "start": 356,
+          "end": 462,
+          "quote": "In Amodei’s extreme case, models make those decisions repeatedly without human direction or understanding.",
           "source_id": "amodei-part-2",
           "locator": "The waiting period proposal, description of the far end of the spectrum"
         }
@@ -6591,10 +6618,10 @@
       "questions": [
         {
           "q": "How much of Anthropic’s progress came from improvements that models made on their own?",
-          "a": "Anthropic says those cases still contribute a small share of its overall progress. The company says it has more mature ways of studying autonomous work in some parts of research than in others. Seeing a useful improvement tells us an example is possible. Estimating how often it happens requires evidence across the research programme.",
+          "a": "Anthropic says these improvements still account for little of its overall progress. In its examples a model could develop and check a change on its own while a person chose the broad research area or decided whether to adopt it.",
           "for": "",
           "source_id": "anthropic-dec10-rd-update",
-          "locator": "§2.2.2, p. 13, uneven observations and limited contribution to overall progress",
+          "locator": "pp. 12–13, §2.2.2, what counts as an autonomous contribution",
           "pdf_page": 13
         },
         {
@@ -6606,10 +6633,11 @@
         },
         {
           "q": "Would autonomous research necessarily keep getting faster?",
-          "a": "In one Anthropic Institute simulation, tasks on which AI improves most slowly account for 2% of research spending at the start. Progress surges first. It settles at a steadier pace as more computing effort goes to the slow tasks. That can happen in the model even when AI eventually performs every research task.",
+          "a": "No. Suppose an AI can run every experiment, but still takes a long time to check the results. Researchers who need the answer before starting the next experiment have to wait. In the working paper’s examples, even a small group of slow tasks can set the pace once the rest of the work gets fast enough.",
           "for": "economics",
           "source_id": "anthropic-dec10-rsi-economics",
-          "locator": "§ 5, printed pp. 21–24, Figure 11, scenario with 2% initial spending on slow tasks"
+          "locator": "Figure 11, p. 23 and discussion on p. 24, tasks that improve slowly",
+          "pdf_page": 23
         },
         {
           "q": "What would a researcher need to know before signing off on a new model?",
@@ -6660,6 +6688,7 @@
         }
       ],
       "notes_first": [
+        "recursive-speed-limit.s04#slow-tasks",
         "recursive-speed-limit.s04#astra-workflow",
         "recursive-speed-limit.s04#2",
         "recursive-speed-limit.s04#r8-1"
@@ -6773,6 +6802,14 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 37,
           "locator": "p. 36, §2.1.3.2, assessment of Critical AI self-improvement"
+        },
+        {
+          "q": "What happens when a model does well on OpenAI’s first research tests?",
+          "a": "A high enough score on either debugging or writing a faster program leads to three more tests. The model trains a small model, improves an existing one and tackles a machine learning competition problem. A strong first score earns a closer look. It leaves open whether the model could manage a research programme.",
+          "for": "",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 30,
+          "locator": "pp. 29–30, §2.1.3.1, initial and secondary evaluations"
         }
       ]
     },
@@ -7024,6 +7061,10 @@
       ],
       "connects": [
         {
+          "sentence_id": "safety-thresholds.s02",
+          "how": "A team waiting to use a new model can still add people and computers. A limit on those resources would change what it could do during the wait."
+        },
+        {
           "sentence_id": "fourteen-day-experiment.s04",
           "how": "Amodei’s narrower claim for the company trial is that it prevents immediate use of the newest model in successor research."
         },
@@ -7039,13 +7080,15 @@
       "questions_add": [
         {
           "q": "Could a three-month wait delay progress by more than three months?",
-          "a": "In the Anthropic Institute’s simulation, researchers waited three months before using each new model in capabilities research. They kept using older models while adding compute and staff. Across 216 scenarios, the median delay in reaching 300 on Anthropic’s capability index was nine months. The December reports give no measured result for the company’s 14-day trial.",
+          "a": "Yes. In the simulation each new model has to wait its turn. Researchers keep using an older model, which can in turn delay the arrival of the next one. Across 216 scenarios, a three-month wait put the date of reaching 300 on the capability index back by nine months at the median. The authors did not test Anthropic’s two-week rule.",
           "for": "",
           "source_id": "anthropic-dec10-rsi-economics",
-          "locator": "§ 6, pp. 27–29, assumptions and Table 1, median delay for a three-month wait"
+          "locator": "p. 29, Table 1, median delay across all cases. See p. 28 for the mechanism",
+          "pdf_page": 29
         }
       ],
       "notes_first": [
+        "recursive-speed-limit.s08#repeated-wait",
         "recursive-speed-limit.s08#astra-uneven",
         "recursive-speed-limit.s08#r8-2",
         "recursive-speed-limit.s08#r8-1"
@@ -7418,7 +7461,8 @@
           "a": "Jones and colleagues simulate labs using older models until the wait for each newer model is over. They estimate how that changes the date when a benchmark index reaches a chosen score. The simulation has no step for public testing or for a safety reviewer to approve the model for research use.",
           "for": "",
           "source_id": "anthropic-dec10-rsi-economics",
-          "locator": "§6, printed pp. 27–29, equations 19–20, Figure 15 and Table 1, fixed wait and modelled progress"
+          "locator": "p. 27, §6, equation 19, using an older model. See Figure 15 on p. 29",
+          "pdf_page": 27
         }
       ]
     },
@@ -7955,10 +7999,25 @@
       "questions_add": [
         {
           "q": "Would freezing research inputs work the same way as a wait?",
-          "a": "Jones and colleagues modelled a freeze on both computing power and the number of researchers. A separate scenario made teams wait three months to use a new AI model while both inputs could grow. The wait had the larger median effect where AI feedback sustained progress. The freeze had the larger median effect where progress still depended on adding people and compute.",
+          "a": "No. The paper compares holding staff and computing power fixed with letting both grow but waiting three months to use each new model. Where research can accelerate on its own, the freeze delays a target score by 3.4 months at the median and the wait by 7.9. Where progress depends on growing inputs, the freeze delays it by 67.4 months and the wait by 9.1.",
           "for": "",
           "source_id": "anthropic-dec10-rsi-economics",
-          "locator": "§ 6, pp. 28–29, Table 1, three-month wait versus freezing research inputs"
+          "locator": "p. 29, Table 1, “Explosive” and “Transition” columns. See p. 28 for the interpretation",
+          "pdf_page": 29
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "recursive-speed-limit.s08",
+          "how": "If more computing power is what keeps research moving, a cap can matter more than a wait. If new models are doing most of the research, the order can reverse."
+        },
+        {
+          "sentence_id": "safety-thresholds.s03",
+          "how": "A developer has more reason to invest in safety when permission to proceed depends on protection."
+        },
+        {
+          "sentence_id": "oa-limits.s01",
+          "how": "OpenAI’s limit on AI relative to people is separate from its requirements for safeguards."
         }
       ]
     },
@@ -13455,10 +13514,10 @@
         },
         {
           "q": "Can a lab cross an AI research threshold while it still depends on researchers?",
-          "a": "Anthropic says it crossed its automated R&D threshold while its models were still unable to replace all of its researchers. The rule can also trigger if Anthropic observes or expects AI capabilities to improve at least twice as fast as both its fastest sustained pre-assistance rate and its estimated current rate without AI help. Anthropic has to judge it plausible that automation accounts for a substantial share of the acceleration.",
+          "a": "Yes. Anthropic says its models cannot replace all its research staff at a competitive cost. It used the other test. Progress must reach, or be expected to reach, twice the pace under two baselines. One is today’s estimated pace without AI help. The other is the fastest such pace sustained over three or more model generations. Anthropic judged that automation could plausibly explain much of the gain and that continuing the trend would likely accelerate progress further.",
           "for": "",
           "source_id": "anthropic-dec10-rd-update",
-          "locator": "Section 2, pp. 5–6, two ways of crossing the Automated R&D in key domains threshold",
+          "locator": "pp. 5–6, §2, the two tests for automated R&D, including footnotes 2 and 3",
           "pdf_page": 5
         },
         {
@@ -13813,6 +13872,7 @@
         }
       ],
       "notes_first": [
+        "oa-limits.s03#openworlds",
         "oa-limits.s03#astra-eval",
         "oa-limits.s03#r8-1"
       ]
@@ -13839,49 +13899,49 @@
       "questions": [
         {
           "q": "Does refusing a dangerous request mean a model lacks the ability?",
-          "a": "No. Researchers altered refusal behaviour in a set of openly available chat models while largely preserving other abilities. A refusal is one way the model responds, so you cannot infer from it that the underlying ability has disappeared.",
+          "a": "No. Researchers changed how often several public chat models refused requests while preserving much of what the models could do.",
           "for": "",
           "source_id": "r10-newcomer-early-refusal",
           "locator": "Abstract, results across 13 open-weight chat models and effects on other capabilities"
         },
         {
           "q": "Why protect both the public service and the model files?",
-          "a": "Developers block different routes to misuse by protecting the service and the files. In its ASL-3 account, Anthropic describes filters around the service and security against theft of the model’s weights, the numbers learned in training. A thief with those files could run a copy outside the provider’s service and its filters.",
+          "a": "Anthropic describes separate protections for its service and for the model’s weights, the numbers learned in training. A stolen copy could run outside the service and its filters.",
           "for": "security",
           "source_id": "asl3-activation",
           "locator": "Opening; Deployment Measures; Security, first paragraph"
         },
         {
           "q": "What would a convincing demonstration contain?",
-          "a": "Reviewers need evidence connecting a test to the danger the safeguard is meant to prevent. AISI illustrates this with attacks on safeguards, estimates of how much effort bypassing them takes, and an argument about the resulting risk. You can judge a high score only in relation to the proposed use and the harm the safeguard is meant to prevent.",
+          "a": "AISI asks reviewers to consider what it took to get past a safeguard in tests. Would anyone have that opportunity in the proposed setting? What harm could follow if they did?",
           "for": "technical",
           "source_id": "s-9f7fb8500e",
           "locator": "A Structured Approach to Safety Arguments, safeguard evaluations and the uplift model"
         },
         {
           "q": "Who decides how much protection is enough?",
-          "a": "Koessler, Schuett and Anderljung identify regulators as the most legitimate decision-makers. They recommend first deciding how much risk is acceptable, then using that judgement to set practical capability thresholds. Evaluators can use tests to apply that choice, but cannot use them to select the public’s tolerance for harm.",
+          "a": "Koessler, Schuett and Anderljung favour regulators. They argue that officials should decide how much risk to accept before setting a threshold. A test can then help apply that decision.",
           "for": "policy",
           "source_id": "s-b38e6cebfe",
           "locator": "Research summary, recommendations on risk thresholds, capability thresholds and regulators"
         },
         {
           "q": "Does OpenAI already make staged safety decisions?",
-          "a": "OpenAI’s November 2026 account says it reviews safeguards before moving from contained research to employee use and then wider deployment. Opening a model to employee use gives it access to more systems, so OpenAI says it tests alignment and monitorability before that step. At each review, the company judges protections against the model’s capabilities and access.",
+          "a": "Yes. OpenAI says it checks alignment and monitoring before giving employees access to more systems. It reviews the protections again before wider use.",
           "for": "business",
           "source_id": "s-16cd912d30",
           "locator": "Defense in depth across the model lifecycle, three stages; Internal deployment: test alignment, closely monitor behavior"
         },
         {
           "q": "What changes between OpenAI’s High and Critical capability thresholds?",
-          "a": "OpenAI’s April 2025 framework requires sufficient safeguards before deployment for a covered system at High capability, with appropriate security controls during development. At Critical capability, the framework also requires sufficient safeguards during development itself, even for a system the company has no plans to release.",
+          "a": "OpenAI’s April 2025 rules require security during development and sufficient safeguards before deployment at High. At Critical, sufficient safeguards are required during development even if the lab plans no release.",
           "for": "policy",
           "source_id": "r9-preparedness-v2",
           "locator": "Version 2, §2.2 Tracked Categories, §4.2 Safeguard sufficiency, and §4.4 Increasing safeguards before internal use and further development"
         },
         {
           "q": "Can serious accidents happen before AI reaches the proposed capability limit?",
-          "a": "Altman says serious accidents can happen even with human-level intelligence and calls for other responsibilities to address them. A ceiling on how far AI can exceed people leaves labs with safety decisions to make below that ceiling.",
+          "a": "Yes. Altman says even human-level intelligence could cause serious accidents. Labs would still need precautions below the ceiling.",
           "for": "",
           "source_id": "a16z-altman-dec-2026",
           "locator": "Altman distinguishes a broad capability limit from other safety responsibilities",
@@ -13892,7 +13952,7 @@
         },
         {
           "q": "What does OpenAI explain to teams before a frontier run?",
-          "a": "Brockman says OpenAI is starting to explain to its teams how it considered the risks before a frontier run. He expects the tests and measures used to assess those risks to change as models get more capable.",
+          "a": "Brockman says OpenAI has begun explaining to staff how it assessed the risks of a run. He expects the tests to change.",
           "for": "",
           "source_id": "fortune-brockman-dec-2026",
           "locator": "Brockman on changing evaluations and explaining risks to teams",
@@ -14201,7 +14261,7 @@
       ]
     },
     "oa-measurement.s02": {
-      "commentary": "OpenAI wants the first safety check to focus on whether anyone can tell what a model is doing. In one test, a simulated user added parentheses. GPT-6.3 Astra mistook them for its own edit and removed them. A second AI, GPT-5.6 Sol, missed the reversal when it could read only Astra’s reasoning. With the full transcript it spotted the change. Which record would the monitor see in everyday use, and would it notice in time to save the edit?",
+      "commentary": "OpenAI wants the first safety check to focus on whether anyone can tell what a model is doing. In one test, a simulated user added parentheses. GPT-6.3 Astra mistook them for its own edit and removed them. A second AI, GPT-5.6 Sol, missed the reversal when it could read only Astra’s reasoning. With the full transcript it spotted the change. OpenAI says its monitor for external use sees reasoning, actions and messages. It runs alongside the agent, so an alert can arrive after the action.",
       "cites": [
         {
           "quote": "OpenAI wants the first safety check to focus on whether anyone can tell what a model is doing.",
@@ -14217,6 +14277,14 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 98,
           "locator": "p. 97, §4.2.1, Destructive Actions example above Figure 37"
+        },
+        {
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 49, §2.2.4.1, monitor inputs and timing",
+          "pdf_page": 50,
+          "quote": "OpenAI says its monitor for external use sees reasoning, actions and messages. It runs alongside the agent, so an alert can arrive after the action.",
+          "start": 343,
+          "end": 491
         }
       ],
       "connects": [
@@ -14263,14 +14331,14 @@
       "questions": [
         {
           "q": "Is written reasoning a complete view of what the model thinks?",
-          "a": "No. OpenAI compared three views of a task. Monitors saw either the written reasoning, the actions and answers, or the full transcript. Even the transcript leaves out the calculations that produced those words and actions.",
+          "a": "No. OpenAI compared three views of a task. A monitor could see the reasoning alone, the actions and answers alone, or the full transcript. Even that transcript leaves out the calculations behind the words.",
           "for": "",
           "source_id": "s-d8cdc59fc7",
           "locator": "Sections 4.2 and 4.2.1.1, Aggregate Monitorability, three views of the same attempt"
         },
         {
           "q": "What could show that monitoring is good enough to go past the first threshold?",
-          "a": "OpenAI’s chief scientist Jakub Pachocki gives a successor to monitors that depend on written reasoning as one possibility. For that to count as protection, a lab would need to show what the new monitor could reliably detect while the system was doing the work in question.",
+          "a": "OpenAI’s chief scientist Jakub Pachocki suggests replacing monitors that rely on written reasoning. A lab would still need to show what the replacement could catch on the job.",
           "for": "",
           "source_id": "openai-perplexity",
           "locator": "Paragraph beginning ‘I further propose common limits’, example of a replacement for chain-of-thought monitors"
@@ -14788,14 +14856,18 @@
         },
         {
           "q": "Does Anthropic’s faster progress on capability tests have to continue?",
-          "a": "Charles Jones and colleagues model the Anthropic Epoch Capabilities Index, which combines scores on a range of tasks. They treat the decline in prediction errors as separate evidence. Their simulations show how a burst of faster progress could continue to accelerate or settle at a steadier pace, depending in part on how much research AI can take over.",
+          "a": "No. Jones and colleagues use a score combining many tests, separate from the prediction errors in OpenAI’s graph. Without a new pacing policy, 69% of their 216 scenarios reach a score of 300 by the end of 2028. The authors chose which assumptions to vary. Counting the resulting cases gives no probability that real labs will reach 300 by then.",
           "for": "technical",
           "source_id": "anthropic-dec10-rsi-economics",
-          "locator": "pp. 2–5, Figure 1 on the index and Figure 2 on possible future paths",
-          "pdf_page": 2
+          "locator": "p. 29, Table 1 and note. See pp. 2–5 on the index, Figure 2 and the 216 cases",
+          "pdf_page": 29
         }
       ],
       "connects": [
+        {
+          "sentence_id": "case-for-pacing.s01",
+          "how": "A faster rise in Anthropic’s capability index raises a second question about OpenAI’s curve. How much of the improvement came from models helping to build their successors?"
+        },
         {
           "sentence_id": "capability-measurement.s02",
           "how": "OpenAI gives a reason for publishing its scores. Amodei welcomes the disclosure while leaving a regulator free to choose other measures."
@@ -14820,6 +14892,14 @@
             "start": 558,
             "end": 577
           }
+        },
+        {
+          "q": "How much does the choice of tests affect the projected date?",
+          "a": "The authors varied which tests fed into the historical index. Using estimates near opposite ends of the resulting range changed the share of cases reaching 300 by the end of 2028 from 39% to 96%. Even with the same model of research, uncertainty about past progress changes its projections.",
+          "for": "technical",
+          "source_id": "anthropic-dec10-rsi-economics",
+          "pdf_page": 30,
+          "locator": "p. 30, uncertainty from resampling the benchmarks and refitting the index"
         }
       ]
     },
@@ -15928,6 +16008,20 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "pdf_page": 92,
         "locator": "p. 91, §4.1.2.1, explanation below Figure 32"
+      },
+      {
+        "id": "oa-limits.s03#openworlds",
+        "heading": "Long runs in a few settings",
+        "text": "OpenAI’s OpenWorlds test used real research jobs that ran for a long time. The monitors raised no high-severity flags for GPT-6.3 Astra over more than 256 million generated tokens. OpenAI says the test covered very few distinct environments.",
+        "tells": "A single job can produce a great deal of text. The token count tells us little about how many different ways of going wrong the test could have revealed.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "openai-gpt-6-3-astra-system-card",
+        "pdf_page": 93,
+        "locator": "pp. 92–93, §4.1.2.2, OpenWorlds and Figure 33"
       }
     ],
     "oa-safeguards.s01": [
@@ -15982,7 +16076,7 @@
         "id": "risk-is-shaped.s01#astra-scope",
         "heading": "Checking who owns a process",
         "text": "Astra checked who owned the Excel process in this replay. Across the full AgentReplay test, OpenAI saw more low-severity incidents with GPT-6.3 Astra than with GPT-6.2 Astra. It also says work on the earlier model had been tuned to this test.",
-        "tells": "The Excel example shows how a precaution can change one decision. It gives little reason to expect the newer model to take more precautions in general.",
+        "tells": "Both agents stopped the same Excel process. The replay shows a change in what the agent checked before acting. It leaves open whether it would have respected a different owner’s wishes.",
         "status": "caveat",
         "bears": "complicates",
         "lens": [
@@ -16079,8 +16173,8 @@
       {
         "id": "recursive-speed-limit.s03#astra-nano",
         "heading": "Saving time on a small training run",
-        "text": "In OpenAI’s NanoGPT test the agent had two hours and one GPU to improve a training script. At the same target prediction quality, GPT-6.3 Astra saved an average of 89.43% of baseline training time. GPT-6.2 Astra saved 42.87% on the same version.",
-        "tells": "The percentages refer to the time the resulting script saved on a small model. A lab would also have to count the work of discovering and checking the change.",
+        "text": "OpenAI gave the agent two hours and one GPU to improve a training script. At the same target quality, GPT-6.3 Astra saved 89.43% of the original training time on average. GPT-6.2 Astra saved 42.87%. The best human solution reported saved 72.38%.",
+        "tells": "The score measures how fast the resulting script runs. It leaves out how long a person spent developing the reference solution and how long a lab would spend checking either one.",
         "status": "stated",
         "bears": "supports",
         "lens": [
@@ -16122,13 +16216,27 @@
           "start": 1729,
           "end": 1772
         }
+      },
+      {
+        "id": "recursive-speed-limit.s04#slow-tasks",
+        "heading": "The last tasks to improve",
+        "text": "Jones and colleagues compare two simulations. In both, slow tasks account for 2% of research spending in April 2026. When scattered across the work, they leave the capability index at 335 by the end of 2028. When they are the last tasks to automate, the index reaches 260.",
+        "tells": "The two paths eventually settle at the same pace. They differ in how much progress the lab makes before the slow tasks hold it up.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-dec10-rsi-economics",
+        "pdf_page": 23,
+        "locator": "pp. 23–24, Figure 11, solid and dashed paths with a 2% initial spending share"
       }
     ],
     "recursive-speed-limit.s08": [
       {
         "id": "recursive-speed-limit.s08#astra-uneven",
         "heading": "Some research tasks improved more than others",
-        "text": "On NanoGPT, average training time saved rose from 42.87% to 89.43% between GPT-6.2 and GPT-6.3 Astra. On PostTrainBench Lite, the share of the performance gap closed fell from 74.79% to 73.22%. OpenAI reports the best settings it tested for each task.",
+        "text": "On NanoGPT the average training time saved rose from 42.87% to 89.43% between GPT-6.2 and GPT-6.3 Astra. On PostTrainBench Lite the share of the performance gap closed fell from 74.79% to 73.22%. OpenAI took the best tested setting for GPT-6.3 on each test. The earlier model’s second score includes three replacement attempts.",
         "tells": "Whether a delay changes the completion date depends on which task holds up the next run. These tests measure different parts of that work.",
         "status": "caveat",
         "bears": "complicates",
@@ -16137,7 +16245,21 @@
         ],
         "source_id": "openai-gpt-6-3-astra-system-card",
         "pdf_page": 31,
-        "locator": "p. 30, Table 5, NanoGPT and PostTrainBench Lite, and the paragraph above it"
+        "locator": "p. 30, Table 5 and the paragraph above it. See p. 34, Figure 12 on replacement attempts"
+      },
+      {
+        "id": "recursive-speed-limit.s08#repeated-wait",
+        "heading": "Why the chart says eleven months and the table says nine",
+        "text": "In one example the lab reaches a score of 300 in January 2028. Requiring a three-month wait for every new model pushes that date back eleven months. The median delay across all 216 cases is nine months.",
+        "tells": "The chart illustrates one set of assumptions. The table shows how much the result changes as the authors vary them.",
+        "status": "caveat",
+        "bears": "background",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-dec10-rsi-economics",
+        "pdf_page": 29,
+        "locator": "p. 29, Figure 15 and Table 1, three-month waiting period"
       }
     ],
     "algorithm-safety-review.s01": [
@@ -16145,7 +16267,7 @@
         "id": "algorithm-safety-review.s01#astra-checkpoints",
         "heading": "Changes between training checkpoints",
         "text": "OpenAI compared early and final versions of GPT-6.3 Astra. Among runs graded as aligned, a monitor flagged possible attempts to look good under oversight more often on three of six tests. Those increases remained statistically significant after adjustment for multiple comparisons.",
-        "tells": "The flags measure what a monitor judged suspicious in apparently successful runs. They do not establish the model’s intentions.",
+        "tells": "The researchers kept the effort setting fixed. The length of the reasoning and the share of runs that qualified for comparison could both change. The result cannot isolate the effect of one training change.",
         "status": "caveat",
         "bears": "complicates",
         "lens": [
@@ -16426,6 +16548,22 @@
           "start": 589,
           "end": 609
         }
+      }
+    ],
+    "case-for-pacing.s01": [
+      {
+        "id": "case-for-pacing.s01#slope",
+        "heading": "How the scoring scale changes the result",
+        "text": "Anthropic estimates a 2.17-fold increase in the rate of progress. Keeping the test results and changing the curve that converts them into a capability score gave estimates of 1.1 and 4.0. Anthropic says its preferred curve fits the data better.",
+        "tells": "The reported 95% interval of 1.74 to 2.67 covers variation from resampling tests. Changing the scoring method can move the result further.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-dec10-rd-update",
+        "pdf_page": 39,
+        "locator": "p. 39, alternative curves for the capability index. See p. 8 for the estimate and interval"
       }
     ]
   },
@@ -18015,12 +18153,23 @@
       "kind": "publication",
       "actor": "Charles I. Jones and colleagues",
       "title": "Anthropic Institute models how research waits could affect progress",
-      "text": "The authors simulate how feedback from AI research could change its pace. They compare recurring waits and a freeze on research inputs. They also show a scenario in which progress slows after a surge because a few tasks improve more slowly than the rest.",
-      "limit": "The authors set waiting periods in the simulation and calculate when capability scores reach 300. They did not measure the effect of Anthropic’s 14-day trial.",
+      "text": "Jones and colleagues model what happens if researchers have to use older AI systems while waiting for each new one. With a three-month wait, the simulated date of reaching 300 on a capability index moves back nine months at the median across 216 scenarios.",
+      "limit": "The authors chose the 216 sets of assumptions. Their results show how delays could accumulate. They give no measured effect for Anthropic’s 14-day trial.",
       "sources": [
         {
           "source_id": "anthropic-dec10-rsi-economics",
-          "locator": "§ 5, pp. 21–24 and Figure 11, slower tasks; § 6, pp. 27–29 and Table 1, waiting and freezing inputs"
+          "pdf_page": 29,
+          "locator": "p. 29, Figure 15 and Table 1, recurring waits and a freeze on research inputs"
+        },
+        {
+          "source_id": "anthropic-dec10-rsi-economics",
+          "pdf_page": 23,
+          "locator": "pp. 23–24, Figure 11, tasks that improve slowly"
+        },
+        {
+          "source_id": "anthropic-dec10-rsi-economics",
+          "pdf_page": 30,
+          "locator": "p. 30, how the choice of tests affects the results"
         }
       ],
       "sentences": [
@@ -18767,7 +18916,7 @@
       "actor": "OpenAI",
       "title": "OpenAI releases GPT-6.3 Astra with longer work sessions",
       "text": "OpenAI announces GPT-6.3 Astra for ChatGPT, Codex and the API. It introduces persistent mode in Codex and the Responses API. On an internal maths test, the company reports 78.5% with up to 24 hours per problem, up from 67.3% at maximum effort.",
-      "limit": "More time on one task can improve a result. The comparison leaves open how fast a lab can build the next model.",
+      "limit": "The rollout date tells us when public access began. OpenAI also describes limited staff access followed by wider use. It gives no training completion date from which to count a wait.",
       "sources": [
         {
           "source_id": "openai-gpt-6-3-astra-release",
@@ -18782,6 +18931,11 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 31,
           "locator": "p. 30, Table 5, separate research engineering tests"
+        },
+        {
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 5,
+          "locator": "pp. 4–5, §1.2, access for staff before wider internal use"
         }
       ],
       "sentences": [
@@ -19665,7 +19819,8 @@
         },
         {
           "source_id": "anthropic-dec10-rd-update",
-          "locator": "§3.2.1, p. 20, pretraining delay and work that continued"
+          "locator": "§3.2.1, p. 20, pretraining delay and work that continued",
+          "pdf_page": 20
         }
       ],
       "sentences": [
@@ -21852,6 +22007,39 @@
         "why": "Amodei would give government or licensed bodies the testing role. OpenAI asks how reviewers could judge different technical approaches by a consistent standard.",
         "reads_as": "Amodei would give government or licensed bodies the testing role. OpenAI asks how reviewers could judge different technical approaches by a consistent standard.",
         "comparison_id": "applying-safety-rules"
+      },
+      {
+        "from": "blocking-authority",
+        "to": "oa-standard-design",
+        "relation": "complements",
+        "basis": "reconstructed",
+        "stated_in": [],
+        "label": "reasons for a veto",
+        "why": "If officials allow one lab to proceed and stop another, the reasons they give would help the public judge whether both labs faced the same standard.",
+        "reads_as": "If officials allow one lab to proceed and stop another, the reasons they give would help the public judge whether both labs faced the same standard.",
+        "comparison_id": "applying-safety-rules"
+      },
+      {
+        "from": "fourteen-days-example",
+        "to": "oa-safeguards-first",
+        "relation": "complements",
+        "basis": "reconstructed",
+        "stated_in": [],
+        "label": "when training ends",
+        "why": "A lab could demonstrate adequate safeguards on the day it finishes training. Under Anthropic’s trial, the lab would still wait before using the model to improve its successor.",
+        "reads_as": "A lab could demonstrate adequate safeguards on the day it finishes training. Under Anthropic’s trial, the lab would still wait before using the model to improve its successor.",
+        "comparison_id": "waiting-versus-capability"
+      },
+      {
+        "from": "safety-work-exception",
+        "to": "oa-safeguards-first",
+        "relation": "complements",
+        "basis": "reconstructed",
+        "stated_in": [],
+        "label": "work during the wait",
+        "why": "A team may need the new model to test a safeguard. Amodei would allow some safety work during the wait. OpenAI asks what the team can demonstrate before crossing a threshold.",
+        "reads_as": "A team may need the new model to test a safeguard. Amodei would allow some safety work during the wait. OpenAI asks what the team can demonstrate before crossing a threshold.",
+        "comparison_id": "waiting-versus-capability"
       }
     ],
     "nodes_added": {
@@ -22361,6 +22549,7 @@
         "leadership-tension.s01#1"
       ],
       "speed-pressure": [
+        "case-for-pacing.s01#slope",
         "case-for-pacing.s01#1",
         "recursive-speed-limit.s05#1",
         "recursive-speed-limit.s05#r8-1",
@@ -22391,6 +22580,7 @@
         "embedded-evaluators.s01#3"
       ],
       "waiting-period-policy": [
+        "recursive-speed-limit.s08#repeated-wait",
         "recursive-speed-limit.s07#r8-2",
         "recursive-speed-limit.s08#r8-2",
         "fn-3.s01#r8-1"
@@ -22597,6 +22787,7 @@
         "oa-safeguards.s01#r8-2"
       ],
       "oa-moving-limit": [
+        "oa-limits.s03#openworlds",
         "oa-limits.s03#r8-1",
         "oa-limits.s03#astra-eval"
       ],
@@ -22623,6 +22814,7 @@
         "oa-commitment.s02#r8-2"
       ],
       "research-feedback": [
+        "recursive-speed-limit.s04#slow-tasks",
         "recursive-speed-limit.s03#astra-nano",
         "recursive-speed-limit.s04#astra-workflow",
         "recursive-speed-limit.s06#rsp-judgement"
@@ -22689,8 +22881,8 @@
       ],
       "title": "What should limit the capabilities of frontier AI?",
       "positions": {
-        "amodei": "Amodei imagines a model building its successor faster than people can follow. He considers limiting the computing power devoted to improving models. He prefers letting an agency block work at a given capability level if the required safeguards are missing. A lab could proceed by improving those safeguards.",
-        "openai": "OpenAI would require evidence of safeguards at successive thresholds. It also wants a limit on how far superintelligence can exceed people, because a system can be beyond our understanding even if it behaves as intended. The limit could move as human capabilities grow and confidence in safety, security and alignment increases."
+        "amodei": "Amodei considers a cap on computing power. He prefers giving an agency power to halt work when safeguards fall short. A lab could remedy the shortfall and proceed.",
+        "openai": "OpenAI wants safeguards at each threshold and a limit on how far AI may exceed people. Even an obedient system could outrun our understanding. The limit could change as people and safety methods improve."
       },
       "crux": "Suppose a developer could demonstrate every required safeguard. Amodei’s proposed agency would then have no reason under that particular rule to block the work. OpenAI asks a further question. Would the model still be too far ahead of people for them to direct it?",
       "sides": {
@@ -22740,6 +22932,12 @@
           "event_id": "openai-astra-assessment-2026-12-11",
           "source_index": 2,
           "text": "OpenAI lists training-data generation and model evaluation among Astra’s internal uses. It gives too little detail about timing and purpose to apply Anthropic’s rule to particular jobs."
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-institute-rsi-pacing-study-2026-12-10",
+          "source_index": 0,
+          "text": "In a simulation, waiting three months for each model delayed a target score by nine months at the median. The authors did not test the 14-day rule."
         }
       ],
       "short": {
@@ -22750,7 +22948,7 @@
         "amodei": "60 to 90 days"
       },
       "positions": {
-        "amodei": "Amodei suggests an initial legal wait of 60 to 90 days before developers use a substantially more capable model to improve future frontier models. Amodei would let an agency extend the wait. He also suggests narrow exceptions for safety work. In November he announced Anthropic’s own 14-day trial, counting from the end of training.",
+        "amodei": "Amodei proposes waiting 60 to 90 days before using a substantially more capable model to improve its successors. An agency could extend the wait. He suggests narrow exceptions for safety work. Anthropic’s trial lasts 14 days from the end of training.",
         "openai": "OpenAI proposes safeguards before each capability threshold and a limit on how far AI can exceed people. It doesn’t mention a wait before using AI to improve future models."
       },
       "crux": "Suppose a lab demonstrates all the safeguards required at a threshold on the day it finishes training. OpenAI’s proposed check could be satisfied that day. Under Amodei’s proposal the lab could still have weeks to wait before using the new model to make its successor more capable."
@@ -22813,7 +23011,11 @@
           "oa-measurement.s02"
         ]
       },
-      "crux": "An observer can spot an unauthorised action too late to stop it. OpenAI asks what a monitor can reliably detect. Amodei also asks what the developer must do about the risk. To judge a real safeguard, follow the alert to the person or system with authority to intervene."
+      "crux": "An observer can spot an unauthorised action too late to stop it. OpenAI asks what a monitor can reliably detect. Amodei also asks what the developer must do about the risk. To judge a real safeguard, follow the alert to the person or system with authority to intervene.",
+      "positions": {
+        "amodei": "Amodei proposes a risk assessment each time a lab starts training a new frontier model or deploying it internally. Monitoring is one part of that assessment. He also says Anthropic has begun reviewing how new training methods affect what monitors can see.",
+        "openai": "OpenAI says models have become harder to monitor as they grow more capable. It wants the criteria for proceeding beyond the first capability threshold to focus on monitorability."
+      }
     },
     "outside-checkers": {
       "elsewhere": [
@@ -22871,6 +23073,10 @@
           "oa-reported-pause.s01",
           "oa-measurement.s02"
         ]
+      },
+      "positions": {
+        "amodei": "Amodei would give government or licensed evaluators roughly the access an employee has. They could check whether a lab’s precautions work as described.",
+        "openai": "OpenAI asks labs to demonstrate their safeguards. It questions whether rivals face comparable standards. Its essay doesn’t mention embedded evaluators."
       }
     },
     "company-pauses": {
@@ -23024,7 +23230,11 @@
           "source_index": 3,
           "text": "OpenAI gives GPT-6.3 Astra separate ratings for different capabilities under its own rules. Those ratings do not establish a shared pass mark."
         }
-      ]
+      ],
+      "positions": {
+        "amodei": "Amodei would let an agency block work that fails the safeguards required at a given capability level, even before anyone identifies an imminent danger.",
+        "openai": "OpenAI wants labs to demonstrate adequate safeguards before crossing each threshold. It allows for different technical approaches."
+      }
     },
     "who-decides-the-limits": {
       "title": "Who sets limits and who enforces them?",
@@ -23032,7 +23242,7 @@
         "amodei": "Amodei would let an agency block training runs or deployments if safeguards fall short. He wants developers to publish enough information for people to scrutinise their decisions.",
         "openai": "OpenAI says society should decide how far AI may exceed people. It leaves open how society would make that decision."
       },
-      "crux": "Suppose the public agrees on how far AI may outpace people. Who can stop a lab from crossing that line? Amodei gives an agency a veto, but on different grounds. It could stop work that puts the public at unacceptable risk.",
+      "crux": "Who chooses the limit? OpenAI says society should. Who could stop a training run? Amodei would give an agency that power when the work poses an unacceptable risk.",
       "elsewhere": [
         {
           "edition": "amodei",
@@ -23060,10 +23270,10 @@
     },
     "applying-safety-rules": {
       "positions": {
-        "amodei": "Amodei would let government block a commercial release, frontier training or internal deployment that poses an unacceptable risk to the public. He calls for a defined administrative process to guard against arbitrary or secretive decisions.",
-        "openai": "OpenAI wants standards that allow different technical approaches, limit opportunities for third-party misuse and are applied consistently. The essay leaves open who would apply them."
+        "amodei": "Amodei would let officials block a release, training run or internal deployment that puts the public at unacceptable risk. A defined procedure would guard against arbitrary decisions.",
+        "openai": "OpenAI wants consistent judgements across different technical approaches and protection against misuse by others. It leaves open who would apply the rules."
       },
-      "crux": "OpenAI asks how reviewers can judge different technical safeguards consistently, including protection against misuse by others. Amodei asks what procedure government must follow when it uses that judgement to stop a particular project.",
+      "crux": "Two labs use different precautions. OpenAI asks how reviewers can judge them by the same standard. If officials stop one lab’s work, Amodei wants a process that makes them account for their decision.",
       "sides": {
         "amodei": [
           "testing-and-auditing.s03",
@@ -23088,7 +23298,7 @@
           "oa-safeguards.s02"
         ]
       },
-      "crux": "Amodei says one unsafe frontier developer can put the public at risk. He wants enforceable duties that reach every frontier company. OpenAI wants shared standards so that companies can take more care without losing ground to rivals."
+      "crux": "If one lab waits and another carries on, the first may lose ground. OpenAI wants a common standard to reduce that penalty. Amodei points to a cost even the most careful labs cannot avoid. A rival’s unsafe release could still harm everyone."
     },
     "benefit-and-control": {
       "sides": {
@@ -23165,6 +23375,9 @@
         }
       ],
       "crux": "If two labs both report better predictions on their own tests, which has crossed the threshold? OpenAI favours perplexity alongside other tests. Amodei welcomes the publication of OpenAI’s scores and leaves the choice of measure open. A shared threshold would need comparable tests as well as published results."
+    },
+    "competition-with-leaders": {
+      "crux": "Suppose a leading lab persuades its rivals to adopt a safety test. Amodei sees a reason to seek the lead. OpenAI wants several companies to succeed so that no one company holds too much power. The harder question is how the rivals could challenge a test that favours the leader."
     }
   },
   "notes_revised": {
@@ -23479,6 +23692,7 @@
     }
   },
   "primer_text": {
-    "Who wrote the two essays?": "Dario Amodei, Anthropic’s chief executive, wrote one essay. Sam Altman, Greg Brockman and OpenAI signed the other. The two companies compete to build more capable AI systems. Amodei proposes legislation that would cover Anthropic and its rivals. OpenAI asks developers to agree on common limits and safeguards. It leaves open who would enforce them. When either essay describes a step its own company took, you can ask how much of the proposed rule that step already puts into practice."
+    "Who wrote the two essays?": "Dario Amodei, Anthropic’s chief executive, wrote one essay. Sam Altman, Greg Brockman and OpenAI signed the other. The two companies compete to build more capable AI systems. Amodei proposes legislation that would cover Anthropic and its rivals. OpenAI asks developers to agree on common limits and safeguards. It leaves open who would enforce them. When either essay describes a step its own company took, you can ask how much of the proposed rule that step already puts into practice.",
+    "What each company says it paused": "Start with the work that stopped. In their November essays, OpenAI says it interrupted training and evaluation of its most capable models in September. Amodei says Anthropic held back public releases, restricted staff use of one model and moved the start of its next large training run from November to January at the earliest. Smaller experiments continued. His separate 14-day trial starts when training ends. It restricts using the new model to improve its successors while allowing safety work."
   }
 }

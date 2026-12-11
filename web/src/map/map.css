@@ -69,23 +69,6 @@ html[data-view="map"] .app {
   background: repeating-linear-gradient(to right, currentColor 0 11px, transparent 11px 15px);
 }
 
-.map-jump {
-  position: relative;
-}
-
-.map-jump select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.map-jump:focus-within {
-  outline: 2px solid var(--lit-line);
-}
-
 .map-head__tools {
   display: flex;
   flex-wrap: wrap;
@@ -950,4 +933,22 @@ html[data-view="map"] .app {
 .map-panel--claim .map-panel__note {
   margin-top: var(--space-5);
   font-size: var(--fs-xs);
+}
+
+.map-records {
+  margin-top: var(--space-3);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+.map-records summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.map-records summary:hover {
+  color: var(--ink);
+}
+
+/* Keep the heading of a targeted note below the sticky tab bar. */
+.map-panel__body .snote {
+  scroll-margin-block-start: 3rem;
 }

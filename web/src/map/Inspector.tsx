@@ -2,16 +2,17 @@
 // selected claim with the author's sentences behind it and its links in words, a comparison
 // between the essays, or the list of places where the essays meet.
 
-import { useState } from "react";
+import { useEffect, useRef } from "react";
+import { OutsideEvidence } from "../compare/OutsideEvidence";
 import { NoteRow } from "../read/Pane";
 import type { Comparison, EditionId } from "../api";
 import { useCorpus } from "../corpus";
 import { Words } from "../read/Words";
 import { href, navigate } from "../router";
-import { MAP_COMPARE, MAP_EVIDENCE, STANCE, RELATION, RELATION_ORDER, dayWords } from "../words";
+import { MAP_COMPARE, MAP_EVIDENCE, COMPARISON, STANCE, RELATION, RELATION_ORDER, dayWords } from "../words";
 import type { ClaimEdge, Voice } from "../api";
 import { StanceMark } from "../compare/StanceMark";
-import { numberWord, placeLabels } from "../sources/where";
+import { numberWord, placeLabels, sentenceLabel } from "../sources/where";
 import { edgeKey, type MapModel } from "./model";
 
 /** What the panel shows of a claim: the author's sentences, its links to other claims, or what other people have published on it. */
@@ -23,7 +24,8 @@ interface Props {
   comparison: string | null;
   meet: boolean;
   tab: PanelTab;
-  onTab(tab: PanelTab): void;
+  noteOpen?: string;
+  onTab(tab: PanelTab, note?: string): void;
   /** The link under the pointer, on the map or in the list here, by its key. */
   hot: string | null;
   onHot(key: string | null): void;
@@ -33,7 +35,7 @@ interface Props {
   onClose(): void;
 }
 
-function Quote({ sentence, place }: { sentence: string; place?: boolean }) {
+function Quote({ sentence, place, point }: { sentence: string; place?: boolean; point?: string }) {
   const corpus = useCorpus();
   const edition = corpus.editionOf(sentence);
   if (!edition) return null;
@@ -46,7 +48,7 @@ function Quote({ sentence, place }: { sentence: string; place?: boolean }) {
         className="quote map-panel__quote"
         data-tone={tone}
         title={`Open this sentence in ${corpus.short(edition)}’s essay`}
-        onClick={() => navigate({ view: "read", edition, sentence, pane: "notes" })}
+        onClick={() => navigate({ view: "read", edition, sentence, pane: point ? "compare" : "notes", row: point })}
       >
         <Words edition={corpus.editions[edition]} sentence={sentence} />
       </button>
@@ -78,9 +80,19 @@ function ComparisonRow({ c, onPin, onHoverRow }: { c: Comparison; onPin(id: stri
   );
 }
 
-export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHot, onSelect, onPin, onHoverRow, onClose }: Props) {
+export function Panel({ model, selected, comparison, meet, tab, noteOpen, onTab, hot, onHot, onSelect, onPin, onHoverRow, onClose }: Props) {
   const corpus = useCorpus();
-  const [noteOpen, setNoteOpen] = useState<string | null>(null);
+  const evidenceBody = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = evidenceBody.current?.querySelector<HTMLElement>(".snote[data-open]");
+    if (!row) return;
+    const panel = row.closest(".map-panel");
+    const top = panel?.querySelector(".map-tabs")?.getBoundingClientRect().bottom;
+    if (!panel || !top) return;
+    const box = row.getBoundingClientRect();
+    if (box.top < top || box.bottom > panel.getBoundingClientRect().bottom)
+      row.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [noteOpen, tab]);
   const close = (
     <button type="button" className="control control--plain map-panel__close" onClick={onClose} title="Close (Escape)">
       Close
@@ -107,6 +119,12 @@ export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHo
         </p>
         <p className="map-panel__text">{c.crux}</p>
         <a className="comparison-link textlink" href={href({ view: "compare", row: c.id })}>{MAP_COMPARE.open}</a>
+        {c.elsewhere.length > 0 && (
+          <details className="map-records">
+            <summary>{COMPARISON.records(c.elsewhere.length)}</summary>
+            <OutsideEvidence point={c} />
+          </details>
+        )}
         {pairs && (
           <section className="map-conns">
             <h3 className="map-panel__h">{MAP_COMPARE.pairs}</h3>
@@ -134,7 +152,7 @@ export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHo
               <h3 className="map-panel__h">{corpus.short(e)}’s essay</h3>
               <ul className="map-panel__quotes">
                 {c.sides[e].map((s) => (
-                  <Quote key={s} sentence={s} />
+                  <Quote key={s} sentence={s} point={c.id} />
                 ))}
               </ul>
             </section>
@@ -220,7 +238,7 @@ export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHo
             </button>
           ))}
         </div>
-        <div className="map-panel__body" role="tabpanel">
+        <div className="map-panel__body" key={shown} ref={evidenceBody} role="tabpanel">
           {shown === "essay" && (
             <>
               <ul className="map-panel__quotes">
@@ -292,7 +310,11 @@ export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHo
                   <h3 className="map-panel__h">{MAP_EVIDENCE.notes}</h3>
                   {evidence.map((note) => (
                     <NoteRow key={note.id} note={note} open={noteOpen === note.id}
-                      onOpen={() => setNoteOpen(noteOpen === note.id ? null : note.id)} />
+                      passage={{
+                        label: MAP_EVIDENCE.passage(corpus.short(claim.edition), sentenceLabel(edition, note.sentence_id)),
+                        href: href({ view: "read", edition: claim.edition, sentence: note.sentence_id, pane: "sources", note: note.id }),
+                      }}
+                      onOpen={() => onTab("others", noteOpen === note.id ? undefined : note.id)} />
                   ))}
                 </section>
               )}

@@ -1239,3 +1239,21 @@ a.textlink.comparison-link, .comparison-link {
   max-height: min(70vh, 32rem);
   overflow-y: auto;
 }
+
+/* The native claim selector on the map and in a narrow reading pane. */
+.map-jump {
+  position: relative;
+}
+
+.map-jump select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.map-jump:focus-within {
+  outline: 2px solid var(--lit-line);
+}

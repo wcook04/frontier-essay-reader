@@ -3,7 +3,7 @@
 // where they are. The marks around the text (the rail on the left, the signs on the right) are
 // drawn outside the words and are never part of them: a paragraph number and a band per sentence
 // in its topic's colour on the left, and on the right the other essay's name beside a sentence
-// that essay also addresses.
+// that has a comparison.
 //
 // Selection, following and pointing are written onto the spans as attributes by ReadPage, outside
 // React, after the Library reader's reader/page/statements.ts: scrolling must not re-render 30,000
@@ -11,6 +11,7 @@
 
 import { useGloss } from "../glossary/gloss";
 import { memo, useLayoutEffect, useRef, type MouseEvent, type ReactNode } from "react";
+import { MAP_COMPARE } from "../words";
 import { StanceMark } from "../compare/StanceMark";
 import { tour, useTour } from "../tourState";
 import type { Block, Edition, Marks, Reference } from "../api";
@@ -135,7 +136,7 @@ function BlockView({ block, edition, otherName, number }: { block: Block; editio
               data-sign={id}
               data-compare=""
               data-stance={marks.get(id)!.comparison_stance ?? undefined}
-              title={marks.get(id)!.comparison_stance === "disagree" ? `${otherName}’s essay disagrees here. Open the comparison.` : `${otherName}’s essay addresses this too. Open the comparison.`}
+              title={marks.get(id)!.comparison_stance === "disagree" ? `${otherName}’s essay disagrees here. Open the comparison.` : MAP_COMPARE.peer(otherName)}
             >
               {marks.get(id)!.comparison_stance === "disagree" && <StanceMark stance="disagree" />}
               {otherName}

@@ -178,7 +178,7 @@ export function TimelinePage({ route }: { route: Route }) {
                       {byPlace(corpus.editions[side], ids)
                         .slice(0, side === "openai" ? 3 : 5)
                         .map(({ sid, label, count }) => (
-                          <a key={sid} href={href({ view: "read", edition: side, sentence: sid, pane: "timeline" })} title={`${count > 1 ? `${count} sentences, from: ` : ""}${firstWords(corpus.editions[side].text(sid))}`}>
+                          <a key={sid} href={href({ view: "read", edition: side, sentence: sid, pane: "timeline", event: event.id })} title={`${count > 1 ? `${count} sentences, from: ` : ""}${firstWords(corpus.editions[side].text(sid))}`}>
                             {label}
                           </a>
                         ))}
@@ -191,7 +191,7 @@ export function TimelinePage({ route }: { route: Route }) {
                 <p key={side} className="ev__more">
                   Bears on{" "}
                   {byPlace(corpus.editions[side], ids).map(({ sid, label }) => (
-                    <a key={sid} href={href({ view: "read", edition: side, sentence: sid, pane: "timeline" })} title={firstWords(corpus.editions[side].text(sid))}>
+                    <a key={sid} href={href({ view: "read", edition: side, sentence: sid, pane: "timeline", event: event.id })} title={firstWords(corpus.editions[side].text(sid))}>
                       {label}
                     </a>
                   ))}{" "}
