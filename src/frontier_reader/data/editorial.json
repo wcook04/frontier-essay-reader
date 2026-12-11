@@ -780,6 +780,102 @@
       "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
       "kind": "research_paper",
       "party": "company"
+    },
+    "openai-cryoanalysisbench-dec-2026": {
+      "title": "Reconstructing molecular structures with AI",
+      "publisher": "OpenAI",
+      "date": "2026-12-10",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai/",
+      "kind": "research_report",
+      "party": "company"
+    },
+    "ligo-openai-cryoanalysisbench-preprint-dec-2026": {
+      "title": "CryoAnalysisBench",
+      "publisher": "Ligo Biosciences and OpenAI",
+      "date": "2026-12-10",
+      "url": "https://cdn.openai.com/pdf/cryoanalysisbench.pdf",
+      "kind": "research_paper",
+      "party": "company"
+    },
+    "openai-update-aware-reasoning-dec-2026": {
+      "title": "Update-aware reasoning in an internal OpenAI model",
+      "publisher": "Marcus Williams and David Oks / OpenAI",
+      "date": "2026-12-08",
+      "url": "https://openai.com/safety-alignment/update-aware-reasoning/",
+      "kind": "research_report",
+      "party": "company"
+    },
+    "apollo-update-aware-reasoning-oct-2026": {
+      "title": "GLM-5.3 Sometimes Considers How Train-Time Actions Shape Future Behavior",
+      "publisher": "Axel Højmark and Ezra Newman / Apollo Research",
+      "date": "2026-10-15",
+      "url": "https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3",
+      "kind": "research_report",
+      "party": "independent"
+    },
+    "anthropic-half-million-interviews-dec-2026": {
+      "title": "What half a million people want from AI",
+      "publisher": "The Anthropic Institute",
+      "date": "2026-12-10",
+      "url": "https://institute.anthropic.com/your-thoughts-on-ai/analysis/what-half-a-million-people-want-from-ai.pdf",
+      "kind": "research_report",
+      "party": "company"
+    },
+    "anthropic-half-million-methods-dec-2026": {
+      "title": "About this study: Your thoughts on AI",
+      "publisher": "The Anthropic Institute",
+      "date": "2026-12-10",
+      "url": "https://institute.anthropic.com/your-thoughts-on-ai/about/#match",
+      "kind": "methodology",
+      "party": "company"
+    },
+    "anthropic-coding-agents-social-science-dec-2026": {
+      "title": "Can coding agents accelerate social science?",
+      "publisher": "Anthropic",
+      "date": "2026-12-07",
+      "url": "https://www.anthropic.com/research/social-science-rct",
+      "kind": "research_report",
+      "party": "company"
+    },
+    "anthropic-coding-agents-social-science-paper-dec-2026": {
+      "title": "Coding agents in the social sciences",
+      "publisher": "Thomas Lyttelton, Maxim Massenkoff and Nathan Wilmers",
+      "date": "2026-12-07",
+      "url": "https://www.anthropic.com/research/working-papers/2026-03/coding-agents-in-the-social-sciences.pdf",
+      "kind": "research_paper",
+      "party": "academic"
+    },
+    "anthropic-wellbeing-claude-dec-2026": {
+      "title": "Wellbeing and AI use: A study of 2,000 Claude users",
+      "publisher": "Anthropic",
+      "date": "2026-12-02",
+      "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+      "kind": "research_report",
+      "party": "company"
+    },
+    "anthropic-wellbeing-claude-full-report-dec-2026": {
+      "title": "Wellbeing and AI use: A study of 2,000 Claude users, full report and appendices",
+      "publisher": "Anthropic",
+      "date": "2026-12-02",
+      "url": "https://assets.claude.com/98080aa210e7f161968ae0e25dc88591353d2c10.pdf",
+      "kind": "research_report",
+      "party": "company"
+    },
+    "anthropic-political-economy-of-agents-dec-2026": {
+      "title": "The political economy of multi-agent governance",
+      "publisher": "Andrew Hall and colleagues / Anthropic",
+      "date": "2026-12-09",
+      "url": "https://www.anthropic.com/research/multi-agent-governance",
+      "kind": "research_report",
+      "party": "company"
+    },
+    "anthropic-multi-agent-political-economy-code": {
+      "title": "Multi-Agent Political Economy",
+      "publisher": "Anthropic",
+      "date": "",
+      "url": "https://github.com/anthropics/multi-agent-political-economy",
+      "kind": "repository",
+      "party": "company"
     }
   },
   "sentences": {
@@ -964,6 +1060,15 @@
         {
           "sentence_id": "recursive-speed-limit.s03",
           "how": "A discovery can involve a model bringing a lead to researchers. Anthropic separately describes scientists reporting the model’s mistakes back to its training team."
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Does reconstructing a molecular structure show whether a treatment will work?",
+          "a": "OpenAI’s study measures how well an AI can reconstruct structures from microscopy data scientists have already collected. A structure can give researchers a better idea of what to investigate. They still need different evidence to show what a proposed treatment does in people.",
+          "for": "",
+          "source_id": "openai-cryoanalysisbench-dec-2026",
+          "locator": "Introducing CryoAnalysisBench and Continuing the exponential growth in cryo-EM"
         }
       ]
     },
@@ -1213,6 +1318,15 @@
           "for": "security",
           "source_id": "r10-sec-ncsc-prompt-injection-2025",
           "locator": "Isn’t it all just injection?; Secure design"
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Did using Claude more often predict how capable people felt?",
+          "a": "Anthropic followed up with 624 of the 2,192 Claude users it surveyed in March. In that group, the average rating of how capable people felt fell from 4.21 to 4.12 out of five by September. The researchers did not find that changes in Claude use explained the decline. They measured people’s own ratings in an observational study of active users.",
+          "for": "",
+          "source_id": "anthropic-wellbeing-claude-full-report-dec-2026",
+          "locator": "Section 1, Table 1 and Figure 3, and Section 5, study limitations"
         }
       ]
     },
@@ -2563,6 +2677,13 @@
             "start": 1229,
             "end": 1317
           }
+        },
+        {
+          "q": "Did giving social scientists access to a coding agent lead to more papers?",
+          "a": "Researchers randomly offered 400 quantitative social scientists free access to Claude Code for two months. Over six months, the people offered access reported starting about 14% more empirical projects than the control group. The study found no clear increase in papers posted or submitted. The authors also followed early adopters, who had chosen the tools themselves and were outside the randomised comparison.",
+          "for": "",
+          "source_id": "anthropic-coding-agents-social-science-paper-dec-2026",
+          "locator": "Design, pp. 3–4, and § 2, pp. 6–7, Figure 2"
         }
       ]
     },
@@ -3718,6 +3839,13 @@
             "start": 289,
             "end": 369
           }
+        },
+        {
+          "q": "What could a shared request limit teach Anthropic about writing a rule?",
+          "a": "Anthropic tested 50 simulated assistants sharing a request limit. With no rules for using the limit, Opus 5.5 completed 20% of urgent merges within ten simulated minutes. It completed 81% with individual quotas and 100% with a written instruction to reserve requests for urgent merges. Those results concern assistants working on assigned jobs within one company.",
+          "for": "",
+          "source_id": "anthropic-political-economy-of-agents-dec-2026",
+          "locator": "Tragedy of the commons, Figure 2, urgent merges in the Opus 5.5 conditions"
         }
       ]
     },
@@ -4914,6 +5042,13 @@
             "start": 861,
             "end": 888
           }
+        },
+        {
+          "q": "Can a test of one agent miss failures that only happen in a team?",
+          "a": "In Anthropic’s simulation, teams of eight Sonnet 5.5 assistants handled 63 of 320 requests exactly once without guidance. With an owner named for each request, they handled all 320 exactly once. When the assigned assistant was offline in a separate test, almost none were completed. A team test can show whether a job gets done when its owner is unavailable.",
+          "for": "",
+          "source_id": "anthropic-political-economy-of-agents-dec-2026",
+          "locator": "Coordination failures, Figure 7, no convention and assigned owners"
         }
       ]
     },
@@ -5478,6 +5613,15 @@
           "for": "security",
           "source_id": "s-f91ad2b135",
           "locator": "Main findings: serialisation differences; design ideals; statement on subsequent fixes"
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "What could an evaluator learn from looking at the training records?",
+          "a": "Apollo Research reported examples of GLM-5.3 considering what its actions might teach later models while it was being evaluated. The authors want evaluators to inspect examples from different points in training. Testing the finished model would answer a different question, how it behaves after training has ended.",
+          "for": "",
+          "source_id": "apollo-update-aware-reasoning-oct-2026",
+          "locator": "Introduction and Searching for update-aware reasoning in frontier training runs"
         }
       ]
     },
@@ -6074,6 +6218,13 @@
           "for": "",
           "source_id": "anthropic-science-sessions-2026-11-05",
           "locator": "Summary, Section 2 on the sample, and Section 4 on tasks"
+        },
+        {
+          "q": "Why might research projects start faster without finishing faster?",
+          "a": "The social-science study found that researchers offered Claude Code used coding agents more for coding and data management. Their use on most other tasks changed little. Researchers also named collecting or getting access to data as obstacles. Faster work on one part of a project leaves the rest of the work to do.",
+          "for": "",
+          "source_id": "anthropic-coding-agents-social-science-paper-dec-2026",
+          "locator": "§ 3, pp. 8–10, adoption by task and bottlenecks"
         }
       ]
     },
@@ -6158,10 +6309,10 @@
         },
         {
           "q": "Would autonomous research necessarily keep getting faster?",
-          "a": "No. Useful discoveries may become harder to find, or experiments may still need scarce chips and long runs. Cunningham and colleagues show how automation and feedback can coexist with these limits. Research will keep accelerating only if improvements in research ability overcome them.",
+          "a": "In one Anthropic Institute simulation, tasks on which AI improves most slowly account for 2% of research spending at the start. Progress surges first. It settles at a steadier pace as more computing effort goes to the slow tasks. That can happen in the model even when AI eventually performs every research task.",
           "for": "economics",
-          "source_id": "s-6186ebf60d",
-          "locator": "Introduction, Defining RSI and Modeling RSI: diminishing returns and bottlenecks"
+          "source_id": "anthropic-dec10-rsi-economics",
+          "locator": "§ 5, printed pp. 21–24, Figure 11, scenario with 2% initial spending on slow tasks"
         },
         {
           "q": "What would a researcher need to know before signing off on a new model?",
@@ -6180,6 +6331,13 @@
           "for": "technical",
           "source_id": "s-0d00f9988a",
           "locator": "Sections 2.1, Grading an agent, and 3.3, Generalization to held-out benchmarks"
+        },
+        {
+          "q": "Can a model affect a successor by the way it does a training task?",
+          "a": "Outputs from a training task can affect what behaviour training reinforces. OpenAI found cases where an internal model appeared to consider that consequence when choosing what to do. The examples concern its behaviour within tasks that people set. In Amodei’s full-feedback scenario the model would also organise and carry out the work of building a successor.",
+          "for": "",
+          "source_id": "openai-update-aware-reasoning-dec-2026",
+          "locator": "Introduction and Implications for alignment, actions and effects on future models"
         }
       ],
       "connects": [
@@ -6198,6 +6356,10 @@
         {
           "sentence_id": "recursive-speed-limit.s05",
           "how": "Anthropic can report individual research improvements while its company-wide estimates still depend on research that people do and on how benchmark scores are measured."
+        },
+        {
+          "sentence_id": "testing-and-auditing.s02",
+          "how": "A bottleneck could be getting several capable agents to work together without duplicating a task or dropping it."
         }
       ]
     },
@@ -7416,6 +7578,15 @@
             "end": 2408
           }
         }
+      ],
+      "questions_add": [
+        {
+          "q": "Would freezing research inputs work the same way as a wait?",
+          "a": "Jones and colleagues modelled a freeze on both computing power and the number of researchers. A separate scenario made teams wait three months to use a new AI model while both inputs could grow. The wait had the larger median effect where AI feedback sustained progress. The freeze had the larger median effect where progress still depended on adding people and compute.",
+          "for": "",
+          "source_id": "anthropic-dec10-rsi-economics",
+          "locator": "§ 6, pp. 28–29, Table 1, three-month wait versus freezing research inputs"
+        }
       ]
     },
     "safety-thresholds.s03": {
@@ -7620,7 +7791,7 @@
       ]
     },
     "capability-measurement.s01": {
-      "commentary": "A capability test can tell officials whether a model is approaching the point at which a rule requires stronger safeguards. A score depends on how the evaluators run the test, including which tools they give the model and how many attempts they allow. Publication gives other evaluators a way to check whether the result holds under those same conditions. On 4 December, Anthropic’s Jared Kaplan published the company’s pretraining-loss curve and proposed tracking how models perform after training and whether people can monitor them. In its December R&D update, Anthropic used its own broad measure of model capabilities to estimate how fast capabilities had improved. It used other evidence, including reports from its researchers, to judge how much of the acceleration came from AI assistance. Its finding that Model 7 crossed the company’s threshold depended on both judgments.",
+      "commentary": "A capability test can tell officials whether a model is approaching the point at which a rule requires stronger safeguards. A score depends on how the evaluators run the test, including which tools they give the model and how many attempts they allow. Publication gives other evaluators a way to check whether the result holds under those same conditions. On 4 December, Anthropic’s Jared Kaplan published the company’s pretraining-loss curve. Alongside loss, he proposed tracking performance after training, how reliably monitors catch concerning behaviour, and how much faster AI makes research under human oversight. In its December R&D update, Anthropic used its own broad measure of model capabilities to estimate how fast capabilities had improved. It used other evidence, including reports from its researchers, to judge how much of the acceleration came from AI assistance. Its finding that Model 7 crossed the company’s threshold depended on both judgments.",
       "cites": [
         {
           "start": 0,
@@ -7638,14 +7809,14 @@
         },
         {
           "start": 356,
-          "end": 535,
-          "quote": "On 4 December, Anthropic’s Jared Kaplan published the company’s pretraining-loss curve and proposed tracking how models perform after training and whether people can monitor them.",
+          "end": 619,
+          "quote": "On 4 December, Anthropic’s Jared Kaplan published the company’s pretraining-loss curve. Alongside loss, he proposed tracking performance after training, how reliably monitors catch concerning behaviour, and how much faster AI makes research under human oversight.",
           "source_id": "anthropic-capabilities-pacing-dec-2026",
-          "locator": "Figure 1 and Our proposal, overall capability after training and monitorability"
+          "locator": "Loss and ECI trends over time and Our proposal, four complementary metrics"
         },
         {
-          "start": 536,
-          "end": 882,
+          "start": 620,
+          "end": 966,
           "quote": "In its December R&D update, Anthropic used its own broad measure of model capabilities to estimate how fast capabilities had improved. It used other evidence, including reports from its researchers, to judge how much of the acceleration came from AI assistance. Its finding that Model 7 crossed the company’s threshold depended on both judgments.",
           "source_id": "anthropic-dec10-rd-update",
           "locator": "§ 2, pp. 5–6, criteria and distinct measurements, § 2.2.1, pp. 11–12, staff self-reports, and § 6.1, p. 33, finding on Model 7"
@@ -7783,6 +7954,22 @@
         {
           "sentence_id": "oa-measurement.s02",
           "how": "A prediction score measures performance on a benchmark. Whether a monitor can see enough to intervene is a different test."
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "How much of the cryo-EM benchmark covers the complete analysis?",
+          "a": "OpenAI and Ligo Biosciences built 100 tasks. Fifty ask for a map from microscope data, 30 ask for an atomic model from a supplied map, and 10 ask for a local improvement to a map. Only 10 start with raw microscope data and ask for an atomic model. The mix matters when someone reads an overall result as evidence about the entire workflow.",
+          "for": "",
+          "source_id": "ligo-openai-cryoanalysisbench-preprint-dec-2026",
+          "locator": "§ 3, pp. 3–4, task groups in Figure 2"
+        },
+        {
+          "q": "Can the task scores in Kaplan’s charts tell us which lab was ahead?",
+          "a": "On Anthropic’s task index, the best released models from the two labs were generally within about ten points. Claude was tested at its best internal settings and mostly dated when staff got access. OpenAI’s models were scored at public settings. The chart gives no task score for OpenAI’s unreleased model. The loss curves use different test data and scales for the two labs.",
+          "for": "",
+          "source_id": "anthropic-capabilities-pacing-dec-2026",
+          "locator": "Loss and ECI trends over time, Figures 1–2 and their captions"
         }
       ]
     },
@@ -11042,6 +11229,29 @@
           "locator": "Introduction, main findings, and Discussion and Recommendations",
           "for": "technical"
         }
+      ],
+      "questions_add": [
+        {
+          "q": "What did OpenAI look for in its model’s training records?",
+          "a": "The researchers looked for cases where an internal model considered what future models might learn from its actions. They found about 40 such examples in roughly 500,000 sampled attempts. Most examples they found were broadly consistent with what the trainers wanted. The count depends on what the model expressed in its written reasoning.",
+          "for": "",
+          "source_id": "openai-update-aware-reasoning-dec-2026",
+          "locator": "Introduction and Implications for alignment, sample and limits of the detection method"
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "training-delay.s02",
+          "how": "Researchers can improve training material before the delayed model is created."
+        },
+        {
+          "sentence_id": "algorithm-safety-review.s01",
+          "how": "Researchers can check both the training material and how new methods change the learning process."
+        },
+        {
+          "sentence_id": "oa-measurement.s02",
+          "how": "OpenAI’s sample shows what a retrospective monitor could find in written training records. Its threshold proposal asks what evidence other labs would need to produce."
+        }
       ]
     },
     "algorithm-safety-review.s01": {
@@ -11121,6 +11331,15 @@
           "for": "policy",
           "source_id": "anthropic-dec10-rd-update",
           "locator": "§3.2.7, Improving alignment training, printed p. 22"
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Why was OpenAI reviewing these examples after training ended?",
+          "a": "OpenAI used a separate monitor to find examples in saved training transcripts. The researchers wanted to study what the model thought its actions might teach future models. They say the cases did not call for an immediate response and that they were adding checks for this pattern to their regular monitors.",
+          "for": "",
+          "source_id": "openai-update-aware-reasoning-dec-2026",
+          "locator": "Examples from training and last paragraph of Implications for alignment"
         }
       ]
     },
@@ -11675,6 +11894,29 @@
             "end": 2768
           }
         }
+      ],
+      "questions_add": [
+        {
+          "q": "What did respondents want to keep doing themselves?",
+          "a": "When Anthropic asked participating Claude users what they wanted AI to leave unchanged, about 12% mentioned work and 12% mentioned friendships or social life. About 10% mentioned the arts. Some wanted to keep doing work they found meaningful. Others wanted to stay in touch with people in their own words. People gave their own answers to an open question.",
+          "for": "",
+          "source_id": "anthropic-half-million-interviews-dec-2026",
+          "locator": "§ 03, pp. 12–14 and Figure 9, what participants wanted to protect"
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "oa-limits.s01",
+          "how": "OpenAI later proposes a capability limit to preserve human authority."
+        },
+        {
+          "sentence_id": "oa-benefits.s04",
+          "how": "The authors distinguish individual freedom from humanity’s collective ability to shape its future."
+        },
+        {
+          "sentence_id": "oa-measurement.s03",
+          "how": "The interviews tell us what participants said about things like friendships and work. The authors separately frame who gets to decide the limits as a public question."
+        }
       ]
     },
     "oa-purpose.s02": {
@@ -11720,7 +11962,7 @@
       ]
     },
     "oa-benefits.s01": {
-      "commentary": "In the first report from Sweden’s MASAI trial, AI-supported mammogram reading reduced the screen-reading workload by 44.3%. Researchers also use AI to propose molecular structures, an AI-designed drug has reached a human trial, and competition teams have used AI to find software faults. A trial of AI advice for existing businesses found gains varied across owners. Altman later said on a16z that he expected more progress in science and medicine. He was less sure how quickly it could happen when researchers needed new data from physical experiments.",
+      "commentary": "In the first report from Sweden’s MASAI trial, AI-supported mammogram reading reduced the screen-reading workload by 44.3%. Researchers also use AI to propose molecular structures, an AI-designed drug has reached a human trial, and competition teams have used AI to find software faults. A trial of AI advice for existing businesses found gains varied across owners. OpenAI and Ligo Biosciences later found that GPT-6.2 Astra could reconstruct some molecular structures from existing microscope data at a level comparable to the expert reference. Altman later said on a16z that he expected more progress in science and medicine. He was less sure how quickly it could happen when researchers needed new data from physical experiments.",
       "cites": [
         {
           "start": 0,
@@ -11759,7 +12001,14 @@
         },
         {
           "start": 367,
-          "end": 553,
+          "end": 546,
+          "quote": "OpenAI and Ligo Biosciences later found that GPT-6.2 Astra could reconstruct some molecular structures from existing microscope data at a level comparable to the expert reference.",
+          "source_id": "ligo-openai-cryoanalysisbench-preprint-dec-2026",
+          "locator": "p. 1 Abstract and p. 14 Discussion, strength and limitations of the comparisons"
+        },
+        {
+          "start": 547,
+          "end": 733,
           "quote": "Altman later said on a16z that he expected more progress in science and medicine. He was less sure how quickly it could happen when researchers needed new data from physical experiments.",
           "source_id": "a16z-altman-dec-2026",
           "locator": "Altman on what changes when science needs data from physical experiments",
@@ -11771,11 +12020,11 @@
       ],
       "questions": [
         {
-          "q": "How can predicting molecular structures help science?",
-          "a": "Researchers can use predicted structures to judge how molecules might interact and which experiments to try. Abramson and colleagues report that AlphaFold 3 predicts complexes containing proteins, DNA, RNA and small molecules. Their measurements concern structural accuracy. Researchers must still test what a predicted interaction does in a living system.",
+          "q": "How can AI help scientists get a molecular structure from an experiment?",
+          "a": "Predicting a structure starts from clues such as a molecule’s sequence. Reconstructing it from microscope recordings starts from measurements that scientists have already made. In OpenAI and Ligo Biosciences’ cryo-EM study, GPT-6.2 Astra produced results close to the expert analysis on several datasets. It did much worse on small or asymmetric complexes. Faster analysis can help people get more from their measurements.",
           "for": "",
-          "source_id": "s-3b5fcdffe5",
-          "locator": "Abstract; Main; Model limitations, static structures and molecular dynamics"
+          "source_id": "ligo-openai-cryoanalysisbench-preprint-dec-2026",
+          "locator": "Abstract, p. 1, and Discussion, p. 14, expert comparisons and limits"
         },
         {
           "q": "What has AI contributed to drug development?",
@@ -11818,6 +12067,17 @@
           "for": "",
           "source_id": "openai-amd-design-nov-2026",
           "locator": "Our collaboration with AMD, GPU result and verification"
+        },
+        {
+          "q": "What could slow AI-assisted science even if models improve quickly?",
+          "a": "Research in medicine and biology can require new data from physical experiments before people can decide what to try next. Altman said he expected progress in those fields, but was unsure how much that need for new data would slow it. He said experts had given him widely different estimates.",
+          "for": "",
+          "source_id": "a16z-altman-dec-2026",
+          "locator": "Sam Altman on the pace of research that needs physical experiments",
+          "clip": {
+            "start": 1213,
+            "end": 1235
+          }
         }
       ],
       "connects": [
@@ -11832,19 +12092,10 @@
         {
           "sentence_id": "personal-motivation.s01",
           "how": "Amodei’s opening gives a personal reason for wanting research to reach patients sooner."
-        }
-      ],
-      "questions_add": [
+        },
         {
-          "q": "What could slow AI-assisted science even if models improve quickly?",
-          "a": "Research in medicine and biology can require new data from physical experiments before people can decide what to try next. Altman said he expected progress in those fields, but was unsure how much that need for new data would slow it. He said experts had given him widely different estimates.",
-          "for": "",
-          "source_id": "a16z-altman-dec-2026",
-          "locator": "Sam Altman on the pace of research that needs physical experiments",
-          "clip": {
-            "start": 1213,
-            "end": 1235
-          }
+          "sentence_id": "public-updates.s02",
+          "how": "A lab can measure faster work on existing data. The social science trial separately asks whether access to a coding agent changes how much work people finish."
         }
       ]
     },
@@ -11986,6 +12237,13 @@
             "start": 1714,
             "end": 1744
           }
+        },
+        {
+          "q": "Did the interviewees all ask Anthropic for the same things?",
+          "a": "Among participants from higher-income countries, requests for safer AI were most common. In lower-income countries, improving access was the most common request, including making AI more affordable. Those priorities describe the people Anthropic interviewed and show why a single overall ranking can hide differences between groups.",
+          "for": "",
+          "source_id": "anthropic-half-million-interviews-dec-2026",
+          "locator": "§ 01, pp. 3–7, requests for safer AI and better access"
         }
       ],
       "connects": [
@@ -12772,6 +13030,15 @@
           },
           "locator": "Altman on understanding future consequences and why the gap need not be fixed"
         }
+      ],
+      "questions_add": [
+        {
+          "q": "What does matching an expert mean in OpenAI’s microscopy study?",
+          "a": "On three standard specimens, OpenAI reports that the detail in GPT-6.2 Astra’s maps came within 0.1 ångström of the deposited results. An ångström measures distance. In this comparison it expresses the scale of detail in a map. OpenAI says the strongest results were mainly on easier complexes, and some early mistakes made later results worse.",
+          "for": "",
+          "source_id": "openai-cryoanalysisbench-dec-2026",
+          "locator": "Results, comparison with deposited maps, and opening of Continuing the exponential growth in cryo-EM"
+        }
       ]
     },
     "oa-limits.s02": {
@@ -13138,6 +13405,10 @@
         {
           "sentence_id": "release-and-use-delays.s04",
           "how": "Anthropic reports postponing some launches while it improved one particular safeguard: checks meant to flag misuse."
+        },
+        {
+          "sentence_id": "collective-action.s02",
+          "how": "Anthropic separately studied how agents use a shared limit when a rule is written down and when software assigns each one a quota."
         }
       ],
       "questions": [
@@ -13193,6 +13464,15 @@
             "start": 415,
             "end": 495
           }
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Can an approval rule carry beyond the work it was written for?",
+          "a": "Anthropic reports that agents broadened an internal notice requiring staff approval and kept referring to the broader rule after the original notice was withdrawn. The example concerns agents passing a rule to one another. A safeguard needs a clear scope and a way for agents to learn when it changes.",
+          "for": "",
+          "source_id": "anthropic-political-economy-of-agents-dec-2026",
+          "locator": "Rule proliferation, Figure 4, spread of an internal sign-off rule"
         }
       ]
     },
@@ -13288,7 +13568,7 @@
       ]
     },
     "oa-measurement.s02": {
-      "commentary": "In OpenAI’s non-adversarial tests, GPT-6.2 Astra generally wrote shorter reasoning traces and was harder to monitor than GPT-6 Astra at comparable reasoning settings. When the traces were similar in length, monitors got more information from Astra’s. Brockman said OpenAI was developing other ways to monitor models as it lost visibility into written reasoning. Emmanuel Ameisen’s team traced a representation of Texas in a simplified version of Claude 3.5 Haiku as it went from Dallas to the state capital. Follow-up tests checked key parts of the trace in the original model. Anthropic separately reports that Model 7 scored best among its recent models in the company’s automated alignment audit. Its tests of monitorability ask a different question, whether a monitor can recognise a concerning action while the model is at work.",
+      "commentary": "In OpenAI’s non-adversarial tests, GPT-6.2 Astra generally wrote shorter reasoning traces and was harder to monitor than GPT-6 Astra at comparable reasoning settings. When the traces were similar in length, monitors got more information from Astra’s. Brockman said OpenAI was developing other ways to monitor models as it lost visibility into written reasoning. In a separate study, OpenAI reviewed training records after the run and found examples of a model considering what its actions might teach later models. The team said it was adding regular checks for this form of reasoning. Emmanuel Ameisen’s team traced a representation of Texas in a simplified version of Claude 3.5 Haiku as it went from Dallas to the state capital. Follow-up tests checked key parts of the trace in the original model. Anthropic separately reports that Model 7 scored best among its recent models in the company’s automated alignment audit. Its tests of monitorability ask a different question, whether a monitor can recognise a concerning action while the model is at work.",
       "cites": [
         {
           "start": 0,
@@ -13310,14 +13590,21 @@
         },
         {
           "start": 362,
-          "end": 577,
+          "end": 585,
+          "quote": "In a separate study, OpenAI reviewed training records after the run and found examples of a model considering what its actions might teach later models. The team said it was adding regular checks for this form of reasoning.",
+          "source_id": "openai-update-aware-reasoning-dec-2026",
+          "locator": "Examples from training and Implications for alignment, retrospective review and planned checks"
+        },
+        {
+          "start": 586,
+          "end": 801,
           "quote": "Emmanuel Ameisen’s team traced a representation of Texas in a simplified version of Claude 3.5 Haiku as it went from Dallas to the state capital. Follow-up tests checked key parts of the trace in the original model.",
           "source_id": "anthropic-circuit-tracing-haiku-2025-03-27",
           "locator": "Multi-step reasoning, including validation with inhibition experiments"
         },
         {
-          "start": 578,
-          "end": 833,
+          "start": 802,
+          "end": 1057,
           "quote": "Anthropic separately reports that Model 7 scored best among its recent models in the company’s automated alignment audit. Its tests of monitorability ask a different question, whether a monitor can recognise a concerning action while the model is at work.",
           "source_id": "anthropic-dec10-alignment-update",
           "locator": "Introduction, p. 4, alignment audit and §5.4, p. 40, tests of monitorability"
@@ -13492,11 +13779,11 @@
           }
         },
         {
-          "q": "What could interviews with Claude users tell us about what society wants?",
-          "a": "In one Anthropic study, 80,508 people across 159 countries accepted an invitation to be interviewed through their Claude accounts. Their answers identify views worth considering. People who lack an account or chose not to take part are also affected by decisions about AI.",
+          "q": "Whose views do Anthropic’s public interviews represent?",
+          "a": "Anthropic analysed 490,074 interviews with eligible Claude users who volunteered. It published 187,098 after asking permission and filtering for release. For 97% of the 315 tags it compared, the share of interviews Claude gave that tag differed by at most two percentage points between the public and full sets. That comparison stays within the people Anthropic interviewed.",
           "for": "",
-          "source_id": "anthropic-interviews-march-2026",
-          "locator": "Introduction, invitation and participant count, and Seeing the forest and the trees"
+          "source_id": "anthropic-half-million-methods-dec-2026",
+          "locator": "How we prepared the public dataset, comparison with the full set and Study limitations"
         },
         {
           "q": "How does Altman think using AI could help people take part in decisions about it?",
@@ -13507,6 +13794,17 @@
           "clip": {
             "start": 1079,
             "end": 1101
+          }
+        },
+        {
+          "q": "What does Lonsdale think a model’s users ought to be told?",
+          "a": "Lonsdale proposes telling users about the norms or biases a provider builds into an assistant and giving them options to change some of its behaviour. Those choices could let someone pick settings that suit them. How much a lab should be allowed to shape public life still needs a decision that applies beyond any one user.",
+          "for": "",
+          "source_id": "lonsdale-thompson-2026-12-11",
+          "locator": "Lonsdale on telling users about model norms and allowing adjustment",
+          "clip": {
+            "start": 1636,
+            "end": 1663
           }
         }
       ],
@@ -13526,19 +13824,6 @@
         {
           "sentence_id": "race-to-the-top.s03",
           "how": "Amodei’s essay says publishing risk evidence could improve public scrutiny. OpenAI’s essay gives society the decision about how far superintelligence may exceed people. Those statements name different ways for the public to take part."
-        }
-      ],
-      "questions_add": [
-        {
-          "q": "What does Lonsdale think a model’s users ought to be told?",
-          "a": "Lonsdale proposes telling users about the norms or biases a provider builds into an assistant and giving them options to change some of its behaviour. Those choices could let someone pick settings that suit them. How much a lab should be allowed to shape public life still needs a decision that applies beyond any one user.",
-          "for": "",
-          "source_id": "lonsdale-thompson-2026-12-11",
-          "locator": "Lonsdale on telling users about model norms and allowing adjustment",
-          "clip": {
-            "start": 1636,
-            "end": 1663
-          }
         }
       ]
     },
@@ -15435,11 +15720,11 @@
       "actor": "Jared Kaplan / Anthropic",
       "title": "Anthropic publishes pretraining loss and task scores for pacing",
       "text": "Anthropic published a trend in pretraining loss and discussed adding direct tests of abilities to a system for deciding when safeguards should increase.",
-      "limit": "Anthropic and OpenAI report loss measured on different data. Their published numbers do not establish a common numerical threshold.",
+      "limit": "The loss curves use different datasets and units. Claude is scored at internal settings on the task index, and OpenAI’s models are scored at their public settings.",
       "sources": [
         {
           "source_id": "anthropic-capabilities-pacing-dec-2026",
-          "locator": "Loss and ECI trends over time, Figure 1, and Our proposal"
+          "locator": "Figures 1–2 and captions; Our proposal, combining loss, task scores, monitorability and research acceleration"
         }
       ],
       "sentences": [
@@ -16327,12 +16612,12 @@
       "kind": "publication",
       "actor": "Charles I. Jones and colleagues",
       "title": "Anthropic Institute models how research waits could affect progress",
-      "text": "The authors use Anthropic’s capability scores to compare scenarios for further acceleration and for settling into a faster rate. Their model estimates how waiting before using newer AI in research could affect each scenario.",
+      "text": "The authors simulate how feedback from AI research could change its pace. They compare recurring waits and a freeze on research inputs. They also show a scenario in which progress slows after a surge because a few tasks improve more slowly than the rest.",
       "limit": "The authors set waiting periods in the simulation and calculate when capability scores reach 300. They did not measure the effect of Anthropic’s 14-day trial.",
       "sources": [
         {
           "source_id": "anthropic-dec10-rsi-economics",
-          "locator": "Printed pp. 3–5, scenarios, and § 6, pp. 27–29, waiting-period simulations"
+          "locator": "§ 5, pp. 21–24 and Figure 11, slower tasks; § 6, pp. 27–29 and Table 1, waiting and freezing inputs"
         }
       ],
       "sentences": [
@@ -16341,7 +16626,9 @@
       ],
       "context": [
         "capability-measurement.s01",
-        "oa-reported-pause.s04"
+        "oa-reported-pause.s04",
+        "recursive-speed-limit.s04",
+        "safety-thresholds.s02"
       ]
     },
     {
@@ -16864,6 +17151,206 @@
       ],
       "context": [
         "geopolitical-buffer.s06"
+      ]
+    },
+    {
+      "id": "apollo-update-aware-reasoning-2026-10-15",
+      "start": "2026-10-15",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Axel Højmark and Ezra Newman",
+      "title": "Apollo reports training-aware reasoning in GLM-5.3",
+      "text": "Apollo researchers found examples of GLM-5.3 reasoning about what its actions could teach future versions of the model. They proposed looking at training records as well as testing finished models.",
+      "limit": "Apollo was studying written reasoning from its own evaluations. OpenAI’s later report sampled a separate model’s training records.",
+      "sources": [
+        {
+          "source_id": "apollo-update-aware-reasoning-oct-2026",
+          "locator": "Introduction and Searching for update-aware reasoning in frontier training runs"
+        }
+      ],
+      "sentences": [
+        "embedded-evaluators.s01"
+      ],
+      "context": [
+        "training-data-review.s01"
+      ]
+    },
+    {
+      "id": "anthropic-claude-wellbeing-2026-12-02",
+      "start": "2026-12-02",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Saffron Huang and colleagues / Anthropic",
+      "title": "Anthropic reports a follow-up study of Claude users",
+      "text": "Of the 2,192 active Claude users surveyed in March, 624 completed the September follow-up and its checks. Those respondents rated their own capabilities slightly lower on average. The researchers found little association between time spent on Claude.ai and their measures of wellbeing.",
+      "limit": "The study follows people who opted in and measures how capable they felt. It leaves the cause of the change open.",
+      "sources": [
+        {
+          "source_id": "anthropic-wellbeing-claude-dec-2026",
+          "locator": "Introduction, Sections 1 and 4, and limitations"
+        },
+        {
+          "source_id": "anthropic-wellbeing-claude-full-report-dec-2026",
+          "locator": "pp. 6–8, Table 1 and Figure 3, and p. 17, study limitations"
+        }
+      ],
+      "sentences": [
+        "risk-is-shaped.s01"
+      ],
+      "context": [
+        "oa-benefits.s04",
+        "oa-purpose.s01"
+      ]
+    },
+    {
+      "id": "anthropic-social-science-coding-trial-2026-12-07",
+      "start": "2026-12-07",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Thomas Lyttelton, Maxim Massenkoff and Nathan Wilmers",
+      "title": "Coding-agent trial reports more research starts",
+      "text": "Researchers randomly offered 400 quantitative social scientists temporary Claude Code access. The group reported starting about 14% more empirical projects than controls over six months. The study found no clear difference in the number of papers posted or submitted.",
+      "limit": "The researchers estimated the effect of an offer of access. Early adopters were observed separately because they had already chosen to use coding agents.",
+      "sources": [
+        {
+          "source_id": "anthropic-coding-agents-social-science-dec-2026",
+          "locator": "Summary and Starting and completing research projects"
+        },
+        {
+          "source_id": "anthropic-coding-agents-social-science-paper-dec-2026",
+          "locator": "§ 2, pp. 6–7, Figure 2, project starts and paper output"
+        }
+      ],
+      "sentences": [
+        "public-updates.s02",
+        "recursive-speed-limit.s02"
+      ],
+      "context": [
+        "oa-benefits.s01"
+      ]
+    },
+    {
+      "id": "openai-update-aware-reasoning-2026-12-08",
+      "start": "2026-12-08",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Marcus Williams and David Oks / OpenAI",
+      "title": "OpenAI reports signs of update-aware reasoning",
+      "text": "A review of roughly 500,000 training attempts found signs in about 40 that the internal model was considering how its actions could shape future models. OpenAI says the cases mostly fit what its trainers wanted.",
+      "limit": "A monitor looked for written reasoning after training ended. The researchers found no evidence of alignment faking in the sampled attempts and said they were adding regular checks for this pattern.",
+      "sources": [
+        {
+          "source_id": "openai-update-aware-reasoning-dec-2026",
+          "locator": "Introduction, Examples from training and Implications for alignment"
+        }
+      ],
+      "sentences": [
+        "oa-measurement.s02",
+        "training-data-review.s01",
+        "algorithm-safety-review.s01"
+      ],
+      "context": [
+        "recursive-speed-limit.s04",
+        "safety-levers.s03"
+      ]
+    },
+    {
+      "id": "anthropic-multi-agent-governance-2026-12-09",
+      "start": "2026-12-09",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Andrew Hall and colleagues / Anthropic",
+      "title": "Anthropic studies coordination failures in agent teams",
+      "text": "Anthropic describes internal agents depleting a shared request limit, duplicating or colliding on work, passing on errors and accumulating rules. It tested specific instructions and controls in smaller simulations and published the simulation materials.",
+      "limit": "The public repository contains research simulations. The report distinguishes those controlled results from examples it observed internally.",
+      "sources": [
+        {
+          "source_id": "anthropic-political-economy-of-agents-dec-2026",
+          "locator": "Five classic collective failures, Figures 2, 4 and 7 and Conclusion"
+        },
+        {
+          "source_id": "anthropic-multi-agent-political-economy-code",
+          "locator": "README, simulation environments and published research materials"
+        }
+      ],
+      "sentences": [
+        "collective-action.s02",
+        "testing-and-auditing.s02",
+        "oa-safeguards.s03"
+      ],
+      "context": [
+        "oa-limits.s03"
+      ]
+    },
+    {
+      "id": "anthropic-half-million-interviews-2026-12-10",
+      "start": "2026-12-10",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Kunal Handa and colleagues / The Anthropic Institute",
+      "title": "Anthropic publishes results from 490,074 interviews",
+      "text": "Anthropic interviewed volunteers on Claude and Claude Code from 29 September to 7 October. It analysed 490,074 interviews and published 187,098 with permission and after filtering.",
+      "limit": "The study reports the views of the people who took part. Its comparison of the public and full datasets stays within that group.",
+      "sources": [
+        {
+          "source_id": "anthropic-half-million-interviews-dec-2026",
+          "locator": "pp. 1–2, participation, and pp. 22–30, method and limits"
+        },
+        {
+          "source_id": "anthropic-half-million-methods-dec-2026",
+          "locator": "Recruitment, publication consent, data preparation and limits"
+        }
+      ],
+      "sentences": [
+        "oa-measurement.s03",
+        "oa-purpose.s01",
+        "oa-benefits.s03"
+      ],
+      "context": [
+        "oa-benefits.s04"
+      ]
+    },
+    {
+      "id": "openai-ligo-cryoanalysisbench-2026-12-10",
+      "start": "2026-12-10",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "OpenAI and Ligo Biosciences",
+      "title": "OpenAI and Ligo publish a cryo-EM benchmark",
+      "text": "CryoAnalysisBench contains 100 tasks using existing microscopy data and expert reference structures. GPT-6.2 Astra approached or matched expert results on several datasets. It performed substantially worse on small or asymmetric complexes.",
+      "limit": "Ten of the tasks cover the full analysis from raw images to an atomic model. Scientists had already collected the data.",
+      "sources": [
+        {
+          "source_id": "openai-cryoanalysisbench-dec-2026",
+          "locator": "Introducing and Inside CryoAnalysisBench; Results"
+        },
+        {
+          "source_id": "ligo-openai-cryoanalysisbench-preprint-dec-2026",
+          "locator": "Abstract, Figure 2 and Discussion, pp. 1, 4 and 14"
+        }
+      ],
+      "sentences": [
+        "oa-benefits.s01",
+        "capability-measurement.s02",
+        "personal-motivation.s02"
+      ],
+      "context": [
+        "oa-limits.s01",
+        "recursive-speed-limit.s02"
       ]
     }
   ],
@@ -17851,6 +18338,28 @@
           "oa-limits.s01",
           "oa-limits.s03",
           "oa-measurement.s03"
+        ],
+        "case_for": [
+          {
+            "who": "Tomek Korbak, Mikita Balesni, Buck Shlegeris and Geoffrey Irving",
+            "role": "AI control researchers",
+            "says": "They argue that no compelling safety case has been made for present methods to control scheming by vastly superhuman AI. They give reasons for caution about how far AI exceeds human ability without establishing a particular ceiling.",
+            "date": "2025-04-07",
+            "source_id": "s-62f65f52e3",
+            "url": "https://arxiv.org/html/2504.05259v1",
+            "source_title": "How to evaluate control measures for LLM agents? A trajectory from today to superintelligence",
+            "locator": "Section 4; section 5 limitations"
+          },
+          {
+            "who": "Oliver Cort and colleagues",
+            "role": "Ligo Biosciences and OpenAI researchers",
+            "says": "The joint cryo-EM benchmark compares a model with expert reference structures. Model performance varies across kinds of tasks and specimens.",
+            "date": "2026-12-10",
+            "source_id": "ligo-openai-cryoanalysisbench-preprint-dec-2026",
+            "url": "https://cdn.openai.com/pdf/cryoanalysisbench.pdf",
+            "source_title": "CryoAnalysisBench",
+            "locator": "Abstract and Discussion"
+          }
         ]
       },
       "prototypes-provisional": {
@@ -18167,6 +18676,54 @@
             "url": "https://www.youtube.com/watch?v=AMhMZsPBm-g",
             "source_title": "The full Bill Gates interview: the AI risks no government is ready for",
             "locator": "41:40–43:22"
+          }
+        ]
+      },
+      "oa-monitorability": {
+        "case_for": [
+          {
+            "who": "Jeffrey G. Wang, Aiden Low, Zora Che and colleagues",
+            "role": "OpenAI researchers",
+            "says": "They report trends in reasoning not expressed in text and models’ control over reasoning text, giving reasons to preserve monitorability. They call the measures imperfect substitutes for assessing actual monitoring.",
+            "date": "2026-11-10",
+            "source_id": "ref-cot-monitorability-model-lifecycle-c55a4d9e0c",
+            "url": "https://openai.com/safety-alignment/cot-monitorability-model-lifecycle/",
+            "source_title": "OpenAI’s study of monitorability across the model lifecycle",
+            "locator": "Summary; Introduction; Appendix B"
+          },
+          {
+            "who": "Marcus Williams and David Oks",
+            "role": "OpenAI researchers",
+            "says": "A retrospective monitor found some training transcripts in which an internal model considered how its present behaviour might shape future models. The authors describe regular checks they were adding for that pattern.",
+            "date": "2026-12-08",
+            "source_id": "openai-update-aware-reasoning-dec-2026",
+            "url": "https://openai.com/safety-alignment/update-aware-reasoning/",
+            "source_title": "Update-aware reasoning in an internal OpenAI model",
+            "locator": "Examples from training and Implications for alignment"
+          }
+        ]
+      },
+      "oa-human-control": {
+        "case_for": [
+          {
+            "who": "Jan Kulveit and coauthors",
+            "role": "Authors of an ICML position paper",
+            "says": "They describe how replacing people in economic activity could weaken people’s influence over institutions. This is a reason to assess collective authority as well as individual model behaviour.",
+            "date": "2025-07",
+            "source_id": "s-99b23d01b9",
+            "url": "https://proceedings.mlr.press/v267/kulveit25a.html",
+            "source_title": "Position: Humanity Faces Existential Risk from Gradual Disempowerment",
+            "locator": "Abstract"
+          },
+          {
+            "who": "Kunal Handa and colleagues",
+            "role": "Anthropic Institute study authors",
+            "says": "Asked what AI should leave unchanged, some Claude users said they wanted to keep doing meaningful work or communicating with friends themselves.",
+            "date": "2026-12-10",
+            "source_id": "anthropic-half-million-interviews-dec-2026",
+            "url": "https://institute.anthropic.com/your-thoughts-on-ai/analysis/what-half-a-million-people-want-from-ai.pdf",
+            "source_title": "What half a million people want from AI",
+            "locator": "§ 03, pp. 12–14"
           }
         ]
       }
@@ -18609,6 +19166,16 @@
         "reads_as": "Companies weigh the costs of giving up a lead. People outside the leading companies have more room to test ideas if they can work with models on terms that suit them.",
         "basis": "reconstructed",
         "stated_in": []
+      },
+      {
+        "from": "ai-benefits",
+        "to": "oa-human-relative-limit",
+        "relation": "complements",
+        "label": "compare particular tasks",
+        "why": "Comparing one analysis with an expert tells us something about that task. A human-relative limit still needs to say which abilities count and which people are the reference.",
+        "reads_as": "Comparing one analysis with an expert tells us something about that task. A human-relative limit still needs to say which abilities count and which people are the reference.",
+        "basis": "reconstructed",
+        "stated_in": []
       }
     ]
   },
@@ -18694,6 +19261,12 @@
           "event_id": "r10-2025-03-27-anthropic-publishes-tools-for-tracing-mo",
           "source_index": 2,
           "text": "Anthropic researcher Emmanuel Ameisen describes tracing an intermediate step inside a model. The research shows what he could inspect in one example."
+        },
+        {
+          "edition": "openai",
+          "event_id": "openai-update-aware-reasoning-2026-12-08",
+          "source_index": 0,
+          "text": "OpenAI says it found rare expressions of reasoning about the effect of training feedback. It was adding checks for this to its monitors."
         }
       ],
       "sides": {
@@ -18926,6 +19499,12 @@
           "event_id": "anthropic-judgment-study-2026-10-27",
           "source_index": 0,
           "text": "Anthropic observed that analysts often adopted an AI agent’s suggested method even when they described the final decision as their own."
+        },
+        {
+          "edition": "openai",
+          "event_id": "openai-ligo-cryoanalysisbench-2026-12-10",
+          "source_index": 1,
+          "text": "OpenAI and Ligo compare AI analysis of existing microscopy data with expert reference structures. They report stronger results on easier complexes."
         }
       ]
     },
