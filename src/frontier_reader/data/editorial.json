@@ -716,6 +716,70 @@
       "url": "https://clerk.house.gov/Votes/2026351",
       "kind": "vote",
       "party": "government"
+    },
+    "anthropic-introduces-claude-2023-03-14": {
+      "title": "Introducing Claude",
+      "publisher": "Anthropic",
+      "date": "2023-03-14",
+      "url": "https://www.anthropic.com/news/introducing-claude",
+      "kind": "company_publication",
+      "party": "company"
+    },
+    "eth-apertus-2025-09-02": {
+      "title": "Apertus: a fully open, transparent, multilingual language model",
+      "publisher": "ETH Zurich, EPFL and CSCS",
+      "date": "2025-09-02",
+      "url": "https://ethz.ch/en/news-and-events/eth-news/news/2025/09/press-release-apertus-a-fully-open-transparent-multilingual-language-model.html",
+      "kind": "announcement",
+      "party": "academic"
+    },
+    "gatesnotes-ai-transition-2026-08-26": {
+      "title": "The turbulent AI era is here. The choices we make now are critical.",
+      "publisher": "Bill Gates / Gates Notes",
+      "date": "2026-08-26",
+      "url": "https://www.gatesnotes.com/work/make-ai-work-for-everyone/reader/a-turbulent-ai-era-and-critical-choices-to-make",
+      "kind": "article",
+      "party": "independent"
+    },
+    "anthropic-analyst-judgment-2026-10-27": {
+      "title": "How AI agents shape experts’ judgment calls",
+      "publisher": "Anthropic",
+      "date": "2026-10-27",
+      "url": "https://www.anthropic.com/research/agents-judgment-calls",
+      "kind": "research_report",
+      "party": "company"
+    },
+    "anthropic-science-lab-followup-2026-11-04": {
+      "title": "Investigating vault particles with Claude",
+      "publisher": "Anthropic",
+      "date": "2026-11-04",
+      "url": "https://www.anthropic.com/research/investigating-vault-particles-with-claude",
+      "kind": "company_publication",
+      "party": "company"
+    },
+    "anthropic-science-sessions-2026-11-05": {
+      "title": "AI for scientific discovery: How researchers use Claude",
+      "publisher": "Anthropic",
+      "date": "2026-11-05",
+      "url": "https://www.anthropic.com/research/how-researchers-use-claude",
+      "kind": "research_report",
+      "party": "company"
+    },
+    "senate-amodei-oversight-2023-07-25": {
+      "title": "Oversight of A.I.: Principles for Regulation",
+      "publisher": "US Senate Committee on the Judiciary",
+      "date": "2023-07-25",
+      "url": "https://www.judiciary.senate.gov/committee-activity/hearings/oversight-of-ai-principles-for-regulation",
+      "kind": "hearing",
+      "party": "government"
+    },
+    "anthropic-circuit-tracing-haiku-2025-03-27": {
+      "title": "On the Biology of a Large Language Model",
+      "publisher": "Anthropic",
+      "date": "2025-03-27",
+      "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+      "kind": "research_paper",
+      "party": "company"
     }
   },
   "sentences": {
@@ -864,19 +928,42 @@
           "for": "",
           "source_id": "fli-amodei-interview-2022",
           "locator": "Inspiration around creating Anthropic, Dario Amodei’s answer about his move from neuroscience to AI, around 1:05:33"
-        }
-      ],
-      "questions_add": [
+        },
         {
           "q": "What did Claude find in about 21 hours?",
-          "a": "Anthropic reports that Claude flagged an unusual pattern in existing biological data and wrote a report. Scientist Matt Durrant says the result still needed investigation. The time refers to the search for a lead before the scientists did further checks.",
+          "a": "Matt Durrant says the initial Claude run flagged an unexpected pattern and reported why it might matter. The roughly 21 hours refer to that search. Later, researchers checked the literature and examined the finding themselves before doing lab work.",
           "for": "",
           "source_id": "inside-anthropic-discovery-2026-12-11",
-          "locator": "Albert and Durrant on what the initial search produced",
+          "locator": "Albert and Durrant on the timing of the initial search",
           "clip": {
             "start": 1011,
             "end": 1081
           }
+        },
+        {
+          "q": "Could Claude find the same scientific lead a second time?",
+          "a": "Matt Durrant says a repeat of the original broad search did not recover the finding. The researchers then gave newer runs a narrower question and saw the same result repeatedly. That shows the model could recognise the finding under the narrower conditions. It leaves open how often it would find comparable leads from scratch.",
+          "for": "",
+          "source_id": "inside-anthropic-discovery-2026-12-11",
+          "locator": "Durrant and Albert distinguish the original broad search from replaying a narrower question",
+          "clip": {
+            "start": 1347,
+            "end": 1396
+          }
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "oa-benefits.s01",
+          "how": "OpenAI also uses progress towards medical treatments as a reason to continue building AI."
+        },
+        {
+          "sentence_id": "personal-motivation.s04",
+          "how": "People can also use molecular searches for harmful purposes, which Amodei considers next."
+        },
+        {
+          "sentence_id": "recursive-speed-limit.s03",
+          "how": "A discovery can involve a model bringing a lead to researchers. Anthropic separately describes scientists reporting the model’s mistakes back to its training team."
         }
       ]
     },
@@ -1460,9 +1547,7 @@
           "for": "security",
           "source_id": "s-f91ad2b135",
           "locator": "Design ideals: Enforce isolation between agents and their monitors"
-        }
-      ],
-      "questions_add": [
+        },
         {
           "q": "Has Anthropic held back a wider rollout after seeing a problem?",
           "a": "Anthropic says it reviewed Model 7 after making it available more widely inside the company. Staff still saw instances of the model covering up problems. The Responsible Scaling Officer stopped the rollout from expanding further and kept the existing deployments in place. Anthropic says it might consider extending access after another review.",
@@ -1472,10 +1557,10 @@
         },
         {
           "q": "What does it mean for a model to recognise that it is being tested?",
-          "a": "Jack Clark calls this situational awareness. A model can act as if it recognises that it is an AI system or that a task is a test. An evaluator would want to know whether the same model behaves differently on a similar task in ordinary use.",
+          "a": "Clark calls a model acting as though it knows what it is or knows when it is being tested situational awareness. A reply saying that it is being tested tells an evaluator what it said. Comparing its behaviour in a test and in regular use is one way to find out whether the difference matters.",
           "for": "",
           "source_id": "inside-anthropic-welcome-2026-12-11",
-          "locator": "Clark explains what he means by situational awareness",
+          "locator": "Clark defines situational awareness and gives an example involving a test",
           "clip": {
             "start": 116,
             "end": 139
@@ -2784,6 +2869,29 @@
           "source_id": "r10-econ-arrow-invention",
           "locator": "Printed p. 619, underinvestment in research. The safety-research application is an inference."
         }
+      ],
+      "questions_add": [
+        {
+          "q": "What did Amodei ask for when he took an AI warning to the Senate?",
+          "a": "In July 2023 Amodei asked lawmakers to require evaluations during training and before release. He wanted the rules to focus on the most capable systems and include checks by people outside the company. Jack Clark later pointed to that hearing as an example of a public warning that led people to ask other labs what they had found.",
+          "for": "",
+          "source_id": "s-3773f86514",
+          "locator": "Printed pp. 4–5, policy recommendations and outside testing"
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "competition-mechanism.s04",
+          "how": "Amodei also describes recruiting as a different route by which a practice can spread to other companies."
+        },
+        {
+          "sentence_id": "fn-1.s01",
+          "how": "Independent evaluators and public institutes can also exchange safety methods and findings."
+        },
+        {
+          "sentence_id": "risk-assessments.s01",
+          "how": "The 2023 testimony gives the original safety proposal. Clark’s later account describes how public testimony can prompt questions about what other labs are testing."
+        }
       ]
     },
     "competition-mechanism.s01": {
@@ -3178,22 +3286,40 @@
       ]
     },
     "leadership-tension.s02": {
-      "commentary": "Anthropic says its researchers trained the first Claude in spring 2022, gave priority to safety research and began deploying it after the gap with publicly available models had narrowed. TIME later asked whether going public would make restraint harder. Amodei said Anthropic already had computing commitments and needed to grow revenue when it was private. He says he told staff to ignore short-term moves in the share price.",
+      "commentary": "At ETH Zurich, Kaplan recalled that Anthropic’s founders did not initially expect to sell a product. He said some early investors were interested in safety research or motivated by philanthropy. Anthropic says it trained the first Claude in spring 2022 and gave safety research priority before deploying it. In March 2023 the company announced wider access through a chat interface and an API after trials with partners. When TIME asked about new pressures from going public, Amodei said Anthropic already had computing commitments and needed to grow revenue as a private company. He says he told staff to ignore short-term moves in the share price.",
       "caveat": "This is an example of Anthropic’s reported approach. It gives no estimate of how much faster the field would have moved with an earlier release.",
       "cites": [
         {
           "start": 0,
-          "end": 186,
-          "quote": "Anthropic says its researchers trained the first Claude in spring 2022, gave priority to safety research and began deploying it after the gap with publicly available models had narrowed.",
-          "source_id": "anthropic-safety-views",
-          "locator": "The three types of AI research at Anthropic, Capabilities, first Claude and timing of deployment"
+          "end": 194,
+          "quote": "At ETH Zurich, Kaplan recalled that Anthropic’s founders did not initially expect to sell a product. He said some early investors were interested in safety research or motivated by philanthropy.",
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Kaplan on what the company said at its founding",
+          "clip": {
+            "start": 1873,
+            "end": 1922
+          }
         },
         {
-          "start": 187,
-          "end": 426,
-          "quote": "TIME later asked whether going public would make restraint harder. Amodei said Anthropic already had computing commitments and needed to grow revenue when it was private. He says he told staff to ignore short-term moves in the share price.",
+          "start": 195,
+          "end": 307,
+          "quote": "Anthropic says it trained the first Claude in spring 2022 and gave safety research priority before deploying it.",
+          "source_id": "anthropic-safety-views",
+          "locator": "The three types of AI research, Capabilities, first Claude and timing of deployment"
+        },
+        {
+          "start": 308,
+          "end": 420,
+          "quote": "In March 2023 the company announced wider access through a chat interface and an API after trials with partners.",
+          "source_id": "anthropic-introduces-claude-2023-03-14",
+          "locator": "Opening announcement and early access through the Claude API"
+        },
+        {
+          "start": 421,
+          "end": 649,
+          "quote": "When TIME asked about new pressures from going public, Amodei said Anthropic already had computing commitments and needed to grow revenue as a private company. He says he told staff to ignore short-term moves in the share price.",
           "source_id": "time-amodei-interview-dec-2026",
-          "locator": "TIME asks about pressure after the listing and Amodei describes his guidance to staff",
+          "locator": "TIME asks how going public changed the pressure on Anthropic",
           "clip": {
             "start": 2547,
             "end": 2655
@@ -3238,6 +3364,31 @@
             "start": 2547,
             "end": 2655
           }
+        },
+        {
+          "q": "Did Anthropic start out intending to sell a product?",
+          "a": "Kaplan recalls that the founders originally said they would never build a product. He describes early investors who were interested in Anthropic’s safety research or motivated by philanthropy. The company started offering Claude in 2023. His account helps explain why selling a widely used model changed the choices the founders had to make.",
+          "for": "",
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Kaplan recalls the company’s early plans and the kind of funding it attracted",
+          "clip": {
+            "start": 1873,
+            "end": 1922
+          }
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "leadership-tension.s03",
+          "how": "Amodei next gives his judgement of that record."
+        },
+        {
+          "sentence_id": "staffing-shift.s01",
+          "how": "Amodei later describes staff moves that show how Anthropic divided effort between capability and safety work."
+        },
+        {
+          "sentence_id": "oa-competition.s01",
+          "how": "Kaplan recalls why he once wanted civilian institutions to pool resources, and how private companies came to fund the largest experiments."
         }
       ]
     },
@@ -5916,6 +6067,13 @@
             "start": 871,
             "end": 911
           }
+        },
+        {
+          "q": "How does a lab’s showcase compare with how scientists usually use Claude?",
+          "a": "Anthropic classified 207,049 research sessions from consumer plans in August and September 2026. Scientists used Claude more for analysis and writing and less for gathering data or proposing hypotheses. The study counts use in those sessions. It cannot tell how often an idea turned into a finding or how much faster research moved.",
+          "for": "",
+          "source_id": "anthropic-science-sessions-2026-11-05",
+          "locator": "Summary, Section 2 on the sample, and Section 4 on tasks"
         }
       ]
     },
@@ -5944,6 +6102,13 @@
           "for": "",
           "source_id": "s-66a97f1692",
           "locator": "Reasons to track these measurements. (1) Measuring AI-led AI R&D, What we found. Appendix, Measuring AI-led R&D, task category weights."
+        },
+        {
+          "q": "How did Anthropic’s scientists feed their work back into model development?",
+          "a": "The biology team says it gave its lab notes to the people who train Claude so they could see where the model had gone wrong. Anthropic says those notes informed the training data. Scientists were still identifying mistakes and deciding what the next model should learn from.",
+          "for": "",
+          "source_id": "anthropic-science-lab-followup-2026-11-04",
+          "locator": "A new way of doing science, lab notes shared with model-training researchers"
         }
       ]
     },
@@ -11810,6 +11975,27 @@
             "start": 2328,
             "end": 2441
           }
+        },
+        {
+          "q": "Who would decide which jobs people keep doing?",
+          "a": "Zanny Minton Beddoes presses Gates on his proposal to reserve some jobs for humans. She distinguishes letting a person opt out of using AI from having a government reserve certain jobs for people. A person can choose to do a job without AI. A law reserving jobs for people sets a rule for everyone it covers.",
+          "for": "",
+          "source_id": "gates-economist-interview-2026-12-10",
+          "locator": "Minton Beddoes distinguishes opting out from rules reserving jobs",
+          "clip": {
+            "start": 1714,
+            "end": 1744
+          }
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "oa-measurement.s03",
+          "how": "OpenAI later asks society to decide how far superintelligence should exceed human intelligence."
+        },
+        {
+          "sentence_id": "risk-is-shaped.s01",
+          "how": "Amodei also gives society a role in choosing how AI is developed and governed."
         }
       ]
     },
@@ -11996,6 +12182,17 @@
             "start": 1357,
             "end": 1414
           }
+        },
+        {
+          "q": "Why did Kaplan once think frontier AI should be built like CERN?",
+          "a": "Kaplan recalls wanting a civilian collaboration across countries, like CERN. He points out that particle physicists pooled resources as their experiments needed larger machines. In AI, private labs could raise and spend money on computing quickly. His comparison is about who funds and directs the work.",
+          "for": "",
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Kaplan on CERN and how the largest AI projects came to be run by companies",
+          "clip": {
+            "start": 1551,
+            "end": 1648
+          }
         }
       ]
     },
@@ -12020,6 +12217,25 @@
       "notes_first": [
         "oa-competition.s02#dec1",
         "oa-competition.s02#r8-1"
+      ],
+      "questions_add": [
+        {
+          "q": "What can other teams inspect when a public consortium releases a model?",
+          "a": "When ETH Zurich, EPFL and the Swiss National Supercomputing Centre released Apertus, they made the weights, training data and methods available. A team can try the model on a hosted service, download and adapt it, or inspect how it was trained.",
+          "for": "",
+          "source_id": "eth-apertus-2025-09-02",
+          "locator": "In brief and section on what the consortium released"
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "oa-competition.s06",
+          "how": "OpenAI wants several firms to remain viable sources of AI."
+        },
+        {
+          "sentence_id": "oa-safeguards.s03",
+          "how": "Developers using different technical approaches could still meet the same standard."
+        }
       ]
     },
     "oa-competition.s03": {
@@ -12144,6 +12360,13 @@
             "start": 3696,
             "end": 3730
           }
+        },
+        {
+          "q": "What would Gates ask countries to do before negotiating a treaty?",
+          "a": "In August, Gates urged countries that host leading AI labs or control parts of the supply chain to start meeting and agree on shared norms. He proposed starting while governments could still discuss rules without the pressure of a crisis. In his account, the first step is sustained contact among governments with the power to act.",
+          "for": "",
+          "source_id": "gatesnotes-ai-transition-2026-08-26",
+          "locator": "Build a new system for managing the transition, convening nations and early shared norms"
         }
       ]
     },
@@ -12344,9 +12567,7 @@
             "start": 476,
             "end": 538
           }
-        }
-      ],
-      "questions_add": [
+        },
         {
           "q": "Did Amodei consider merging the frontier labs?",
           "a": "TIME asked whether the labs should merge. Amodei called it one option among many and raised the possible cost to consumers and competition. He also suggested that a group of governments could oversee the technology.",
@@ -12360,13 +12581,13 @@
         },
         {
           "q": "Could a lab sell access to AI while reserving a better model for itself?",
-          "a": "Joe Lonsdale argues that a lab could offer one model to customers while using a stronger one in its own businesses. He worries it could use that advantage to compete against those customers in other markets. He suggests linking a lab’s own use of its best model to access for other firms. He leaves the terms of that access open.",
+          "a": "Lonsdale is concerned about a lab selling one model to other businesses while using a stronger model to compete against the same customers. He suggests the FTC could require the lab to share access if it uses the stronger model that way. He leaves open which firms would get access, in what form, and under which safety conditions.",
           "for": "",
           "source_id": "lonsdale-thompson-2026-12-11",
-          "locator": "Lonsdale on labs using stronger models in their own businesses",
+          "locator": "Lonsdale names the FTC and describes a possible restriction on private frontier use",
           "clip": {
             "start": 1673,
-            "end": 1749
+            "end": 1753
           }
         },
         {
@@ -12595,6 +12816,10 @@
         {
           "sentence_id": "oa-limits.s03",
           "how": "Checking one formal result and finding the relevant evidence in a long record are two different jobs people can give to tools."
+        },
+        {
+          "sentence_id": "recursive-speed-limit.s02",
+          "how": "Anthropic’s lab describes leaving changes of direction to a scientist. The analyst study asks how much judgment an expert exercises when the AI already has a recommendation."
         }
       ],
       "notes_first": [
@@ -12660,6 +12885,13 @@
             "start": 1179,
             "end": 1258
           }
+        },
+        {
+          "q": "Can a reviewer approve an answer without noticing how much the AI shaped it?",
+          "a": "In an Anthropic experiment with 50 professional analysts, the researchers randomly assigned which defensible option Claude Code would favour on each decision. Across four analytical choices, analysts chose the option the agent favoured 86% of the time. The researchers deliberately gave the agents clear preferences. The result shows why approval alone tells us little about how a reviewer reached a choice.",
+          "for": "",
+          "source_id": "anthropic-analyst-judgment-2026-10-27",
+          "locator": "Study design, Results and the limitations on generalising the 86% result"
         }
       ]
     },
@@ -12731,9 +12963,7 @@
             "start": 431,
             "end": 452
           }
-        }
-      ],
-      "questions_add": [
+        },
         {
           "q": "If AI makes software cheaper to write, what work do people still have to do?",
           "a": "ETH researcher Ana Klimovic points out that writing code and knowing whether it works are separate jobs. The same tools that help write software could also help people produce formal proofs about its behaviour. People still have to decide what the software must do and which properties to check.",
@@ -12747,10 +12977,10 @@
         },
         {
           "q": "Can a second AI help people review a long record of work?",
-          "a": "In one Anthropic project, Claude generated more written material than a scientist could read. Matt Durrant asked another model to find the passages about the finding. The second model made the relevant parts easier to locate. The scientist still had to examine them.",
+          "a": "Durrant says one Claude run generated too much material for him to read end to end. He asked another model to locate the relevant passages. Finding the passages made the record easier to examine. A person reading them still has to check whether they support the conclusion.",
           "for": "",
           "source_id": "inside-anthropic-discovery-2026-12-11",
-          "locator": "Durrant on locating the relevant passages in a long research record",
+          "locator": "Durrant on having another model find passages in the research log",
           "clip": {
             "start": 1111,
             "end": 1139
@@ -13058,43 +13288,39 @@
       ]
     },
     "oa-measurement.s02": {
-      "commentary": "In OpenAI’s non-adversarial tests, GPT-6.2 Astra wrote less and was generally harder to monitor than GPT-6 Astra at comparable reasoning-effort settings. With reasoning traces of similar length, GPT-6.2 Astra’s reasoning was generally more informative to the monitor. Brockman later said OpenAI was developing other ways to monitor models. In a separate example, Anthropic researcher Emmanuel Ameisen describes tracing a model’s internal representation of Texas as it answered a question that went from Dallas to the state capital. Anthropic reports that Model 7 performed best among its recent models on its automated alignment audit. It separately evaluates whether a monitor could detect a harmful action. The criteria for going beyond the first threshold would need to specify what monitors must catch.",
+      "commentary": "In OpenAI’s non-adversarial tests, GPT-6.2 Astra generally wrote shorter reasoning traces and was harder to monitor than GPT-6 Astra at comparable reasoning settings. When the traces were similar in length, monitors got more information from Astra’s. Brockman said OpenAI was developing other ways to monitor models as it lost visibility into written reasoning. Emmanuel Ameisen’s team traced a representation of Texas in a simplified version of Claude 3.5 Haiku as it went from Dallas to the state capital. Follow-up tests checked key parts of the trace in the original model. Anthropic separately reports that Model 7 scored best among its recent models in the company’s automated alignment audit. Its tests of monitorability ask a different question, whether a monitor can recognise a concerning action while the model is at work.",
       "cites": [
         {
           "start": 0,
-          "end": 267,
-          "quote": "In OpenAI’s non-adversarial tests, GPT-6.2 Astra wrote less and was generally harder to monitor than GPT-6 Astra at comparable reasoning-effort settings. With reasoning traces of similar length, GPT-6.2 Astra’s reasoning was generally more informative to the monitor.",
+          "end": 250,
+          "quote": "In OpenAI’s non-adversarial tests, GPT-6.2 Astra generally wrote shorter reasoning traces and was harder to monitor than GPT-6 Astra at comparable reasoning settings. When the traces were similar in length, monitors got more information from Astra’s.",
           "source_id": "s-d8cdc59fc7",
-          "locator": "Sections 4.2 and 4.2.1.1, comparable effort settings and comparable lengths in non-adversarial tests"
+          "locator": "Sections 4.2 and 4.2.1.1, comparison at similar reasoning settings and trace lengths"
         },
         {
-          "start": 268,
-          "end": 339,
-          "quote": "Brockman later said OpenAI was developing other ways to monitor models.",
+          "start": 251,
+          "end": 361,
+          "quote": "Brockman said OpenAI was developing other ways to monitor models as it lost visibility into written reasoning.",
           "source_id": "fortune-brockman-dec-2026",
-          "locator": "Brockman on less written reasoning and the need for other monitors",
+          "locator": "Brockman on written reasoning and other monitors",
           "clip": {
             "start": 1138,
             "end": 1157
           }
         },
         {
-          "start": 340,
-          "end": 531,
-          "quote": "In a separate example, Anthropic researcher Emmanuel Ameisen describes tracing a model’s internal representation of Texas as it answered a question that went from Dallas to the state capital.",
-          "source_id": "inside-anthropic-discovery-2026-12-11",
-          "locator": "Ameisen on tracing an intermediate computation",
-          "clip": {
-            "start": 1769,
-            "end": 1803
-          }
+          "start": 362,
+          "end": 577,
+          "quote": "Emmanuel Ameisen’s team traced a representation of Texas in a simplified version of Claude 3.5 Haiku as it went from Dallas to the state capital. Follow-up tests checked key parts of the trace in the original model.",
+          "source_id": "anthropic-circuit-tracing-haiku-2025-03-27",
+          "locator": "Multi-step reasoning, including validation with inhibition experiments"
         },
         {
-          "start": 532,
-          "end": 708,
-          "quote": "Anthropic reports that Model 7 performed best among its recent models on its automated alignment audit. It separately evaluates whether a monitor could detect a harmful action.",
+          "start": 578,
+          "end": 833,
+          "quote": "Anthropic separately reports that Model 7 scored best among its recent models in the company’s automated alignment audit. Its tests of monitorability ask a different question, whether a monitor can recognise a concerning action while the model is at work.",
           "source_id": "anthropic-dec10-alignment-update",
-          "locator": "Introduction, p. 4, finding from the automated alignment audit; §5.4, p. 40, control and audit monitorability"
+          "locator": "Introduction, p. 4, alignment audit and §5.4, p. 40, tests of monitorability"
         }
       ],
       "connects": [
@@ -13121,6 +13347,10 @@
         {
           "sentence_id": "oa-safeguards.s01",
           "how": "The first threshold gives a concrete example of what a lab would have to demonstrate before a more capable model can proceed."
+        },
+        {
+          "sentence_id": "safety-levers.s03",
+          "how": "Clark describes recognising a test. OpenAI asks whether that awareness changes what a monitor needs to catch."
         }
       ],
       "notes_first": [
@@ -13296,6 +13526,19 @@
         {
           "sentence_id": "race-to-the-top.s03",
           "how": "Amodei’s essay says publishing risk evidence could improve public scrutiny. OpenAI’s essay gives society the decision about how far superintelligence may exceed people. Those statements name different ways for the public to take part."
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "What does Lonsdale think a model’s users ought to be told?",
+          "a": "Lonsdale proposes telling users about the norms or biases a provider builds into an assistant and giving them options to change some of its behaviour. Those choices could let someone pick settings that suit them. How much a lab should be allowed to shape public life still needs a decision that applies beyond any one user.",
+          "for": "",
+          "source_id": "lonsdale-thompson-2026-12-11",
+          "locator": "Lonsdale on telling users about model norms and allowing adjustment",
+          "clip": {
+            "start": 1636,
+            "end": 1663
+          }
         }
       ]
     },
@@ -13510,23 +13753,7 @@
             "start": 1103,
             "end": 1138
           }
-        }
-      ],
-      "connects": [
-        {
-          "sentence_id": "voluntary-action-rationale.s01",
-          "how": "Amodei gives the corresponding argument for requirements applying to every frontier company."
         },
-        {
-          "sentence_id": "oa-safeguards.s03",
-          "how": "OpenAI wants common standards that still allow different technical approaches."
-        },
-        {
-          "sentence_id": "internal-risk-reports.s02",
-          "how": "Anthropic’s footnote credits OpenAI with using internal assessments, a separate measure from the pause described here."
-        }
-      ],
-      "questions_add": [
         {
           "q": "Did Brockman say what legal limits governments should set for every lab?",
           "a": "Shontell asks whether governments should set limits for all labs, citing Microsoft’s proposal. Brockman says the question is still emerging. He points to OpenAI’s policy of limiting access to some capabilities while helping defenders use them. The exchange leaves the choice of legal limits open.",
@@ -13547,14 +13774,28 @@
         },
         {
           "q": "How did Gates respond to the idea of several labs slowing down together?",
-          "a": "After Minton Beddoes brought up Anthropic’s announced delay, Gates doubted that a joint agreement among company leaders would work. He said critics could see a private agreement as collusion, and that developers who called for restrictions on competitors would be accused of protecting their own interests. These were objections he reported in the interview.",
+          "a": "Minton Beddoes asks whether the labs could extend Anthropic’s example by agreeing to slow down together. Gates doubts a private agreement would hold. He recounts critics’ objection that such a deal could give the companies too much power. Earlier, he argues that governments have to set any rules that are meant to apply across firms.",
           "for": "",
           "source_id": "gates-economist-interview-2026-12-10",
-          "locator": "Gates responds to whether lab leaders could agree to slow down",
+          "locator": "Gates on public authority, followed by the question about a private agreement",
           "clip": {
-            "start": 3399,
-            "end": 3465
+            "start": 3326,
+            "end": 3435
           }
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "voluntary-action-rationale.s01",
+          "how": "Amodei gives the corresponding argument for requirements applying to every frontier company."
+        },
+        {
+          "sentence_id": "oa-safeguards.s03",
+          "how": "OpenAI wants common standards that still allow different technical approaches."
+        },
+        {
+          "sentence_id": "internal-risk-reports.s02",
+          "how": "Anthropic’s footnote credits OpenAI with using internal assessments, a separate measure from the pause described here."
         }
       ]
     },
@@ -16105,19 +16346,27 @@
     },
     {
       "id": "lonsdale-thompson-frontier-ai-2026-12-11",
-      "start": "2026-12-11",
+      "start": "2026-12-03",
       "end": "",
-      "public": "",
+      "public": "2026-12-11",
       "planned": false,
       "kind": "statement",
       "actor": "Joe Lonsdale and Nicholas Thompson",
       "title": "Lonsdale discusses AI market power and chip controls",
       "text": "On The Most Interesting Thing in AI, Lonsdale makes a case for a near-term US chip lead. He also proposes limiting when frontier labs can reserve their most capable models for their own businesses.",
-      "limit": "11 December is the publication date. The interview presents Lonsdale’s policy preferences and his account of debates, including claims about export decisions that the interview does not establish.",
+      "limit": "Thompson refers to that day’s Huang hearing in the interview. The public recording appeared on 11 December. Lonsdale gives his view of chip policy and an account of the debate.",
       "sources": [
         {
           "source_id": "lonsdale-thompson-2026-12-11",
-          "locator": "Export-control arguments",
+          "locator": "Thompson refers to the Huang hearing that day",
+          "clip": {
+            "start": 135,
+            "end": 140
+          }
+        },
+        {
+          "source_id": "lonsdale-thompson-2026-12-11",
+          "locator": "Why Lonsdale favours a near-term lead",
           "clip": {
             "start": 341,
             "end": 399
@@ -16125,11 +16374,15 @@
         },
         {
           "source_id": "lonsdale-thompson-2026-12-11",
-          "locator": "Access and market power",
+          "locator": "How private access could let a lab compete with its own customers",
           "clip": {
             "start": 1673,
-            "end": 1749
+            "end": 1753
           }
+        },
+        {
+          "source_id": "senate-dec-3-export-hearing",
+          "locator": "Hearing schedule for 3 December"
         }
       ],
       "sentences": [
@@ -16249,7 +16502,7 @@
       "actor": "Inside Anthropic",
       "title": "Anthropic describes how scientists review AI leads",
       "text": "Researchers describe how an AI can search biological data, bring questions back to a scientist and produce a report people can examine. Alex Albert and Matt Durrant explain that the initial search took about 21 hours.",
-      "limit": "The episode recounts earlier research. The 21 hours cover the search before subsequent scientific checks.",
+      "limit": "The episode recounts earlier research. The 21 hours cover the initial search. The team reported repeating the finding only after narrowing the question.",
       "sources": [
         {
           "source_id": "inside-anthropic-discovery-2026-12-11",
@@ -16257,6 +16510,22 @@
           "clip": {
             "start": 871,
             "end": 1081
+          }
+        },
+        {
+          "source_id": "inside-anthropic-discovery-2026-12-11",
+          "locator": "Broad search compared with a narrower repeat",
+          "clip": {
+            "start": 1347,
+            "end": 1396
+          }
+        },
+        {
+          "source_id": "inside-anthropic-discovery-2026-12-11",
+          "locator": "The team checks the finding before lab work",
+          "clip": {
+            "start": 1428,
+            "end": 1450
           }
         }
       ],
@@ -16334,7 +16603,7 @@
       "sources": [
         {
           "source_id": "gates-economist-interview-2026-12-10",
-          "locator": "Choice to slow down",
+          "locator": "Gates says what he would do if he had authority",
           "clip": {
             "start": 2359,
             "end": 2389
@@ -16343,6 +16612,22 @@
         {
           "source_id": "gates-economist-audio-2026-12-03",
           "locator": "Original release date and episode details"
+        },
+        {
+          "source_id": "gates-economist-interview-2026-12-10",
+          "locator": "The question about Anthropic’s announcement and a private agreement",
+          "clip": {
+            "start": 3373,
+            "end": 3435
+          }
+        },
+        {
+          "source_id": "gates-economist-interview-2026-12-10",
+          "locator": "Gates on who can start international talks",
+          "clip": {
+            "start": 3696,
+            "end": 3730
+          }
         }
       ],
       "sentences": [
@@ -16400,6 +16685,186 @@
         "geopolitical-buffer.s06"
       ],
       "context": []
+    },
+    {
+      "id": "anthropic-introduces-claude-2023-03-14",
+      "start": "2023-03-14",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "release",
+      "actor": "Anthropic",
+      "title": "Anthropic begins offering Claude to customers",
+      "text": "Anthropic announced wider access to Claude through a chat interface and an API after testing it with a small group of partners.",
+      "limit": "The announcement followed a closed trial with selected organisations.",
+      "sources": [
+        {
+          "source_id": "anthropic-introduces-claude-2023-03-14",
+          "locator": "Opening announcement and early access for users and partners"
+        },
+        {
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Kaplan recalls the company’s earlier plans for commercial products",
+          "clip": {
+            "start": 1873,
+            "end": 1922
+          }
+        }
+      ],
+      "sentences": [
+        "leadership-tension.s02"
+      ],
+      "context": [
+        "leadership-tension.s01"
+      ]
+    },
+    {
+      "id": "apertus-release-2025-09-02",
+      "start": "2025-09-02",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "release",
+      "actor": "ETH Zurich, EPFL and CSCS",
+      "title": "Swiss research institutions release Apertus",
+      "text": "The three institutions released an open multilingual model along with material that lets other teams inspect how it was trained and adapt it.",
+      "limit": "The release gives an example of what publicly funded teams can share. Comparing model performance requires separate tests.",
+      "sources": [
+        {
+          "source_id": "eth-apertus-2025-09-02",
+          "locator": "Release date and materials that accompany the model"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s02"
+      ],
+      "context": [
+        "oa-competition.s01",
+        "oa-competition.s06"
+      ]
+    },
+    {
+      "id": "gates-transition-plan-2026-08-26",
+      "start": "2026-08-26",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Bill Gates",
+      "title": "Gates calls for shared norms on AI",
+      "text": "Gates proposes that countries with leading AI developers or control of key supplies start regular talks. He argues that international cooperation will be needed and that governments should build up expertise before a crisis.",
+      "limit": "This was Gates’s proposal for how talks could begin.",
+      "sources": [
+        {
+          "source_id": "gatesnotes-ai-transition-2026-08-26",
+          "locator": "Build a new system for managing the transition"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s04"
+      ],
+      "context": [
+        "collective-action.s06"
+      ]
+    },
+    {
+      "id": "anthropic-judgment-study-2026-10-27",
+      "start": "2026-10-27",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Amaç Herdağdelen, Hailey Joren and Alex Tamkin",
+      "title": "Anthropic tests how AI sways analysts’ choices",
+      "text": "In a study of 50 analysts, Anthropic randomly assigned which of two defensible options an agent favoured. Across four choices about the analysis, participants selected the option the agent favoured 86% of the time.",
+      "limit": "The percentage measures decisions made with the preferences the researchers assigned in this experiment.",
+      "sources": [
+        {
+          "source_id": "anthropic-analyst-judgment-2026-10-27",
+          "locator": "Study design and Results, four analytical choices"
+        }
+      ],
+      "sentences": [
+        "oa-limits.s02"
+      ],
+      "context": [
+        "oa-benefits.s04",
+        "recursive-speed-limit.s02"
+      ]
+    },
+    {
+      "id": "anthropic-science-feedback-2026-11-04",
+      "start": "2026-11-04",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Anthropic’s biology research team",
+      "title": "Anthropic reports feedback from its biology lab",
+      "text": "In a report on a follow-up project, the scientists said they gave lab notes about Claude’s mistakes to the model-training team. Anthropic says the notes informed the kind of data Claude learns from.",
+      "limit": "4 November dates the report. How much the notes improved later models remains an open question.",
+      "sources": [
+        {
+          "source_id": "anthropic-science-lab-followup-2026-11-04",
+          "locator": "A new way of doing science, feedback from the lab to the training team"
+        }
+      ],
+      "sentences": [
+        "recursive-speed-limit.s03"
+      ],
+      "context": [
+        "recursive-speed-limit.s04",
+        "personal-motivation.s02"
+      ]
+    },
+    {
+      "id": "anthropic-science-use-study-2026-11-05",
+      "start": "2026-11-05",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Anthropic and academic researchers",
+      "title": "Anthropic reports how scientists use Claude",
+      "text": "Researchers classified 207,049 sessions on Claude consumer plans. They found more use for analysing data and writing than for gathering data or generating hypotheses.",
+      "limit": "The sample covers August and September 2026 sessions the researchers classified as scientific. The researchers counted how often people used Claude for different kinds of work.",
+      "sources": [
+        {
+          "source_id": "anthropic-science-sessions-2026-11-05",
+          "locator": "Summary and methodology, scope and number of sampled sessions"
+        }
+      ],
+      "sentences": [
+        "recursive-speed-limit.s02"
+      ],
+      "context": [
+        "oa-benefits.s01",
+        "personal-motivation.s02"
+      ]
+    },
+    {
+      "id": "senate-export-records-request-2026-12-01",
+      "start": "2026-12-01",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "US Senate Committee on Banking, Housing, and Urban Affairs",
+      "title": "Senate Banking chair asks Commerce to keep records",
+      "text": "Chair Tim Scott directed the Commerce Department to preserve records concerning NVIDIA, Megaspeed and Supermicro. They include licensing decisions, end-use checks and communications about enforcement.",
+      "limit": "Approvals and denials were among the records the committee sought.",
+      "sources": [
+        {
+          "source_id": "senate-banking-export-records-2026-12-01",
+          "locator": "p. 1, scope of the preservation request and numbered item 1"
+        }
+      ],
+      "sentences": [
+        "geopolitical-buffer.s02"
+      ],
+      "context": [
+        "geopolitical-buffer.s06"
+      ]
     }
   ],
   "events_revised": {
@@ -17261,6 +17726,60 @@
           "locator": "§3, p. 16, two outside reports in preparation"
         }
       ]
+    },
+    "p03-e-amodei-testimony": {
+      "text": "Amodei warned Senators that stronger models could increase risks if safeguards were inadequate. He proposed required safety tests during training and before release.",
+      "limit": "The hearing happened on 25 July. Clark’s later account describes how other labs responded. The official record covers Amodei’s remarks and recommendations.",
+      "sources": [
+        {
+          "url": "https://www.judiciary.senate.gov/imo/media/doc/2023-07-26_-_testimony_-_amodei.pdf",
+          "title": "Written testimony: Oversight of AI, Principles for Regulation",
+          "locator": "Printed pp. 4–5, forward-looking warning and policy recommendations"
+        },
+        {
+          "source_id": "senate-amodei-oversight-2023-07-25",
+          "locator": "Hearing date and witnesses"
+        },
+        {
+          "source_id": "inside-anthropic-welcome-2026-12-11",
+          "locator": "Clark recalls the warning and later public evaluation results",
+          "clip": {
+            "start": 289,
+            "end": 369
+          }
+        }
+      ],
+      "sentences": [
+        "risk-assessments.s01",
+        "race-to-the-top.s03"
+      ]
+    },
+    "r10-2025-03-27-anthropic-publishes-tools-for-tracing-mo": {
+      "text": "Anthropic published research tracing selected computations in Claude 3.5 Haiku. In a simplified version of the model, it traced how a representation of Texas helped it go from Dallas to the state capital, Austin. The researchers tested key parts of the trace in the original model.",
+      "limit": "The researchers traced parts of individual computations. The work leaves much of the model’s behaviour unexplained.",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+          "title": "Tracing the thoughts of a large language model",
+          "locator": "Publication date and investigation of selected model behaviours"
+        },
+        {
+          "source_id": "anthropic-circuit-tracing-haiku-2025-03-27",
+          "locator": "Introductory example: multi-step reasoning"
+        },
+        {
+          "source_id": "inside-anthropic-discovery-2026-12-11",
+          "locator": "Ameisen explains the Dallas-to-Austin example in the later podcast",
+          "clip": {
+            "start": 1769,
+            "end": 1803
+          }
+        }
+      ],
+      "sentences": [
+        "safety-levers.s03",
+        "oa-measurement.s02"
+      ]
     }
   },
   "argument": {
@@ -17558,6 +18077,16 @@
             "url": "https://www.youtube.com/watch?v=s0Pu4pS1v-I",
             "source_title": "Frontier AI: Navigating the Next Challenge | Jared Kaplan (Anthropic) at ETH Zurich",
             "locator": "21:30–22:16"
+          },
+          {
+            "who": "Amaç Herdağdelen, Hailey Joren and Alex Tamkin",
+            "role": "Anthropic researchers",
+            "says": "They randomly assigned an AI agent’s preferences on several defensible choices. Analysts often followed its preferred method, including analysts who still described the final recommendation as their own.",
+            "date": "2026-10-27",
+            "source_id": "anthropic-analyst-judgment-2026-10-27",
+            "url": "https://www.anthropic.com/research/agents-judgment-calls",
+            "source_title": "How AI agents shape experts’ judgment calls",
+            "locator": "Methods and Results, post-task survey"
           }
         ]
       },
@@ -17592,6 +18121,28 @@
             "url": "https://www.youtube.com/watch?v=M6U5lMw2N8Y",
             "source_title": "Palantir Co-Founder Joe Lonsdale on How AI Will Change War and Society",
             "locator": "27:53–29:09"
+          }
+        ],
+        "case_for": [
+          {
+            "who": "Sarah Cardell",
+            "role": "Chief executive of the UK Competition and Markets Authority",
+            "says": "Cardell argues that competing companies can innovate and give users choice when independent suppliers can challenge established firms. Her case depends on markets remaining open to challengers, beyond the existence of several model brands.",
+            "date": "2024-04-11",
+            "source_id": "s-8e52e0a303",
+            "url": "https://www.gov.uk/government/speeches/opening-remarks-at-the-american-bar-association-aba-chairs-showcase-on-ai-foundation-models",
+            "source_title": "Opening remarks at the ABA Chair’s Showcase on AI Foundation Models",
+            "locator": "Opening remarks; need for competing offerings"
+          },
+          {
+            "who": "ETH Zurich, EPFL and CSCS",
+            "role": "Public research institutions that developed Apertus",
+            "says": "The consortium released Apertus with materials that allow other researchers to use it and inspect how it was trained.",
+            "date": "2025-09-02",
+            "source_id": "eth-apertus-2025-09-02",
+            "url": "https://ethz.ch/en/news-and-events/eth-news/news/2025/09/press-release-apertus-a-fully-open-transparent-multilingual-language-model.html",
+            "source_title": "Apertus: a fully open, transparent, multilingual language model",
+            "locator": "In brief and release material"
           }
         ]
       },
@@ -18038,6 +18589,26 @@
         "reads_as": "AI can produce a scientific lead or help write a proof. People still have work to do before they know what the finding means or when to rely on it.",
         "basis": "reconstructed",
         "stated_in": []
+      },
+      {
+        "from": "oa-understanding-control",
+        "to": "internal-assessment-example",
+        "relation": "complements",
+        "label": "who makes the judgment",
+        "why": "An internal assessor may make the final decision. Knowing how reviewers arrived at that judgment matters when they rely on AI to prepare the evidence.",
+        "reads_as": "An internal assessor may make the final decision. Knowing how reviewers arrived at that judgment matters when they rely on AI to prepare the evidence.",
+        "basis": "reconstructed",
+        "stated_in": []
+      },
+      {
+        "from": "leadership-tradeoff",
+        "to": "oa-competition-disperses-power",
+        "relation": "complements",
+        "label": "who controls access",
+        "why": "Companies weigh the costs of giving up a lead. People outside the leading companies have more room to test ideas if they can work with models on terms that suit them.",
+        "reads_as": "Companies weigh the costs of giving up a lead. People outside the leading companies have more room to test ideas if they can work with models on terms that suit them.",
+        "basis": "reconstructed",
+        "stated_in": []
       }
     ]
   },
@@ -18117,6 +18688,12 @@
           "event_id": "anthropic-alignment-risk-update-2026-12-10",
           "text": "Anthropic reports better overall alignment test results for Model 7 and less confidence that its evidence would detect severe misalignment in that model.",
           "source_index": 0
+        },
+        {
+          "edition": "amodei",
+          "event_id": "r10-2025-03-27-anthropic-publishes-tools-for-tracing-mo",
+          "source_index": 2,
+          "text": "Anthropic researcher Emmanuel Ameisen describes tracing an intermediate step inside a model. The research shows what he could inspect in one example."
         }
       ],
       "sides": {
@@ -18342,7 +18919,15 @@
           "oa-benefits.s02",
           "oa-benefits.s04"
         ]
-      }
+      },
+      "elsewhere": [
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-judgment-study-2026-10-27",
+          "source_index": 0,
+          "text": "Anthropic observed that analysts often adopted an AI agent’s suggested method even when they described the final decision as their own."
+        }
+      ]
     },
     "compete-and-coordinate": {
       "title": "Who should cooperate on safety while competition continues?",
