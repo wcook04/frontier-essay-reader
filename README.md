@@ -19,7 +19,7 @@ python3 -m http.server 8770 --bind 127.0.0.1 --directory build/site
 
 Open [the local site](http://127.0.0.1:8770/). The essay is in the middle, its contents and topics are on the left, and the panel on the right explains the sentence you are reading: a paragraph, the questions you might ask with their answers, the facts from research, a timeline of the dated events behind it, the sources, what the other essay says on the same point, and a graph of the claims the sentence connects to. While changing the interface, run `npm run dev` in [`web/`](web/package.json) after `frontier-reader build web/public/data`.
 
-Press `/` to find a phrase in an essay, explanation, question, answer or source title. A result opens the matching question or source when possible. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
+Press `/` to search the essays, explanations, questions, answers and the titles of research notes, events and sources. On the [Astra system card](https://wcook04.github.io/frontier-essay-reader/#/sources?s=openai-gpt-6-3-astra-system-card), try filtering the passages by “parentheses”. Follow the explanation to see what the monitor missed, or open the linked PDF page. **Where this source is used** takes you back to the same passage in Sources. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
 
 ## Run locally
 

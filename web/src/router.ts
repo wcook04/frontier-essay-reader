@@ -1,32 +1,46 @@
 // The address names the view and what is selected in it, so every state can be linked and Back works.
 //   #/read/amodei                     an essay, following the reading position
 //   #/read/amodei/<sentence>          a selected sentence (?v=timeline|sources|compare, ?c=<claim in the graph>)
-//                                     (?q=<n> opens the nth question answered under the sentence)
+//                                     (?q=<n> for an answer, ?v=sources&n=<id> for a note or &cite=<n> for a phrase)
 //   #/compare   #/map?c=<claim>   #/map?r=<comparison>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
 //   #/questions?for=<kind of reader>&e=<essay>
 //   #/background?p=<piece>            what to know before reading; p opens one piece
 //   #/glossary?t=<term>               every defined term; t opens one
 
 import { useSyncExternalStore } from "react";
-import type { EditionId, ReaderKind } from "./api";
+import type { EditionId, NoteRef, ReaderKind } from "./api";
 
 /** The pane's views of a sentence. "notes" is the context, the one every sentence has. */
 export type PaneView = "notes" | "timeline" | "sources" | "compare";
 export const PANES: readonly PaneView[] = ["notes", "timeline", "sources", "compare"];
 
 export type Route =
-  | { view: "read"; edition: EditionId; sentence?: string; pane: PaneView; claim?: string; ask?: number }
+  | { view: "read"; edition: EditionId; sentence?: string; pane: PaneView; claim?: string; ask?: number; note?: string; cite?: number }
   | { view: "questions"; reader?: ReaderKind; edition?: EditionId }
   | { view: "background"; piece?: number }
   | { view: "glossary"; term?: string }
   | { view: "compare"; row?: string }
   | { view: "map"; claim?: string; row?: string }
-  | { view: "sources"; source?: string }
+  | { view: "sources"; source?: string; from?: string }
   | { view: "timeline"; event?: string; sentence?: string };
+
+/** A catalogue occurrence names a specific note, answer or quoted phrase. */
+export function evidenceRoute(edition: EditionId, ref: NoteRef): Route {
+  const target = { view: "read" as const, edition, sentence: ref.sentence_id };
+  if (ref.use === "question") return { ...target, pane: "notes", ask: ref.number };
+  if (ref.use === "phrase") return { ...target, pane: "sources", cite: ref.number };
+  return { ...target, pane: "sources", note: ref.id };
+}
+
+function ordinal(value: string | null) {
+  return value && /^[1-9]\d*$/.test(value) && Number.isSafeInteger(Number(value)) ? Number(value) : undefined;
+}
 
 export function parse(hash: string): Route {
   const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");
-  const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+  const parts = path.split("/").filter(Boolean).map((part) => {
+    try { return decodeURIComponent(part); } catch { return ""; }
+  });
   const params = new URLSearchParams(query);
   if (parts[0] === "compare") return { view: "compare", row: params.get("r") ?? undefined };
   if (parts[0] === "map") return { view: "map", claim: params.get("c") ?? undefined, row: params.get("r") ?? undefined };
@@ -34,7 +48,7 @@ export function parse(hash: string): Route {
   // The glossary was once the foot of the Background page: an older link to a term there opens the glossary.
   if (parts[0] === "background" && params.get("t")) return { view: "glossary", term: params.get("t")! };
   if (parts[0] === "background") return { view: "background", piece: params.get("p") !== null && /^\d+$/.test(params.get("p")!) ? Number(params.get("p")) : undefined };
-  if (parts[0] === "sources") return { view: "sources", source: params.get("s") ?? undefined };
+  if (parts[0] === "sources") return { view: "sources", source: params.get("s") ?? undefined, from: params.get("from") ?? undefined };
   if (parts[0] === "questions")
     return { view: "questions", reader: (params.get("for") as ReaderKind | null) ?? undefined, edition: params.get("e") === "amodei" || params.get("e") === "openai" ? (params.get("e") as EditionId) : undefined };
   if (parts[0] === "timeline") return { view: "timeline", event: params.get("e") ?? undefined, sentence: params.get("s") ?? undefined };
@@ -45,7 +59,9 @@ export function parse(hash: string): Route {
     // An older link to the research notes opens Sources, which now holds them.
     pane: PANES.find((pane) => pane === params.get("v")) ?? (params.get("v") === "evidence" ? "sources" : "notes"),
     claim: params.get("c") ?? undefined,
-    ask: Number(params.get("q")) || undefined,
+    ask: ordinal(params.get("q")),
+    note: params.get("n") || undefined,
+    cite: ordinal(params.get("cite")),
   };
 }
 
@@ -57,11 +73,16 @@ export function href(route: Route): string {
     if (route.pane !== "notes") params.set("v", route.pane);
     if (route.claim) params.set("c", route.claim);
     if (route.ask) params.set("q", String(route.ask));
+    if (route.note) params.set("n", route.note);
+    if (route.cite) params.set("cite", String(route.cite));
   } else {
     path = route.view;
     if ((route.view === "compare" || route.view === "map") && route.row) params.set("r", route.row);
     if (route.view === "map" && route.claim) params.set("c", route.claim);
-    if (route.view === "sources" && route.source) params.set("s", route.source);
+    if (route.view === "sources" && route.source) {
+      params.set("s", route.source);
+      if (route.from) params.set("from", route.from);
+    }
     if (route.view === "timeline" && route.event) params.set("e", route.event);
     if (route.view === "timeline" && route.sentence) params.set("s", route.sentence);
     if (route.view === "background" && route.piece !== undefined) params.set("p", String(route.piece));

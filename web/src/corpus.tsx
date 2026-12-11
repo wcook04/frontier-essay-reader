@@ -143,6 +143,22 @@ export const useStatement = (sentenceId: string | null) => {
 };
 export const useGraph = () => useObject<Graph>(useCorpus().manifest.graph);
 export const useSynthesis = () => useObject<Synthesis>(useCorpus().manifest.synthesis);
+interface SourceCatalog { sources: SourceRow[]; cited_in_notes: CitedRow[] }
+const byUse = new WeakMap<SourceCatalog, Map<string, string>>();
+/** Index once, on demand. A timed video and the same video at another time share a record. */
+export function useCitationSource(use: string) {
+  const catalog = useObject<SourceCatalog>(useCorpus().manifest.sources);
+  if (!catalog) return undefined;
+  let index = byUse.get(catalog);
+  if (!index) {
+    index = new Map();
+    for (const row of [...catalog.sources, ...catalog.cited_in_notes])
+      for (const note of row.notes) index.set(note.id, row.id);
+    byUse.set(catalog, index);
+  }
+  return index.get(use);
+}
+
 export const useSources = () => useObject<{ sources: SourceRow[] }>(useCorpus().manifest.sources)?.sources;
 export const useCited = () => useObject<{ cited_in_notes: CitedRow[] }>(useCorpus().manifest.sources)?.cited_in_notes;
 export const useTimeline = () => useObject<TimelineDoc>(useCorpus().manifest.timeline);

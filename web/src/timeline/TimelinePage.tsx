@@ -23,7 +23,9 @@ export function TimelinePage({ route }: { route: Route }) {
   const corpus = useCorpus();
   const doc = useTimeline();
   const selected = route.view === "timeline" ? route.event : undefined;
-  const sentence = route.view === "timeline" ? route.sentence : undefined;
+  const filter = route.view === "timeline" ? route.sentence : undefined;
+  const chosen = selected && doc?.events.find((event) => event.id === selected);
+  const sentence = filter && corpus.editionOf(filter) && (!chosen || chosen.sentences.includes(filter) || chosen.context.includes(filter)) ? filter : undefined;
   const [kind, setKind] = useState<EventKind | null>(null);
   const [query, setQuery] = useState("");
   // An event can bear on either essay. The sentence in the address says which one the reader came from.

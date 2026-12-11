@@ -4,7 +4,9 @@
 import type { ReactNode } from "react";
 import type { DatedEvent } from "../api";
 import { OutGlyph } from "../read/glyphs";
-import { EVENT_KIND, dayShort, dayWords, host } from "../words";
+import { useTimeline } from "../corpus";
+import { href } from "../router";
+import { EVIDENCE, EVENT_KIND, dayShort, dayWords, host } from "../words";
 
 interface Props {
   event: DatedEvent;
@@ -53,20 +55,50 @@ export function EventRow({ event, open, onOpen, underYear = false, id, aside, ch
             {event.actor && <span>{event.actor}</span>}
             {event.public && <span>On the public record from {dayWords(event.public)}</span>}
           </p>
-          <ul className="ev__sources">
-            {event.sources.map((source) => (
-              <li key={source.url + source.locator}>
-                <a className="out" href={source.url} target="_blank" rel="noopener">
-                  {source.title || host(source.url)}
-                  <OutGlyph />
-                </a>
-                {source.locator && <span>{source.locator}</span>}
-              </li>
-            ))}
-          </ul>
+          <EventSources event={event} />
           {children}
         </div>
       )}
     </article>
+  );
+}
+
+/** Keep every page or clip, but name a document only once per event. */
+function EventSources({ event }: { event: DatedEvent }) {
+  const ids = useTimeline()?.source_ids[event.id];
+  const groups = new Map<string, DatedEvent["sources"]>();
+  event.sources.forEach((source, index) => {
+    const key = ids?.[index] ?? source.url;
+    const group = groups.get(key) ?? [];
+    group.push(source);
+    groups.set(key, group);
+  });
+  return (
+    <ul className="ev__sources">
+      {[...groups].map(([id, entries]) => {
+        const first = entries[0];
+        const title = first.title || host(first.url);
+        return (
+          <li key={id}>
+            {entries.length === 1 ? (
+              <>
+                <a className="out" href={first.url} target="_blank" rel="noopener">{title} <OutGlyph /></a>
+                {first.locator && <span>{first.locator}</span>}
+              </>
+            ) : (
+              <>
+                <strong>{title}</strong>
+                {entries.map((source, index) => (
+                  <a className="out ev__passage" key={index} href={source.url} target="_blank" rel="noopener">
+                    {source.locator || source.title || EVIDENCE.linked}{"\u00a0"}<OutGlyph />
+                  </a>
+                ))}
+              </>
+            )}
+            {ids && <a href={href({ view: "sources", source: id })}>{EVIDENCE.open}</a>}
+          </li>
+        );
+      })}
+    </ul>
   );
 }

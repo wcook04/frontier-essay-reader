@@ -373,7 +373,7 @@ class Corpus:
         self._validate_revision()
         self.sentence_ids = tuple(key for values in self._edition_sentences.values() for key in values)
         self._prepare_source_uses()
-        self.source_ids = (*self._sources, *self._supplemental_sources)
+        self.source_ids = (*self._sources, *self._supplemental_sources, *self._additional_sources)
         self._prepare_search()
 
     def _validate_source(self) -> None:
@@ -744,7 +744,9 @@ class Corpus:
         """Return every dated event in order, with the day each essay was published."""
         return {"as_of": self._data["as_of"],
                 "essays": {key: edition["published"] for key, edition in self._editions.items()},
-                "events": self._events}
+                "events": self._events,
+                "source_ids": {key: [self._catalog_ids[page] for page in pages]
+                               for key, pages in self._event_pages.items()}}
 
     def _validate_notes(self) -> None:
         """Each note adds one sourced fact to one sentence and names where in the source it is."""
@@ -1029,13 +1031,17 @@ class Corpus:
 
     def source(self, key: str) -> dict:
         """Return a shared source and the passages or findings where it is used."""
-        if key in self._supplemental_sources:
-            source = self._supplemental_sources[key]
-            return {"id": key, **source, **self._source_usage(_same_page(source["url"])),
-                    "citations": [], "finding_ids": []}
-        return {"id": key, **self._sources[key],
-                "citations": self._citations_by_source.get(key, []),
-                "finding_ids": self._findings_by_source.get(key, [])}
+        if key in self._additional_sources:
+            return {"id": key, **self._additional_sources[key], "citations": [], "finding_ids": []}
+        source = self._sources[key] if key in self._sources else self._supplemental_sources[key]
+        citations = self._citations_by_source.get(key, [])
+        findings = self._findings_by_source.get(key, [])
+        usage = self._source_usage(_same_page(source["url"]))
+        sentences = dict.fromkeys([ref["sentence_id"] for ref in citations]
+                                  + [sid for finding in findings for sid in self._findings[finding]["sentence_ids"]]
+                                  + usage["sentence_ids"])
+        return {"id": key, **source, **usage, "sentence_ids": list(sentences),
+                "citations": citations, "finding_ids": findings}
 
     def _prepare_source_uses(self) -> None:
         """Index where each canonical source appears, keeping page and time links on individual references."""
@@ -1061,30 +1067,37 @@ class Corpus:
         self._events_by_source: dict[str, dict[str, None]] = defaultdict(dict)
         used = set()
         event_sources = {}
+        raw_events: dict[str, dict] = {}
+        self._event_pages: dict[str, list[str]] = defaultdict(list)
+        self._catalog_ids: dict[str, str] = {}
 
-        def add(ref: dict, sid: str) -> None:
+        def add(ref: dict, sid: str, use: str, number: int | None = None) -> None:
             key = ref.get("source_id")
             used.add(key)
             url = self._cited_sources[key]["url"] if "clip" in ref or "pdf_page" in ref else ref["url"]
-            self._source_uses.setdefault(_same_page(url), []).append({**ref, "sentence_id": sid})
+            self._source_uses.setdefault(_same_page(url), []).append({
+                **ref, "sentence_id": sid, "use": use, **({"number": number} if number else {})})
 
         for sid in self.sentence_ids:
             for note in self._notes.get(sid, []):
-                add(note, sid)
+                add(note, sid, "note")
             for index, item in enumerate(self._commentary.get(sid, {}).get("questions", [])):
                 if item["source_id"]:
-                    add(self._citation_use(item, f"{sid}?{index + 1}", item["q"]), sid)
+                    add(self._citation_use(item, f"{sid}?{index + 1}", item["q"]), sid, "question", index + 1)
             for index, cite in enumerate(self._commentary.get(sid, {}).get("cites", [])):
-                add(self._citation_use(cite, f"{sid}~{index + 1}", cite["quote"]), sid)
+                add(self._citation_use(cite, f"{sid}~{index + 1}", cite["quote"]), sid, "phrase", index + 1)
         for event in self._events:
             for ref in event["sources"]:
                 if key := ref.get("source_id"):
                     require(key in self._cited_sources, f"{event['id']}: unknown source {key!r}")
                     used.add(key)
                     page = _same_page(self._cited_sources[key]["url"])
-                    self._source_uses.setdefault(page, [])
-                    self._events_by_source[page][event["id"]] = None
                     event_sources[key] = self._cited_sources[key]
+                else:
+                    page = _same_page(ref["url"])
+                    raw_events.setdefault(page, ref)
+                self._event_pages[event["id"]].append(page)
+                self._events_by_source[page][event["id"]] = None
         require(self._editorial_sources.keys() <= used,
                 f"editorial.sources: unused source IDs {', '.join(sorted(self._editorial_sources.keys() - used))}")
         primary_pages = {_same_page(source["url"]) for source in self._sources.values()}
@@ -1097,6 +1110,40 @@ class Corpus:
                     self._supplemental_sources[key] = source
                     primary_pages.add(page)
 
+        # Old timeline entries sometimes give only an address. Join by document,
+        # keeping the page or timestamp on the individual occurrence.
+        for page, ref in raw_events.items():
+            if page not in primary_pages and page not in self._source_uses:
+                key = self._address_id(page)
+                require(key not in self._sources and key not in self._supplemental_sources, f"duplicate source {key}")
+                self._supplemental_sources[key] = {
+                    "url": ref["url"].split("#")[0], "title": ref["title"] or _site(ref["url"]),
+                    "kind": "timeline_source"}
+        for key, source in {**self._sources, **self._supplemental_sources}.items():
+            page = _same_page(source["url"])
+            require(page not in self._catalog_ids, f"{key}: duplicate catalogue address")
+            self._catalog_ids[page] = key
+
+        self._additional_sources = {}
+        for page, refs in self._source_uses.items():
+            if page in self._catalog_ids:
+                continue
+            key = self._address_id(page)
+            require(key not in self._sources and key not in self._supplemental_sources
+                    and key not in self._additional_sources, f"duplicate source {key}")
+            self._catalog_ids[page] = key
+            source = self._cited_sources.get(refs[0].get("source_id", ""), {})
+            title = next((ref["source_title"] for ref in refs if ref.get("source_title")), "")
+            self._additional_sources[key] = {
+                "url": refs[0]["url"], "title": title, **self._source_usage(page),
+                **{field: source.get(field, "") for field in ("publisher", "date", "kind", "party")}}
+
+    @staticmethod
+    def _address_id(page: str) -> str:
+        # These documents have no permanent name in the essays. A title,
+        # a source-list position or the ID of the first note can change.
+        return "ref-" + hashlib.sha256(page.encode()).hexdigest()[:16]
+
     def _citation_use(self, ref: dict, reference_id: str, heading: str) -> dict:
         citation = self._citation(ref)
         source = citation["source"]
@@ -1105,7 +1152,9 @@ class Corpus:
 
     @staticmethod
     def _source_note(ref: dict) -> dict:
-        fields = ["id", "heading", "sentence_id"]
+        fields = ["id", "heading", "sentence_id", "use"]
+        if "number" in ref:
+            fields.append("number")
         for field in ("clip", "pdf_page"):
             if field in ref:
                 fields.extend(("url", "locator", field))
@@ -1117,39 +1166,22 @@ class Corpus:
         sentence_ids = [note["sentence_id"] for note in notes]
         for event_id in event_ids:
             event = self._events_by_id[event_id]
-            sentence_ids.extend([*event["sentences"], *event["context"]])
+            sentence_ids.extend(event["sentences"])
         return {**({"event_ids": event_ids} if event_ids else {}),
                 "sentence_ids": list(dict.fromkeys(sentence_ids)), "notes": [self._source_note(note) for note in notes]}
 
     def source_catalog(self) -> dict:
         """List every source once, separating the authors' own links from sources added in review."""
         essays = {edition["source_id"]: key for key, edition in self._editions.items()}
-        cited = self._source_uses.copy()
         rows = []
-        for key, source in {**self._sources, **self._supplemental_sources}.items():
-            citations = self._citations_by_source.get(key, [])
-            findings = self._findings_by_source.get(key, [])
-            page = _same_page(source["url"])
-            cited.pop(page, None)
-            usage = self._source_usage(page)
+        for key in (*self._sources, *self._supplemental_sources):
+            source = self.source(key)
             linked_by = list(dict.fromkeys(
-                self._blocks[self._sentences[row["sentence_id"]]["anchor"]]["edition"] for row in citations))
-            used = list(dict.fromkeys(
-                [row["sentence_id"] for row in citations]
-                + [sid for finding in findings for sid in self._findings[finding]["sentence_ids"]]
-                + (usage["sentence_ids"] if key in self._supplemental_sources else [])))
-            rows.append({"id": key, **{k: v for k, v in source.items() if k not in ("cited_in_essay", "aliases")},
-                         "essay_of": essays.get(key), "linked_by": linked_by, "citations": citations,
-                         **usage,
-                         "finding_ids": findings, "sentence_ids": used,
+                self._blocks[self._sentences[row["sentence_id"]]["anchor"]]["edition"] for row in source["citations"]))
+            rows.append({**{k: v for k, v in source.items() if k not in ("cited_in_essay", "aliases")},
+                         "essay_of": essays.get(key), "linked_by": linked_by,
                          "mentioned_in": self._mentions_by_source.get(key, [])})
-        # What is left was found in research on single sentences and is in no other list.
-        others = []
-        for page, notes in cited.items():
-            title = next((note["source_title"] for note in notes if note.get("source_title")), "")
-            source = self._cited_sources.get(notes[0].get("source_id", ""), {})
-            others.append({"url": notes[0]["url"], "title": title, **self._source_usage(page),
-                           **{field: source.get(field, "") for field in ("publisher", "date", "kind", "party")}})
+        others = [{"id": key, **source} for key, source in self._additional_sources.items()]
         others.sort(key=lambda row: (_site(row["url"]), row["title"].casefold(), row["url"]))
         return {"sources": rows, "cited_in_notes": others}
 

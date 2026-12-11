@@ -126,7 +126,8 @@
 
 .srow {
   border-top: 1px solid var(--rule);
-  scroll-margin-top: calc(var(--topbar-h) + 4.5rem);
+  /* The document already reserves the navigation bar. */
+  scroll-margin-top: 4.5rem;
 }
 
 .srow__line {
@@ -344,6 +345,9 @@
       "amodei openai";
     gap: var(--space-2) var(--space-4);
   }
+  .srow {
+    scroll-margin-top: 2.7rem;
+  }
   .srow--head .srow__main {
     display: none;
   }
@@ -487,7 +491,8 @@
 .srcnotes__place {
   color: var(--ink-2);
   font-size: var(--fs-sm);
-  white-space: nowrap;
+  display: block;
+  font-weight: 600;
 }
 
 .sdetail--cited {
@@ -513,4 +518,59 @@
   font-weight: 700;
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
+}
+
+.srcnotes li {
+  overflow-wrap: anywhere;
+}
+
+.source-events:not(:last-child) {
+  margin-bottom: var(--space-4);
+}
+
+.sdetail__about:empty,
+.sdetail__facts:empty,
+.sdetail__list:empty {
+  display: none;
+}
+
+.sdetail__about:has(> .sdetail__facts:only-child:empty) {
+  display: none;
+}
+
+.sdetail__about:has(> .sdetail__facts:only-child:empty) + .sdetail__findings {
+  grid-column: 1 / -1;
+}
+
+.sdetail__list:empty + .sdetail__h--notes:first-of-type {
+  margin-top: 0;
+}
+
+.srcnotes__filter {
+  width: 100%;
+  margin: 0 0 var(--space-3);
+  white-space: nowrap;
+}
+
+.srcnotes__filter input {
+  min-width: 0;
+  flex: 1;
+}
+
+.srcnotes__locator {
+  display: block;
+  width: fit-content;
+  margin-top: 0.12rem;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.srcnotes [data-origin] {
+  border-left: 2px solid var(--lit-line);
+  padding-left: var(--space-3);
+}
+
+.srcnotes li + li {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--rule);
 }

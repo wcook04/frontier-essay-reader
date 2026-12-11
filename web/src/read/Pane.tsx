@@ -13,14 +13,14 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Cite, ClaimNode, Edition, EditionId, Mention, Note, SourceCard, SourceRow, Statement } from "../api";
-import { useCorpus, useGraph, useSources, useStatement } from "../corpus";
+import { useCitationSource, useCorpus, useGraph, useSources, useStatement } from "../corpus";
 import { Glossed, useGloss } from "../glossary/gloss";
 import { LocalGraph } from "../graph/LocalGraph";
 import { href, type PaneView } from "../router";
 import { StanceMark } from "../compare/StanceMark";
 import { SentenceTimeline } from "../timeline/SentenceTimeline";
 import { byPlace, placeLabels } from "../sources/where";
-import { BEARS, COMPARISON, COPY, MAP_COMPARE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, dayWords, host } from "../words";
+import { EVIDENCE, BEARS, COMPARISON, COPY, MAP_COMPARE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, dayWords, host } from "../words";
 import { OutGlyph } from "./glyphs";
 import { Words } from "./Words";
 
@@ -38,6 +38,8 @@ interface Props {
   focus: string | null;
   /** A question to open under the sentence, counted from one: the address named it. */
   ask: number | null;
+  note?: string;
+  cite?: number;
   onAuto(): void;
   onManual(): void;
   onView(view: PaneView): void;
@@ -100,6 +102,11 @@ function Places({ edition, sentences, onSentence }: { edition: Edition; sentence
   );
 }
 
+function CitationLink({ occurrence }: { occurrence: string }) {
+  const source = useCitationSource(occurrence);
+  return source ? <a href={href({ view: "sources", source, from: occurrence })}>{EVIDENCE.open}</a> : null;
+}
+
 /** One sourced note. Closed, it shows its heading, how it bears on the sentence and whose document it cites. */
 export function NoteRow({ note, open, onOpen }: { note: Note; open: boolean; onOpen(): void }) {
   const where = note.source_title ?? host(note.url);
@@ -127,6 +134,7 @@ export function NoteRow({ note, open, onOpen }: { note: Note; open: boolean; onO
             </a>
             <span>{note.locator}</span>
             {note.date && <span>{dateWords(note.date)}</span>}
+            <CitationLink occurrence={note.id} />
           </p>
         </div>
       )}
@@ -295,6 +303,7 @@ function Context({ edition, statement, focus, ask, onSentence, onOther, onCite }
                   <OutGlyph />
                 </a>
                 <span>{item.locator}</span>
+                <CitationLink occurrence={`${statement.id}?${index + 1}`} />
                 <span>{[item.source.publisher, item.source.date && dateWords(item.source.date)].filter(Boolean).join(", ")}</span>
               </p>
             )}
@@ -404,7 +413,7 @@ function SourceLine({ source, detail, row, tag, flash, self }: LineProps) {
  * facts put aside as repeating a neighbour. The earlier rounds' lists of what was looked for and
  * not found are no longer shown: later research found some of it, so a list of absences goes stale.
  */
-function Sources({ edition, statement, focus, cite }: { edition: Edition; statement: Statement; focus: string | null; cite: number | null }) {
+function Sources({ edition, statement, focus, cite, note }: { edition: Edition; statement: Statement; focus: string | null; cite: number | null; note?: string }) {
   const corpus = useCorpus();
   const reading = statement.reading;
   // A fact put aside repeats a neighbour. Where every fact was put aside there is no neighbour in view, so they are shown.
@@ -413,10 +422,17 @@ function Sources({ edition, statement, focus, cite }: { edition: Edition; statem
   const aside = inView.length ? statement.notes.filter((each) => each.aside) : [];
   const [open, setOpen] = useState<string | null>(null);
   const [more, setMore] = useState<"aside" | null>(null);
+  const container = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    setOpen(null);
-    setMore(null);
-  }, [statement.id]);
+    setOpen(note ?? null);
+    setMore(note && statement.notes.some((n) => n.id === note && n.aside) ? "aside" : null);
+  }, [statement.id, note, statement.notes]);
+  useEffect(() => {
+    if (!note || open !== note) return;
+    const target = container.current?.querySelector<HTMLElement>(".snote[data-open]");
+    const body = target?.closest<HTMLElement>(".pane__body");
+    if (target && body) body.scrollTop += target.getBoundingClientRect().top - body.getBoundingClientRect().top;
+  }, [note, open, statement.id]);
   const toggle = (id: "aside") => () => setMore(more === id ? null : id);
   const all = useSources();
   const rows = useMemo(() => new Map((all ?? []).map((row) => [row.id, row])), [all]);
@@ -431,12 +447,18 @@ function Sources({ edition, statement, focus, cite }: { edition: Edition; statem
   const flashed = cite !== null ? cites[cite]?.source.url : undefined;
   const at = useRef<HTMLLIElement>(null);
   useEffect(() => {
-    if (flashed) at.current?.scrollIntoView({ block: "nearest" });
-  }, [flashed, statement.id]);
+    const target = at.current;
+    const body = target?.closest<HTMLElement>(".pane__body");
+    if (flashed && target && body) {
+      const phrase = target.querySelector<HTMLElement>("[data-target]");
+      const start = phrase && phrase.getBoundingClientRect().bottom - target.getBoundingClientRect().top > body.clientHeight ? phrase : target;
+      body.scrollTop += start.getBoundingClientRect().top - body.getBoundingClientRect().top;
+    }
+  }, [flashed, statement.id, cite]);
   // The sources behind the answers that neither a note nor the paragraph already cites.
   const answered = [...new Map((statement.reading?.questions ?? []).filter((each) => each.source && !numbers.has(each.source.url) && !behind.some((note) => note.url === each.source!.url)).map((each) => [each.source!.url, each])).values()];
   return (
-    <div className="view sources">
+    <div className="view sources" ref={container}>
       {links.length > 0 && (
         <section>
           <p className="view__label">Linked by {name} in this sentence</p>
@@ -465,10 +487,11 @@ function Sources({ edition, statement, focus, cite }: { edition: Edition; statem
                   </a>
                   <span className="src__meta">{[source.publisher || host(source.url), PARTY[source.party].toLowerCase(), source.date && dateWords(source.date)].filter(Boolean).join(", ")}</span>
                   {mine.map((each) => (
-                    <span key={each.start} className="src__where">
+                    <span key={each.start} className="src__where" data-target={cite !== null && cites[cite] === each ? "" : undefined}>
                       <q>{lead.slice(each.start, each.end)}</q> {each.locator}
                     </span>
                   ))}
+                  <CitationLink occurrence={`${statement.id}~${(cite !== null && flashed === url ? cite : cites.indexOf(mine[0])) + 1}`} />
                 </li>
               );
             })}
@@ -731,7 +754,7 @@ export function Pane(props: Props) {
   if (!sentence || !marks) body = <p className="view view--empty">Scroll the essay or select a sentence. Its notes appear here.</p>;
   else if (!held) body = <div className="view" aria-busy="true" />;
   else if (shown === "timeline") body = <SentenceTimeline edition={edition} statement={held} />;
-  else if (shown === "sources") body = <Sources edition={edition} statement={held} focus={focus} cite={cite} />;
+  else if (shown === "sources") body = <Sources edition={edition} statement={held} focus={focus} cite={props.cite ? props.cite - 1 : cite} note={props.note} />;
   else if (shown === "compare") body = <Compare edition={edition} sentence={held.id} statement={held} onSentence={props.onSentence} />;
   else body = <Context edition={edition} statement={held} focus={focus} ask={props.ask} onSentence={(id) => props.onSentence(id)} onOther={() => props.onView("compare")} onCite={(index) => { setCite(index); props.onView("sources"); }} />;
 

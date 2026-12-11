@@ -106,6 +106,7 @@
 }
 
 .ev__sources a {
+  text-wrap: balance;
   color: var(--ink);
   font-weight: 600;
 }
@@ -480,4 +481,14 @@
   font-weight: 700;
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
+}
+
+.ev__sources .ev__passage {
+  flex-basis: 100%;
+  font-weight: 400;
+  margin-block: 0.12rem;
+}
+
+.ev__sources li + li {
+  margin-top: var(--space-2);
 }

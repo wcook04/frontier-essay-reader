@@ -287,3 +287,25 @@ The editorial layer can update an existing note’s viewer page with `notes_revi
 The registered PDF length still bounds the page. An entry in `primer_text` replaces the
 text under one uniquely named background question, preserving the original sentence
 anchors and the order of the pieces.
+
+### From a source to the passage it supports
+
+Every row in `sources` and `cited_in_notes` has a catalogue ID and a corresponding
+entry in `source_index`. Existing named records keep their IDs. An otherwise unnamed
+record uses the first 16 hexadecimal digits of the SHA-256 of its normalised address,
+prefixed with `ref-`. The loader rejects duplicate keys. The address includes document
+query parameters. A registered clip or PDF page uses the parent document for indexing
+while retaining its own playback or viewer URL.
+
+Each entry in a source’s `notes` identifies its `use`. A `note` points to a stable
+research note ID. A `question` or `phrase` carries a one-based `number` in the displayed
+sentence’s questions or citations. Two phrases with the same publisher URL can lead
+to different passages. The source’s sentence list includes direct event links, author
+citations, findings and editorial uses. Sentences linked only as event context are
+excluded from the strip.
+
+The timeline’s `source_ids` maps each event ID to catalogue IDs in the same order as
+its original references, including older entries that only supplied a URL. Several
+pages of one PDF can repeat an ID here. The reverse `event_ids` on the source lists
+the event once. The source catalogue and timeline carry these indexes so the reader
+can load a single sentence without downloading every source record.

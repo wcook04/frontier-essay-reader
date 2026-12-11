@@ -15,6 +15,7 @@ const H = 20;
 interface Layout {
   ticks: { sid: string; x: number }[];
   width: number;
+  baseline: string;
 }
 
 const layouts = new WeakMap<Edition, Layout>();
@@ -32,13 +33,23 @@ function layout(edition: Edition): Layout {
     ticks.push({ sid, x });
     x += STEP;
   }
-  hit = { ticks, width: x - (STEP - TICK) };
+  // One baseline per strip. Drawing 188 faint rectangles for every row
+  // used to add tens of thousands of inert elements to the source list.
+  const width = x - (STEP - TICK);
+  let baseline = "";
+  let start = 0;
+  for (const [i, tick] of ticks.entries()) {
+    if (ticks[i + 1]?.x === tick.x + STEP) continue;
+    baseline += `M${start} ${H - 3}H${Math.min(tick.x + STEP, width)}v3H${start}Z`;
+    start = ticks[i + 1]?.x ?? 0;
+  }
+  hit = { ticks, width, baseline };
   layouts.set(edition, hit);
   return hit;
 }
 
 export function Strip({ edition, editionId, lit }: { edition: Edition; editionId: EditionId; lit: string[] }) {
-  const { ticks, width } = layout(edition);
+  const { ticks, width, baseline } = layout(edition);
   const on = useMemo(() => new Set(lit), [lit]);
   const labels = placeLabels(edition);
   const count = ticks.filter((t) => on.has(t.sid)).length;
@@ -50,15 +61,14 @@ export function Strip({ edition, editionId, lit }: { edition: Edition; editionId
       role="group"
       aria-label={count ? `${count} of ${ticks.length} sentences` : `No sentence of ${ticks.length}`}
     >
+      <path className="strip__rest" d={baseline} />
       {ticks.map(({ sid, x }) =>
         on.has(sid) ? (
           <a key={sid} href={href({ view: "read", edition: editionId, sentence: sid, pane: "notes" })}>
             <title>{`${labels.get(sid) ?? ""}: ${firstWords(edition.text(sid))}`}</title>
             <rect className="strip__lit" x={x} y={0} width={TICK} height={H} style={{ fill: `var(--tone-${edition.marks.get(sid)?.topic_ids[0]}, var(--ink-2))` }} />
           </a>
-        ) : (
-          <rect key={sid} className="strip__rest" x={x} y={H - 3} width={STEP} height={3} />
-        ),
+        ) : null,
       )}
     </svg>
   );

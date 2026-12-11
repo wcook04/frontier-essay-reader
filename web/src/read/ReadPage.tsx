@@ -38,11 +38,10 @@ export function ReadPage({ route }: { route: ReadRoute }) {
   const [spot, setSpot] = useState<string | null>(null);
   const [contents, setContents] = useState(false);
   // The sentence a link opened on. While it is on the reading line the pane stays on it, though a
-  // neighbour may share that line, and a question the link named stays open. A pointer that was
+  // neighbour may share that line. Links to specific evidence stay pinned. A pointer that was
   // resting where the essay appeared previews nothing until it is moved.
   const held = useRef<{ sentence: string; settled: number } | null>(null);
   const pointer = useRef({ x: -1, y: -1, free: true });
-  const [arrived, setArrived] = useState<{ sentence: string; ask: number | null } | null>(null);
   const subject = pin ?? point ?? follow;
   const state: PaneState = pin ? "selected" : point ? "preview" : "following";
 
@@ -71,12 +70,11 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     if (el) window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - readingLine() + 8) });
     else window.scrollTo({ top: 0 });
     setPoint(null);
-    if (pin && !route.claim) {
+    if (pin && !route.claim && !route.note && !route.cite && !route.ask) {
       // For half a second the page is still settling (its typeface arrives, a scroll begun on the
       // page before may still be running): the sentence is put back on the line if it is moved.
       held.current = { sentence: pin, settled: performance.now() + 500 };
       pointer.current = { x: -1, y: -1, free: false };
-      setArrived({ sentence: pin, ask: route.ask ?? null });
       setFollow(pin);
       navigate({ view: "read", edition: route.edition, pane: route.pane }, { replace: true });
       const sentence = pin;
@@ -97,9 +95,6 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     window.addEventListener("pointermove", moved, { passive: true });
     return () => window.removeEventListener("pointermove", moved);
   }, []);
-  useEffect(() => {
-    if (arrived && subject && subject !== arrived.sentence) setArrived(null);
-  }, [arrived, subject]);
 
   // Auto select: the sentence on the reading line.
   useEffect(() => {
@@ -345,7 +340,9 @@ export function ReadPage({ route }: { route: ReadRoute }) {
         view={route.pane}
         claim={route.claim ?? null}
         focus={focus}
-        ask={route.ask ?? (arrived && subject === arrived.sentence ? arrived.ask : null)}
+        ask={route.ask ?? null}
+        note={route.note}
+        cite={route.cite}
         onAuto={release}
         onManual={() => subject && select(subject)}
         onView={setView}

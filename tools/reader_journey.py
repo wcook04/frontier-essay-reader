@@ -121,7 +121,30 @@ def check_linked_views(browser):
         source = page.locator("#src-openai-gpt-6-3-astra-system-card")
         source.wait_for()
         assert "Company publications" in source.evaluate("e => e.closest('section').querySelector('h2,h3').textContent")
-        print("linked views", "map, comparison, matching answers and source titles")
+        # Follow each type of source occurrence, including the return path and a reload.
+        source.locator(".srcnotes__filter input").fill("owns a process")
+        source.get_by_role("link", name="Checking who owns a process", exact=True).click()
+        note = page.locator(".snote[data-open]", has_text="AgentReplay")
+        note.wait_for()
+        assert "risk-is-shaped.s01%23astra-scope" in page.url
+        page.reload()
+        note.locator('a[href*="sources?s="]').click()
+        assert "Checking who owns" in source.locator("li[data-origin]").inner_text()
+        source.locator(".srcnotes__filter input").fill("simulated user")
+        source.locator('a[href*="cite="]').first.click()
+        assert "GPT-5.6 Sol" in page.locator(".src__where[data-target]").inner_text()
+        page.goto(URL + "/#/timeline?e=openai-astra-assessment-2026-12-11&s=oa-competition.s06")
+        record = page.locator(".ev[data-open] .ev__sources")
+        record.wait_for()
+        assert record.locator('a[href$="#page=98"]').count() == 1
+        record.locator('a[href*="sources?s=openai-gpt-6-3-astra-system-card"]').click()
+        source.wait_for()
+        page.keyboard.press("/")
+        field.fill("AI Act Article 51 classification")
+        page.locator(".search__hit", has_text="Article 51").first.click()
+        page.locator('.srow--cited[data-open] a[href*="q=4"]').click()
+        page.locator(".ask[data-open]", has_text="Can legislation allow technical thresholds to change?").wait_for()
+        print("linked views", "map, comparison, search, source occurrences, event and answer")
     finally:
         page.close()
 

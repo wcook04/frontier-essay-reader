@@ -5,13 +5,20 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { CitedRow, EditionId, NoteRef, SourceRow, Synthesis } from "../api";
-import { useCited, useCorpus, useSources, useSynthesis, type Corpus } from "../corpus";
+import { useCited, useCorpus, useSources, useSynthesis, useTimeline, type Corpus } from "../corpus";
 import { StatusGlyph, OutGlyph } from "../read/glyphs";
-import { href, navigate, type Route } from "../router";
-import { COPY, PARTY, STATUS, dayWords, host, plain } from "../words";
+import { evidenceRoute, href, navigate, useRoute, type Route } from "../router";
+import { EVIDENCE, COPY, PARTY, STATUS, dayWords, host, plain } from "../words";
 import { Strip } from "./Strip";
 import { byPlace, firstWords, inGroups, isAdded, placeLabels, plural, provenanceWords, type Provenance } from "./where";
 import "./sources.css";
+
+function matches(row: SourceRow | CitedRow, words: string) {
+  if (!words) return true;
+  const values = [row.title, host(row.url), row.kind && plain(row.kind), row.party && PARTY[row.party],
+    "publisher" in row && row.publisher, ...row.notes.map((n) => n.heading)];
+  return values.some((v) => v && v.toLowerCase().includes(words));
+}
 
 const EDITIONS: EditionId[] = ["amodei", "openai"];
 
@@ -25,6 +32,7 @@ export function SourcesPage({ route }: { route: Route }) {
   const cited = useCited();
   const synthesis = useSynthesis();
   const selected = route.view === "sources" ? route.source : undefined;
+  const origin = route.view === "sources" ? route.from : undefined;
   const [show, setShow] = useState<Provenance>("all");
   const [query, setQuery] = useState("");
 
@@ -37,7 +45,6 @@ export function SourcesPage({ route }: { route: Route }) {
       added: rows.filter(isAdded).length + (cited?.length ?? 0),
       cited: cited?.length ?? 0,
       both: rows.filter((r) => r.linked_by.length === 2).length,
-      essays: rows.filter((r) => r.essay_of).length,
     };
   }, [sources, cited]);
 
@@ -45,7 +52,7 @@ export function SourcesPage({ route }: { route: Route }) {
     if (!cited || (show !== "all" && show !== "added")) return [];
     const words = query.trim().toLowerCase();
     if (!words) return cited;
-    return cited.filter((row) => `${row.title} ${row.publisher} ${host(row.url)} ${row.notes.map((note) => note.heading).join(" ")}`.toLowerCase().includes(words));
+    return cited.filter((row) => matches(row, words));
   }, [cited, show, query]);
 
   const shown = useMemo(() => {
@@ -53,27 +60,28 @@ export function SourcesPage({ route }: { route: Route }) {
     const words = query.trim().toLowerCase();
     return sources
       .filter((row) => (show === "all" ? true : show === "added" ? isAdded(row) : row.linked_by.includes(show)))
-      .filter((row) => !words || `${row.title} ${host(row.url)} ${plain(row.kind)}`.toLowerCase().includes(words))
+      .filter((row) => matches(row, words))
       .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
   }, [sources, show, query]);
 
   // A deep-linked source is always visible: widen the switch and clear the filter if they hide it.
   useEffect(() => {
     if (!selected || !sources) return;
-    if (!shown.some((row) => row.id === selected)) {
+    if (![...shown, ...shownCited].some((row) => row.id === selected)) {
       setShow("all");
       setQuery("");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected, sources]);
+  }, [selected, sources, cited]);
 
   useEffect(() => {
     if (!selected || !sources || !synthesis || !cited) return;
     const node = document.getElementById(`src-${selected}`);
     if (!node) return;
     const box = node.getBoundingClientRect();
-    if (box.top < 60 || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [selected, sources, synthesis, cited, shown]);
+    const header = document.querySelector(".srow--head")?.getBoundingClientRect().bottom ?? 60;
+    if (box.top < header || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [selected, origin, sources, synthesis, cited, shown, shownCited]);
 
   if (!sources || !synthesis || !cited) return <p className="app-state">Loading the sources</p>;
 
@@ -88,11 +96,7 @@ export function SourcesPage({ route }: { route: Route }) {
     <div className="page srcp">
       <h1 className="page__title">Sources</h1>
       <p className="page__lede">
-        Dario Amodei links {plural(counts.amodei, "source")} in his essay. OpenAI links {plural(counts.openai, "source")}
-        {counts.both ? (counts.both === counts.openai ? (counts.both === 1 ? ", which Amodei also links" : ", all also linked by Amodei") : `, ${counts.both} of them also linked by Amodei`) : ""}.
-        The other {counts.added} were found in research for this site. Of those, {counts.cited} are each cited in a note or an answer beside a
-        sentence of either essay, and they come last, listed by site. The list also includes the{" "}
-        {counts.essays === 2 ? "two essays" : plural(counts.essays, "essay")} themselves.
+        {EVIDENCE.intro(counts.amodei, counts.openai, counts.both, counts.added)}
       </p>
 
       <div className="srcp__tools">
@@ -105,7 +109,7 @@ export function SourcesPage({ route }: { route: Route }) {
         </div>
         <label className="srcp__filter">
           <span className="srcp__filter-label">Filter</span>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Title, site or kind" />
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={EVIDENCE.filter} />
         </label>
       </div>
 
@@ -114,11 +118,11 @@ export function SourcesPage({ route }: { route: Route }) {
           <span className="srow__main">Source, its site and kind, and who linked it</span>
           <span className="srow__strip srow__strip--amodei">
             <span>Amodei</span>
-            <span className="srow__headnote">One tick per sentence, in reading order. A tall tick is a sentence this source is used for.</span>
+            <span className="srow__headnote">{EVIDENCE.strip}</span>
           </span>
           <span className="srow__strip srow__strip--openai">
             <span>OpenAI</span>
-            <span className="srow__headnote">The same, for its {corpus.editions.openai.order.length} sentences</span>
+            <span className="srow__headnote">{EVIDENCE.stripCount(corpus.editions.openai.order.length)}</span>
           </span>
         </div>
         {shown.length === 0 && shownCited.length === 0 && <p className="srcp__empty">No source matches “{query}”.</p>}
@@ -137,14 +141,14 @@ export function SourcesPage({ route }: { route: Route }) {
         {shownCited.length > 0 && (
           <section className="sgroup" aria-labelledby="sg-cited">
             <h2 id="sg-cited" className="sgroup__title">
-              Cited in the notes beside a sentence <span className="count">{shownCited.length}</span>
+              {EVIDENCE.linkedOnly} <span className="count">{shownCited.length}</span>
             </h2>
             <p className="sgroup__note">
-              Found in research for this site. Each backs one or more of the notes shown beside a sentence. They are listed by site.
+              {EVIDENCE.linkedHelp}
             </p>
             <ul className="sgroup__rows">
               {shownCited.map((row) => (
-                <Cited key={row.url} row={row} corpus={corpus} />
+                <Cited key={row.id} row={row} open={selected === row.id} corpus={corpus} />
               ))}
             </ul>
           </section>
@@ -156,27 +160,46 @@ export function SourcesPage({ route }: { route: Route }) {
 
 /** A note as a link to its sentence, with the place in the essay beside it. */
 function NoteLinks({ notes, corpus }: { notes: NoteRef[]; corpus: Corpus }) {
+  const route = useRoute();
+  const [query, setQuery] = useState("");
+  const origin = route.view === "sources" ? route.from : undefined;
   const places = { amodei: placeLabels(corpus.editions.amodei), openai: placeLabels(corpus.editions.openai) };
+  const words = query.trim().toLowerCase();
+  const shown = notes.filter((note) => {
+    if (!words) return true;
+    const side = corpus.editionOf(note.sentence_id) ?? "amodei";
+    return [note.heading, note.locator, EVIDENCE.kind[note.use], corpus.short(side), places[side].get(note.sentence_id)]
+      .some((text) => text?.toLowerCase().includes(words));
+  });
+  // Keep the passage that brought you here in sight, even on a long source.
+  const from = shown.findIndex((note) => note.id === origin);
+  if (from > 0) shown.unshift(...shown.splice(from, 1));
   return (
-    <ul className="srcnotes">
-      {notes.map((note) => {
-        const side = corpus.editionOf(note.sentence_id) ?? "amodei";
-        return (
-          <li key={note.id}>
-            <a href={href({ view: "read", edition: side, sentence: note.sentence_id, pane: "notes" })} title={firstWords(corpus.editions[side].text(note.sentence_id))}>
-              {note.heading}
-            </a>{" "}
-            <span className="srcnotes__place">
-              {side === "openai" ? "OpenAI " : ""}
-              {places[side].get(note.sentence_id)}
-            </span>
-            {note.url && note.locator && (
-              <> · <a className="out" href={note.url} target="_blank" rel="noopener">{note.locator}</a></>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      {notes.length > 8 && (
+        <label className="srcp__filter srcnotes__filter">
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)}
+            aria-label={EVIDENCE.locate} placeholder={EVIDENCE.find} />
+          <span role="status">{EVIDENCE.match(shown.length, notes.length)}</span>
+        </label>
+      )}
+      <ul className="srcnotes">
+        {shown.map((note) => {
+          const side = corpus.editionOf(note.sentence_id) ?? "amodei";
+          return (
+            <li key={note.id} data-origin={origin === note.id ? "" : undefined}>
+              <span className="srcnotes__place">{origin === note.id && `${EVIDENCE.from} · `}{EVIDENCE.kind[note.use]} · {corpus.short(side)} {places[side].get(note.sentence_id)}</span>
+              <a href={href(evidenceRoute(side, note))} title={firstWords(corpus.editions[side].text(note.sentence_id))}>
+                {note.heading}
+              </a>{" "}
+              {note.url && note.locator && (
+                <a className="out srcnotes__locator" href={note.url} target="_blank" rel="noopener">{note.locator}{"\u00a0"}<OutGlyph /></a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 
@@ -191,17 +214,36 @@ function addressWords(url: string): string {
   }
 }
 
-function Cited({ row, corpus }: { row: CitedRow; corpus: Corpus }) {
-  const [open, setOpen] = useState(false);
+function Events({ ids }: { ids: string[] }) {
+  const timeline = useTimeline();
+  if (!timeline) return null;
+  const events = timeline.events.filter((event) => ids.includes(event.id)).reverse();
+  return (
+    <section className="source-events">
+      <h3 className="sdetail__h">{EVIDENCE.timeline} ({events.length})</h3>
+      <ul className="srcnotes">
+        {events.map((event) => (
+          <li key={event.id}>
+            <span className="srcnotes__place">{event.planned && EVIDENCE.planned}{dayWords(event.start)}</span>
+            <a href={href({ view: "timeline", event: event.id })}>{event.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Cited({ row, corpus, open }: { row: CitedRow; corpus: Corpus; open: boolean }) {
+  const toggle = () => navigate({ view: "sources", source: open ? undefined : row.id });
   const sides = (["amodei", "openai"] as const)
     .map((side) => ({ side, essay: corpus.editions[side], ids: row.sentence_ids.filter((sid) => corpus.editionOf(sid) === side) }))
     .filter((each) => each.ids.length > 0);
   return (
-    <li className="srow srow--cited" data-open={open ? "" : undefined} data-added="">
+    <li id={`src-${row.id}`} className="srow srow--cited" data-open={open ? "" : undefined} data-added="">
       <div
         className="srow__line"
         onClick={(event) => {
-          if (!(event.target as Element).closest("a, button")) setOpen(!open);
+          if (!(event.target as Element).closest("a, button")) toggle();
         }}
       >
         <div className="srow__main">
@@ -213,9 +255,10 @@ function Cited({ row, corpus }: { row: CitedRow; corpus: Corpus }) {
             <span>{row.publisher || host(row.url)}</span>
             {row.party && <span>{PARTY[row.party].toLowerCase()}</span>}
             {row.date && <span>{dayWords(row.date)}</span>}
-            <span>{plural(row.notes.length, "note")}</span>
-            <button type="button" className="srow__more" aria-expanded={open} onClick={() => setOpen(!open)}>
-              {open ? "Close" : row.notes.length === 1 ? "The note" : "The notes"}
+            <span>{EVIDENCE.count(row.notes.length)}</span>
+            {row.event_ids?.length && <span>{EVIDENCE.events(row.event_ids.length)}</span>}
+            <button type="button" className="srow__more" aria-expanded={open} onClick={toggle}>
+              {open ? EVIDENCE.close : EVIDENCE.more}
             </button>
           </span>
         </div>
@@ -234,6 +277,8 @@ function Cited({ row, corpus }: { row: CitedRow; corpus: Corpus }) {
       </div>
       {open && (
         <div className="sdetail sdetail--cited">
+          {row.event_ids?.length && <Events ids={row.event_ids} />}
+          <h3 className="sdetail__h">{EVIDENCE.uses} ({row.notes.length})</h3>
           <NoteLinks notes={row.notes} corpus={corpus} />
         </div>
       )}
@@ -263,13 +308,14 @@ function Row({ row, open, corpus, synthesis }: { row: SourceRow; open: boolean; 
             <span>{host(row.url)}</span>
             <span>{plain(row.kind)}</span>
             {row.finding_ids.length > 0 && <span>{plural(row.finding_ids.length, "finding")}</span>}
-            {row.notes.length > 0 && <span>{plural(row.notes.length, "note")}</span>}
+            {row.notes.length > 0 && <span>{EVIDENCE.count(row.notes.length)}</span>}
+            {row.event_ids?.length && <span>{EVIDENCE.events(row.event_ids.length)}</span>}
             <span className="srow__prov" data-added={added ? "" : undefined}>
               {provenance}
             </span>
             <button type="button" className="srow__more" aria-expanded={open} aria-controls={`srcd-${row.id}`} onClick={toggle}>
-            {open ? "Close" : "Details"}
-          </button>
+              {open ? EVIDENCE.close : EVIDENCE.more}
+            </button>
           </span>
         </div>
         {EDITIONS.map((edition) => (
@@ -305,6 +351,7 @@ function Detail({ row, corpus, synthesis }: { row: SourceRow; corpus: Corpus; sy
   return (
     <div id={`srcd-${row.id}`} className="sdetail">
       <div className="sdetail__about">
+        {row.event_ids?.length && <Events ids={row.event_ids} />}
         {row.note && <p className="sdetail__note">{row.note}</p>}
         <dl className="sdetail__facts">
           {row.locator && (
@@ -339,12 +386,12 @@ function Detail({ row, corpus, synthesis }: { row: SourceRow; corpus: Corpus; sy
         </dl>
       </div>
       <div className="sdetail__findings">
-        <h3 className="sdetail__h">{findings.length ? `Findings that use it (${findings.length})` : "Where it appears"}</h3>
+        {findings.length > 0 && <h3 className="sdetail__h">{EVIDENCE.places} ({findings.length})</h3>}
         {findings.length === 0 &&
           (row.mentioned_in.length > 0 ? (
             <p className="sdetail__none sdetail__links">Named in the notes on {sentenceLinks(row.mentioned_in)}</p>
           ) : (
-            row.notes.length === 0 && <p className="sdetail__none">Background reading. No finding uses it.</p>
+            !row.notes.length && !row.event_ids?.length && !cited.length && <p className="sdetail__none">{EVIDENCE.noUses}</p>
           ))}
         <ul className="sdetail__list">
           {findings.map((finding) => {
@@ -365,7 +412,7 @@ function Detail({ row, corpus, synthesis }: { row: SourceRow; corpus: Corpus; sy
         </ul>
         {row.notes.length > 0 && (
           <>
-            <h3 className="sdetail__h sdetail__h--notes">Notes that cite it ({row.notes.length})</h3>
+            <h3 className="sdetail__h sdetail__h--notes">{EVIDENCE.uses} ({row.notes.length})</h3>
             <NoteLinks notes={row.notes} corpus={corpus} />
           </>
         )}

@@ -1878,3 +1878,14 @@
 .context__other[data-absent] {
   color: var(--ink-3);
 }
+
+.src__where[data-target] q {
+  text-decoration: underline;
+  text-decoration-color: var(--lit-line);
+  text-underline-offset: 0.15em;
+}
+
+.src > a:not(.src__title) {
+  justify-self: start;
+  font-size: var(--fs-sm);
+}

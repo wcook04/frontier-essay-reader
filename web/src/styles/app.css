@@ -336,6 +336,10 @@ a.essay-switch__option[data-essay]:hover {
 
 /* A phone: the essays and the views share the bar's width, and the views scroll sideways inside it. */
 @media (max-width: 34em) {
+  :root {
+    /* Essay switch, its padding and borders, navigation row and outer padding. */
+    --topbar-h: calc(2rem + 6px + 2.4rem + 7px);
+  }
   .topbar {
     height: auto;
     min-height: var(--topbar-h);

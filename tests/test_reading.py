@@ -142,11 +142,55 @@ class ReadingTests(unittest.TestCase):
         phrases = [f"{sid}~{index + 1}" for sid, row in commentary.items() for index, _cite in enumerate(row.get("cites", []))]
         self.assertEqual(sorted(each for each in listed if "#" not in each), sorted(answers + phrases))
         curated = {row["url"] for row in catalog["sources"]}
+        direct = {e["id"]: e["sentences"] for e in self.reader.timeline()["events"]}
         for row in catalog["cited_in_notes"]:
             self.assertNotIn(row["url"], curated)
             self.assertTrue(row["url"].startswith("https://"))
-            self.assertEqual(row["sentence_ids"], list(dict.fromkeys(note["sentence_id"] for note in row["notes"])))
+            used = [note["sentence_id"] for note in row["notes"]]
+            used.extend(sid for eid in row.get("event_ids", []) for sid in direct[eid])
+            self.assertEqual(row["sentence_ids"], list(dict.fromkeys(used)))
         self.assertEqual(len({row["url"] for row in catalog["cited_in_notes"]}), len(catalog["cited_in_notes"]))
+
+    def test_every_source_opens_the_corresponding_evidence_in_both_directions(self):
+        c = self.reader
+        catalog = c.source_catalog()
+        rows = catalog["sources"] + catalog["cited_in_notes"]
+        sources = {row["id"]: row for row in rows}
+        self.assertEqual(len(rows), len(sources))
+        self.assertEqual(set(sources), set(c.source_ids))
+        events = c.timeline()
+        expected = {}
+        for event in events["events"]:
+            ids = events["source_ids"][event["id"]]
+            self.assertEqual(len(ids), len(event["sources"]))
+            for key in ids:
+                expected.setdefault(key, set()).add(event["id"])
+                self.assertLessEqual(set(event["sentences"]), set(sources[key]["sentence_ids"]))
+        statements = {sid: c.statement(sid) for sid in c.sentence_ids}
+        for key, row in sources.items():
+            card = c.source(key)
+            self.assertEqual(set(row.get("event_ids", [])), expected.get(key, set()))
+            for field in ("notes", "sentence_ids", "event_ids"):
+                self.assertEqual(card.get(field), row.get(field))
+            for ref in row["notes"]:
+                sid = ref["sentence_id"]
+                self.assertIn(sid, row["sentence_ids"])
+                statement = statements[sid]
+                if ref["use"] == "note":
+                    self.assertIn(ref["id"], {note["id"] for note in statement["notes"]})
+                elif ref["use"] == "question":
+                    question = statement["reading"]["questions"][ref["number"] - 1]
+                    self.assertEqual(ref["heading"], question["q"])
+                else:
+                    self.assertEqual(ref["use"], "phrase")
+                    reading = statement["reading"]
+                    cite = reading["cites"][ref["number"] - 1]
+                    chars = reading["commentary"].encode("utf-16-le")
+                    self.assertEqual(ref["heading"], chars[cite["start"] * 2:cite["end"] * 2].decode("utf-16-le"))
+        self.assertIn("personal-motivation.s01", sources["pace-frontier-part-1"]["sentence_ids"])
+        self.assertIn("amodei-time-interview-2026-11-30", sources["time-2026-editor-letter"]["event_ids"])
+        first, = events["source_ids"]["p01-r8-deepspeech-preprint"]
+        self.assertIn("1512.02595", sources[first]["url"])
 
     def test_dated_events_are_sourced_and_tied_to_sentences(self):
         c = self.reader

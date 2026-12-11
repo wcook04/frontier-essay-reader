@@ -445,6 +445,8 @@ export interface DatedEvent {
 }
 
 export interface TimelineDoc {
+  /** Catalogue IDs in the order of the sources listed on each event. */
+  source_ids: Record<string, string[]>;
   as_of: string;
   /** The day each essay was published. */
   essays: Record<EditionId, string>;
@@ -453,6 +455,8 @@ export interface TimelineDoc {
 
 /** A research note as a list names it: its heading and the sentence it sits beside. */
 export interface NoteRef {
+  use: "note" | "question" | "phrase";
+  number?: number;
   url?: string;
   locator?: string;
   id: string;
@@ -462,6 +466,8 @@ export interface NoteRef {
 
 /** A source that only the notes beside single sentences cite. */
 export interface CitedRow {
+  id: string;
+  event_ids?: string[];
   url: string;
   /** The source's title where the research recorded one; otherwise empty. */
   title: string;
@@ -474,6 +480,7 @@ export interface CitedRow {
 }
 
 export interface SourceRow extends SourceCard {
+  event_ids?: string[];
   party?: Party;
   date?: string;
   /** The edition this source is the text of, when it is one of the two essays. */

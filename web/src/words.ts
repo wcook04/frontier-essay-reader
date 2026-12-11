@@ -112,9 +112,38 @@ export const RELATION: Record<Relation, { name: string; incoming: string; outgoi
   addresses: { name: "Answer", incoming: "Is answered by", outgoing: "Answers", above: "Answers", below: "Answered by" },
   complements: { name: "Goes with", incoming: "Goes with", outgoing: "Goes with", above: "Goes with", below: "Goes with" },
 };
+export const EVIDENCE = {
+  open: "Where this source is used",
+  timeline: "Events this source documents",
+  planned: "Planned for ",
+  uses: "Passages that cite this source",
+  locate: "Find a passage that cites this source",
+  find: "Filter passages",
+  match: (shown: number, count: number) => `${shown} of ${count}`,
+  from: "You came from here",
+  linked: "Open the original",
+  linkedOnly: "Other sources cited beside the essays",
+  linkedHelp: "These are listed by site. Open Details to find the passage that cites each one.",
+  places: "Where the source appears",
+  noUses: "Background reading",
+  kind: { note: "Research note", question: "Question", phrase: "Explanation" },
+  count: (n: number) => n === 1 ? "1 citation" : `${n} citations`,
+  events: (n: number) => n === 1 ? "1 event" : `${n} events`,
+  more: "Details",
+  close: "Close",
+  filter: "Title, publisher, site or passage",
+  strip: "Each coloured mark links to a sentence that draws on this source. Gaps divide the sections.",
+  stripCount: (n: number) => `The same for OpenAI’s ${n} sentences.`,
+  intro: (amodei: number, openai: number, shared: number, extra: number) =>
+    `Amodei links to ${amodei} sources. OpenAI links to ${openai === 1 ? "one" : openai}${shared === openai && openai === 1 ? " of them" : ""}. We’ve included both essays and ${extra} other sources. Select a title to read the original or Details to see where it’s cited.`,
+};
+
 export const SEARCH = {
   prompt: "Search both essays and their notes",
-  help: "Search the essays, explanations, questions, answers and source titles. Select a result to open the passage or source.",
+  help: "Search both essays, explanations, questions, answers, research note headings, timeline entries and source titles.",
+  note: "Research note",
+  event: "Timeline",
+  planned: "Planned",
   empty: "No result contains all those words.",
   loading: "Loading the index",
   matches: "Search results",
@@ -180,6 +209,7 @@ export const SOURCE_GROUPS: { id: string; name: string; kinds: string[] }[] = [
     kinds: ["independent_evaluation", "independent_analysis", "evaluator_site", "research_publication", "research_paper", "scientific_assessment", "reference", "critic_statement"],
   },
   { id: "press", name: "Reporting and interviews", kinds: [] },
+  { id: "timeline", name: "Sources cited only on the timeline", kinds: ["timeline_source"] },
   { id: "other", name: "Other sources", kinds: [] },
 ];
 

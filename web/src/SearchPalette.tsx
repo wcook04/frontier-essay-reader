@@ -1,10 +1,10 @@
 // Match and display the same field. The question number and the source id are
 // retained so a result opens the evidence that actually contains the words.
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { SearchRow, SourceRow } from "./api";
-import { useCorpus, useSearchRows, useSources } from "./corpus";
-import { navigate } from "./router";
-import { SEARCH, host } from "./words";
+import type { CitedRow, DatedEvent, NoteRef, SearchRow, SourceRow } from "./api";
+import { useCited, useCorpus, useSearchRows, useSources, useTimeline } from "./corpus";
+import { evidenceRoute, navigate } from "./router";
+import { SEARCH, dayWords, host } from "./words";
 
 export const words = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 
@@ -13,7 +13,12 @@ function passage(text: string, label: string, priority: number, ask?: number) {
 }
 
 type Passage = ReturnType<typeof passage>;
-type Entry = { row: SearchRow; fields: Passage[] } | { source: SourceRow; fields: Passage[] };
+type IndexedSource = SourceRow | CitedRow;
+type Entry = { fields: Passage[] } & (
+  | { row: SearchRow }
+  | { source: IndexedSource; note?: NoteRef }
+  | { event: DatedEvent }
+);
 
 function excerpt(text: string, tokens: string[]) {
   const parts = text.split(/([\p{L}\p{N}]+)/gu);
@@ -28,7 +33,7 @@ function excerpt(text: string, tokens: string[]) {
   </>;
 }
 
-export function buildSearchIndex(rows: SearchRow[] = [], sources: SourceRow[] = []) {
+export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[] = [], events: DatedEvent[] = []) {
   const entries: Entry[] = rows.map((row) => ({
     row,
     fields: [
@@ -38,8 +43,15 @@ export function buildSearchIndex(rows: SearchRow[] = [], sources: SourceRow[] = 
       ...row.terms.map((term) => passage(term, SEARCH.term, 1)),
     ],
   }));
-  const newest = [...sources].sort((a, b) => (b.date ?? b.published ?? "").localeCompare(a.date ?? a.published ?? ""));
-  for (const source of newest) entries.push({ source, fields: [passage(source.title, SEARCH.source, 5)] });
+  const date = (s: IndexedSource) => s.date || ("published" in s && s.published) || "";
+  const newest = [...sources].sort((a, b) => date(b).localeCompare(date(a)));
+  for (const source of newest) {
+    entries.push({ source, fields: [passage(source.title, SEARCH.source, 5)] });
+    for (const note of source.notes)
+      if (note.use === "note") entries.push({ source, note, fields: [passage(note.heading, SEARCH.note, 3)] });
+  }
+  for (const event of [...events].reverse())
+    entries.push({ event, fields: [passage(event.title, SEARCH.event, 4)] });
   return entries;
 }
 
@@ -68,11 +80,13 @@ export function SearchPalette({ onClose }: { onClose(): void }) {
   const corpus = useCorpus();
   const rows = useSearchRows(true);
   const sources = useSources();
+  const cited = useCited();
+  const timeline = useTimeline();
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [at, setAt] = useState(0);
   useEffect(() => { dialog.current?.showModal(); }, []);
-  const index = useMemo(() => buildSearchIndex(rows, sources), [rows, sources]);
+  const index = useMemo(() => buildSearchIndex(rows, [...(sources ?? []), ...(cited ?? [])], timeline?.events), [rows, sources, cited, timeline]);
   const tokens = useMemo(() => words(query), [query]);
   const hits = useMemo(() => findMatches(index, tokens), [index, tokens]);
   const active = hits[at] ? `result-${at}` : undefined;
@@ -83,8 +97,11 @@ export function SearchPalette({ onClose }: { onClose(): void }) {
     const hit = hits[i];
     if (!hit) return;
     onClose();
-    if ("source" in hit.entry) navigate({ view: "sources", source: hit.entry.source.id });
-    else navigate({ view: "read", edition: hit.entry.row.edition_id, sentence: hit.entry.row.id, pane: "notes", ask: hit.ask });
+    const { entry } = hit;
+    if ("event" in entry) navigate({ view: "timeline", event: entry.event.id });
+    else if ("row" in entry) navigate({ view: "read", edition: entry.row.edition_id, sentence: entry.row.id, pane: "notes", ask: hit.ask });
+    else if (entry.note) navigate(evidenceRoute(corpus.editionOf(entry.note.sentence_id)!, entry.note));
+    else navigate({ view: "sources", source: entry.source.id });
   };
   return (
     <dialog ref={dialog} className="sheet search" onClose={onClose} onClick={(event) => event.target === dialog.current && onClose()} aria-label={SEARCH.prompt}>
@@ -103,11 +120,11 @@ export function SearchPalette({ onClose }: { onClose(): void }) {
         }}
       />
       {!hits.length ? (
-        <p className="search__note" role="status">{!tokens.length ? SEARCH.help : rows && sources ? SEARCH.empty : SEARCH.loading}</p>
+        <p className="search__note" role="status">{!tokens.length ? SEARCH.help : rows && sources && cited && timeline ? SEARCH.empty : SEARCH.loading}</p>
       ) : (
         <ul className="search__list" id="search-results" role="listbox" aria-label={SEARCH.matches}>
           {hits.map(({ entry, fields }, i) => (
-            <li key={"row" in entry ? entry.row.id : entry.source.id} role="presentation">
+            <li key={"row" in entry ? entry.row.id : "event" in entry ? "event-" + entry.event.id : entry.note?.id ?? "source-" + entry.source.id} role="presentation">
               <button type="button" id={`result-${i}`} className="search__hit" role="option" tabIndex={-1} aria-selected={i === at} onPointerMove={() => setAt(i)} onClick={() => open(i)}>
                 <span className="search__where">
                   {"row" in entry ? <>
@@ -115,7 +132,11 @@ export function SearchPalette({ onClose }: { onClose(): void }) {
                     <span className="topic" data-tone={entry.row.topic_ids[0]}>
                       <span className="topic__dot" />{corpus.topic(entry.row.topic_ids[0]).label}
                     </span>
-                  </> : <strong>{host(entry.source.url)}</strong>}
+                  </> : "event" in entry ? (
+                    <strong>{entry.event.planned && `${SEARCH.planned} · `}{dayWords(entry.event.start)}</strong>
+                  ) : (
+                    <strong>{entry.note && `${corpus.short(corpus.editionOf(entry.note.sentence_id)!)} · `}{host(entry.source.url)}</strong>
+                  )}
                   {fields[0].label}
                 </span>
                 {fields.map((field, j) => (
