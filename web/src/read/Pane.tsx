@@ -46,7 +46,7 @@ interface Props {
   onAuto(): void;
   onManual(): void;
   onView(view: PaneView): void;
-  onSentence(sentence: string, view?: PaneView): void;
+  onSentence(sentence: string, view?: PaneView, comparison?: string): void;
   onClaim(claim: string | null): void;
   /** The sentences of this essay that make a claim of the graph: `open` the claim opened in it, `point` the card under the pointer. */
   onPlaces(kind: "open" | "point", claim: string | null, sentences: readonly string[]): void;
@@ -539,7 +539,7 @@ function Sources({ edition, statement, focus, cite, note }: { edition: Edition; 
   );
 }
 
-function Compare({ edition, sentence, statement, onSentence, point }: { point?: string; edition: Edition; sentence: string; statement: Statement; onSentence(id: string, view?: PaneView): void }) {
+function Compare({ edition, sentence, statement, onSentence, point }: { point?: string; edition: Edition; sentence: string; statement: Statement; onSentence: Props["onSentence"] }) {
   const corpus = useCorpus();
   const here = edition.info.id;
   const there = corpus.other(here);
@@ -591,7 +591,7 @@ function Compare({ edition, sentence, statement, onSentence, point }: { point?: 
             <p className="view__foot">
               {mine.length > 0 && (
                 <>
-                  Paired with this sentence and <Places edition={edition} sentences={mine} onSentence={(id) => onSentence(id, "compare")} /> of {corpus.short(here)}’s essay.{" "}
+                  Paired with this sentence and <Places edition={edition} sentences={mine} onSentence={(id) => onSentence(id, "compare", row.id)} /> of {corpus.short(here)}’s essay.{" "}
                 </>
               )}
               <a href={href({ view: "compare", row: row.id })}>{COMPARISON.detail}</a>
@@ -752,6 +752,10 @@ export function Pane(props: Props) {
   // The marks that came with the essay say what each tab holds, before the sentence's detail arrives.
   const sourceCount = marks ? marks.links + marks.notes + marks.questions : 0;
   const compareCount = marks?.comparison_ids.length ?? 0;
+  // A single passage can be evidence for both a difference and a one-sided proposal.
+  const stance = props.comparison
+    ? ready?.comparisons.find((row) => row.id === props.comparison)?.stance
+    : marks?.comparison_stance;
   const eventCount = marks?.events ?? 0;
   const has: Record<PaneView, boolean> = { notes: true, timeline: eventCount > 0, sources: sourceCount > 0, compare: compareCount > 0 };
   const shown: PaneView = has[view] ? view : "notes";
@@ -759,7 +763,7 @@ export function Pane(props: Props) {
     { id: "notes", label: "Context", none: "" },
     { id: "timeline", label: "Timeline", count: eventCount, none: "The research ties no dated event to this sentence" },
     { id: "sources", label: "Sources", none: "No source is recorded for this sentence" },
-    { id: "compare", label: marks?.comparison_stance === "disagree" ? `${there} disagrees` : marks?.comparison_stance === "differently" ? `${there} differs` : `${there} on this`, count: compareCount, none: `No point of the comparison includes this sentence` },
+    { id: "compare", label: COMPARISON.tab(there, stance), count: compareCount, none: `No point of the comparison includes this sentence` },
   ];
 
   let body: ReactNode;

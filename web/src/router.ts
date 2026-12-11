@@ -69,7 +69,8 @@ export function parse(hash: string): Route {
     ask: ordinal(params.get("q")),
     note: params.get("n") || undefined,
     cite: ordinal(params.get("cite")),
-    row: params.get("v") === "compare" ? params.get("r") || undefined : undefined,
+    // A question belongs to the sentence, including while its sources are open.
+    row: parts[2] ? params.get("r") || undefined : undefined,
     event: params.get("v") === "timeline" ? params.get("e") || undefined : undefined,
   };
 }
@@ -84,7 +85,7 @@ export function href(route: Route): string {
     if (route.ask) params.set("q", String(route.ask));
     if (route.note) params.set("n", route.note);
     if (route.cite) params.set("cite", String(route.cite));
-    if (route.pane === "compare" && route.row) params.set("r", route.row);
+    if (route.sentence && route.row) params.set("r", route.row);
     if (route.pane === "timeline" && route.event) params.set("e", route.event);
   } else {
     path = route.view;

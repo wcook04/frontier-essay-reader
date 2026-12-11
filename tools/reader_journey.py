@@ -156,6 +156,11 @@ def check_linked_views(browser):
         page.locator('.pt[data-open] a[href*="oa-safeguards.s01?v=compare"]').first.click()
         title = page.locator(".compare__title").first
         assert title.inner_text().startswith("Should new models wait")
+        assert page.locator('.tabs__tab[aria-selected="true"]').inner_text() == "Compare"
+        page.get_by_role("tab", name="Sources").click()
+        assert "v=sources&r=waiting-versus-capability" in page.url
+        page.get_by_role("tab", name="Compare", exact=True).click()
+        assert title.inner_text().startswith("Should new models wait")
         page.reload()
         assert title.inner_text().startswith("Should new models wait")
         page.keyboard.press("e")

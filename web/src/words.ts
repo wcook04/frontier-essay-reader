@@ -160,6 +160,12 @@ export const SEARCH = {
 };
 
 export const COMPARISON = {
+  tab: (other: string, stance?: Stance | null) => {
+    if (stance === "disagree") return `${other} disagrees`;
+    if (stance === "differently") return `${other} differs`;
+    if (stance === "amodei_only" || stance === "openai_only") return "Compare";
+    return `${other} on this`;
+  },
   intro: (agree: string, differ: string, single: string, oppose: string | null) =>
     `The essays agree on ${agree} points and take different approaches on ${differ}. Only one essay raises each of ${single} further proposals. ${oppose ? `They contradict each other on ${oppose} points. ` : ""}Select a point to compare the authors’ words and check the evidence.`,
   quotes: (name: string, count: number) => `${name}’s words · ${count} ${count === 1 ? "sentence" : "sentences"}`,

@@ -87,10 +87,12 @@ describe("following a source", () => {
 describe("following an argument", () => {
   it("keeps the comparison, event or selected map note across refreshes", () => {
     for (const url of ["#/read/openai/a?v=compare&r=wait", "#/read/amodei/b?v=timeline&e=trial",
+      "#/read/openai/a?v=sources&r=wait", "#/read/amodei/b?c=safeguards&r=wait",
       "#/map?c=duration&v=evidence&n=b%23first", "#/map?c=duration&v=links"]) {
       expect(href(parse(url))).toBe(url);
     }
-    expect(href(parse("#/read/openai/a?r=wait&e=trial"))).toBe("#/read/openai/a");
+    expect(href(parse("#/read/openai/a?r=wait&e=trial"))).toBe("#/read/openai/a?r=wait");
+    expect(href(parse("#/read/openai?r=wait"))).toBe("#/read/openai");
     expect(href(parse("#/map?c=duration&v=links&n=wrong"))).toBe("#/map?c=duration&v=links");
   });
 

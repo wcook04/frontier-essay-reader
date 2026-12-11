@@ -4,7 +4,7 @@ The interface in [`web/`](../web/src/main.tsx) shows the two essays word for wor
 
 ## Following a question through the site
 
-A sentence may address several questions. If you follow a quotation from Compare, the panel opens that question first. Switch essays with `e` to see the other author’s passage on the same point. Under each sentence in the two short summaries, the paragraph numbers link to the passages it draws on.
+A sentence may address several questions. If you follow a quotation from Compare, the panel opens that question first. The tab says **Compare** when only one author proposes something. You can check **Sources** and return to the same question, or switch essays with `e` to see the other author’s passage. Under each sentence in the two short summaries, the paragraph numbers link to the passages it draws on.
 
 Follow a blue link on the map to see what connects two claims. Open the dated records to check the evidence. The date takes you to the event, the source link opens the cited page or recording, and the event lists the comparisons that cite it. A link from an event to a sentence keeps that event open beside the text.
 

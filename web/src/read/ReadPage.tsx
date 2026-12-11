@@ -3,9 +3,8 @@
 // the reading line as the essay scrolls (Auto select). The address holds only a selection.
 //
 // A link to a sentence opens the essay at that sentence in Auto select: the pane is on the
-// sentence and the address then drops it, so the pane follows as soon as you scroll. Only a
-// selection made here, on this page, is Manual. A link that also names a claim opened in the
-// graph is left as it is, since that claim belongs to the sentence it was opened from.
+// sentence and the address then drops it, so the pane follows as soon as you scroll.
+// Links to a specific question, comparison, claim, event or source keep the selection.
 
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { prefetch, useCorpus } from "../corpus";
@@ -216,10 +215,11 @@ export function ReadPage({ route }: { route: ReadRoute }) {
 
   const dwell = useRef(0);
   const select = useCallback(
-    (sentence: string, view: PaneView = route.pane, replace = false) => {
-      navigate({ view: "read", edition: route.edition, sentence, pane: view }, { replace });
+    (sentence: string, view: PaneView = route.pane, replace = false, question = comparison) => {
+      const row = question && edition.marks.get(sentence)?.comparison_ids.includes(question) ? question : undefined;
+      navigate({ view: "read", edition: route.edition, sentence, pane: view, row }, { replace });
     },
-    [route.edition, route.pane],
+    [route.edition, route.pane, edition, comparison],
   );
   const onPick = useCallback(
     (pick: Pick) => {
@@ -260,16 +260,17 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     (view: PaneView) => {
       // Choosing a view keeps the sentence in hand: a followed sentence becomes the selection.
       const sentence = pin ?? point ?? follow;
-      navigate({ view: "read", edition: route.edition, sentence: sentence ?? undefined, pane: view }, { replace: !!pin });
+      if (sentence) select(sentence, view, !!pin);
+      else navigate({ view: "read", edition: route.edition, pane: view });
     },
-    [pin, point, follow, route.edition],
+    [pin, point, follow, route.edition, select],
   );
   const setClaim = useCallback(
     (claim: string | null) => {
       const sentence = pin ?? point ?? follow;
-      navigate({ view: "read", edition: route.edition, sentence: sentence ?? undefined, pane: route.pane, claim: claim ?? undefined });
+      navigate({ ...route, sentence: sentence ?? undefined, claim: claim ?? undefined });
     },
-    [pin, point, follow, route.edition, route.pane],
+    [pin, point, follow, route],
   );
 
   // A topic in the contents column is a way through the essays: selecting it fades the other
@@ -349,7 +350,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
         onAuto={release}
         onManual={() => subject && select(subject)}
         onView={setView}
-        onSentence={(id, view) => select(id, view ?? route.pane)}
+        onSentence={(id, view, row) => select(id, view, false, row)}
         onClaim={setClaim}
         onPlaces={onPlaces}
         onInside={overPane}

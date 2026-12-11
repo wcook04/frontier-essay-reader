@@ -233,7 +233,7 @@ function Point({ comparison, open, onToggle }: { comparison: Comparison; open: b
                         <a className="quote" data-tone={tone(sid)} href={href({ view: "read", edition, sentence: sid, pane: "compare", row: comparison.id })}>
                           <Words edition={corpus.editions[edition]} sentence={sid} />
                         </a>
-                        <a className="pt__sources textlink" href={href({ view: "read", edition, sentence: sid, pane: "sources" })}
+                        <a className="pt__sources textlink" href={href({ view: "read", edition, sentence: sid, pane: "sources", row: comparison.id })}
                           title={COMPARISON.passages}>{COMPARISON.sources}</a>
                       </li>
                     ))}

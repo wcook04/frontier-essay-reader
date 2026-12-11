@@ -289,7 +289,9 @@ The timeline’s `compared_in` maps event IDs to the titles and IDs of the compa
 cite them in `elsewhere`. It counts each comparison once per event, even if two sources
 are cited. Sharing a topic does not create a citation.
 
-The reader keeps a selected comparison in `?v=compare&r=<point>` and a dated event in
+The reader keeps a selected comparison in `r=<point>` across tabs on the quoted sentence.
+It checks that the sentence belongs to that point before using it. A link to the open
+comparison uses `?v=compare&r=<point>`. The reader keeps a dated event in
 `?v=timeline&e=<event>` on a sentence address. On the map, `?c=<claim>&v=evidence&n=<note>`
 opens a note by its URL-encoded ID. A link beside the note opens the same ID under
 `?v=sources&n=<note>` on the original sentence. The search palette reads claims,
