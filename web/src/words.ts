@@ -112,6 +112,24 @@ export const RELATION: Record<Relation, { name: string; incoming: string; outgoi
   addresses: { name: "Answer", incoming: "Is answered by", outgoing: "Answers", above: "Answers", below: "Answered by" },
   complements: { name: "Goes with", incoming: "Goes with", outgoing: "Goes with", above: "Goes with", below: "Goes with" },
 };
+export const MAP_COMPARE = {
+  guide: "Select a claim to see its argument. Blue links open Compare.",
+  key: "Across essays",
+  label: "Compare",
+  with: (name: string) => `Compare with ${name}`,
+  open: "Read the comparison",
+  map: "Show on the reasoning map",
+  together: "goes with",
+};
+
+export const MAP_EVIDENCE = {
+  tab: "Evidence",
+  notes: "Research notes for this claim",
+  stated: "Stated by the author",
+  reading: "Our reading of the argument",
+  other: "Other views",
+  open: "Open the sentence in the essay",
+};
 export const RELATION_ORDER: Relation[] = ["supports", "motivates", "qualifies", "illustrates", "addresses", "complements"];
 
 /** Source kinds in five groups, for the source list. */

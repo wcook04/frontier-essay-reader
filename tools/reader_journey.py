@@ -30,13 +30,21 @@ def check_graph_ports(browser):
     ports = """root => {
       const targets = [...root.querySelectorAll('.lg__group[data-side="after"]')];
       const subject = root.querySelector(".lg__subject").getBoundingClientRect();
+      const reasons = [...root.querySelectorAll('.lg__group[data-side="before"]')];
       const wires = [...root.querySelectorAll(".lg__wires g")];
-      if (targets.length !== 2 || wires.length !== 2) throw new Error("Expected both outgoing relations");
+      if (reasons.length !== 1 || targets.length !== 2 || wires.length !== 3)
+        throw new Error("Expected one incoming and two outgoing relations");
       const projected = path => path.getPointAtLength(0).matrixTransform(path.getScreenCTM());
       return wires.flatMap((wire, index) => {
         const tail = projected(wire.querySelector(".wire"));
         const tip = projected(wire.querySelector(".wire-head"));
-        const target = targets[index].getBoundingClientRect();
+        if (index < reasons.length) {
+          const reason = reasons[index].getBoundingClientRect();
+          return [Math.abs(tail.x - reason.right), Math.abs(tip.x - subject.left),
+            Math.abs(tail.y - (reason.top + reason.height / 2)),
+            Math.max(0, subject.top - tip.y, tip.y - subject.bottom)];
+        }
+        const target = targets[index - reasons.length].getBoundingClientRect();
         return [Math.abs(tail.x - subject.right), Math.abs(tip.x - target.left),
           Math.abs(tip.y - (target.top + target.height / 2)),
           Math.max(0, subject.top - tail.y, tail.y - subject.bottom)];
@@ -50,8 +58,9 @@ def check_graph_ports(browser):
             graph = page.locator(".lg__world")
             subject = graph.locator(".lg__subject", has_text="Choices can reduce AI risk")
             subject.wait_for()
-            graph.locator(".wire-head").nth(1).wait_for(state="attached")
+            graph.locator(".wire-head").nth(2).wait_for(state="attached")
             assert graph.locator(".lg__group .claim__title").all_text_contents() == [
+                "AI can help people find and fix faults",
                 "AI should be built with time for safety", "A company can encourage rivals to be safer",
             ]
             page.evaluate("document.fonts.ready")
@@ -207,7 +216,7 @@ with sync_playwright() as p:
     page.hover(".lg .claim:has-text('Unreleased models')")
     page.wait_for_timeout(250)
     print("card pointed", page.evaluate(marks))
-    page.click(".lg .claim:has-text('Law should bind')")
+    page.click(".lg .claim:has-text('Safety law needs')")
     page.wait_for_timeout(1200)
     print("card opened ", page.evaluate(marks))
     page.click(".dock__back")
@@ -285,6 +294,7 @@ with sync_playwright() as p:
       return { words, claims_with_words_on_a_card_or_on_other_words: bad };
     }""")
     print("map words   ", covered)
+    assert not covered["claims_with_words_on_a_card_or_on_other_words"], covered
     # The panel beside the map: three tabs with counts, and a row under Links picks its line out on the map.
     tabs = page.evaluate("[...document.querySelectorAll('.map-tabs__tab')].map(t => t.textContent)")
     page.locator(".map-tabs__tab", has_text="Links").click()
@@ -296,6 +306,19 @@ with sync_playwright() as p:
                            "card": page.evaluate("document.querySelector('.map-card[data-hot] .claim__title')?.textContent ?? null")})
     page.locator(".map-tabs__tab").first.click()
     page.mouse.move(5, 400)
+    # A blue link compares passages from two essays. Follow it both ways.
+    page.goto(URL + "/#/map?c=oa-monitorability")
+    bridge = page.locator('.map-word[data-compare="monitoring-control"]').first
+    bridge.wait_for()
+    strokes = page.locator(".map-links .wire").evaluate_all(
+        "els => [...new Set(els.map(el => getComputedStyle(el).stroke))]")
+    assert len(strokes) == 2, strokes
+    bridge.click()
+    point = page.locator("#cmp-monitoring-control[data-open]")
+    point.locator('a[href="#/map?r=monitoring-control"]').click()
+    page.wait_for_selector('.map-word[data-compare="monitoring-control"]')
+    assert not page.locator(".map-word:not([data-compare])").count()
+    print("comparison  ", {"colours": strokes, "back": page.url})
     # A topic in the contents key: pointing at it opens its card, and each click goes to its next
     # sentence, through this essay and then the other.
     page.goto(URL + "/#/read/amodei")

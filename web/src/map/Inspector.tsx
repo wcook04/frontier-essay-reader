@@ -1,16 +1,17 @@
 // The panel over the right edge of the map. It opens only when there is something to show: a
 // selected claim with the author's sentences behind it and its links in words, a comparison
-// between the essays, or the list of the ten places where the essays meet.
+// between the essays, or the list of places where the essays meet.
 
+import { useState } from "react";
+import { NoteRow } from "../read/Pane";
 import type { Comparison, EditionId } from "../api";
 import { useCorpus } from "../corpus";
 import { Words } from "../read/Words";
-import { navigate } from "../router";
-import { STANCE, RELATION, RELATION_ORDER, dayWords } from "../words";
+import { href, navigate } from "../router";
+import { MAP_COMPARE, MAP_EVIDENCE, STANCE, RELATION, RELATION_ORDER, dayWords } from "../words";
 import type { ClaimEdge, Voice } from "../api";
 import { StanceMark } from "../compare/StanceMark";
-import { numberWord } from "../sources/where";
-import { placeLabels } from "../sources/where";
+import { numberWord, placeLabels } from "../sources/where";
 import { edgeKey, type MapModel } from "./model";
 
 /** What the panel shows of a claim: the author's sentences, its links to other claims, or what other people have published on it. */
@@ -79,6 +80,7 @@ function ComparisonRow({ c, onPin, onHoverRow }: { c: Comparison; onPin(id: stri
 
 export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHot, onSelect, onPin, onHoverRow, onClose }: Props) {
   const corpus = useCorpus();
+  const [noteOpen, setNoteOpen] = useState<string | null>(null);
   const close = (
     <button type="button" className="control control--plain map-panel__close" onClick={onClose} title="Close (Escape)">
       Close
@@ -87,7 +89,8 @@ export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHo
 
   const c = comparison ? model.comparisons.find((x) => x.id === comparison) : null;
   if (c) {
-    const members = model.members.get(c.id) ?? new Set<string>();
+    const pairs = model.pairs.get(c.id);
+    const members = pairs ? new Set(pairs.flatMap((e) => [e.from, e.to])) : model.members.get(c.id) ?? new Set<string>();
     return (
       <aside className="map-panel" aria-label="Where the essays meet">
         <div className="map-panel__top">{close}</div>
@@ -104,6 +107,7 @@ export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHo
           </span>
         </p>
         <p className="map-panel__text">{c.crux}</p>
+        <a className="comparison-link textlink" href={href({ view: "compare", row: c.id })}>{MAP_COMPARE.open}</a>
         {(["amodei", "openai"] as EditionId[]).map((e) => {
           const claims = [...members].filter((id) => model.claims.get(id)!.edition === e);
           return (
@@ -134,7 +138,10 @@ export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHo
     for (const e of model.edges) {
       if (e.from !== claim.id && e.to !== claim.id) continue;
       if (!model.claims.has(e.from) || !model.claims.has(e.to)) continue;
-      if (e.relation === "complements") rows.push({ key: edgeKey(e), words: RELATION.complements.name, other: e.from === claim.id ? e.to : e.from, edge: e, order: 99 });
+      if (e.comparison_id) {
+        const other = e.from === claim.id ? e.to : e.from;
+        rows.push({ key: edgeKey(e), words: MAP_COMPARE.with(corpus.short(model.claims.get(other)!.edition)), other, edge: e, order: -1 });
+      } else if (e.relation === "complements") rows.push({ key: edgeKey(e), words: RELATION.complements.name, other: e.from === claim.id ? e.to : e.from, edge: e, order: 99 });
       else if (e.to === claim.id) rows.push({ key: edgeKey(e), words: RELATION[e.relation].incoming, other: e.from, edge: e, order: RELATION_ORDER.indexOf(e.relation) });
       else rows.push({ key: edgeKey(e), words: RELATION[e.relation].outgoing, other: e.to, edge: e, order: 10 + RELATION_ORDER.indexOf(e.relation) });
     }
@@ -158,11 +165,14 @@ export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHo
                 {voice.source_title}
               </a>
               {voice.date && <span>{dayWords(voice.date)}</span>}
+              <span>{voice.locator}</span>
             </p>
           </li>
         ))}
       </ul>
     );
+    const evidence = claim.evidence ?? [];
+    const edition = corpus.editions[claim.edition];
     const forIt = claim.case_for ?? [];
     const againstIt = claim.case_against ?? [];
     // One thing at a time: the author's own sentences, the claim's links, or what other people
@@ -171,7 +181,7 @@ export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHo
       [
         { id: "essay", label: "In the essay", count: claim.sentence_ids.length },
         { id: "links", label: "Links", count: rows.length },
-        { id: "others", label: "Other views", count: forIt.length + againstIt.length },
+        { id: "others", label: evidence.length ? MAP_EVIDENCE.tab : MAP_EVIDENCE.other, count: evidence.length + forIt.length + againstIt.length },
       ] as { id: PanelTab; label: string; count: number }[]
     ).filter((each) => each.count > 0);
     const shown = tabs.some((each) => each.id === tab) ? tab : (tabs[0]?.id ?? "essay");
@@ -221,33 +231,60 @@ export function Panel({ model, selected, comparison, meet, tab, onTab, hot, onHo
               <section key={group.words} className="map-conns">
                 <h3 className="map-panel__h">{group.words}</h3>
                 {group.rows.map((r) => (
-                  <button
+                  <div
                     key={r.key}
-                    type="button"
                     className="map-conn"
+                    data-compare={r.edge.comparison_id}
                     data-tone={model.claims.get(r.other)?.topic_ids[0]}
                     data-hot={hot === r.key ? "" : undefined}
-                    title="Select this claim on the map"
-                    onClick={() => onSelect(r.other)}
                     onPointerEnter={() => onHot(r.key)}
                     onPointerLeave={() => onHot(null)}
                     onFocus={() => onHot(r.key)}
                     onBlur={() => onHot(null)}
                   >
-                    <span className="map-conn__title">{model.claims.get(r.other)?.title}</span>
-                    <span className="map-conn__says">{r.edge.reads_as ?? r.edge.why}</span>
-                    {r.edge.basis && (
-                      <span className="map-conn__basis" data-basis={r.edge.basis} title={r.edge.basis === "stated" ? "The author makes this link in the essay" : "The author does not make this link in so many words. It is this site’s reading of the argument."}>
-                        {r.edge.basis === "stated" ? "Stated by the author" : "Our reading of the argument"}
-                      </span>
+                    <button type="button" className="map-conn__target" onClick={() => onSelect(r.other)}>
+                      <span className="map-conn__title">{model.claims.get(r.other)?.title}</span>
+                      <span className="map-conn__says">{r.edge.reads_as ?? r.edge.why}</span>
+                    </button>
+                    {r.edge.comparison_id && (
+                      <a className="comparison-link textlink" href={href({ view: "compare", row: r.edge.comparison_id })}>
+                        {MAP_COMPARE.label} · {model.comparisons.find((c) => c.id === r.edge.comparison_id)?.title}
+                      </a>
                     )}
-                  </button>
+                    <span className="map-conn__basis" data-basis={r.edge.basis}>
+                      {r.edge.basis === "stated" ? MAP_EVIDENCE.stated : MAP_EVIDENCE.reading}
+                      {r.edge.stated_in?.map((sid) => {
+                        const block = edition.blocks.get(edition.marks.get(sid)!.block)!;
+                        const position = block.sentence_ids.indexOf(sid) + 1;
+                        return (
+                          <span key={sid}>
+                            {" · "}
+                            <a className="textlink" href={href({ view: "read", edition: claim.edition, sentence: sid, pane: "notes" })}
+                              title={edition.text(sid)} aria-label={MAP_EVIDENCE.open + " — " + edition.text(sid)}>
+                              {placeLabels(edition).get(sid)}{block.sentence_ids.length > 1 && "." + position}
+                            </a>
+                          </span>
+                        );
+                      })}
+                    </span>
+                  </div>
                 ))}
               </section>
             ))}
           {shown === "others" && (
             <>
-              <p className="map-panel__aside">Named people, in their own published work. Most wrote before the essay and are not replying to it.</p>
+              {evidence.length > 0 && (
+                <section className="map-conns">
+                  <h3 className="map-panel__h">{MAP_EVIDENCE.notes}</h3>
+                  {evidence.map((note) => (
+                    <NoteRow key={note.id} note={note} open={noteOpen === note.id}
+                      onOpen={() => setNoteOpen(noteOpen === note.id ? null : note.id)} />
+                  ))}
+                </section>
+              )}
+              {forIt.length + againstIt.length > 0 && (
+                <p className="map-panel__aside">Named people, in their own published work. Most wrote before the essay and are not replying to it.</p>
+              )}
               {forIt.length > 0 && (
                 <section className="map-conns">
                   <h3 className="map-panel__h">The case made for it</h3>

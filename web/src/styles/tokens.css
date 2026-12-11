@@ -130,6 +130,7 @@
   --lit: #a25200;
   --lit-wash: #fae4c7;
   --lit-line: #c9761a;
+  --comparison: #1558a4;
   --lit-glow: rgb(201 118 26 / 0);
   /* The wash under selected words: faint, so that the words keep their full contrast. */
   --pin-wash: color-mix(in oklab, var(--lit-line) 20%, transparent);
@@ -229,6 +230,7 @@
   --lit: #fab250;
   --lit-wash: #3d290e;
   --lit-line: #f3a43a;
+  --comparison: #86c7ff;
   --lit-glow: rgb(243 164 58 / 0.28);
   --fail: #ea8470;
   --essay-amodei: #d97757;
@@ -281,6 +283,7 @@
     --lit: #fab250;
     --lit-wash: #3d290e;
     --lit-line: #f3a43a;
+    --comparison: #86c7ff;
     --lit-glow: rgb(243 164 58 / 0.28);
     --fail: #ea8470;
     --essay-amodei: #d97757;

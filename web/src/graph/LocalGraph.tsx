@@ -3,7 +3,7 @@
 // and a group's heading says the relation in two or three plain words ("Supported by",
 // "Examples", "Answers"), so a card holds a title and nothing else. One arrow per group points
 // right, toward the claim that the group bears on. Claims that go with the middle one sit under it.
-// A group shows three claims at most; a link under them opens the whole map for the rest. How a
+// A group shows five claims at most; a link under them opens the whole map for the rest. How a
 // neighbour is linked to the middle claim is said in a sentence under the drawing while the
 // pointer is on its card (onNote).
 //
@@ -19,7 +19,8 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ClaimEdge, ClaimNode, Relation } from "../api";
-import { RELATION } from "../words";
+import { navigate } from "../router";
+import { MAP_COMPARE, RELATION } from "../words";
 import "./local-graph.css";
 
 interface Props {
@@ -27,6 +28,7 @@ interface Props {
   edges: readonly ClaimEdge[];
   /** The claim in the middle. */
   subject: string;
+  otherEssay: string;
   /** The claims of the sentence in hand, while another claim is in the middle: their cards are marked as the way back. */
   home?: readonly string[];
   /** Where the claims a group has no room for can be seen: the whole map, on this claim. */
@@ -42,7 +44,7 @@ interface Group {
   key: string;
   label: string;
   side: "before" | "after" | "beside";
-  rows: { node: ClaimNode; why: string }[];
+  rows: { node: ClaimNode; why: string; comparison?: string }[];
 }
 
 interface Wire {
@@ -80,7 +82,7 @@ function wheelGesture(event: WheelEvent, canvas: HTMLElement): { zoom: number } 
   return { panX: -(deltaX || (shiftKey ? deltaY : 0)) * unit };
 }
 
-export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNote, onHeight }: Props) {
+export function LocalGraph({ nodes, edges, subject, otherEssay, home, moreHref, onOpen, onNote, onHeight }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const cam = useRef({ x: 0, y: 0, k: 1 });
@@ -96,7 +98,7 @@ export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNo
       if (seen.has(node.id)) return;
       seen.add(node.id);
       if (!groups.has(key)) groups.set(key, { key, label, side, rows: [] });
-      groups.get(key)!.rows.push({ node, why: edge.reads_as ?? edge.why });
+      groups.get(key)!.rows.push({ node, why: edge.reads_as ?? edge.why, comparison: edge.comparison_id });
     };
     for (const relation of ORDER)
       for (const edge of edges) {
@@ -107,11 +109,13 @@ export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNo
     for (const edge of edges) {
       if (edge.relation !== "complements") continue;
       const other = edge.from === subject ? edge.to : edge.to === subject ? edge.from : null;
-      if (other && byId.has(other)) add("beside", RELATION.complements.below, "beside", byId.get(other)!, edge);
+      if (!other || !byId.has(other)) continue;
+      if (edge.comparison_id) add("compare", MAP_COMPARE.with(otherEssay), "beside", byId.get(other)!, edge);
+      else add("beside", RELATION.complements.below, "beside", byId.get(other)!, edge);
     }
     const list = [...groups.values()];
-    return { center: byId.get(subject), before: list.filter((g) => g.side === "before"), after: list.filter((g) => g.side === "after"), beside: list.find((g) => g.side === "beside") };
-  }, [nodes, edges, subject]);
+    return { center: byId.get(subject), before: list.filter((g) => g.side === "before"), after: list.filter((g) => g.side === "after"), beside: list.filter((g) => g.side === "beside") };
+  }, [nodes, edges, subject, otherEssay]);
 
   const apply = useCallback(() => {
     const { x, y, k } = cam.current;
@@ -214,10 +218,11 @@ export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNo
       const gy = g.y + g.h / 2;
       list.push({ key: el.dataset.group!, d: run(c.x + c.w, c.y + c.h / 2 + spread(after.length, i), g.x, gy), head: arrow(g.x, gy), plain: false });
     });
-    const beside = box(w.querySelector<HTMLElement>('.lg__group[data-side="beside"]'));
+    const below = w.querySelector<HTMLElement>('.lg__group[data-side="beside"]');
+    const beside = box(below);
     if (beside) {
       const x = c.x + c.w / 2;
-      list.push({ key: "beside", d: `M${x} ${c.y + c.h} V${beside.y}`, head: null, plain: true });
+      list.push({ key: below!.dataset.group!, d: `M${x} ${c.y + c.h} V${beside.y}`, head: null, plain: true });
     }
     setWires((prior) => prior.length === list.length && prior.every((wire, i) => wire.key === list[i].key && wire.d === list[i].d && wire.head === list[i].head) ? prior : list);
   }, []);
@@ -336,12 +341,14 @@ export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNo
     setHot(node?.id ?? null);
     onNote?.(node ? { id: node.id, title: node.title, text: why ?? node.text } : null);
   };
-  const card = (node: ClaimNode, why?: string, center = false) => (
+  const card = (node: ClaimNode, why?: string, center = false, comparison?: string) => (
     <button
       key={node.id}
       type="button"
       className={`claim lg__card${center ? " lg__subject" : ""}`}
       data-claim={node.id}
+      data-compare={comparison}
+      aria-label={comparison ? MAP_COMPARE.label + " · " + node.title : undefined}
       data-tone={node.topic_ids[0]}
       data-selected={center ? "" : undefined}
       data-home={!center && home?.includes(node.id) ? "" : undefined}
@@ -349,6 +356,7 @@ export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNo
       data-lit={hot === node.id ? "" : undefined}
       onClick={() => {
         if (suppress.current) return;
+        if (comparison) return navigate({ view: "compare", row: comparison });
         refocus.current = !center;
         onOpen(node.id);
       }}
@@ -363,7 +371,7 @@ export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNo
   const group = (g: Group) => (
     <div key={g.key} className="lg__group" data-group={g.key} data-side={g.side}>
       <p className="lg__label">{g.label}</p>
-      <div className="lg__cards">{g.rows.slice(0, MOST).map((row) => card(row.node, row.why))}</div>
+      <div className="lg__cards">{g.rows.slice(0, MOST).map((row) => card(row.node, row.why, false, row.comparison))}</div>
       {g.rows.length > MOST && (
         <a className="lg__more" href={moreHref} title="See all of them on the whole map">
           and {g.rows.length - MOST} more
@@ -380,14 +388,14 @@ export function LocalGraph({ nodes, edges, subject, home, moreHref, onOpen, onNo
         {model.before.length > 0 && <div className="lg__col lg__col--before">{model.before.map(group)}</div>}
         <div className="lg__col lg__col--mid">
           {card(model.center, undefined, true)}
-          {model.beside && group(model.beside)}
+          {model.beside.map(group)}
         </div>
         {model.after.length > 0 && <div className="lg__col lg__col--after">{model.after.map(group)}</div>}
         {wires.length > 0 && (
           <svg className="lg__wires" aria-hidden="true">
             {wires.map((wire) => (
               <g key={wire.key}>
-                <path className="wire" data-rel={wire.plain ? "complements" : undefined} d={wire.d} />
+                <path className="wire" data-rel={wire.key === "compare" ? "comparison" : wire.plain ? "complements" : undefined} d={wire.d} />
                 {wire.head && <path className="wire-head" d={wire.head} />}
               </g>
             ))}

@@ -19,7 +19,7 @@ A literal match verifies transcription. A finding’s status applies to its prec
 
 The annotation review compared both prose fields with each of the 188 source sentences. For a new annotation, name the person or institution, the action or rule, and the scope the cited material supports. Define unfamiliar terms where the reader encounters them and preserve whether the author is reporting, proposing, estimating, or asking a question.
 
-Argument arrows identify a relationship and its rationale. Support and motivation edges form an acyclic dependency subset. `root_basis` identifies exact claim anchors, same-paragraph context, or same-edition topic context. A topic owns a label and light/dark color values independent of the type of any arrow. Cross-essay comparisons carry a relation and exact IDs on both sides. The comparison layer records editorial readings with reciprocal links.
+Argument arrows identify a relationship and its rationale. All directed links form an acyclic graph within each essay. Only undirected links can cross between essays. `root_basis` identifies exact claim anchors, same-paragraph context, or same-edition topic context. A topic owns a label and light/dark color values independent of the type of any arrow. Cross-essay comparisons carry a relation and exact IDs on both sides. The comparison layer records editorial readings with reciprocal links.
 
 ## Comparisons
 
@@ -240,3 +240,31 @@ later statements, while the argument map continues to anchor claims and stated l
 essays themselves.
 
 `notes_revised` makes targeted corrections by note ID, including corrections to a source address.
+
+The editorial layer sets the research cutoff with `as_of`. The December 11 update adds
+[OpenAI’s release](https://openai.com/index/introducing-gpt-6-3-astra/) and its
+[GPT-6.3 Astra system card](https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf)
+as distinct records. A PDF source registers its physical page count in `pdf_pages`.
+A note, citation, question or event can name a one-based viewer page in `pdf_page` and
+the printed page and section in `locator`. For example, the card’s printed page 97 opens at
+`#page=98` because the cover counts in the viewer. A reference can use a page or a clip.
+The source index retains the canonical URL and the individual links for its uses. The
+original editorial input stays replayable after reference resolution.
+
+### Map and comparison links
+
+The overlay can add `argument.nodes_added`, revise existing `nodes` and retire an inherited
+edge by its exact `from`, `relation` and `to` in `edges_removed`. Only one relationship may
+join a given pair. In the current map, a stated relationship cites sentences for both claims.
+A relationship reconstructed by the editors has an empty `stated_in`.
+
+* `focus` chooses the first claim among a sentence’s literal anchors. The sentence response
+  includes all its roots and all links incident to that first claim. The bounded `graph` query
+  still traverses all roots in both directions. The complete map holds all the evidence.
+* `evidence` selects note IDs from the sentences quoted by a claim. The backend resolves the
+  current text and source once the notes have been corrected. The note’s assessment concerns
+  its original sentence. A later report can inform the reader without changing the essay.
+* An across-essay link carries a `comparison_id` on a reconstructed `complements` edge.
+  Each side of that comparison must quote a sentence from the corresponding claim. The map
+  draws the selected pairs for that point. Two claims that happen to share a topic or appear
+  in a long list of quotations do not acquire a link automatically.

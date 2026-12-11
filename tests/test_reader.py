@@ -74,7 +74,7 @@ class ReaderTests(unittest.TestCase):
         self.assertTrue(graph["truncated"])
         self.assertEqual(graph["root_basis"], "literal_sentence")
         self.assertTrue(all(edge["from"] in nodes and edge["to"] in nodes for edge in graph["edges"]))
-        side = self.reader.neighborhood("legislation-intro.s01")
+        side = self.reader.neighborhood("five-part-framework.s01")
         self.assertIn(side["root_basis"], {"same_passage", "edition_topic"})
         self.assertTrue(side["nodes"])
 

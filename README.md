@@ -47,6 +47,12 @@ python3 tools/check_layout.py
 
 `build/reader/manifest.json` points to immutable section, sentence, and source objects. For a local HTTP consumer, run `.venv/bin/frontier-reader serve build/reader` and fetch `http://127.0.0.1:8765/manifest.json`. The reading order arrives with each section. A selected sentence and its graph come in one further request.
 
+## Following an argument
+
+On the [reasoning map](https://wcook04.github.io/frontier-essay-reader/#/map), select a claim and open **Links**. Paragraph and sentence numbers lead back to the author’s words. **Evidence** shows the research notes chosen for that claim, including later reports. A blue line joins claims across essays. Follow its label into Compare, or choose **Show on the reasoning map** in an open comparison.
+
+For example, [the pauses](https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses) separate a launch, staff access, the start of training and research use after training. [Monitoring](https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control) connects what an observer can see with the decision to let work proceed.
+
 ## Repository map
 
 | Path | Owns |
@@ -55,7 +61,7 @@ python3 tools/check_layout.py
 | [Edition corpus](src/frontier_reader/data/corpus.json) | Sentence anchors, topics, the argument graph and the comparisons |
 | [Commentary](src/frontier_reader/data/commentary.json) | The paragraph beside each sentence, the questions and answers, and links between sentences |
 | [Revision](src/frontier_reader/data/revision.json) and [how it is applied](src/frontier_reader/revision.py) | What the latest research round changed, laid over the files above when the corpus loads: revised paragraphs with a source for each cited phrase, questions, what each note tells you, new notes and events, the argument map, the comparison, the glossary and the background |
-| [Editorial updates](src/frontier_reader/data/editorial.json) | The December sentence review, timestamped interview and hearing citations, later events and corrections, and changes to the argument and comparisons |
+| [Editorial updates](src/frontier_reader/data/editorial.json) | The December sentence review, recording timestamps, PDF pages, later events, claim evidence and links between the essays |
 | [Notes](src/frontier_reader/data/notes.json), [events](src/frontier_reader/data/events.json) and [research](src/frontier_reader/data/research.json) | Sourced notes, dated events, reference rows (names, numbers, precedents, terms) and the table of sources |
 | [Corpus queries](src/frontier_reader/corpus.py) and [bundle publisher](src/frontier_reader/bundle.py) | Validation, sentence queries, and the static JSON contract |
 | [Tests](tests/test_reader.py) and [reading tests](tests/test_reading.py) | Source identity, links, comparisons, the bundle, sentence marks, sourced notes, commentary and dated events |

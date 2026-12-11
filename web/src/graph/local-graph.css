@@ -81,6 +81,15 @@
   white-space: nowrap;
 }
 
+.lg__group[data-group="compare"] {
+  border-color: var(--comparison);
+  --lit-line: var(--comparison);
+}
+
+.lg__group[data-group="compare"] .lg__label {
+  color: var(--comparison);
+}
+
 .lg__cards {
   display: flex;
   flex-direction: column;

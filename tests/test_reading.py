@@ -342,10 +342,11 @@ class ReadingTests(unittest.TestCase):
         event = {"id": "interview-event", "start": "2026-12-01", "end": "", "public": "", "planned": False,
                  "kind": "statement", "actor": "Interviewer", "title": "The interview airs", "text": "The interviewer published the discussion.",
                  "limit": "", "sources": [ref, other_ref], "sentences": [sid], "context": []}
-        graph = self.record["corpus"]["argument"]
-        claim, = graph["theses"][:1]
+        # This fixture overlays the research revision, without the production editorial changes.
+        graph = self.record["revision"]["argument"]
+        claim = self.record["corpus"]["argument"]["theses"][0]
         source = next(key for key in graph["nodes"] if key != claim and
-                      not any(edge["from"] == key and edge["to"] == claim for edge in graph["edges"]))
+                      not any({edge["from"], edge["to"]} == {key, claim} for edge in graph["edges"]))
         edge = {"from": source, "to": claim, "relation": "complements", "why": "The claims give two reasons for the proposal."}
         editorial.update(sources={"interview": video, "second-interview": {**video, "url": other_url}},
                          sentences={sid: {"commentary": "🌐 The interview adds context.", "cites": [
@@ -398,6 +399,136 @@ class ReadingTests(unittest.TestCase):
             source_index = json.loads((folder / manifest["source_index"]["path"]).read_bytes())
             self.assertIn("interview", source_index)
             self.assertIn("second-interview", source_index)
+
+    def test_each_essay_has_a_connected_argument_and_scoped_evidence(self):
+        c = self.reader
+        graph = c.full_graph()
+        nodes = graph["nodes"]
+        editions = {key: c.statement(node["sentence_ids"][0])["edition_id"] for key, node in nodes.items()}
+        sinks = set(nodes)
+        for edge in graph["edges"]:
+            start, end = edge["from"], edge["to"]
+            if edge["relation"] != "complements":
+                self.assertEqual(editions[start], editions[end])
+                sinks.discard(start)
+            if edge["basis"] == "stated":
+                for key in (start, end):
+                    self.assertTrue(set(nodes[key]["sentence_ids"]).intersection(edge["stated_in"]), edge)
+            else:
+                self.assertEqual(edge["stated_in"], [])
+        # The validator excludes cycles, so a unique sink per essay means every claim reaches it.
+        self.assertEqual(sinks, {"pace-frontier", "oa-human-control"})
+        self.assertLessEqual(sinks, set(graph["theses"]))
+        for key, node in nodes.items():
+            self.assertTrue(node["evidence"], key)
+            notes = {n["id"]: n for sid in node["sentence_ids"] for n in c.statement(sid)["notes"]}
+            for note in node["evidence"]:
+                original = notes[note["id"]]
+                # Only the sentence pane distinguishes notes that it puts aside.
+                self.assertEqual(note, {field: value for field, value in original.items() if field != "aside"})
+        self.assertEqual({edge["from"] for edge in graph["edges"] if edge["to"] == "five-principles"},
+                         {"risk-assessment-policy", "independent-audit-policy", "evaluator-policy",
+                          "waiting-period-policy", "safety-gate-policy"})
+
+    def test_cross_essay_links_open_points_quoting_both_claims(self):
+        graph = self.reader.full_graph()
+        comparisons = {point["id"]: point for point in graph["comparisons"]}
+        linked = set()
+        for edge in graph["edges"]:
+            ends = [graph["nodes"][edge[k]]["sentence_ids"] for k in ("from", "to")]
+            sides = [self.reader.statement(ids[0])["edition_id"] for ids in ends]
+            if sides[0] == sides[1]:
+                self.assertNotIn("comparison_id", edge)
+                continue
+            self.assertEqual((edge["relation"], edge["basis"]), ("complements", "reconstructed"))
+            linked.add(edge["comparison_id"])
+            point = comparisons[edge["comparison_id"]]
+            for ids, side in zip(ends, sides):
+                self.assertTrue(set(ids) & set(point["sides"][side]), edge)
+        self.assertEqual(linked, set(comparisons))
+        self.assertEqual(self.record["editorial"], json.loads((DATA_DIR / "editorial.json").read_bytes()))
+        editorial = copy.deepcopy(self.record["editorial"])
+        pair = next(e for e in editorial["argument"]["edges"] if e.get("comparison_id") == "company-pauses")
+        del pair["comparison_id"]
+        with self.assertRaisesRegex(CorpusError, "missing comparison ID"):
+            self._load_edition(editorial)
+        pair["comparison_id"] = "perplexity-as-input"
+        with self.assertRaisesRegex(CorpusError, "must quote a sentence"):
+            self._load_edition(editorial)
+
+    def test_sentence_graph_has_every_link_of_the_displayed_claim(self):
+        c = self.reader
+        edges = c.full_graph()["edges"]
+        for sid in c.sentence_ids:
+            sentence = c.statement(sid)
+            graph = sentence["argument"]
+            if sentence["edition_id"] == "openai":
+                self.assertEqual(graph["root_basis"], "literal_sentence", sid)
+            root = graph["roots"][0]
+            self.assertEqual(graph["edges"], [edge for edge in edges if root in (edge["from"], edge["to"])], sid)
+            self.assertFalse(graph["truncated"])
+            self.assertTrue(all("evidence" not in node for node in graph["nodes"]))
+        for sid, focus in {
+            "oa-measurement.s02": "oa-monitorability", "oa-limits.s03": "oa-moving-limit",
+            "oa-reported-pause.s02": "oa-september-pause", "oa-commitment.s01": "oa-conditional-stop",
+            "release-and-use-delays.s04": "release-delay-example", "release-and-use-delays.s05": "internal-rollout",
+            "fourteen-day-experiment.s02": "fourteen-days-example", "training-delay.s02": "six-week-delay-example",
+            "legislation-intro.s01": "five-principles",
+        }.items():
+            self.assertEqual(c.statement(sid)["argument"]["roots"][0], focus, sid)
+
+    def test_system_card_links_retain_the_page_at_each_use(self):
+        c = self.reader
+        key = "openai-gpt-6-3-astra-system-card"
+        source = c.source(key)
+        url = source["url"]
+        self.assertNotIn("#", url)
+        self.assertEqual(sum(row["url"] == url for row in c.source_catalog()["sources"]), 1)
+        target = url + "#page=98"
+        reading = c.statement("oa-measurement.s02")["reading"]
+        cite, = [item for item in reading["cites"] if item["source"]["id"] == key]
+        self.assertEqual((cite["pdf_page"], cite["source"]["url"]), (98, target))
+        self.assertIn("p. 97", cite["locator"])
+        self.assertIn(target, [row.get("url") for row in source["notes"]])
+        self.assertIn(target, [row["url"] for row in c.full_graph()["nodes"]["oa-monitorability"]["evidence"]])
+        question, = [q for q in c.statement("oa-purpose.s02")["reading"]["questions"] if (q["source"] or {}).get("id") == key]
+        self.assertEqual(question["source"]["url"], f"{url}#page={question['pdf_page']}")
+        event = next(row for row in c.timeline()["events"] if row["id"] == "openai-astra-assessment-2026-12-11")
+        self.assertEqual(event["sources"][0]["url"], target)
+        row = next(row for row in c.comparison()["rows"] if row["id"] == "monitoring-control")
+        self.assertIn(target, [item["url"] for item in row["elsewhere"]])
+        self.assertTrue(c.full_graph()["nodes"]["internal-rollout"]["evidence"][0]["url"].endswith("#page=61"))
+
+    def test_invalid_page_references_and_map_edits_are_rejected(self):
+        sid = "oa-limits.s01"
+        paper = {"url": "https://example.org/report.pdf", "title": "Research report", "date": "2026-12-01",
+                 "publisher": "Example", "kind": "company_report", "party": "company", "pdf_pages": 3}
+        question = {"q": "Which tests?", "a": "The author lists three.", "for": "", "source_id": "report",
+                    "locator": "Appendix", "pdf_page": 2}
+        for change, source, reason in (
+            ({"pdf_page": True}, {}, "pdf_page"), ({"pdf_page": 0}, {}, "pdf_page"),
+            ({"pdf_page": 4}, {}, "pdf_page"), ({"clip": {"start": 0, "end": 5}}, {}, "pdf_page"),
+            ({}, {"url": "https://example.org/report"}, "canonical PDF"),
+            ({}, {"url": paper["url"] + "#page=2"}, "canonical PDF"),
+        ):
+            with self.subTest(change=change, source=source), self.assertRaisesRegex(CorpusError, reason):
+                self._load_edition({**self._editorial(), "sources": {"report": {**paper, **source}},
+                                    "sentences": {sid: {"questions_add": [{**question, **change}]}}})
+        edge = {"from": "leadership-tradeoff", "to": "pace-frontier", "relation": "qualifies",
+                "why": "A reason to be cautious."}
+        stated = {**edge, "basis": "stated", "stated_in": [sid], "label": "limits", "reads_as": edge["why"]}
+        for edit, reason in (
+            ({"focus": {sid: "pace-frontier"}}, "focus must be an anchored claim"),
+            ({"evidence": {"pace-frontier": [sid + "#1"]}}, "anchored sentence"),
+            ({"nodes_added": {"pace-frontier": {}}}, "already exists"),
+            ({"edges_removed": [{k: edge[k] for k in ("from", "relation", "to")}]}, "expected one inherited"),
+            ({"edges": [{**edge, "basis": "stated"}]}, "incomplete edge provenance"),
+            ({"edges": [stated]}, "own essay"),
+            ({"edges": [{**edge, "to": "oa-human-control"}]}, "cross-essay arrow"),
+            ({"edges": [{**edge, "from": "risk-shapeable"}]}, "multiple argument links"),
+        ):
+            with self.subTest(edit=edit), self.assertRaisesRegex(CorpusError, reason):
+                self._load_edition({**self._editorial(), "argument": edit})
 
     def test_malformed_editorial_data_is_rejected(self):
         sid = "oa-limits.s01"

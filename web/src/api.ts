@@ -300,6 +300,7 @@ export interface ClaimNode {
   topic_ids: string[];
   distance?: number;
   /** The published case for and against the claim. Only the whole graph carries these. */
+  evidence?: Note[];
   case_for?: Voice[];
   case_against?: Voice[];
   /** What was looked for when no named case was found. */
@@ -309,6 +310,8 @@ export interface ClaimNode {
 }
 
 export interface ClaimEdge {
+  /** An editorial, undirected link to one point on the Compare page. */
+  comparison_id?: string;
   from: string;
   to: string;
   relation: Relation;
@@ -450,6 +453,8 @@ export interface TimelineDoc {
 
 /** A research note as a list names it: its heading and the sentence it sits beside. */
 export interface NoteRef {
+  url?: string;
+  locator?: string;
   id: string;
   heading: string;
   sentence_id: string;

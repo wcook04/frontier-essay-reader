@@ -21,7 +21,7 @@ import { StanceMark } from "../compare/StanceMark";
 import { numberWord } from "../sources/where";
 import { SentenceTimeline } from "../timeline/SentenceTimeline";
 import { byPlace, placeLabels } from "../sources/where";
-import { BEARS, COPY, PARTY, PRIMER_FOR, READER, STANCE, dateWords, dayWords, host } from "../words";
+import { BEARS, COPY, MAP_COMPARE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, dayWords, host } from "../words";
 import { OutGlyph } from "./glyphs";
 import { Words } from "./Words";
 
@@ -102,7 +102,7 @@ function Places({ edition, sentences, onSentence }: { edition: Edition; sentence
 }
 
 /** One sourced note. Closed, it shows its heading, how it bears on the sentence and whose document it cites. */
-function NoteRow({ note, open, onOpen }: { note: Note; open: boolean; onOpen(): void }) {
+export function NoteRow({ note, open, onOpen }: { note: Note; open: boolean; onOpen(): void }) {
   const where = note.source_title ?? host(note.url);
   return (
     <article className="snote" data-open={open ? "" : undefined} data-bears={note.bears}>
@@ -583,6 +583,7 @@ function Compare({ edition, sentence, statement, onSentence }: { edition: Editio
  * browser's Back) returns the graph and the essay to the sentence in hand.
  */
 function GraphDock({ edition, statement, claim, tab, onSentence, onClaim, onPlaces }: { edition: Edition; statement: Statement; claim: string | null; tab: PaneView; onSentence(id: string): void; onClaim(id: string | null): void; onPlaces: Props["onPlaces"] }) {
+  const corpus = useCorpus();
   const graph = useGraph();
   const [note, setNote] = useState<{ id: string; title: string; text: string } | null>(null);
   const [open, setOpen] = useState(readGraph);
@@ -652,7 +653,7 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim, onPlac
         <>
           {/* The least the drawing is given. Whatever height the notes above leave is added to it (read.css). */}
           <div className="dock__canvas" style={{ height: `clamp(6.5rem, ${drawn + 26}px, 30vh)` }}>
-            <LocalGraph nodes={local.nodes} edges={local.edges} subject={subject} home={claim ? roots : []} moreHref={href({ view: "map", claim: subject })} onOpen={(id) => (id === subject ? undefined : onClaim(id === roots[0] ? null : id))} onNote={setNote} onHeight={setDrawn} />
+            <LocalGraph otherEssay={corpus.short(corpus.other(edition.info.id))} nodes={local.nodes} edges={local.edges} subject={subject} home={claim ? roots : []} moreHref={href({ view: "map", claim: subject })} onOpen={(id) => (id === subject ? undefined : onClaim(id === roots[0] ? null : id))} onNote={setNote} onHeight={setDrawn} />
           </div>
           {/* Every line this caption can show is laid in the same cell, so its height is that of the
               longest and the drawing above it never moves when the pointer crosses a card. */}
@@ -672,7 +673,9 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim, onPlac
                 return (
                   <p key={node.id} data-on={on ? "" : undefined} aria-hidden={on ? undefined : true}>
                     <strong>{node.title}.</strong> {edge.reads_as ?? edge.why}{" "}
-                    {edge.basis === "stated" ? (
+                    {edge.comparison_id ? (
+                      <span className="dock__basis comparison-link">{MAP_COMPARE.with(corpus.short(corpus.other(edition.info.id)))}</span>
+                    ) : edge.basis === "stated" ? (
                       <span className="dock__basis" title="The author makes this link in the essay">
                         Stated in <Places edition={edition} sentences={edge.stated_in.filter((id) => edition.marks.has(id))} onSentence={onSentence} />
                       </span>

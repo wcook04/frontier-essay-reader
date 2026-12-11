@@ -134,6 +134,20 @@ def _clip_fields(ref: dict, source: dict, label: str) -> dict:
     return {"url": f"{source['url']}&t={start}s", "locator": locator}
 
 
+def _passage_fields(ref: dict, source: dict, label: str) -> dict:
+    """Resolve one precise location without changing the canonical source URL."""
+    if "pdf_page" in ref:
+        page = ref["pdf_page"]
+        pages = source.get("pdf_pages")
+        require("clip" not in ref and type(pages) is int and type(page) is int and 1 <= page <= pages,
+                f"{label}: pdf_page must be a viewer page in the registered PDF, without a clip")
+        _nonempty_text(ref.get("locator"), f"{label}.locator")
+        return {"url": f"{source['url']}#page={page}", "locator": ref["locator"], "pdf_page": page}
+    if "clip" in ref:
+        return {**_clip_fields(ref, source, label), "clip": ref["clip"]}
+    return {}
+
+
 def _named_reference(ref: dict, sources: dict, label: str, *, note: bool = False) -> dict:
     """Resolve attribution for a note or event that names its source by ID."""
     key = ref.get("source_id")
@@ -146,8 +160,7 @@ def _named_reference(ref: dict, sources: dict, label: str, *, note: bool = False
     attributed = {field: source[name] for field, name in fields.items()}
     for field, value in attributed.items():
         require(field not in ref or ref[field] == value, f"{label}: {field} differs from source {key}")
-    clip = _clip_fields(ref, source, label) if "clip" in ref else {}
-    return {**ref, **attributed, **clip}
+    return {**ref, **attributed, **_passage_fields(ref, source, label)}
 
 
 def _resolve_named_references(record: dict) -> None:
@@ -163,7 +176,7 @@ def _resolve_named_references(record: dict) -> None:
     for sid, notes in by_sentence.items():
         by_sentence[sid] = [
             _named_reference(note, sources, note["id"], note=True)
-            if "clip" in note or (note["id"] in added_notes and note.get("source_id")) else note
+            if "clip" in note or "pdf_page" in note or (note["id"] in added_notes and note.get("source_id")) else note
             for note in notes
         ]
         for note in by_sentence[sid]:
@@ -174,7 +187,7 @@ def _resolve_named_references(record: dict) -> None:
     for event in (record["events"] or {}).get("events", []):
         event["sources"] = [
             _named_reference(ref, sources, f"{event['id']}.sources[{index}]")
-            if "clip" in ref or "source_id" in ref else ref
+            if "clip" in ref or "pdf_page" in ref or "source_id" in ref else ref
             for index, ref in enumerate(event["sources"])
         ]
 
@@ -300,6 +313,8 @@ class Corpus:
         self._commentary_source = (commentary or {}).get("snapshots")
         # Every source the research cites, by id: those behind the notes and those behind the answers.
         self._cited_sources: dict[str, dict] = {**self._research_sources, **(commentary or {}).get("sources", {})}
+        self._claim_evidence = (editorial or {}).get("argument", {}).get("evidence", {})
+        self._claim_focus = (editorial or {}).get("argument", {}).get("focus", {})
         self._editorial_sources = (editorial or {}).get("sources", {})
         self._snapshots = snapshots
         self._editions = payload["editions"]
@@ -331,6 +346,16 @@ class Corpus:
         self._validate_source()
         self._validate_editorial()
         self._validate_notes()
+        # The map cites a selected subset of the sentence notes by ID. Resolve
+        # them after the editorial corrections and source locators are applied.
+        self._evidence_by_claim = {}
+        for key, ids in self._claim_evidence.items():
+            require(key in self._argument["nodes"], f"unknown evidence claim: {key}")
+            available = {note["id"]: note for sid in self._argument["nodes"][key]["sentence_ids"]
+                         for note in self._notes.get(sid, [])}
+            require(isinstance(ids, list), f"{key}: expected a list of evidence IDs")
+            known(ids, available, f"{key}: evidence must belong to an anchored sentence")
+            self._evidence_by_claim[key] = [available[nid] for nid in ids]
         self._validate_events()
         self._validate_research()
         self._validate_commentary()
@@ -519,6 +544,7 @@ class Corpus:
                 self._checks_by_sentence[sid].append(key)
         nodes = self._argument["nodes"]
         known(self._argument["theses"], nodes, "argument theses")
+        claim_edition = {}
         for key, node in nodes.items():
             _nonempty_text(node["title"], f"{key}.title")
             _nonempty_text(node["text"], f"{key}.text")
@@ -537,32 +563,73 @@ class Corpus:
             for anchor in anchors:
                 self._claims_by_block[anchor].append(key)
             edition, = editions
+            claim_edition[key] = edition
             for topic in node["topic_ids"]:
                 self._claims_by_topic[edition, topic].append(key)
+        for sid, first in self._claim_focus.items():
+            roots = self._claims_by_sentence.get(sid, [])
+            require(first in roots, f"{sid}: focus must be an anchored claim")
+            roots.insert(0, roots.pop(roots.index(first)))
         signatures = set()
+        pairs = set()
         dependencies = TopologicalSorter({key: () for key in nodes})
+        drawn = TopologicalSorter({key: () for key in nodes})
+        # Legacy imports predate explicit links to Compare. A map that opts in
+        # must identify every crossing, so none can look like the author's reasoning.
+        paired = any("comparison_id" in edge for edge in self._argument["edges"])
         for edge in self._argument["edges"]:
             start, target = edge["from"], edge["to"]
+            # Both maps identify a link by its endpoints. Parallel relations
+            # would share a wire and silently overwrite one another's captions.
             signature = start, edge["relation"], target
+            pairs.add(frozenset((start, target)))
             known([start, target], nodes, "argument edge")
             require(edge["relation"] in RELATIONS and signature not in signatures, "invalid argument edge")
             _nonempty_text(edge["why"], "argument edge rationale")
-            if "label" in edge:
+            same_essay = claim_edition[start] == claim_edition[target]
+            require(same_essay or edge["relation"] == "complements", f"{start} to {target}: cross-essay arrow")
+            if paired and not same_essay:
+                require("comparison_id" in edge, f"{start} to {target}: missing comparison ID")
+            if "comparison_id" in edge:
+                point = self._comparisons.get(edge["comparison_id"])
+                require(not same_essay and point is not None and edge.get("basis") == "reconstructed",
+                        f"{start} to {target}: comparison needs two essays and a known point")
+                for key in (start, target):
+                    passages = point["sides"][claim_edition[key]]
+                    require(set(nodes[key]["sentence_ids"]).intersection(passages),
+                            f"{key}: comparison must quote a sentence of the linked claim")
+            provenance = {"basis", "stated_in", "label", "reads_as"}
+            if provenance.intersection(edge):
+                require(provenance <= edge.keys(), f"{start} to {target}: incomplete edge provenance")
                 # The words on the arrow, the link read aloud, and whether the author makes it in the text.
                 _nonempty_text(edge["label"], "argument edge label")
                 require(len(edge["label"]) <= 28 and edge["reads_as"].endswith(".") and edge["basis"] in LINK_BASES,
                         f"{start} to {target}: invalid words or basis")
                 known(edge["stated_in"], self._sentences, "argument edge", empty=True)
                 require((edge["basis"] == "stated") == bool(edge["stated_in"]), f"{start} to {target}: stated links name their sentences")
+                if edge["basis"] == "stated":
+                    if paired:
+                        require(all(set(nodes[key]["sentence_ids"]).intersection(edge["stated_in"])
+                                    for key in (start, target)), f"{start} to {target}: cite both claims")
+                    require(same_essay and all(self._blocks[self._sentences[sid]["anchor"]]["edition"] == claim_edition[start]
+                                               for sid in edge["stated_in"]),
+                            f"{start} to {target}: stated link must cite its own essay")
             signatures.add(signature)
             self._edges_by_claim[start].append(edge)
             self._edges_by_claim[target].append(edge)
+            if edge["relation"] != "complements":
+                drawn.add(target, start)
             if edge["relation"] in {"supports", "motivates"}:
                 dependencies.add(target, start)
         try:
             tuple(dependencies.static_order())
         except CycleError as error:
             raise CorpusError("support and motivation edges contain a cycle") from error
+        try:
+            tuple(drawn.static_order())
+        except CycleError as error:
+            raise CorpusError("drawn argument edges contain a cycle") from error
+        require(len(pairs) == len(signatures), "multiple argument links between the same two claims")
         for key, comparison in self._comparisons.items():
             require(comparison["stance"] in COMPARISON_STANCES and comparison["topic_id"] in self._topics,
                     f"{key}: invalid comparison label")
@@ -747,16 +814,18 @@ class Corpus:
         for sid, row in self._commentary.items():
             _nonempty_text(row["commentary"], f"{sid}.commentary")
             require("—" not in row["commentary"] + row["caveat"], f"{sid}: em dash")
+            questions = [item["q"].casefold().strip() for item in row["questions"]]
+            require(len(set(questions)) == len(questions), f"{sid}: duplicate question")
             for index, item in enumerate(row["questions"]):
                 label = f"{sid}.questions[{index}]"
                 _nonempty_text(item["q"], label)
                 _nonempty_text(item["a"], label)
                 require(item["for"] in QUESTION_READERS, f"{label}: unknown kind of reader")
                 source = self._cited_sources.get(item["source_id"])
-                require(source is not None if item["source_id"] else not item.get("locator") and "clip" not in item,
+                require(source is not None if item["source_id"] else not item.get("locator") and "clip" not in item and "pdf_page" not in item,
                         f"{label}: cites an unknown source, or gives a place with no source")
-                if "clip" in item:
-                    _clip_fields(item, source, label)
+                if source:
+                    _passage_fields(item, source, label)
             for link in row["connects"]:
                 require(link["sentence_id"] in self._sentences and link["sentence_id"] != sid, f"{sid}: links to an unknown sentence")
                 _nonempty_text(link["how"], f"{sid}.connects")
@@ -769,9 +838,7 @@ class Corpus:
                 label = f"{sid}.cites[{index}]"
                 source = self._cited_sources.get(cite["source_id"])
                 require(source is not None, f"{label}: unknown source")
-                if "clip" in cite:
-                    _clip_fields(cite, source, label)
-                else:
+                if not _passage_fields(cite, source, label):
                     _nonempty_text(cite.get("locator"), f"{label}.locator")
                 last = end, start
             mine = {note["id"] for note in self._notes.get(sid, [])}
@@ -833,9 +900,8 @@ class Corpus:
     def _citation(self, ref: dict) -> dict:
         key = ref["source_id"]
         source = self._source_view(key) if key else None
-        if "clip" in ref:
-            clipped = _clip_fields(ref, self._cited_sources[key], key)
-            return {"source": {**source, "url": clipped["url"]}, "locator": clipped["locator"], "clip": ref["clip"]}
+        if key and (place := _passage_fields(ref, self._cited_sources[key], key)):
+            return {"source": {**source, "url": place.pop("url")}, **place}
         return {"source": source, "locator": ref.get("locator", "")}
 
     def primer(self) -> dict:
@@ -961,7 +1027,7 @@ class Corpus:
                 "finding_ids": self._findings_by_source.get(key, [])}
 
     def _prepare_source_uses(self) -> None:
-        """Index where each canonical source appears, keeping clips on their individual references."""
+        """Index where each canonical source appears, keeping page and time links on individual references."""
         videos = {}
         for key, source in {**self._sources, **self._cited_sources}.items():
             if key in self._editorial_sources:
@@ -970,6 +1036,11 @@ class Corpus:
                     _nonempty_text(source[field], f"{key}.{field}")
                 require(isinstance(source["date"], str) and bool(NOTE_DATE.fullmatch(source["date"])),
                         f"{key}: invalid editorial source date")
+            if "pdf_pages" in source:
+                parsed = urlsplit(source["url"])
+                require(type(source["pdf_pages"]) is int and source["pdf_pages"] > 0
+                        and parsed.path.lower().endswith(".pdf") and "#" not in source["url"],
+                        f"{key}: pdf_pages needs a positive page count and a canonical PDF URL")
             if source.get("kind") == "video":
                 url = source["url"]
                 require(bool(YOUTUBE_VIDEO.fullmatch(url)), f"{key}: expected a canonical YouTube watch URL for a video")
@@ -983,7 +1054,7 @@ class Corpus:
         def add(ref: dict, sid: str) -> None:
             key = ref.get("source_id")
             used.add(key)
-            url = self._cited_sources[key]["url"] if "clip" in ref else ref["url"]
+            url = self._cited_sources[key]["url"] if "clip" in ref or "pdf_page" in ref else ref["url"]
             self._source_uses.setdefault(_same_page(url), []).append({**ref, "sentence_id": sid})
 
         for sid in self.sentence_ids:
@@ -1019,13 +1090,14 @@ class Corpus:
         citation = self._citation(ref)
         source = citation["source"]
         return {"id": reference_id, "heading": heading, "url": source["url"], "source_title": source["title"],
-                "source_id": source["id"], **{field: citation[field] for field in ("clip", "locator") if "clip" in citation}}
+                "source_id": source["id"], **{field: citation[field] for field in ("clip", "pdf_page", "locator") if field in citation}}
 
     @staticmethod
     def _source_note(ref: dict) -> dict:
         fields = ["id", "heading", "sentence_id"]
-        if "clip" in ref:
-            fields.extend(("url", "locator", "clip"))
+        for field in ("clip", "pdf_page"):
+            if field in ref:
+                fields.extend(("url", "locator", field))
         return {field: ref[field] for field in fields}
 
     def _source_usage(self, page: str) -> dict:
@@ -1092,12 +1164,7 @@ class Corpus:
         note_links = [{"id": key, **self._sources[key]} for key in dict.fromkeys(source_ids)]
         return {**ref, "footnote": footnote, "sources": note_links}
 
-    def neighborhood(self, statement_id: str, *, hops: int = 1, limit: int = 12) -> dict:
-        """Traverse both directions of the argument, keeping bounded original edge types."""
-        if statement_id not in self._sentences:
-            raise KeyError(statement_id)
-        if not 0 <= hops <= 3 or not 1 <= limit <= 40:
-            raise ValueError("graph bounds are 0–3 hops and 1–40 nodes")
+    def _graph_roots(self, statement_id: str) -> tuple[list[str], str]:
         sentence = self._sentences[statement_id]
         anchor = sentence["anchor"]
         edition = self._blocks[anchor]["edition"]
@@ -1112,6 +1179,15 @@ class Corpus:
                 for claim in self._claims_by_topic.get((edition, topic), [])[:2]
             ))
             root_basis = "edition_topic"
+        return roots, root_basis if roots else "no_claim_context"
+
+    def neighborhood(self, statement_id: str, *, hops: int = 1, limit: int = 12) -> dict:
+        """Traverse both directions of the argument, keeping bounded original edge types."""
+        if statement_id not in self._sentences:
+            raise KeyError(statement_id)
+        if not 0 <= hops <= 3 or not 1 <= limit <= 40:
+            raise ValueError("graph bounds are 0–3 hops and 1–40 nodes")
+        roots, root_basis = self._graph_roots(statement_id)
         distances = dict.fromkeys(roots[:limit], 0)
         queue = list(distances)
         truncated = len(roots) > limit
@@ -1127,16 +1203,30 @@ class Corpus:
                     continue
                 distances[other] = distances[node] + 1
                 queue.append(other)
-        nodes = self._argument["nodes"]
-        return {"roots": roots[:limit], "root_basis": root_basis if roots else "no_claim_context",
-                # The published case for and against each claim is in the whole graph, not repeated per sentence.
-                "nodes": [{"id": key, "distance": distance,
-                           **{field: value for field, value in nodes[key].items() if not field.startswith("case_")},
-                           "cases": sum(len(nodes[key].get(side, [])) for side in ("case_for", "case_against"))}
-                          for key, distance in distances.items()],
+        return {"roots": roots[:limit], "root_basis": root_basis,
+                "nodes": [self._local_node(key, distance) for key, distance in distances.items()],
                 "edges": [edge for edge in self._argument["edges"]
                           if edge["from"] in distances and edge["to"] in distances],
                 "hops": hops, "limit": limit, "truncated": truncated}
+
+    def _local_node(self, key: str, distance: int) -> dict:
+        # Published cases and the selected evidence live only in the shared graph.
+        node = self._argument["nodes"][key]
+        return {"id": key, "distance": distance,
+                **{field: value for field, value in node.items() if not field.startswith("case_")},
+                "cases": sum(len(node.get(side, [])) for side in ("case_for", "case_against"))}
+
+    def _statement_graph(self, key: str) -> dict:
+        """Include every anchor but expand only the one the sentence pane displays."""
+        roots, basis = self._graph_roots(key)
+        edges = self._edges_by_claim[roots[0]] if roots else []
+        distances = dict.fromkeys(roots, 0)
+        for edge in edges:
+            distances.setdefault(edge["from"], 1)
+            distances.setdefault(edge["to"], 1)
+        return {"roots": roots, "root_basis": basis, "edges": edges,
+                "nodes": [self._local_node(node, distance) for node, distance in distances.items()],
+                "hops": 1, "limit": len(distances), "truncated": False}
 
     def statement(self, key: str) -> dict:
         """Resolve one sentence into original wording, explanation, checks and its local graph."""
@@ -1163,7 +1253,7 @@ class Corpus:
                 "reference": self._reference_by_sentence.get(key, {field: [] for field in REFERENCE}),
                 "events": self._events_by_sentence.get(key, {"direct": [], "context": []}),
                 "terms": [{"id": term, **self._glossary[term]} for term in sentence["term_ids"]],
-                "argument": self.neighborhood(key),
+                "argument": self._statement_graph(key),
                 "comparisons": [self._comparison(peer) for peer in peers],
                 "previous": ids[pos - 1] if pos else None,
                 "next": ids[pos + 1] if pos + 1 < len(ids) else None}
@@ -1201,7 +1291,9 @@ class Corpus:
 
     def full_graph(self) -> dict:
         """Return the shared argument graph with distinct comparison relations."""
-        return {**self._argument, "comparisons": self.comparison()["rows"]}
+        nodes = {key: {**node, "evidence": self._evidence_by_claim.get(key, [])}
+                 for key, node in self._argument["nodes"].items()}
+        return {**self._argument, "nodes": nodes, "comparisons": self.comparison()["rows"]}
 
     def synthesis(self) -> dict:
         """Return the reader-facing essay summaries, comparisons and evidence."""

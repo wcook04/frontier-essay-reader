@@ -95,7 +95,7 @@ export function TimelinePage({ route }: { route: Route }) {
     <div className="page tlp">
       <h1 className="page__title">Timeline</h1>
       <p className="page__lede">
-        {doc.events.length} dated events behind the two essays, from {first} to {last}, each with its source. Select an event to read it. The
+        {doc.events.length} dated events related to the two essays, from {first} to {last}, each with its source. Select an event to read it. The
         numbers on the right are the paragraphs it bears on, with OpenAI’s marked “OpenAI”. Both essays came out on {dayWords(essayDay)}, and an
         event marked Planned had not happened by then.
       </p>

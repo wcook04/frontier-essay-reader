@@ -28,6 +28,7 @@ export interface Link {
   reads: string;
   /** False for two claims that go with each other: that link has no direction. */
   arrow: boolean;
+  comparison?: string;
 }
 
 export interface DrawnLink extends Link {
@@ -111,7 +112,7 @@ export function drawLinks(hub: string, links: readonly Link[], boxes: ReadonlyMa
   const along = new Map<string, number>();
   const fan = new Map<string, number>();
   for (const side of ["top", "bottom", "left", "right"] as const) {
-    const group = drawn.filter((each) => each.hubSide === side);
+    const group = drawn.filter((each) => each.hubSide === side && (each.link.from === hub || each.link.to === hub));
     const across = side === "top" || side === "bottom";
     group.sort((p, q) => (across ? centre(boxes.get(p.other)!).x - centre(boxes.get(q.other)!).x : centre(boxes.get(p.other)!).y - centre(boxes.get(q.other)!).y));
     group.forEach((each, i) => {
@@ -121,9 +122,10 @@ export function drawLinks(hub: string, links: readonly Link[], boxes: ReadonlyMa
     });
   }
 
-  const lit = [here, ...drawn.map((each) => boxes.get(each.other)!)];
+  // A comparison can join several distinct pairs, without one shared end.
+  const lit = drawn.flatMap(({ a, b }) => [a, b]);
   // The cards that are not lit are faded, and a link's words are kept off them too where there is room.
-  const ends = new Set([hub, ...drawn.map((each) => each.other)]);
+  const ends = new Set(drawn.flatMap(({ link }) => [link.from, link.to]));
   const rest = [...boxes].filter(([id]) => !ends.has(id)).map(([, box]) => box);
   const placed: Rect[] = [];
   const out: DrawnLink[] = [];
@@ -143,7 +145,7 @@ export function drawLinks(hub: string, links: readonly Link[], boxes: ReadonlyMa
     let best = { score: Infinity, at: bezier(curve, 0.5), t: 0.5 };
     // The curve runs from `from` to `to`; a share of the way from the claim in hand is turned into a place on it.
     // If none of the usual places is clear, every place along the curve is tried, in small steps.
-    const every = Array.from({ length: 20 }, (_, i) => 0.1 + i * 0.042);
+    const every = Array.from({ length: 91 }, (_, i) => 0.05 + i * 0.01);
     const tries = [...(arch ? TRIES : (fan.get(link.key) ?? 1) >= 3 ? FANNED : TRIES), ...every].map((share) => {
       const t = link.from === hub ? share : 1 - share;
       return { t, at: bezier(curve, t) };

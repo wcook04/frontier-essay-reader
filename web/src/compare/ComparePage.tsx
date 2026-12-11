@@ -11,7 +11,7 @@ import { Words } from "../read/Words";
 import { href, navigate, type Route } from "../router";
 import { numberWord } from "../sources/where";
 import { OutGlyph } from "../read/glyphs";
-import { STANCE, STANCE_ORDER, dayWords, host } from "../words";
+import { MAP_COMPARE, STANCE, STANCE_ORDER, dayWords, host } from "../words";
 import { StanceMark } from "./StanceMark";
 import "./compare.css";
 
@@ -215,7 +215,10 @@ function Point({ comparison, open, onToggle }: { comparison: Comparison; open: b
       </button>
       {open && (
         <div className="pt__more">
-          <p className="pt__crux">{comparison.crux}</p>
+          <p className="pt__crux">
+            {comparison.crux}{" "}
+            <a className="textlink comparison-link" href={href({ view: "map", row: comparison.id })}>{MAP_COMPARE.map}</a>
+          </p>
           {SIDES.map((edition) => (
               <div key={edition} className="pt__side">
                 <p className="pt__position">{comparison.positions[edition]}</p>

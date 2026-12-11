@@ -19,12 +19,12 @@ SCHEMA = "frontier-reader.revision.v1"
 EDITORIAL_SCHEMA = "frontier-reader.editorial.v1"
 NOTE_FIELDS = ("heading", "text", "locator", "bears", "tells", "source_id", "url", "source_title", "publisher", "party", "date")
 EDITORIAL_FIELDS = {
-    "schema", "snapshots", "sources", "sentences", "notes", "notes_revised", "events", "events_revised", "argument",
+    "schema", "snapshots", "as_of", "sources", "sentences", "notes", "notes_revised", "events", "events_revised", "argument",
     "comparisons",
 }
 READING_FIELDS = {"commentary", "cites", "questions", "questions_add", "connects", "caveat", "other_essay", "notes_first"}
-CITE_FIELDS = {"start", "end", "quote", "source_id", "locator", "clip"}
-QUESTION_FIELDS = {"q", "a", "for", "source_id", "locator", "clip"}
+CITE_FIELDS = {"start", "end", "quote", "source_id", "locator", "clip", "pdf_page"}
+QUESTION_FIELDS = {"q", "a", "for", "source_id", "locator", "clip", "pdf_page"}
 READING_LISTS = {"cites": CITE_FIELDS, "questions": QUESTION_FIELDS, "questions_add": QUESTION_FIELDS,
                  "connects": {"sentence_id", "how"}}
 SOURCE_FIELDS = {"url", "title", "publisher", "date", "kind", "party"}
@@ -120,11 +120,17 @@ def apply_editorial(payload: dict, notes: dict, events: dict, research: dict, co
         raise ValueError("unknown editorial schema")
     if editorial.get("snapshots") != {key: row["snapshot"]["sha256"] for key, row in payload["editions"].items()}:
         raise ValueError("editorial is for different essay snapshots")
-    payload, notes, events, research, commentary = copy.deepcopy((payload, notes, events, research, commentary))
+    # Resolving locators later replaces entries inside the event and note lists.
+    # Keep the pinned input replayable, even after a reader has loaded the record.
+    payload, notes, events, research, commentary, editorial = copy.deepcopy(
+        (payload, notes, events, research, commentary, editorial))
+
+    if "as_of" in editorial:
+        payload["as_of"] = editorial["as_of"]
 
     sources = commentary.setdefault("sources", {})
     for key, row in editorial.get("sources", {}).items():
-        _fields(row, SOURCE_FIELDS, f"editorial.sources.{key}")
+        _fields(row, SOURCE_FIELDS | {"pdf_pages"}, f"editorial.sources.{key}")
         merged = {**research.get("sources", {}).get(key, {}), **sources.get(key, {}), **row}
         if missing := SOURCE_FIELDS - merged.keys():
             raise ValueError(f"editorial.sources.{key}: missing fields {', '.join(sorted(missing))}")
@@ -155,8 +161,8 @@ def apply_editorial(payload: dict, notes: dict, events: dict, research: dict, co
         if not isinstance(rows, list) or not rows:
             raise ValueError(f"editorial.notes.{sid}: expected an array of notes")
         for row in rows:
-            _fields(row, {*NOTE_FIELDS, "id", "status", "lens", "source_kind", "clip"}, f"editorial.notes.{sid}")
-        notes["sentences"].setdefault(sid, []).extend(copy.deepcopy(rows))
+            _fields(row, {*NOTE_FIELDS, "id", "status", "lens", "source_kind", "clip", "pdf_page"}, f"editorial.notes.{sid}")
+        notes["sentences"].setdefault(sid, []).extend(rows)
 
     if "notes_revised" in editorial:
         note_rows = {row["id"]: row for rows in notes["sentences"].values() for row in rows}
@@ -170,9 +176,30 @@ def apply_editorial(payload: dict, notes: dict, events: dict, research: dict, co
     events["events"] = sorted([*events["events"], *added], key=lambda row: _day_key(row["start"]))
 
     changes = editorial.get("argument", {})
-    _fields(changes, {"nodes", "edges"}, "editorial.argument")
+    _fields(changes, {"nodes", "nodes_added", "edges", "edges_removed", "focus", "evidence"}, "editorial.argument")
+    for field in ("focus", "evidence", "nodes_added"):
+        if not isinstance(changes.get(field, {}), dict):
+            raise ValueError(f"editorial.argument.{field}: expected an object")
     argument = payload["argument"]
     _updates(argument["nodes"], changes.get("nodes", {}), NODE_FIELDS, "editorial.argument.nodes")
+    for key, node in changes.get("nodes_added", {}).items():
+        path = f"editorial.argument.nodes_added.{key}"
+        _fields(node, NODE_FIELDS, path)
+        if key in argument["nodes"]:
+            raise ValueError(f"{path}: claim already exists")
+        if missing := {"title", "text", "kind", "topic_ids", "sentence_ids"} - node.keys():
+            raise ValueError(f"{path}: missing fields {', '.join(sorted(missing))}")
+        argument["nodes"][key] = node
+    # Retire an inherited relation only if the exact arrow still exists. Replaying
+    # the earlier imports should never silently remove a different argument.
+    for old in changes.get("edges_removed", []):
+        _fields(old, {"from", "to", "relation"}, "editorial.argument.edges_removed")
+        if old.keys() != {"from", "to", "relation"}:
+            raise ValueError("editorial.argument.edges_removed: incomplete edge")
+        matches = [edge for edge in argument["edges"] if all(edge[k] == old[k] for k in ("from", "to", "relation"))]
+        if len(matches) != 1:
+            raise ValueError(f"editorial.argument.edges_removed: expected one inherited edge for {old}")
+        argument["edges"].remove(matches[0])
     argument["edges"].extend(changes.get("edges", []))
     _updates(payload["comparisons"], editorial.get("comparisons", {}), COMPARISON_FIELDS, "editorial.comparisons")
     return payload, notes, events, research, commentary

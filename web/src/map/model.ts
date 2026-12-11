@@ -27,6 +27,8 @@ export interface MapModel {
   byEdition: Record<EditionId, string[]>;
   roots: Record<EditionId, string>;
   comparisons: Comparison[];
+  /** The specific claim pairs chosen for each comparison, separate from shared quotations. */
+  pairs: Map<string, ClaimEdge[]>;
   /** Comparison id → the claims on both sides that take part in it. */
   members: Map<string, Set<string>>;
 }
@@ -52,6 +54,13 @@ export function buildModel(graph: Graph, corpus: Corpus): MapModel {
       }
     members.set(c.id, set);
   }
+  const pairs = new Map<string, ClaimEdge[]>();
+  for (const edge of graph.edges) {
+    if (!edge.comparison_id) continue;
+    const row = pairs.get(edge.comparison_id) ?? [];
+    row.push(edge);
+    pairs.set(edge.comparison_id, row);
+  }
   const drawn = graph.edges.filter((e) => e.relation !== "complements" && claims.has(e.from) && claims.has(e.to));
   for (const e of graph.edges)
     if (e.relation === "complements" && claims.has(e.from) && claims.has(e.to)) {
@@ -66,7 +75,7 @@ export function buildModel(graph: Graph, corpus: Corpus): MapModel {
     const sinks = byEdition[edition].filter((id) => !bearsOn.has(id));
     roots[edition] = theses[0] ?? sinks[0] ?? byEdition[edition][0];
   }
-  return { claims, edges: graph.edges, drawn, byEdition, roots, comparisons: graph.comparisons, members };
+  return { claims, edges: graph.edges, drawn, byEdition, roots, pairs, comparisons: graph.comparisons, members };
 }
 
 /**

@@ -2,7 +2,7 @@
 //   #/read/amodei                     an essay, following the reading position
 //   #/read/amodei/<sentence>          a selected sentence (?v=timeline|sources|compare, ?c=<claim in the graph>)
 //                                     (?q=<n> opens the nth question answered under the sentence)
-//   #/compare   #/map?c=<claim>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
+//   #/compare   #/map?c=<claim>   #/map?r=<comparison>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
 //   #/questions?for=<kind of reader>&e=<essay>
 //   #/background?p=<piece>            what to know before reading; p opens one piece
 //   #/glossary?t=<term>               every defined term; t opens one
@@ -20,7 +20,7 @@ export type Route =
   | { view: "background"; piece?: number }
   | { view: "glossary"; term?: string }
   | { view: "compare"; row?: string }
-  | { view: "map"; claim?: string }
+  | { view: "map"; claim?: string; row?: string }
   | { view: "sources"; source?: string }
   | { view: "timeline"; event?: string; sentence?: string };
 
@@ -29,7 +29,7 @@ export function parse(hash: string): Route {
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
   const params = new URLSearchParams(query);
   if (parts[0] === "compare") return { view: "compare", row: params.get("r") ?? undefined };
-  if (parts[0] === "map") return { view: "map", claim: params.get("c") ?? undefined };
+  if (parts[0] === "map") return { view: "map", claim: params.get("c") ?? undefined, row: params.get("r") ?? undefined };
   if (parts[0] === "glossary") return { view: "glossary", term: params.get("t") ?? undefined };
   // The glossary was once the foot of the Background page: an older link to a term there opens the glossary.
   if (parts[0] === "background" && params.get("t")) return { view: "glossary", term: params.get("t")! };
@@ -59,7 +59,7 @@ export function href(route: Route): string {
     if (route.ask) params.set("q", String(route.ask));
   } else {
     path = route.view;
-    if (route.view === "compare" && route.row) params.set("r", route.row);
+    if ((route.view === "compare" || route.view === "map") && route.row) params.set("r", route.row);
     if (route.view === "map" && route.claim) params.set("c", route.claim);
     if (route.view === "sources" && route.source) params.set("s", route.source);
     if (route.view === "timeline" && route.event) params.set("e", route.event);

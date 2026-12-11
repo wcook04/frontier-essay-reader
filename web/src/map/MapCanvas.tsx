@@ -11,6 +11,8 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useCorpus } from "../corpus";
+import { navigate } from "../router";
+import { MAP_COMPARE } from "../words";
 import { PeerGlyph } from "../read/glyphs";
 import { reducedMotion } from "../theme";
 import { clampView, fitBounds, revealBox, zoomPath, travelMs, type Bounds, type View, type Viewport } from "./engine/camera";
@@ -26,11 +28,13 @@ export interface CameraApi {
 export interface MapFocus {
   cards: ReadonlySet<string>;
   edges: ReadonlySet<string>;
+  comparison?: string;
 }
 
 interface Props {
   model: MapModel;
   selected: string | null;
+  pinned: string | null;
   focus: MapFocus | null;
   /** Show the facing-pages sign on claims the other essay also addresses. */
   peers: boolean;
@@ -59,6 +63,7 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 interface CardProps {
   claim: MapClaim;
   peer: boolean;
+  comparison?: boolean;
   other: string;
   selected?: boolean;
   lit?: boolean;
@@ -70,12 +75,13 @@ interface CardProps {
   onHover?(on: boolean): void;
 }
 
-function Card({ claim, peer, other, selected, lit, dimmed, hot, style, onClick, onHover }: CardProps) {
+function Card({ claim, peer, comparison, other, selected, lit, dimmed, hot, style, onClick, onHover }: CardProps) {
   return (
     <button
       type="button"
       className="claim map-card"
       data-claim={claim.id}
+      data-compare={comparison ? "" : undefined}
       data-tone={claim.topic_ids[0]}
       data-selected={selected ? "" : undefined}
       data-lit={lit ? "" : undefined}
@@ -97,7 +103,7 @@ function Card({ claim, peer, other, selected, lit, dimmed, hot, style, onClick, 
   );
 }
 
-export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera, hot, onHot, onSelect, onBackground }: Props) {
+export function MapCanvas({ model, selected, focus, pinned, peers, cover, fitKey, camera, hot, onHot, onSelect, onBackground }: Props) {
   const corpus = useCorpus();
   const canvas = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
@@ -236,25 +242,31 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
     setScene(chooseScene(model, heights, avail, unit, 12.5 / (0.9375 * unit)));
   }, [heights, scene, model, unit, viewport]);
 
-  // 3. Fit once with the whole width, then bring a claim named in the address clear of the panel.
+  // Keep both ends of a comparison in view. When a claim is selected, frame
+  // all its neighbours together so the panel cannot cover the other essay.
   const fitted = useRef(false);
   useLayoutEffect(() => {
-    if (!scene || fitted.current) return;
-    fitted.current = true;
-    const s = sceneRef.current!;
-    apply(fitBounds(s.bounds, viewport(false), { min: K_MIN, max: FIT_MAX }));
-    if (selected) reveal(selected, false);
-  }, [scene, apply, viewport, reveal, selected]);
-
-  // A new selection, or the panel opening over it, pans only as far as needed to keep it clear.
-  const last = useRef({ selected, cover });
-  useEffect(() => {
     if (!scene) return;
-    const before = last.current;
-    last.current = { selected, cover };
-    if (!selected || (selected === before.selected && cover <= before.cover)) return;
-    reveal(selected, true);
-  }, [selected, cover, scene, reveal]);
+    const first = !fitted.current;
+    fitted.current = true;
+    if (first) apply(fitBounds(scene.bounds, viewport(false), { min: K_MIN, max: FIT_MAX }));
+    const edges = pinned ? model.pairs.get(pinned) ?? []
+      : selected ? model.edges.filter((edge) => edge.from === selected || edge.to === selected) : [];
+    if (!edges.length) {
+      if (selected) reveal(selected, !first);
+      else if (!first) fit(true);
+      return;
+    }
+    const cards = edges.flatMap((e) => [scene.boxes.get(e.from)!, scene.boxes.get(e.to)!]);
+    const bounds = {
+      x0: Math.min(...cards.map((c) => c.x)) - 30, x1: Math.max(...cards.map((c) => c.x + c.w)) + 30,
+      y0: Math.min(...cards.map((c) => c.y)) - 60, y1: Math.max(...cards.map((c) => c.y + c.h)) + 60,
+    };
+    const next = pinned || edges.some((e) => e.comparison_id)
+      ? fitBounds(bounds, viewport(), { min: K_MIN, max: 1 })
+      : revealBox(bounds, viewport(), view.current, K_MIN);
+    if (next) moveTo(next, !first);
+  }, [scene, pinned, selected, model, cover, viewport, moveTo, reveal, fit, apply]);
 
   const lastFit = useRef(fitKey);
   useEffect(() => {
@@ -377,27 +389,34 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
     return [...scene.boxes.keys()].sort((a, b) => ed(a) - ed(b) || scene.boxes.get(a)!.y - scene.boxes.get(b)!.y || scene.boxes.get(a)!.x - scene.boxes.get(b)!.x);
   }, [scene, model]);
 
-  // The links of the selected claim, each drawn as its own line with its words on it (links.ts).
-  // They are drawn when the selection is what the map is showing, not a topic or a point of the
-  // comparison picked out over it.
+  // Show one claim’s neighbourhood or the exact pairs for the highlighted comparison.
+  const comparison = focus?.comparison;
+  // Preview only the hovered claim's cross-essay lines on the overview. Drawing
+  // all of them at once would hide the two arguments beneath crossing lines.
+  const preview = !selected && !comparison && (!focus || peers) ? hover : null;
+  const subject = selected ?? preview;
   const links = useMemo(() => {
-    if (!selected || !scene) return [];
-    const touching = model.edges.filter((edge) => (edge.from === selected || edge.to === selected) && scene.boxes.has(edge.from) && scene.boxes.has(edge.to));
-    const list: Link[] = touching.map((edge) =>
-      edge.relation === "complements"
-        ? { key: edgeKey(edge), from: edge.from, to: edge.to, rel: edge.relation, text: "goes with", reads: edge.reads_as, arrow: false }
-        : { key: edgeKey(edge), from: edge.from, to: edge.to, rel: edge.relation, text: edge.label || "bears on", reads: edge.reads_as, arrow: true },
-    );
+    if (!scene || (!comparison && !subject)) return [];
+    const touching = comparison ? model.pairs.get(comparison) ?? []
+      : model.edges.filter((edge) => (edge.from === subject || edge.to === subject) && (!preview || edge.comparison_id));
+    if (!touching.length) return [];
+    const list: Link[] = touching.map((edge) => {
+      const arrow = edge.relation !== "complements";
+      const text = edge.comparison_id ? `${MAP_COMPARE.label} · ${edge.label}` : arrow ? edge.label : MAP_COMPARE.together;
+      return { key: edgeKey(edge), from: edge.from, to: edge.to, rel: edge.comparison_id ? "comparison" : edge.relation,
+        text, reads: edge.reads_as ?? edge.why, arrow, comparison: edge.comparison_id };
+    });
     const size = 0.8125 * unit;
     const pen = document.createElement("canvas").getContext("2d");
     if (pen) pen.font = `600 ${size}px ${getComputedStyle(document.body).fontFamily}`;
     const wide = (text: string, arrow: boolean) => Math.ceil((pen ? pen.measureText(text).width : text.length * size * 0.55) + size * (arrow ? 2.2 : 1.1));
-    return drawLinks(selected, list, scene.boxes, wide, Math.round(size * 1.5));
-  }, [selected, scene, model, unit]);
-  const direct = links.length > 0 && !!focus?.cards.has(selected ?? "") && links.every((link) => focus.cards.has(link.other));
+    const shared = [list[0].from, list[0].to].find((id) => list.every((link) => link.from === id || link.to === id));
+    return drawLinks(comparison ? shared ?? list[0].from : subject!, list, scene.boxes, wide, Math.round(size * 1.5));
+  }, [subject, preview, comparison, scene, model, unit]);
+  const direct = links.length > 0 && (!!preview || (!!focus && links.every((link) => focus.cards.has(link.from) && focus.cards.has(link.to))));
   // The link under the pointer: its words here, the card at its other end, or its row in the panel.
   const pointed = direct ? links.find((link) => link.key === hot) : undefined;
-  const linkTo = (id: string) => (direct ? links.find((link) => link.other === id) : undefined);
+  const linkTo = (id: string) => (direct ? links.find((link) => link.other === id || (comparison && (link.from === id || link.to === id))) : undefined);
 
   let svg: ReactNode = null;
   if (scene) {
@@ -461,7 +480,7 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
           {order.map((id) => {
             const claim = model.claims.get(id)!;
             const box = scene.boxes.get(id)!;
-            const on = !!focus?.cards.has(id);
+            const on = !!focus?.cards.has(id) || (!!preview && direct && (id === preview || !!linkTo(id)));
             return (
               <Card
                 key={id}
@@ -471,7 +490,8 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
                 selected={selected === id}
                 lit={on && selected !== id}
                 dimmed={!!focus && !on}
-                hot={pointed?.other === id}
+                comparison={!!linkTo(id)?.comparison || (direct && preview === id)}
+                hot={pointed?.other === id || (!!comparison && (pointed?.from === id || pointed?.to === id))}
                 style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
                 onClick={() => onSelect(id)}
                 onHover={(on) => {
@@ -492,7 +512,7 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
               ))}
             </svg>
           )}
-          {direct &&
+          {direct && !preview &&
             links.map((link) => (
               <button
                 key={link.key}
@@ -501,9 +521,13 @@ export function MapCanvas({ model, selected, focus, peers, cover, fitKey, camera
                 data-hot={pointed?.key === link.key ? "" : undefined}
                 data-quiet={pointed && pointed.key !== link.key ? "" : undefined}
                 data-plain={link.arrow ? undefined : ""}
+                data-compare={link.comparison}
+                aria-label={link.comparison ? link.text + " · " + model.comparisons.find((row) => row.id === link.comparison)?.title : undefined}
                 style={{ left: link.label.x - link.label.w / 2, top: link.label.y - link.label.h / 2, width: link.label.w, height: link.label.h }}
                 title={link.reads}
-                onClick={() => onSelect(link.other)}
+                onClick={() => link.comparison ? navigate({ view: "compare", row: link.comparison }) : onSelect(link.other)}
+                onFocus={() => onHot(link.key)}
+                onBlur={() => onHot(null)}
                 onPointerEnter={() => onHot(link.key)}
                 onPointerLeave={() => onHot(null)}
               >

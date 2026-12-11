@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useCorpus, useGraph } from "../corpus";
 import { navigate, type Route } from "../router";
-import { RELATION } from "../words";
+import { MAP_COMPARE, RELATION } from "../words";
 import { Panel, type PanelTab } from "./Inspector";
 import { MapCanvas, type CameraApi, type MapFocus } from "./MapCanvas";
 import { buildModel, edgeKey } from "./model";
@@ -28,7 +28,8 @@ export function MapPage({ route }: { route: Route }) {
   const page = useRef<HTMLDivElement>(null);
   const claimParam = route.view === "map" ? route.claim : undefined;
   const selected = claimParam && model?.claims.has(claimParam) ? claimParam : null;
-  const [pinned, setPinned] = useState<string | null>(null);
+  const row = route.view === "map" && !selected ? route.row : undefined;
+  const pinned = row && model?.members.has(row) ? row : null;
   const [meet, setMeet] = useState(false);
   const [hoverRow, setHoverRow] = useState<string | null>(null);
   const [hoverTopic, setHoverTopic] = useState<string | null>(null);
@@ -37,31 +38,32 @@ export function MapPage({ route }: { route: Route }) {
   const [tab, setTab] = useState<PanelTab>("essay");
   // The link under the pointer, on the map or in the panel's list: each shows it in the other.
   const [hot, setHot] = useState<string | null>(null);
-  useEffect(() => setHot(null), [selected]);
+  useEffect(() => {
+    setHot(null);
+    setHoverRow(null);
+  }, [selected, pinned]);
 
   const open = !!(selected || pinned || meet);
 
   const select = (id: string) => {
-    setPinned(null);
+    setHoverRow(null);
     navigate({ view: "map", claim: id });
   };
   const pin = (id: string) => {
-    setPinned(id);
     setHoverRow(null);
-    if (selected) navigate({ view: "map" });
+    navigate({ view: "map", row: id });
   };
   /** Close what the panel shows: a comparison or claim first; the list of meeting places last. */
   const close = () => {
     if (pinned || selected) {
-      setPinned(null);
-      if (selected) navigate({ view: "map" });
+      navigate({ view: "map" });
     } else if (meet) {
       setMeet(false);
     }
   };
   const clearSelection = () => {
-    setPinned(null);
-    if (selected) navigate({ view: "map" });
+    setHoverRow(null);
+    if (selected || pinned) navigate({ view: "map" });
   };
 
   useEffect(() => {
@@ -99,7 +101,11 @@ export function MapPage({ route }: { route: Route }) {
       return { cards, edges: between(cards) };
     }
     const comparison = hoverRow ?? pinned;
-    if (comparison) return { cards: model.members.get(comparison) ?? new Set(), edges: new Set() };
+    if (comparison) {
+      const pairs = model.pairs.get(comparison);
+      const cards = pairs ? new Set(pairs.flatMap((e) => [e.from, e.to])) : model.members.get(comparison) ?? new Set<string>();
+      return { cards, edges: new Set<string>(), comparison };
+    }
     if (selected) {
       const cards = new Set([selected, ...model.claims.get(selected)!.alongside]);
       const edges = new Set<string>();
@@ -123,7 +129,7 @@ export function MapPage({ route }: { route: Route }) {
   return (
     <div className="map" ref={page}>
       <div className="map-head">
-        <p className="map-head__say">Each card is a claim. An arrow points to the claim it bears on. Select a card to read it and to see each of its links as one line with its words on it.</p>
+        <p className="map-head__say">{MAP_COMPARE.guide}</p>
         <ul className="map-key" aria-label="Lines">
           {KEY.map(({ rel, words }) => (
             <li key={rel} className="map-key__item">
@@ -131,6 +137,9 @@ export function MapPage({ route }: { route: Route }) {
               {words}
             </li>
           ))}
+          <li className="map-key__item comparison-link">
+            <span className="rel-line" data-rel="comparison" />{MAP_COMPARE.key}
+          </li>
         </ul>
         <div className="map-head__tools">
           <div className="map-topics">
@@ -167,9 +176,8 @@ export function MapPage({ route }: { route: Route }) {
             className="control map-head__btn"
             aria-pressed={meet}
             onClick={() => {
-              setMeet((m) => !m);
-              setPinned(null);
-              setHoverRow(null);
+              setMeet(!meet || !!selected || !!pinned);
+              clearSelection();
             }}
           >
             Where the essays meet
@@ -188,7 +196,7 @@ export function MapPage({ route }: { route: Route }) {
         </div>
       </div>
       <div className="map-body">
-        <MapCanvas model={model} selected={selected} focus={focus} peers={meet} cover={cover} fitKey={fitKey} camera={camera} hot={hot} onHot={setHot} onSelect={select} onBackground={clearSelection} />
+        <MapCanvas model={model} selected={selected} focus={focus} pinned={pinned} peers={meet && !pinned && !selected} cover={cover} fitKey={fitKey} camera={camera} hot={hot} onHot={setHot} onSelect={select} onBackground={clearSelection} />
         {open && (
           <Panel
             key={pinned ?? selected ?? "meet"}

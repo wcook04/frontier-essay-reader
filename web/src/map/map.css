@@ -236,7 +236,7 @@
   top: 3px;
   right: 4px;
   display: inline-flex;
-  color: var(--ink-2);
+  color: var(--comparison);
 }
 
 .map-card[data-dimmed] {
@@ -476,6 +476,32 @@
 .map-word[data-plain] {
   border-style: dashed;
   font-weight: 500;
+}
+
+/* The colour belongs to the relationship. The topic bar still belongs to the claim. */
+.map-word[data-compare], .map-conn[data-compare], .map-card[data-compare] {
+  --lit-line: var(--comparison);
+  --lit-wash: color-mix(in oklab, var(--comparison) 12%, var(--surface));
+  --lit-glow: color-mix(in oklab, var(--comparison) 25%, transparent);
+}
+
+.map-word[data-compare] {
+  border-style: solid;
+  color: var(--comparison);
+  font-weight: 600;
+}
+
+.map-world .map-card[data-compare][data-lit] {
+  outline: 2px solid var(--comparison);
+  outline-offset: 2px;
+}
+
+.map-conn[data-compare] {
+  --tone: var(--comparison);
+}
+
+.map-conn .comparison-link {
+  font-size: var(--fs-sm);
 }
 
 /* The link as one sentence, then why, then whether the author makes it. */
@@ -766,6 +792,18 @@
   transition:
     border-color var(--t-hover) var(--ease-out),
     background-color var(--t-hover) var(--ease-out);
+}
+
+.map-conn__target {
+  display: grid;
+  gap: inherit;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
 }
 
 .map-conn + .map-conn {

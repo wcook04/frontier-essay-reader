@@ -171,6 +171,9 @@ function NoteLinks({ notes, corpus }: { notes: NoteRef[]; corpus: Corpus }) {
               {side === "openai" ? "OpenAI " : ""}
               {places[side].get(note.sentence_id)}
             </span>
+            {note.url && note.locator && (
+              <> · <a className="out" href={note.url} target="_blank" rel="noopener">{note.locator}</a></>
+            )}
           </li>
         );
       })}

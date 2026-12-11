@@ -1012,6 +1012,17 @@ a.quote:hover {
   fill: var(--rel-supports);
 }
 
+/* A comparison runs between essays, without an arrowhead. */
+.wire[data-rel="comparison"] {
+  stroke: var(--comparison);
+  stroke-dasharray: 9 4 2 4;
+  stroke-width: 2.5;
+}
+
+a.textlink.comparison-link, .comparison-link {
+  color: var(--comparison);
+}
+
 .wire-head[data-lit] {
   fill: var(--lit-line);
 }
@@ -1024,6 +1035,11 @@ a.quote:hover {
   vertical-align: middle;
   color: var(--rel-supports);
   background: linear-gradient(to right, currentColor, currentColor) 0 50% / 100% 2px no-repeat;
+}
+
+.rel-line[data-rel="comparison"] {
+  color: var(--comparison);
+  background: repeating-linear-gradient(to right, currentColor 0 9px, transparent 9px 13px, currentColor 13px 15px, transparent 15px 19px);
 }
 
 .rel-line[data-rel="qualifies"] {
