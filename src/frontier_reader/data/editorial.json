@@ -612,6 +612,110 @@
       "url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
       "kind": "working_paper",
       "party": "company"
+    },
+    "lonsdale-thompson-2026-12-11": {
+      "title": "Palantir Co-Founder Joe Lonsdale on How AI Will Change War and Society",
+      "publisher": "Nicholas Thompson / Atlantic Re:think",
+      "date": "2026-12-11",
+      "url": "https://www.youtube.com/watch?v=M6U5lMw2N8Y",
+      "kind": "video",
+      "party": "press"
+    },
+    "kaplan-klimovic-eth-2026-12-10": {
+      "title": "Frontier AI: Navigating the Next Challenge | Jared Kaplan (Anthropic) at ETH Zurich",
+      "publisher": "ETH Zürich",
+      "date": "2026-12-10",
+      "url": "https://www.youtube.com/watch?v=s0Pu4pS1v-I",
+      "kind": "video",
+      "party": "academic"
+    },
+    "inside-anthropic-welcome-2026-12-11": {
+      "title": "Welcome to Anthropic",
+      "publisher": "Inside Anthropic",
+      "date": "2026-12-11",
+      "url": "https://www.youtube.com/watch?v=RgXOg5SzkWM",
+      "kind": "video",
+      "party": "company"
+    },
+    "inside-anthropic-discovery-2026-12-11": {
+      "title": "What could AI help us discover?",
+      "publisher": "Inside Anthropic",
+      "date": "2026-12-11",
+      "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
+      "kind": "video",
+      "party": "company"
+    },
+    "gates-economist-interview-2026-12-10": {
+      "title": "The full Bill Gates interview: the AI risks no government is ready for",
+      "publisher": "The Economist",
+      "date": "2026-12-10",
+      "url": "https://www.youtube.com/watch?v=AMhMZsPBm-g",
+      "kind": "video",
+      "party": "press"
+    },
+    "eth-frontier-ai-lecture-2026-12-10": {
+      "title": "Global Lecture Series: Frontier AI",
+      "publisher": "ETH Zürich",
+      "date": "2026-12-10",
+      "url": "https://ethz.ch/en/news-and-events/meet-eth/meet-eth-news/2026/11/global-lecture-series-frontier-ai-navigating-the-next-challenge.html",
+      "kind": "event",
+      "party": "academic"
+    },
+    "anthropic-molecular-biology-2026-09-23": {
+      "title": "Claude discovers a novel enzyme system with CRISPR-like repeats",
+      "publisher": "Anthropic",
+      "date": "2026-09-23",
+      "url": "https://www.anthropic.com/research/claude-discovers-novel-enzyme-system",
+      "kind": "company_publication",
+      "party": "company"
+    },
+    "gates-economist-audio-2026-12-03": {
+      "title": "An interview with Bill Gates",
+      "publisher": "The Economist",
+      "date": "2026-12-03",
+      "url": "https://shows.acast.com/theintelligencepodcast/episodes/an-interview-with-bill-gates",
+      "kind": "interview",
+      "party": "press"
+    },
+    "gates-letter-to-congress-dec-2026": {
+      "title": "An open letter to Congress",
+      "publisher": "Bill Gates / Gates Notes",
+      "date": "2026-12-04",
+      "url": "https://www.gatesnotes.com/work/make-ai-work-for-everyone/reader/an-open-letter-to-congress",
+      "kind": "statement",
+      "party": "independent"
+    },
+    "lean-mathlib-riemann-verification-2026-11-21": {
+      "title": "Lean verification of the Riemann Hypothesis",
+      "publisher": "Lean FRO and Mathlib Initiative",
+      "date": "2026-11-21",
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "kind": "verification",
+      "party": "academic"
+    },
+    "alpoge-riemann-proof-remark-2026-11": {
+      "title": "Alpöge’s note on the Riemann hypothesis proof",
+      "publisher": "Levent Alpöge",
+      "date": "",
+      "url": "https://alpo.ge/remark.pdf",
+      "kind": "research_paper",
+      "party": "academic"
+    },
+    "senate-banking-export-records-2026-12-01": {
+      "title": "Senate Banking chair requests preservation of export records",
+      "publisher": "US Senate Committee on Banking, Housing, and Urban Affairs",
+      "date": "2026-12-01",
+      "url": "https://www.banking.senate.gov/wp-content/uploads/2026/12/2026-12-01-letter-to-secretary-lutnick.pdf#page=1",
+      "kind": "letter",
+      "party": "government"
+    },
+    "house-defense-procedure-vote-2026-12-10": {
+      "title": "Roll Call 351 on H.Res.1691",
+      "publisher": "Clerk of the US House of Representatives",
+      "date": "2026-12-10",
+      "url": "https://clerk.house.gov/Votes/2026351",
+      "kind": "vote",
+      "party": "government"
     }
   },
   "sentences": {
@@ -694,7 +798,7 @@
       ]
     },
     "personal-motivation.s02": {
-      "commentary": "Amodei later recalled that early results from Google Brain and work such as AlexNet helped persuade him that neural networks could take on problems people could not yet solve. He wanted to put that ability to work in medicine. Today, researchers use AI to predict how molecules fit together and suggest candidates worth testing. They still need laboratory experiments and clinical trials to see what happens in living bodies. Better predictions save time if the search for candidates is what holds the work up.",
+      "commentary": "Amodei later recalled that early results from Google Brain and work such as AlexNet helped persuade him that neural networks could take on problems people could not yet solve. He wanted to put that ability to work in medicine. Today, researchers use AI to predict how molecules fit together and suggest candidates worth testing. They still need laboratory experiments and clinical trials to see what happens in living bodies. In a separate study of basic biology, Anthropic’s researchers reported that Claude found an unusual pattern in the data. They were still investigating what the biological system did. Better predictions save time if the search for candidates is what holds the work up.",
       "cites": [
         {
           "start": 0,
@@ -723,6 +827,13 @@
           "quote": "They still need laboratory experiments and clinical trials to see what happens in living bodies.",
           "source_id": "r10-04-mot-fda-drug-development",
           "locator": "Steps 2 and 3, Preclinical Research and Clinical Research"
+        },
+        {
+          "start": 426,
+          "end": 608,
+          "quote": "In a separate study of basic biology, Anthropic’s researchers reported that Claude found an unusual pattern in the data. They were still investigating what the biological system did.",
+          "source_id": "anthropic-molecular-biology-2026-09-23",
+          "locator": "Introduction and Claude finds ART, what the research had established"
         }
       ],
       "questions": [
@@ -753,6 +864,19 @@
           "for": "",
           "source_id": "fli-amodei-interview-2022",
           "locator": "Inspiration around creating Anthropic, Dario Amodei’s answer about his move from neuroscience to AI, around 1:05:33"
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "What did Claude find in about 21 hours?",
+          "a": "Anthropic reports that Claude flagged an unusual pattern in existing biological data and wrote a report. Scientist Matt Durrant says the result still needed investigation. The time refers to the search for a lead before the scientists did further checks.",
+          "for": "",
+          "source_id": "inside-anthropic-discovery-2026-12-11",
+          "locator": "Albert and Durrant on what the initial search produced",
+          "clip": {
+            "start": 1011,
+            "end": 1081
+          }
         }
       ]
     },
@@ -929,6 +1053,19 @@
         {
           "sentence_id": "case-for-pacing.s03",
           "how": "Finding problems to work on in 2016 gave Amodei a reason to do safety research. He still says development should stop if he comes to believe it cannot be made safe."
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Can abilities improve even if developers never set them as a goal?",
+          "a": "Jack Clark and Alex Albert use Mythos as an example. They say Anthropic set out to make the model more capable in general and that its cybersecurity skills improved as part of that. A model release can therefore bring changes that need checking even in areas the developers did not set out to improve.",
+          "for": "",
+          "source_id": "inside-anthropic-welcome-2026-12-11",
+          "locator": "Clark and Albert on general improvements and an unexpected capability",
+          "clip": {
+            "start": 178,
+            "end": 226
+          }
         }
       ]
     },
@@ -1332,6 +1469,27 @@
           "for": "",
           "source_id": "anthropic-dec10-alignment-update",
           "locator": "PDF p. 62, §5.6.2, final review and status of Model 7’s internal rollout"
+        },
+        {
+          "q": "What does it mean for a model to recognise that it is being tested?",
+          "a": "Jack Clark calls this situational awareness. A model can act as if it recognises that it is an AI system or that a task is a test. An evaluator would want to know whether the same model behaves differently on a similar task in ordinary use.",
+          "for": "",
+          "source_id": "inside-anthropic-welcome-2026-12-11",
+          "locator": "Clark explains what he means by situational awareness",
+          "clip": {
+            "start": 116,
+            "end": 139
+          }
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "testing-and-auditing.s03",
+          "how": "Amodei later proposes giving government the power to stop unsafe training or deployment."
+        },
+        {
+          "sentence_id": "oa-measurement.s02",
+          "how": "OpenAI also makes the ability to monitor more capable models a condition for further progress."
         }
       ]
     },
@@ -1634,6 +1792,19 @@
           "source_id": "anthropic-dec10-rd-update",
           "locator": "PDF pp. 5–6 and 14–15, §2 and §2.3, definitions of overall acceleration and AI speedup, Table 2.3.A and conclusions"
         }
+      ],
+      "questions_add": [
+        {
+          "q": "What did the six-month doubling in Kaplan’s chart refer to?",
+          "a": "Kaplan was talking about the length of tasks an AI could complete, measured by how long a person takes to do them. He cited a roughly six-month doubling trend. That measures performance on the tasks used in the chart. Estimating how much faster a lab does research requires different evidence.",
+          "for": "",
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Kaplan explains the task-duration chart",
+          "clip": {
+            "start": 278,
+            "end": 351
+          }
+        }
       ]
     },
     "case-for-pacing.s02": {
@@ -1772,6 +1943,19 @@
         {
           "sentence_id": "oa-limits.s02",
           "how": "Amodei told TIME that very capable systems could be built to serve people’s aims. OpenAI’s essay asks whether people could still understand and direct such a system even if it served their goals."
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "What would Gates use a pause in AI development for?",
+          "a": "Asked what he would do if he were in charge, Gates said he would slow development and might pause it while governments got organised. His reason was to give public institutions time to build the capacity to manage AI risks. The interview gives a policy preference without setting out an enforceable pause.",
+          "for": "",
+          "source_id": "gates-economist-interview-2026-12-10",
+          "locator": "Minton Beddoes asks what Gates would do if he were in charge",
+          "clip": {
+            "start": 2359,
+            "end": 2389
+          }
         }
       ]
     },
@@ -2174,6 +2358,13 @@
           "for": "",
           "source_id": "anthropic-dec10-alignment-update",
           "locator": "PDF p. 3, footnote 2, the meaning of catastrophic risk in Anthropic’s Responsible Scaling Policy and the separate legal thresholds"
+        },
+        {
+          "q": "What did Gates ask Congress to take from the two essays?",
+          "a": "Gates endorses Amodei’s five principles for frontier AI legislation and Altman and Brockman’s proposed standards for superintelligence. In his own proposal he asks Congress to require developers to share safety evaluations with the government before releasing their most advanced models. He also wants serious incidents reported in a standard format.",
+          "for": "",
+          "source_id": "gates-letter-to-congress-dec-2026",
+          "locator": "The 100-day agenda, frontier safety evaluations and endorsement of both essays"
         }
       ]
     },
@@ -3269,6 +3460,33 @@
           "source_id": "amodei-part-2",
           "locator": "Proposed Principles for AI Legislation, item 2, public-risk test and administrative process"
         }
+      ],
+      "questions_add": [
+        {
+          "q": "Why does Gates think action by one lab can only go so far?",
+          "a": "Gates says even a leader who takes safety seriously cannot decide how rival labs develop their models. He argues that once several firms can make comparable systems, governments have to set obligations across firms. A decision within one company still applies to the work that company controls.",
+          "for": "",
+          "source_id": "gates-economist-interview-2026-12-10",
+          "locator": "Gates on competing labs and the role of government",
+          "clip": {
+            "start": 3326,
+            "end": 3370
+          }
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "provisional-experiments.s02",
+          "how": "Amodei also wants lawmakers to use voluntary experiments when improving future legislation."
+        },
+        {
+          "sentence_id": "oa-competition.s05",
+          "how": "OpenAI wants developers to keep competing while following common safety standards."
+        },
+        {
+          "sentence_id": "oa-reported-pause.s03",
+          "how": "Gates asks who can make rivals follow a rule. OpenAI explains why the cost of a pause depends on what rivals do."
+        }
       ]
     },
     "collective-action.s02": {
@@ -3335,6 +3553,19 @@
           "clip": {
             "start": 691,
             "end": 729
+          }
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "What does Jack Clark think public warnings can change?",
+          "a": "Clark tells new staff that when one lab publicly raises a risk, people can ask other developers what they have seen in their own models. In his account, that scrutiny helped make risk testing and disclosure more common. It still leaves room for labs to test different things or publish different amounts of evidence.",
+          "for": "",
+          "source_id": "inside-anthropic-welcome-2026-12-11",
+          "locator": "Clark on public testimony and other labs’ disclosures",
+          "clip": {
+            "start": 289,
+            "end": 369
           }
         }
       ]
@@ -3579,6 +3810,15 @@
           "for": "international",
           "source_id": "s-056939a4db",
           "locator": "Navigating the AI Act, To whom does the AI Act apply?"
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "What would Gates change about how the US government oversees AI?",
+          "a": "Gates says responsibility for AI is spread across departments and committees. He asks Congress to give a body in the executive branch a clear mandate to coordinate AI policy across agencies. He would also have it develop independent tests and standards the government could use when it buys AI services.",
+          "for": "",
+          "source_id": "gates-letter-to-congress-dec-2026",
+          "locator": "The 100-day agenda, cross-agency authority and independent standards"
         }
       ]
     },
@@ -4189,6 +4429,19 @@
           "for": "",
           "source_id": "anthropic-risk-report",
           "locator": "§2.18, printed p. 70, first exception on evidence gathered during training"
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Which work did Kaplan say an outside safety audit should cover?",
+          "a": "Kaplan said Anthropic was working with outside groups and governments on safety audits. He included what companies do internally while training and developing models, as well as what they deploy publicly. He was describing work underway.",
+          "for": "",
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Kaplan on audits of internal and public activity",
+          "clip": {
+            "start": 854,
+            "end": 905
+          }
         }
       ]
     },
@@ -5563,11 +5816,22 @@
       ]
     },
     "recursive-speed-limit.s02": {
-      "commentary": "A lab can give an AI the work of running an experiment, picking the question or judging the result. Asked how Anthropic divides up research, Daniela Amodei compares it to setting Claude Code to work on a software project. The model can do some of the research and engineering in the background. Looking ahead a year, she wants people at specific points in training, doing most of the checks and safety work. A tally of completed jobs would leave open who chose the experiments and decided which results to trust.",
+      "commentary": "A lab can give an AI the work of running an experiment, picking the question or judging the result. At ETH Zurich, Jared Kaplan said models had become regular collaborators for most researchers and engineers at Anthropic and were starting to lead some projects. Asked how Anthropic divides up research, Daniela Amodei compares it to setting Claude Code to work on a software project. The model can do some of the research and engineering in the background. Looking ahead a year, she wants people at specific points in training, doing most of the checks and safety work. A tally of completed jobs would leave open who chose the experiments and decided which results to trust.",
       "cites": [
         {
           "start": 100,
-          "end": 294,
+          "end": 261,
+          "quote": "At ETH Zurich, Jared Kaplan said models had become regular collaborators for most researchers and engineers at Anthropic and were starting to lead some projects.",
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Kaplan on AI moving from assistance to project leads",
+          "clip": {
+            "start": 428,
+            "end": 468
+          }
+        },
+        {
+          "start": 262,
+          "end": 456,
           "quote": "Asked how Anthropic divides up research, Daniela Amodei compares it to setting Claude Code to work on a software project. The model can do some of the research and engineering in the background.",
           "source_id": "mitai-daniela-amodei-dec-2026",
           "locator": "the interviewer asks what work each takes on and Daniela Amodei gives the coding and research examples",
@@ -5577,8 +5841,8 @@
           }
         },
         {
-          "start": 295,
-          "end": 407,
+          "start": 457,
+          "end": 569,
           "quote": "Looking ahead a year, she wants people at specific points in training, doing most of the checks and safety work.",
           "source_id": "mitai-daniela-amodei-dec-2026",
           "locator": "Daniela Amodei’s preferred division of work a year ahead",
@@ -5635,6 +5899,23 @@
         {
           "sentence_id": "oa-measurement.s01",
           "how": "OpenAI proposes using perplexity alongside other evaluations. Anthropic’s account of which tasks are easiest to measure shows why the choice of other tests matters."
+        },
+        {
+          "sentence_id": "personal-motivation.s02",
+          "how": "The lab example shows a model finding a lead and a scientist deciding which checks still have to be done."
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Which decisions stayed with the scientist in Anthropic’s lab example?",
+          "a": "A researcher chose the direction of the work. The AI analysed the data and prepared reports. Eric Kauderer-Abrams says the system could ask the researcher whether to change direction or stop when it was unsure how to proceed. The example shows how much work a scientist can delegate while keeping those decisions.",
+          "for": "",
+          "source_id": "inside-anthropic-discovery-2026-12-11",
+          "locator": "Kauderer-Abrams on when an AI asks the researcher to choose",
+          "clip": {
+            "start": 871,
+            "end": 911
+          }
         }
       ]
     },
@@ -5845,6 +6126,19 @@
           "clip": {
             "start": 541,
             "end": 586
+          }
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "When Kaplan said research was moving twice as fast, what did he mean?",
+          "a": "Kaplan estimated that AI helped Anthropic make about two months’ worth of research progress in a month. He called the estimate imprecise. He was talking about how much the company advanced. Making one researcher twice as productive could have a smaller effect on the company’s progress.",
+          "for": "",
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Kaplan on company progress and individual productivity",
+          "clip": {
+            "start": 469,
+            "end": 498
           }
         }
       ]
@@ -6418,6 +6712,10 @@
         {
           "sentence_id": "fn-8.s01",
           "how": "Amodei says smaller experiments can prepare better methods during a pause in frontier training, leaving the main training run to be done later."
+        },
+        {
+          "sentence_id": "oa-competition.s06",
+          "how": "Amodei is deciding when a lab should use its new model for research. Lonsdale asks who else can use a powerful model when the lab competes outside AI."
         }
       ],
       "questions": [
@@ -7223,6 +7521,19 @@
           "for": "policy",
           "source_id": "anthropic-dec10-rd-update",
           "locator": "§ 2.1.1, pp. 6–8, coverage of internal models, and § 6.2.1, p. 35, dating used for slope estimates"
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "What does a capability score leave out about the cost of using a model?",
+          "a": "Kaplan describes two ways to solve the same problem. A smaller model can use more reasoning tokens. A larger model can cost more per token and need fewer of them. For a team deciding what to deploy, the total cost to solve the task matters alongside the success rate.",
+          "for": "",
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Kaplan on model size, reasoning tokens and cost per solution",
+          "clip": {
+            "start": 2088,
+            "end": 2140
+          }
         }
       ]
     },
@@ -8427,6 +8738,42 @@
             "start": 634,
             "end": 675
           }
+        },
+        {
+          "q": "Why do some supporters of a US lead still favour selling chips to China?",
+          "a": "Lonsdale says some people he debates would keep selling chips to sustain Chinese firms’ reliance on US technology and bring American suppliers revenue. They worry that tighter restrictions would give Chinese firms more reason to develop substitutes. Lonsdale gives more weight to how quickly AI might advance over the next few years. That is his reason for wanting a near-term lead.",
+          "for": "",
+          "source_id": "lonsdale-thompson-2026-12-11",
+          "locator": "Lonsdale on rival arguments over chip sales",
+          "clip": {
+            "start": 341,
+            "end": 399
+          }
+        },
+        {
+          "q": "What did the Senate’s inquiry establish about chip sales?",
+          "a": "Senate Banking chair Tim Scott directed the Commerce Department to preserve export records involving NVIDIA, Megaspeed and Supermicro. He asked for applications, approvals, and denials. The letter is a record of what the committee wanted to inspect and leaves the licensing decisions open.",
+          "for": "",
+          "source_id": "senate-banking-export-records-2026-12-01",
+          "locator": "p. 1, numbered requests 1–2"
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "case-for-pacing.s03",
+          "how": "Amodei gives the prospect of authoritarian leadership as one reason to keep developing AI."
+        },
+        {
+          "sentence_id": "oa-competition.s03",
+          "how": "OpenAI likewise treats access to the strongest systems as a national interest."
+        },
+        {
+          "sentence_id": "geopolitical-buffer.s03",
+          "how": "Amodei immediately adds that protecting a lead must be weighed alongside safety."
+        },
+        {
+          "sentence_id": "oa-competition.s04",
+          "how": "Keeping a lead and finding a government able to negotiate with rivals are two parts of the same policy problem."
         }
       ]
     },
@@ -11451,6 +11798,19 @@
           "source_id": "s-4ba2ae8a3f",
           "locator": "The long term, paragraph on a slower takeoff and time for society to adapt"
         }
+      ],
+      "questions_add": [
+        {
+          "q": "How much say can a user have over the values an assistant follows?",
+          "a": "Jared Kaplan says Anthropic wants users to be able to choose Claude’s role and ask it to follow certain values within safety limits. Ana Klimovic points out that the model’s training still shapes how it responds. She sees a reason for different groups to develop models and ways of aligning them for different settings.",
+          "for": "",
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Kaplan and Klimovic on user preferences and choices made in training",
+          "clip": {
+            "start": 2328,
+            "end": 2441
+          }
+        }
       ]
     },
     "oa-benefits.s04": {
@@ -11554,6 +11914,17 @@
           "clip": {
             "start": 738,
             "end": 760
+          }
+        },
+        {
+          "q": "Could AI give people better evidence about how their government works?",
+          "a": "Joe Lonsdale proposes using AI to examine regulations and measure what government gets for its spending. He thinks people would trust public agencies more if they spent money better. The decisions about what agencies should achieve would still be for people to make.",
+          "for": "",
+          "source_id": "lonsdale-thompson-2026-12-11",
+          "locator": "Lonsdale on government performance and public accountability",
+          "clip": {
+            "start": 2383,
+            "end": 2454
           }
         }
       ]
@@ -11750,6 +12121,28 @@
           "clip": {
             "start": 569,
             "end": 654
+          }
+        },
+        {
+          "q": "What role does Kaplan see for countries outside the US–China rivalry?",
+          "a": "Kaplan says the United States and China lead in AI and have trouble working together. He cites Switzerland’s reputation for neutrality and suggests that meetings such as the one discussed in Geneva could help countries find common ground on safety.",
+          "for": "",
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Kaplan on Switzerland’s possible role in convening talks",
+          "clip": {
+            "start": 3221,
+            "end": 3278
+          }
+        },
+        {
+          "q": "Who does Gates think should start safety talks with China?",
+          "a": "Gates says technical staff at frontier labs can explain the risks they see. He thinks the US government has to initiate talks with China and that a lab or private citizen should not try to negotiate on the government’s behalf.",
+          "for": "",
+          "source_id": "gates-economist-interview-2026-12-10",
+          "locator": "Gates distinguishes expertise from authority to start international talks",
+          "clip": {
+            "start": 3696,
+            "end": 3730
           }
         }
       ]
@@ -11964,6 +12357,28 @@
             "start": 2440,
             "end": 2499
           }
+        },
+        {
+          "q": "Could a lab sell access to AI while reserving a better model for itself?",
+          "a": "Joe Lonsdale argues that a lab could offer one model to customers while using a stronger one in its own businesses. He worries it could use that advantage to compete against those customers in other markets. He suggests linking a lab’s own use of its best model to access for other firms. He leaves the terms of that access open.",
+          "for": "",
+          "source_id": "lonsdale-thompson-2026-12-11",
+          "locator": "Lonsdale on labs using stronger models in their own businesses",
+          "clip": {
+            "start": 1673,
+            "end": 1749
+          }
+        },
+        {
+          "q": "What AI research can smaller institutions still do?",
+          "a": "Kaplan says that large computing budgets make it easier to test frontier models. He sees room for smaller institutions to study algorithms and interpretability. Ana Klimovic adds that researchers who find a result at small scale may need an industry partner to check whether it holds on bigger systems.",
+          "for": "",
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Kaplan and Klimovic on smaller experiments and testing at scale",
+          "clip": {
+            "start": 1647,
+            "end": 1774
+          }
         }
       ],
       "connects": [
@@ -12176,6 +12591,10 @@
         {
           "sentence_id": "case-for-pacing.s03",
           "how": "TIME presses Amodei on how people can control systems smarter than they are. He discusses how to build a system to serve people and when to hold back a new generation."
+        },
+        {
+          "sentence_id": "oa-limits.s03",
+          "how": "Checking one formal result and finding the relevant evidence in a long record are two different jobs people can give to tools."
         }
       ],
       "notes_first": [
@@ -12230,6 +12649,17 @@
           "for": "policy",
           "source_id": "anthropic-dec10-alignment-update",
           "locator": "Section 5.6.2, pp. 61–62, Deploying Model 7, staged approvals and decision to hold at the current stage"
+        },
+        {
+          "q": "Can people verify a result they cannot yet explain?",
+          "a": "A proof checker can test whether formal steps establish a stated theorem from its assumptions. Kaplan said Levent Alpöge helped choose the strategy for the Riemann hypothesis proof he worked on with Claude and understood much of the argument. Writing an explanation other mathematicians could follow was a separate job.",
+          "for": "",
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Kaplan on who guided the proof and who can explain it",
+          "clip": {
+            "start": 1179,
+            "end": 1258
+          }
         }
       ]
     },
@@ -12300,6 +12730,30 @@
           "clip": {
             "start": 431,
             "end": 452
+          }
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "If AI makes software cheaper to write, what work do people still have to do?",
+          "a": "ETH researcher Ana Klimovic points out that writing code and knowing whether it works are separate jobs. The same tools that help write software could also help people produce formal proofs about its behaviour. People still have to decide what the software must do and which properties to check.",
+          "for": "",
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Ana Klimovic on writing code and checking its behaviour",
+          "clip": {
+            "start": 1290,
+            "end": 1336
+          }
+        },
+        {
+          "q": "Can a second AI help people review a long record of work?",
+          "a": "In one Anthropic project, Claude generated more written material than a scientist could read. Matt Durrant asked another model to find the passages about the finding. The second model made the relevant parts easier to locate. The scientist still had to examine them.",
+          "for": "",
+          "source_id": "inside-anthropic-discovery-2026-12-11",
+          "locator": "Durrant on locating the relevant passages in a long research record",
+          "clip": {
+            "start": 1111,
+            "end": 1139
           }
         }
       ]
@@ -12604,7 +13058,7 @@
       ]
     },
     "oa-measurement.s02": {
-      "commentary": "In OpenAI’s non-adversarial tests, GPT-6.2 Astra wrote less and was generally harder to monitor than GPT-6 Astra at comparable reasoning-effort settings. With reasoning traces of similar length, GPT-6.2 Astra’s reasoning was generally more informative to the monitor. Brockman later said OpenAI was developing other ways to monitor models. Anthropic reports that Model 7 performed best among its recent models on its automated alignment audit. It separately evaluates whether a monitor could detect a harmful action. The criteria for going beyond the first threshold would need to specify what monitors must catch.",
+      "commentary": "In OpenAI’s non-adversarial tests, GPT-6.2 Astra wrote less and was generally harder to monitor than GPT-6 Astra at comparable reasoning-effort settings. With reasoning traces of similar length, GPT-6.2 Astra’s reasoning was generally more informative to the monitor. Brockman later said OpenAI was developing other ways to monitor models. In a separate example, Anthropic researcher Emmanuel Ameisen describes tracing a model’s internal representation of Texas as it answered a question that went from Dallas to the state capital. Anthropic reports that Model 7 performed best among its recent models on its automated alignment audit. It separately evaluates whether a monitor could detect a harmful action. The criteria for going beyond the first threshold would need to specify what monitors must catch.",
       "cites": [
         {
           "start": 0,
@@ -12626,7 +13080,18 @@
         },
         {
           "start": 340,
-          "end": 516,
+          "end": 531,
+          "quote": "In a separate example, Anthropic researcher Emmanuel Ameisen describes tracing a model’s internal representation of Texas as it answered a question that went from Dallas to the state capital.",
+          "source_id": "inside-anthropic-discovery-2026-12-11",
+          "locator": "Ameisen on tracing an intermediate computation",
+          "clip": {
+            "start": 1769,
+            "end": 1803
+          }
+        },
+        {
+          "start": 532,
+          "end": 708,
           "quote": "Anthropic reports that Model 7 performed best among its recent models on its automated alignment audit. It separately evaluates whether a monitor could detect a harmful action.",
           "source_id": "anthropic-dec10-alignment-update",
           "locator": "Introduction, p. 4, finding from the automated alignment audit; §5.4, p. 40, control and audit monitorability"
@@ -13079,6 +13544,17 @@
           "for": "policy",
           "source_id": "anthropic-dec10-rd-update",
           "locator": "Section 6.1.1.2, pp. 33–34, Table 6.1.1.2.A and discussion of which conditions apply"
+        },
+        {
+          "q": "How did Gates respond to the idea of several labs slowing down together?",
+          "a": "After Minton Beddoes brought up Anthropic’s announced delay, Gates doubted that a joint agreement among company leaders would work. He said critics could see a private agreement as collusion, and that developers who called for restrictions on competitors would be accused of protecting their own interests. These were objections he reported in the interview.",
+          "for": "",
+          "source_id": "gates-economist-interview-2026-12-10",
+          "locator": "Gates responds to whether lab leaders could agree to slow down",
+          "clip": {
+            "start": 3399,
+            "end": 3465
+          }
         }
       ]
     },
@@ -15626,6 +16102,304 @@
         "capability-measurement.s01",
         "oa-reported-pause.s04"
       ]
+    },
+    {
+      "id": "lonsdale-thompson-frontier-ai-2026-12-11",
+      "start": "2026-12-11",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Joe Lonsdale and Nicholas Thompson",
+      "title": "Lonsdale discusses AI market power and chip controls",
+      "text": "On The Most Interesting Thing in AI, Lonsdale makes a case for a near-term US chip lead. He also proposes limiting when frontier labs can reserve their most capable models for their own businesses.",
+      "limit": "11 December is the publication date. The interview presents Lonsdale’s policy preferences and his account of debates, including claims about export decisions that the interview does not establish.",
+      "sources": [
+        {
+          "source_id": "lonsdale-thompson-2026-12-11",
+          "locator": "Export-control arguments",
+          "clip": {
+            "start": 341,
+            "end": 399
+          }
+        },
+        {
+          "source_id": "lonsdale-thompson-2026-12-11",
+          "locator": "Access and market power",
+          "clip": {
+            "start": 1673,
+            "end": 1749
+          }
+        }
+      ],
+      "sentences": [
+        "geopolitical-buffer.s02",
+        "oa-competition.s06"
+      ],
+      "context": [
+        "oa-benefits.s04",
+        "fourteen-day-experiment.s04"
+      ]
+    },
+    {
+      "id": "kaplan-klimovic-frontier-ai-2026-12-10",
+      "start": "2026-12-10",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Jared Kaplan and Ana Klimovic",
+      "title": "Kaplan and Klimovic discuss frontier AI at ETH",
+      "text": "Kaplan says models are starting to lead some projects inside Anthropic and describes work with outsiders on safety audits. Klimovic describes how smaller experiments can inform larger ones and why checking software still matters when AI can write it.",
+      "limit": "Kaplan calls the research acceleration estimate imprecise. The lecture provides no new audit result.",
+      "sources": [
+        {
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "AI research at Anthropic",
+          "clip": {
+            "start": 428,
+            "end": 498
+          }
+        },
+        {
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Safety audits covering internal work",
+          "clip": {
+            "start": 854,
+            "end": 905
+          }
+        },
+        {
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Klimovic on checking software",
+          "clip": {
+            "start": 1290,
+            "end": 1336
+          }
+        },
+        {
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Research at smaller scales",
+          "clip": {
+            "start": 1647,
+            "end": 1774
+          }
+        },
+        {
+          "source_id": "eth-frontier-ai-lecture-2026-12-10",
+          "locator": "Event listing, 10 December and speaker details"
+        }
+      ],
+      "sentences": [
+        "recursive-speed-limit.s02",
+        "internal-risk-reports.s02",
+        "capability-measurement.s01"
+      ],
+      "context": [
+        "oa-limits.s02",
+        "oa-limits.s03",
+        "oa-benefits.s03",
+        "oa-competition.s04"
+      ]
+    },
+    {
+      "id": "inside-anthropic-clark-orientation-2026-12-11",
+      "start": "2026-12-11",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Jack Clark and Alex Albert",
+      "title": "Anthropic publishes Jack Clark’s orientation talk",
+      "text": "Clark explains to new employees what it looks like when a model recognises a test. He asks staff to speak up when training produces an unexpected capability or other behaviour they think the public should know about.",
+      "limit": "11 December dates the published episode. Clark’s story about the effect of public testimony is his retrospective account.",
+      "sources": [
+        {
+          "source_id": "inside-anthropic-welcome-2026-12-11",
+          "locator": "Situational awareness",
+          "clip": {
+            "start": 116,
+            "end": 139
+          }
+        },
+        {
+          "source_id": "inside-anthropic-welcome-2026-12-11",
+          "locator": "Why Clark asks staff to speak up",
+          "clip": {
+            "start": 406,
+            "end": 454
+          }
+        }
+      ],
+      "sentences": [
+        "safety-levers.s03",
+        "collective-action.s02"
+      ],
+      "context": [
+        "personal-motivation.s05"
+      ]
+    },
+    {
+      "id": "inside-anthropic-science-2026-12-11",
+      "start": "2026-12-11",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Inside Anthropic",
+      "title": "Anthropic describes how scientists review AI leads",
+      "text": "Researchers describe how an AI can search biological data, bring questions back to a scientist and produce a report people can examine. Alex Albert and Matt Durrant explain that the initial search took about 21 hours.",
+      "limit": "The episode recounts earlier research. The 21 hours cover the search before subsequent scientific checks.",
+      "sources": [
+        {
+          "source_id": "inside-anthropic-discovery-2026-12-11",
+          "locator": "Researcher decisions and the initial search",
+          "clip": {
+            "start": 871,
+            "end": 1081
+          }
+        }
+      ],
+      "sentences": [
+        "recursive-speed-limit.s02",
+        "personal-motivation.s02"
+      ],
+      "context": [
+        "oa-limits.s03"
+      ]
+    },
+    {
+      "id": "anthropic-biology-lead-2026-09-23",
+      "start": "2026-09-23",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Anthropic",
+      "title": "Anthropic reports a biological lead found with Claude",
+      "text": "Anthropic reports that Claude flagged a previously uncharacterised biological system in data selected by researchers. Scientists then checked the finding and investigated it in the lab.",
+      "limit": "The company said it was still working out the system’s function. The report describes a research finding before any application to a treatment.",
+      "sources": [
+        {
+          "source_id": "anthropic-molecular-biology-2026-09-23",
+          "locator": "How we work and Claude finds ART"
+        }
+      ],
+      "sentences": [
+        "personal-motivation.s02"
+      ],
+      "context": [
+        "oa-benefits.s01"
+      ]
+    },
+    {
+      "id": "lean-mathlib-riemann-2026-11-21",
+      "start": "2026-11-21",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Lean FRO and Mathlib Initiative",
+      "title": "Lean reviewers report checking a Riemann proof",
+      "text": "After Levent Alpöge released a formal proof developed with Claude on 20 November, reviewers matched the statement to Mathlib’s Riemann hypothesis and ran independent proof checkers.",
+      "limit": "The check covers the statement and proof. Alpöge describes understanding and explaining the surrounding mathematics as further work.",
+      "sources": [
+        {
+          "source_id": "lean-mathlib-riemann-verification-2026-11-21",
+          "locator": "Verification summary and checks 1–4"
+        },
+        {
+          "source_id": "alpoge-riemann-proof-remark-2026-11",
+          "locator": "pp. 1–2, author’s account of his role and plans"
+        }
+      ],
+      "sentences": [
+        "oa-limits.s02"
+      ],
+      "context": [
+        "oa-limits.s03"
+      ]
+    },
+    {
+      "id": "gates-economist-2026-12-03",
+      "start": "2026-12-03",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Bill Gates and Zanny Minton Beddoes",
+      "title": "Gates argues that governments must guide AI pacing",
+      "text": "Gates says he would slow AI development to give public institutions time to prepare. Asked whether lab leaders could agree to slow down together, he doubts such a deal would work and calls for governments to act together.",
+      "limit": "The interview appeared as audio on 3 December. The full public video with these timestamps followed on 10 December.",
+      "sources": [
+        {
+          "source_id": "gates-economist-interview-2026-12-10",
+          "locator": "Choice to slow down",
+          "clip": {
+            "start": 2359,
+            "end": 2389
+          }
+        },
+        {
+          "source_id": "gates-economist-audio-2026-12-03",
+          "locator": "Original release date and episode details"
+        }
+      ],
+      "sentences": [
+        "case-for-pacing.s03",
+        "collective-action.s01",
+        "oa-reported-pause.s03"
+      ],
+      "context": [
+        "oa-competition.s04"
+      ]
+    },
+    {
+      "id": "gates-letter-congress-dec-2026",
+      "start": "2026-12-04",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Bill Gates",
+      "title": "Gates endorses both essays in a letter to Congress",
+      "text": "Gates asks Congress to make AI a priority, give an executive-branch body the authority to coordinate AI policy and require federal review of the most advanced models. He endorses both Amodei’s principles for legislation and OpenAI’s principles for common standards.",
+      "limit": "The letter records proposals to lawmakers.",
+      "sources": [
+        {
+          "source_id": "gates-letter-to-congress-dec-2026",
+          "locator": "The 100-day agenda, congressional expertise and frontier AI legislation"
+        }
+      ],
+      "sentences": [
+        "collective-action.s06",
+        "legislation-intro.s01"
+      ],
+      "context": [
+        "oa-reported-pause.s03"
+      ]
+    },
+    {
+      "id": "house-defense-procedure-vote-2026-12-10",
+      "start": "2026-12-10",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "US House of Representatives",
+      "title": "House rejects a rule to consider the defence bill",
+      "text": "The House voted 197 to 224 against the resolution governing consideration of the defence and foreign intelligence bills.",
+      "limit": "The vote was on the rule for considering those bills. The House took no separate vote on the chip export provisions in this roll call.",
+      "sources": [
+        {
+          "source_id": "house-defense-procedure-vote-2026-12-10",
+          "locator": "Roll call 351, resolution, vote and totals"
+        }
+      ],
+      "sentences": [
+        "geopolitical-buffer.s06"
+      ],
+      "context": []
     }
   ],
   "events_revised": {
@@ -16739,7 +17513,111 @@
         "text": "Amodei says the public will struggle to trust a developer’s safety claims if outside evaluators cannot inspect its internal work. The evaluators would check whether safeguards are adequate and whether the company actually uses them as described."
       },
       "common-rules": {
-        "text": "Amodei wants his five safety requirements enforced by law on every frontier AI company the law covers. Voluntary commitments can improve practices among the companies that take them on. A legal duty would also apply to companies that choose not to make those commitments."
+        "text": "Amodei wants his five safety requirements enforced by law on every frontier AI company the law covers. Voluntary commitments can improve practices among the companies that take them on. A legal duty would also apply to companies that choose not to make those commitments.",
+        "case_for": [
+          {
+            "who": "Yoshua Bengio and coauthors",
+            "role": "AI researchers and governance scholars; authors of a 2024 Science article",
+            "says": "Bengio and coauthors call for mandatory assessments with enforceable consequences because developers can gain from competing while others bear the harm. They propose expert regulators, independent access and duties tied to capability, while protecting low-risk research and using voluntary commitments until legal requirements take effect.",
+            "date": "2024-05-22",
+            "source_id": "s-c1f99e0231",
+            "url": "https://arxiv.org/html/2310.17688v3",
+            "source_title": "Managing extreme AI risks amid rapid progress",
+            "locator": "Governance measures, especially Institutions, Government insight and Mitigation"
+          },
+          {
+            "who": "Bill Gates",
+            "role": "Microsoft co-founder, speaking to The Economist",
+            "says": "Gates argues that choices made by the leaders of one AI lab cannot bind its rivals. Once several firms can develop frontier models, he says governments need to decide what rules apply across firms.",
+            "date": "2026-12-10",
+            "source_id": "gates-economist-interview-2026-12-10",
+            "url": "https://www.youtube.com/watch?v=AMhMZsPBm-g",
+            "source_title": "The full Bill Gates interview: the AI risks no government is ready for",
+            "locator": "55:26–56:10 and 56:39–57:15"
+          }
+        ]
+      },
+      "oa-understanding-control": {
+        "case_for": [
+          {
+            "who": "Jan Kulveit, Raymond Douglas, Nora Ammann and colleagues",
+            "role": "Researchers studying systemic AI risks",
+            "says": "They describe how people could lose influence when AI replaces them in economic and political institutions, even without coordinated attempts to gain power. Alignment with a designer’s aims does not necessarily preserve public authority.",
+            "date": "2025-01-28",
+            "source_id": "s-7f6b361038",
+            "url": "https://gradual-disempowerment.ai/",
+            "source_title": "Gradual Disempowerment: Systemic Existential Risks from Incremental AI Development",
+            "locator": "Executive Summary; Introduction and alignment footnote"
+          },
+          {
+            "who": "Ana Klimovic",
+            "role": "ETH Zurich computer scientist",
+            "says": "Klimovic distinguishes getting a model to write software from knowing whether the result works. She suggests using formal proofs to check stated properties of the software.",
+            "date": "2026-12-10",
+            "source_id": "kaplan-klimovic-eth-2026-12-10",
+            "url": "https://www.youtube.com/watch?v=s0Pu4pS1v-I",
+            "source_title": "Frontier AI: Navigating the Next Challenge | Jared Kaplan (Anthropic) at ETH Zurich",
+            "locator": "21:30–22:16"
+          }
+        ]
+      },
+      "oa-competition-disperses-power": {
+        "case_against": [
+          {
+            "who": "Lina M. Khan",
+            "role": "FTC chair when the partnership study was published",
+            "says": "Khan argues that large technology firms’ partnerships can lock in developers, deny startups key inputs and expose sensitive information in ways that weaken competition. She raises concerns about potential effects without claiming that violations were proved.",
+            "date": "2025-01-17",
+            "source_id": "s-5a448f7f3d",
+            "url": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-issues-staff-report-ai-partnerships-investments-study",
+            "source_title": "FTC Issues Staff Report on AI Partnerships & Investments Study",
+            "locator": "Chair Khan statement; potential competition implications"
+          },
+          {
+            "who": "Philippe Aghion and coauthors",
+            "role": "Economists studying competition and patent innovation",
+            "says": "In their study of UK firms, the researchers found that competition can encourage close rivals to innovate and discourage firms that lag behind. Their observed inverted-U pattern qualifies the claim about innovation. They do not establish effects on AI safety.",
+            "date": "2002-02",
+            "source_id": "s-3c8c8eddbd",
+            "url": "https://ifs.org.uk/sites/default/files/output_url_files/wp0204.pdf",
+            "source_title": "Competition and Innovation: An Inverted U Relationship",
+            "locator": "Abstract; empirical results and conclusion"
+          },
+          {
+            "who": "Joe Lonsdale",
+            "role": "Investor and Palantir co-founder",
+            "says": "Lonsdale says a developer could sell a model to businesses and use a stronger one to compete against them. He proposes connecting a developer’s use of such a model in other markets to access for other firms.",
+            "date": "2026-12-11",
+            "source_id": "lonsdale-thompson-2026-12-11",
+            "url": "https://www.youtube.com/watch?v=M6U5lMw2N8Y",
+            "source_title": "Palantir Co-Founder Joe Lonsdale on How AI Will Change War and Society",
+            "locator": "27:53–29:09"
+          }
+        ]
+      },
+      "coordinate-with-controls": {
+        "case_against": [
+          {
+            "who": "Alvin Wang Graylin",
+            "role": "Senior fellow, Asia Society Policy Institute’s Center for China Analysis",
+            "says": "Graylin questions why China would accept Amodei’s terms while facing further restrictions. He distinguishes rejecting those terms from rejecting all agreements to pace AI. The published interview concerns the proposed bargain and does not assess whether incident hotlines can be useful.",
+            "date": "2026-09-23",
+            "source_id": "s-71630030ae",
+            "url": "https://restofworld.org/2026/china-rejects-dario-amodei-anthropic-ai-slowdown-trump-xi/",
+            "source_title": "Dario Amodei wants to slow AI. China isn’t taking orders",
+            "locator": "Direct interview with Graylin, before Cold War playbook?"
+          },
+          {
+            "who": "Bill Gates",
+            "role": "Microsoft co-founder, speaking to The Economist",
+            "says": "Gates argues that trying to widen the technology gap with China could make cooperation harder. He sees shared concerns about AI as a reason for governments to talk while their AI capabilities still differ.",
+            "date": "2026-12-10",
+            "source_id": "gates-economist-interview-2026-12-10",
+            "url": "https://www.youtube.com/watch?v=AMhMZsPBm-g",
+            "source_title": "The full Bill Gates interview: the AI risks no government is ready for",
+            "locator": "41:40–43:22"
+          }
+        ]
       }
     },
     "edges": [
@@ -17140,6 +18018,26 @@
         "reads_as": "Anthropic reports that the officer reviewed Model 7 at each stage of staff use. The officer held back further expansion while letting existing deployments continue.",
         "basis": "reconstructed",
         "stated_in": []
+      },
+      {
+        "from": "single-company-defection",
+        "to": "oa-compete-coordinate",
+        "relation": "complements",
+        "label": "rules that bind rivals",
+        "why": "OpenAI calls for standards across competing labs. Amodei explains why a developer’s voluntary promise leaves rivals free to move faster.",
+        "reads_as": "OpenAI calls for standards across competing labs. Amodei explains why a developer’s voluntary promise leaves rivals free to move faster.",
+        "basis": "reconstructed",
+        "stated_in": []
+      },
+      {
+        "from": "ai-benefits",
+        "to": "oa-understanding-control",
+        "relation": "complements",
+        "label": "checking an AI result",
+        "why": "AI can produce a scientific lead or help write a proof. People still have work to do before they know what the finding means or when to rely on it.",
+        "reads_as": "AI can produce a scientific lead or help write a proof. People still have work to do before they know what the finding means or when to rely on it.",
+        "basis": "reconstructed",
+        "stated_in": []
       }
     ]
   },
@@ -17250,6 +18148,12 @@
           "event_id": "anthropic-rd-risk-update-2026-12-10",
           "text": "In §§3.2.4 and 6.1.2, Anthropic reports METR’s access to investigate alignment and control risks and says the off-cycle R&D update did not trigger its formal external review requirement.",
           "source_index": 0
+        },
+        {
+          "edition": "amodei",
+          "event_id": "kaplan-klimovic-frontier-ai-2026-12-10",
+          "source_index": 1,
+          "text": "Kaplan said Anthropic was working with outside groups and governments on safety audits covering internal training and development as well as public deployment."
         }
       ],
       "crux": "Amodei proposes a legal duty to give outside evaluators access to people and systems inside frontier companies. OpenAI’s November essay calls for demonstrated safeguards. Its separate announcement describes four assessment agreements, each with its own scope.",
