@@ -12,8 +12,8 @@
 // (reader/page/ModeSwitch.tsx): Auto follows the sentence on the reading line; selecting holds it.
 
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import type { Cite, ComparisonPair, Question, ClaimNode, Edition, EditionId, Mention, Note, SourceCard, SourceRow, Statement } from "../api";
-import { useCitationSource, useComparisons, useCorpus, useGraph, useSources, useStatement } from "../corpus";
+import type { Cite, ComparisonPair, Question, ClaimNode, Edition, EditionId, Mention, Note, ReadingContext, SourceCard, Statement } from "../api";
+import { useCitationSource, useComparisons, useCorpus, useGraph, usePassage } from "../corpus";
 import { Glossed, useGloss } from "../glossary/gloss";
 import { LocalGraph } from "../graph/LocalGraph";
 import { href, navigate, type PaneView, type QuestionKey } from "../router";
@@ -274,7 +274,7 @@ function Lead({ text, cites, where, onCite }: { text: string; cites: readonly Ci
  * the sentences to read with this one. That last row also holds, when opened, one paragraph on
  * what the other essay says on the point. Nothing follows the list, so the graph starts under it.
  */
-function Context({ edition, statement, focus, ask, onAsk, onSentence, onOther, onCite }: { edition: Edition; statement: Statement; focus: string | null; ask: QuestionKey | null; onAsk(index?: QuestionKey): void; onSentence(id: string): void; onOther(): void; onCite(index: number): void }) {
+function Context({ edition, statement, focus, ask, onAsk, onSentence, onOther, onCite }: { edition: Edition; statement: ReadingContext | Statement; focus: string | null; ask: QuestionKey | null; onAsk(index?: QuestionKey): void; onSentence(id: string): void; onOther(): void; onCite(index: number): void }) {
   const corpus = useCorpus();
   const reading = statement.reading;
   const footnotes = statement.references.filter((each) => each.kind === "footnote" && each.footnote);
@@ -333,7 +333,7 @@ function Context({ edition, statement, focus, ask, onAsk, onSentence, onOther, o
       {reading?.commentary ? (
         <Lead text={reading.commentary} cites={reading.cites ?? []} where={`${statement.id}/c`} onCite={onCite} />
       ) : (
-        <p className="context__lead">{reading?.explains ?? <Linked text={statement.annotation.reader_context} mentions={statement.annotation.mentions.reader_context} />}</p>
+        <p className="context__lead">{reading?.explains ?? <Linked text={statement.annotation!.reader_context} mentions={statement.annotation!.mentions.reader_context} />}</p>
       )}
       {reading?.caveat && (
         <p className="context__caveat">
@@ -440,16 +440,15 @@ function Context({ edition, statement, focus, ask, onAsk, onSentence, onOther, o
 }
 
 interface LineProps {
-  source: Pick<SourceCard, "id" | "title" | "url">;
+  source: SourceCard;
   detail?: string;
-  row?: SourceRow;
   tag?: string;
   flash?: boolean;
   /** The source is another passage of the essay being read. */
   self?: boolean;
 }
 
-function SourceLine({ source, detail, row, tag, flash, self }: LineProps) {
+function SourceLine({ source, detail, tag, flash, self }: LineProps) {
   if (self)
     return (
       <li className="src">
@@ -468,11 +467,11 @@ function SourceLine({ source, detail, row, tag, flash, self }: LineProps) {
         {tag && <span className="src__tag">{tag}</span>}
       </span>
       {detail && <span className="src__where">{detail}</span>}
-      {row?.status && COPY[row.status] && row.evidence_url && (
+      {source.status && COPY[source.status] && source.evidence_url && (
         <span className="src__where">
-          {COPY[row.status]}:{" "}
-          <a className="out" href={row.evidence_url} target="_blank" rel="noopener">
-            {host(row.evidence_url)}
+          {COPY[source.status]}:{" "}
+          <a className="out" href={source.evidence_url} target="_blank" rel="noopener">
+            {host(source.evidence_url)}
             <OutGlyph />
           </a>
         </span>
@@ -520,8 +519,6 @@ function Sources({ edition, statement, focus, cite, note, onNote, point, pair, f
     if (more === id && aside.some((each) => each.id === open)) onNote();
     setMore(more === id ? null : id);
   };
-  const all = useSources();
-  const rows = useMemo(() => new Map((all ?? []).map((row) => [row.id, row])), [all]);
   const name = corpus.short(edition.info.id);
   const links = statement.references.filter((ref) => ref.kind === "source" && ref.source);
   // The sources behind the paragraph's cited phrases, numbered as the paragraph numbers them.
@@ -555,7 +552,7 @@ function Sources({ edition, statement, focus, cite, note, onNote, point, pair, f
           <p className="view__label">Linked by {name} in this sentence</p>
           <ul className="srcs">
             {links.map((ref) => (
-              <SourceLine key={ref.id} source={ref.source!} detail={ref.source!.note} row={rows.get(ref.source!.id)} tag={`on the words “${ref.label}”`} flash={focus === ref.id} />
+              <SourceLine key={ref.id} source={ref.source!} detail={ref.source!.note} tag={`on the words “${ref.label}”`} flash={focus === ref.id} />
             ))}
           </ul>
         </section>
@@ -835,16 +832,21 @@ function GraphDock({ edition, statement, claim, onSentence, onClaim, onPlaces }:
 export function Pane(props: Props) {
   const { edition, sentence, state, view, claim, focus } = props;
   const corpus = useCorpus();
-  const statement = useStatement(sentence);
+  const [graphs, setGraphs] = useState(readGraph);
+  const { previewGraph } = useTour();
+  const marks = sentence ? edition.marks.get(sentence) : undefined;
+  const detail = view === "sources" || view === "compare" || !!claim || previewGraph || graphs[view] === true
+    || (view === "timeline" && !marks?.events && graphs.notes === true);
+  const { value: statement, failed, retry } = usePassage(edition, sentence, detail);
   const ready = statement && statement.id === sentence ? statement : undefined;
   // Keep the pane steady during automatic scrolling within an essay. An explicit
   // selection must wait for its own text, since question and citation numbers
   // start again in every sentence.
-  const last = useRef<Statement | undefined>(undefined);
+  const last = useRef<Statement | ReadingContext | undefined>(undefined);
   if (ready) last.current = ready;
   const preview = state !== "selected" && sentence && last.current && edition.marks.has(last.current.id);
-  const held = ready ?? (preview ? last.current : undefined);
-  const marks = sentence ? edition.marks.get(sentence) : undefined;
+  const held = ready ?? (preview && !failed ? last.current : undefined);
+  const full = held && "original_text" in held ? held : undefined;
   const there = corpus.short(corpus.other(edition.info.id));
   // The marks that came with the essay say what each tab holds, before the sentence's detail arrives.
   const sourceCount = marks ? marks.links + marks.notes + marks.questions : 0;
@@ -866,14 +868,15 @@ export function Pane(props: Props) {
 
   let body: ReactNode;
   if (!sentence || !marks) body = <p className="view view--empty">Scroll the essay or select a sentence. Its notes appear here.</p>;
-  else if (!held) body = <p className="view view--empty" role="status">{EVIDENCE.loading}</p>;
-  else if (shown === "timeline") body = <SentenceTimeline selected={props.event} edition={edition} statement={held} />;
-  else if (shown === "sources") body = <Sources fromCheck={props.ask === "check"} edition={edition} statement={held} focus={focus} cite={props.cite ? props.cite - 1 : null} note={props.note} point={props.comparison} pair={props.pair} onNote={(note) => props.onView("sources", { note })} />;
-  else if (shown === "compare") body = <Compare point={props.comparison} selected={props.pair} edition={edition} sentence={held.id} statement={held} onSentence={props.onSentence} />;
-  else body = <Context edition={edition} statement={held} focus={focus} ask={props.ask} onAsk={(ask) => props.onView("notes", { ask })} onSentence={(id) => props.onSentence(id)} onOther={() => props.onView("compare")} onCite={(index) => props.onView("sources", { cite: index + 1 })} />;
+  else if (failed) body = <p className="view view--empty" role="alert">
+    {EVIDENCE.failed} <button className="textlink" type="button" onClick={retry}>{EVIDENCE.retry}</button>
+  </p>;
+  else if (shown === "timeline" && held) body = <SentenceTimeline selected={props.event} edition={edition} statement={held} />;
+  else if (shown === "sources" && full) body = <Sources fromCheck={props.ask === "check"} edition={edition} statement={full} focus={focus} cite={props.cite ? props.cite - 1 : null} note={props.note} point={props.comparison} pair={props.pair} onNote={(note) => props.onView("sources", { note })} />;
+  else if (shown === "compare" && full) body = <Compare point={props.comparison} selected={props.pair} edition={edition} sentence={full.id} statement={full} onSentence={props.onSentence} />;
+  else if (shown === "notes" && held) body = <Context edition={edition} statement={held} focus={focus} ask={props.ask} onAsk={(ask) => props.onView("notes", { ask })} onSentence={(id) => props.onSentence(id)} onOther={() => props.onView("compare")} onCite={(index) => props.onView("sources", { cite: index + 1 })} />;
+  else body = <p className="view view--empty" role="status">{EVIDENCE.loading}</p>;
 
-  const [graphs, setGraphs] = useState(readGraph);
-  const { previewGraph } = useTour();
   const paneBody = useRef<HTMLDivElement>(null);
   const graphOpen = !!claim || previewGraph || graphs[shown] === true;
   const toggleGraph = () => {
@@ -908,7 +911,7 @@ export function Pane(props: Props) {
         ))}
       </div>
       {/* A new passage starts at the top. A linked answer, source or event then positions itself. */}
-      <div ref={paneBody} key={held?.id + ":" + shown} className="pane__body" role="tabpanel" aria-busy={!!sentence && !ready} inert={!!held && !ready}>
+      <div ref={paneBody} key={held?.id + ":" + shown} className="pane__body" role="tabpanel" aria-busy={!!sentence && !failed && (!ready || (detail && !full))} inert={!!held && !ready}>
         {body}
       </div>
       <div className="pane__band">
@@ -936,7 +939,7 @@ export function Pane(props: Props) {
           </label>
         )}
       </div>
-      {graphOpen && held && sentence && marks && <GraphDock edition={edition} statement={held} claim={claim} onSentence={(id) => props.onSentence(id)} onClaim={props.onClaim} onPlaces={props.onPlaces} />}
+      {graphOpen && full && sentence && marks && <GraphDock edition={edition} statement={full} claim={claim} onSentence={(id) => props.onSentence(id)} onClaim={props.onClaim} onPlaces={props.onPlaces} />}
     </aside>
   );
 }

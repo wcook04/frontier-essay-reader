@@ -60,7 +60,7 @@ python3 tools/check_layout.py
 npm --prefix web test
 ```
 
-`build/reader/manifest.json` points to immutable section, sentence, and source objects. For a local HTTP consumer, run `.venv/bin/frontier-reader serve build/reader` and fetch `http://127.0.0.1:8765/manifest.json`. The reading order arrives with each section. A selected sentence and its graph come in one further request.
+`build/reader/manifest.json` points to immutable section, sentence, and source objects. For a local HTTP consumer, run `.venv/bin/frontier-reader serve build/reader` and fetch `http://127.0.0.1:8765/manifest.json`. Each section lists the sentences in order. Its `contexts` links open the explanation, questions and citations for a sentence. Follow the matching `statements` link for the full research notes and local graph.
 
 ## Weigh the evidence
 

@@ -19,6 +19,7 @@ import {
   type PrimerDoc,
   type TimelineDoc,
   type Statement,
+  type ReadingContext,
   type Synthesis,
   type Topic,
 } from "./api";
@@ -112,35 +113,50 @@ export function CorpusProvider({ children }: { children: ReactNode }) {
 
 const settled = new Map<string, unknown>();
 
-/** An immutable object: `undefined` until it arrives, then the same value on every render. */
-export function useObject<T>(descriptor: Descriptor | null | undefined): T | undefined {
+/** A failed request can be retried without losing the selected sentence or scroll position. */
+function useResource<T>(descriptor: Descriptor | null | undefined) {
   const path = descriptor?.path;
+  const value = path ? settled.get(path) as T | undefined : undefined;
+  const [failure, setFailure] = useState<string>();
+  const [attempt, setAttempt] = useState(0);
   const [, bump] = useState(0);
   useEffect(() => {
-    if (!descriptor || settled.has(descriptor.path)) return;
+    if (!descriptor || value !== undefined) return;
+    setFailure(undefined);
     let live = true;
-    object<T>(descriptor).then((value) => {
-      settled.set(descriptor.path, value);
+    // A prefetch may finish between render and this effect. Subscribe to
+    // its shared promise even in that case, so the pane always updates.
+    object<T>(descriptor).then((result) => {
+      settled.set(descriptor.path, result);
       if (live) bump((n) => n + 1);
+    }, () => {
+      if (live) setFailure(descriptor.path);
     });
-    return () => {
-      live = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [path]);
-  return path ? (settled.get(path) as T | undefined) : undefined;
+    return () => { live = false; };
+  }, [descriptor, attempt, value]);
+  return { value, failed: !!path && failure === path && value === undefined, retry: () => setAttempt((n) => n + 1) };
+}
+
+export function useObject<T>(descriptor: Descriptor | null | undefined): T | undefined {
+  return useResource<T>(descriptor).value;
 }
 
 export function prefetch(descriptor: Descriptor | undefined): void {
   if (!descriptor || settled.has(descriptor.path)) return;
-  object(descriptor).then((value) => settled.set(descriptor.path, value));
+  // The next explicit selection will retry a failed speculative request.
+  object(descriptor).then((value) => settled.set(descriptor.path, value), () => {});
 }
 
-export const useStatement = (sentenceId: string | null) => {
-  const corpus = useCorpus();
-  const edition = sentenceId ? corpus.editionOf(sentenceId) : null;
-  return useObject<Statement>(edition && sentenceId ? corpus.editions[edition].statements.get(sentenceId) : null);
-};
+export function usePassage(edition: Edition, sid: string | null, detail: boolean) {
+  const full = sid ? edition.statements.get(sid) : undefined;
+  const context = sid ? edition.contexts.get(sid) : undefined;
+  const useFull = detail || !context || (full && settled.has(full.path));
+  const request = useResource<ReadingContext | Statement>(useFull ? full : context);
+  // Opening the graph shouldn't blank an explanation that's already visible.
+  const cached = detail && context ? settled.get(context.path) as ReadingContext | undefined : undefined;
+  return { ...request, value: request.value ?? cached };
+}
+
 export const useGraph = (enabled = true) => {
   const corpus = useCorpus();
   return useObject<Graph>(enabled ? corpus.manifest.graph : null);
@@ -150,7 +166,18 @@ interface SourceCatalog { sources: SourceRow[]; cited_in_notes: CitedRow[] }
 const byUse = new WeakMap<SourceCatalog, Map<string, { source: string; claims: SourceRow["notes"][number]["claims"] }>>();
 /** Index once, on demand. A timed video and the same video at another time share a record. */
 export function useCitationSource(use: string) {
-  const catalog = useObject<SourceCatalog>(useCorpus().manifest.sources);
+  const corpus = useCorpus();
+  // Occurrences end in #note, ?answer or ~phrase. The backend resolves
+  // document aliases and overlapping extracts once per sentence.
+  const sid = use.split(/[?#~]/, 1)[0];
+  const edition = corpus.editionOf(sid);
+  const descriptor = edition && !settled.has(corpus.manifest.sources.path)
+    ? corpus.editions[edition].contexts.get(sid) : undefined;
+  const context = useResource<ReadingContext>(descriptor);
+  // Earlier exports had only the full catalogue. It also provides a
+  // fallback if this individual file could not be retrieved.
+  const catalog = useObject<SourceCatalog>(!descriptor || context.failed ? corpus.manifest.sources : null);
+  if (context.value) return context.value.citation_links[use];
   if (!catalog) return undefined;
   let index = byUse.get(catalog);
   if (!index) {

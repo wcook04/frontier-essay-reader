@@ -222,7 +222,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     const at = edition.position.get(subject) ?? 0;
     const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 120));
     const handle = idle(() => {
-      for (const id of [edition.order[at + 1], edition.order[at - 1], edition.order[at + 2]]) if (id) prefetch(edition.statements.get(id));
+      for (const id of [edition.order[at + 1], edition.order[at - 1], edition.order[at + 2]]) if (id) prefetch(edition.contexts.get(id) ?? edition.statements.get(id));
     });
     return () => (window.cancelIdleCallback ?? window.clearTimeout)(handle as number);
   }, [subject, edition]);

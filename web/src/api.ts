@@ -50,6 +50,8 @@ export interface Manifest {
   schema: string;
   catalog: Catalog;
   sections: Record<EditionId, Record<string, Descriptor>>;
+  context_index?: Descriptor;
+  bibliography?: Descriptor;
   statement_index: Descriptor;
   source_index: Descriptor;
   originals: Record<EditionId, Descriptor>;
@@ -122,6 +124,7 @@ export interface SectionShard {
   blocks: Block[];
   footnotes: Record<string, Block>;
   sentences: Record<string, Marks>;
+  contexts?: Record<string, Descriptor>;
   statements: Record<string, Descriptor>;
 }
 
@@ -440,6 +443,19 @@ export interface Statement {
   next: string | null;
 }
 
+/** Fields the explanation, its evidence question and the map chooser actually use. */
+export interface ReadingContext {
+  id: string;
+  annotation?: Statement["annotation"];
+  reading: Omit<Reading, "searched" | "open"> | null;
+  references: StatementRef[];
+  notes: Pick<Note, "id" | "heading" | "publisher" | "date">[];
+  events: Statement["events"];
+  comparisons: Pick<Comparison, "id" | "stance">[];
+  argument: { roots: string[]; nodes: Pick<ClaimNode, "id" | "title">[] };
+  citation_links: Record<string, { source: string; claims?: NoteRef["claims"] }>;
+}
+
 export interface Graph {
   nodes: Record<string, Omit<ClaimNode, "id">>;
   edges: ClaimEdge[];
@@ -640,6 +656,7 @@ export interface Edition {
   /** Reading order: the body, then the footnotes. */
   order: string[];
   position: Map<string, number>;
+  contexts: Map<string, Descriptor>;
   statements: Map<string, Descriptor>;
   text(sentenceId: string): string;
   sectionOf(sentenceId: string): SectionShard | null;
@@ -650,6 +667,7 @@ export async function loadEdition(manifest: Manifest, id: EditionId): Promise<Ed
   const sections = await Promise.all(info.sections.map((section) => object<SectionShard>(manifest.sections[id][section.id])));
   const blocks = new Map<string, Block>();
   const marks = new Map<string, Marks>();
+  const contexts = new Map<string, Descriptor>();
   const statements = new Map<string, Descriptor>();
   const notes = new Map<string, Block>();
   const order: string[] = [];
@@ -667,6 +685,7 @@ export async function loadEdition(manifest: Manifest, id: EditionId): Promise<Ed
       notes.set(note.id, note);
     }
     for (const [sid, row] of Object.entries(section.sentences)) marks.set(sid, row);
+    for (const [sid, descriptor] of Object.entries(section.contexts ?? {})) contexts.set(sid, descriptor);
     for (const [sid, descriptor] of Object.entries(section.statements)) statements.set(sid, descriptor);
   }
   const footnotes = [...notes.values()].sort((a, b) => (a.number ?? 0) - (b.number ?? 0));
@@ -688,6 +707,7 @@ export async function loadEdition(manifest: Manifest, id: EditionId): Promise<Ed
     marks,
     order,
     position: new Map(order.map((sid, index) => [sid, index])),
+    contexts,
     statements,
     text(sentenceId) {
       const row = marks.get(sentenceId);

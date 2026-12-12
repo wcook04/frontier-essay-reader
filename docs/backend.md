@@ -60,11 +60,19 @@ Run `frontier-reader build DIRECTORY`. The first file is `manifest.json` and the
 | Read | Where to look |
 | --- | --- |
 | Open an essay section | `sections[edition_id][section_id]` in the manifest |
-| Select a sentence in that section | `statements[sentence_id]` in that section, including its attached footnotes |
+| Read an explanation or a linked answer | `contexts[sentence_id]` in the section, or `context_index` for a direct lookup |
+| List the documents at the end of each essay | `bibliography` in the manifest |
+| Retrieve the full sentence record | `statements[sentence_id]` in that section, including its attached footnotes |
 | Open a sentence from a cross-link | Resolve the `statement_index` once and look up the target ID |
 | Open a source and its uses | Resolve the `source_index` and look up the shared source ID |
 | Explore at essay or corpus scale | `graph`, `comparison`, `synthesis`, `glossary`, `sources`, or `search` from the manifest |
 | Read the complete captured original | `originals[edition_id]` |
+
+The build derives each Context record from its full statement. The record carries the explanation, questions, cited phrases, footnotes, related sentences, event IDs, comparison stances and the titles of the claims in the map chooser. For an evidence question it includes the heading, publisher and date of every note that question cites. The full text of the notes and the edges of the local graph stay in the statement.
+
+The build resolves each entry in `citation_links` from the document that lists that occurrence in the source catalogue. For example, `oa-benefits.s02?6` and `oa-benefits.s02?6.2` both lead back to answer 6. Each `source` holds the public bookmark for its own study, which can differ from the ID in the research notes. Use the original occurrence ID as `from` in the Sources link. For notes used on the reasoning map, `claims` also gives their claim IDs and titles.
+
+Verification reconstructs the bibliography and every Context record from the full data, checks both indexes against the sections and checks the content hashes. Earlier v1 bundles without either new document still open through the full statements and catalogue.
 
 The statement payload includes compact citation cards. A source shard additionally returns the other citation occurrences and finding IDs. Whole-essay graph, synthesis and search are separate requests. The local server binds to IPv4 loopback and serves the manifest and its verified objects. It returns ETags and conditional responses. Restart it after building a new manifest to serve that revision.
 
@@ -89,7 +97,7 @@ Review staged notes and public source locators before editing the corpus. The ad
 
 ## Build measurements
 
-The initial comparison uses two reads per edition for the catalog and first section. In the build of 30 November 2026 with the sourced notes and dated events, these total 10,338 gzip bytes for Amodei and 4,553 for OpenAI at Python’s default gzip settings. The 188 sentence-detail objects have a median of 3,112 gzip bytes and a maximum of 9,587. The `timeline` document is 66,779 gzip bytes and the `sources` document 56,723; each is read once, when a reader first opens a Timeline or Sources view. These are file-size measurements. The suite checks a 25 KiB startup budget and a 12 KiB sentence-detail budget, and separately exercises the HTTP contract.
+The tests measure each JSON file separately with gzip. The manifest plus each essay’s first section must fit in 25 KiB. A Context record must fit in 7 KiB, a full statement in 12 KiB and the bibliography in 24 KiB. Together the Context records must weigh less than half the full statements. These are file budgets. The website also loads the other sections and the glossary. `tools/reader_journey.py` checks which files the browser requests when opening a question, showing a graph and following a citation.
 
 ## Round 8 returns
 

@@ -1,6 +1,7 @@
 """Replay the static consumer path and verify corruption and HTTP behavior."""
 
 import gzip
+import hashlib
 import json
 import tempfile
 import threading
@@ -54,6 +55,10 @@ class BundleTests(unittest.TestCase):
             self.assertLess(bootstrap + size(first), 25 * 1024)
         ids = json.loads((root / m["statement_index"]["path"]).read_bytes())
         self.assertLess(max(size(ref) for ref in ids.values()), 12 * 1024)
+        contexts = json.loads((root / m["context_index"]["path"]).read_bytes())
+        self.assertLess(max(size(ref) for ref in contexts.values()), 7 * 1024)
+        self.assertLess(sum(size(ref) for ref in contexts.values()), sum(size(ref) for ref in ids.values()) / 2)
+        self.assertLess(size(m["bibliography"]), 24 * 1024)
         # Every compact row resolves to its full evidence by the same comparison ID.
         rows = json.loads((root / m["comparison"]["path"]).read_bytes())["rows"]
         graph = json.loads((root / m["graph"]["path"]).read_bytes())
@@ -76,6 +81,68 @@ class BundleTests(unittest.TestCase):
         detail = root / ids["oa-measurement.s01"]["path"]
         detail.write_bytes(detail.read_bytes().replace(b"perplexity", b"perplexitx", 1))
         with self.assertRaisesRegex(BundleError, "SHA-256 mismatch"):
+            verify_bundle(root)
+
+    def test_context_and_bibliography_match_every_citation(self):
+        root, manifest = self.bundle()
+
+        def read(desc):
+            return json.loads((root / desc["path"]).read_bytes())
+
+        sources = read(manifest["sources"])
+        bibliography = read(manifest["bibliography"])["sources"]
+        self.assertEqual([row["id"] for row in bibliography], [row["id"] for row in sources["sources"]])
+        for row, source in zip(bibliography, sources["sources"]):
+            self.assertNotIn("notes", row)
+            self.assertEqual(row["citations"], [{"sentence_id": c["sentence_id"]} for c in source["citations"]])
+            for field in ("url", "title", "kind", "party", "linked_by", "essay_of", "sentence_ids"):
+                self.assertEqual(row.get(field), source.get(field))
+
+        targets = {ref["id"]: (row["id"], ref) for group in sources.values() for row in group for ref in row["notes"]}
+        details = read(manifest["statement_index"])
+        contexts = read(manifest["context_index"])
+        self.assertEqual(contexts.keys(), details.keys())
+        seen = set()
+        for sid, descriptor in contexts.items():
+            context, full = read(descriptor), read(details[sid])
+            self.assertEqual(context["id"], sid)
+            self.assertEqual(context["events"], full["events"])
+            self.assertEqual(context["argument"]["roots"], full["argument"]["roots"])
+            self.assertNotIn("edges", context["argument"])
+            self.assertEqual(context["references"], [ref for ref in full["references"] if ref["kind"] == "footnote"])
+            reading = full["reading"]
+            for key in ("commentary", "questions", "cites", "check", "background", "caveat", "connects", "other_essay"):
+                self.assertEqual(context["reading"].get(key), reading.get(key), (sid, key))
+            self.assertEqual({note["id"] for note in context["notes"]}, set(reading.get("check", {}).get("note_ids", [])))
+            # A question may cite several works. Phrases and notes can also
+            # share a URL while referring to different parts of that document.
+            uses = {note["id"]: note["url"] for note in full["notes"]}
+            for i, answer in enumerate(reading["questions"], 1):
+                if answer["source"]:
+                    for j, ref in enumerate([answer, *answer.get("also", [])], 1):
+                        uses[f"{sid}?{i}" + (f".{j}" if j > 1 else "")] = ref["source"]["url"]
+            for i, cite in enumerate(reading["cites"], 1):
+                uses[f"{sid}~{i}"] = cite["source"]["url"]
+            self.assertEqual(context["citation_links"].keys(), uses.keys(), sid)
+            for key, url in uses.items():
+                source, ref = targets[key]
+                self.assertEqual((ref["sentence_id"], ref["url"]), (sid, url), key)
+                link = context["citation_links"][key]
+                self.assertEqual((link["source"], link.get("claims")), (source, ref.get("claims")), key)
+            seen.update(uses)
+        self.assertEqual(seen, targets.keys())
+
+    def test_context_verification_rejects_a_valid_object_from_another_sentence(self):
+        root, manifest = self.bundle()
+        contexts = json.loads((root / manifest["context_index"]["path"]).read_bytes())
+        contexts["oa-benefits.s02"] = contexts["oa-benefits.s01"]
+        data = json.dumps(contexts).encode()
+        digest = hashlib.sha256(data).hexdigest()
+        path = f"objects/{digest}.json"
+        (root / path).write_bytes(data)
+        manifest["context_index"] = {"path": path, "sha256": digest, "bytes": len(data)}
+        (root / "manifest.json").write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(BundleError, "Context differs.*oa-benefits.s02"):
             verify_bundle(root)
 
     def test_internal_reviews_are_absent_from_export(self):

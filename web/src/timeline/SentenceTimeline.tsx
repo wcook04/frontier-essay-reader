@@ -12,7 +12,7 @@ import "./timeline.css";
 
 type Item = { essay: true; day: string } | { essay?: false; event: DatedEvent };
 
-export function SentenceTimeline({ edition, statement, selected }: { selected?: string; edition: Edition; statement: Statement }) {
+export function SentenceTimeline({ edition, statement, selected }: { selected?: string; edition: Edition; statement: Pick<Statement, "id" | "events"> }) {
   const doc = useTimeline();
   // With three events or fewer there is room to show each in full, so they start open.
   const [open, setOpen] = useState<Set<string>>(new Set());

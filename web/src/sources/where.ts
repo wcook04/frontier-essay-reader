@@ -45,9 +45,9 @@ export function provenanceWords(row: SourceRow, short: (e: EditionId) => string)
   return "Added for this site";
 }
 
-export const isAdded = (row: SourceRow) => !row.essay_of && row.linked_by.length === 0;
+export const isAdded = (row: Pick<SourceRow, "essay_of" | "linked_by">) => !row.essay_of && row.linked_by.length === 0;
 
-export function inGroups<T extends SourceRow>(rows: T[]): { id: string; name: string; rows: T[] }[] {
+export function inGroups<T extends Pick<SourceRow, "kind" | "party">>(rows: T[]): { id: string; name: string; rows: T[] }[] {
   return SOURCE_GROUPS.map((group) => ({ ...group, rows: rows.filter((row) => sourceGroup(row.kind, row.party).id === group.id) })).filter(
     (group) => group.rows.length > 0,
   );

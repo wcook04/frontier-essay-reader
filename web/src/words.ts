@@ -138,6 +138,8 @@ export const RELATION: Record<Relation, { name: string; incoming: string; outgoi
 };
 export const EVIDENCE = {
   loading: "Loading notes…",
+  failed: "The notes for this sentence didn’t load.",
+  retry: "Try again",
   open: "Where this source is used",
   onMap: (title: string) => `On the map · ${title}`,
   answers: "Sources for the answers",

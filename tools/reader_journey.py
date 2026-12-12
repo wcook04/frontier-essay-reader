@@ -121,13 +121,21 @@ def check_reading_space(browser):
     try:
         requests = []
         page.on("request", lambda request: requests.append(request.url))
-        graph = page.request.get(URL + "/data/manifest.json").json()["graph"]["path"]
+        data = URL.rstrip("/") + "/data/"
+        manifest = page.request.get(data + "manifest.json").json()
+        statements = page.request.get(data + manifest["statement_index"]["path"]).json()
+        contexts = page.request.get(data + manifest["context_index"]["path"]).json()
+        full = {data + item["path"] for item in statements.values()}
+        heavy = {data + manifest[key]["path"] for key in ("graph", "sources", "comparison", "timeline", "search")}
         page.goto(link)
         answer = page.locator(".ask[data-open]", has_text="What would show")
         answer.wait_for()
         page.evaluate("document.fonts.ready")
         assert not page.locator(".lg").count()
-        assert not any(path.endswith(graph) for path in requests)
+        page.locator(".esrc__line").first.wait_for()
+        sid = "fourteen-day-experiment.s01"
+        assert data + contexts[sid]["path"] in requests
+        assert not (full | heavy).intersection(requests), "Context must not load a graph, full statements or the catalogue"
         assert page.locator(".pane__body").evaluate("""body => {
             const bounds = body.getBoundingClientRect();
             const lead = body.querySelector(".context__lead").getBoundingClientRect();
@@ -144,6 +152,8 @@ def check_reading_space(browser):
         answer.wait_for()
         page.get_by_role("button", name="Show graph").click()
         page.locator(".lg").wait_for()
+        assert full.intersection(requests) == {data + statements[sid]["path"]}
+        assert not heavy.intersection(requests)
         page.reload()
         page.locator(".lg").wait_for()
         page.get_by_role("tab", name="Timeline").click()
@@ -184,13 +194,15 @@ def check_loading_answer(browser):
     """A position in one sentence must never select an answer in the previous one."""
     page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
     try:
+        requests = []
+        page.on("request", lambda req: requests.append(req.url))
         page.goto(URL + "/#/read/openai/oa-purpose.s01?v=sources&n=oa-purpose.s01%23physics")
         page.locator(".snote[data-open]", has_text="Kestin").wait_for()
         # Inspect the pane after the selection changes, before releasing the
         # new sentence. Other requests, including prefetches, proceed normally.
         data = URL.rstrip("/") + "/data/"
         manifest = page.request.get(data + "manifest.json").json()
-        index = page.request.get(data + manifest["statement_index"]["path"]).json()
+        index = page.request.get(data + manifest["context_index"]["path"]).json()
         observations = []
 
         def before_reply(route):
@@ -205,7 +217,38 @@ def check_loading_answer(browser):
         answer.wait_for()
         assert observations == [(0, 1)], "The loading pane must not show an answer from the previous sentence"
         assert answer.locator(".snote__source").count() == 2
+        for end in ("%3F6", "%3F6.2"):
+            answer.locator(f'a[href$="oa-benefits.s02{end}"]').wait_for()
+        assert data + manifest["sources"]["path"] not in requests
         print("slow answer  correct sentence and both sources")
+    finally:
+        page.close()
+
+
+def check_passage_retry(browser):
+    """Recover from a missing response in place, even after an idle prefetch fails."""
+    page = browser.new_page(viewport={"width": 1269, "height": 715}, reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    try:
+        data = URL.rstrip("/") + "/data/"
+        manifest = page.request.get(data + "manifest.json").json()
+        contexts = page.request.get(data + manifest["context_index"]["path"]).json()
+        sid = "fourteen-day-experiment.s01"
+        link = URL + "/#/read/amodei/" + sid + "?q=2"
+        page.route(data + contexts[sid]["path"], lambda route: route.abort(), times=1)
+        neighbour = data + contexts["fourteen-day-experiment.s02"]["path"]
+        page.route(neighbour, lambda route: route.abort(), times=1)
+        with page.expect_event("requestfailed", predicate=lambda r: r.url == neighbour):
+            page.goto(link)
+        page.get_by_role("button", name="Try again").click()
+        page.locator(".ask[data-open]", has_text="What would show").wait_for()
+        assert page.url == link
+        page.keyboard.press("ArrowRight")
+        page.locator('.s[data-pin][data-s="fourteen-day-experiment.s02"]').wait_for()
+        page.locator('.pane__body[aria-busy="false"] .context__lead').wait_for()
+        assert not errors, errors
+        print("retry  selected answer and next sentence")
     finally:
         page.close()
 
@@ -571,6 +614,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch()
     check_reading_space(browser)
     check_loading_answer(browser)
+    check_passage_retry(browser)
     check_linked_views(browser)
     check_graph_ports(browser)
     if "--graph-only" in sys.argv:

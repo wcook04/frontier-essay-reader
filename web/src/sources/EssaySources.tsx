@@ -2,16 +2,21 @@
 // author placed in the text, and the sources added in research for this site.
 
 import type { EditionId, SourceRow } from "../api";
-import { useCorpus, useSources } from "../corpus";
+import { useCorpus, useObject } from "../corpus";
 import { OutGlyph } from "../read/glyphs";
 import { href } from "../router";
 import { host } from "../words";
 import { byPlace, firstWords, inGroups, isAdded } from "./where";
 import "./sources.css";
 
+type Entry = Pick<SourceRow, "id" | "title" | "url" | "kind" | "party" | "essay_of" | "linked_by" | "sentence_ids"> & {
+  citations: { sentence_id: string }[];
+};
+
 export function EssaySources({ edition }: { edition: EditionId }) {
   const corpus = useCorpus();
-  const sources = useSources();
+  const { manifest } = corpus;
+  const sources = useObject<{ sources: Entry[] }>(manifest.bibliography ?? manifest.sources)?.sources;
   if (!sources) return null;
   const essay = corpus.editions[edition];
   const position = (sid: string) => essay.position.get(sid) ?? Infinity;
@@ -26,7 +31,7 @@ export function EssaySources({ edition }: { edition: EditionId }) {
     .filter((row) => isAdded(row) && row.sentence_ids.some(mine))
     .sort((a, b) => Math.min(...a.sentence_ids.filter(mine).map(position)) - Math.min(...b.sentence_ids.filter(mine).map(position)));
 
-  const title = (row: SourceRow) => (
+  const title = (row: Entry) => (
     <a className="out esrc__title" href={row.url} target="_blank" rel="noopener">
       {row.title}
       <OutGlyph />
