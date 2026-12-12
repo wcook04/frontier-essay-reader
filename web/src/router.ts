@@ -6,6 +6,7 @@
 //   #/compare   #/map?c=<claim>   #/map?r=<comparison>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
 //   #/map?c=<claim>&v=links&link=<neighbour>  one link within an essay, optionally &n=<note>
 //   &pair=<from>%3E<to>              the two claims behind a blue link in Compare, Map or Read
+//   #/timeline?later=1&e=<event>     a reading by source date, with optional sentence and filters
 //   #/timeline?r=<comparison>&pair=<link>   events cited for these two claims
 //   #/sources?s=<source>&page=<pdf page> or &t=<seconds>  references at that location
 //   #/sources?s=<source>&e=<event>&r=<comparison>&ref=<n>   return to this dated citation
@@ -17,8 +18,8 @@
 //   #/glossary?t=<term>               every defined term; t opens one
 
 import { useSyncExternalStore } from "react";
-import type { EditionId, NoteRef, ReaderKind } from "./api";
-import { READER } from "./words";
+import type { EditionId, EventKind, NoteRef, ReaderKind } from "./api";
+import { EVENT_KIND, READER } from "./words";
 
 /** The pane's views of a sentence. "notes" is the context, the one every sentence has. */
 export type PaneView = "notes" | "timeline" | "sources" | "compare";
@@ -34,7 +35,7 @@ export type Route =
   | { view: "compare"; row?: string; pair?: string; test?: boolean }
   | { view: "map"; claim?: string; row?: string; pair?: string; test?: boolean; context?: boolean; panel?: "links" | "evidence"; link?: string; note?: string }
   | { view: "sources"; source?: string; page?: number; second?: number; from?: string; event?: string; row?: string; ref?: number; pair?: string }
-  | { view: "timeline"; event?: string; sentence?: string; row?: string; ref?: number; pair?: string };
+  | { view: "timeline"; later?: boolean; find?: string; kind?: EventKind; event?: string; sentence?: string; row?: string; ref?: number; pair?: string };
 
 /** A catalogue occurrence names a specific note, answer or quoted phrase. */
 export function evidenceRoute(edition: EditionId, ref: NoteRef): Route {
@@ -97,7 +98,12 @@ export function parse(hash: string): Route {
     const event = params.get("e") || undefined;
     const sentence = params.get("s") || undefined;
     const row = sentence ? undefined : params.get("r") || undefined;
-    return { view: "timeline", event, sentence, row, pair: row ? pair : undefined, ref: event && row ? ordinal(params.get("ref")) : undefined };
+    const kind = params.get("kind");
+    return { view: "timeline", event, sentence, row,
+      later: !row && params.get("later") === "1" ? true : undefined,
+      kind: kind && Object.hasOwn(EVENT_KIND, kind) ? kind as EventKind : undefined,
+      find: params.get("find") || undefined,
+      pair: row ? pair : undefined, ref: event && row ? ordinal(params.get("ref")) : undefined };
   }
   return {
     view: "read",
@@ -148,6 +154,9 @@ export function href(route: Route): string {
         params.set("ref", String(route.ref));
       }
     }
+    if (route.view === "timeline" && route.find) params.set("find", route.find);
+    if (route.view === "timeline" && route.kind) params.set("kind", route.kind);
+    if (route.view === "timeline" && route.later && (!route.row || route.sentence)) params.set("later", "1");
     if (route.view === "timeline" && route.event) params.set("e", route.event);
     if (route.view === "timeline" && route.sentence) params.set("s", route.sentence);
     if (route.view === "timeline" && !route.sentence && route.row) {

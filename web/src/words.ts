@@ -195,7 +195,7 @@ export const QUESTIONS = {
 
 export const SEARCH = {
   prompt: "Search both essays and their notes",
-  help: "Search both essays, explanations, questions, answers, map claims and links, comparisons, research notes, timeline entries, titles and locations within sources.",
+  help: "Search both essays, explanations, questions, answers, map claims and links, comparisons, research notes, timeline entries, later evidence, titles and locations within sources.",
   claim: "Reasoning map",
   link: "Link within the essay",
   both: "Amodei and OpenAI",
@@ -299,6 +299,28 @@ export const MAP_EVIDENCE = {
 export const RELATION_ORDER: Relation[] = ["supports", "motivates", "qualifies", "illustrates", "addresses", "complements"];
 
 export const TIMELINE = {
+  later: "After the essays",
+  loading: "Loading the timeline",
+  byEvent: "By event date",
+  choose: "Browse the timeline",
+  afterIntro: (publication: string, cutoff: string) =>
+    `What did we learn after ${publication}? These notes were written for this site. Each appears under the date of its latest cited source, through ${cutoff}. Open a note to check the original event or target date.`,
+  laterLink: (day: string) => `Later evidence · ${day}`,
+  contextOnly: "Background to the essays",
+  read: (essay: string, place: string) => `Read ${essay} ${place}`,
+  samePassage: "Comparisons citing the same passage",
+  mapLink: "View on map",
+  mapTitle: (label: string) => `View on map · ${label}`,
+  event: "Event",
+  planned: "Planned",
+  target: "Target",
+  revised: (day: string) => `Revised ${day}`,
+  laterFilter: "Date, question or source",
+  empty: "No event matches.",
+  emptyLater: "No note matches.",
+  sentenceScope: (count: number, later: boolean, where: string, excerpt: string) =>
+    `${count} ${later ? (count === 1 ? "note" : "notes") : (count === 1 ? "event" : "events")} on the subject of ${where} · “${excerpt}”`,
+  back: "Back to the sentence",
   related: "Related context",
   contextNote: "This event concerns the same subject. The reader does not count it as evidence for this sentence.",
   backToSubject: "See all events on this subject",

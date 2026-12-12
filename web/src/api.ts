@@ -471,7 +471,7 @@ export interface DatedEvent {
   text: string;
   /** What the record does not show. */
   limit: string;
-  sources: { url: string; title: string; locator: string; pdf_page?: number; clip?: { start: number; end: number } }[];
+  sources: { url: string; title: string; locator: string; revised_on?: string; pdf_page?: number; clip?: { start: number; end: number } }[];
   /** Sentences of either essay the event bears on. */
   sentences: string[];
   /** Set on the event that is an essay's own publication. */
@@ -486,7 +486,18 @@ export interface EventPoint {
   citations: { pair_ids: string[]; source_index: number; source_date: string; edition: EditionId; text: string }[];
 }
 
+export interface Followup {
+  date: string;
+  title: string;
+  text: string;
+  source_indices: number[];
+  sentence_id?: string;
+}
+
 export interface TimelineDoc {
+  /** The document or revision date for each passage. Empty means unknown. */
+  source_dates: Record<string, string[]>;
+  followups: Record<string, Followup>;
   /** Only a cited passage can connect a dated account to a particular blue line. */
   pair_labels: Record<string, string>;
   /** Only comparisons which explicitly cite this event, once per point. */

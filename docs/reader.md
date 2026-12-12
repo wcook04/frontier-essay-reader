@@ -20,6 +20,18 @@ A blue link opens the passages behind that line, alongside the site’s reading 
 
 Each blue link has a question written for this site. Open it in Compare, on the map or beside a sentence. It suggests an observation that would help you judge the comparison. The two notes below it give a source for each passage. Choose a note title to see it beside the sentence, or choose the publisher to open the original source. On the map and in Compare, the address keeps the question open. Press `/` to find a question by its wording or its explanation.
 
+On **Timeline**, **By event date** shows when something happened or was due.
+**After the essays** shows what readers could learn from later sources. A
+recording posted on 9 December of a talk on 3 December appears under 9 December.
+The event link takes you back to 3 December. Follow the quotation to open the
+event beside the original sentence. A blue link appears here only when a
+comparison cites the same passage for that pair of claims.
+
+Search the later notes with `/` or use the timeline filter to find a date,
+a timestamp or words from the account. The address keeps the text and kind
+filters so Back restores the list. From a sentence’s **Timeline** tab, the
+**Later evidence** link keeps the list on the same subject.
+
 Open the dated records to check the evidence. The date takes you to the event, the source link opens the cited page or recording, and the event lists the comparisons that cite it. A link from an event to a sentence keeps that event open beside the text.
 
 A sentence’s timeline also links to events on the same subject. When you open one and choose **Back to the sentence**, the selected event appears in date order with the label **Related context**. The other background events stay on the wider timeline.

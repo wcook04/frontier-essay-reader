@@ -1,10 +1,10 @@
 // Match and display the same field. The question number and the source id are
 // retained so a result opens the evidence that actually contains the words.
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { CitedRow, DatedEvent, Graph, NoteRef, SearchRow, SourceRow } from "./api";
+import type { CitedRow, DatedEvent, Followup, Graph, NoteRef, SearchRow, SourceRow } from "./api";
 import { useCited, useCorpus, useGraph, useSearchRows, useSources, useTimeline } from "./corpus";
 import { evidenceRoute, navigate, type QuestionKey, type Route } from "./router";
-import { QUESTIONS, SEARCH, dayWords, host } from "./words";
+import { QUESTIONS, SEARCH, TIMELINE, dayWords, host } from "./words";
 
 const fold = (text: string) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/×/g, "x");
 // A time or decimal score is one search term. Retain the original text for display.
@@ -42,7 +42,7 @@ export function excerpt(text: string, tokens: string[], full = false) {
   </>;
 }
 
-export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[] = [], events: DatedEvent[] = [], graph?: Graph) {
+export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[] = [], events: DatedEvent[] = [], graph?: Graph, followups: Record<string, Followup> = {}) {
   // Keep each question and its answer together. Words in two unrelated
   // answers under one sentence must never lead the reader to the first one.
   const entries: Entry[] = [];
@@ -76,6 +76,10 @@ export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[
   for (const event of [...events].reverse())
     entries.push({ event, fields: [passage(event.title, SEARCH.event, 4), passage(event.text, SEARCH.event, 2),
       passage(event.limit, SEARCH.event, 2)] });
+  for (const [event, note] of Object.entries(followups)) {
+    entries.push({ key: "later-" + event, target: { view: "timeline", later: true, event },
+      fields: [passage(note.title, TIMELINE.later, 5), passage(note.text, TIMELINE.later, 3)] });
+  }
   if (graph) {
     for (const [id, claim] of Object.entries(graph.nodes)) {
       entries.push({ target: { view: "map", claim: id }, key: "claim-" + id, sid: claim.sentence_ids[0],
@@ -147,7 +151,7 @@ export function SearchPalette({ onClose }: { onClose(): void }) {
   const [query, setQuery] = useState("");
   const [at, setAt] = useState(0);
   useEffect(() => { dialog.current?.showModal(); }, []);
-  const index = useMemo(() => buildSearchIndex(rows, [...(sources ?? []), ...(cited ?? [])], timeline?.events, graph), [rows, sources, cited, timeline, graph]);
+  const index = useMemo(() => buildSearchIndex(rows, [...(sources ?? []), ...(cited ?? [])], timeline?.events, graph, timeline?.followups), [rows, sources, cited, timeline, graph]);
   const tokens = useMemo(() => words(query), [query]);
   const hits = useMemo(() => findMatches(index, tokens), [index, tokens]);
   const active = hits[at] ? `result-${at}` : undefined;
@@ -195,7 +199,7 @@ export function SearchPalette({ onClose }: { onClose(): void }) {
                       <span className="topic__dot" />{corpus.topic(entry.row.topic_ids[0]).label}
                     </span>
                   </> : "target" in entry ? (
-                    <strong>{entry.target.view === "timeline" ? SEARCH.event : entry.sid ? corpus.short(corpus.editionOf(entry.sid)!) : SEARCH.both}</strong>
+                    <strong>{entry.target.view === "timeline" ? (entry.target.later ? TIMELINE.later : SEARCH.event) : entry.sid ? corpus.short(corpus.editionOf(entry.sid)!) : SEARCH.both}</strong>
                   ) : "event" in entry ? (
                     <strong>{entry.event.planned && `${SEARCH.planned} · `}{dayWords(entry.event.start)}</strong>
                   ) : (

@@ -335,6 +335,23 @@ def check_linked_views(browser):
         page.locator('.srow--cited[data-open] a[href*="q=4"]').click()
         page.locator(".ask[data-open]", has_text="Can legislation allow technical thresholds to change?").wait_for()
 
+        # A reading on one passage must not inherit the other links from the same PDF.
+        page.goto(URL + "/#/timeline?later=1")
+        page.locator(".tlp__filter input").fill("missing parentheses")
+        page.locator(".tlp .ev__head").click()
+        later = page.locator(".tlp__year--later .ev[data-open]")
+        later.locator('a[href$="#page=98"]').wait_for()
+        assert later.locator(".ev__pair").count() == 1
+        later.locator('.ev__pair a[href*="map?"]').click()
+        page.wait_for_selector('.map-card[data-claim="oa-monitoring-trend"]')
+        page.go_back()
+        later.locator(".ev__quote a").wait_for()
+        assert page.locator(".tlp__filter input").input_value() == "missing parentheses"
+        later.locator(".ev__quote a").click()
+        page.locator('.stl .ev[data-open] a[href*="later=1"]').click()
+        later.locator('.ev__more a[href*="timeline?e="]').click()
+        page.locator("#ev-openai-astra-assessment-2026-12-11[data-open] .ev__when").wait_for()
+
         # This sentence belongs to several comparisons. Follow one specific point
         # through a dated source and across both essays, including a page reload.
         page.goto(URL + "/#/map?r=waiting-versus-capability")

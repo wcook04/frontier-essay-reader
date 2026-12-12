@@ -2,9 +2,9 @@
 // on a click. The pane and the Timeline page both use it, so an event reads the same in both.
 
 import type { ReactNode } from "react";
-import type { DatedEvent, EventPoint } from "../api";
+import type { DatedEvent, EventPoint, Followup } from "../api";
 import { OutGlyph } from "../read/glyphs";
-import { useTimeline } from "../corpus";
+import { useCorpus, useTimeline } from "../corpus";
 import { href } from "../router";
 import { COMPARISON, EVIDENCE, EVENT_KIND, TIMELINE, dayShort, dayWords, host } from "../words";
 
@@ -12,6 +12,8 @@ interface Props {
   event: DatedEvent;
   /** Only within the timeline for a particular sentence. */
   contextual?: boolean;
+  sentence?: string;
+  followup?: Followup;
   point?: EventPoint;
   pair?: string;
   /** A one-based address in the original list, before grouping by document. */
@@ -36,40 +38,111 @@ function span(event: DatedEvent, underYear: boolean): string {
   return `${from}–\u200b${dayShort(event.end, !sameYear)}`;
 }
 
-export function EventRow({ event, contextual, point, pair, passage, open, onOpen, underYear = false, id, aside, children }: Props) {
+export function EventRow({ event, contextual, sentence, followup, point, pair, passage, open, onOpen, underYear = false, id, aside, children }: Props) {
   const range = event.end && event.end !== event.start ? `${dayWords(event.start)} to ${dayWords(event.end)}` : dayWords(event.start);
   return (
     <article id={id} className="ev" data-open={open ? "" : undefined} data-planned={event.planned ? "" : undefined}>
       <div className="ev__line">
         <button type="button" className="ev__head" aria-expanded={open} onClick={onOpen}>
-          <span className="ev__date num">{span(event, underYear)}</span>
+          <span className="ev__date num">{followup ? dayShort(followup.date, !underYear) : span(event, underYear)}</span>
           <span className="ev__title">
-            {contextual && <span className="ev__whose">{TIMELINE.related} · </span>}{event.title}
+            {contextual && <span className="ev__whose">{TIMELINE.related} · </span>}{followup?.title ?? event.title}
           </span>
-          <span className="ev__kind">{event.planned ? "Planned" : EVENT_KIND[event.kind]}</span>
+          <span className="ev__kind">{event.planned ? TIMELINE.planned : EVENT_KIND[event.kind]}</span>
         </button>
         {aside}
       </div>
       {open && (
         <div className="ev__body">
           {contextual && <p className="ev__limit">{TIMELINE.contextNote}</p>}
-          <p className="ev__text">{event.text}</p>
-          {event.limit && (
-            <p className="ev__limit">
-              <strong>Caveat.</strong> {event.limit}
-            </p>
+          {followup ? (
+            <LaterReading event={event} note={followup} sentence={sentence} range={range} />
+          ) : (
+            <>
+              <p className="ev__text">{event.text}</p>
+              {event.limit && (
+                <p className="ev__limit">
+                  <strong>Caveat.</strong> {event.limit}
+                </p>
+              )}
+              <p className="ev__when">
+                <span>{range}</span>
+                {event.actor && <span>{event.actor}</span>}
+                {event.public && <span>On the public record from {dayWords(event.public)}</span>}
+              </p>
+              <EventSources event={event} point={point} pair={pair} passage={passage} />
+              <LaterLink event={event} sentence={sentence} />
+              <EventComparisons event={event} />
+              {children}
+            </>
           )}
-          <p className="ev__when">
-            <span>{range}</span>
-            {event.actor && <span>{event.actor}</span>}
-            {event.public && <span>On the public record from {dayWords(event.public)}</span>}
-          </p>
-          <EventSources event={event} point={point} pair={pair} passage={passage} />
-          <EventComparisons event={event} />
-          {children}
         </div>
       )}
     </article>
+  );
+}
+
+function LaterLink({ event, sentence }: Pick<Props, "event" | "sentence">) {
+  const note = useTimeline()?.followups?.[event.id];
+  return note ? (
+    <p className="ev__more">
+      <a href={href({ view: "timeline", later: true, event: event.id, sentence })}>
+        {TIMELINE.laterLink(dayWords(note.date))} · {note.title}
+      </a>
+    </p>
+  ) : null;
+}
+
+function LaterReading({ event, note, sentence, range }: Pick<Props, "event" | "sentence"> & { note: Followup; range: string }) {
+  const corpus = useCorpus();
+  const sid = note.sentence_id;
+  const side = sid && corpus.editionOf(sid);
+  return (
+    <>
+      <p className="ev__text">{note.text}</p>
+      {sid && side && (
+        <p className="ev__quote">
+          <a href={href({ view: "read", edition: side, sentence: sid, pane: "timeline", event: event.id })}>
+            {corpus.short(side)} · “{corpus.editions[side].text(sid)}”
+          </a>
+        </p>
+      )}
+      <EventSources event={event} followup={note} />
+      <SharedPassages event={event} note={note} />
+      <p className="ev__more">
+        <a href={href({ view: "timeline", event: event.id, sentence })}>
+          {event.planned ? TIMELINE.target : TIMELINE.event} · {range} · {event.title}
+        </a>
+      </p>
+    </>
+  );
+}
+
+/** A shared document can contain unrelated findings. Match on the passage
+ * itself before linking a reading to a specific pair of claims. */
+function SharedPassages({ event, note }: { event: DatedEvent; note: Followup }) {
+  const timeline = useTimeline();
+  const links = new Map<string, string>();
+  for (const point of timeline?.compared_in[event.id] ?? []) {
+    for (const item of point.citations) {
+      if (!note.source_indices.includes(item.source_index)) continue;
+      for (const pair of item.pair_ids) links.set(pair, point.id);
+    }
+  }
+  if (!timeline || !links.size) return null;
+  return (
+    <div className="ev__comparisons">
+      <strong>{TIMELINE.samePassage}</strong>
+      {[...links].map(([pair, row]) => {
+        const label = timeline.pair_labels[pair];
+        return (
+          <span className="ev__pair" key={pair}>
+            <a className="comparison-link" href={href({ view: "compare", row, pair })}>{EVIDENCE.compareLink(label)}</a>
+            <a className="comparison-link" href={href({ view: "map", row, pair })} aria-label={TIMELINE.mapTitle(label)}>{TIMELINE.mapLink}</a>
+          </span>
+        );
+      })}
+    </div>
   );
 }
 
@@ -86,20 +159,24 @@ function EventComparisons({ event }: { event: DatedEvent }) {
 }
 
 /** Keep every page or clip, but name a document only once per event. */
-function EventSources({ event, point, pair, passage }: Pick<Props, "event" | "point" | "pair" | "passage">) {
+function EventSources({ event, point, pair, passage, followup }: Pick<Props, "event" | "point" | "pair" | "passage" | "followup">) {
   const timeline = useTimeline();
   const ids = timeline?.source_ids[event.id];
   const cited = point?.citations ?? [];
   const positions = new Set(cited.map((item) => item.source_index));
-  const groups = new Map<string, DatedEvent["sources"]>();
-  event.sources.forEach((source, index) => {
-    if (positions.has(index)) return;
-    const key = ids?.[index] ?? source.url;
-    const group = groups.get(key) ?? [];
-    group.push(source);
+  const groups = new Map<string, SourceGroup>();
+  const indices = followup?.source_indices ?? event.sources.map((_, i) => i);
+  for (const index of indices) {
+    if (positions.has(index)) continue;
+    const source = event.sources[index];
+    const id = ids?.[index];
+    const date = timeline?.source_dates?.[event.id]?.[index];
+    const key = JSON.stringify([id ?? source.url, date, source.revised_on]);
+    const group = groups.get(key) ?? { id, date, entries: [] };
+    group.entries.push(source);
     groups.set(key, group);
-  });
-  if (!cited.length) return <SourceGroups groups={groups} indexed={!!ids} />;
+  }
+  if (!cited.length) return <SourceGroups groups={groups} />;
   // Put the chosen account first. Different passages of the same document
   // may support different statements, even when both links use the same URL.
   const chosen = (index: number) => index + 1 === passage;
@@ -132,21 +209,28 @@ function EventSources({ event, point, pair, passage }: Pick<Props, "event" | "po
       {groups.size > 0 && (
         <details>
           <summary>{TIMELINE.other(event.sources.length - positions.size)}</summary>
-          <SourceGroups groups={groups} indexed={!!ids} />
+          <SourceGroups groups={groups} />
         </details>
       )}
     </section>
   );
 }
 
-function SourceGroups({ groups, indexed }: { groups: Map<string, DatedEvent["sources"]>; indexed: boolean }) {
+interface SourceGroup {
+  id?: string;
+  date?: string;
+  entries: DatedEvent["sources"];
+}
+
+function SourceGroups({ groups }: { groups: Map<string, SourceGroup> }) {
   return (
     <ul className="ev__sources">
-      {[...groups].map(([id, entries]) => {
+      {[...groups].map(([key, { id, date, entries }]) => {
         const first = entries[0];
         const title = first.title || host(first.url);
         return (
-          <li key={id}>
+          <li key={key}>
+            {date && <span className="num">{first.revised_on ? TIMELINE.revised(dayWords(date)) : dayWords(date)}</span>}
             {entries.length === 1 ? (
               <>
                 <a className="out" href={first.url} target="_blank" rel="noopener">{title} <OutGlyph /></a>
@@ -162,7 +246,7 @@ function SourceGroups({ groups, indexed }: { groups: Map<string, DatedEvent["sou
                 ))}
               </>
             )}
-            {indexed && <a href={href({
+            {id && <a href={href({
               view: "sources", source: id,
               page: entries.length === 1 ? first.pdf_page : undefined,
               second: entries.length === 1 ? first.clip?.start : undefined,

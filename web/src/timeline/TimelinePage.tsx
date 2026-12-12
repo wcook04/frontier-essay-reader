@@ -3,11 +3,11 @@
 // month headings. Each event names its sources and links to the sentences it bears on; the dots
 // beside it are those sentences' topics.
 
-import { useEffect, useMemo, useState } from "react";
-import type { DatedEvent, EventKind, EventPoint } from "../api";
+import { useEffect, useMemo } from "react";
+import type { DatedEvent, EventKind, EventPoint, Followup } from "../api";
 import { useCorpus, useTimeline } from "../corpus";
 import { href, navigate, type Route } from "../router";
-import { byPlace, firstWords, placeLabels, plural } from "../sources/where";
+import { byPlace, firstWords, placeLabels, plural, sentenceLabel } from "../sources/where";
 import { EVENT_KIND, MONTHS, MAP_COMPARE, TIMELINE, dayKey, dayWords } from "../words";
 import { EventRow } from "./EventRow";
 import { words } from "../SearchPalette";
@@ -22,11 +22,12 @@ const monthOf = (event: DatedEvent) => event.start.slice(5, 7);
 
 const normalize = (value: string) => words(value).join(" ");
 
-function searchable(event: DatedEvent, point?: EventPoint) {
-  const dates = [event.start, event.end, event.public, ...(point?.citations.map((item) => item.source_date) ?? [])]
+function searchable(event: DatedEvent, sourceDates: string[], point?: EventPoint, note?: Followup) {
+  const indices = note?.source_indices ?? event.sources.map((_, i) => i);
+  const dates = [event.start, event.end, ...(note ? [] : [event.public]), ...(point ? point.citations.map((item) => item.source_date) : indices.map((i) => sourceDates[i]))]
     .filter(Boolean).flatMap((date) => [date, dayWords(date)]);
-  return normalize([event.title, event.actor, event.text, event.limit, ...dates,
-    ...event.sources.flatMap((source) => [source.title, source.locator]),
+  return normalize([event.title, event.actor, note?.title, note?.text ?? event.text, note ? "" : event.limit, ...dates,
+    ...indices.flatMap((i) => [event.sources[i].title, event.sources[i].locator]),
     ...(point?.citations.map((item) => item.text) ?? [])].join(" "));
 }
 
@@ -63,16 +64,28 @@ export function TimelinePage({ route }: { route: Route }) {
   const point = points.values().next().value;
   const chosen = selected && doc?.events.find((event) => event.id === selected);
   const sentence = filter && corpus.editionOf(filter) && (!chosen || chosen.sentences.includes(filter) || chosen.context.includes(filter)) ? filter : undefined;
-  const [kind, setKind] = useState<EventKind | null>(null);
-  const [query, setQuery] = useState("");
+  const kind = route.view === "timeline" ? route.kind : undefined;
+  const query = route.view === "timeline" ? route.find ?? "" : "";
+  const filterBy = (find: string, kind?: EventKind) => {
+    if (route.view === "timeline") navigate({ ...route, find, kind, event: undefined, ref: undefined }, { replace: true });
+  };
   // An event can bear on either essay. The sentence in the address says which one the reader came from.
   const home = (sentence && corpus.editionOf(sentence)) || "amodei";
   const essay = corpus.editions[home];
   const SIDES = ["amodei", "openai"] as const;
 
-  const scope = useMemo(() => (doc?.events ?? []).filter((event) =>
+  const eventsInScope = useMemo(() => (doc?.events ?? []).filter((event) =>
     (!sentence || event.sentences.includes(sentence) || event.context.includes(sentence)) &&
     (!points.size || points.has(event.id))), [doc, sentence, points]);
+
+  // The second chronology has one entry per event. A hearing can precede
+  // its recording by days, and a report can describe a future target.
+  const notes = doc?.followups;
+  const accounts = useMemo(() => eventsInScope.filter((event) => notes?.[event.id])
+    .sort((a, b) => notes![a.id].date.localeCompare(notes![b.id].date)), [eventsInScope, notes]);
+  const later = !!(route.view === "timeline" && route.later && !point && accounts.length &&
+    (!chosen || notes?.[chosen.id]));
+  const scope = later ? accounts : eventsInScope;
 
   // Keep dates, recording locations and PDF page labels searchable. The
   // buttons count matches within this sentence or comparison, before kind.
@@ -81,17 +94,20 @@ export function TimelinePage({ route }: { route: Route }) {
     if (!phrase) return scope;
     const precise = /\d[:.]\d/.test(phrase);
     return scope.filter((event) => {
-      const text = searchable(event, points.get(event.id));
+      const text = searchable(event, doc?.source_dates?.[event.id] ?? [], points.get(event.id), later ? notes?.[event.id] : undefined);
       return precise ? ` ${text} `.includes(` ${phrase} `) : text.includes(phrase);
     });
-  }, [scope, points, query]);
+  }, [scope, points, query, doc, later, notes]);
   const shown = useMemo(() => matches.filter((event) => !kind || event.kind === kind).reverse(), [matches, kind]);
 
   const years = useMemo(() => {
     const out = new Map<string, DatedEvent[]>();
-    for (const event of shown) out.set(event.start.slice(0, 4), [...(out.get(event.start.slice(0, 4)) ?? []), event]);
+    for (const event of shown) {
+      const year = (later ? notes![event.id].date : event.start).slice(0, 4);
+      out.set(year, [...(out.get(year) ?? []), event]);
+    }
     return [...out];
-  }, [shown]);
+  }, [shown, later, notes]);
 
   const counts = useMemo(() => {
     const out = new Map<EventKind, number>();
@@ -103,12 +119,11 @@ export function TimelinePage({ route }: { route: Route }) {
   useEffect(() => {
     if (!selected || !doc) return;
     if (!shown.some((event) => event.id === selected)) {
-      setKind(null);
-      setQuery("");
+      if (route.view === "timeline") navigate({ ...route, kind: undefined, find: undefined }, { replace: true });
     }
     // A filter edited after opening an event should still be able to hide it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected, doc]);
+  }, [selected, doc, later]);
   const visible = shown.some((event) => event.id === selected);
   useEffect(() => {
     if (!visible || !selected) return;
@@ -116,11 +131,11 @@ export function TimelinePage({ route }: { route: Route }) {
     if (!node) return;
     const box = node.getBoundingClientRect();
     if (box.top < 110 || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [selected, visible, ref, row, pair]);
+  }, [selected, visible, ref, row, pair, later]);
 
-  if (!doc) return <p className="app-state">Loading the timeline</p>;
+  if (!doc) return <p className="app-state">{TIMELINE.loading}</p>;
 
-  const open = (id: string) => navigate({ view: "timeline", sentence, row: point?.id, pair, event: selected === id ? undefined : id }, { replace: true });
+  const open = (id: string) => navigate({ view: "timeline", later, find: query, kind, sentence, row: point?.id, pair, event: selected === id ? undefined : id }, { replace: true });
   const most = Math.max(1, ...years.flatMap(([, events]) => MONTHS.map((_, m) => events.filter((event) => Number(monthOf(event)) === m + 1).length)));
   const essayDay = doc.essays.amodei;
   const essayYear = essayDay.slice(0, 4);
@@ -153,35 +168,48 @@ export function TimelinePage({ route }: { route: Route }) {
           <a href={href({ view: "timeline" })}>{TIMELINE.all}</a>
         </div>
       ) : <p className="page__lede">
-        {TIMELINE.intro(doc.events.length, first, last, dayWords(doc.as_of))}
+        {later ? TIMELINE.afterIntro(dayWords(essayDay), dayWords(doc.as_of))
+          : TIMELINE.intro(doc.events.length, first, last, dayWords(doc.as_of))}
       </p>}
 
       {sentence && essay.position.has(sentence) && (
         <p className="tlp__scope">
-          Showing the {plural(shown.length, "event")} on the subject of {places.get(sentence)}: “{firstWords(essay.text(sentence), 14)}”{" "}
-          <a href={href({ view: "read", edition: home, sentence, pane: "timeline", event: chosen ? selected : undefined })}>Back to the sentence</a>
+          {TIMELINE.sentenceScope(shown.length, later, places.get(sentence)!, firstWords(essay.text(sentence), 14))}
+          <a href={href({ view: "read", edition: home, sentence, pane: "timeline", event: chosen ? selected : undefined })}>{TIMELINE.back}</a>
           <a href={href({ view: "timeline" })}>{TIMELINE.all}</a>
         </p>
       )}
 
+      {!point && accounts.length > 0 && (
+        <nav className="tlp__mode" aria-label={TIMELINE.choose}>
+          <a aria-current={!later ? "page" : undefined} href={href({ view: "timeline", sentence, event: selected })}>
+            {TIMELINE.byEvent} <span className="count">{eventsInScope.length}</span>
+          </a>
+          <a aria-current={later ? "page" : undefined}
+            href={href({ view: "timeline", later: true, sentence, event: selected && notes?.[selected] ? selected : undefined })}>
+            {TIMELINE.later} <span className="count">{accounts.length}</span>
+          </a>
+        </nav>
+      )}
+
       <div className="tlp__tools">
         <div className="seg" role="group" aria-label="Kind of event">
-          <button type="button" className="seg__side" aria-pressed={kind === null} onClick={() => setKind(null)}>
+          <button type="button" className="seg__side" aria-pressed={!kind} onClick={() => filterBy(query)}>
             All <span className="count">{matches.length}</span>
           </button>
           {KINDS.filter((each) => each === kind || counts.get(each)).map((each) => (
-            <button key={each} type="button" className="seg__side" aria-pressed={kind === each} onClick={() => setKind(kind === each ? null : each)}>
+            <button key={each} type="button" className="seg__side" aria-pressed={kind === each} onClick={() => filterBy(query, kind === each ? undefined : each)}>
               {EVENT_KIND[each]} <span className="count">{counts.get(each) ?? 0}</span>
             </button>
           ))}
         </div>
         <label className="tlp__filter">
           <span>Filter</span>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={TIMELINE.filter} />
+          <input type="search" value={query} onChange={(e) => filterBy(e.target.value, kind)} placeholder={later ? TIMELINE.laterFilter : TIMELINE.filter} />
         </label>
       </div>
 
-      <nav className="tlp__years" aria-label="Jump to a year or a month">
+      {!later && <nav className="tlp__years" aria-label="Jump to a year or a month">
         {years.map(([year, events]) => (
           <div key={year} className="tlp__yr">
             <div className="tlp__months">
@@ -201,11 +229,38 @@ export function TimelinePage({ route }: { route: Route }) {
             </button>
           </div>
         ))}
-      </nav>
+      </nav>}
 
-      {shown.length === 0 && <p className="tlp__empty">No event matches.</p>}
+      {shown.length === 0 && <p className="tlp__empty">{later ? TIMELINE.emptyLater : TIMELINE.empty}</p>}
 
       {years.map(([year, events]) => {
+        if (later) return (
+          <section key={year} className="tlp__year tlp__year--later" aria-labelledby={`yh-${year}`}>
+            <h2 id={`yh-${year}`} className="tlp__y num">{year} <span className="count">{events.length}</span></h2>
+            <div className="tlp__rows">
+              {events.map((event) => {
+                const note = notes![event.id];
+                const sid = note.sentence_id;
+                const side = sid && corpus.editionOf(sid);
+                return (
+                  <EventRow key={event.id} id={`ev-${event.id}`} event={event} followup={note} sentence={sentence}
+                    contextual={!!sentence && event.context.includes(sentence)}
+                    underYear open={selected === event.id} onOpen={() => open(event.id)}
+                    aside={
+                      <span className="ev__places">
+                        {side && sid ? (
+                          <a href={href({ view: "read", edition: side, sentence: sid, pane: "timeline", event: event.id })}
+                            title={firstWords(corpus.editions[side].text(sid))}>
+                            {TIMELINE.read(corpus.short(side), sentenceLabel(corpus.editions[side], sid))}
+                          </a>
+                        ) : TIMELINE.contextOnly}
+                      </span>
+                    } />
+                );
+              })}
+            </div>
+          </section>
+        );
         const before = events.filter((event) => year !== essayYear || dayKey(event.start) <= dayKey(essayDay));
         const after = events.filter((event) => !before.includes(event));
         const row = (event: DatedEvent) => {
@@ -213,6 +268,7 @@ export function TimelinePage({ route }: { route: Route }) {
           const sides = SIDES.map((side) => ({ side, ids: event.sentences.filter((sid) => corpus.editionOf(sid) === side) })).filter((each) => each.ids.length > 0);
           return (
             <EventRow
+              sentence={sentence}
               key={event.id}
               id={`ev-${event.id}`}
               event={event}

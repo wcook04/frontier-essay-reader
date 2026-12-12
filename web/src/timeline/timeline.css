@@ -220,6 +220,51 @@
 }
 
 /* The page. */
+.tlp__mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-4);
+  font-size: var(--fs-ui);
+}
+
+.tlp__mode a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tlp__mode + .tlp__tools {
+  margin-top: var(--space-3);
+}
+
+.tlp__year--later .tlp__y {
+  top: calc(var(--topbar-h) + var(--space-3));
+}
+
+.tlp__year--later .ev__places {
+  width: 11rem;
+}
+
+.ev__pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem var(--space-4);
+}
+
+.ev__quote {
+  margin-block: var(--space-3);
+  padding-inline-start: var(--space-3);
+  border-left: 2px solid var(--rule-control);
+  font-family: var(--font-serif);
+  text-wrap: pretty;
+}
+
+.ev__quote a {
+  color: var(--ink);
+  text-decoration-color: var(--rule-control);
+}
+
 .tlp__scope {
   display: flex;
   flex-wrap: wrap;

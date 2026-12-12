@@ -73,7 +73,7 @@ export function SentenceTimeline({ edition, statement, selected }: { selected?: 
                   <span>This essay is published</span>
                 </p>
               ) : (
-                <EventRow id={"timeline-" + item.event.id} key={item.event.id} event={item.event} contextual={item.event.id === related} underYear open={open.has(item.event.id)} onOpen={() => toggle(item.event.id)}>
+                <EventRow id={"timeline-" + item.event.id} key={item.event.id} event={item.event} sentence={statement.id} contextual={item.event.id === related} underYear open={open.has(item.event.id)} onOpen={() => toggle(item.event.id)}>
                   <p className="ev__more">
                     {item.event.id === related
                       ? <a href={href({ view: "timeline", event: related, sentence: statement.id })}>{TIMELINE.backToSubject}</a>

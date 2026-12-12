@@ -288,6 +288,46 @@ class ReadingTests(unittest.TestCase):
         first, = events["source_ids"]["p01-r8-deepspeech-preprint"]
         self.assertIn("1512.02595", sources[first]["url"])
 
+    def test_later_readings_follow_the_passages_instead_of_the_event_clock(self):
+        timeline = self.reader.timeline()
+        updates = timeline["followups"]
+        dates = timeline["source_dates"]
+        boundary = max(timeline["essays"].values())
+        dated = {k for k, days in dates.items() if any(len(day) == 10 and day > boundary for day in days)}
+        self.assertEqual(set(updates), dated)
+        for event in timeline["events"]:
+            key = event["id"]
+            self.assertEqual(len(dates[key]), len(event["sources"]))
+            if key in updates:
+                note = updates[key]
+                indices = note["source_indices"]
+                self.assertEqual(note["date"], max(dates[key][i] for i in indices))
+                self.assertEqual(note["date"], dates[key][indices[0]])
+                self.assertEqual(bool(event["sentences"]), "sentence_id" in note)
+        self.assertEqual(dates["altman-hope-forum-2026-12-03"][2], "2026-12-03")
+        self.assertEqual(updates["altman-hope-forum-2026-12-03"]["date"], "2026-12-09")
+        self.assertEqual(updates["e-2027-01-a"]["date"], "2026-12-10")
+        self.assertEqual(dates["e-2026-11-06-a"], ["2026-11-06"] * 2)
+        self.assertEqual(dates["metr-openai-assessment-status-2026-12-07"], [""])
+        self.assertEqual(dates["e-2026-11-30-g"][0], "2026-11")
+
+    def test_followup_cannot_drift_to_a_different_passage_or_unrelated_sentence(self):
+        key = "anthropic-introduces-claude-2023-03-14"
+        event = next(e for e in self.reader.timeline()["events"] if e["id"] == key)
+        prior = {"source_index": 0, "source_id": self.reader.timeline()["source_ids"][key][0],
+                 "locator": event["sources"][0]["locator"]}
+        for edit, error in [
+            (lambda n: n.update(sentence_id="oa-purpose.s01"), "direct sentence"),
+            (lambda n: n.update(citations=[prior]), "after both essays"),
+            (lambda n: n["citations"][0].update(locator="Later in the talk"), "no longer matches"),
+            (lambda n: n["citations"][0].update(source_index=True), "source index"),
+            (lambda n: n["citations"].extend(n["citations"]), "duplicate source index"),
+        ]:
+            with self.subTest(error=error), self.assertRaisesRegex(CorpusError, error):
+                overlay = copy.deepcopy(self.record["editorial"])
+                edit(overlay["followups"][key])
+                self._load_edition(overlay)
+
     def test_dated_events_are_sourced_and_tied_to_sentences(self):
         c = self.reader
         stored = self.record["events"]

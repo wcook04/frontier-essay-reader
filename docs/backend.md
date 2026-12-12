@@ -375,6 +375,20 @@ index of a source on that event. The detailed comparison returns the catalogue
 source date stays empty. The event has its own `start`, `end`, `public` and `planned`
 fields. For instance, a statement in December may give a target for January.
 
+The timeline’s `source_dates` and `source_ids` use the same positions as each
+event’s sources. A dated revision applies only to its own passage. When the
+catalogue gives only a year or month the timeline preserves that precision.
+
+The editorial `followups` table holds one reading per event with evidence dated
+after both essays. Each citation pins the zero-based source index, catalogue
+ID and locator. The loader checks all three, rejects duplicate passages and
+requires exact dates within the research period. The first passage must be
+among the latest cited. Its date orders the reading. The timeline exports
+the derived `date` and `source_indices` alongside the title and text. When an
+event has direct links the editor chooses a `sentence_id` among them. Events
+with only background links carry no quotation. A test checks coverage across
+all events, including planned events and retrospective accounts.
+
 The timeline’s `compared_in` maps event IDs to the comparisons that cite them in
 `elsewhere`. Each comparison occurs once per event. Its `citations` array preserves
 the edition, source index, source date and explanation for each passage. The

@@ -380,6 +380,7 @@ class Corpus:
         self._validate_revision()
         self.sentence_ids = tuple(key for values in self._edition_sentences.values() for key in values)
         self._prepare_source_uses()
+        self._followups = self._resolve_followups((editorial or {}).get("followups", {}))
         self.source_ids = (*self._sources, *self._supplemental_sources, *self._additional_sources)
         self._prepare_search()
 
@@ -794,6 +795,45 @@ class Corpus:
                   or self._supplemental_sources.get(key) or self._additional_sources[key])
         return record.get("date") or record.get("published") or ""
 
+    def _resolve_followups(self, notes: dict) -> dict:
+        """Pin each reading to specific later passages. Never substitute the event date."""
+        require(isinstance(notes, dict), "followups must be keyed by event")
+        if not notes:
+            return {}
+        published = max(edition["published"] for edition in self._editions.values())
+        result = {}
+        for key, note in notes.items():
+            event = self._events_by_id.get(key)
+            label = f"{key}: followup"
+            require(event and isinstance(note, dict) and {"title", "text", "citations"} <= note.keys()
+                    <= {"title", "text", "citations", "sentence_id"}, f"{label} needs an event and cited text")
+            for field in ("title", "text"):
+                _nonempty_text(note[field], f"{label} {field}")
+            if event["sentences"] or "sentence_id" in note:
+                require(note.get("sentence_id") in event["sentences"], f"{label} needs a direct sentence")
+            refs = note["citations"]
+            require(isinstance(refs, list) and refs, f"{label} needs citations")
+            indices = []
+            dates = []
+            for ref in refs:
+                index = ref.get("source_index") if isinstance(ref, dict) else None
+                require(type(index) is int and 0 <= index < len(event["sources"]) and index not in indices,
+                        f"{label} invalid or duplicate source index")
+                source_id = self._catalog_ids[self._event_pages[key][index]]
+                require(ref == {"source_index": index, "source_id": source_id,
+                                "locator": event["sources"][index]["locator"]},
+                        f"{label} citation no longer matches its passage")
+                day = self._event_source_date(key, index)
+                require(len(day) == 10 and published < day <= self._data["as_of"],
+                        f"{label} needs a dated source after both essays")
+                date.fromisoformat(day)
+                dates.append(day)
+                indices.append(index)
+            require(dates[0] == max(dates), f"{label} lead passage must be from the latest account cited")
+            result[key] = {"date": dates[0], "source_indices": indices,
+                           **{k: v for k, v in note.items() if k != "citations"}}
+        return result
+
     def timeline(self) -> dict:
         """Return every dated event in order, with the day each essay was published."""
         # An event may supply two passages for one point. Link back to the
@@ -812,6 +852,9 @@ class Corpus:
                 compared_in[event_id].append({"id": key, "title": point["title"], "citations": passages})
         return {"as_of": self._data["as_of"],
                 "compared_in": dict(compared_in),
+                "followups": self._followups,
+                "source_dates": {key: [self._event_source_date(key, i) for i in range(len(pages))]
+                                 for key, pages in self._event_pages.items()},
                 "pair_labels": {pair["id"]: pair["label"]
                                 for pairs in self._pairs_by_point.values() for pair in pairs},
                 "essays": {key: edition["published"] for key, edition in self._editions.items()},

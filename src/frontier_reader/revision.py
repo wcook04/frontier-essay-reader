@@ -20,7 +20,7 @@ EDITORIAL_SCHEMA = "frontier-reader.editorial.v1"
 NOTE_FIELDS = ("heading", "text", "locator", "bears", "tells", "source_id", "url", "source_title", "publisher", "party", "date")
 EDITORIAL_FIELDS = {
     "schema", "snapshots", "as_of", "sources", "sentences", "notes", "notes_revised", "events", "events_revised", "argument",
-    "comparisons", "primer_text",
+    "comparisons", "primer_text", "followups",
 }
 READING_FIELDS = {"commentary", "cites", "questions", "questions_add", "connects", "caveat", "other_essay", "notes_first", "check"}
 CITE_FIELDS = {"start", "end", "quote", "source_id", "locator", "clip", "pdf_page"}

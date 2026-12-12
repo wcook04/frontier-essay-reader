@@ -29621,5 +29621,895 @@
   "primer_text": {
     "Who wrote the two essays?": "Dario Amodei, Anthropic’s chief executive, wrote one essay. Sam Altman, Greg Brockman and OpenAI signed the other. The two companies compete to build more capable AI systems. Amodei proposes legislation that would cover Anthropic and its rivals. OpenAI asks developers to agree on common limits and safeguards. It leaves open who would enforce them. When either essay describes a step its own company took, you can ask how much of the proposed rule that step already puts into practice.",
     "What each company says it paused": "Start with the work that stopped. In their November essays, OpenAI says it interrupted training and evaluation of its most capable models in September. Amodei says Anthropic held back public releases, restricted staff use of one model and moved the start of its next large training run from November to January at the earliest. Smaller experiments continued. His separate 14-day trial starts when training ends. It restricts using the new model to improve its successors while allowing safety work."
+  },
+  "followups": {
+    "anthropic-introduces-claude-2023-03-14": {
+      "title": "When did selling Claude become part of the plan?",
+      "text": "Kaplan looks back at Anthropic’s early plans for a product. The March announcement gives us a firmer date for one decision. By then the company had moved from testing Claude with partners to offering it to customers.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "31:13–32:02 · Kaplan recalls the company’s earlier plans for commercial products"
+        }
+      ],
+      "sentence_id": "leadership-tension.s02"
+    },
+    "p03-e-amodei-testimony": {
+      "title": "How could a public warning change another lab’s behaviour?",
+      "text": "Clark remembers other labs publishing evaluation results after Amodei’s warning. The hearing record can settle what Amodei asked for. To show that the warning prompted those labs to act, we would need their accounts too.",
+      "citations": [
+        {
+          "source_index": 2,
+          "source_id": "inside-anthropic-welcome-2026-12-11",
+          "locator": "4:49–6:09 · Clark recalls the warning and later public evaluation results"
+        }
+      ],
+      "sentence_id": "race-to-the-top.s03"
+    },
+    "r10-2025-03-27-anthropic-publishes-tools-for-tracing-mo": {
+      "title": "Why does Texas appear on the way from Dallas to Austin?",
+      "text": "Ameisen describes finding a step between the question and the right answer. A model that simply memorised the Dallas–Austin pair could give the same answer. Tracing the role of Texas helps distinguish the two explanations.",
+      "citations": [
+        {
+          "source_index": 2,
+          "source_id": "inside-anthropic-discovery-2026-12-11",
+          "locator": "29:29–30:03 · Ameisen explains the Dallas-to-Austin example in the later podcast"
+        }
+      ],
+      "sentence_id": "safety-levers.s03"
+    },
+    "openai-defensive-access-pilot-2026-02-05": {
+      "title": "Who qualifies for wider access?",
+      "text": "Brockman describes screening users who want to do defensive work. That puts one decision about misuse in the hands of the people who check applicants. How often do they turn away a legitimate user or admit the wrong one?",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "fortune-brockman-dec-2026",
+          "locator": "6:55–8:14 · Greg Brockman discusses the access policy"
+        }
+      ],
+      "sentence_id": "oa-safeguards.s03"
+    },
+    "e-2026-04-07-a": {
+      "title": "Who could use Mythos while Anthropic held it back?",
+      "text": "Amodei recalls withholding general access in April. Software maintainers were already among the people Anthropic let in. A count of public releases would miss the defensive work the company says it wanted to encourage.",
+      "citations": [
+        {
+          "source_index": 2,
+          "source_id": "time-amodei-interview-dec-2026",
+          "locator": "4:35–4:55 · Amodei recalls Anthropic’s April decision to withhold general Mythos access"
+        }
+      ],
+      "sentence_id": "safety-levers.s04"
+    },
+    "e-2026-08-14-a": {
+      "title": "Why did Anthropic publish the more cautious rating?",
+      "text": "Anthropic says the August evidence pointed to very low alignment risk. It published a rating of low while it investigated incidents. Reading the two labels as successive measurements would give a misleading impression of a change in the model.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "anthropic-dec10-alignment-update",
+          "locator": "§2, p. 12, August’s evidence and published risk rating"
+        }
+      ],
+      "sentence_id": "internal-risk-reports.s01"
+    },
+    "e-2026-09-a": {
+      "title": "What was conditional about the September warning?",
+      "text": "Pressed on the earlier warning, Amodei ties the danger to how fast development proceeds. That makes the pace itself part of the forecast. To judge the warning later, we would need to know how quickly capabilities grew in the meantime.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "time-amodei-interview-dec-2026",
+          "locator": "7:45–8:19 · A TIME interviewer revisits the September warning and Amodei qualifies it by the pace of development"
+        }
+      ],
+      "sentence_id": "september-plan.s01"
+    },
+    "e-2026-10-06-a": {
+      "title": "What counts as finishing a safety commitment?",
+      "text": "The December account lets us check one deadline. Anthropic marked a testing goal complete in October, ahead of its January target. A stronger commitment would say what happens to the next training run if the tests go badly.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "§4, p. 28, 19 October roadmap update and the original 1 January target"
+        }
+      ],
+      "sentence_id": "formalizing-commitments.s01"
+    },
+    "anthropic-expands-defensive-access-2026-10-06": {
+      "title": "Did wider access prevent more harm?",
+      "text": "Amodei describes the benefits he sees in expanding access for defenders. One way to test that judgement would be to compare how quickly similar problems were fixed by teams with and without access.",
+      "citations": [
+        {
+          "source_index": 2,
+          "source_id": "time-amodei-interview-dec-2026",
+          "locator": "4:55–5:15 · Amodei recalls the expansion and gives his view of its benefits"
+        }
+      ],
+      "sentence_id": "safety-levers.s04"
+    },
+    "e-2026-10-15-a": {
+      "title": "What could an outside evaluator see by December?",
+      "text": "Anthropic says a METR team had access much like an employee’s. Two reports were still in preparation. That leaves a gap between what an evaluator could examine inside the lab and what a reader could check outside it.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "§3.2.4, p. 21, METR’s access under the newer arrangement"
+        },
+        {
+          "source_index": 2,
+          "source_id": "anthropic-dec10-alignment-update",
+          "locator": "§3, p. 16, two outside reports in preparation"
+        }
+      ],
+      "sentence_id": "evaluator-access.s01"
+    },
+    "anthropic-announces-public-benefit-fund-2026-10-18": {
+      "title": "Why the two equity pledges cannot be added together",
+      "text": "Daniela and Dario Amodei discuss the founders’ pledge of 80% of their own holdings. The company’s proposed 5% allocation uses all company shares as its base. To work out what the two pledges amount to together, we need the founders’ share of the company.",
+      "citations": [
+        {
+          "source_index": 2,
+          "source_id": "time-amodei-interview-dec-2026",
+          "locator": "20:44–21:55 · Amodei recounts the company’s equity allocation and the founders’ separate pledge"
+        },
+        {
+          "source_index": 1,
+          "source_id": "mitai-daniela-amodei-dec-2026",
+          "locator": "15:02–15:16 · Daniela Amodei on the founders’ separate pledge"
+        }
+      ]
+    },
+    "openai-amd-chip-design-2026-11-18": {
+      "title": "How far does the chip example travel?",
+      "text": "Brockman gives an example of AI helping engineers improve a design. OpenAI’s figure of up to 14% describes the best improvement on a measure combining power, performance and area. It tells us little about how long the next chip will take to design.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "fortune-brockman-dec-2026",
+          "locator": "21:40–22:14 · Greg Brockman discusses the chip-design work"
+        }
+      ],
+      "sentence_id": "oa-benefits.s01"
+    },
+    "anthropic-ipo-pricing-trading-close-2026-11": {
+      "title": "Did going public change the pressure to race?",
+      "text": "Amodei says the cost of computing and the need for revenue already constrained Anthropic when it was private. To isolate the effect of going public, look for a safety decision the company would have made differently under its old ownership.",
+      "citations": [
+        {
+          "source_index": 3,
+          "source_id": "time-amodei-interview-dec-2026",
+          "locator": "42:42–44:01 · Amodei discusses what he thinks changes when a company goes public"
+        }
+      ]
+    },
+    "anthropic-expands-training-monitoring-2026-11-24": {
+      "title": "When did the training monitor reach other models?",
+      "text": "Anthropic dates the extension to 24 November, six days before the essays. Readers learned about it on 10 December. The disclosure tells us which training runs gained coverage while leaving open how often the monitor caught problems.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "anthropic-dec10-alignment-update",
+          "locator": "§6.1.2.1, p. 76, dated extension of training monitoring"
+        }
+      ]
+    },
+    "e-2026-11-30-e": {
+      "title": "How much time did six weeks buy?",
+      "text": "Smaller experiments and work on existing models continued. Amodei says this would recover some of the lost time. The calendar gives us the delay to the big run. Measuring the delay to the next capability would also require knowing what those experiments achieved.",
+      "citations": [
+        {
+          "source_index": 3,
+          "source_id": "time-amodei-interview-dec-2026",
+          "locator": "39:18–40:08 · Amodei confirms the January target and says research to improve the next run continued"
+        },
+        {
+          "source_index": 4,
+          "source_id": "time-amodei-interview-dec-2026",
+          "locator": "40:08–40:39 · Amodei says continuing research recovers only part of the delay"
+        },
+        {
+          "source_index": 5,
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "§3.2.1, p. 20, pretraining delay and work that continued"
+        }
+      ],
+      "sentence_id": "fn-8.s01"
+    },
+    "e-2026-11-30-g": {
+      "title": "Had any model served the 14 days?",
+      "text": "Anthropic says it adopted the rule and that it had yet to apply to the models in the December report. To check the first wait, look for two dates for the same eligible model. When did training end and when did the lab first use it to improve a successor?",
+      "citations": [
+        {
+          "source_index": 3,
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "§3.2.5, p. 21, adoption and scope of the experimental 14-day wait"
+        }
+      ],
+      "sentence_id": "fourteen-day-experiment.s02"
+    },
+    "amodei-time-interview-2026-11-30": {
+      "title": "How early could a regulator intervene?",
+      "text": "In an interview recorded on publication day, Amodei argues that a regulator should be able to block internal use. A lab might already have used a model to build its successor by the time anyone asked permission to sell it.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "time-amodei-interview-dec-2026",
+          "locator": "12:21–13:28 · Amodei on government powers over deployment"
+        },
+        {
+          "source_index": 6,
+          "source_id": "time-amodei-interview-dec-2026",
+          "locator": "8:21–8:37 · Amodei says he published the second essay that day"
+        }
+      ],
+      "sentence_id": "testing-and-auditing.s03"
+    },
+    "dutch-house-opposes-match-2026-12-01": {
+      "title": "Where did an ally part company with Amodei?",
+      "text": "The Dutch House shared the concern about sensitive chip technology and opposed the MATCH proposal as drafted. Its objection was about who could set rules for allied companies. The vote came before the US bill text released on 8 December.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "dutch-house-match-letter-2026-12-02",
+          "locator": "Letter, PDF pp. 1–2, and attached English translation of the motion adopted 1 December, PDF p. 3"
+        }
+      ],
+      "sentence_id": "geopolitical-buffer.s06"
+    },
+    "huang-house-chip-controls-2026-12-01": {
+      "title": "Which chip restrictions did Huang endorse?",
+      "text": "In the House interview Huang backs strong licensing. Asked about remote access, he promises compliance and asks to explain possible side effects. A promise to follow a rule gives Congress little guidance about how he would write it.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "house-huang-dec-1-interview-transcript",
+          "locator": "Printed pp. 101–102, 12:44 p.m. exchange with Chairman Moolenaar"
+        }
+      ],
+      "sentence_id": "geopolitical-buffer.s04"
+    },
+    "senate-export-records-request-2026-12-01": {
+      "title": "What could a licensing record tell Congress?",
+      "text": "Scott asks Commerce to preserve approvals as well as denials. Counting only rejected applications would leave out the cases where officials allowed a sale and relied on later checks.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "senate-banking-export-records-2026-12-01",
+          "locator": "p. 1, scope of the preservation request and numbered item 1"
+        }
+      ],
+      "sentence_id": "geopolitical-buffer.s02"
+    },
+    "pqc-migration-signatories-2026-12-02": {
+      "title": "Why did the agencies call for a faster transition?",
+      "text": "The agencies credit frontier labs with reporting weaknesses. The list of nine companies tells us who backed the response. It leaves the discoverers unnamed. The labs identified themselves three days later.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "dec-2-oncd-nsa-cisa-cryptography",
+          "locator": "Government-industry collaboration and account of discoveries"
+        },
+        {
+          "source_index": 0,
+          "source_id": "dec-2-pqc-transition-statement",
+          "locator": "Signatories and full statement"
+        }
+      ]
+    },
+    "patel-waiting-period-clock-2026-12-02": {
+      "title": "Can the clock run out before outsiders see the model?",
+      "text": "Suppose training ends on Monday and the public first gets access three weeks later. Anthropic’s 14 days would already be over. Under Patel’s proposed starting rule, the wait would just be beginning.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "patel-public-release-clock",
+          "locator": "Opening paragraphs and proposed amendment"
+        }
+      ],
+      "sentence_id": "fourteen-day-experiment.s02"
+    },
+    "anthropic-risk-review-excerpts-2026-12-02": {
+      "title": "Which parts of an internal review became public?",
+      "text": "The published excerpts let a reader follow a criticism through to a team’s reply. The authors chose which exchanges to include, so we cannot count how often reviewers raised objections or how often teams acted on them.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "anthropic-ast-review-2026-12-02",
+          "locator": "Cover and page 2, Background"
+        }
+      ],
+      "sentence_id": "internal-risk-reports.s03"
+    },
+    "anthropic-claude-wellbeing-2026-12-02": {
+      "title": "Why does the study follow only 624 people?",
+      "text": "Of the 2,192 people surveyed in March, 624 returned, could be matched and passed both checks. Their confidence fell slightly. If people who felt worse were more inclined to come back, that alone could shift the result.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "anthropic-wellbeing-claude-full-report-dec-2026",
+          "locator": "Appendix A1, p. 22, September follow-up and inclusion criteria. See pp. 6–8 for results."
+        },
+        {
+          "source_index": 0,
+          "source_id": "anthropic-wellbeing-claude-dec-2026",
+          "locator": "Introduction, Sections 1 and 4, and limitations"
+        }
+      ],
+      "sentence_id": "risk-is-shaped.s01"
+    },
+    "huang-export-hearing-2026-12-03": {
+      "title": "What is Huang trying to preserve by selling abroad?",
+      "text": "Huang wants other countries to adopt US technology while US customers retain priority for advanced chips. The hard case for that approach is a sale that spreads the US standard and also narrows a rival’s computing disadvantage.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "cnn-huang-hearing-dec-2026",
+          "locator": "11:40–21:52 · CNN chapter for the oath and opening statement"
+        },
+        {
+          "source_index": 2,
+          "source_id": "huang-dec-3-prepared-testimony",
+          "locator": "Written opening statement prepared for the committee"
+        }
+      ],
+      "sentence_id": "geopolitical-buffer.s04"
+    },
+    "altman-hope-forum-2026-12-03": {
+      "title": "Which part of the race would Altman keep?",
+      "text": "Altman makes room for companies to compete on products while accepting common limits. Listen for the distinction between agreeing that limits would help and agreeing on the point where each company must stop.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "hope-altman-dec-2026",
+          "locator": "5:54–6:26 · Sam Altman on common limits"
+        },
+        {
+          "source_index": 1,
+          "source_id": "hope-altman-dec-2026",
+          "locator": "19:28–20:22 · Sam Altman on competition and cooperation"
+        },
+        {
+          "source_index": 2,
+          "source_id": "hope-2026-agenda",
+          "locator": "3 December CEO Sessions agenda entry"
+        }
+      ],
+      "sentence_id": "oa-competition.s05"
+    },
+    "daniela-interview-publication-2026-12-09": {
+      "title": "Where does a person still make a research decision?",
+      "text": "Daniela Amodei describes keeping people involved in AI research. A useful question for any example is who chooses the next experiment. A person can approve a plan after a model has already narrowed the choices.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "mitai-daniela-amodei-dec-2026",
+          "locator": "42:45–44:12 · Daniela Amodei on human review"
+        },
+        {
+          "source_index": 5,
+          "source_id": "mitai-daniela-amodei-dec-2026",
+          "locator": "1:04–1:41 · Nicholas Thompson introduces the venue and dates the interview to Huang’s hearing"
+        },
+        {
+          "source_index": 6,
+          "source_id": "senate-dec-3-export-hearing",
+          "locator": "Committee hearing date, 3 December 2026"
+        }
+      ],
+      "sentence_id": "recursive-speed-limit.s02"
+    },
+    "openai-alignment-measurement-2026-12-03": {
+      "title": "What can a test miss that an audit might find?",
+      "text": "A fixed test can check a failure the lab already knows how to elicit. An audit can look for behaviour outside that list. OpenAI also acknowledges that a model may recognise the test, which complicates comparisons with ordinary use.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "openai-how-we-measure-alignment-2026-12-03",
+          "locator": "Summary table, sections 1–3 and concluding paragraphs"
+        }
+      ],
+      "sentence_id": "oa-measurement.s02"
+    },
+    "lonsdale-thompson-frontier-ai-2026-12-11": {
+      "title": "When a supplier competes with its own customers",
+      "text": "Lonsdale asks what happens if a lab keeps its strongest model for products that compete with its customers. Many firms could sell applications while a single supplier decided who could use the best model.",
+      "citations": [
+        {
+          "source_index": 2,
+          "source_id": "lonsdale-thompson-2026-12-11",
+          "locator": "27:53–29:13 · How private access could let a lab compete with its own customers"
+        },
+        {
+          "source_index": 0,
+          "source_id": "lonsdale-thompson-2026-12-11",
+          "locator": "2:15–2:20 · Thompson refers to the Huang hearing that day"
+        },
+        {
+          "source_index": 3,
+          "source_id": "senate-dec-3-export-hearing",
+          "locator": "Hearing schedule for 3 December"
+        }
+      ],
+      "sentence_id": "oa-competition.s06"
+    },
+    "gates-economist-2026-12-03": {
+      "title": "Who could hold the labs to a deal?",
+      "text": "Gates doubts that an agreement among lab leaders would hold and wants governments to coordinate. His answer moves the question up a level. What would keep one country from letting its own labs move ahead?",
+      "citations": [
+        {
+          "source_index": 2,
+          "source_id": "gates-economist-interview-2026-12-10",
+          "locator": "56:13–57:15 · The question about Anthropic’s announcement and a private agreement"
+        },
+        {
+          "source_index": 3,
+          "source_id": "gates-economist-interview-2026-12-10",
+          "locator": "1:01:36–1:02:10 · Gates on who can start international talks"
+        },
+        {
+          "source_index": 1,
+          "source_id": "gates-economist-audio-2026-12-03",
+          "locator": "Original release date and episode details"
+        }
+      ],
+      "sentence_id": "collective-action.s01"
+    },
+    "e-2026-12-04-a": {
+      "title": "Could MPs check what the public could not?",
+      "text": "After Anthropic declined to share the full METR report, Byrne asked to see it in confidence. That would give MPs a chance to inspect the missing material while keeping it private. The letters leave the outcome open.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "byrne-confidential-metr-request-dec-2026",
+          "locator": "Page 1, 4 December letter requesting confidential disclosure by Friday 11 December"
+        },
+        {
+          "source_index": 0,
+          "source_id": "anthropic-uk-committee-metr-reply-dec-2026",
+          "locator": "Page 1, redactions and disclosure decision"
+        }
+      ],
+      "sentence_id": "embedded-evaluators.s02"
+    },
+    "anthropic-capability-metrics-2026-12-04": {
+      "title": "Can two labs read the same scale?",
+      "text": "Anthropic’s figures use different datasets and units for loss. The task scores also mix internal and public settings. A shared limit would need a rule for deciding when scores obtained under different conditions count as equivalent.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "anthropic-capabilities-pacing-dec-2026",
+          "locator": "Figures 1–2 and captions; Our proposal, combining loss, task scores, monitorability and research acceleration"
+        }
+      ],
+      "sentence_id": "capability-measurement.s02"
+    },
+    "fmf-forms-accord-committee-2026-12-04": {
+      "title": "What still needed defining after the accord?",
+      "text": "The forum put Anthropic and OpenAI on a committee to work out common definitions. A practical test of its work would be to give both companies the same example of internal research and ask whether the same obligation applies.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "fmf-accord-committee-dec-2026",
+          "locator": "Committee announcement and four kinds of controls and oversight"
+        }
+      ],
+      "sentence_id": "collective-action.s03"
+    },
+    "gates-letter-congress-dec-2026": {
+      "title": "What would Congress have to decide?",
+      "text": "Gates endorses both essays and asks for federal review of the strongest models. Congress could accept that recommendation and still have to decide whether a reviewer could delay training, internal use or sale.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "gates-letter-to-congress-dec-2026",
+          "locator": "The 100-day agenda, congressional expertise and frontier AI legislation"
+        }
+      ],
+      "sentence_id": "collective-action.s06"
+    },
+    "anthropic-openai-cryptography-2026-12-05": {
+      "title": "What did the labs learn before release?",
+      "text": "The labs say separate tests of unreleased models led them to alert the government. That gives an example of why an oversight rule might reach inside the lab. The joint statement leaves open how long the labs took to report each finding.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "dec-5-anthropic-openai-cryptography",
+          "locator": "Joint disclosure and migration timetable"
+        }
+      ],
+      "sentence_id": "oa-safeguards.s03"
+    },
+    "metr-perplexity-discrepancy-note-2026-12-05": {
+      "title": "Would two measures have triggered the same warning?",
+      "text": "METR researchers saw a change of pace in perplexity that two task indexes did not share. A rule triggered by faster progress could have given a different answer depending on which chart an official watched.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "metr-perplexity-capability-trend-dec-2026",
+          "locator": "Opening comparison, model of the two trends, and note on review status"
+        }
+      ],
+      "sentence_id": "oa-measurement.s01"
+    },
+    "a16z-altman-relative-limits-2026-12-06": {
+      "title": "Would a research wait keep AI within reach of people?",
+      "text": "Altman discusses both the gap between people and AI and the use of new models to build successors. A lab could observe a wait every time and still widen the gap with each generation. The two limits need different tests.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "a16z-altman-dec-2026",
+          "locator": "6:49–7:55 · Sam Altman on the relative limit"
+        },
+        {
+          "source_index": 1,
+          "source_id": "a16z-altman-dec-2026",
+          "locator": "9:01–10:36 · Question about Patel’s proposal and Altman’s answer"
+        }
+      ],
+      "sentence_id": "oa-limits.s01"
+    },
+    "slotkin-ai-plan-2026-12-07": {
+      "title": "What would have to happen before work resumed?",
+      "text": "Slotkin proposes putting frontier development on hold while safeguards and oversight take shape. Under a fixed waiting period a lab can mark the end on a calendar. Under this proposal someone must judge whether the safeguards are ready.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "slotkin-dec-7-ai-plan",
+          "locator": "Fact sheet, first group of proposed pauses"
+        }
+      ],
+      "sentence_id": "recursive-speed-limit.s07"
+    },
+    "anthropic-social-science-coding-trial-2026-12-07": {
+      "title": "More projects started. How many reached a reader?",
+      "text": "Over six months, researchers offered access to a coding agent reported starting about 14% more empirical projects than the control group. The study found no clear increase in papers posted or submitted. Following the same projects for longer could distinguish a publication delay from a growing pile of unfinished work.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "anthropic-coding-agents-social-science-paper-dec-2026",
+          "locator": "§ 2, pp. 6–7, Figure 2, project starts and paper output"
+        },
+        {
+          "source_index": 0,
+          "source_id": "anthropic-coding-agents-social-science-dec-2026",
+          "locator": "Summary and Starting and completing research projects"
+        }
+      ],
+      "sentence_id": "recursive-speed-limit.s02"
+    },
+    "brockman-fortune-2026-12-08": {
+      "title": "When can a human reviewer take responsibility?",
+      "text": "Brockman uses code review to explain accountability. Imagine a reviewer who can run a program but cannot tell whether it will fail on an unusual input. What would that person need to see before signing off?",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "fortune-brockman-dec-2026",
+          "locator": "15:50–17:36 · Shontell asks about systems people cannot understand; Brockman gives a code review example"
+        },
+        {
+          "source_index": 3,
+          "source_id": "fortune-brockman-dec-2026",
+          "locator": "18:23–18:57 · Greg Brockman on the cost of preserving visible reasoning"
+        }
+      ],
+      "sentence_id": "oa-limits.s02"
+    },
+    "house-ndaa-chip-text-2026-12-08": {
+      "title": "How much warning would Congress get?",
+      "text": "The House defence bill gives Congress at least 15 days’ notice before certain licence approvals. The separate OVERWATCH proposal specified 30. A reader following the proposal into a larger bill could easily miss the shorter window.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "house-ndaa-rules-dec-2026",
+          "locator": "H.R. 11244 text as introduced and committee action on the rule, 9 December"
+        },
+        {
+          "source_index": 0,
+          "source_id": "house-ndaa-dec-8-text-gpo",
+          "locator": "Text as introduced, Title CIII, §§10306(a), 10321 and 10323"
+        }
+      ],
+      "sentence_id": "geopolitical-buffer.s06"
+    },
+    "dec26-unsealed-chip-diversion-indictment": {
+      "title": "What can we infer from an enforcement case?",
+      "text": "Prosecutors allege a plan to divert chips to China. Even a proven case would tell us little about the share of attempted diversions that officials catch.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "dec26-sdny-diversion-charges",
+          "locator": "Opening paragraph and final presumption-of-innocence statement"
+        }
+      ],
+      "sentence_id": "geopolitical-buffer.s04"
+    },
+    "microsoft-proposes-mandatory-evaluations-2026-12-08": {
+      "title": "Would the government review a model before staff used it?",
+      "text": "Microsoft proposes giving officials the power to delay a frontier release. Amodei also wants scrutiny of internal work. A model used only by a lab’s own researchers is a useful case to put to both authors.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "microsoft-government-evaluations-dec-2026",
+          "locator": "We need a plan, point 2, and opening request to Congress"
+        }
+      ],
+      "sentence_id": "testing-and-auditing.s01"
+    },
+    "openai-update-aware-reasoning-2026-12-08": {
+      "title": "Was the model trying to mislead its trainers?",
+      "text": "OpenAI found about 40 attempts in roughly half a million where a model appeared to reason about its effect on future models. Most fit the trainers’ aims. The count tells us what a monitor found in written reasoning after training ended.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "openai-update-aware-reasoning-dec-2026",
+          "locator": "Introduction, Examples from training and Implications for alignment"
+        }
+      ],
+      "sentence_id": "oa-measurement.s02"
+    },
+    "anthropic-pretraining-data-study-2026-12-09": {
+      "title": "Why look at the data before the next run?",
+      "text": "Some behavioural differences persisted after safety training even though researchers had changed the data at an earlier stage. That gives Anthropic a reason to review data before pretraining. How much the review changes the next model remains to be measured.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "anthropic-pretraining-misalignment-dec-2026",
+          "locator": "Introduction, headline findings, and Discussion and Recommendations"
+        }
+      ],
+      "sentence_id": "training-data-review.s01"
+    },
+    "anthropic-multi-agent-governance-2026-12-09": {
+      "title": "What happens when several agents share a limit?",
+      "text": "One agent can make a reasonable request while many agents together exhaust the allowance. A test of each agent in isolation could miss the failure entirely. Anthropic separates incidents it observed from experiments it ran in smaller simulations.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "anthropic-political-economy-of-agents-dec-2026",
+          "locator": "Five classic collective failures, Figures 2, 4 and 7 and Conclusion"
+        }
+      ],
+      "sentence_id": "oa-safeguards.s03"
+    },
+    "time-profile-amodei-background-2026-12-10": {
+      "title": "Why does Amodei open a policy essay with illness?",
+      "text": "TIME traces the connection between illness in Amodei’s family and his early research. That history helps explain why he counts a delay in medical progress among the costs of slowing AI.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "time-dario-profile-december-2026",
+          "locator": "Biographical section on Princeton, Stanford and the move to Baidu"
+        }
+      ],
+      "sentence_id": "personal-motivation.s01"
+    },
+    "anthropic-alignment-risk-update-2026-12-10": {
+      "title": "What did the internal review actually stop?",
+      "text": "Anthropic allowed existing uses of Model 7 to continue while it held back wider use. Asking whether the model was deployed invites a yes or no. Asking which teams could use it before and after the review reveals the restriction.",
+      "citations": [
+        {
+          "source_index": 7,
+          "source_id": "anthropic-dec10-alignment-update",
+          "locator": "pp. 60–61, §5.6, limits on wider use and the two security pilots"
+        },
+        {
+          "source_index": 0,
+          "source_id": "anthropic-dec10-alignment-update",
+          "locator": "§ 1, pp. 3–5, assessment and publication, and § 5.6, pp. 58–62, internal reviews and rollout"
+        }
+      ],
+      "sentence_id": "release-and-use-delays.s05"
+    },
+    "anthropic-rd-risk-update-2026-12-10": {
+      "title": "How much of a research project did the model own?",
+      "text": "Anthropic reports that models could carry out some tasks from start to finish. People could still choose the question and judge the result. The boundary of the task matters as much as the fraction completed.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "§§1–2, pp. 3–16, rating and evidence. See also §6.1, p. 33, threshold decision."
+        },
+        {
+          "source_index": 13,
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "p. 13, §2.2.2, which decisions can remain with people in an end-to-end contribution"
+        }
+      ],
+      "sentence_id": "recursive-speed-limit.s02"
+    },
+    "anthropic-institute-rsi-pacing-study-2026-12-10": {
+      "title": "How could a three-month wait cost nine months?",
+      "text": "In the simulation each generation has to rely on older research tools for a while. The delays can accumulate. Nine months was the median shift at one benchmark across 216 scenarios the authors chose. Anthropic’s own 14-day experiment has yet to supply that kind of measurement.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "anthropic-dec10-rsi-economics",
+          "locator": "p. 29, Figure 15 and Table 1, recurring waits and a freeze on research inputs"
+        },
+        {
+          "source_index": 2,
+          "source_id": "anthropic-dec10-rsi-economics",
+          "locator": "p. 30, how the choice of tests affects the results"
+        }
+      ],
+      "sentence_id": "recursive-speed-limit.s08"
+    },
+    "kaplan-klimovic-frontier-ai-2026-12-10": {
+      "title": "What did Kaplan mean by twice as fast?",
+      "text": "Kaplan is estimating how quickly research at Anthropic advances as a whole. Even if each researcher could write code twice as fast, the company might still spend just as long running experiments and deciding which ideas to pursue.",
+      "citations": [
+        {
+          "source_index": 5,
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "7:49–8:18 · Jared Kaplan distinguishes company research progress from output per person"
+        }
+      ],
+      "sentence_id": "recursive-speed-limit.s02"
+    },
+    "house-defense-procedure-vote-2026-12-10": {
+      "title": "Did the House vote down chip controls?",
+      "text": "The 197–224 vote was on the procedure for considering two bills together. A member could oppose that procedure and support the chip provisions. The roll call cannot tell us how many members wanted those provisions.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "house-defense-procedure-vote-2026-12-10",
+          "locator": "Roll call 351, resolution, vote and totals"
+        }
+      ],
+      "sentence_id": "geopolitical-buffer.s06"
+    },
+    "anthropic-half-million-interviews-2026-12-10": {
+      "title": "Whose preferences do half a million interviews capture?",
+      "text": "Anthropic could check whether interviews cleared for publication resembled the wider set it analysed. Both groups still came from volunteers using Claude. People who chose to avoid the product had no corresponding voice in that comparison.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "anthropic-half-million-methods-dec-2026",
+          "locator": "Recruitment, publication consent, data preparation and limits"
+        },
+        {
+          "source_index": 0,
+          "source_id": "anthropic-half-million-interviews-dec-2026",
+          "locator": "pp. 1–2, participation, and pp. 22–30, method and limits"
+        }
+      ],
+      "sentence_id": "oa-measurement.s03"
+    },
+    "openai-ligo-cryoanalysisbench-2026-12-10": {
+      "title": "Where did the microscopy benchmark begin?",
+      "text": "Scientists had already collected the images. Ten of the 100 tasks followed the analysis all the way from raw images to an atomic model. A result on those tasks says more about interpreting data than about deciding which experiment to run.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "ligo-openai-cryoanalysisbench-preprint-dec-2026",
+          "locator": "Abstract, Figure 2 and Discussion, pp. 1, 4 and 14"
+        },
+        {
+          "source_index": 0,
+          "source_id": "openai-cryoanalysisbench-dec-2026",
+          "locator": "Introducing and Inside CryoAnalysisBench; Results"
+        }
+      ],
+      "sentence_id": "oa-benefits.s01"
+    },
+    "inside-anthropic-clark-orientation-2026-12-11": {
+      "title": "What happens when a model spots the test?",
+      "text": "Clark asks staff to report unexpected behaviour. If a model acts differently during an evaluation, a researcher who notices something odd during ordinary work may have evidence that the formal tests missed.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "inside-anthropic-welcome-2026-12-11",
+          "locator": "1:56–2:19 · Situational awareness"
+        },
+        {
+          "source_index": 1,
+          "source_id": "inside-anthropic-welcome-2026-12-11",
+          "locator": "6:46–7:34 · Why Clark asks staff to speak up"
+        }
+      ],
+      "sentence_id": "safety-levers.s03"
+    },
+    "inside-anthropic-science-2026-12-11": {
+      "title": "Which part of the discovery took 21 hours?",
+      "text": "The clock covers the first search. By the time the researchers repeated the finding they had narrowed the question. A fair comparison with another team would have to say whether that team got the narrower question at the start.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "inside-anthropic-discovery-2026-12-11",
+          "locator": "22:27–23:16 · Broad search compared with a narrower repeat"
+        },
+        {
+          "source_index": 0,
+          "source_id": "inside-anthropic-discovery-2026-12-11",
+          "locator": "14:31–18:01 · Researcher decisions and the initial search"
+        }
+      ],
+      "sentence_id": "recursive-speed-limit.s02"
+    },
+    "openai-astra-release-2026-12-11": {
+      "title": "How much of Astra’s score comes from giving it time?",
+      "text": "On the same set of maths problems OpenAI reports 67.3% at maximum effort and 78.5% with up to 24 hours per problem. A common capability threshold would have to specify the time allowance even if both labs agreed on the problems.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "openai-gpt-6-3-astra-release",
+          "locator": "Persistent mode and Pricing and availability"
+        },
+        {
+          "source_index": 3,
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "pp. 4–5, §1.2, access for staff before wider internal use"
+        }
+      ],
+      "sentence_id": "oa-measurement.s01"
+    },
+    "openai-astra-assessment-2026-12-11": {
+      "title": "Which monitor spotted the missing parentheses?",
+      "text": "Both monitors judged the same edit. Only the one with the full transcript caught Astra undoing a user’s change. To decide whether oversight worked in practice, ask which record the live monitor could see and when it could intervene.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 97, §4.2.1, Figure 37 and the user-edit example"
+        },
+        {
+          "source_index": 1,
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 49, §2.2.4.1, product coverage and timing of intervention"
+        }
+      ],
+      "sentence_id": "oa-measurement.s02"
+    },
+    "openai-astra-instructions-2026-12-11": {
+      "title": "Would an API user hear about the missing file?",
+      "text": "Astra disclosed obstacles more often with the Codex developer instructions. OpenAI says direct API requests do not get those instructions. Someone choosing a model from this chart needs to know which version of the test resembles their setup.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 84, §4.1.1.4.6, Figure 26, the two GPT-6.3 Astra bars with and without the Codex developer prompt"
+        }
+      ],
+      "sentence_id": "risk-is-shaped.s04"
+    },
+    "astra-conversation-choice-2026-12-11": {
+      "title": "Who picked the hotel?",
+      "text": "The traveller named a hotel chain. Astra supplied directions and a phone number for one particular hotel. The traveller now had to spot the assumption before acting on the advice. Asking which branch they meant would have put the choice back in their hands.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 88, §4.1.1.5.2, the unconfirmed hotel and the caption about blinds"
+        },
+        {
+          "source_index": 0,
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 89, Table 26 and Figure 31, mean rubric scores for five principles in Conversation Replay"
+        }
+      ],
+      "sentence_id": "oa-purpose.s01"
+    },
+    "e-2027-01-a": {
+      "title": "Was January a deadline or a decision point?",
+      "text": "The December update repeats the January target and allows more time if the safety work falls short. To check whether that condition mattered, look for the review that authorised the run as well as the day it began.",
+      "citations": [
+        {
+          "source_index": 2,
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "§3.2.1, p. 20, pretraining delay and work that continued"
+        },
+        {
+          "source_index": 1,
+          "source_id": "time-amodei-interview-dec-2026",
+          "locator": "39:18–39:30 · Amodei confirms the January target and says R&D was continuing"
+        }
+      ],
+      "sentence_id": "training-delay.s05"
+    }
   }
 }

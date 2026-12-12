@@ -113,6 +113,20 @@ describe("following a link within one essay", () => {
 });
 
 describe("timeline citations", () => {
+  it("keeps later evidence separate from comparison passages and remembers filters", () => {
+    const path = "#/timeline?find=two+dates&kind=action&later=1&e=wait&s=sentence";
+    expect(href(parse(path))).toBe(path);
+    expect(href(parse("#/timeline?later=1&r=wait&kind=constructor"))).toBe("#/timeline?r=wait");
+    const index = buildSearchIndex([], [], [], undefined, {
+      wait: { date: "2026-12-10", title: "Did the wait apply?", text: "Look for two dates.", source_indices: [1] },
+    });
+    for (const phrase of ["wait apply", "two dates"]) {
+      expect(findMatches(index, words(phrase))[0].entry).toHaveProperty("target", {
+        view: "timeline", later: true, event: "wait",
+      });
+    }
+  });
+
   it("keeps the source number within the event and comparison", () => {
     const path = "#/timeline?e=september&r=pauses&ref=5";
     expect(href(parse(path))).toBe(path);
