@@ -823,6 +823,35 @@ class ReadingTests(unittest.TestCase):
         }.items():
             self.assertEqual(c.statement(sid)["argument"]["roots"][0], focus, sid)
 
+    def test_evidence_questions_follow_their_own_notes_without_renumbering_answers(self):
+        c = self.reader
+        notes = {ref["id"]: ref for group in c.source_catalog().values() if isinstance(group, list)
+                 for source in group for ref in source.get("notes", []) if ref["use"] == "note"}
+        seen = set()
+        for row in c.search_index():
+            sid = row["id"]
+            statement = c.statement(sid)
+            self.assertEqual(row.get("check"), statement["reading"].get("check"))
+            if "check" not in row:
+                self.assertFalse(statement["notes"], sid)
+                continue
+            check = row["check"]
+            self.assertNotIn(check["q"], seen)
+            seen.add(check["q"])
+            for key in check["note_ids"]:
+                self.assertEqual(notes[key]["sentence_id"], sid)
+                self.assertIn(key, {n["id"] for n in statement["notes"]})
+        self.assertEqual(len(seen), 180)
+        self.assertEqual(c.search("KernelGen comparisons")[0]["id"], "oa-measurement.s01")
+
+    def test_evidence_question_rejects_missing_duplicate_and_borrowed_notes(self):
+        sid = "oa-measurement.s02"
+        for refs in [[], None, "x", [{}], ["risk-is-shaped.s01#unaided"], [sid + "#astra-edits"] * 2]:
+            overlay = copy.deepcopy(self.record["editorial"])
+            overlay["sentences"][sid]["check"]["note_ids"] = refs
+            with self.subTest(refs=refs), self.assertRaisesRegex(CorpusError, "distinct research notes"):
+                self._load_edition(overlay)
+
     def test_search_answers_follow_the_order_in_the_reader(self):
         for row in self.reader.search_index():
             reading = self.reader.statement(row["id"])["reading"]

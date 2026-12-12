@@ -11,17 +11,17 @@
 // Sources. Auto select and Manual are the Library reader's two states
 // (reader/page/ModeSwitch.tsx): Auto follows the sentence on the reading line; selecting holds it.
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import type { Cite, ComparisonPair, Question, ClaimNode, Edition, EditionId, Mention, Note, SourceCard, SourceRow, Statement } from "../api";
 import { useCitationSource, useComparisons, useCorpus, useGraph, useSources, useStatement } from "../corpus";
 import { Glossed, useGloss } from "../glossary/gloss";
 import { LocalGraph } from "../graph/LocalGraph";
-import { href, navigate, type PaneView } from "../router";
+import { href, navigate, type PaneView, type QuestionKey } from "../router";
 import { ComparisonActions, OutsideEvidence, PairTest, Records } from "../compare/OutsideEvidence";
 import { StanceMark } from "../compare/StanceMark";
 import { SentenceTimeline } from "../timeline/SentenceTimeline";
 import { byPlace, placeLabels } from "../sources/where";
-import { EVIDENCE, BEARS, COMPARISON, COPY, MAP_COMPARE, MAP_EVIDENCE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, NOTE_STATUS, host } from "../words";
+import { QUESTIONS, EVIDENCE, BEARS, COMPARISON, COPY, MAP_COMPARE, MAP_EVIDENCE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, NOTE_STATUS, host } from "../words";
 import { OutGlyph } from "./glyphs";
 import { Words } from "./Words";
 
@@ -38,7 +38,7 @@ interface Props {
   /** The author's link or footnote mark that was clicked. */
   focus: string | null;
   /** A question to open under the sentence, counted from one: the address named it. */
-  ask: number | null;
+  ask: QuestionKey | null;
   note?: string;
   cite?: number;
   comparison?: string;
@@ -46,7 +46,7 @@ interface Props {
   event?: string;
   onAuto(): void;
   onManual(): void;
-  onView(view: PaneView, target?: { ask?: number; note?: string; cite?: number }): void;
+  onView(view: PaneView, target?: { ask?: QuestionKey; note?: string; cite?: number }): void;
   onSentence(sentence: string, view?: PaneView, comparison?: string): void;
   onClaim(claim: string | null): void;
   /** The sentences of this essay that make a claim of the graph: `open` the claim opened in it, `point` the card under the pointer. */
@@ -127,6 +127,18 @@ function answerCitations(sid: string, item: Question, index: number) {
   }));
 }
 
+function plainClick(event: MouseEvent<HTMLAnchorElement>) {
+  return event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+}
+
+// Only pop a visit we made from this exact question. A pasted link, a new tab
+// or any other starting point can still follow the ordinary destination.
+function returnToQuestion(event: MouseEvent<HTMLAnchorElement>) {
+  if (!plainClick(event) || window.history.state?.questionOrigin !== event.currentTarget.hash) return;
+  event.preventDefault();
+  window.history.back();
+}
+
 /** One sourced note. Closed, it shows its heading, how it bears on the sentence and whose document it cites. */
 export function NoteRow({ note, open, onOpen, passage }: { note: Note; passage?: { label: string; href: string; showClaims?: boolean }; open: boolean; onOpen(): void }) {
   const where = note.source_title ?? host(note.url);
@@ -156,7 +168,7 @@ export function NoteRow({ note, open, onOpen, passage }: { note: Note; passage?:
             </a>
             <span>{note.locator}</span>
             {note.date && <span>{dateWords(note.date)}</span>}
-            {passage && <a href={passage.href}>{passage.label}</a>}
+            {passage && <a href={passage.href} onClick={returnToQuestion}>{passage.label}</a>}
             <CitationLink occurrence={note.id} showClaims={!passage || passage.showClaims} />
           </p>
         </div>
@@ -260,7 +272,7 @@ function Lead({ text, cites, where, onCite }: { text: string; cites: readonly Ci
  * the sentences to read with this one. That last row also holds, when opened, one paragraph on
  * what the other essay says on the point. Nothing follows the list, so the graph starts under it.
  */
-function Context({ edition, statement, focus, ask, onAsk, onSentence, onOther, onCite }: { edition: Edition; statement: Statement; focus: string | null; ask: number | null; onAsk(index?: number): void; onSentence(id: string): void; onOther(): void; onCite(index: number): void }) {
+function Context({ edition, statement, focus, ask, onAsk, onSentence, onOther, onCite }: { edition: Edition; statement: Statement; focus: string | null; ask: QuestionKey | null; onAsk(index?: QuestionKey): void; onSentence(id: string): void; onOther(): void; onCite(index: number): void }) {
   const corpus = useCorpus();
   const reading = statement.reading;
   const footnotes = statement.references.filter((each) => each.kind === "footnote" && each.footnote);
@@ -269,10 +281,11 @@ function Context({ edition, statement, focus, ask, onAsk, onSentence, onOther, o
   useEffect(() => {
     setExtra(footnotes.find((each) => each.id === focus)?.id ?? null);
   }, [statement.id, focus]); // eslint-disable-line react-hooks/exhaustive-deps
-  const row = ask ? `q${ask - 1}` : extra;
+  const check = reading?.check;
+  const row = ask === "check" ? "check" : ask ? `q${ask - 1}` : extra;
   const context = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!ask || row !== `q${ask - 1}`) return;
+    if (!ask) return;
     const question = context.current?.querySelector<HTMLElement>(".ask[data-open]");
     const body = question?.closest<HTMLElement>(".pane__body");
     if (question && body) body.scrollTop += question.getBoundingClientRect().top - body.getBoundingClientRect().top;
@@ -317,6 +330,32 @@ function Context({ edition, statement, focus, ask, onAsk, onSentence, onOther, o
         </p>
       )}
       <section className="asks" aria-label="Questions about this sentence, and more on it">
+        {check && (
+          <Fold quiet label={check.q} aside={QUESTIONS.checkLabel} open={row === "check"}
+            onToggle={() => { setExtra(null); onAsk(row === "check" ? undefined : "check"); }}>
+            <p>{check.a}</p>
+            {check.note_ids.map((id) => {
+              const note = statement.notes.find((n) => n.id === id);
+              const target = { view: "read", edition: edition.info.id, sentence: statement.id, pane: "sources", ask: "check", note: id } as const;
+              return note && (
+                <p key={id} className="snote__source">
+                  <a href={href(target)} onClick={(event) => {
+                    if (!plainClick(event)) return;
+                    event.preventDefault();
+                    navigate(target, { fromQuestion: true });
+                  }}>
+                    {QUESTIONS.readNote(note.heading)}
+                  </a>
+                  <span>{[note.publisher, note.date && dateWords(note.date)].filter(Boolean).join(", ")}</span>
+                </p>
+              );
+            })}
+            <p className="snote__source">
+              {statement.events.direct.length > 0 && <a href={href({ view: "timeline", sentence: statement.id })}>{QUESTIONS.checkTimeline}</a>}
+              <a href={href({ view: "questions", checks: true })}>{QUESTIONS.moreChecks}</a>
+            </p>
+          </Fold>
+        )}
         {questions.map((item, index) => (
           <Fold key={item.q} label={item.q} aside={item.for ? READER[item.for] : undefined} open={row === `q${index}`} onToggle={() => { setExtra(null); onAsk(ask === index + 1 ? undefined : index + 1); }}>
             <p>
@@ -438,7 +477,7 @@ function SourceLine({ source, detail, row, tag, flash, self }: LineProps) {
  * facts put aside as repeating a neighbour. The earlier rounds' lists of what was looked for and
  * not found are no longer shown: later research found some of it, so a list of absences goes stale.
  */
-function Sources({ edition, statement, focus, cite, note, onNote, point, pair }: { onNote(note?: string): void; pair?: ComparisonPair; point?: string; edition: Edition; statement: Statement; focus: string | null; cite: number | null; note?: string }) {
+function Sources({ edition, statement, focus, cite, note, onNote, point, pair, fromCheck }: { fromCheck: boolean; onNote(note?: string): void; pair?: ComparisonPair; point?: string; edition: Edition; statement: Statement; focus: string | null; cite: number | null; note?: string }) {
   const corpus = useCorpus();
   const reading = statement.reading;
   // A fact put aside repeats a neighbour. Where every fact was put aside there is no neighbour in view, so they are shown.
@@ -447,7 +486,11 @@ function Sources({ edition, statement, focus, cite, note, onNote, point, pair }:
   const aside = inView.length ? statement.notes.filter((each) => each.aside) : [];
   const open = note;
   const test = pair?.test;
-  const back = test && point && pair && test.notes[edition.info.id].id === open ? {
+  const check = reading?.check;
+  const back = fromCheck && check && open && check.note_ids.includes(open) ? {
+    label: QUESTIONS.returnCheck(check.q), showClaims: true,
+    href: href({ view: "read", edition: edition.info.id, sentence: statement.id, pane: "notes", ask: "check" }),
+  } : test && point && pair && test.notes[edition.info.id].id === open ? {
     label: COMPARISON.returnTest(test.question), showClaims: true,
     href: href({ view: "compare", row: point, pair: pair.id, test: true }),
   } : undefined;
@@ -830,7 +873,7 @@ export function Pane(props: Props) {
   if (!sentence || !marks) body = <p className="view view--empty">Scroll the essay or select a sentence. Its notes appear here.</p>;
   else if (!held) body = <p className="view view--empty" role="status">{EVIDENCE.loading}</p>;
   else if (shown === "timeline") body = <SentenceTimeline selected={props.event} edition={edition} statement={held} />;
-  else if (shown === "sources") body = <Sources edition={edition} statement={held} focus={focus} cite={props.cite ? props.cite - 1 : null} note={props.note} point={props.comparison} pair={props.pair} onNote={(note) => props.onView("sources", { note })} />;
+  else if (shown === "sources") body = <Sources fromCheck={props.ask === "check"} edition={edition} statement={held} focus={focus} cite={props.cite ? props.cite - 1 : null} note={props.note} point={props.comparison} pair={props.pair} onNote={(note) => props.onView("sources", { note })} />;
   else if (shown === "compare") body = <Compare point={props.comparison} selected={props.pair} edition={edition} sentence={held.id} statement={held} onSentence={props.onSentence} />;
   else body = <Context edition={edition} statement={held} focus={focus} ask={props.ask} onAsk={(ask) => props.onView("notes", { ask })} onSentence={(id) => props.onSentence(id)} onOther={() => props.onView("compare")} onCite={(index) => props.onView("sources", { cite: index + 1 })} />;
 

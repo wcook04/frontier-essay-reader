@@ -54,6 +54,12 @@ npm --prefix web test
 
 `build/reader/manifest.json` points to immutable section, sentence, and source objects. For a local HTTP consumer, run `.venv/bin/frontier-reader serve build/reader` and fetch `http://127.0.0.1:8765/manifest.json`. The reading order arrives with each section. A selected sentence and its graph come in one further request.
 
+## Weigh the evidence
+
+[Browse the questions about evidence](https://wcook04.github.io/frontier-essay-reader/#/questions?checks=1) or open the row marked **Evidence** beside a sentence. Each question suggests a way to judge the argument. Follow a note to its source, return to the question or put the events for that sentence on a timeline.
+
+Try [which models had to wait](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s02?q=check) or [why the two KernelGen comparisons point different ways](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s01?q=check). Search for [five days](https://wcook04.github.io/frontier-essay-reader/#/questions?checks=1&find=five+days) to compare three accounts of OpenAI’s September pause.
+
 ## Following an argument
 
 On the [reasoning map](https://wcook04.github.io/frontier-essay-reader/#/map), select a claim and open **Links**. Paragraph and sentence numbers lead back to the author’s words. **Evidence** shows the research notes chosen for that claim, including later reports. A blue line joins claims across essays. Follow its label into Compare, or choose **Show on the reasoning map** in an open comparison.

@@ -27,6 +27,23 @@ describe("finding questions and their evidence", () => {
     { id: "a?2", use: "question" as const, sentence_id: "a", number: 2, heading: "Which part?", locator: "37:49 · survey" },
   ] };
   const entries = questionIndex([row], [interview]);
+  it("opens a distinct evidence question without changing numbered questions", () => {
+    const check = { q: "Who chose the sample?", a: "Follow the selection procedure.", note_ids: ["a#sample"] };
+    const checked = { ...row, check };
+    const refs = { ...interview, notes: [...interview.notes,
+      { id: "a#sample", sentence_id: "a", use: "note" as const, heading: "Training tasks", locator: "p. 49" },
+      { id: "a#other", sentence_id: "a", use: "note" as const, heading: "Separate study", locator: "p. 75" },
+    ] };
+    expect(questionIndex([checked], [refs])).toEqual(entries);
+    const checks = questionIndex([checked], [refs], true);
+    expect(filterQuestions(checks, words("sample procedure training 49"))[0]).toMatchObject({ n: "check", ref: { id: "a#sample" } });
+    expect(filterQuestions(checks, words("sample study 75"))).toEqual([]);
+    const index = buildSearchIndex([checked]);
+    expect(findMatches(index, words("sample procedure"))[0].ask).toBe("check");
+    expect(findMatches(index, words("sample rubric"))).toEqual([]);
+    for (const path of ["#/questions?checks=1&e=openai&find=task", "#/read/amodei/a?q=check",
+      "#/read/amodei/a?v=sources&q=check&n=a%23sample"]) expect(href(parse(path))).toBe(path);
+  });
   it("keeps the selected answer and its second source", () => {
     const found = filterQuestions(entries, words("Bucinca part rubric 7:49"));
     expect(found).toHaveLength(1);

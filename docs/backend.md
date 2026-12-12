@@ -324,6 +324,28 @@ Timeline. The catalogue retains the original publication date. For example,
 METR delivered its research acceleration report on 22 October, published
 the public version on 5 November and corrected its checklist on 6 November.
 
+### Questions about evidence
+
+An editorial sentence may include a `check` with `q`, `a` and ordered `note_ids`.
+It gives a question and a way to reason about the evidence. A hypothetical example
+in the answer expresses the editors’ reasoning. The notes retain the attribution,
+date and scope of each observation. The backend requires a distinct question and
+at least one note belonging to that exact sentence. Repeated references are rejected.
+
+The same object appears under `reading.check` on a statement and `check` on its
+search row. It refers to existing notes by ID so corrections to the source,
+timestamp or page carry through to the question. The older research fields
+`open` and `searched` record what earlier reviews left unresolved. The website
+never infers a current gap from those fields.
+
+The reader uses `?q=check` alongside the existing numbered answers. Opening a
+research note keeps the question key with `v=sources` and `n=<note id>`.
+The return link appears only for the question’s selected notes. The Questions
+page uses `?checks=1` to search these questions, their answers and the locations
+of the selected notes. One matching passage must cover any search terms left
+after matching the question and answer. Ordinary question numbers, source
+occurrences and the existing reader filters keep their meanings.
+
 ### Locating evidence from the reader
 
 The search index keeps each question and answer together in the same order as the

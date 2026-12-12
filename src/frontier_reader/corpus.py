@@ -984,6 +984,17 @@ class Corpus:
                     _nonempty_text(cite.get("locator"), f"{label}.locator")
                 last = end, start
             mine = {note["id"] for note in self._notes.get(sid, [])}
+            if "check" in row:
+                check = row["check"]
+                require(isinstance(check, dict) and check.keys() == {"q", "a", "note_ids"},
+                        f"{sid}: expected a question, a reading and its research notes")
+                _nonempty_text(check["q"], f"{sid}.check.q")
+                _nonempty_text(check["a"], f"{sid}.check.a")
+                require(check["q"].rstrip().endswith("?") and check["q"].casefold().strip() not in questions,
+                        f"{sid}: expected a distinct question about the evidence")
+                refs = check["note_ids"]
+                require(isinstance(refs, list) and refs and all(isinstance(ref, str) and ref in mine for ref in refs)
+                        and len(set(refs)) == len(refs), f"{sid}: cite distinct research notes on this sentence")
             first, aside = row["notes_first"], row["notes_drop"]
             require(set(first) | set(aside) <= mine and not set(first) & set(aside), f"{sid}: note order names a note of another sentence")
         for key, source in self._cited_sources.items():
@@ -1503,7 +1514,7 @@ class Corpus:
                       for index in self._primer_by_sentence.get(key, [])]
         return {**{field: row[field] for field in ("kind", "open", "searched", "other_essay")},
                 "commentary": lead["commentary"], "cites": cites, "questions": questions, "connects": links, "caveat": lead["caveat"],
-                "background": background}
+                "background": background, **({"check": lead["check"]} if "check" in lead else {})}
 
     def _comparison(self, key: str, *, details: bool = False) -> dict:
         row = self._comparisons[key]
@@ -1634,13 +1645,16 @@ class Corpus:
             record = {"id": key, "edition_id": edition_id, "text": row["original_text"], "notes": evidence,
                       "plain_language": note["plain_language"], "commentary": lead.get("commentary", ""), "questions": asked,
                       "topic_ids": row["topic_ids"], "terms": terms}
+            if "check" in lead:
+                record["check"] = lead["check"]
             self._search_rows.append(record)
             explains = self._research.get(key, {}).get("explains", "")
             answers = [item["a"] for item in lead.get("questions", [])]
             evidence_text = " ".join(item.get(field, "") for item in self._notes.get(key, [])
                                      for field in ("heading", "text", "tells", "locator"))
             text = " ".join([record["text"], record["plain_language"], note["reader_context"], explains,
-                             record["commentary"], *(item["q"] for item in asked), *answers, *terms, evidence_text])
+                             record["commentary"], *(item["q"] for item in asked), *answers, *terms, evidence_text,
+                             *(lead["check"][field] for field in ("q", "a") if "check" in lead)])
             self._search_tokens.append(set(_words(text)) | source_terms[key])
 
     def search_index(self) -> list[dict]:
@@ -1663,7 +1677,8 @@ class Corpus:
                 continue
             author = " ".join(_words(row["text"]))
             note = " ".join(_words(" ".join([row["plain_language"], row["commentary"], *(item[field] for item in row["questions"] for field in ("q", "a")),
-                                            *(item[field] for item in row["notes"] for field in ("text", "tells"))])))
+                                            *(item[field] for item in row["notes"] for field in ("text", "tells")),
+                                            *(row["check"][field] for field in ("q", "a") if "check" in row)])))
             score = 2 if normalized in author else int(normalized in note)
             ranked.append((-score, i, row))
         return [row for _, _, row in sorted(ranked)[:limit]]

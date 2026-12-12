@@ -4,6 +4,14 @@ The interface in [`web/`](../web/src/main.tsx) shows the two essays word for wor
 
 ## Following a question through the site
 
+On **Questions**, choose **Weigh the evidence** to find a question by its wording,
+the reasoning behind it or a place in a source. The essay selector and search
+stay in place when you switch between that list and **Explanations**.
+In **Context**, the row marked **Evidence** opens the same question. Each link
+below it opens a specific research note with its citation. **Back to the question**
+returns to the reasoning. The timeline link shows the events for the selected
+sentence, including related events that give context.
+
 A sentence may address several questions. If you follow a quotation from Compare, the panel opens that question first. The tab says **Compare** when only one author proposes something. You can check **Sources** and return to the same question, or switch essays with `e` to see the other author’s passage. Under each sentence in the two short summaries, the paragraph numbers link to the passages it draws on.
 
 Within an essay, select a line’s label or choose **Read this link** in the **Links** tab. Both claims stay on screen. The heading tells you whether the author makes the connection or the site infers it. The explanation, a research note and the author’s sentences appear together. **Back to links** or Escape brings you back to the row you opened. The address `#/map?c=<claim>&v=links&link=<other>` keeps the starting claim. Opening the note adds `&n=<note>`. You can search the label or the explanation with `/`.

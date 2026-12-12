@@ -5,7 +5,7 @@
 import { useMemo } from "react";
 import type { CitedRow, EditionId, ReaderKind, SearchRow, SourceRow } from "../api";
 import { useCited, useCorpus, useSearchRows, useSources } from "../corpus";
-import { href, navigate, type Route } from "../router";
+import { href, navigate, type QuestionKey, type Route } from "../router";
 import { excerpt, includesTerm, words } from "../SearchPalette";
 import { placeLabels } from "../sources/where";
 import { EVIDENCE, QUESTIONS, READER, SEARCH } from "../words";
@@ -24,7 +24,7 @@ interface Reference {
 interface Asked {
   sid: string;
   edition: EditionId;
-  n: number;
+  n: QuestionKey;
   q: string;
   a: string;
   for: ReaderKind;
@@ -34,18 +34,27 @@ interface Asked {
   refs: Reference[];
 }
 
-export function questionIndex(rows: SearchRow[], sources: (SourceRow | CitedRow)[]): Asked[] {
+export function questionIndex(rows: SearchRow[], sources: (SourceRow | CitedRow)[], checks = false): Asked[] {
   const refs = new Map<string, Reference[]>();
   for (const source of sources) {
     for (const note of source.notes) {
-      if (note.use !== "question" || !note.number) continue;
-      const key = `${note.sentence_id}?${note.number}`;
-      const text = ["publisher" in source && source.publisher, source.title, note.locator].filter(Boolean).join(" · ");
+      if (checks ? note.use !== "note" : note.use !== "question" || !note.number) continue;
+      const key = checks ? note.id : `${note.sentence_id}?${note.number}`;
+      const text = ["publisher" in source && source.publisher, source.title, checks && note.heading, note.locator].filter(Boolean).join(" · ");
       const list = refs.get(key) ?? [];
       list.push({ id: note.id, source: source.id, text, terms: words(text).join(" ") });
       refs.set(key, list);
     }
   }
+  if (checks) return rows.flatMap((row): Asked[] => {
+    const item = row.check;
+    if (!item) return [];
+    return [{
+      sid: row.id, edition: row.edition_id, n: "check", topic: row.topic_ids[0], for: "",
+      q: item.q, a: item.a, question: words(item.q).join(" "), answer: words(item.a).join(" "),
+      refs: item.note_ids.flatMap((id) => refs.get(id) ?? []),
+    }];
+  });
   return rows.flatMap((row) => row.questions.map((item, i) => ({
     ...item, sid: row.id, edition: row.edition_id, n: i + 1, topic: row.topic_ids[0],
     question: words(item.q).join(" "), answer: words(item.a).join(" "),
@@ -73,11 +82,12 @@ export function QuestionsPage({ route }: { route: Route }) {
   const rows = useSearchRows(true);
   const sources = useSources();
   const cited = useCited();
+  const checks = route.view === "questions" && !!route.checks;
   const reader = route.view === "questions" ? route.reader : undefined;
   const only = route.view === "questions" ? route.edition : undefined;
   const query = route.view === "questions" ? route.find ?? "" : "";
   const tokens = useMemo(() => words(query), [query]);
-  const all = useMemo(() => questionIndex(rows ?? [], [...(sources ?? []), ...(cited ?? [])]), [rows, sources, cited]);
+  const all = useMemo(() => questionIndex(rows ?? [], [...(sources ?? []), ...(cited ?? [])], checks), [rows, sources, cited, checks]);
   const hits = useMemo(() => filterQuestions(all, tokens), [all, tokens]);
   // Counts show how many questions each button would reveal with the
   // other filter and search term left in place.
@@ -88,13 +98,13 @@ export function QuestionsPage({ route }: { route: Route }) {
   for (const each of withinEssay) counts.set(each.for, (counts.get(each.for) ?? 0) + 1);
   const loading = !rows || (tokens.length > 0 && (!sources || !cited));
   const filtered = !!query || reader !== undefined || !!only;
-  const go = (next: { reader?: ReaderKind; edition?: EditionId; find?: string }) =>
-    navigate({ view: "questions", reader, edition: only, find: query, ...next }, { replace: true });
+  const go = (next: { checks?: boolean; reader?: ReaderKind; edition?: EditionId; find?: string }) =>
+    navigate({ view: "questions", checks, reader, edition: only, find: query, ...next }, { replace: true });
 
   return (
     <div className="page qsp">
       <h1 className="page__title">{QUESTIONS.title}</h1>
-      {rows && <p className="page__lede">{QUESTIONS.intro(all.length)}</p>}
+      {rows && <p className="page__lede">{checks ? QUESTIONS.checkIntro(all.length) : QUESTIONS.intro(all.length)}</p>}
 
       <div className="qsp__tools">
         <label className="qsp__filter">
@@ -111,7 +121,15 @@ export function QuestionsPage({ route }: { route: Route }) {
             </button>
           ))}
         </div>
-        <div className="seg" role="group" aria-label={QUESTIONS.reader}>
+        <div className="seg" role="group" aria-label={QUESTIONS.mode}>
+          <button type="button" className="seg__side" aria-pressed={!checks} onClick={() => go({ checks: false })}>
+            {QUESTIONS.answers}
+          </button>
+          <button type="button" className="seg__side" aria-pressed={checks} onClick={() => go({ checks: true, reader: undefined })}>
+            {QUESTIONS.checks}
+          </button>
+        </div>
+        {!checks && <div className="seg" role="group" aria-label={QUESTIONS.reader}>
           <button type="button" className="seg__side" aria-pressed={reader === undefined} onClick={() => go({ reader: undefined })}>
             {QUESTIONS.all} <span className="count">{withinEssay.length}</span>
           </button>
@@ -120,7 +138,7 @@ export function QuestionsPage({ route }: { route: Route }) {
               {kind ? READER[kind] : QUESTIONS.general} <span className="count">{counts.get(kind) ?? 0}</span>
             </button>
           ))}
-        </div>
+        </div>}
       </div>
       {(filtered || loading) && (
         <div className="qsp__status">

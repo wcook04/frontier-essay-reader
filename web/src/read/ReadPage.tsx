@@ -8,7 +8,7 @@
 
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { prefetch, useComparisons, useCorpus } from "../corpus";
-import { navigate, PANES, type PaneView, type Route } from "../router";
+import { navigate, PANES, type PaneView, type QuestionKey, type Route } from "../router";
 import { reducedMotion } from "../theme";
 import { Contents } from "./Contents";
 import { Essay, sentenceAt, type Pick } from "./Essay";
@@ -19,7 +19,7 @@ import "./read.css";
 const EssaySources = lazy(() => import("../sources/EssaySources").then((m) => ({ default: m.EssaySources })));
 
 type ReadRoute = Extract<Route, { view: "read" }>;
-type PickEvidence = { ask?: number; note?: string; cite?: number };
+type PickEvidence = { ask?: QuestionKey; note?: string; cite?: number };
 
 const editable = (target: EventTarget | null) => target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
 const POINT_DWELL = 160;

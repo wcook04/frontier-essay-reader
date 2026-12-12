@@ -10,6 +10,8 @@
 //   #/sources?s=<source>&page=<pdf page> or &t=<seconds>  references at that location
 //   #/sources?s=<source>&e=<event>&r=<comparison>&ref=<n>   return to this dated citation
 //   #/timeline?e=<event>&r=<comparison>&ref=<n>  the nth source of that event
+//   #/read/<essay>/<sentence>?q=check  the evidence question, also retained on its source notes
+//   #/questions?checks=1              questions about weighing the evidence
 //   #/questions?for=<kind of reader>&e=<essay>&find=<words>
 //   #/background?p=<piece>            what to know before reading; p opens one piece
 //   #/glossary?t=<term>               every defined term; t opens one
@@ -22,9 +24,11 @@ import { READER } from "./words";
 export type PaneView = "notes" | "timeline" | "sources" | "compare";
 export const PANES: readonly PaneView[] = ["notes", "timeline", "sources", "compare"];
 
+export type QuestionKey = number | "check";
+
 export type Route =
-  | { view: "read"; edition: EditionId; sentence?: string; pane: PaneView; claim?: string; ask?: number; note?: string; cite?: number; row?: string; pair?: string; event?: string }
-  | { view: "questions"; reader?: ReaderKind; edition?: EditionId; find?: string }
+  | { view: "read"; edition: EditionId; sentence?: string; pane: PaneView; claim?: string; ask?: QuestionKey; note?: string; cite?: number; row?: string; pair?: string; event?: string }
+  | { view: "questions"; reader?: ReaderKind; checks?: boolean; edition?: EditionId; find?: string }
   | { view: "background"; piece?: number }
   | { view: "glossary"; term?: string }
   | { view: "compare"; row?: string; pair?: string; test?: boolean }
@@ -84,7 +88,8 @@ export function parse(hash: string): Route {
   if (parts[0] === "questions") {
     const reader = params.get("for");
     const edition = params.get("e");
-    return { view: "questions", reader: reader === "general" ? "" : reader && Object.hasOwn(READER, reader) ? reader as ReaderKind : undefined,
+    const checks = params.get("checks") === "1";
+    return { view: "questions", ...(checks ? { checks: true } : {}), reader: checks ? undefined : reader === "general" ? "" : reader && Object.hasOwn(READER, reader) ? reader as ReaderKind : undefined,
       edition: edition === "amodei" || edition === "openai" ? edition : undefined,
       find: params.get("find") || undefined };
   }
@@ -101,7 +106,7 @@ export function parse(hash: string): Route {
     // An older link to the research notes opens Sources, which now holds them.
     pane: PANES.find((pane) => pane === params.get("v")) ?? (params.get("v") === "evidence" ? "sources" : "notes"),
     claim: params.get("c") ?? undefined,
-    ask: ordinal(params.get("q")),
+    ask: params.get("q") === "check" ? "check" : ordinal(params.get("q")),
     note: params.get("n") || undefined,
     cite: ordinal(params.get("cite")),
     // A question belongs to the sentence, including while its sources are open.
@@ -151,7 +156,8 @@ export function href(route: Route): string {
     }
     if (route.view === "background" && route.piece !== undefined) params.set("p", String(route.piece));
     if (route.view === "glossary" && route.term) params.set("t", route.term);
-    if (route.view === "questions" && route.reader !== undefined) params.set("for", route.reader || "general");
+    if (route.view === "questions" && route.checks) params.set("checks", "1");
+    else if (route.view === "questions" && route.reader !== undefined) params.set("for", route.reader || "general");
     if (route.view === "questions" && route.edition) params.set("e", route.edition);
     if (route.view === "questions" && route.find) params.set("find", route.find);
   }
@@ -163,11 +169,11 @@ export function href(route: Route): string {
   return `#/${path}${query ? `?${query}` : ""}`;
 }
 
-export function navigate(route: Route, options: { replace?: boolean } = {}): void {
+export function navigate(route: Route, options: { replace?: boolean; fromQuestion?: boolean } = {}): void {
   const next = href(route);
   if (next === window.location.hash) return;
   if (options.replace) window.history.replaceState(null, "", next);
-  else window.history.pushState(null, "", next);
+  else window.history.pushState(options.fromQuestion ? { questionOrigin: window.location.hash } : null, "", next);
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
 

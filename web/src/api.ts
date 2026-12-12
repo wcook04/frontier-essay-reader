@@ -169,8 +169,16 @@ export type Party = "author" | "company" | "government" | "independent" | "acade
 /** What a sentence is doing: stating a fact, reporting the author's own company, forecasting, proposing, and so on. */
 export type SentenceKind = "fact" | "own_report" | "forecast" | "proposal" | "argument" | "value" | "definition" | "transition";
 
+/** A way to test a reading against one or more notes on the same sentence. */
+export interface EvidenceQuestion {
+  q: string;
+  a: string;
+  note_ids: string[];
+}
+
 /** What the research adds to a sentence as a whole. */
 export interface Reading {
+  check?: EvidenceQuestion;
   kind: SentenceKind;
   /** The paragraph a reader sees first: what the sentence means, the background it assumes and how the thing it describes works. */
   commentary?: string;
@@ -559,6 +567,7 @@ export interface SearchRow {
   /** The paragraph beside the sentence, and the questions answered under it. */
   commentary: string;
   questions: { q: string; a: string; for: ReaderKind }[];
+  check?: EvidenceQuestion;
   topic_ids: string[];
   terms: string[];
 }

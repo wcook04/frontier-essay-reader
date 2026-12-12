@@ -167,6 +167,15 @@ export const MAP_SHORT = "Map";
 
 export const QUESTIONS = {
   title: "Questions",
+  mode: "Choose a set of questions",
+  answers: "Explanations",
+  checks: "Weigh the evidence",
+  checkIntro: (n: number) => `Explore ${n} questions about what the evidence shows. Each opens beside the sentence it concerns, with links to the research and timeline.`,
+  checkLabel: "Evidence",
+  readNote: (title: string) => `Read the note · ${title}`,
+  returnCheck: (q: string) => `Back to the question · ${q}`,
+  checkTimeline: "See the timeline for this sentence",
+  moreChecks: "More questions about the evidence",
   intro: (n: number) => `Explore ${n.toLocaleString("en-GB")} questions across both essays. Choose a question to read the answer beside the sentence that prompted it.`,
   search: "Search questions, answers and sources",
   hint: "Try a phrase, a name or a timestamp",

@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CitedRow, DatedEvent, Graph, NoteRef, SearchRow, SourceRow } from "./api";
 import { useCited, useCorpus, useGraph, useSearchRows, useSources, useTimeline } from "./corpus";
-import { evidenceRoute, navigate, type Route } from "./router";
-import { SEARCH, dayWords, host } from "./words";
+import { evidenceRoute, navigate, type QuestionKey, type Route } from "./router";
+import { QUESTIONS, SEARCH, dayWords, host } from "./words";
 
 const fold = (text: string) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/×/g, "x");
 // A time or decimal score is one search term. Retain the original text for display.
@@ -16,14 +16,14 @@ export function includesTerm(terms: string, token: string) {
   return /^\d+(?:[.:]\d+)+$/.test(token) ? ` ${terms} `.includes(` ${token} `) : terms.includes(token);
 }
 
-function passage(text: string, label: string, priority: number, ask?: number) {
+function passage(text: string, label: string, priority: number, ask?: QuestionKey) {
   return { text, label, priority, ask, normalized: words(text).join(" ") };
 }
 
 type Passage = ReturnType<typeof passage>;
 type IndexedSource = SourceRow | CitedRow;
 type Entry = { fields: Passage[] } & (
-  | { row: SearchRow; question?: number }
+  | { row: SearchRow; question?: QuestionKey }
   | { source: IndexedSource; note?: NoteRef }
   | { event: DatedEvent }
   | { target: Extract<Route, {view: "map" | "compare" | "timeline"}>; key: string; sid?: string }
@@ -52,6 +52,8 @@ export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[
       passage(row.commentary, SEARCH.commentary, 4),
       ...row.terms.map((term) => passage(term, SEARCH.term, 1)),
     ] });
+    if (row.check) entries.push({ row, question: "check",
+      fields: [passage(row.check.q, QUESTIONS.checks, 3, "check"), passage(row.check.a, QUESTIONS.checks, 2, "check")] });
     row.questions.forEach(({ q, a }, i) => entries.push({ row, question: i + 1,
       fields: [passage(q, SEARCH.question, 3, i + 1), passage(a, SEARCH.answer, 2, i + 1)] }));
   }
