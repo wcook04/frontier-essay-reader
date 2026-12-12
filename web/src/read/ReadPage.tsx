@@ -26,6 +26,11 @@ const POINT_DWELL = 160;
 /** How long a preview outlasts the pointer leaving its sentence: long enough to reach the pane that shows it. */
 const LEAVE_DWELL = 450;
 
+function essayBottom() {
+  const pane = document.querySelector<HTMLElement>(".read .pane");
+  return pane && getComputedStyle(pane).position === "fixed" ? pane.getBoundingClientRect().top : window.innerHeight;
+}
+
 export function ReadPage({ route }: { route: ReadRoute }) {
   const corpus = useCorpus();
   const edition = corpus.editions[route.edition];
@@ -52,7 +57,9 @@ export function ReadPage({ route }: { route: ReadRoute }) {
   const span = useCallback((sentence: string) => column.current?.querySelector<HTMLElement>(`.s[data-s="${CSS.escape(sentence)}"]`) ?? null, []);
   const readingLine = () => {
     const top = document.querySelector<HTMLElement>(".topbar")?.offsetHeight ?? 56;
-    return top + (window.innerHeight - top) * 0.3;
+    // On a phone the bottom part of the window belongs to Context.
+    const bottom = essayBottom();
+    return top + (bottom - top) * 0.3;
   };
 
   /** Put a sentence on the reading line, at once. */
@@ -85,7 +92,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
       void document.fonts?.ready.then(() => held.current?.sentence === sentence && placeOn(sentence));
     } else {
       held.current = null;
-      setFollow(sentenceAt(column.current!, readingLine()));
+      setFollow(window.scrollY < 24 ? edition.order[0] : sentenceAt(column.current!, readingLine()));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route.edition]);
@@ -150,7 +157,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
   const inView = useCallback((el: HTMLElement) => {
     const rect = el.getBoundingClientRect();
     const top = (document.querySelector<HTMLElement>(".topbar")?.offsetHeight ?? 56) + 24;
-    return rect.top >= top && rect.bottom <= window.innerHeight - 40;
+    return rect.top >= top && rect.bottom <= essayBottom() - 16;
   }, []);
   const bring = useCallback(
     (el: HTMLElement | null) => {
@@ -356,6 +363,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
         pair={pair}
         event={route.event}
         onAuto={release}
+        onReturn={() => subject && placeOn(subject)}
         onManual={() => subject && select(subject)}
         onView={setView}
         onSentence={(id, view, row) => select(id, view, false, row)}

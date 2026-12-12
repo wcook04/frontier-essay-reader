@@ -4,8 +4,8 @@
 //                    questions you might ask here with their answers, and related sentences
 //   Sources          the author's own links, then what the research found, one fact a row with its source
 //   OpenAI on this   what the other essay says on the same point (or "Amodei on this")
-// A tab the sentence has nothing for is greyed out. Under the tabs the graph stays in view: the
-// claim the sentence makes and the essay's other claims that bear on it.
+// A tab the sentence has nothing for is greyed out. The reader can open the graph
+// for the claim this sentence makes and the other claims that bear on it.
 //
 // A name of a source inside a note is a link to that source, and the same source is listed under
 // Sources. Auto select and Manual are the Library reader's two states
@@ -20,8 +20,9 @@ import { href, navigate, type PaneView, type QuestionKey } from "../router";
 import { ComparisonActions, OutsideEvidence, PairTest, Records } from "../compare/OutsideEvidence";
 import { StanceMark } from "../compare/StanceMark";
 import { SentenceTimeline } from "../timeline/SentenceTimeline";
-import { byPlace, placeLabels } from "../sources/where";
-import { QUESTIONS, EVIDENCE, BEARS, COMPARISON, COPY, MAP_COMPARE, MAP_EVIDENCE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, NOTE_STATUS, host } from "../words";
+import { byPlace, placeLabels, sentenceLabel } from "../sources/where";
+import { useTour } from "../tourState";
+import { READING, QUESTIONS, EVIDENCE, BEARS, COMPARISON, COPY, MAP_COMPARE, MAP_EVIDENCE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, NOTE_STATUS, host } from "../words";
 import { OutGlyph } from "./glyphs";
 import { Words } from "./Words";
 
@@ -46,6 +47,7 @@ interface Props {
   event?: string;
   onAuto(): void;
   onManual(): void;
+  onReturn(): void;
   onView(view: PaneView, target?: { ask?: QuestionKey; note?: string; cite?: number }): void;
   onSentence(sentence: string, view?: PaneView, comparison?: string): void;
   onClaim(claim: string | null): void;
@@ -57,15 +59,15 @@ interface Props {
   onEngage(): void;
 }
 
-const GRAPH_KEY = "fer-graph-8";
-/** Under which tabs the graph is open. Under Context it is; under the others it waits behind its bar. */
-type GraphOpen = Record<PaneView, boolean>;
-const GRAPH_DEFAULT: GraphOpen = { notes: true, timeline: false, sources: false, compare: false };
+// The previous version saved its defaults even if no one touched the graph.
+// Only an explicit choice should open it on a future visit.
+const GRAPH_KEY = "fer-graph-choice";
+type GraphOpen = Partial<Record<PaneView, boolean>>;
 const readGraph = (): GraphOpen => {
   try {
-    return { ...GRAPH_DEFAULT, ...(JSON.parse(localStorage.getItem(GRAPH_KEY) ?? "{}") as Partial<GraphOpen>) };
+    return JSON.parse(localStorage.getItem(GRAPH_KEY) ?? "{}") ?? {};
   } catch {
-    return GRAPH_DEFAULT;
+    return {};
   }
 };
 
@@ -288,7 +290,16 @@ function Context({ edition, statement, focus, ask, onAsk, onSentence, onOther, o
     if (!ask) return;
     const question = context.current?.querySelector<HTMLElement>(".ask[data-open]");
     const body = question?.closest<HTMLElement>(".pane__body");
-    if (question && body) body.scrollTop += question.getBoundingClientRect().top - body.getBoundingClientRect().top;
+    if (!question || !body) return;
+    const answer = question.getBoundingClientRect();
+    const frame = body.getBoundingClientRect();
+    // Preserve the explanation above a short answer. For long answers keep
+    // the question visible and let the reader scroll through its sources.
+    if (answer.top < frame.top || answer.bottom > frame.bottom) {
+      body.scrollTop += answer.top < frame.top || answer.height > frame.height - 20
+        ? answer.top - frame.top
+        : answer.bottom - frame.bottom + 12;
+    }
   }, [row, ask, statement.id]);
   const toggle = (id: string) => () => {
     setExtra(row === id ? null : id);
@@ -712,13 +723,11 @@ function Compare({ edition, sentence, statement, onSentence, point, selected }: 
  * those sentences and brings the nearest into view. "Back to the sentence" (or Escape, or the
  * browser's Back) returns the graph and the essay to the sentence in hand.
  */
-function GraphDock({ edition, statement, claim, tab, onSentence, onClaim, onPlaces }: { edition: Edition; statement: Statement; claim: string | null; tab: PaneView; onSentence(id: string): void; onClaim(id: string | null): void; onPlaces: Props["onPlaces"] }) {
+function GraphDock({ edition, statement, claim, onSentence, onClaim, onPlaces }: { edition: Edition; statement: Statement; claim: string | null; onSentence(id: string): void; onClaim(id: string | null): void; onPlaces: Props["onPlaces"] }) {
   const corpus = useCorpus();
-  const graph = useGraph();
+  const graph = useGraph(!!claim);
   const [note, setNote] = useState<{ id: string; title: string; text: string } | null>(null);
-  const [open, setOpen] = useState(readGraph);
   const [drawn, setDrawn] = useState(0);
-  const hidden = !open[tab];
   const roots = statement.argument.roots;
   const subject = claim ?? roots[0] ?? null;
   // The claims around the sentence arrive with it; a claim opened from the graph needs the whole graph.
@@ -733,13 +742,6 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim, onPlac
     return { nodes: statement.argument.nodes, edges: statement.argument.edges };
   }, [claim, graph, statement, subject]);
   useEffect(() => setNote(null), [subject]);
-  useEffect(() => {
-    try {
-      localStorage.setItem(GRAPH_KEY, JSON.stringify(open));
-    } catch {
-      /* storage unavailable: the choice lasts until the page closes */
-    }
-  }, [open]);
   const center = local?.nodes.find((node) => node.id === subject);
   const under = note ? local?.nodes.find((node) => node.id === note.id) : undefined;
   // Where the essay being read makes the opened claim, and the claim under the pointer.
@@ -759,10 +761,10 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim, onPlac
   const pointed = under && under.id !== subject ? under : undefined;
   const link = pointed ? local.edges.find((edge) => (edge.from === subject && edge.to === pointed.id) || (edge.to === subject && edge.from === pointed.id)) : undefined;
   return (
-    <section className="dock" aria-label="Graph of the claims around this sentence" data-hidden={hidden ? "" : undefined}>
+    <section className="dock" aria-label="Graph of the claims around this sentence">
       <div className="dock__bar">
         <strong className="dock__name">Graph</strong>
-        {!hidden && roots.length > 1 && subject && roots.includes(subject) && (
+        {roots.length > 1 && subject && roots.includes(subject) && (
           <select className="dock__claims" aria-label={MAP_COMPARE.roots} value={subject} title={center.title}
             onChange={(event) => onClaim(event.target.value === roots[0] ? null : event.target.value)}>
             {roots.map((id) => (
@@ -783,56 +785,49 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim, onPlac
         <a className="dock__map" href={href({ view: "map", claim: subject })}>
           Whole map
         </a>
-        <button type="button" className="dock__toggle" aria-expanded={!hidden} onClick={() => setOpen((was) => ({ ...was, [tab]: hidden }))}>
-          {hidden ? "Show" : "Hide"}
-        </button>
       </div>
-      {!hidden && (
-        <>
-          {/* The least the drawing is given. Whatever height the notes above leave is added to it (read.css). */}
-          <div className="dock__canvas" style={{ height: `clamp(6.5rem, ${drawn + 26}px, 30vh)` }}>
-            <LocalGraph otherEssay={corpus.short(corpus.other(edition.info.id))} nodes={local.nodes} edges={local.edges} subject={subject} home={claim ? roots : []} moreHref={href({ view: "map", claim: subject })} onOpen={(id) => (id === subject ? undefined : onClaim(id === roots[0] ? null : id))} onNote={setNote} onHeight={setDrawn} />
-          </div>
-          {/* Every line this caption can show is laid in the same cell, so its height is that of the
-              longest and the drawing above it never moves when the pointer crosses a card. */}
-          <div className="dock__explain" aria-live="polite">
-            <p data-on={pointed && link ? undefined : ""}>
-              <strong>{center.title}.</strong> {center.text}{" "}
-              {local.edges.some((edge) => edge.note_id) && <>
-                <a className="textlink" href={href({ view: "map", claim: subject, panel: "links" })}>
-                  {MAP_COMPARE.links}
-                </a>{" "}
-              </>}
-              <span className="dock__places">
-                {claim ? "Marked with a dashed line at" : "From"} <Places edition={edition} sentences={center.sentence_ids} onSentence={onSentence} />.
-              </span>
-            </p>
-            {local.nodes
-              .filter((node) => node.id !== subject)
-              .map((node) => {
-                const edge = local.edges.find((each) => (each.from === subject && each.to === node.id) || (each.to === subject && each.from === node.id));
-                if (!edge) return null;
-                const on = pointed?.id === node.id;
-                return (
-                  <p key={node.id} data-on={on ? "" : undefined} aria-hidden={on ? undefined : true}>
-                    <strong>{node.title}.</strong> {edge.reads_as ?? edge.why}{" "}
-                    {edge.comparison_id ? (
-                      <span className="dock__basis comparison-link">{MAP_COMPARE.with(corpus.short(corpus.other(edition.info.id)))}</span>
-                    ) : edge.basis === "stated" ? (
-                      <span className="dock__basis" title="The author makes this link in the essay">
-                        Stated in <Places edition={edition} sentences={edge.stated_in.filter((id) => edition.marks.has(id))} onSentence={onSentence} />
-                      </span>
-                    ) : edge.basis === "reconstructed" ? (
-                      <span className="dock__basis" title="The author does not make this link in so many words. It is this site’s reading of the argument.">
-                        {MAP_EVIDENCE.reading}
-                      </span>
-                    ) : null}
-                  </p>
-                );
-              })}
-          </div>
-        </>
-      )}
+      {/* The least the drawing is given. Whatever height the notes above leave is added to it (read.css). */}
+      <div className="dock__canvas" style={{ height: `clamp(6.5rem, ${drawn + 26}px, 30vh)` }}>
+        <LocalGraph otherEssay={corpus.short(corpus.other(edition.info.id))} nodes={local.nodes} edges={local.edges} subject={subject} home={claim ? roots : []} moreHref={href({ view: "map", claim: subject })} onOpen={(id) => (id === subject ? undefined : onClaim(id === roots[0] ? null : id))} onNote={setNote} onHeight={setDrawn} />
+      </div>
+      {/* Every line this caption can show is laid in the same cell, so its height is that of the
+          longest and the drawing above it never moves when the pointer crosses a card. */}
+      <div className="dock__explain" aria-live="polite">
+        <p data-on={pointed && link ? undefined : ""}>
+          <strong>{center.title}.</strong> {center.text}{" "}
+          {local.edges.some((edge) => edge.note_id) && <>
+            <a className="textlink" href={href({ view: "map", claim: subject, panel: "links" })}>
+              {MAP_COMPARE.links}
+            </a>{" "}
+          </>}
+          <span className="dock__places">
+            {claim ? "Marked with a dashed line at" : "From"} <Places edition={edition} sentences={center.sentence_ids} onSentence={onSentence} />.
+          </span>
+        </p>
+        {local.nodes
+          .filter((node) => node.id !== subject)
+          .map((node) => {
+            const edge = local.edges.find((each) => (each.from === subject && each.to === node.id) || (each.to === subject && each.from === node.id));
+            if (!edge) return null;
+            const on = pointed?.id === node.id;
+            return (
+              <p key={node.id} data-on={on ? "" : undefined} aria-hidden={on ? undefined : true}>
+                <strong>{node.title}.</strong> {edge.reads_as ?? edge.why}{" "}
+                {edge.comparison_id ? (
+                  <span className="dock__basis comparison-link">{MAP_COMPARE.with(corpus.short(corpus.other(edition.info.id)))}</span>
+                ) : edge.basis === "stated" ? (
+                  <span className="dock__basis" title="The author makes this link in the essay">
+                    Stated in <Places edition={edition} sentences={edge.stated_in.filter((id) => edition.marks.has(id))} onSentence={onSentence} />
+                  </span>
+                ) : edge.basis === "reconstructed" ? (
+                  <span className="dock__basis" title="The author does not make this link in so many words. It is this site’s reading of the argument.">
+                    {MAP_EVIDENCE.reading}
+                  </span>
+                ) : null}
+              </p>
+            );
+          })}
+      </div>
     </section>
   );
 }
@@ -877,6 +872,22 @@ export function Pane(props: Props) {
   else if (shown === "compare") body = <Compare point={props.comparison} selected={props.pair} edition={edition} sentence={held.id} statement={held} onSentence={props.onSentence} />;
   else body = <Context edition={edition} statement={held} focus={focus} ask={props.ask} onAsk={(ask) => props.onView("notes", { ask })} onSentence={(id) => props.onSentence(id)} onOther={() => props.onView("compare")} onCite={(index) => props.onView("sources", { cite: index + 1 })} />;
 
+  const [graphs, setGraphs] = useState(readGraph);
+  const { previewGraph } = useTour();
+  const paneBody = useRef<HTMLDivElement>(null);
+  const graphOpen = !!claim || previewGraph || graphs[shown] === true;
+  const toggleGraph = () => {
+    const next = { ...graphs, [shown]: !graphOpen };
+    setGraphs(next);
+    if (claim) props.onClaim(null);
+    try {
+      localStorage.setItem(GRAPH_KEY, JSON.stringify(next));
+    } catch {
+      // Keep the choice for this session when storage is disabled.
+    }
+  };
+  const location = sentence && `${corpus.short(edition.info.id)} ${sentenceLabel(edition, sentence)}`;
+  const pinned = state === "selected";
   return (
     <aside
       className="pane"
@@ -886,15 +897,33 @@ export function Pane(props: Props) {
       onPointerLeave={() => props.onInside(false)}
       onPointerDownCapture={(event) => state === "preview" && !(event.target as HTMLElement).closest(".mode-switch") && props.onEngage()}
     >
+      <div className="tabs" role="tablist" aria-label="What to show for this sentence">
+        {tabs.map((tab, index) => (
+          <button key={tab.id} type="button" role="tab" className="tabs__tab" aria-selected={shown === tab.id} disabled={!sentence || !has[tab.id]} title={sentence && !has[tab.id] ? tab.none : undefined} aria-keyshortcuts={String(index + 1)} onClick={() => {
+              if (tab.id === "notes" && paneBody.current) paneBody.current.scrollTop = 0;
+              props.onView(tab.id);
+            }}>
+            {tab.label}
+          </button>
+        ))}
+      </div>
+      {/* A new passage starts at the top. A linked answer, source or event then positions itself. */}
+      <div ref={paneBody} key={held?.id + ":" + shown} className="pane__body" role="tabpanel" aria-busy={!!sentence && !ready} inert={!!held && !ready}>
+        {body}
+      </div>
       <div className="pane__band">
-        <div className="mode-switch" role="group" aria-label="What the pane follows">
-          <button type="button" className={`mode-switch__side${state !== "selected" ? " is-on" : ""}`} aria-pressed={state !== "selected"} title="Auto select: the pane follows the sentence you are reading" aria-keyshortcuts="Escape" onClick={state === "selected" ? props.onAuto : undefined}>
-            Auto select
+        {location && <button type="button" className="pane__place textlink" title={READING.returnTo(location)}
+          onClick={props.onReturn}>{location}</button>}
+        <button type="button" className="mode-switch textlink" disabled={!sentence}
+          title={pinned ? READING.resumeHint : READING.pinHint} aria-keyshortcuts={pinned ? "Escape" : undefined}
+          onClick={pinned ? props.onAuto : props.onManual}>
+          {pinned ? READING.resume : READING.pin}
+        </button>
+        {ready && ready.argument.roots.length > 0 && (
+          <button type="button" className="dock__toggle" aria-expanded={graphOpen} title={READING.graphTip} onClick={toggleGraph}>
+            {graphOpen ? READING.hideGraph : READING.showGraph}
           </button>
-          <button type="button" className={`mode-switch__side${state === "selected" ? " is-on" : ""}`} aria-pressed={state === "selected"} title="Manual: the pane stays on the sentence you selected" disabled={state !== "selected" && !sentence} onClick={state === "selected" ? undefined : props.onManual}>
-            Manual
-          </button>
-        </div>
+        )}
         {ready && ready.argument.roots.length > 0 && (
           <label className="control map-jump pane__map">
             {MAP_COMPARE.short}
@@ -907,18 +936,7 @@ export function Pane(props: Props) {
           </label>
         )}
       </div>
-      <div className="tabs" role="tablist" aria-label="What to show for this sentence">
-        {tabs.map((tab, index) => (
-          <button key={tab.id} type="button" role="tab" className="tabs__tab" aria-selected={shown === tab.id} disabled={!sentence || !has[tab.id]} title={sentence && !has[tab.id] ? tab.none : undefined} aria-keyshortcuts={String(index + 1)} onClick={() => props.onView(tab.id)}>
-            {tab.label}
-          </button>
-        ))}
-      </div>
-      {/* A new passage starts at the top. A linked answer, source or event then positions itself. */}
-      <div key={held?.id + ":" + shown} className="pane__body" role="tabpanel" aria-busy={!!sentence && !ready} inert={!!held && !ready}>
-        {body}
-      </div>
-      {held && sentence && marks && <GraphDock edition={edition} statement={held} claim={claim} tab={shown} onSentence={(id) => props.onSentence(id)} onClaim={props.onClaim} onPlaces={props.onPlaces} />}
+      {graphOpen && held && sentence && marks && <GraphDock edition={edition} statement={held} claim={claim} onSentence={(id) => props.onSentence(id)} onClaim={props.onClaim} onPlaces={props.onPlaces} />}
     </aside>
   );
 }

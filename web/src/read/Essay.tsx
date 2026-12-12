@@ -11,7 +11,7 @@
 
 import { useGloss } from "../glossary/gloss";
 import { memo, useLayoutEffect, useRef, type MouseEvent, type ReactNode } from "react";
-import { MAP_COMPARE } from "../words";
+import { READING, MAP_COMPARE } from "../words";
 import { StanceMark } from "../compare/StanceMark";
 import { tour, useTour } from "../tourState";
 import type { Block, Edition, Marks, Reference } from "../api";
@@ -178,39 +178,37 @@ function HowTo() {
   const { done } = useTour();
   const Key = ({ children }: { children: ReactNode }) => <kbd className="kbd">{children}</kbd>;
   return (
-    <ul className="howto" aria-label="How to move around">
+    <div className="howto">
+      <span>{READING.start}</span>
       {!done && (
-        <li>
-          <button type="button" className="control howto__tour" onClick={tour.start}>
-            <span className="howto__mark" aria-hidden="true">
-              ?
-            </span>
-            Show me around
-          </button>
-        </li>
+        <button type="button" className="howto__tour textlink" onClick={tour.start}>
+          Show me around
+        </button>
       )}
-      <li className="howto__desk">
-        <Key>←</Key> <Key>→</Key> next or previous sentence
-      </li>
-      <li>
-        <b>Click</b> a sentence to hold the notes on it
-      </li>
-      <li className="howto__desk">
-        <Key>Esc</Key> follow your reading again
-      </li>
-      <li className="howto__desk">
-        <Key>1</Key>–<Key>4</Key> change the panel’s tab
-      </li>
-      <li className="howto__desk">
-        <Key>e</Key> the other essay
-      </li>
-      <li className="howto__desk">
-        <Key>/</Key> search
-      </li>
-      <li className="howto__desk">
-        Hover a <span className="howto__term">dotted word</span> for its definition
-      </li>
-    </ul>
+      <details className="howto__desk">
+        <summary>{READING.keys}</summary>
+        <ul className="howto__keys">
+          <li>
+            <Key>←</Key> <Key>→</Key> next or previous sentence
+          </li>
+          <li>
+            <Key>Esc</Key> follow your reading again
+          </li>
+          <li>
+            <Key>1</Key>–<Key>4</Key> change the panel’s tab
+          </li>
+          <li>
+            <Key>e</Key> the other essay
+          </li>
+          <li>
+            <Key>/</Key> search
+          </li>
+          <li>
+            Hover a <span className="howto__term">dotted word</span> for its definition
+          </li>
+        </ul>
+      </details>
+    </div>
   );
 }
 
@@ -289,7 +287,10 @@ export const Essay = memo(function Essay({ edition, otherName, onPick, onPoint }
             Read the original
           </a>
         </p>
-        <p className="essay__how">The notes beside the essay are this site’s, written with AI assistance.</p>
+        <p className="essay__how">
+          <span className="essay__credit">{READING.credit}</span>
+          <span className="essay__prompt">{READING.mobileStart}</span>
+        </p>
         <HowTo />
       </header>
       {edition.sections.map((section) => (

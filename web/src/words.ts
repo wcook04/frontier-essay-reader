@@ -2,6 +2,30 @@
 
 import type { Bears, Party, PrimerReader, ReaderKind, Relation, SentenceKind, Stance, Status, TermKind } from "./api";
 
+export const READING = {
+  start: "Select a sentence to read its explanation.",
+  credit: "Notes written for this site with AI assistance.",
+  mobileStart: "Select a sentence for this site’s notes, written with AI assistance.",
+  keys: "Shortcuts",
+  topics: "Show topics",
+  hideTopics: "Hide topics",
+  pin: "Pin notes",
+  resume: "Follow as I scroll",
+  pinHint: "Keep these notes here as you scroll",
+  resumeHint: "Let the notes follow the essay again (Esc)",
+  returnTo: (place: string) => `Return to the highlighted sentence in ${place}`,
+  showGraph: "Show graph",
+  hideGraph: "Hide graph",
+  graphTip: "See which claims support this one and where the essays differ",
+  tour: {
+    sentence: "Select a sentence to see its explanation in Context.",
+    pin: "Keeping your place",
+    pinText: "The notes follow as you scroll. Select a sentence to keep its notes open while you read on.",
+    follow: "lets the notes follow again.",
+    graph: "Show graph opens the argument around this sentence. The framed card is its claim. Blue links lead to the other essay.",
+  },
+};
+
 /** "reported_action" → "Reported action". */
 export const plain = (code: string): string => {
   const words = code.replace(/[_-]+/g, " ");

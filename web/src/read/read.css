@@ -59,63 +59,50 @@
   line-height: 1.5;
 }
 
-/* How to move around: each key and what it does, run on as one line that wraps. */
-.howto {
+.essay__prompt {
+  display: none;
+}
+
+/* Keep the first instruction beside the essay. The key list unfolds in place. */
+.howto, .howto__keys {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem 1.35rem;
-  margin: var(--space-4) 0 0;
-  padding: var(--space-3) 0 0;
-  border-top: 1px solid var(--rule);
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  font: var(--fs-ui)/1.5 var(--font-sans);
   color: var(--ink-2);
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
+}
+
+.howto {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-3);
+}
+
+.howto__keys {
+  margin: var(--space-2) 0 0;
+  padding: 0;
   list-style: none;
+  font-size: var(--fs-sm);
 }
 
-.howto li {
-  white-space: nowrap;
+.howto__desk[open] {
+  flex-basis: 100%;
 }
 
-.howto b {
-  color: var(--ink);
-  font-weight: 600;
+.howto__desk summary {
+  cursor: pointer;
+  width: fit-content;
 }
 
 .howto__term {
   border-bottom: 1px dotted currentColor;
 }
 
-/* A screen with no pointer or keyboard is told only what a touch does. */
 @media (hover: none) {
   .howto__desk {
     display: none;
   }
-}
-
-/* The way into the tour, until it has been taken: the one amber-edged button on the page. */
-.howto__tour {
-  min-height: 28px;
-  padding: 0 0.7rem 0 0.45rem;
-  border-color: var(--lit-line);
-  color: var(--ink);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-}
-
-.howto__mark {
-  display: inline-grid;
-  place-items: center;
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 50%;
-  background: var(--lit-line);
-  color: var(--ground);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  line-height: 1;
 }
 
 .essay__section {
@@ -199,7 +186,7 @@
    tints it; amber marks the one the pane holds. After the Library's reader/phrases.css, where an
    underline stops short of its phrase's end so two neighbouring sentences read as two. */
 .s {
-  --line: color-mix(in oklab, var(--tone, var(--ink-3)) 17%, transparent);
+  --line: transparent;
   padding-bottom: 2px;
   border-radius: 1px;
   background-image: linear-gradient(var(--line), var(--line));
@@ -304,6 +291,16 @@
   background: var(--tone, var(--ink-3));
   opacity: 0.85;
   cursor: pointer;
+}
+
+/* The topic key reveals the full sentence markings. Keep only the
+   active passage and a genuine disagreement marked during ordinary reading. */
+.read:not(:has(.contents[data-topics-open])) .rail i:not([data-follow], [data-pin], [data-point], [data-claim], [data-claim-point]) {
+  visibility: hidden;
+}
+
+.read:not(:has(.contents[data-topics-open])) .blk:not(:hover, :focus-within) .sign:not([data-stance="disagree"], [data-pin], [data-point], [data-follow]) {
+  visibility: hidden;
 }
 
 .rail i[data-follow],
@@ -427,7 +424,18 @@
   font-weight: 600;
 }
 
-.contents__h:not(:first-of-type) {
+.contents__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.contents__topics {
+  font-size: var(--fs-sm);
+}
+
+.contents__scroll > .contents__h {
   margin-top: var(--space-6);
 }
 
@@ -573,6 +581,7 @@
 /* ---- The pane ----------------------------------------------------------------------------- */
 
 .pane {
+  container-type: inline-size;
   position: sticky;
   top: var(--topbar-h);
   display: flex;
@@ -583,81 +592,36 @@
   background: var(--surface);
 }
 
+/* The actions sit below the explanation. The paragraph link returns to
+   the selected line without closing a question, note or comparison. */
 .pane__band {
-  flex: none;
   display: flex;
   align-items: center;
+  flex: none;
   gap: var(--space-3);
-  min-height: 3.25rem;
-  padding: 0.4rem var(--space-3) 0.4rem var(--space-4);
+  min-height: 2.65rem;
+  padding: 0.25rem var(--space-4);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.pane__band button {
+  min-height: 2rem;
+  color: inherit;
+  font-size: inherit;
+}
+
+.pane__place {
+  font-variant-numeric: tabular-nums;
+}
+
+.mode-switch {
+  margin-right: auto;
 }
 
 .pane[data-state="selected"] {
   box-shadow: inset 3px 0 0 var(--lit);
-}
-
-/* Auto select | Manual, from the Library reader (reader/page/map-pane.css). */
-.mode-switch {
-  flex: none;
-  display: inline-flex;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--rule-control);
-  border-radius: 999px;
-  background: var(--sunk);
-}
-
-.mode-switch__side {
-  min-height: 1.75rem;
-  padding: 0 0.75rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink-2);
-  font-size: var(--fs-ui);
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color var(--t-hover) var(--ease-out),
-    color var(--t-hover) var(--ease-out);
-}
-
-.mode-switch__side:hover:not(.is-on):not(:disabled) {
-  color: var(--ink);
-  background: var(--surface);
-}
-
-.mode-switch__side:disabled {
-  color: var(--ink-3);
-  cursor: default;
-}
-
-.mode-switch__side.is-on {
-  background: var(--surface);
-  color: var(--ink);
-  font-weight: 600;
-  box-shadow: 0 0 0 1px var(--rule-strong);
-  cursor: default;
-}
-
-.pane__state {
-  flex: 1 1 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--space-2);
-  min-width: 0;
-  color: var(--ink-2);
-  font-size: var(--fs-sm);
-  line-height: 1.35;
-}
-
-.pane__words {
-  color: var(--ink);
-  font-size: var(--fs-ui);
-  font-weight: 600;
-  white-space: nowrap;
 }
 
 /* The four views, as tabs: the open one carries the ink rule; one with nothing to show is greyed. */
@@ -684,6 +648,24 @@
   white-space: nowrap;
   cursor: pointer;
   transition: color var(--t-hover) var(--ease-out);
+}
+
+@container (max-width: 24rem) {
+  .tabs {
+    padding-inline: var(--space-2);
+    justify-content: space-between;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .tabs .tabs__tab, .tabs .tabs__tab:first-child {
+    padding-inline: 0.35rem;
+    font-size: var(--fs-ui);
+    margin-left: 0;
+  }
+  .pane__band {
+    padding-inline: var(--space-3);
+    gap: var(--space-2);
+  }
 }
 
 .tabs__tab:first-child {
@@ -723,9 +705,9 @@
 /* While the graph is open, the notes take the height they need and the graph takes all the rest,
    so no empty band separates them. With many notes the graph keeps its least height (set on
    .dock__canvas) and the notes scroll. */
-.pane:has(.dock:not([data-hidden])) .pane__body {
+.pane:has(.dock) .pane__body {
   flex: 0 1 auto;
-  min-height: 9rem;
+  min-height: min(9rem, 20dvh);
 }
 
 /* A view: this site's words in the sans face. The authors' words are always serif. */
@@ -1282,11 +1264,6 @@
   border-top: 1px solid var(--rule-strong);
 }
 
-.dock[data-hidden] {
-  flex: none;
-  min-height: 0;
-}
-
 .dock__bar {
   flex: none;
   position: relative;
@@ -1498,17 +1475,44 @@
   }
 
   .read__column {
-    padding-bottom: 58vh;
+    padding-top: var(--space-3);
+    padding-bottom: 75dvh;
+  }
+
+  /* The opening sentence and its notes need to share the first screen.
+     The tour is always available from the question mark in the top bar. */
+  .read__contents {
+    margin-bottom: var(--space-3);
+  }
+
+  .essay__head {
+    margin-bottom: var(--space-4);
+  }
+
+  .essay__title {
+    font-size: clamp(1.5rem, 7vw, 1.9rem);
+  }
+
+  .essay__by {
+    margin-top: var(--space-2);
+    font-size: var(--fs-ui);
+  }
+
+  .essay__credit, .howto {
+    display: none;
+  }
+
+  .essay__prompt {
+    display: inline;
   }
 
   .signs,
-  .blk__n,
-  .pane__state {
+  .blk__n {
     display: none;
   }
 
   .pane__band {
-    justify-content: space-between;
+    padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
   }
 
   .pane {
@@ -1525,11 +1529,12 @@
     overflow-x: auto;
   }
 
-  .dock {
+  .dock,
+  .dock__toggle {
     display: none;
   }
 
-  .pane:has(.dock:not([data-hidden])) .pane__body {
+  .pane:has(.dock) .pane__body {
     flex: 1 1 0;
     min-height: 0;
   }

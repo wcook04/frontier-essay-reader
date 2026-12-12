@@ -13,7 +13,7 @@
 // or the "?" key), it can be left at any step with Skip or Escape, and it ends at the address it
 // began on. A step whose subject is not on this screen (a phone has no graph) is passed over.
 
-import { MAP_COMPARE } from "./words";
+import { READING, MAP_COMPARE } from "./words";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { href, useRoute, type Route } from "./router";
 import { place } from "./read/place";
@@ -28,6 +28,7 @@ interface Step {
   target(): HTMLElement | null;
   /** Where the card goes, in order of preference: the first side with room. */
   sides: Side[];
+  previewGraph?: boolean;
   title: string;
   body: ReactNode;
   /** What to do yourself, in one line. */
@@ -92,7 +93,7 @@ const STEPS: Step[] = [
     target: aSentence,
     sides: ["below", "above", "right"],
     title: "Every sentence opens",
-    body: <p>Click a sentence and the panel on the right explains it. One has been selected for you.</p>,
+    body: <p>{READING.tour.sentence}</p>,
     yours: "Click another sentence.",
     show(target, route) {
       tap(target);
@@ -103,14 +104,14 @@ const STEPS: Step[] = [
     at: reading,
     target: first(".mode-switch"),
     sides: ["below", "left", "above"],
-    title: "Auto select and Manual",
-    body: <p>Auto select follows the sentence you are reading. Manual stays on the one you clicked.</p>,
+    title: READING.tour.pin,
+    body: <p>{READING.tour.pinText}</p>,
     yours: (
       <>
         <span className="tour__keys">
           <Key>←</Key> <Key>→</Key>
         </span>{" "}
-        step a sentence. <Key>Esc</Key> returns to Auto select.
+        step a sentence. <Key>Esc</Key> {READING.tour.follow}
       </>
     ),
   },
@@ -142,9 +143,10 @@ const STEPS: Step[] = [
   {
     at: reading,
     target: first(".dock"),
+    previewGraph: true,
     sides: ["above", "left"],
     title: "The graph of claims",
-    body: <p>The framed card is this sentence’s claim, between the claims that back it and the claims it leads to.</p>,
+    body: <p>{READING.tour.graph}</p>,
     yours: "Click a card to go to its sentences.",
     show(target) {
       // The first card whose sentences are on screen, so the dashed line can be seen; else the first
@@ -267,6 +269,7 @@ export function Tour() {
   // Once it is found, bring it into view if it is off screen and do the step's own action once.
   useEffect(() => {
     if (n === 0) picked = null;
+    tour.previewGraph(!!step.previewGraph);
     go(step.at(latest.current));
     setReady(false);
     let waited = 0;

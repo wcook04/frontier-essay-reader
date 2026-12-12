@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 URL = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:5190"
 STATE = """() => ({
   hash: location.hash,
-  mode: document.querySelector('.mode-switch__side.is-on')?.textContent,
+  mode: document.querySelector('.pane')?.dataset.state,
   tab: document.querySelector('.tabs__tab[aria-selected=true]')?.textContent,
   disabled: [...document.querySelectorAll('.tabs__tab:disabled')].map(t => t.textContent),
   pin: document.querySelector('.s[data-pin]')?.dataset.s ?? null,
@@ -63,6 +63,8 @@ def check_graph_ports(browser):
         try:
             page.goto(URL + "/#/read/amodei", wait_until="domcontentloaded")
             page.locator(".s[data-s]").nth(6).click()
+            assert not page.locator(".lg").count()
+            page.get_by_role("button", name="Show graph").click()
             graph = page.locator(".lg__world")
             subject = graph.locator(".lg__subject", has_text="Choices can reduce AI risk")
             subject.wait_for()
@@ -110,6 +112,72 @@ def check_graph_ports(browser):
             print("connected graph", {"width": width, "height": height, "motion": motion})
         finally:
             page.close()
+
+
+def check_reading_space(browser):
+    """A linked answer should share the available space with the explanation."""
+    link = URL + "/#/read/amodei/fourteen-day-experiment.s01?q=2"
+    page = browser.new_page(viewport={"width": 1269, "height": 715}, reduced_motion="reduce")
+    try:
+        requests = []
+        page.on("request", lambda request: requests.append(request.url))
+        graph = page.request.get(URL + "/data/manifest.json").json()["graph"]["path"]
+        page.goto(link)
+        answer = page.locator(".ask[data-open]", has_text="What would show")
+        answer.wait_for()
+        page.evaluate("document.fonts.ready")
+        assert not page.locator(".lg").count()
+        assert not any(path.endswith(graph) for path in requests)
+        assert page.locator(".pane__body").evaluate("""body => {
+            const bounds = body.getBoundingClientRect();
+            const lead = body.querySelector(".context__lead").getBoundingClientRect();
+            const question = body.querySelector(".ask[data-open]").getBoundingClientRect();
+            return lead.top >= bounds.top && question.bottom <= bounds.bottom + 1;
+        }""")
+        # Scrolling on past a pinned passage should never cost the reader the answer.
+        page.mouse.move(310, 400)
+        page.mouse.wheel(0, 1300)
+        page.wait_for_function('document.querySelector(".s[data-pin]").getBoundingClientRect().bottom < 0')
+        page.get_by_role("button", name="Amodei ¶28.1").click()
+        page.wait_for_function('document.querySelector(".s[data-pin]").getBoundingClientRect().top > 56')
+        assert page.url == link
+        answer.wait_for()
+        page.get_by_role("button", name="Show graph").click()
+        page.locator(".lg").wait_for()
+        page.reload()
+        page.locator(".lg").wait_for()
+        page.get_by_role("tab", name="Timeline").click()
+        page.get_by_role("button", name="Show graph").wait_for()
+        assert not page.locator(".lg").count()
+        page.get_by_role("tab", name="Context").click()
+        page.get_by_role("button", name="Hide graph").click()
+        page.get_by_role("button", name="Follow as I scroll").click()
+        page.get_by_role("button", name="Pin notes").click()
+        page.locator(".s[data-pin]").wait_for()
+    finally:
+        page.close()
+
+    phone = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True, reduced_motion="reduce")
+    try:
+        phone.goto(URL + "/#/read/amodei")
+        phone.locator(".context__lead").wait_for()
+        phone.evaluate("document.fonts.ready")
+        for url in (None, link):
+            if url:
+                phone.goto(url)
+                phone.locator(".ask[data-open]").wait_for()
+            phone.wait_for_function("""() => {
+              const s = document.querySelector(".s[data-pin], .s[data-follow]");
+              if (!s) return false;
+              const text = s.getBoundingClientRect();
+              return text.top >= document.querySelector(".topbar").getBoundingClientRect().bottom &&
+                text.bottom <= document.querySelector(".pane").getBoundingClientRect().top;
+            }""")
+        phone.get_by_role("tab", name="Context").click()
+        assert phone.locator(".pane__body").evaluate("body => body.scrollTop") == 0
+        print("reading space", "explanation, answer, return, graph preferences and phone selection")
+    finally:
+        phone.close()
 
 
 def check_loading_answer(browser):
@@ -501,6 +569,7 @@ def check_linked_views(browser):
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
+    check_reading_space(browser)
     check_loading_answer(browser)
     check_linked_views(browser)
     check_graph_ports(browser)
@@ -550,6 +619,7 @@ with sync_playwright() as p:
     show("deep link   ")
     page.keyboard.press("e")
     show("key e       ")
+    page.get_by_role("button", name="Show graph").click()
     page.click(".lg .lg__group .claim")
     show("graph card  ")
     page.go_back()
@@ -744,6 +814,8 @@ with sync_playwright() as p:
     # A topic in the contents key: pointing at it opens its card, and each click goes to its next
     # sentence, through this essay and then the other.
     page.goto(URL + "/#/read/amodei")
+    assert not page.locator(".ribbon").count()
+    page.get_by_role("button", name="Show topics").click()
     page.wait_for_selector(".topics__row")
     row = ".topics__row[data-topic-tip='thresholds']"
     page.wait_for_timeout(900)
@@ -764,7 +836,7 @@ with sync_playwright() as p:
     page.goto(URL + "/#/read/amodei/fourteen-day-experiment.s01")
     page.wait_for_selector(".essay .s")
     page.wait_for_timeout(900)
-    linked = page.evaluate("({mode: document.querySelector('.mode-switch__side.is-on')?.textContent, on: document.querySelector('.s[data-follow]')?.dataset.s ?? null, hash: location.hash})")
+    linked = page.evaluate("({mode: document.querySelector('.pane')?.dataset.state, on: document.querySelector('.s[data-follow]')?.dataset.s ?? null, hash: location.hash})")
     page.mouse.move(600, 400)
     page.mouse.wheel(0, 600)
     page.wait_for_timeout(700)
@@ -786,7 +858,7 @@ with sync_playwright() as p:
     # The guided tour, from the "?" key. Each step does its own thing once: a sentence is selected,
     # a question opened, a card pointed at, a point and a claim opened. It ends where it began.
     page.goto(URL + "/#/read/amodei/risk-assessments.s04")
-    page.wait_for_selector(".lg .lg__group .claim")
+    page.get_by_role("button", name="Hide graph").click()
     page.keyboard.press("?")
     seen, did = [], {}
     for _ in range(12):
@@ -806,6 +878,9 @@ with sync_playwright() as p:
                            "pointed": did["The graph of claims"]["pointed"] > 0, "row": did["Compare"]["row"], "claim": did["Reasoning map"]["claim"],
                            "pages": [did[title]["page"] for title in seen], "back_at": page.evaluate("location.hash"), "open": page.evaluate("!!document.querySelector('.tour')"),
                            "views": page.evaluate("[...document.querySelectorAll('.topbar__views > *')].map(e => e.textContent)")})
+    assert did["The graph of claims"]["pointed"] > 0
+    page.get_by_role("button", name="Show graph").wait_for()
+    assert not page.locator(".lg").count(), "The tour must leave the graph closed"
     # After the page settles nothing should keep changing.
     page.goto(URL + "/#/read/amodei/recursive-speed-limit.s07")
     page.wait_for_timeout(1500)

@@ -2,9 +2,10 @@
 // as a key that also filters. After the Library reader's
 // outline (reader/page/Outline.tsx): contents coloured by topic, sticky, with its own scroll.
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Edition } from "../api";
 import { useCorpus } from "../corpus";
+import { READING } from "../words";
 import { reducedMotion } from "../theme";
 
 interface Props {
@@ -25,6 +26,7 @@ const go = (id: string) => document.getElementById(id)?.scrollIntoView({ block: 
 
 export function Contents({ edition, subject, lit, spot, onSpot, onTopic, onSentence, open, onClose }: Props) {
   const corpus = useCorpus();
+  const [topics, setTopics] = useState(false);
   const current = subject ? (edition.sectionOf(subject)?.id ?? "footnotes") : null;
   const counts = useMemo(() => {
     const tally = new Map<string, number>();
@@ -38,13 +40,13 @@ export function Contents({ edition, subject, lit, spot, onSpot, onTopic, onSente
   useEffect(() => {
     const tick = subject ? scroller.current?.querySelector<HTMLElement>(`[data-tick="${CSS.escape(subject)}"]`) : null;
     const box = scroller.current;
-    if (!tick || !box) return;
+    if (!topics || !tick || !box) return;
     const a = tick.getBoundingClientRect();
     const b = box.getBoundingClientRect();
     if (a.top < b.top + 8 || a.bottom > b.bottom - 8) box.scrollTop += a.top - b.top - b.height / 3;
-  }, [subject]);
+  }, [subject, topics]);
 
-  const ribbon = (ids: readonly string[]) => (
+  const ribbon = (ids: readonly string[]) => topics && (
     <div className="ribbon" aria-hidden="true">
       {ids.map((id) => {
         const row = edition.marks.get(id)!;
@@ -65,12 +67,20 @@ export function Contents({ edition, subject, lit, spot, onSpot, onTopic, onSente
   );
 
   return (
-    <nav className="contents" aria-label="Contents and topics" data-open={open ? "" : undefined}>
+    <nav className="contents" data-topics-open={topics ? "" : undefined} aria-label="Contents and topics" data-open={open ? "" : undefined}>
       <div className="contents__scroll" ref={scroller}>
         <button type="button" className="control contents__close" onClick={onClose}>
           Close
         </button>
-        <h2 className="contents__h">Contents</h2>
+        <div className="contents__head">
+          <h2 className="contents__h">Contents</h2>
+          <button type="button" className="textlink contents__topics" aria-expanded={topics} onClick={() => {
+            if (topics) onSpot(null);
+            setTopics(!topics);
+          }}>
+            {topics ? READING.hideTopics : READING.topics}
+          </button>
+        </div>
         <ol className="toc">
           {edition.sections.map((section) => (
             <li key={section.id} className="toc__section" data-current={current === section.id ? "" : undefined}>
@@ -99,7 +109,7 @@ export function Contents({ edition, subject, lit, spot, onSpot, onTopic, onSente
                             onClose();
                           }}
                         >
-                          <span className="topic__dot" />
+                          {topics && <span className="topic__dot" />}
                           {block.list_label!.replace(/\.\s*$/, "")}
                         </a>
                       </li>
@@ -128,28 +138,30 @@ export function Contents({ edition, subject, lit, spot, onSpot, onTopic, onSente
         </ol>
         {named && <p className="contents__note">{corpus.short(edition.info.id)}’s essay has no headings. The part names here were added for this site.</p>}
 
-        <h2 className="contents__h">
-          Topics
-          {spot && (
-            <button type="button" className="textlink topics__clear" onClick={() => onSpot(null)}>
-              Show every topic
-            </button>
-          )}
-        </h2>
-        <div className="topics">
-          {/* The list keeps its order while you read: the topics of the sentence under the pointer or in
-              hand are marked where they stand, so nothing moves as the essay scrolls. */}
-          {corpus.topicGroups.map((group) => {
-            const shown = group.topics.filter((id) => counts.get(id));
-            if (!shown.length) return null;
-            return (
-              <div key={group.id} className="topics__family">
-                <p className="topics__name">{group.name}</p>
-                {shown.map((id) => topicRow(id, lifted.includes(id)))}
-              </div>
-            );
-          })}
-        </div>
+        {topics && <>
+          <h2 className="contents__h">
+            Topics
+            {spot && (
+              <button type="button" className="textlink topics__clear" onClick={() => onSpot(null)}>
+                Show every topic
+              </button>
+            )}
+          </h2>
+          <div className="topics">
+            {/* The list keeps its order while you read: the topics of the sentence under the pointer or in
+                hand are marked where they stand, so nothing moves as the essay scrolls. */}
+            {corpus.topicGroups.map((group) => {
+              const shown = group.topics.filter((id) => counts.get(id));
+              if (!shown.length) return null;
+              return (
+                <div key={group.id} className="topics__family">
+                  <p className="topics__name">{group.name}</p>
+                  {shown.map((id) => topicRow(id, lifted.includes(id)))}
+                </div>
+              );
+            })}
+          </div>
+        </>}
       </div>
     </nav>
   );

@@ -141,7 +141,10 @@ export const useStatement = (sentenceId: string | null) => {
   const edition = sentenceId ? corpus.editionOf(sentenceId) : null;
   return useObject<Statement>(edition && sentenceId ? corpus.editions[edition].statements.get(sentenceId) : null);
 };
-export const useGraph = () => useObject<Graph>(useCorpus().manifest.graph);
+export const useGraph = (enabled = true) => {
+  const corpus = useCorpus();
+  return useObject<Graph>(enabled ? corpus.manifest.graph : null);
+};
 export const useSynthesis = () => useObject<Synthesis>(useCorpus().manifest.synthesis);
 interface SourceCatalog { sources: SourceRow[]; cited_in_notes: CitedRow[] }
 const byUse = new WeakMap<SourceCatalog, Map<string, { source: string; claims: SourceRow["notes"][number]["claims"] }>>();

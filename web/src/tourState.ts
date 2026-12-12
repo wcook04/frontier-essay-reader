@@ -14,7 +14,7 @@ const seen = (): boolean => {
   }
 };
 
-let state = { running: false, done: seen() };
+let state = { running: false, done: seen(), previewGraph: false };
 const listeners = new Set<() => void>();
 const set = (next: typeof state) => {
   state = next;
@@ -25,6 +25,9 @@ export const tour = {
   start() {
     if (!state.running) set({ ...state, running: true });
   },
+  previewGraph(show: boolean) {
+    if (state.previewGraph !== show) set({ ...state, previewGraph: show });
+  },
   /** Ended by Done, by Skip or by Escape: in each case the reader has seen what it is. */
   end() {
     try {
@@ -32,11 +35,11 @@ export const tour = {
     } catch {
       /* storage unavailable: the invitation shows again on the next visit */
     }
-    set({ running: false, done: true });
+    set({ running: false, done: true, previewGraph: false });
   },
 };
 
-export function useTour(): { running: boolean; done: boolean } {
+export function useTour(): typeof state {
   return useSyncExternalStore(
     (listener) => {
       listeners.add(listener);
