@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { evidenceRoute, href, parse } from "./router";
 import type { CitedRow, DatedEvent, NoteRef, SearchRow, SourceRow } from "./api";
 import { buildSearchIndex, findMatches, words } from "./SearchPalette";
+import { questionIndex, filterQuestions } from "./questions/QuestionsPage";
 import { SEARCH, sourceGroup } from "./words";
 
 const row: SearchRow = {
@@ -18,6 +19,35 @@ const source = (date: string): SourceRow => ({
   id: date, title: "Astra System Card", date, kind: "system_card", party: "company",
   url: "https://example.com/", essay_of: null, linked_by: [], notes: [], citations: [],
   finding_ids: [], sentence_ids: [], mentioned_in: [],
+});
+
+describe("finding questions and their evidence", () => {
+  const interview = { ...source("2026"), title: "Buçinca on decisions", notes: [
+    { id: "a?2.2", use: "question" as const, sentence_id: "a", number: 2, heading: "Which part?", locator: "7:49–8:18 · scoring" },
+    { id: "a?2", use: "question" as const, sentence_id: "a", number: 2, heading: "Which part?", locator: "37:49 · survey" },
+  ] };
+  const entries = questionIndex([row], [interview]);
+  it("keeps the selected answer and its second source", () => {
+    const found = filterQuestions(entries, words("Bucinca part rubric 7:49"));
+    expect(found).toHaveLength(1);
+    expect(found[0]).toMatchObject({ n: 2, showAnswer: true, ref: { id: "a?2.2" } });
+    expect(filterQuestions(entries, words("7:49 survey"))).toEqual([]);
+    expect(filterQuestions(entries, words("7:49 8:18"))[0].ref?.id).toBe("a?2.2");
+    expect(filterQuestions(entries, words("7:49"))[0].ref?.id).toBe("a?2.2");
+  });
+  it("never borrows a word from a different question", () => {
+    expect(findMatches(buildSearchIndex([row]), words("evaluator rubric"))).toEqual([]);
+    expect(filterQuestions(entries, words("evaluator rubric"))).toEqual([]);
+  });
+  it("distinguishes decimal scores and keeps repeated terms in their original order", () => {
+    expect(words("12× 12x 90.04%")).toEqual(["12x", "12x", "90.04"]);
+    expect(findMatches(buildSearchIndex([{ ...row, text: "190.04 and 90 or 04" }]), words("90.04"))).toEqual([]);
+  });
+  it("keeps the search and essay in the address and ignores unknown kinds", () => {
+    for (const url of ["#/questions?e=openai&find=82.89", "#/questions?for=general&find=7%3A49", "#/questions?for=policy&e=amodei&find=A+%26+B"])
+      expect(href(parse(url))).toBe(url);
+    expect(href(parse("#/questions?for=constructor&e=unknown"))).toBe("#/questions");
+  });
 });
 
 describe("timeline citations", () => {

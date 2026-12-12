@@ -356,6 +356,25 @@ a.essay-switch__option[data-essay]:hover {
   }
 }
 
+/* Keep the menu in sight alongside the four direct links on narrow phones. */
+.topbar__short { display: none; }
+
+@media (max-width: 26em) {
+  .topbar__long { display: none; }
+  .topbar__short { display: inline; }
+  .topbar__views { justify-content: space-between; }
+}
+
+@media (max-width: 24em) {
+  .topbar__views {
+    gap: 0;
+  }
+  .topbar__view {
+    padding-inline: 0.28rem;
+    font-size: var(--fs-sm);
+  }
+}
+
 /* ---- The guided tour ------------------------------------------------------------------ */
 
 /* What the step describes, ringed in amber. The ring takes no clicks. Its outermost shadow dims
@@ -879,7 +898,7 @@ a.quote:hover {
   font-size: var(--fs-sm);
 }
 
-.search__hit mark {
+.search__hit mark, .qsp__row mark, .qsp__source mark {
   background: var(--lit-wash);
   color: var(--ink);
   font-weight: 650;

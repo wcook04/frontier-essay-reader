@@ -142,6 +142,27 @@ export const EVIDENCE = {
     `Amodei links to ${amodei} sources. OpenAI links to ${openai === 1 ? "one" : openai}${shared === openai && openai === 1 ? " of them" : ""}. We’ve included both essays and ${extra} other sources. Select a title to read the original or Details to see where it’s cited.`,
 };
 
+export const MAP_SHORT = "Map";
+
+export const QUESTIONS = {
+  title: "Questions",
+  intro: (n: number) => `Explore ${n.toLocaleString("en-GB")} questions across both essays. Choose a question to read the answer beside the sentence that prompted it.`,
+  search: "Search questions, answers and sources",
+  hint: "Try a phrase, a name or a timestamp",
+  general: "General",
+  generalHint: "Questions that assume no specialist knowledge",
+  reader: "Kind of reader",
+  essay: "Essay",
+  for: (kind: string) => `Questions for readers who know ${kind.toLowerCase()}`,
+  both: "Both essays",
+  all: "All",
+  parts: "Footnotes",
+  empty: "No questions match these filters.",
+  reset: "Clear filters",
+  found: (n: number) => n === 1 ? "1 question" : `${n.toLocaleString("en-GB")} questions`,
+  loading: "Loading the questions",
+};
+
 export const SEARCH = {
   prompt: "Search both essays and their notes",
   help: "Search both essays, explanations, questions, answers, map claims, comparisons, research notes, timeline entries, titles and locations within sources.",

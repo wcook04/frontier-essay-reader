@@ -276,6 +276,27 @@ def check_linked_views(browser):
         page.goto(URL + "/#/timeline?e=e-2026-09-20-b&r=benefit-and-control")
         page.locator("#ev-e-2026-09-20-b[data-open]").wait_for()
         assert not scope.count()
+        page.goto(URL + "/#/questions?e=openai")
+        query = page.locator(".qsp__filter input")
+        query.fill("82.89")
+        page.locator(".qsp__answer mark", has_text="82.89").wait_for()
+        assert page.locator(".qsp__row").count() == 1
+        page.locator(".qsp__row").click()
+        answer = page.locator(".ask[data-open]", has_text="KernelGen")
+        answer.locator('a[href$="#page=33"]').wait_for()
+        assert answer.locator(".snote__source").count() == 3
+        page.go_back()
+        page.locator(".qsp__answer").wait_for()
+        assert query.input_value() == "82.89"
+        page.locator(".qsp__status button").click()
+        query.fill("7:49")
+        page.locator(".qsp__source").first.wait_for()
+        assert page.locator(".qsp__row").count() == 2
+        page.reload()
+        page.locator('.qsp__source[href*="s05%3F10.2"]').click()
+        page.locator('.srcnotes [data-origin] a[href$="q=10"]').click()
+        page.locator('.ask[data-open] a[href*="t=469s"]').wait_for()
+        print("question filters", "answer, back, timestamp, second citation and return to answer")
         print("linked views", "map, comparison, search, source occurrences, event, answer and linked notes")
     finally:
         page.close()

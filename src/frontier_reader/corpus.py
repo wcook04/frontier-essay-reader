@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import unicodedata
 from collections import defaultdict
 from collections.abc import Iterable
 from datetime import date
@@ -19,7 +20,7 @@ DATA_DIR = Path(__file__).resolve().parent / "data"
 ID = re.compile(r"[a-z0-9][a-z0-9._-]*\Z")
 LINK = re.compile(r"\[([^\[\]]+)\]\((https?://[^\s()]+)\)")
 LIST_MARKER = re.compile(r"^\s*(?:\d+\. |[-] )")
-WORD = re.compile(r"[^\W_]+", re.UNICODE)
+WORD = re.compile(r"[^\W_]+(?:[.:]\d+)*", re.UNICODE)
 YOUTUBE_VIDEO = re.compile(r"https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}\Z")
 STATUSES = {"documented", "attributed", "qualified", "open"}
 NOTE_STATUSES = {"on_record", "stated", "caveat", "open", "background"}
@@ -92,7 +93,8 @@ def _https(url: str, field: str) -> None:
 
 
 def _words(text: str) -> list[str]:
-    return WORD.findall(text.casefold())
+    folded = unicodedata.normalize("NFD", text.casefold().replace("×", "x"))
+    return WORD.findall(re.sub(r"[\u0300-\u036f]", "", folded))
 
 
 def _same_page(url: str) -> str:
@@ -1472,6 +1474,16 @@ class Corpus:
         for key in self.sentence_ids:
             for source in self._named(key):
                 self._mentions_by_source[source].append(key)
+        # The reverse index already knows every occurrence, including additional
+        # references on one answer. Search the cited work without copying its
+        # metadata into every sentence record.
+        source_terms = defaultdict(set)
+        for uses in self._source_uses.values():
+            for use in uses:
+                ref = self._cited_sources.get(use["source_id"], {})
+                source_terms[use["sentence_id"]].update(_words(" ".join([
+                    use.get("source_title") or ref.get("title", ""), ref.get("publisher") or use.get("publisher", ""),
+                    use.get("locator", "")])))
         self._search_rows = []
         self._search_tokens = []
         for key in self.sentence_ids:
@@ -1493,11 +1505,9 @@ class Corpus:
             answers = [item["a"] for item in lead.get("questions", [])]
             evidence_text = " ".join(item.get(field, "") for item in self._notes.get(key, [])
                                      for field in ("heading", "text", "tells", "locator"))
-            locations = [ref["locator"] for item in (*lead.get("questions", []), *lead.get("cites", []))
-                         for ref in (item, *item.get("also", [])) if ref.get("locator")]
-            self._search_tokens.append(set(_words(" ".join([record["text"], record["plain_language"], note["reader_context"], explains,
-                                                            record["commentary"], *(item["q"] for item in asked), *answers, *terms,
-                                                            evidence_text, *locations]))))
+            text = " ".join([record["text"], record["plain_language"], note["reader_context"], explains,
+                             record["commentary"], *(item["q"] for item in asked), *answers, *terms, evidence_text])
+            self._search_tokens.append(set(_words(text)) | source_terms[key])
 
     def search_index(self) -> list[dict]:
         """Return the on-demand search payload using stable statement IDs."""

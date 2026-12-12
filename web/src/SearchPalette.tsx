@@ -6,7 +6,15 @@ import { useCited, useCorpus, useGraph, useSearchRows, useSources, useTimeline }
 import { evidenceRoute, navigate, type Route } from "./router";
 import { SEARCH, dayWords, host } from "./words";
 
-export const words = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+const fold = (text: string) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/×/g, "x");
+// A time or decimal score is one search term. Retain the original text for display.
+const term = /[\p{L}\p{N}]+(?:[.:]\p{N}+)*×?/gu;
+const splitTerms = new RegExp(`(${term.source})`, "gu");
+export const words = (text: string) => (text.match(term) ?? []).map(fold);
+
+export function includesTerm(terms: string, token: string) {
+  return /^\d+(?:[.:]\d+)+$/.test(token) ? ` ${terms} `.includes(` ${token} `) : terms.includes(token);
+}
 
 function passage(text: string, label: string, priority: number, ask?: number) {
   return { text, label, priority, ask, normalized: words(text).join(" ") };
@@ -15,18 +23,18 @@ function passage(text: string, label: string, priority: number, ask?: number) {
 type Passage = ReturnType<typeof passage>;
 type IndexedSource = SourceRow | CitedRow;
 type Entry = { fields: Passage[] } & (
-  | { row: SearchRow }
+  | { row: SearchRow; question?: number }
   | { source: IndexedSource; note?: NoteRef }
   | { event: DatedEvent }
   | { target: Extract<Route, {view: "map" | "compare"}>; key: string; sid?: string }
 );
 
-function excerpt(text: string, tokens: string[]) {
-  const parts = text.split(/([\p{L}\p{N}]+)/gu);
-  const matches = parts.map((word, i) => i % 2 === 1 && tokens.some((token) => word.toLowerCase().includes(token)));
+export function excerpt(text: string, tokens: string[], full = false) {
+  const parts = text.split(splitTerms);
+  const matches = parts.map((word, i) => i % 2 === 1 && tokens.some((token) => includesTerm(fold(word), token)));
   const first = matches.indexOf(true);
-  const start = Math.max(0, first - 15);
-  const end = Math.min(parts.length, Math.max(start + 56, matches.lastIndexOf(true) + 15));
+  const start = full ? 0 : Math.max(0, first - 15);
+  const end = full ? parts.length : Math.min(parts.length, Math.max(start + 56, matches.lastIndexOf(true) + 15));
   return <>
     {start > 0 && "…"}
     {parts.slice(start, end).map((part, i) => matches[start + i] ? <mark key={i}>{part}</mark> : part)}
@@ -35,15 +43,18 @@ function excerpt(text: string, tokens: string[]) {
 }
 
 export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[] = [], events: DatedEvent[] = [], graph?: Graph) {
-  const entries: Entry[] = rows.map((row) => ({
-    row,
-    fields: [
+  // Keep each question and its answer together. Words in two unrelated
+  // answers under one sentence must never lead the reader to the first one.
+  const entries: Entry[] = [];
+  for (const row of rows) {
+    entries.push({ row, fields: [
       passage(row.text, SEARCH.author, 6),
       passage(row.commentary, SEARCH.commentary, 4),
-      ...row.questions.flatMap(({ q, a }, i) => [passage(q, SEARCH.question, 3, i + 1), passage(a, SEARCH.answer, 2, i + 1)]),
       ...row.terms.map((term) => passage(term, SEARCH.term, 1)),
-    ],
-  }));
+    ] });
+    row.questions.forEach(({ q, a }, i) => entries.push({ row, question: i + 1,
+      fields: [passage(q, SEARCH.question, 3, i + 1), passage(a, SEARCH.answer, 2, i + 1)] }));
+  }
   const notes = new Map(rows.flatMap((row) => (row.notes ?? []).map((note) => [note.id, note] as const)));
   const date = (s: IndexedSource) => s.date || ("published" in s && s.published) || "";
   const newest = [...sources].sort((a, b) => date(b).localeCompare(date(a)));
@@ -84,15 +95,15 @@ export function findMatches(index: Entry[], tokens: string[]) {
   return index.flatMap((entry) => {
     // Prefer a contiguous phrase. If the terms are split between a question
     // and its answer, show both parts and open that question.
-    const candidates = entry.fields.filter((field) => tokens.some((token) => field.normalized.includes(token)));
+    const candidates = entry.fields.filter((field) => tokens.some((token) => includesTerm(field.normalized, token)));
     const score = (field: Passage) => (field.normalized.includes(phrase) ? 10 : 0) + field.priority;
-    const direct = candidates.filter((field) => tokens.every((token) => field.normalized.includes(token)));
+    const direct = candidates.filter((field) => tokens.every((token) => includesTerm(field.normalized, token)));
     const best = direct.sort((a, b) => score(b) - score(a))[0];
     if (best) return [{ entry, fields: [best], score: score(best), ask: best.ask }];
     const pending = new Set(tokens);
     const fields = candidates.filter((field) => {
       const count = pending.size;
-      for (const word of pending) if (field.normalized.includes(word)) pending.delete(word);
+      for (const word of pending) if (includesTerm(field.normalized, word)) pending.delete(word);
       return count !== pending.size;
     });
     return pending.size ? [] : [{ entry, fields, score: 0, ask: fields.find((field) => field.ask)?.ask }];
@@ -149,7 +160,7 @@ export function SearchPalette({ onClose }: { onClose(): void }) {
       ) : (
         <ul className="search__list" id="search-results" role="listbox" aria-label={SEARCH.matches}>
           {hits.map(({ entry, fields }, i) => (
-            <li key={"target" in entry ? entry.key : "row" in entry ? entry.row.id : "event" in entry ? "event-" + entry.event.id : entry.note?.id ?? "source-" + entry.source.id} role="presentation">
+            <li key={"target" in entry ? entry.key : "row" in entry ? `${entry.row.id}?${entry.question ?? ""}` : "event" in entry ? "event-" + entry.event.id : entry.note?.id ?? "source-" + entry.source.id} role="presentation">
               <button type="button" id={`result-${i}`} className="search__hit" role="option" tabIndex={-1} aria-selected={i === at} onPointerMove={() => setAt(i)} onClick={() => open(i)}>
                 <span className="search__where">
                   {"row" in entry ? <>

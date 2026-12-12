@@ -279,6 +279,21 @@ It loads the source catalogue when search opens and uses the publisher category
 (`party`) to distinguish company material, reporting and outside research. Legal records
 keep their own group. A missing category falls back to the source kind.
 
+The Questions page joins each answer to all of its references using the catalogue
+occurrence’s `sentence_id` and one-based `number`. A match can use the question,
+the answer and a single cited passage. It cannot borrow terms from a different
+answer or combine two independent references. The passage link preserves the full
+occurrence ID, including a suffix for an additional reference. The search palette
+also indexes each question and its answer separately from other answers on the
+same sentence. The CLI returns whole sentences and indexes citation titles,
+publishers and locators from the same reverse index.
+
+`#/questions?for=general&e=amodei&find=7%3A49` selects general questions about
+Amodei’s essay citing the specified time. All three filters are optional. Omitting
+`for` includes every audience. Filter edits replace the current history entry so
+Back from an answer returns to the filtered list. Search folds accents for matching
+and keeps times and decimal scores intact. The displayed spelling stays unchanged.
+
 Each entry in a comparison’s `elsewhere` list selects a dated event and the zero-based
 index of a source on that event. The detailed comparison returns the catalogue
 `source_id`, title, URL, locator and `source_date` for the selected account. A missing

@@ -929,6 +929,22 @@
       "kind": "research_paper",
       "party": "academic",
       "pdf_pages": 21
+    },
+    "metr-developer-selection-2026": {
+      "title": "We are Changing our Developer Productivity Experiment Design",
+      "date": "2026-02-24",
+      "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+      "publisher": "METR",
+      "kind": "research_report",
+      "party": "independent"
+    },
+    "metr-worker-survey-2026": {
+      "title": "Measuring the Self-Reported Impact of Early-2026 AI on Technical Worker Productivity",
+      "date": "2026-05-11",
+      "url": "https://metr.org/blog/2026-05-11-ai-usage-survey/",
+      "publisher": "METR",
+      "kind": "research_report",
+      "party": "independent"
     }
   },
   "sentences": {
@@ -2031,33 +2047,33 @@
       ]
     },
     "case-for-pacing.s01": {
-      "commentary": "Amodei still wants Anthropic’s safety work to influence other labs. What worries him now is how much time researchers have to assess one model before it helps build the next. In METR’s tests, public models often match skilled people at coding and optimisation. They struggle more when success requires judgement without quick, reliable feedback. METR found rapid improvement in the public models it tested, with no clear sign of overall acceleration on its combined measure. A model can speed up parts of building its successor while people still make the research decisions.",
+      "commentary": "Amodei wants other labs to follow Anthropic’s safety practices. As models improve, he worries about how long researchers have to check each advance. In METR’s tests, public models often matched skilled people on coding and optimisation tasks. They struggled more when a researcher had to exercise judgement without quick feedback. METR found rapid gains but no clear acceleration on its combined measure. Suppose a safety review takes a month. With one month between advances, reviewers would have to start checking the next model as soon as they finished the last one.",
       "cites": [
         {
           "start": 0,
-          "end": 67,
-          "quote": "Amodei still wants Anthropic’s safety work to influence other labs.",
+          "end": 148,
+          "quote": "Amodei wants other labs to follow Anthropic’s safety practices. As models improve, he worries about how long researchers have to check each advance.",
           "source_id": "amodei-part-2",
           "locator": "Opening argument, Race to the Top paragraphs and the paragraph beginning Our theory of change remains the same today"
         },
         {
-          "start": 175,
-          "end": 259,
-          "quote": "In METR’s tests, public models often match skilled people at coding and optimisation",
+          "start": 149,
+          "end": 242,
+          "quote": "In METR’s tests, public models often matched skilled people on coding and optimisation tasks.",
           "source_id": "metr-capability-trends",
           "locator": "Overview and Section 3.A, human-relative performance on coding and optimisation tasks"
         },
         {
-          "start": 261,
-          "end": 344,
-          "quote": "They struggle more when success requires judgement without quick, reliable feedback",
+          "start": 243,
+          "end": 330,
+          "quote": "They struggled more when a researcher had to exercise judgement without quick feedback.",
           "source_id": "metr-capability-trends",
           "locator": "Overview and Section 3.B.2, tasks requiring choices without clear empirical feedback"
         },
         {
-          "start": 346,
-          "end": 473,
-          "quote": "METR found rapid improvement in the public models it tested, with no clear sign of overall acceleration on its combined measure",
+          "start": 331,
+          "end": 404,
+          "quote": "METR found rapid gains but no clear acceleration on its combined measure.",
           "source_id": "metr-capability-trends",
           "locator": "Overview and Section 3.C.2, trends in the combined index and sensitivity to measurement choices"
         }
@@ -2874,6 +2890,36 @@
           "for": "",
           "source_id": "anthropic-coding-agents-social-science-paper-dec-2026",
           "locator": "Design, pp. 3–4, and § 2, pp. 6–7, Figure 2"
+        },
+        {
+          "q": "Why might a second trial miss the people who benefit most?",
+          "a": "Volunteers had to accept a chance of working without AI. Some declined to take part. Others held back the tasks they most wanted help with. Random assignment still tells researchers about the jobs that made it into the trial. It cannot tell them what would have happened on the jobs that stayed out.",
+          "for": "economics",
+          "source_id": "metr-developer-selection-2026",
+          "locator": "Study design, points 1 and 2 on who took part and which tasks they submitted",
+          "also": [
+            {
+              "source_id": "r10b-developer-productivity",
+              "locator": "Methodology and Core Result, random assignment of issues to developers working with or without AI"
+            }
+          ]
+        }
+      ],
+      "notes_first": [
+        "public-updates.s02#which-tasks"
+      ],
+      "connects": [
+        {
+          "sentence_id": "personal-motivation.s03",
+          "how": "Amodei returns to the expected benefits that motivated his opening case for developing AI."
+        },
+        {
+          "sentence_id": "oa-benefits.s04",
+          "how": "OpenAI’s concern for human agency also raises the question of who retains influence as AI spreads."
+        },
+        {
+          "sentence_id": "recursive-speed-limit.s05",
+          "how": "A report of faster work can mean several different things."
         }
       ]
     },
@@ -6639,19 +6685,19 @@
       ]
     },
     "recursive-speed-limit.s03": {
-      "commentary": "A kernel is a short program that runs a calculation on a chip. Google DeepMind reports that AlphaEvolve sped up one Gemini training kernel by 23%, reducing total training time by 1%. Speeding up one operation helps only for the fraction of the run spent on it. In the FineWeb-Edu experiments, AI-generated ratings helped researchers choose training text, and models trained on the filtered text did better on some knowledge and reasoning tests. Filtering changes what a model learns from. Faster arithmetic changes how quickly it can learn from the chosen data.",
+      "commentary": "A kernel is a small program that runs a calculation on a chip. Google DeepMind says AlphaEvolve made one Gemini training kernel 23% faster. The whole training run took 1% less time. The rest of the run still had to happen. In the FineWeb-Edu experiments, researchers used a model to rate text and select training data. Models trained on that selection did better on some knowledge and reasoning tests. In one case AI changed how quickly the next model learned. In the other it helped choose what the model learned from.",
       "cites": [
         {
-          "start": 63,
-          "end": 182,
-          "quote": "Google DeepMind reports that AlphaEvolve sped up one Gemini training kernel by 23%, reducing total training time by 1%.",
+          "start": 0,
+          "end": 181,
+          "quote": "A kernel is a small program that runs a calculation on a chip. Google DeepMind says AlphaEvolve made one Gemini training kernel 23% faster. The whole training run took 1% less time.",
           "source_id": "ref-alphaevolve-a-gemini-powered-coding-agent-for-d-682aca50f9",
           "locator": "Enhancing AI training and inference: matrix-multiplication kernel and total Gemini training time"
         },
         {
-          "start": 261,
-          "end": 444,
-          "quote": "In the FineWeb-Edu experiments, AI-generated ratings helped researchers choose training text, and models trained on the filtered text did better on some knowledge and reasoning tests.",
+          "start": 223,
+          "end": 401,
+          "quote": "In the FineWeb-Edu experiments, researchers used a model to rate text and select training data. Models trained on that selection did better on some knowledge and reasoning tests.",
           "source_id": "r10-rsi-fineweb",
           "locator": "Section 4, FineWeb-Edu: educational quality scoring, filtering and benchmark results"
         }
@@ -6670,6 +6716,13 @@
           "for": "",
           "source_id": "anthropic-science-lab-followup-2026-11-04",
           "locator": "A new way of doing science, lab notes shared with model-training researchers"
+        },
+        {
+          "q": "Does a faster program save a researcher the same amount of time?",
+          "a": "In a pilot, METR researchers timed how long people worked on a program and how long the finished program took to run. A developer might spend an afternoon saving one minute per run. Whether the afternoon was worth it depends on how many times the team runs that program.",
+          "for": "technical",
+          "source_id": "r9-metr-fixed-task-uplift",
+          "locator": "Summary and Results, comparison of active human time and script runtime after eight hours"
         }
       ],
       "notes_first": [
@@ -6684,6 +6737,10 @@
         {
           "sentence_id": "recursive-speed-limit.s02",
           "how": "AI contributes to parts of the research while people can still choose the project’s goals."
+        },
+        {
+          "sentence_id": "oa-measurement.s01",
+          "how": "OpenAI tests whether a model can write and improve such a program."
         }
       ]
     },
@@ -6783,6 +6840,22 @@
         "recursive-speed-limit.s04#astra-workflow",
         "recursive-speed-limit.s04#2",
         "recursive-speed-limit.s04#r8-1"
+      ],
+      "questions_add": [
+        {
+          "q": "Does improving another model on a test count as building a successor?",
+          "a": "On PostTrainBench Lite, Astra chose training data and methods for a smaller model. People supplied the starting model, the benchmark and the budget. The score measures how much of the gap to a reference model Astra closed. Amodei’s example would also require the new model to take over and repeat the process.",
+          "for": "",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 34, §2.1.3.1.4 and Figure 12, scoring rules and reference models for PostTrainBench Lite",
+          "pdf_page": 35,
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "The waiting period proposal, description of the far end of the spectrum"
+            }
+          ]
+        }
       ]
     },
     "recursive-speed-limit.s05": {
@@ -6815,9 +6888,14 @@
         {
           "sentence_id": "oa-limits.s01",
           "how": "Amodei’s waiting period governs when models can help improve successors. OpenAI’s ceiling governs how far capabilities can exceed people."
+        },
+        {
+          "sentence_id": "public-updates.s02",
+          "how": "Which gains survive outside a research lab?"
         }
       ],
       "notes_first": [
+        "recursive-speed-limit.s05#model-four-poll",
         "recursive-speed-limit.s05#rsp-evidence",
         "recursive-speed-limit.s05#astra-high",
         "recursive-speed-limit.s05#dec1",
@@ -6901,6 +6979,24 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 30,
           "locator": "pp. 29–30, §2.1.3.1, initial and secondary evaluations"
+        },
+        {
+          "q": "Why did an Anthropic poll suggest a 12× speedup while Kaplan estimated 2×?",
+          "a": "In an informal poll, Model 4 users estimated a twelvefold speedup on average. Anthropic gave the answers little weight. Kaplan’s rough estimate concerned the pace of research across the company. A team can run dozens of experiments in parallel and still wait for the same person to judge the results.",
+          "for": "",
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "p. 11, §2.2.1 and footnote 7, Model 4 poll and why the estimates may be high",
+          "pdf_page": 11,
+          "also": [
+            {
+              "source_id": "kaplan-klimovic-eth-2026-12-10",
+              "locator": "Jared Kaplan distinguishes company research progress from output per person",
+              "clip": {
+                "start": 469,
+                "end": 498
+              }
+            }
+          ]
         }
       ]
     },
@@ -7166,6 +7262,10 @@
         {
           "sentence_id": "fn-8.s02",
           "how": "A pause in training can leave time to improve methods for a later run. Amodei considers whether a future pause would need to cover that research too."
+        },
+        {
+          "sentence_id": "oa-benefits.s02",
+          "how": "What extra work requires the newest model?"
         }
       ],
       "questions_add": [
@@ -7176,6 +7276,13 @@
           "source_id": "anthropic-dec10-rsi-economics",
           "locator": "p. 29, Table 1, median delay across all cases. See p. 28 for the mechanism",
           "pdf_page": 29
+        },
+        {
+          "q": "What difference must a waiting period make to slow a lab down?",
+          "a": "How much faster could the lab work with the new model than with the best one it can still use? In a small METR pilot, developers with a newer assistant reached the other group’s eight-hour result in about 4.4 hours of active work. The uncertainty was wide enough to include no advantage at all.",
+          "for": "",
+          "source_id": "r9-metr-fixed-task-uplift",
+          "locator": "Summary and Results, comparison of active human time and script runtime after eight hours"
         }
       ],
       "notes_first": [
@@ -8352,29 +8459,30 @@
       ]
     },
     "capability-measurement.s01": {
-      "commentary": "A capability test can tell officials whether a model is approaching the point at which a rule requires stronger safeguards. A score depends on how the evaluators run the test, including which tools they give the model and how many attempts they allow. OpenAI reported a rise of 1.7 points on its broad capabilities index for GPT-6.3 Astra. It explicitly set that index aside when deciding the model’s AI self-improvement rating. Officials would have to say which result changes a developer’s obligations and which simply helps them track progress.",
+      "commentary": "Suppose the law requires extra safeguards once a model can diagnose most failed experiments on its own. OpenAI gave GPT-6.3 Astra an average of 82.58% on a debugging test. A suggestion to restart a stalled program could earn partial credit. How often did it find the cause? OpenAI also published a broad index of capability and explicitly set it aside when deciding Astra’s rating for AI self-improvement. Amodei leaves the choice of a legal measure open.",
       "cites": [
         {
-          "start": 0,
-          "end": 123,
-          "quote": "A capability test can tell officials whether a model is approaching the point at which a rule requires stronger safeguards.",
-          "source_id": "amodei-part-2",
-          "locator": "Proposed Principles for AI Legislation, point 5, capability measures as an input to legislation"
+          "start": 104,
+          "end": 240,
+          "quote": "OpenAI gave GPT-6.3 Astra an average of 82.58% on a debugging test. A suggestion to restart a stalled program could earn partial credit.",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 31, §2.1.3.1.1 and Figure 9, partial credit for diagnosing a failed experiment",
+          "pdf_page": 32
         },
         {
-          "start": 124,
-          "end": 251,
-          "quote": "A score depends on how the evaluators run the test, including which tools they give the model and how many attempts they allow.",
-          "source_id": "s-dccedf1238",
-          "locator": "Practice 2.1, documenting the evaluation protocol and budgets"
-        },
-        {
-          "start": 252,
-          "end": 428,
-          "quote": "OpenAI reported a rise of 1.7 points on its broad capabilities index for GPT-6.3 Astra. It explicitly set that index aside when deciding the model’s AI self-improvement rating.",
+          "start": 274,
+          "end": 405,
+          "quote": "OpenAI also published a broad index of capability and explicitly set it aside when deciding Astra’s rating for AI self-improvement.",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 38,
           "locator": "p. 37, §2.1.3.3.1 and Figure 14, comparison with GPT-6.2 Astra"
+        },
+        {
+          "start": 406,
+          "end": 455,
+          "quote": "Amodei leaves the choice of a legal measure open.",
+          "source_id": "amodei-part-2",
+          "locator": "Proposed Principles for AI Legislation, point 5, capability measures as an input to legislation"
         }
       ],
       "questions": [
@@ -8434,30 +8542,65 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 38,
           "locator": "p. 37, §2.1.3.3.1, OpenAI Epoch Capabilities Index"
+        },
+        {
+          "q": "Who decides how much time the model gets on the test?",
+          "a": "OpenAI tried several budgets on its research tests and reported the highest score it saw. A regulator adopting that approach would still have to say which budgets a lab must try. Kaplan explains why the choice matters. A small model can spend longer thinking while a larger one needs fewer tokens.",
+          "for": "policy",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 30, paragraph immediately above Table 5, selection of the highest observed score",
+          "pdf_page": 31,
+          "also": [
+            {
+              "source_id": "kaplan-klimovic-eth-2026-12-10",
+              "locator": "Kaplan compares a small model thinking longer with a larger one using fewer tokens",
+              "clip": {
+                "start": 2110,
+                "end": 2140
+              }
+            }
+          ]
+        }
+      ],
+      "notes_first": [
+        "capability-measurement.s01#astra-diagnoses"
+      ],
+      "connects": [
+        {
+          "sentence_id": "safety-thresholds.s04",
+          "how": "The agency could use capability measurements to set requirements, with its authority to set and enforce them coming from legislation."
+        },
+        {
+          "sentence_id": "oa-measurement.s01",
+          "how": "OpenAI proposes a broad prediction measure alongside other evaluations, so labs also need to be able to interpret and compare those results."
+        },
+        {
+          "sentence_id": "oa-reported-pause.s04",
+          "how": "What can another lab infer from a published score?"
         }
       ]
     },
     "capability-measurement.s02": {
-      "commentary": "OpenAI tracked how well its base models predicted the next piece of text in the same unseen sample of internal code. Jared Kaplan points out that GPT-4o and o1 share a point on OpenAI’s loss chart, while o1 scored higher on Anthropic’s broad set of task tests. That is why a regulator might follow a prediction score over time while still testing what the finished system can do. Amodei welcomes the publication and describes such measures as possible inputs to a rule.",
+      "commentary": "OpenAI used the same sample of internal code to track how accurately successive base models predicted the next piece of text. Jared Kaplan points out that GPT-4o and o1 share a point on OpenAI’s prediction chart. On Anthropic’s broader tests, o1 scored higher. Amodei welcomes the chart as a first step. If the law is meant to catch a model that can carry out a particular task, a tie on the chart leaves the crucial question unanswered.",
       "cites": [
         {
           "start": 0,
-          "end": 116,
-          "quote": "OpenAI tracked how well its base models predicted the next piece of text in the same unseen sample of internal code.",
+          "end": 125,
+          "quote": "OpenAI used the same sample of internal code to track how accurately successive base models predicted the next piece of text.",
           "source_id": "openai-perplexity",
           "locator": "Opening chart and footnotes 2–3, log-perplexity and fixed snapshot from the OpenAI codebase"
         },
         {
-          "start": 117,
+          "start": 126,
           "end": 260,
-          "quote": "Jared Kaplan points out that GPT-4o and o1 share a point on OpenAI’s loss chart, while o1 scored higher on Anthropic’s broad set of task tests.",
+          "quote": "Jared Kaplan points out that GPT-4o and o1 share a point on OpenAI’s prediction chart. On Anthropic’s broader tests, o1 scored higher.",
           "source_id": "anthropic-capabilities-pacing-dec-2026",
           "locator": "Disadvantage 1, GPT-4o and o1 in Figure 1 and their Anthropic’s internal version of the Epoch Capability Index"
         },
         {
-          "start": 380,
-          "end": 469,
-          "quote": "Amodei welcomes the publication and describes such measures as possible inputs to a rule.",
+          "start": 261,
+          "end": 303,
+          "quote": "Amodei welcomes the chart as a first step.",
           "source_id": "amodei-part-2",
           "locator": "Capability measures, last two sentences of point 5"
         }
@@ -12522,6 +12665,13 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 34,
           "locator": "p. 33, §2.1.3.1.3, NanoGPT and Figure 11"
+        },
+        {
+          "q": "What can a small experiment show about a much larger training run?",
+          "a": "It can show that a change works at the scale tested. AlphaEvolve’s faster calculation saved much less time across a whole Gemini run. For a larger run, a lab would need to measure how much time it spends on that calculation and check that the saving survives the change of scale.",
+          "for": "",
+          "source_id": "ref-alphaevolve-a-gemini-powered-coding-agent-for-d-682aca50f9",
+          "locator": "Enhancing AI training and inference: matrix-multiplication kernel and total Gemini training time"
         }
       ],
       "connects": [
@@ -12838,6 +12988,18 @@
           "sentence_id": "public-updates.s02",
           "how": "A lab can measure faster work on existing data. The social science trial separately asks whether access to a coding agent changes how much work people finish."
         }
+      ],
+      "notes_first": [
+        "oa-benefits.s01#value-of-work"
+      ],
+      "questions_add": [
+        {
+          "q": "If people work three times as fast, do they produce three times as much value?",
+          "a": "Imagine a team that can now draw ten versions of a chart before a meeting. It may still take the same debate to decide what to do. In METR’s survey of 349 technical workers, people reported larger gains in speed than in value. Both figures came from their own estimates.",
+          "for": "economics",
+          "source_id": "metr-worker-survey-2026",
+          "locator": "Summary, sample and first result. See also the questions on speed and value."
+        }
       ]
     },
     "oa-benefits.s02": {
@@ -12917,6 +13079,23 @@
               "locator": "Results, “Learning gains: post-test scores”, first paragraph on median scores"
             }
           ]
+        },
+        {
+          "q": "What could a developer check before buying a more capable model?",
+          "a": "Brockman describes asking a model to build a system for rendering 3D images and then to make it faster. Try the same brief with the older model. Count the time a person spends fixing each result, then compare the images and the cost of rendering the next thousand frames.",
+          "for": "business",
+          "source_id": "fortune-brockman-dec-2026",
+          "locator": "Greg Brockman describes asking a model to build and speed up a 3D rendering system",
+          "clip": {
+            "start": 871,
+            "end": 891
+          },
+          "also": [
+            {
+              "source_id": "r9-metr-fixed-task-uplift",
+              "locator": "Summary and Results, comparison of active human time and script runtime after eight hours"
+            }
+          ]
         }
       ],
       "connects": [
@@ -12935,6 +13114,10 @@
         {
           "sentence_id": "oa-measurement.s01",
           "how": "A better result may come from giving the same model more time. That matters when deciding what only a new model could achieve."
+        },
+        {
+          "sentence_id": "recursive-speed-limit.s08",
+          "how": "A wait can leave older models available to researchers."
         }
       ]
     },
@@ -13150,7 +13333,7 @@
         },
         {
           "q": "Does it matter whether I see the AI’s answer before making up my mind?",
-          "a": "In one experiment, a simulated adviser sometimes pointed to the wrong ingredient in a meal. People followed that mistake less often when they had to wait, ask for advice or choose first. Researchers analysed those three versions together. The result gives a reason to test the order of decisions in a real workplace.",
+          "a": "In Buçinca and colleagues’ experiment, a simulated adviser sometimes picked the wrong ingredient in a meal. People followed that mistake less often when they had to wait, ask for advice or choose first. The researchers pooled those three designs, so the result leaves open which works best.",
           "for": "",
           "source_id": "bucinca-overreliance-2021",
           "locator": "p. 7, §§3.2.2 and 3.3, three ways to show a suggestion and how the adviser was simulated",
@@ -13884,6 +14067,17 @@
           "for": "",
           "source_id": "openai-cryoanalysisbench-dec-2026",
           "locator": "Results, comparison with deposited maps, and opening of Continuing the exponential growth in cryo-EM"
+        },
+        {
+          "q": "Whose time counts when a model is compared with a person?",
+          "a": "Consider a model that can solve a problem overnight. A panel of experts might be able to check its answer in a week. If a decision is due in the morning, the panel’s eventual verdict comes too late to guide it. Altman’s argument for a limit turns on whether people can understand and anticipate what follows.",
+          "for": "",
+          "source_id": "a16z-altman-dec-2026",
+          "locator": "Altman on preserving human understanding and the ability to predict",
+          "clip": {
+            "start": 409,
+            "end": 431
+          }
         }
       ]
     },
@@ -14128,7 +14322,7 @@
       "questions_add": [
         {
           "q": "Does “preferred more than 60% of the time” mean reviewers found 60% more mistakes?",
-          "a": "No. Another trainer chose between two reviews. A clear explanation of a single important error could win that vote. To measure the share of errors caught, researchers need to know which faults were there in the first place. One way OpenAI tested this was to have trainers put mistakes into code deliberately.",
+          "a": "No. A second trainer chose between a review written with CriticGPT’s help and one written without it. A clear account of a single serious error could win that vote. To measure the fraction of errors caught, researchers need to know which faults were there. In one test OpenAI asked trainers to put mistakes into code deliberately.",
           "for": "",
           "source_id": "openai-criticgpt-2024",
           "locator": "CriticGPT, comparison of assisted and unassisted trainers, and Limitations"
@@ -14400,26 +14594,26 @@
       ]
     },
     "oa-measurement.s01": {
-      "commentary": "Perplexity comes from the probability a model assigns to each next piece of text in a test passage. Lower scores mean better predictions on that passage. Huang and colleagues found that better prediction tracked higher average scores across tests of knowledge, coding and maths among the base models they studied. OpenAI later reported that the same GPT-6.3 Astra scored 67.3% at maximum effort and 78.5% with up to a day per problem on its internal maths test. Give a system more time and its performance can change without any change to the base model. That is one reason to test the capabilities a rule is meant to cover.",
+      "commentary": "Imagine covering the last word of a sentence. A model that gave the missing word a high probability gets little penalty. Perplexity sums up this kind of prediction across a passage, one piece of text at a time. Lower is better. Huang and colleagues found that better prediction tended to go with higher average scores on knowledge, coding and maths tests among the base models they studied. What if the model stays the same? On OpenAI’s maths test, GPT-6.3 Astra scored 67.3% at maximum effort and 78.5% with up to a day per problem. A rule based on prediction alone could miss what extra time buys.",
       "cites": [
         {
           "start": 0,
-          "end": 153,
-          "quote": "Perplexity comes from the probability a model assigns to each next piece of text in a test passage. Lower scores mean better predictions on that passage.",
+          "end": 227,
+          "quote": "Imagine covering the last word of a sentence. A model that gave the missing word a high probability gets little penalty. Perplexity sums up this kind of prediction across a passage, one piece of text at a time. Lower is better.",
           "source_id": "s-1902045a74",
           "locator": "Perplexity of fixed-length models, definition and equation"
         },
         {
-          "start": 154,
-          "end": 313,
-          "quote": "Huang and colleagues found that better prediction tracked higher average scores across tests of knowledge, coding and maths among the base models they studied.",
+          "start": 228,
+          "end": 390,
+          "quote": "Huang and colleagues found that better prediction tended to go with higher average scores on knowledge, coding and maths tests among the base models they studied.",
           "source_id": "s-d61e141bef",
           "locator": "Sections 3.1–3.2 and 4.1, Table 1, equation 2 and Figure 1"
         },
         {
-          "start": 314,
-          "end": 461,
-          "quote": "OpenAI later reported that the same GPT-6.3 Astra scored 67.3% at maximum effort and 78.5% with up to a day per problem on its internal maths test.",
+          "start": 425,
+          "end": 533,
+          "quote": "On OpenAI’s maths test, GPT-6.3 Astra scored 67.3% at maximum effort and 78.5% with up to a day per problem.",
           "source_id": "openai-gpt-6-3-astra-release",
           "locator": "Persistent mode, open maths problems and the 24-hour budget"
         }
@@ -14483,6 +14677,7 @@
         }
       ],
       "notes_first": [
+        "oa-measurement.s01#astra-budgets",
         "oa-measurement.s01#astra-effort",
         "oa-measurement.s01#r8-2",
         "oa-measurement.s01#r8-4",
@@ -14508,16 +14703,27 @@
         {
           "sentence_id": "oa-reported-pause.s04",
           "how": "OpenAI published a trend for its own models. A threshold shared with a competitor would have to travel across test sets and model families."
+        },
+        {
+          "sentence_id": "recursive-speed-limit.s03",
+          "how": "A faster kernel can save very little time across a whole run."
         }
       ],
       "questions_add": [
         {
           "q": "What does the 90.04% score on KernelGen measure?",
-          "a": "OpenAI asked the model to write a small program for its own hardware. The model earned credit for getting the answer right and for making the program faster than a reference version. Astra earned 90.04% of the available credit on average. A partly successful attempt can earn credit, so the score cannot tell you how many tasks it completed perfectly.",
+          "a": "Astra earned an average of 90.04% of the points for writing a correct program and making it run faster on OpenAI’s hardware. OpenAI reports the best score it saw across the budgets it tested. Partial credit counts, so we cannot infer the fraction of programs that passed every test.",
           "for": "technical",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "p. 32, §2.1.3.1.2, KernelGen 1P scoring and Figure 10",
-          "pdf_page": 33
+          "pdf_page": 33,
+          "also": [
+            {
+              "source_id": "openai-gpt-6-3-astra-system-card",
+              "locator": "p. 30, paragraph immediately above Table 5, selection of the highest observed score",
+              "pdf_page": 31
+            }
+          ]
         },
         {
           "q": "Did task performance accelerate at the same time as prediction scores?",
@@ -14525,6 +14731,25 @@
           "for": "",
           "source_id": "metr-perplexity-capability-trend-dec-2026",
           "locator": "Opening comparison of ECI and MCI, proposed explanation and review status"
+        },
+        {
+          "q": "Why does OpenAI give several KernelGen scores for Astra?",
+          "a": "The launch compares maximum effort (60.8%) with Persistent mode (76.5%) on version 4. In Figure 10 of the system card, 90.04% is the best observed score and 82.89% is the result with a simulated time budget. Figure 10 gives no version number. Unless the tasks and scoring match, we can compare the two bars in each chart but cannot put all four on one scale.",
+          "for": "technical",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 32, Figure 10, solid and striped bars for GPT-6.3 Astra on KernelGen 1P",
+          "pdf_page": 33,
+          "also": [
+            {
+              "source_id": "openai-gpt-6-3-astra-release",
+              "locator": "Persistent mode, KernelGen 1P (v4) and maximum effort"
+            },
+            {
+              "source_id": "openai-gpt-6-3-astra-system-card",
+              "locator": "p. 30, paragraph immediately above Table 5, selection of the highest observed score",
+              "pdf_page": 31
+            }
+          ]
         }
       ]
     },
@@ -15070,21 +15295,21 @@
       ]
     },
     "oa-reported-pause.s04": {
-      "commentary": "OpenAI tested successive models on a sample of its own code. Its graph shows how well each model predicted the next piece of code after the initial stage of training. Lower values mean better predictions. Anthropic later published its own trend in prediction errors and proposed using it alongside tests of what models can do. Both lines could fall while one lab was testing on much easier material. To compare levels, the labs would need common material and a common way to score it.",
+      "commentary": "OpenAI kept the code sample fixed and measured how accurately successive models predicted it after pretraining. Lower numbers mean better predictions. Anthropic later published its own trend and proposed pairing it with direct tests of what models can do. Two pupils can both improve on their own practice papers. To rank them you would want to know whether the papers were equally hard and marked the same way. The two labs face the same problem.",
       "cites": [
         {
           "start": 0,
-          "end": 204,
-          "quote": "OpenAI tested successive models on a sample of its own code. Its graph shows how well each model predicted the next piece of code after the initial stage of training. Lower values mean better predictions.",
+          "end": 150,
+          "quote": "OpenAI kept the code sample fixed and measured how accurately successive models predicted it after pretraining. Lower numbers mean better predictions.",
           "source_id": "openai-perplexity",
           "locator": "Pretraining progress, opening graph and footnotes 2–4 on internal code and choice of sample"
         },
         {
+          "start": 151,
+          "end": 255,
+          "quote": "Anthropic later published its own trend and proposed pairing it with direct tests of what models can do.",
           "source_id": "anthropic-capabilities-pacing-dec-2026",
-          "locator": "Figures 1–2 and Our proposal",
-          "start": 205,
-          "end": 326,
-          "quote": "Anthropic later published its own trend in prediction errors and proposed using it alongside tests of what models can do."
+          "locator": "Figures 1–2 and Our proposal"
         }
       ],
       "questions": [
@@ -15166,6 +15391,10 @@
         {
           "sentence_id": "oa-principles.s01",
           "how": "A shared measurement could tell a lab when a check is due. The two principles still have to say what happens at that point."
+        },
+        {
+          "sentence_id": "capability-measurement.s01",
+          "how": "Which score would change a lab’s legal duties?"
         }
       ],
       "questions_add": [
@@ -15187,6 +15416,21 @@
           "source_id": "anthropic-dec10-rsi-economics",
           "pdf_page": 30,
           "locator": "p. 30, uncertainty from resampling the benchmarks and refitting the index"
+        },
+        {
+          "q": "Could the labs agree on a test name and still report different things?",
+          "a": "Yes. One lab could publish the best score it saw and the other the score at a fixed budget. Figure 10 of OpenAI’s system card shows both for one model on KernelGen. A shared reporting rule could require the score at every agreed budget.",
+          "for": "policy",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 32, Figure 10, solid and striped bars for GPT-6.3 Astra on KernelGen 1P",
+          "pdf_page": 33,
+          "also": [
+            {
+              "source_id": "openai-gpt-6-3-astra-system-card",
+              "locator": "p. 30, paragraph immediately above Table 5, selection of the highest observed score",
+              "pdf_page": 31
+            }
+          ]
         }
       ]
     },
@@ -15661,6 +15905,20 @@
         "source_id": "anthropic-dec10-rd-update",
         "locator": "p. 33, §6.1, basis of the threshold determination",
         "pdf_page": 33
+      },
+      {
+        "id": "recursive-speed-limit.s05#model-four-poll",
+        "heading": "Why Anthropic set aside a twelvefold estimate",
+        "text": "Asked about Model 4 in informal polls, Anthropic researchers estimated on average that AI sped up their work twelvefold. Anthropic considered these estimates too high and turned to interviews about particular discoveries.",
+        "tells": "A researcher may estimate how long it would take to repeat every experiment by hand. Without AI, the team might have picked a few promising experiments and reached the same conclusion.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-dec10-rd-update",
+        "locator": "p. 11, §2.2.1 and footnote 7, Model 4 poll and why the estimates may be high",
+        "pdf_page": 11
       }
     ],
     "fourteen-day-experiment.s01": [
@@ -16376,9 +16634,9 @@
     "oa-measurement.s01": [
       {
         "id": "oa-measurement.s01#astra-effort",
-        "heading": "A longer run on the same programming test",
-        "text": "On KernelGen 1P (v4), a test of writing programs for specialised chips, OpenAI reports 60.8% at maximum effort and 76.5% with up to 24 hours per problem in persistent mode. The launch names Codex and the Responses API for this mode.",
-        "tells": "These two scores compare time budgets within the launch article. The system card separately reports average credit for correctness and speed. The two documents give too little detail to put all three numbers on one curve.",
+        "heading": "What changed in the launch test",
+        "text": "On KernelGen 1P (v4), OpenAI reports 60.8% at maximum effort and 76.5% with up to 24 hours per problem in Persistent mode. The model writes small programs for specialised chips.",
+        "tells": "The launch compares two settings of the same model. To check how much a longer run helped here, compare these two scores with each other.",
         "status": "stated",
         "bears": "complicates",
         "lens": [
@@ -16386,6 +16644,20 @@
         ],
         "source_id": "openai-gpt-6-3-astra-release",
         "locator": "Persistent mode, KernelGen 1P (v4) comparison"
+      },
+      {
+        "id": "oa-measurement.s01#astra-budgets",
+        "heading": "Two bars for one model",
+        "text": "Figure 10 gives GPT-6.3 Astra 90.04% of the available credit on KernelGen 1P at its best observed reasoning budget. The striped bar for Persistent mode, with a simulated time budget, shows 82.89%. The test rewards both correctness and speed.",
+        "tells": "The launch chart names version 4. Figure 10 gives no version number. Without matching the tasks, scoring rules and budgets, we cannot say why the two publications give different results.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "openai-gpt-6-3-astra-system-card",
+        "locator": "p. 32, Figure 10, solid and striped bars for GPT-6.3 Astra on KernelGen 1P",
+        "pdf_page": 33
       }
     ],
     "oa-reported-pause.s01": [
@@ -16847,6 +17119,20 @@
         ],
         "source_id": "anthropic-capabilities-pacing-dec-2026",
         "locator": "Loss and ECI trends over time and Our proposal, four complementary metrics"
+      },
+      {
+        "id": "capability-measurement.s01#astra-diagnoses",
+        "heading": "A restart earns partial credit",
+        "text": "In OpenAI’s debugging test, suggesting a restart can earn partial credit. Full credit may require explaining why the program stalled and how to prevent a repeat. GPT-6.3 Astra averaged 82.58% of the available credit.",
+        "tells": "A lab that needs its model to diagnose faults without help would want a count of complete solutions. The average alone cannot supply it.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "openai-gpt-6-3-astra-system-card",
+        "locator": "p. 31, §2.1.3.1.1 and Figure 9, partial credit for diagnosing a failed experiment",
+        "pdf_page": 32
       }
     ],
     "capability-measurement.s02": [
@@ -16913,6 +17199,36 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "locator": "p. 76, §§4.1.1.2–3, held-out tasks and AgentReplay. See also pp. 80–81 on how OpenAI scored inaction.",
         "pdf_page": 77
+      }
+    ],
+    "public-updates.s02": [
+      {
+        "id": "public-updates.s02#which-tasks",
+        "heading": "The tasks developers left out of a trial",
+        "text": "In a follow-up, METR says 30% to 50% of the developers it surveyed held some tasks back because they were unwilling to do them without AI. Developers chose the tasks before the researchers assigned the tools.",
+        "tells": "The missing tasks could be the ones where people expected the largest gains. Random assignment balances the tasks that entered the trial but cannot bring the others back.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "metr-developer-selection-2026",
+        "locator": "Study design, points 1 and 2 on who took part and which tasks they submitted"
+      }
+    ],
+    "oa-benefits.s01": [
+      {
+        "id": "oa-benefits.s01#value-of-work",
+        "heading": "What workers thought their time was worth",
+        "text": "METR surveyed 349 technical workers. The median respondent put the speed gain at threefold. Median estimates of the value produced ranged from 1.4 to 2 times as much, depending on how METR asked.",
+        "tells": "People estimated both numbers. A team that can try more ideas may still need just as long to decide which idea is worth pursuing.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "metr-worker-survey-2026",
+        "locator": "Summary, sample and first result. See also the questions on speed and value."
       }
     ]
   },
@@ -17362,6 +17678,14 @@
             "start": 526,
             "end": 543
           }
+        },
+        {
+          "source_id": "fortune-brockman-dec-2026",
+          "locator": "Greg Brockman describes asking a model to build and speed up a 3D rendering system",
+          "clip": {
+            "start": 871,
+            "end": 891
+          }
         }
       ],
       "sentences": [
@@ -17370,7 +17694,8 @@
         "oa-reported-pause.s03",
         "oa-safeguards.s01",
         "oa-commitment.s02",
-        "oa-competition.s04"
+        "oa-competition.s04",
+        "oa-benefits.s02"
       ],
       "context": [
         "oa-safeguards.s02"
@@ -18480,16 +18805,21 @@
           "source_id": "anthropic-dec10-rd-update",
           "locator": "§6.1.2, p. 35, external review obligations",
           "pdf_page": 35
+        },
+        {
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "p. 11, §2.2.1 and footnote 7, Model 4 poll and why the estimates may be high",
+          "pdf_page": 11
         }
       ],
       "sentences": [
         "recursive-speed-limit.s02",
         "fourteen-day-experiment.s01",
         "fourteen-day-experiment.s02",
-        "public-updates.s01"
+        "public-updates.s01",
+        "recursive-speed-limit.s05"
       ],
       "context": [
-        "recursive-speed-limit.s05",
         "fourteen-day-experiment.s06"
       ]
     },
@@ -18591,7 +18921,7 @@
       "kind": "statement",
       "actor": "Jared Kaplan and Ana Klimovic",
       "title": "Kaplan and Klimovic discuss frontier AI at ETH",
-      "text": "Kaplan says models are starting to lead some projects inside Anthropic and describes work with outsiders on safety audits. Klimovic describes how smaller experiments can inform larger ones and why checking software still matters when AI can write it.",
+      "text": "Kaplan says models have begun to lead some Anthropic projects. He estimates that research across the company is moving roughly twice as fast with AI. He also describes outside safety audits. Klimovic describes how smaller experiments can inform larger ones and why checking software still matters when AI can write it.",
       "limit": "Kaplan calls the research acceleration estimate imprecise. The lecture provides no new audit result.",
       "sources": [
         {
@@ -18629,12 +18959,29 @@
         {
           "source_id": "eth-frontier-ai-lecture-2026-12-10",
           "locator": "Event listing, 10 December and speaker details"
+        },
+        {
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Jared Kaplan distinguishes company research progress from output per person",
+          "clip": {
+            "start": 469,
+            "end": 498
+          }
+        },
+        {
+          "source_id": "kaplan-klimovic-eth-2026-12-10",
+          "locator": "Kaplan compares a small model thinking longer with a larger one using fewer tokens",
+          "clip": {
+            "start": 2110,
+            "end": 2140
+          }
         }
       ],
       "sentences": [
         "recursive-speed-limit.s02",
         "internal-risk-reports.s02",
-        "capability-measurement.s01"
+        "capability-measurement.s01",
+        "recursive-speed-limit.s05"
       ],
       "context": [
         "oa-limits.s02",
@@ -19285,18 +19632,34 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 5,
           "locator": "pp. 4–5, §1.2, access for staff before wider internal use"
+        },
+        {
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 32, Figure 10, solid and striped bars for GPT-6.3 Astra on KernelGen 1P",
+          "pdf_page": 33
+        },
+        {
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 31, §2.1.3.1.1 and Figure 9, partial credit for diagnosing a failed experiment",
+          "pdf_page": 32
+        },
+        {
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 34, §2.1.3.1.4 and Figure 12, scoring rules and reference models for PostTrainBench Lite",
+          "pdf_page": 35
         }
       ],
       "sentences": [
         "oa-measurement.s01",
         "oa-benefits.s02",
         "recursive-speed-limit.s02",
-        "capability-measurement.s02"
+        "capability-measurement.s02",
+        "recursive-speed-limit.s03",
+        "capability-measurement.s01",
+        "recursive-speed-limit.s04"
       ],
       "context": [
         "oa-purpose.s01",
-        "recursive-speed-limit.s03",
-        "recursive-speed-limit.s04",
         "fn-8.s02"
       ]
     },
@@ -19478,6 +19841,86 @@
         "oa-limits.s03",
         "oa-limits.s02",
         "oa-principles.s01"
+      ],
+      "context": []
+    },
+    {
+      "id": "developer-tasks-2026-02-24",
+      "start": "2026-02-24",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "METR",
+      "title": "Developers leave some work out of a follow-up trial",
+      "text": "In an earlier experiment, developers took 19% longer on average when allowed to use AI. In a follow-up, some developers declined to participate and others left out tasks they wanted AI to help with. METR said the new results gave little guidance on the size of any gain.",
+      "limit": "The choice of tasks changed before random assignment. METR also cut its hourly pay, which may have changed who took part.",
+      "sources": [
+        {
+          "source_id": "metr-developer-selection-2026",
+          "locator": "Study design, points 1 and 2 on who took part and which tasks they submitted"
+        },
+        {
+          "source_id": "metr-developer-selection-2026",
+          "locator": "Summary, comparison of the two trials and the change in hourly pay"
+        }
+      ],
+      "sentences": [
+        "public-updates.s02",
+        "oa-benefits.s01",
+        "recursive-speed-limit.s02"
+      ],
+      "context": []
+    },
+    {
+      "id": "developer-tasks-2025-07-10",
+      "start": "2025-07-10",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "METR",
+      "title": "Experienced developers take longer with early 2025 AI tools in a trial",
+      "text": "Sixteen developers listed 246 tasks on projects they knew well. METR randomly allowed or disallowed AI for each task. With AI allowed, completion took 19% longer on average.",
+      "limit": "The result concerns that group, their own projects and tools available in early 2025. A later follow-up ran into difficulty recruiting people willing to work without AI.",
+      "sources": [
+        {
+          "source_id": "r10b-developer-productivity",
+          "locator": "Methodology and Core Result, random assignment of issues to developers working with or without AI"
+        },
+        {
+          "source_id": "metr-developer-selection-2026",
+          "locator": "Study design, points 1 and 2 on who took part and which tasks they submitted"
+        }
+      ],
+      "sentences": [
+        "public-updates.s02",
+        "oa-benefits.s01"
+      ],
+      "context": []
+    },
+    {
+      "id": "technical-work-2026-05-11",
+      "start": "2026-05-11",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Joel Becker, METR",
+      "title": "Workers estimate separate gains in speed and in the value of their work",
+      "text": "METR asked 349 technical workers about their experience with AI. A typical respondent reported doing tasks three times as fast. Asked about the value of their work, respondents gave lower estimates, with medians between 1.4 and 2 times as much.",
+      "limit": "The survey records what respondents believed they gained. It did not time their work or independently assess the output.",
+      "sources": [
+        {
+          "source_id": "metr-worker-survey-2026",
+          "locator": "Summary, sample and first result. See also the questions on speed and value."
+        }
+      ],
+      "sentences": [
+        "oa-benefits.s01",
+        "oa-benefits.s02",
+        "public-updates.s02",
+        "recursive-speed-limit.s05"
       ],
       "context": []
     }
@@ -22581,6 +23024,28 @@
         "why": "Amodei compares six weeks with the distance between rivals. OpenAI argues that a common standard could reduce the cost of being the only lab to wait.",
         "reads_as": "Amodei compares six weeks with the distance between rivals. OpenAI argues that a common standard could reduce the cost of being the only lab to wait.",
         "comparison_id": "cautious-companies"
+      },
+      {
+        "from": "research-feedback",
+        "to": "oa-perplexity-plus",
+        "relation": "complements",
+        "basis": "reconstructed",
+        "stated_in": [],
+        "label": "from prediction to practice",
+        "why": "Amodei points to AI speeding up calculations used in training. OpenAI proposes measuring prediction alongside task performance. To find out whether a model could speed up its own successor, try the calculation and time the whole run.",
+        "reads_as": "Amodei points to AI speeding up calculations used in training. OpenAI proposes measuring prediction alongside task performance. To find out whether a model could speed up its own successor, try the calculation and time the whole run.",
+        "comparison_id": "perplexity-as-input"
+      },
+      {
+        "from": "speed-pressure",
+        "to": "oa-publish-loss",
+        "relation": "complements",
+        "basis": "reconstructed",
+        "stated_in": [],
+        "label": "how fast is progress?",
+        "why": "Amodei worries that the time for safety work is shrinking. OpenAI’s chart tracks changes in code prediction. To see how much time a reviewer has, also check when each model entered the lab and when it first helped build the next one.",
+        "reads_as": "Amodei worries that the time for safety work is shrinking. OpenAI’s chart tracks changes in code prediction. To see how much time a reviewer has, also check when each model entered the lab and when it first helped build the next one.",
+        "comparison_id": "perplexity-as-input"
       }
     ],
     "nodes_added": {
@@ -23091,6 +23556,7 @@
         "leadership-tension.s01#1"
       ],
       "speed-pressure": [
+        "recursive-speed-limit.s05#model-four-poll",
         "case-for-pacing.s01#slope",
         "case-for-pacing.s01#1",
         "recursive-speed-limit.s05#1",
@@ -23186,11 +23652,13 @@
         "training-delay.s05#1"
       ],
       "measurement-open": [
+        "capability-measurement.s01#astra-diagnoses",
         "capability-measurement.s01#kaplan-measures",
         "capability-measurement.s02#1",
         "capability-measurement.s02#metr-measures"
       ],
       "ai-benefits": [
+        "public-updates.s02#which-tasks",
         "personal-motivation.s03#5",
         "personal-motivation.s03#1"
       ],
@@ -23260,6 +23728,7 @@
         "oa-purpose.s01#physics"
       ],
       "oa-ai-benefits": [
+        "oa-benefits.s01#value-of-work",
         "oa-benefits.s02#astra-work",
         "oa-benefits.s01#r8-2",
         "oa-benefits.s01#r8-4"
@@ -23287,6 +23756,7 @@
         "oa-safeguards.s02#r8-2"
       ],
       "oa-perplexity-plus": [
+        "oa-measurement.s01#astra-budgets",
         "oa-measurement.s01#r8-2",
         "oa-measurement.s01#astra-effort"
       ],
@@ -23961,6 +24431,18 @@
           "event_id": "review-advice-2021-04-22",
           "source_index": 0,
           "text": "In a study with a simulated adviser, when people saw the advice affected how often they followed one kind of mistaken suggestion."
+        },
+        {
+          "edition": "openai",
+          "event_id": "technical-work-2026-05-11",
+          "source_index": 0,
+          "text": "METR asked workers to estimate both the time they saved and the value of what they produced. The answers differed."
+        },
+        {
+          "edition": "amodei",
+          "event_id": "developer-tasks-2026-02-24",
+          "source_index": 0,
+          "text": "Some developers kept tasks out of a trial because they wanted to use AI. The study could miss work where they expected the largest gains."
         }
       ],
       "crux": "Imagine two tutors built on the same model. One hands over an answer. The other gives a hint and waits. Amodei’s argument gives the developer a reason to ask which design reduces harm. OpenAI’s aim of empowering people raises a further question. What can the pupil do tomorrow without the tutor?"
@@ -24010,9 +24492,27 @@
           "event_id": "metr-perplexity-discrepancy-note-2026-12-05",
           "source_index": 0,
           "text": "METR saw no matching acceleration in two indexes of tasks done by AI agents. It tentatively suggested that models differ in how much extra output helps them."
+        },
+        {
+          "edition": "openai",
+          "event_id": "openai-astra-release-2026-12-11",
+          "source_index": 4,
+          "text": "Figure 10 gives the same model 90.04% at the best observed reasoning budget and 82.89% with a simulated time budget. A common test name alone would leave labs room to report different numbers."
         }
       ],
-      "crux": "If two labs both report better predictions on their own tests, which has crossed the threshold? OpenAI favours perplexity alongside other tests. Amodei welcomes the publication of OpenAI’s scores and leaves the choice of measure open. A shared threshold would need comparable tests as well as published results."
+      "crux": "A model predicts code more accurately. Can it write a faster program? Would that program shorten a training run? OpenAI proposes combining perplexity with other tests. Amodei’s examples of AI helping to train its successor show why each question needs its own evidence.",
+      "sides": {
+        "amodei": [
+          "case-for-pacing.s01",
+          "recursive-speed-limit.s03",
+          "capability-measurement.s01",
+          "capability-measurement.s02"
+        ],
+        "openai": [
+          "oa-measurement.s01",
+          "oa-reported-pause.s04"
+        ]
+      }
     },
     "competition-with-leaders": {
       "crux": "A leading lab invents a useful safety test. Will rivals copy it? That prospect gives Amodei a reason to seek the lead. Could rivals afford to challenge the test if it favoured the leader? That question matters to OpenAI’s case for keeping several firms in the race.",

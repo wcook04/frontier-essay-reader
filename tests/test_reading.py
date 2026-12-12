@@ -145,6 +145,14 @@ class ReadingTests(unittest.TestCase):
         self.assertIn("risk-is-shaped.s01", {r["id"] for r in c.search("complete mediation")})
         self.assertIn("oa-purpose.s01", {r["id"] for r in c.search("introductory physics class")})
 
+    def test_search_finds_source_titles_and_keeps_timestamps_whole(self):
+        c = self.reader
+        self.assertEqual([r["id"] for r in c.search("Kaplan 7:49")], ["recursive-speed-limit.s05"])
+        self.assertEqual([r["id"] for r in c.search("12x")], ["recursive-speed-limit.s05"])
+        self.assertIn("oa-benefits.s04", {r["id"] for r in c.search("Bucinca")})
+        self.assertIn("oa-measurement.s01", {r["id"] for r in c.search("82.89")})
+        self.assertIn("public-updates.s02", {r["id"] for r in c.search("Developer Productivity Experiment Design")})
+
     def test_multiple_sources_for_one_answer(self):
         statement = self.reader.statement("release-and-use-delays.s03")
         q = statement["reading"]["questions"][0]

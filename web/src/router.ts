@@ -6,12 +6,13 @@
 //   #/compare   #/map?c=<claim>   #/map?r=<comparison>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
 //   #/timeline?r=<comparison>         only the events cited in this comparison
 //   #/timeline?e=<event>&r=<comparison>&ref=<n>  the nth source of that event
-//   #/questions?for=<kind of reader>&e=<essay>
+//   #/questions?for=<kind of reader>&e=<essay>&find=<words>
 //   #/background?p=<piece>            what to know before reading; p opens one piece
 //   #/glossary?t=<term>               every defined term; t opens one
 
 import { useSyncExternalStore } from "react";
 import type { EditionId, NoteRef, ReaderKind } from "./api";
+import { READER } from "./words";
 
 /** The pane's views of a sentence. "notes" is the context, the one every sentence has. */
 export type PaneView = "notes" | "timeline" | "sources" | "compare";
@@ -19,7 +20,7 @@ export const PANES: readonly PaneView[] = ["notes", "timeline", "sources", "comp
 
 export type Route =
   | { view: "read"; edition: EditionId; sentence?: string; pane: PaneView; claim?: string; ask?: number; note?: string; cite?: number; row?: string; event?: string }
-  | { view: "questions"; reader?: ReaderKind; edition?: EditionId }
+  | { view: "questions"; reader?: ReaderKind; edition?: EditionId; find?: string }
   | { view: "background"; piece?: number }
   | { view: "glossary"; term?: string }
   | { view: "compare"; row?: string }
@@ -58,8 +59,13 @@ export function parse(hash: string): Route {
   if (parts[0] === "background" && params.get("t")) return { view: "glossary", term: params.get("t")! };
   if (parts[0] === "background") return { view: "background", piece: params.get("p") !== null && /^\d+$/.test(params.get("p")!) ? Number(params.get("p")) : undefined };
   if (parts[0] === "sources") return { view: "sources", source: params.get("s") ?? undefined, from: params.get("from") ?? undefined };
-  if (parts[0] === "questions")
-    return { view: "questions", reader: (params.get("for") as ReaderKind | null) ?? undefined, edition: params.get("e") === "amodei" || params.get("e") === "openai" ? (params.get("e") as EditionId) : undefined };
+  if (parts[0] === "questions") {
+    const reader = params.get("for");
+    const edition = params.get("e");
+    return { view: "questions", reader: reader === "general" ? "" : reader && Object.hasOwn(READER, reader) ? reader as ReaderKind : undefined,
+      edition: edition === "amodei" || edition === "openai" ? edition : undefined,
+      find: params.get("find") || undefined };
+  }
   if (parts[0] === "timeline") {
     const event = params.get("e") || undefined;
     const sentence = params.get("s") || undefined;
@@ -114,8 +120,9 @@ export function href(route: Route): string {
     }
     if (route.view === "background" && route.piece !== undefined) params.set("p", String(route.piece));
     if (route.view === "glossary" && route.term) params.set("t", route.term);
-    if (route.view === "questions" && route.reader) params.set("for", route.reader);
+    if (route.view === "questions" && route.reader !== undefined) params.set("for", route.reader || "general");
     if (route.view === "questions" && route.edition) params.set("e", route.edition);
+    if (route.view === "questions" && route.find) params.set("find", route.find);
   }
   const query = params.toString();
   return `#/${path}${query ? `?${query}` : ""}`;

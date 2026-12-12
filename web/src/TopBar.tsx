@@ -9,6 +9,7 @@ import { href, type Route } from "./router";
 import { setScheme, useScheme } from "./theme";
 import { place, usePeer } from "./read/place";
 import { SiteMark } from "./SiteMark";
+import { MAP_SHORT } from "./words";
 import { tour, useTour } from "./tourState";
 
 /** Will Cook's home page and his reading library, as every one of his reader sites links them. */
@@ -170,7 +171,12 @@ export function TopBar({ route, onSearch, onAbout }: { route: Route; onSearch():
       <nav className="topbar__views" aria-label="Views">
         {VIEWS.map(({ view, label, title }) => (
           <a key={view} className="topbar__view" data-view={view} href={to(view)} title={title} aria-current={route.view === view ? "page" : undefined}>
-            {label}
+            {view === "map" ? (
+              <>
+                <span className="topbar__long">{label}</span>
+                <span className="topbar__short">{MAP_SHORT}</span>
+              </>
+            ) : label}
           </a>
         ))}
         <More route={route} to={to} onSearch={onSearch} onAbout={onAbout} />

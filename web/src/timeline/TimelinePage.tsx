@@ -10,6 +10,7 @@ import { href, navigate, type Route } from "../router";
 import { byPlace, firstWords, placeLabels, plural } from "../sources/where";
 import { EVENT_KIND, MONTHS, MAP_COMPARE, TIMELINE, dayKey, dayWords } from "../words";
 import { EventRow } from "./EventRow";
+import { words } from "../SearchPalette";
 import "./timeline.css";
 
 const KINDS = Object.keys(EVENT_KIND) as EventKind[];
@@ -19,7 +20,7 @@ const CROWDED = 24;
 const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
 const monthOf = (event: DatedEvent) => event.start.slice(5, 7);
 
-const normalize = (value: string) => value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ");
+const normalize = (value: string) => words(value).join(" ");
 
 function searchable(event: DatedEvent, point?: EventPoint) {
   const dates = [event.start, event.end, event.public, ...(point?.citations.map((item) => item.source_date) ?? [])]
@@ -64,8 +65,13 @@ export function TimelinePage({ route }: { route: Route }) {
   // Keep dates, recording locations and PDF page labels searchable. The
   // buttons count matches within this sentence or comparison, before kind.
   const matches = useMemo(() => {
-    const phrase = normalize(query).trim();
-    return phrase ? scope.filter((event) => searchable(event, points.get(event.id)).includes(phrase)) : scope;
+    const phrase = normalize(query);
+    if (!phrase) return scope;
+    const precise = /\d[:.]\d/.test(phrase);
+    return scope.filter((event) => {
+      const text = searchable(event, points.get(event.id));
+      return precise ? ` ${text} `.includes(` ${phrase} `) : text.includes(phrase);
+    });
   }, [scope, points, query]);
   const shown = useMemo(() => matches.filter((event) => !kind || event.kind === kind).reverse(), [matches, kind]);
 

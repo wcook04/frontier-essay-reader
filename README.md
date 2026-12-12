@@ -21,6 +21,8 @@ Open [the local site](http://127.0.0.1:8770/). The essay is in the middle, its c
 
 Press `/` to search both essays and their annotations, map claims, comparisons, timeline entries, full research notes, source titles and the places cited within each source. On the [Astra system card](https://wcook04.github.io/frontier-essay-reader/#/sources?s=openai-gpt-6-3-astra-system-card), try filtering the passages by “parentheses”. Follow the explanation to see what the monitor missed, or open the linked PDF page. **Where this source is used** takes you back to the same passage in Sources. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
 
+In [Questions](https://wcook04.github.io/frontier-essay-reader/#/questions), search the wording of an answer or the source it cites. [82.89](https://wcook04.github.io/frontier-essay-reader/#/questions?find=82.89) finds the two KernelGen charts. [7:49](https://wcook04.github.io/frontier-essay-reader/#/questions?find=7%3A49) finds the moment Jared Kaplan explains how he estimates research progress. Open a result and use Back to keep your filters.
+
 ## Run locally
 
 Python 3.11 or later on macOS or Linux. The installed package has zero third-party runtime dependencies.
