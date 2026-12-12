@@ -146,6 +146,29 @@ def check_linked_views(browser):
     """Open a pair on a narrow screen, change views and find evidence by its words."""
     page = browser.new_page(viewport={"width": 531, "height": 717}, reduced_motion="reduce")
     try:
+        # The same link must read in its original direction from either end.
+        for start, other in [("oa-monitorability", "oa-understanding-control"),
+                             ("oa-understanding-control", "oa-monitorability")]:
+            here = URL + "/#/map?c=" + start + "&v=links"
+            page.goto(here)
+            page.locator(".map-word", has_text="what a reviewer can see").click()
+            page.wait_for_url(here + "&link=" + other)
+            panel = page.locator(".map-panel--link")
+            panel.locator('[data-basis="reconstructed"]').wait_for()
+            assert page.locator(".map-world .map-card__author").all_text_contents() == ["OpenAI", "OpenAI"]
+            assert page.locator(".map-world .map-card").first.get_attribute("data-claim") == "oa-monitorability"
+            assert page.locator(".map-links .wire-head").count() == 1
+            assert not page.locator(".map-word[data-compare]").count()
+            assert panel.locator(".quote").count() == 2
+            panel.locator(".snote__head").click()
+            page.reload()
+            panel.locator('.snote[data-open] .out[href$="#page=98"]').first.wait_for()
+            page.keyboard.press("Escape")
+            page.wait_for_url(here)
+            page.locator(".map-conn__read:focus", has_text="what a reviewer can see").wait_for()
+        page.goto(URL + "/#/map?c=oa-monitorability&v=links&link=risk-shapeable")
+        page.locator(".map-panel--claim").wait_for()
+        assert not page.locator(".map-panel--link").count()
         # Follow one blue line through two reports and back to the exact
         # passage on a document used by several different comparisons.
         pair = "safety-review-methods%3Eoa-standard-design"
@@ -603,7 +626,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(200)
         places[end] = page.evaluate("""() => { const box = s => document.querySelector(s).getBoundingClientRect();
           const all = [...document.querySelectorAll('.map-word')].map(s => s.getBoundingClientRect());
-          const word = [...document.querySelectorAll('.map-word')].find(s => s.textContent.startsWith('in the hope that'))?.getBoundingClientRect();
+          const word = [...document.querySelectorAll('.map-word')].find(s => s.textContent.startsWith('a trial for lawmakers'))?.getBoundingClientRect();
           const below = box('.map-card[data-claim="fourteen-days-example"]'), above = box('.map-card[data-claim="prototypes-provisional"]');
           let overlaps = 0; for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) if (all[i].left < all[j].right - 1 && all[j].left < all[i].right - 1 && all[i].top < all[j].bottom - 1 && all[j].top < all[i].bottom - 1) overlaps++;
           return {lines: document.querySelectorAll('.map-links g').length, words: all.length, overlaps, between: !!word && word.top >= above.bottom - 1 && word.bottom <= below.top + 1}; }""")

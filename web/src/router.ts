@@ -4,6 +4,7 @@
 //                                     (?q=<n> for an answer, ?v=sources&n=<id> for a note or &cite=<n> for a phrase)
 //                                     (?v=compare&r=<point> or ?v=timeline&e=<event> to keep a specific result open)
 //   #/compare   #/map?c=<claim>   #/map?r=<comparison>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
+//   #/map?c=<claim>&v=links&link=<neighbour>  one link within an essay, optionally &n=<note>
 //   &pair=<from>%3E<to>              the two claims behind a blue link in Compare, Map or Read
 //   #/timeline?r=<comparison>&pair=<link>   events cited for these two claims
 //   #/sources?s=<source>&page=<pdf page> or &t=<seconds>  references at that location
@@ -27,7 +28,7 @@ export type Route =
   | { view: "background"; piece?: number }
   | { view: "glossary"; term?: string }
   | { view: "compare"; row?: string; pair?: string; test?: boolean }
-  | { view: "map"; claim?: string; row?: string; pair?: string; test?: boolean; context?: boolean; panel?: "links" | "evidence"; note?: string }
+  | { view: "map"; claim?: string; row?: string; pair?: string; test?: boolean; context?: boolean; panel?: "links" | "evidence"; link?: string; note?: string }
   | { view: "sources"; source?: string; page?: number; second?: number; from?: string; event?: string; row?: string; ref?: number; pair?: string }
   | { view: "timeline"; event?: string; sentence?: string; row?: string; ref?: number; pair?: string };
 
@@ -56,11 +57,12 @@ export function parse(hash: string): Route {
   if (parts[0] === "map") {
     const claim = params.get("c") || undefined;
     const panel = claim && params.get("v");
+    const link = panel === "links" ? params.get("link") || undefined : undefined;
     return { view: "map", claim, row: claim ? undefined : point, pair: claim ? undefined : pair,
       test: claim ? undefined : test,
       context: !claim && pair && params.get("context") === "1" ? true : undefined,
       panel: panel === "links" || panel === "evidence" ? panel : undefined,
-      note: panel === "evidence" ? params.get("n") || undefined : undefined };
+      link, note: panel === "evidence" || link ? params.get("n") || undefined : undefined };
   }
   if (parts[0] === "glossary") return { view: "glossary", term: params.get("t") ?? undefined };
   // The glossary was once the foot of the Background page: an older link to a term there opens the glossary.
@@ -126,7 +128,9 @@ export function href(route: Route): string {
     if (route.view === "map" && route.claim) {
       params.set("c", route.claim);
       if (route.panel) params.set("v", route.panel);
-      if (route.panel === "evidence" && route.note) params.set("n", route.note);
+      const link = route.panel === "links" && route.link;
+      if (link) params.set("link", link);
+      if ((route.panel === "evidence" || link) && route.note) params.set("n", route.note);
     }
     if (route.view === "sources" && route.source) {
       params.set("s", route.source);

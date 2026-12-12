@@ -176,8 +176,8 @@ def apply_editorial(payload: dict, notes: dict, events: dict, research: dict, co
     events["events"] = sorted([*events["events"], *added], key=lambda row: _day_key(row["start"]))
 
     changes = editorial.get("argument", {})
-    _fields(changes, {"nodes", "nodes_added", "edges", "edges_removed", "focus", "evidence", "tests"}, "editorial.argument")
-    for field in ("focus", "evidence", "nodes_added", "tests"):
+    _fields(changes, {"nodes", "nodes_added", "edges", "edges_removed", "edges_revised", "focus", "evidence", "tests"}, "editorial.argument")
+    for field in ("focus", "evidence", "nodes_added", "tests", "edges_revised"):
         if not isinstance(changes.get(field, {}), dict):
             raise ValueError(f"editorial.argument.{field}: expected an object")
     argument = payload["argument"]
@@ -200,6 +200,13 @@ def apply_editorial(payload: dict, notes: dict, events: dict, research: dict, co
         if len(matches) != 1:
             raise ValueError(f"editorial.argument.edges_removed: expected one inherited edge for {old}")
         argument["edges"].remove(matches[0])
+    # The endpoint IDs of an inherited link are stable across edits and reordering.
+    # Only its reading and references can change here. A change of direction or
+    # relation still needs an explicit retirement and replacement.
+    inherited = {f"{edge['from']}>{edge['to']}": edge for edge in argument["edges"]}
+    _updates(inherited, changes.get("edges_revised", {}),
+             {"label", "reads_as", "why", "commentary", "stated_in", "basis", "inferred_from", "note_id"},
+             "editorial.argument.edges_revised")
     argument["edges"].extend(changes.get("edges", []))
     _updates(payload["comparisons"], editorial.get("comparisons", {}), COMPARISON_FIELDS, "editorial.comparisons")
     return payload, notes, events, research, commentary

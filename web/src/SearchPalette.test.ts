@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { evidenceRoute, href, parse } from "./router";
-import type { CitedRow, DatedEvent, NoteRef, SearchRow, SourceRow } from "./api";
+import type { CitedRow, DatedEvent, Graph, NoteRef, SearchRow, SourceRow } from "./api";
 import { buildSearchIndex, findMatches, words } from "./SearchPalette";
 import { questionIndex, filterQuestions } from "./questions/QuestionsPage";
 import { SEARCH, sourceGroup } from "./words";
@@ -72,6 +72,26 @@ describe("questions on a comparison", () => {
       expect(href(parse("#/" + view + "?r=limits&test=1"))).toBe("#/" + view + "?r=limits");
     }
     expect(href(parse("#/map?c=cap&r=limits&pair=cap%3Epolicy&test=1"))).toBe("#/map?c=cap");
+  });
+});
+
+describe("following a link within one essay", () => {
+  it("reserves the neighbour and its evidence for the Links tab", () => {
+    const path = "#/map?c=first&v=links&link=second&n=example%231";
+    expect(href(parse(path))).toEqual(path);
+    expect(href(parse("#/map?c=first&v=links&n=orphan"))).toBe("#/map?c=first&v=links");
+    expect(href(parse("#/map?c=first&v=evidence&link=other&n=note"))).toBe("#/map?c=first&v=evidence&n=note");
+    expect(href(parse("#/map?r=test&link=other"))).toBe("#/map?r=test");
+  });
+  it("matches a label and its explanation together and opens that link", () => {
+    const claim = { title: "Review", text: "Staff check the report.", kind: "proposal", topic_ids: [], sentence_ids: ["s"] };
+    const graph: Graph = { theses: ["second"], nodes: { first: claim, second: claim }, comparisons: [],
+      edges: [{ from: "first", to: "second", relation: "supports", label: "review time", note_id: "s#1",
+        reads_as: "The wait helps.", why: "The wait helps.", commentary: "When did the evaluator get access?",
+        basis: "reconstructed", stated_in: [], inferred_from: ["s"] }] };
+    const hits = findMatches(buildSearchIndex([], [], [], graph), words("review evaluator"));
+    expect(hits).toHaveLength(1);
+    expect(hits[0].entry).toMatchObject({ target: { view: "map", claim: "first", panel: "links", link: "second" } });
   });
 });
 

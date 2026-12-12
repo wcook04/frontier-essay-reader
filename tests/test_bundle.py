@@ -56,10 +56,17 @@ class BundleTests(unittest.TestCase):
         self.assertLess(max(size(ref) for ref in ids.values()), 12 * 1024)
         # Every compact row resolves to its full evidence by the same comparison ID.
         rows = json.loads((root / m["comparison"]["path"]).read_bytes())["rows"]
+        graph = json.loads((root / m["graph"]["path"]).read_bytes())
+        links = {(edge["from"], edge["to"]): edge for edge in graph["edges"]}
         complete = {row["id"]: row for row in rows}
         seen = set()
         for sid, descriptor in ids.items():
             statement = json.loads((root / descriptor["path"]).read_bytes())
+            for link in statement["argument"]["edges"]:
+                full = links[link["from"], link["to"]]
+                self.assertEqual(link, {k: v for k, v in full.items() if k != "commentary"})
+                if link.get("note_id"):
+                    self.assertTrue(full["commentary"])
             for card in statement["comparisons"]:
                 point = complete[card["id"]]
                 seen.add(card["id"])

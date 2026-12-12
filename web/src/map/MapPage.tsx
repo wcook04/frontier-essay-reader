@@ -31,7 +31,12 @@ export function MapPage({ route }: { route: Route }) {
   const row = route.view === "map" && !selected ? route.row : undefined;
   const pinned = row && model?.members.has(row) ? row : null;
   const pairId = route.view === "map" ? route.pair : undefined;
-  const pair = pinned ? model?.pairs.get(pinned)?.find((e) => edgeKey(e) === pairId) : undefined;
+  // Whichever card was selected first, keep the author's direction and reject
+  // attempts to open a cross-essay comparison as an internal link.
+  const neighbour = route.view === "map" && route.panel === "links" ? route.link : undefined;
+  const link = selected && neighbour ? model?.edges.find((e) => !e.comparison_id && e.note_id &&
+    ((e.from === selected && e.to === neighbour) || (e.to === selected && e.from === neighbour))) : undefined;
+  const pair = pinned ? model?.pairs.get(pinned)?.find((e) => edgeKey(e) === pairId) : link;
   const context = route.view === "map" && !!route.context;
   const focused = !!pair && !context;
   const [meet, setMeet] = useState(false);
@@ -43,7 +48,7 @@ export function MapPage({ route }: { route: Route }) {
   const tab: PanelTab = panel === "evidence" ? "others" : panel ?? "essay";
   const note = route.view === "map" ? route.note : undefined;
   const setTab = (next: PanelTab, note?: string) => {
-    if (selected) navigate({ view: "map", claim: selected,
+    if (selected) navigate({ view: "map", claim: selected, link: link && neighbour,
       panel: next === "others" ? "evidence" : next === "links" ? "links" : undefined, note }, { replace: true });
   };
   // The link under the pointer, on the map or in the panel's list: each shows it in the other.
@@ -65,7 +70,9 @@ export function MapPage({ route }: { route: Route }) {
   };
   /** Close what the panel shows: a comparison or claim first; the list of meeting places last. */
   const close = () => {
-    if (pinned || selected) {
+    if (link && selected) {
+      select(selected);
+    } else if (pinned || selected) {
       navigate({ view: "map" });
     } else if (meet) {
       setMeet(false);
@@ -85,6 +92,18 @@ export function MapPage({ route }: { route: Route }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
+
+  // Restore the row that opened the link, including when using browser Back.
+  const previousLink = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    const last = previousLink.current;
+    previousLink.current = link && edgeKey(link);
+    if (!last || link || panel !== "links") return;
+    const row = Array.from(page.current?.querySelectorAll<HTMLAnchorElement>(".map-conn__read") ?? [])
+      .find((el) => el.dataset.link === last);
+    row?.focus({ preventScroll: true });
+    row?.closest(".map-conn")?.scrollIntoView({ block: "center", behavior: "instant" });
+  }, [link, panel, selected]);
 
   // The topics popover closes on a click outside it.
   useEffect(() => {
@@ -106,6 +125,7 @@ export function MapPage({ route }: { route: Route }) {
       const cards = new Set([...model.claims.values()].filter((c) => c.topic_ids.includes(hoverTopic)).map((c) => c.id));
       return { cards, edges: between(cards) };
     }
+    if (link) return { cards: new Set([link.from, link.to]), edges: new Set([edgeKey(link)]) };
     const comparison = hoverRow ?? pinned;
     if (comparison) {
       const pairs = pair && pinned === comparison ? [pair] : model.pairs.get(comparison);
@@ -128,7 +148,7 @@ export function MapPage({ route }: { route: Route }) {
       return { cards, edges: between(cards) };
     }
     return null;
-  }, [model, hoverTopic, hoverRow, pinned, pair, selected, meet]);
+  }, [model, hoverTopic, hoverRow, pinned, pair, link, selected, meet]);
 
   if (!model) return <p className="app-state">Loading the map</p>;
 
@@ -224,6 +244,7 @@ export function MapPage({ route }: { route: Route }) {
             model={model}
             selected={selected}
             comparison={pinned}
+            link={link}
             pairId={pair && edgeKey(pair)}
             context={context}
             meet={meet}

@@ -372,6 +372,7 @@ class Corpus:
             self._evidence_by_claim[key] = [available[nid] for nid in ids]
             for nid in ids:
                 self._claims_by_note[nid].append({"id": key, "title": self._argument["nodes"][key]["title"]})
+        self._validate_link_notes()
         self._resolve_pair_tests((editorial or {}).get("argument", {}).get("tests", {}))
         self._validate_events()
         self._validate_research()
@@ -640,6 +641,15 @@ class Corpus:
                     require(same_essay and all(self._blocks[self._sentences[sid]["anchor"]]["edition"] == claim_edition[start]
                                                for sid in edge["stated_in"]),
                             f"{start} to {target}: stated link must cite its own essay")
+            if "inferred_from" in edge:
+                passages = edge["inferred_from"]
+                require(same_essay and edge.get("basis") == "reconstructed" and isinstance(passages, list)
+                        and all(isinstance(sid, str) for sid in passages),
+                        f"{start} to {target}: inferred passages require an editorial link within one essay")
+                anchors = [set(nodes[k]["sentence_ids"]) for k in (start, target)]
+                known(passages, self._sentences, "inferred passages")
+                require(set(passages) <= anchors[0] | anchors[1] and all(a.intersection(passages) for a in anchors),
+                        f"{start} to {target}: infer from the two linked claims")
             signatures.add(signature)
             self._edges_by_claim[start].append(edge)
             self._edges_by_claim[target].append(edge)
@@ -808,6 +818,19 @@ class Corpus:
                 "events": self._events,
                 "source_ids": {key: [self._catalog_ids[page] for page in pages]
                                for key, pages in self._event_pages.items()}}
+
+    def _validate_link_notes(self) -> None:
+        """A research note bears on a quoted passage, not on the arrow as a whole."""
+        for edge in self._argument["edges"]:
+            if not {"note_id", "inferred_from", "commentary"}.intersection(edge):
+                continue
+            start, end = edge["from"], edge["to"]
+            _nonempty_text(edge.get("commentary"), f"{start} to {end}: link commentary")
+            passages = edge.get("inferred_from") or edge.get("stated_in")
+            require(passages and "comparison_id" not in edge and any(
+                note["id"] == edge.get("note_id") and note["sentence_id"] in passages
+                for key in (start, end) for note in self._evidence_by_claim.get(key, [])
+            ), f"{start} to {end}: expected a research note on a quoted passage of this link")
 
     def _resolve_pair_tests(self, tests: dict) -> None:
         """Keep the site’s questions separate from the authors’ claims and dated events."""

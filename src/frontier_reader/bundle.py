@@ -207,6 +207,11 @@ def _statement_bytes(statement: dict[str, Any]) -> bytes:
     if statement.get("comparisons"):
         points = [{k: v for k, v in row.items() if k != "elsewhere"} for row in statement["comparisons"]]
         statement = {**statement, "comparisons": points}
+    # The map and search load the shared graph. The small graph beside the
+    # essay needs only the short reading and the references, once per edge.
+    if graph := statement.get("argument"):
+        links = [{k: v for k, v in edge.items() if k != "commentary"} for edge in graph["edges"]]
+        statement = {**statement, "argument": {**graph, "edges": links}}
     return _json_bytes(statement)
 
 

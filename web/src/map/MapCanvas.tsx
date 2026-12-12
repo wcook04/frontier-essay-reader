@@ -409,10 +409,13 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
   // ---- Drawing ----------------------------------------------------------------------------
   const order = useMemo(() => {
     if (!scene) return [];
+    // Two unequal cards are vertically centred. Keep the order of the link
+    // even when the second card's top edge sits higher than the first.
+    if (focused) return [...scene.boxes.keys()];
     // Tab order: each essay in turn, row by row, left to right.
     const ed = (id: string) => (model.claims.get(id)!.edition === "amodei" ? 0 : 1);
     return [...scene.boxes.keys()].sort((a, b) => ed(a) - ed(b) || scene.boxes.get(a)!.y - scene.boxes.get(b)!.y || scene.boxes.get(a)!.x - scene.boxes.get(b)!.x);
-  }, [scene, model]);
+  }, [scene, model, focused]);
 
   // Show one claim’s neighbourhood or the exact pairs for the highlighted comparison.
   const comparison = focus?.comparison;
@@ -422,12 +425,13 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
   const subject = selected ?? preview;
   const links = useMemo(() => {
     if (!scene || (!comparison && !subject)) return [];
-    const touching = comparison ? (pair && comparison === pinned ? [pair] : model.pairs.get(comparison) ?? [])
+    const touching = pair && (!pair.comparison_id || comparison === pinned) ? [pair]
+      : comparison ? model.pairs.get(comparison) ?? []
       : model.edges.filter((edge) => (edge.from === subject || edge.to === subject) && (!preview || edge.comparison_id));
     if (!touching.length) return [];
     const list: Link[] = touching.map((edge) => {
       const arrow = edge.relation !== "complements";
-      const text = edge.comparison_id ? `${MAP_COMPARE.label} · ${edge.label}` : arrow ? edge.label : MAP_COMPARE.together;
+      const text = edge.comparison_id ? `${MAP_COMPARE.label} · ${edge.label}` : edge.label || MAP_COMPARE.together;
       return { key: edgeKey(edge), from: edge.from, to: edge.to, rel: edge.comparison_id ? "comparison" : edge.relation,
         text, reads: edge.reads_as ?? edge.why, arrow, comparison: edge.comparison_id };
     });
@@ -470,7 +474,7 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
       className="map-canvas"
       tabIndex={0}
       role="group"
-      aria-label={focused ? MAP_COMPARE.canvasPair : MAP_COMPARE.canvas}
+      aria-label={focused ? (pair?.comparison_id ? MAP_COMPARE.canvasPair : MAP_COMPARE.canvasLink) : MAP_COMPARE.canvas}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -548,13 +552,14 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
                 data-quiet={pointed && pointed.key !== link.key ? "" : undefined}
                 data-plain={link.arrow ? undefined : ""}
                 data-compare={link.comparison}
-                aria-label={link.comparison ? link.text + " · " + model.comparisons.find((row) => row.id === link.comparison)?.title : undefined}
+                aria-label={link.comparison ? link.text + " · " + model.comparisons.find((row) => row.id === link.comparison)?.title
+                  : pair ? link.text + " · " + MAP_COMPARE.links : MAP_COMPARE.labelFor(link.text, model.claims.get(link.other)!.title)}
                 style={{ left: link.label.x - link.label.w / 2, top: link.label.y - link.label.h / 2, width: link.label.w, height: link.label.h }}
-                title={link.reads}
+                title={pair && !link.comparison ? MAP_COMPARE.links : link.reads}
                 onClick={() => link.comparison ? navigate({
                   view: "compare", row: link.comparison, pair: link.key,
                   test: route.view === "map" && route.pair === link.key && route.test,
-                }) : onSelect(link.other)}
+                }) : selected && navigate({ view: "map", panel: "links", claim: selected, link: pair ? undefined : link.other })}
                 onFocus={() => onHot(link.key)}
                 onBlur={() => onHot(null)}
                 onPointerEnter={() => onHot(link.key)}

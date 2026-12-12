@@ -323,6 +323,12 @@ export interface ClaimEdge {
   /** "stated": the author makes the link in the sentences named. "reconstructed": the link is this site's reading. */
   basis: "stated" | "reconstructed";
   stated_in: string[];
+  /** Passages we read together when the author does not draw the link. */
+  inferred_from?: string[];
+  /** The site’s explanation of the connection, in the shared graph. */
+  commentary?: string;
+  /** One note on a passage at either end, resolved from that claim's evidence. */
+  note_id?: string;
 }
 
 /** A blue line identifies two claims. Its words are an editorial reading of the quoted evidence. */

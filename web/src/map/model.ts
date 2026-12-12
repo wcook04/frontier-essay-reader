@@ -155,13 +155,14 @@ export interface Scene {
   fitK: number;
 }
 
-/** Keep a single crossing at reading size. Use the overview's measured
- * cards and the same link router, with enough room for the blue label. */
+/** Use the overview's measured cards and router to show one connection.
+ * Keep the direction of a link within an essay. Across essays, show Amodei first. */
 export function focusPair(model: MapModel, pair: ClaimEdge, heights: Map<number, Map<string, number>>,
   canvas: { w: number; h: number }, unit: number): Scene {
   const cardW = Math.max(...heights.keys());
   const measured = heights.get(cardW)!;
-  const ids = model.claims.get(pair.from)!.edition === "amodei" ? [pair.from, pair.to] : [pair.to, pair.from];
+  const ids = pair.comparison_id && model.claims.get(pair.from)!.edition === "openai"
+    ? [pair.to, pair.from] : [pair.from, pair.to];
   // One line for the author plus the gap on .claim.
   const [a, b] = ids.map((id) => measured.get(id)! + Math.ceil(1.25 * unit) + 2);
   const space = 19 * unit;

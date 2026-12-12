@@ -21,7 +21,7 @@ import { ComparisonActions, OutsideEvidence, PairTest, Records } from "../compar
 import { StanceMark } from "../compare/StanceMark";
 import { SentenceTimeline } from "../timeline/SentenceTimeline";
 import { byPlace, placeLabels } from "../sources/where";
-import { EVIDENCE, BEARS, COMPARISON, COPY, MAP_COMPARE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, NOTE_STATUS, host } from "../words";
+import { EVIDENCE, BEARS, COMPARISON, COPY, MAP_COMPARE, MAP_EVIDENCE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, NOTE_STATUS, host } from "../words";
 import { OutGlyph } from "./glyphs";
 import { Words } from "./Words";
 
@@ -755,6 +755,11 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim, onPlac
           <div className="dock__explain" aria-live="polite">
             <p data-on={pointed && link ? undefined : ""}>
               <strong>{center.title}.</strong> {center.text}{" "}
+              {local.edges.some((edge) => edge.note_id) && <>
+                <a className="textlink" href={href({ view: "map", claim: subject, panel: "links" })}>
+                  {MAP_COMPARE.links}
+                </a>{" "}
+              </>}
               <span className="dock__places">
                 {claim ? "Marked with a dashed line at" : "From"} <Places edition={edition} sentences={center.sentence_ids} onSentence={onSentence} />.
               </span>
@@ -776,7 +781,7 @@ function GraphDock({ edition, statement, claim, tab, onSentence, onClaim, onPlac
                       </span>
                     ) : edge.basis === "reconstructed" ? (
                       <span className="dock__basis" title="The author does not make this link in so many words. It is this site’s reading of the argument.">
-                        Our reading
+                        {MAP_EVIDENCE.reading}
                       </span>
                     ) : null}
                   </p>

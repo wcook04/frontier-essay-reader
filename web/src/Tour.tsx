@@ -13,6 +13,7 @@
 // or the "?" key), it can be left at any step with Skip or Escape, and it ends at the address it
 // began on. A step whose subject is not on this screen (a phone has no graph) is passed over.
 
+import { MAP_COMPARE } from "./words";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { href, useRoute, type Route } from "./router";
 import { place } from "./read/place";
@@ -199,8 +200,8 @@ const STEPS: Step[] = [
     },
     sides: ["below", "above", "right", "left"],
     title: "Reasoning map",
-    body: <p>Each card is a claim. A line joins it to the claim it supports.</p>,
-    yours: "Click a claim. Drag to move, scroll to zoom.",
+    body: <p>{MAP_COMPARE.tour}</p>,
+    yours: MAP_COMPARE.tryLink,
     show(target) {
       tap(target);
       if (target.dataset.claim && !target.hasAttribute("data-selected")) go(href({ view: "map", claim: target.dataset.claim }));

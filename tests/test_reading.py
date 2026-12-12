@@ -715,6 +715,42 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(quotes["smaller-research-continues"], ["fn-8.s01"])
         self.assertNotEqual(quotes["smaller-research-continues"], quotes["internal-rollout"])
 
+    def test_close_reading_quotes_and_note_remain_on_the_same_link(self):
+        graph = self.reader.full_graph()
+        labels = set()
+        for link in graph["edges"]:
+            if "comparison_id" in link:
+                self.assertNotIn("note_id", link)
+                self.assertNotIn("inferred_from", link)
+                continue
+            self.assertNotEqual(link["commentary"], link["reads_as"])
+            self.assertNotIn(link["label"], labels)
+            labels.add(link["label"])
+            cited = link["stated_in"] or link["inferred_from"]
+            self.assertEqual("inferred_from" in link, link["basis"] == "reconstructed")
+            endpoints = [graph["nodes"][link[key]] for key in ("from", "to")]
+            self.assertTrue(all(set(cited).intersection(end["sentence_ids"]) for end in endpoints))
+            self.assertTrue(any(note["id"] == link["note_id"] and note["sentence_id"] in cited
+                                for end in endpoints for note in end["evidence"]))
+
+    def test_close_reading_rejects_an_unrelated_note_and_mislabelled_passage(self):
+        key = "risk-shapeable>pace-frontier"
+        for patch, reason in [
+            ({"inferred_from": ["risk-is-shaped.s04"]}, "two linked claims"),
+            ({"inferred_from": ["risk-is-shaped.s04", "oa-limits.s01"]}, "two linked claims"),
+            ({"inferred_from": "safety-levers.s02"}, "inferred passages"),
+            ({"note_id": "risk-is-shaped.s01#unaided"}, "quoted passage"),
+            ({"to": "common-rules"}, "unknown fields"),
+        ]:
+            overlay = copy.deepcopy(self.record["editorial"])
+            overlay["argument"]["edges_revised"][key].update(patch)
+            with self.subTest(patch=patch), self.assertRaisesRegex(CorpusError, reason):
+                self._load_edition(overlay)
+        overlay = copy.deepcopy(self.record["editorial"])
+        overlay["argument"]["edges_revised"]["pace-frontier>risk-shapeable"] = {}
+        with self.assertRaisesRegex(CorpusError, "unknown ID"):
+            self._load_edition(overlay)
+
     def test_comparison_questions_resolve_one_anchored_note_on_each_side(self):
         c = self.reader
         graph = c.full_graph()

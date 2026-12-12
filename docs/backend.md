@@ -258,6 +258,22 @@ edge by its exact `from`, `relation` and `to` in `edges_removed`. Only one relat
 join a given pair. In the current map, a stated relationship cites sentences for both claims.
 A relationship reconstructed by the editors has an empty `stated_in`.
 
+Within an essay, `argument.edges_revised` uses the inherited link’s `from>to` key.
+It can change the wording and references. To change endpoints or the kind of
+relationship, retire the old link and add the new one. For newer edges the
+same fields live directly on the edge.
+
+* `reads_as` gives the short account. The shared graph adds `commentary` for
+  the site’s close reading. The static sentence files omit that longer text.
+* An inferred link lists its passages in `inferred_from`. Both claims must
+  contribute and every passage must belong to at least one of them. A stated
+  link instead uses `stated_in`, which can also quote connecting sentences.
+* For either kind, `note_id` must resolve to evidence on one of the two claims
+  and to a sentence quoted for this particular link. The note keeps its
+  original scope. The later research does not establish what the author meant.
+
+The rest of the graph uses these references.
+
 * `focus` chooses the first claim among a sentence’s literal anchors. The sentence response
   includes all its roots and all links incident to that first claim. The bounded `graph` query
   still traverses all roots in both directions. The complete map holds all the evidence.

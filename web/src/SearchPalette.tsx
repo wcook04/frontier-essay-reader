@@ -79,6 +79,15 @@ export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[
       entries.push({ target: { view: "map", claim: id }, key: "claim-" + id, sid: claim.sentence_ids[0],
         fields: [passage(claim.title, SEARCH.claim, 5), passage(claim.text, SEARCH.claim, 3)] });
     }
+    for (const edge of graph.edges) {
+      if (edge.comparison_id || !edge.commentary) continue;
+      entries.push({
+        target: { view: "map", panel: "links", claim: edge.from, link: edge.to },
+        key: "link-" + edge.from + ">" + edge.to, sid: graph.nodes[edge.from].sentence_ids[0],
+        fields: [passage(edge.label, SEARCH.link, 5), passage(edge.reads_as, SEARCH.link, 3),
+          passage(edge.commentary, SEARCH.link, 3)],
+      });
+    }
     for (const point of graph.comparisons) {
       for (const pair of point.pairs ?? []) {
         entries.push({ target: { view: "compare", row: point.id, pair: pair.id }, key: "pair-" + pair.id,

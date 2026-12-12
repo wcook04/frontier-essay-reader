@@ -58,6 +58,8 @@ npm --prefix web test
 
 On the [reasoning map](https://wcook04.github.io/frontier-essay-reader/#/map), select a claim and open **Links**. Paragraph and sentence numbers lead back to the author’s words. **Evidence** shows the research notes chosen for that claim, including later reports. A blue line joins claims across essays. Follow its label into Compare, or choose **Show on the reasoning map** in an open comparison.
 
+Try [what a reviewer can see](https://wcook04.github.io/frontier-essay-reader/#/map?c=oa-monitorability&v=links&link=oa-understanding-control) in OpenAI’s argument or [time for human review](https://wcook04.github.io/frontier-essay-reader/#/map?c=waiting-period-policy&v=links&link=review-time) in Amodei’s. Select any label within an essay to see both claims, the passages behind them and a research note. The heading tells you when the site inferred the connection.
+
 [What kept running?](https://wcook04.github.io/frontier-essay-reader/#/compare?r=company-pauses&pair=smaller-research-continues%3Eoa-september-pause) pairs Amodei’s footnote 8 with OpenAI’s sentence about September. Choose another blue link from the menu to change the passages, or **All passages** for the full comparison. Press `/` to search the words on the blue lines and their explanations.
 
 [Which version was tested?](https://wcook04.github.io/frontier-essay-reader/#/map?r=applying-safety-rules&pair=safety-review-methods%3Eoa-standard-design) connects Amodei’s proposal for safety reviews to OpenAI’s call for common standards. Open **Evidence for this link** and choose 11 December. Figure 26 shows what happened when OpenAI changed the instructions given to the same model.

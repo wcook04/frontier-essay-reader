@@ -9,7 +9,7 @@ import type { Comparison, EditionId } from "../api";
 import { useCorpus } from "../corpus";
 import { Words } from "../read/Words";
 import { href, navigate, useRoute } from "../router";
-import { MAP_COMPARE, MAP_EVIDENCE, STANCE, RELATION, RELATION_ORDER, dayWords } from "../words";
+import { MAP_COMPARE, MAP_EVIDENCE, SEARCH, STANCE, RELATION, RELATION_ORDER, dayWords } from "../words";
 import type { ClaimEdge, Voice } from "../api";
 import { StanceMark } from "../compare/StanceMark";
 import { numberWord, placeLabels, sentenceLabel } from "../sources/where";
@@ -23,6 +23,7 @@ interface Props {
   selected: string | null;
   comparison: string | null;
   pairId?: string;
+  link?: ClaimEdge;
   context?: boolean;
   meet: boolean;
   tab: PanelTab;
@@ -44,7 +45,7 @@ function Quote({ sentence, place, point, pair }: { sentence: string; place?: boo
   const tone = corpus.editions[edition].marks.get(sentence)?.topic_ids[0];
   return (
     <li>
-      {place && <span className="map-panel__place num">{placeLabels(corpus.editions[edition]).get(sentence)}</span>}
+      {place && <span className="map-panel__place num">{sentenceLabel(corpus.editions[edition], sentence)}</span>}
       <button
         type="button"
         className="quote map-panel__quote"
@@ -82,7 +83,7 @@ function ComparisonRow({ c, onPin, onHoverRow }: { c: Comparison; onPin(id: stri
   );
 }
 
-export function Panel({ model, selected, comparison, pairId, context, meet, tab, noteOpen, onTab, hot, onHot, onSelect, onPin, onHoverRow, onClose }: Props) {
+export function Panel({ model, selected, comparison, pairId, link, context, meet, tab, noteOpen, onTab, hot, onHot, onSelect, onPin, onHoverRow, onClose }: Props) {
   const corpus = useCorpus();
   const route = useRoute();
   const testing = route.view === "map" && route.test;
@@ -92,16 +93,54 @@ export function Panel({ model, selected, comparison, pairId, context, meet, tab,
     if (!row) return;
     const panel = row.closest(".map-panel");
     const top = panel?.querySelector(".map-tabs")?.getBoundingClientRect().bottom;
-    if (!panel || !top) return;
+    if (!panel) return;
     const box = row.getBoundingClientRect();
-    if (box.top < top || box.bottom > panel.getBoundingClientRect().bottom)
+    if (box.top < (top ?? panel.getBoundingClientRect().top) || box.bottom > panel.getBoundingClientRect().bottom)
       row.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [noteOpen, tab]);
+  }, [noteOpen, tab, link]);
   const close = (
     <button type="button" className="control control--plain map-panel__close" onClick={onClose} title="Close (Escape)">
       Close
     </button>
   );
+
+  if (link && selected) {
+    const claims = [model.claims.get(link.from)!, model.claims.get(link.to)!];
+    const who = corpus.short(claims[0].edition);
+    const edition = corpus.editions[claims[0].edition];
+    const passages = link.inferred_from ?? link.stated_in;
+    const note = claims.flatMap((entry) => entry.evidence ?? []).find((n) => n.id === link.note_id);
+    const back = href({ view: "map", claim: selected, panel: "links" });
+    return (
+      <aside className="map-panel map-panel--link" aria-label={SEARCH.link}>
+        <div className="map-panel__top">
+          <a className="control control--plain map-panel__close" href={back} title={MAP_COMPARE.links}>{MAP_COMPARE.return}</a>
+        </div>
+        <h2 className="map-panel__h" data-basis={link.basis}>
+          {link.basis === "stated" ? MAP_COMPARE.statedBy(who) : MAP_COMPARE.readingOf(who)}
+        </h2>
+        <p className="map-panel__text">{link.reads_as}</p>
+        <p className="map-panel__text"><strong>{MAP_COMPARE.why}.</strong> {link.commentary}</p>
+        <div ref={evidenceBody}>
+          {note && <section className="map-panel__section">
+            <h3 className="map-panel__h">{MAP_COMPARE.noteFor(sentenceLabel(edition, note.sentence_id))}</h3>
+            <NoteRow note={note} open={noteOpen === note.id}
+              passage={{
+                label: MAP_EVIDENCE.passage(who, sentenceLabel(edition, note.sentence_id)),
+                href: href({ view: "read", edition: edition.info.id, sentence: note.sentence_id, pane: "sources", note: note.id }),
+              }}
+              onOpen={() => onTab("links", noteOpen === note.id ? undefined : note.id)} />
+          </section>}
+        </div>
+        <section className="map-panel__section">
+          <h3 className="map-panel__h">{MAP_COMPARE.passages(who)}</h3>
+          <ul className="map-panel__quotes">
+            {passages.map((sid) => <Quote key={sid} sentence={sid} place />)}
+          </ul>
+        </section>
+      </aside>
+    );
+  }
 
   const c = comparison ? model.comparisons.find((x) => x.id === comparison) : null;
   if (c) {
@@ -295,9 +334,13 @@ export function Panel({ model, selected, comparison, pairId, context, meet, tab,
                         {MAP_COMPARE.label} · {model.comparisons.find((c) => c.id === r.edge.comparison_id)?.title}
                       </a>
                     )}
+                    {r.edge.note_id && <a className="textlink map-conn__read" data-link={r.key}
+                      href={href({ view: "map", claim: claim.id, panel: "links", link: r.other })}>
+                      {MAP_COMPARE.link} · {r.edge.label}
+                    </a>}
                     <span className="map-conn__basis" data-basis={r.edge.basis}>
                       {r.edge.basis === "stated" ? MAP_EVIDENCE.stated : MAP_EVIDENCE.reading}
-                      {r.edge.stated_in?.map((sid) => {
+                      {(r.edge.inferred_from ?? r.edge.stated_in)?.map((sid) => {
                         const block = edition.blocks.get(edition.marks.get(sid)!.block)!;
                         const position = block.sentence_ids.indexOf(sid) + 1;
                         return (

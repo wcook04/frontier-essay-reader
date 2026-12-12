@@ -23216,65 +23216,96 @@
         "from": "embedded-access-example",
         "to": "public-trust",
         "relation": "illustrates",
-        "label": "makes outside scrutiny real",
-        "why": "Giving an outside evaluator access lets them check some of the company’s safety claims. The access agreement determines what they can see and what they can publish.",
-        "reads_as": "Giving an outside evaluator access lets them check some of the company’s safety claims. The access agreement determines what they can see and what they can publish.",
+        "label": "what outsiders can check",
+        "why": "Amodei presents outside access as a reason for trust. How much trust it warrants depends on what each evaluator could inspect.",
+        "reads_as": "Amodei presents outside access as a reason for trust. How much trust it warrants depends on what each evaluator could inspect.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "An evaluator could receive an employee account and still lack the records needed to check a particular decision. Ask which records the evaluator requested and which arrived before the review ended.",
+        "note_id": "evaluator-access.s01#request",
+        "inferred_from": [
+          "evaluator-access.s01",
+          "embedded-evaluators.s02"
+        ]
       },
       {
         "from": "internal-exposure",
         "to": "waiting-period-policy",
         "relation": "motivates",
-        "label": "because internal use matters",
-        "why": "A newly trained model can change what a company can do before it becomes a product. That is why Amodei’s waiting period governs some internal research.",
-        "reads_as": "A newly trained model can change what a company can do before it becomes a product. That is why Amodei’s waiting period governs some internal research.",
+        "label": "work inside the lab",
+        "why": "The waiting rule reaches work inside the lab, where a model can affect the next generation long before customers use it.",
+        "reads_as": "The waiting rule reaches work inside the lab, where a model can affect the next generation long before customers use it.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "A lab can get a head start on its next model while customers are still waiting for the current one. Timing a restriction from the day of public release would miss that interval.",
+        "note_id": "risk-assessments.s03#10",
+        "inferred_from": [
+          "risk-assessments.s03",
+          "recursive-speed-limit.s07"
+        ]
       },
       {
         "from": "review-time",
         "to": "pace-frontier",
         "relation": "supports",
-        "label": "gives safety work time",
+        "label": "time to change a decision",
         "why": "If testing and repairs take time, slowing the next capability advance can give that work a chance to affect the decision to proceed.",
         "reads_as": "If testing and repairs take time, slowing the next capability advance can give that work a chance to affect the decision to proceed.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "Suppose the review ends on Friday and the team committed to the next design on Thursday. The review took place, but the timing deprived it of a chance to change that design.",
+        "note_id": "recursive-speed-limit.s09#r8-1",
+        "inferred_from": [
+          "recursive-speed-limit.s09",
+          "case-for-pacing.s04"
+        ]
       },
       {
         "from": "six-week-delay-example",
         "to": "prototypes-provisional",
         "relation": "illustrates",
-        "label": "which could inform",
+        "label": "a decision others can study",
         "why": "Amodei offers Anthropic’s pretraining delay as a practical example that lawmakers can learn from.",
         "reads_as": "Amodei offers Anthropic’s pretraining delay as a practical example that lawmakers can learn from.",
         "basis": "stated",
         "stated_in": [
           "provisional-experiments.s02",
+          "training-delay.s02",
+          "training-delay.s05",
           "delay-as-prototype.s01",
           "delay-as-prototype.s02"
-        ]
+        ],
+        "commentary": "The January target gives outsiders a date to check. If the run is still on hold, which requirement remains unmet? If the run goes ahead, what persuaded the company it was ready?",
+        "note_id": "training-delay.s05#1"
       },
       {
         "from": "evaluator-policy",
         "to": "safety-gate-policy",
         "relation": "complements",
-        "label": "with evidence from",
+        "label": "checking the safeguards",
         "why": "Ongoing evaluator access could help regulators judge whether a lab has installed the safeguards required for its next training run.",
         "reads_as": "Ongoing evaluator access could help regulators judge whether a lab has installed the safeguards required for its next training run.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "An evaluator might find a safeguard in the written policy. To know whether it could hold up a training run, the evaluator could ask for a case in which staff had to wait for approval.",
+        "note_id": "embedded-evaluators.s01#r8-1",
+        "inferred_from": [
+          "embedded-evaluators.s01",
+          "safety-thresholds.s04"
+        ]
       },
       {
         "from": "oa-perplexity-plus",
         "to": "oa-monitorability",
         "relation": "complements",
-        "label": "then check monitoring",
-        "why": "OpenAI would use perplexity and other evaluations to locate capability thresholds, then focus on monitorability when deciding whether to allow the first crossing.",
-        "reads_as": "OpenAI would use perplexity and other evaluations to locate capability thresholds, then focus on monitorability when deciding whether to allow the first crossing.",
-        "basis": "stated",
-        "stated_in": [
+        "label": "a score and a safety test",
+        "why": "OpenAI proposes using perplexity with other tests to set thresholds. It calls for a separate judgement about monitoring at the first one.",
+        "reads_as": "OpenAI proposes using perplexity with other tests to set thresholds. It calls for a separate judgement about monitoring at the first one.",
+        "basis": "reconstructed",
+        "stated_in": [],
+        "commentary": "Two models could predict the next word equally well and leave very different records for a reviewer. A prediction score alone would tell the reviewer little about which mistakes they could spot.",
+        "note_id": "oa-measurement.s01#r8-3",
+        "inferred_from": [
           "oa-measurement.s01",
           "oa-measurement.s02"
         ]
@@ -23283,170 +23314,271 @@
         "from": "six-week-delay-example",
         "to": "leadership-tradeoff",
         "relation": "illustrates",
-        "label": "one reported choice was",
+        "label": "the cost of a delay",
         "why": "Anthropic’s reported delay gives an example of prioritising security and alignment at a possible cost to its commercial lead.",
         "reads_as": "Anthropic’s reported delay gives an example of prioritising security and alignment at a possible cost to its commercial lead.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "The delay has a date. The commercial cost depends on what rivals did in the meantime and on how much work Anthropic could carry on doing. The date alone cannot tell us how much of a lead it gave up.",
+        "note_id": "training-delay.s03#r8-1",
+        "inferred_from": [
+          "training-delay.s02",
+          "training-delay.s03",
+          "leadership-tension.s01",
+          "leadership-tension.s04"
+        ]
       },
       {
         "from": "independent-audit-policy",
         "to": "public-trust",
         "relation": "supports",
-        "label": "supplies outside evidence",
+        "label": "checking the lab’s account",
         "why": "If a tester can check a developer’s account independently, the public has another way to judge the developer’s safety claims.",
         "reads_as": "If a tester can check a developer’s account independently, the public has another way to judge the developer’s safety claims.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "Suppose the outside test disagrees with the company’s report. For the public to learn from the disagreement, the tester needs a way to explain it, including any limits on the test.",
+        "note_id": "testing-and-auditing.s01#14",
+        "inferred_from": [
+          "testing-and-auditing.s01",
+          "embedded-evaluators.s02"
+        ]
       },
       {
         "from": "sensitive-review",
         "to": "public-trust",
         "relation": "qualifies",
-        "label": "with private oversight",
+        "label": "who can report a concern",
         "why": "If the public cannot inspect sensitive findings, confidence in a lab’s account depends in part on whether independent reviewers can see the underlying evidence and report disagreements.",
         "reads_as": "If the public cannot inspect sensitive findings, confidence in a lab’s account depends in part on whether independent reviewers can see the underlying evidence and report disagreements.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "A reviewer may see details that would be risky to publish. Could the reviewer at least say that a serious disagreement remains? That would tell the public something even if the details stayed private.",
+        "note_id": "embedded-evaluators.s02#3",
+        "inferred_from": [
+          "risk-assessments.s05",
+          "embedded-evaluators.s02"
+        ]
       },
       {
         "from": "smaller-research-continues",
         "to": "waiting-period-policy",
         "relation": "qualifies",
-        "label": "some work can continue",
-        "why": "Anthropic’s continued smaller research during a separate pretraining delay illustrates why the effect of a waiting rule depends on what work remains allowed.",
-        "reads_as": "Anthropic’s continued smaller research during a separate pretraining delay illustrates why the effect of a waiting rule depends on what work remains allowed.",
+        "label": "what work can continue",
+        "why": "Both delays leave room for some work to continue. The effect of either one depends on how much that work contributes to the next model.",
+        "reads_as": "Both delays leave room for some work to continue. The effect of either one depends on how much that work contributes to the next model.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "Amodei’s footnote concerns the delay before training. It suggests a question to ask about a different wait after training. How much progress could the team still make with the tools it already had?",
+        "note_id": "recursive-speed-limit.s08#r8-2",
+        "inferred_from": [
+          "fn-8.s01",
+          "recursive-speed-limit.s07",
+          "recursive-speed-limit.s08"
+        ]
       },
       {
         "from": "leadership-tradeoff",
         "to": "prototypes-provisional",
         "relation": "motivates",
-        "label": "so try measures now",
+        "label": "trying a rule first",
         "why": "A lab that believes rivals will keep advancing has a reason to try concrete safeguards it can apply while it presses for laws.",
         "reads_as": "A lab that believes rivals will keep advancing has a reason to try concrete safeguards it can apply while it presses for laws.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "If rivals might copy a precaution, a leading lab has a reason to show that it can work. Reporting the costs and failures of the trial would also help a smaller lab judge whether it could afford to follow.",
+        "note_id": "provisional-experiments.s01#r8-2",
+        "inferred_from": [
+          "leadership-tension.s01",
+          "provisional-experiments.s01",
+          "provisional-experiments.s02"
+        ]
       },
       {
         "from": "oa-monitorability",
         "to": "oa-understanding-control",
         "relation": "addresses",
-        "label": "makes behaviour visible",
-        "why": "Monitoring could give people evidence about a model’s actions, which is part of assessing and directing the system.",
-        "reads_as": "Monitoring could give people evidence about a model’s actions, which is part of assessing and directing the system.",
+        "label": "what a reviewer can see",
+        "why": "OpenAI worries that people could lose control of a system they cannot understand. Monitoring offers one way to see what it is doing.",
+        "reads_as": "OpenAI worries that people could lose control of a system they cannot understand. Monitoring offers one way to see what it is doing.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "A reviewer might notice a model reversing a user’s edit and have no power to stop the reversal. To judge how much control people retain, ask who sees the warning and what they can still change.",
+        "note_id": "oa-measurement.s02#astra-edits",
+        "inferred_from": [
+          "oa-measurement.s02",
+          "oa-limits.s02"
+        ]
       },
       {
         "from": "oa-competition-disperses-power",
         "to": "oa-society-chooses-limit",
         "relation": "complements",
-        "label": "different kinds of control",
+        "label": "customers and citizens",
         "why": "Giving people a choice among providers can reduce concentration, while a public decision sets the outer boundary that all providers should respect.",
         "reads_as": "Giving people a choice among providers can reduce concentration, while a public decision sets the outer boundary that all providers should respect.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "A customer can switch suppliers. A person affected by someone else’s use of AI may never get to choose a supplier at all. That helps explain why a public decision could matter even in a competitive market.",
+        "note_id": "oa-competition.s06#r8-2",
+        "inferred_from": [
+          "oa-competition.s02",
+          "oa-competition.s06",
+          "oa-measurement.s03"
+        ]
       },
       {
         "from": "common-rules",
         "to": "leadership-tradeoff",
         "relation": "addresses",
-        "label": "share the cost of waiting",
-        "why": "Amodei’s common rules would bind covered labs to the same kinds of precautions. His concern about competitors outside the rules would still matter.",
-        "reads_as": "Amodei’s common rules would bind covered labs to the same kinds of precautions. His concern about competitors outside the rules would still matter.",
+        "label": "the cost of going first",
+        "why": "Common duties could reduce the cost of taking a precaution before competitors do.",
+        "reads_as": "Common duties could reduce the cost of taking a precaution before competitors do.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "If every rival must take the same precaution, one lab has less to lose by taking it first. Differences in cost and in the rules abroad could still give one competitor an advantage.",
+        "note_id": "voluntary-action-rationale.s01#r8-2",
+        "inferred_from": [
+          "collective-action.s06",
+          "voluntary-action-rationale.s01",
+          "leadership-tension.s01"
+        ]
       },
       {
         "from": "sensitive-review",
         "to": "evaluator-policy",
         "relation": "complements",
-        "label": "inspect evidence directly",
+        "label": "checking a private report",
         "why": "A confidential report supplies the company’s account of the risk. Continuing access lets an evaluator examine the practices and controls the account describes.",
         "reads_as": "A confidential report supplies the company’s account of the risk. Continuing access lets an evaluator examine the practices and controls the account describes.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "A report might say that a review took place before deployment. An evaluator with access to dated records could check whether anyone used the model while the review was still under way.",
+        "note_id": "embedded-evaluators.s01#r8-1",
+        "inferred_from": [
+          "risk-assessments.s05",
+          "embedded-evaluators.s01"
+        ]
       },
       {
         "from": "internal-exposure",
         "to": "blocking-authority",
         "relation": "motivates",
-        "label": "intervene before release",
-        "why": "The case for including internal work in the government’s stop power draws on the same risks Amodei identifies when arguing for internal assessments.",
-        "reads_as": "The case for including internal work in the government’s stop power draws on the same risks Amodei identifies when arguing for internal assessments.",
+        "label": "intervening before launch",
+        "why": "The risks Amodei identifies during internal use help explain why he would let officials intervene before a product reaches customers.",
+        "reads_as": "The risks Amodei identifies during internal use help explain why he would let officials intervene before a product reaches customers.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "Imagine a model causes trouble while only employees have access. An order to cancel the public launch might do very little about the activity that caused the problem.",
+        "note_id": "risk-assessments.s03#2",
+        "inferred_from": [
+          "risk-assessments.s03",
+          "testing-and-auditing.s03"
+        ]
       },
       {
         "from": "target-frontier",
         "to": "safety-gate-policy",
         "relation": "qualifies",
-        "label": "at or near the frontier",
+        "label": "which companies qualify",
         "why": "The scope clause applies to the proposed safeguard requirements as well as the other four legislative principles.",
         "reads_as": "The scope clause applies to the proposed safeguard requirements as well as the other four legislative principles.",
         "basis": "stated",
         "stated_in": [
           "safety-thresholds.s04",
           "frontier-scope.s02"
-        ]
+        ],
+        "commentary": "A small company could have a very capable model. A large company could have a much weaker one. How close each is to the frontier matters to Amodei’s proposal.",
+        "note_id": "frontier-scope.s02#r8-2"
       },
       {
         "from": "measurement-open",
         "to": "independent-audit-policy",
         "relation": "complements",
-        "label": "alongside risk tests",
+        "label": "ability and exposure",
         "why": "A measure of what a model can do could inform the regulator’s cutoff. The separate testing proposal seeks evidence about particular risks and protections.",
         "reads_as": "A measure of what a model can do could inform the regulator’s cutoff. The separate testing proposal seeks evidence about particular risks and protections.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "A test might show that a model can handle more difficult work. An audit would still have to ask what the model can reach in a particular workplace and who checks its decisions.",
+        "note_id": "capability-measurement.s02#metr-measures",
+        "inferred_from": [
+          "capability-measurement.s01",
+          "capability-measurement.s02",
+          "testing-and-auditing.s01"
+        ]
       },
       {
         "from": "safety-gate-policy",
         "to": "prevention-and-redress",
         "relation": "complements",
-        "label": "before harm occurs",
+        "label": "before and after harm",
         "why": "Amodei wants a regulator to require safeguards before development proceeds and also wants injured people to retain claims if harm comes later.",
         "reads_as": "Amodei wants a regulator to require safeguards before development proceeds and also wants injured people to retain claims if harm comes later.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "Suppose a company meets every requirement and a user later suffers harm. Someone still has to ask what went wrong and who should pay. Amodei wants to keep that second question open.",
+        "note_id": "civil-liability.s04#1",
+        "inferred_from": [
+          "safety-thresholds.s04",
+          "civil-liability.s04"
+        ]
       },
       {
         "from": "conditional-stop",
         "to": "small-residual-risk",
         "relation": "qualifies",
-        "label": "confidence can change",
+        "label": "a belief he could revise",
         "why": "Amodei believes safeguards can make the remaining risks small. His pledge to stop applies if Anthropic comes to believe it cannot build safely.",
         "reads_as": "Amodei believes safeguards can make the remaining risks small. His pledge to stop applies if Anthropic comes to believe it cannot build safely.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "A failure could persuade a lab to change one design while leaving it confident that a safer design is possible. His promise to stop turns on the broader judgement.",
+        "note_id": "safety-levers.s06#3",
+        "inferred_from": [
+          "case-for-pacing.s03",
+          "safety-levers.s06"
+        ]
       },
       {
         "from": "embedded-access-example",
         "to": "internal-assessment-example",
         "relation": "complements",
-        "label": "gives access to evidence",
-        "why": "Amodei says Anthropic will share risk assessments with external evaluators. The Responsible Scaling Officer currently decides whether covered training or deployment can proceed. Amodei separately aims for those assessments to be independently audited before work proceeds.",
-        "reads_as": "Access can let external evaluators inspect some of the evidence for a decision the Responsible Scaling Officer makes.",
+        "label": "who checks the decision",
+        "why": "Access could let an evaluator examine the evidence behind an officer’s approval. The officer still makes the decision in Amodei’s account.",
+        "reads_as": "Access could let an evaluator examine the evidence behind an officer’s approval. The officer still makes the decision in Amodei’s account.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "An outsider could check that the officer signed a report and still disagree with its conclusion. Checking compliance with a procedure and judging the evidence in the report call for different work.",
+        "note_id": "internal-risk-reports.s04#6",
+        "inferred_from": [
+          "evaluator-access.s01",
+          "internal-risk-reports.s03",
+          "internal-risk-reports.s04"
+        ]
       },
       {
         "from": "internal-assessment-example",
         "to": "release-delay-example",
         "relation": "complements",
-        "label": "review can limit a rollout",
-        "why": "Anthropic reports that the officer reviewed Model 7 at each stage of staff use. The officer held back further expansion while letting existing deployments continue.",
-        "reads_as": "Anthropic reports that the officer reviewed Model 7 at each stage of staff use. The officer held back further expansion while letting existing deployments continue.",
+        "label": "two decisions to hold back",
+        "why": "Amodei describes internal approvals and a separate delay for customers. A model can clear one review while its public launch is still on hold.",
+        "reads_as": "Amodei describes internal approvals and a separate delay for customers. A model can clear one review while its public launch is still on hold.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "A release team could be waiting for improvements to a safety check even after the model had cleared a review for staff use. The essay does not say that one officer made both decisions.",
+        "note_id": "release-and-use-delays.s04#a1",
+        "inferred_from": [
+          "internal-risk-reports.s04",
+          "release-and-use-delays.s03",
+          "release-and-use-delays.s04"
+        ]
       },
       {
         "from": "oa-ai-benefits",
         "to": "oa-human-control",
         "relation": "illustrates",
-        "label": "expands what people can do",
+        "label": "a reason to keep building",
         "why": "OpenAI gives gains in science, business, medicine and security as examples of what people can accomplish with more capable AI.",
         "reads_as": "OpenAI gives gains in science, business, medicine and security as examples of what people can accomplish with more capable AI.",
         "basis": "stated",
@@ -23455,13 +23587,15 @@
           "oa-purpose.s02",
           "oa-benefits.s01",
           "oa-benefits.s02"
-        ]
+        ],
+        "commentary": "A discovery gives people a new option only if someone can put it to use. Following one potential treatment into a trial helps locate the distance between an idea and a benefit to a patient.",
+        "note_id": "oa-benefits.s01#r8-2"
       },
       {
         "from": "oa-human-relative-limit",
         "to": "oa-human-control",
         "relation": "addresses",
-        "label": "protects human control",
+        "label": "a reason to set a limit",
         "why": "OpenAI gives people’s ability to direct their future as a reason to limit how far AI gets ahead of them.",
         "reads_as": "OpenAI gives people’s ability to direct their future as a reason to limit how far AI gets ahead of them.",
         "basis": "stated",
@@ -23469,65 +23603,75 @@
           "oa-purpose.s01",
           "oa-purpose.s02",
           "oa-limits.s01"
-        ]
+        ],
+        "commentary": "The word “relative” matters. A model could stay exactly as capable while people learn to check more of its work. The gap that concerns OpenAI would then shrink.",
+        "note_id": "oa-limits.s01#r8-2"
       },
       {
         "from": "oa-conditional-stop",
         "to": "oa-human-control",
         "relation": "illustrates",
-        "label": "sets a stopping condition",
+        "label": "a limit on ambition",
         "why": "The closing commitment says what preserving control could cost. OpenAI says it would forgo superintelligence if building it required people to give up control.",
         "reads_as": "The closing commitment says what preserving control could cost. OpenAI says it would forgo superintelligence if building it required people to give up control.",
         "basis": "stated",
         "stated_in": [
           "oa-purpose.s01",
           "oa-commitment.s01"
-        ]
+        ],
+        "commentary": "Imagine developers conclude that the last step towards superintelligence would put people permanently out of charge. OpenAI says it would choose to leave that last step untaken.",
+        "note_id": "oa-commitment.s01#altman-control"
       },
       {
         "from": "oa-competition-disperses-power",
         "to": "oa-three-interests",
         "relation": "illustrates",
-        "label": "the commercial interest",
+        "label": "choice among suppliers",
         "why": "The commercial case rests on giving customers choices and limiting how much power one supplier can acquire.",
         "reads_as": "The commercial case rests on giving customers choices and limiting how much power one supplier can acquire.",
         "basis": "stated",
         "stated_in": [
           "oa-competition.s01",
           "oa-competition.s02"
-        ]
+        ],
+        "commentary": "Competition matters twice in this account. It gives a dissatisfied customer somewhere else to go. The prospect of losing that customer could also influence the first company.",
+        "note_id": "oa-competition.s02#r8-1"
       },
       {
         "from": "oa-national-stakes",
         "to": "oa-three-interests",
         "relation": "illustrates",
-        "label": "the national interest",
+        "label": "a national concern",
         "why": "From a government’s point of view, the ability to develop powerful systems matters for security and economic competition.",
         "reads_as": "From a government’s point of view, the ability to develop powerful systems matters for security and economic competition.",
         "basis": "stated",
         "stated_in": [
           "oa-competition.s01",
           "oa-competition.s03"
-        ]
+        ],
+        "commentary": "A firm might be content to buy access to the best system abroad. A government might still want the ability to develop one at home. That distinction helps explain why the essay treats nations and firms separately.",
+        "note_id": "oa-competition.s03#r8-2"
       },
       {
         "from": "oa-shared-interest",
         "to": "oa-three-interests",
         "relation": "illustrates",
-        "label": "the shared interest",
+        "label": "a reason to cooperate",
         "why": "OpenAI gives the responsible development of superintelligence as the interest that people share across national and commercial divides.",
         "reads_as": "OpenAI gives the responsible development of superintelligence as the interest that people share across national and commercial divides.",
         "basis": "stated",
         "stated_in": [
           "oa-competition.s01",
           "oa-competition.s04"
-        ]
+        ],
+        "commentary": "Two countries can each want to be first and each fear the consequences if either loses control. The second interest gives them something to discuss before they settle the first.",
+        "note_id": "oa-competition.s04#r8-1"
       },
       {
         "from": "oa-three-interests",
         "to": "oa-compete-coordinate",
         "relation": "supports",
-        "label": "explains the compromise",
+        "label": "why rivals might agree",
         "why": "The authors defend commercial and national rivalry while asking competitors to cooperate on the standards that protect everyone.",
         "reads_as": "The authors defend commercial and national rivalry while asking competitors to cooperate on the standards that protect everyone.",
         "basis": "stated",
@@ -23535,23 +23679,32 @@
           "oa-competition.s01",
           "oa-competition.s05",
           "oa-competition.s06"
-        ]
+        ],
+        "commentary": "Consider a model two companies have agreed to test in the same way. They could still compete over price and quality. Agreement on the test leaves much of the commercial contest intact.",
+        "note_id": "oa-competition.s05#r8-3"
       },
       {
         "from": "oa-compete-coordinate",
         "to": "oa-human-control",
         "relation": "supports",
-        "label": "distributes authority",
+        "label": "a way to refuse",
         "why": "Choosing among suppliers can give individuals a way to refuse one firm’s terms. Common limits could protect people who never made a purchase.",
         "reads_as": "Choosing among suppliers can give individuals a way to refuse one firm’s terms. Common limits could protect people who never made a purchase.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "An alternative supplier gives a customer leverage only if switching is practical. Several products might depend on the same provider or require the customer to give up years of work to move.",
+        "note_id": "oa-competition.s06#r8-2",
+        "inferred_from": [
+          "oa-competition.s06",
+          "oa-purpose.s01",
+          "oa-benefits.s04"
+        ]
       },
       {
         "from": "oa-two-principles",
         "to": "oa-compete-coordinate",
         "relation": "illustrates",
-        "label": "defines the shared rules",
+        "label": "what rivals would agree on",
         "why": "OpenAI specifies what competitors should agree on by proposing both a relative limit and safeguards at successive thresholds.",
         "reads_as": "OpenAI specifies what competitors should agree on by proposing both a relative limit and safeguards at successive thresholds.",
         "basis": "stated",
@@ -23560,13 +23713,15 @@
           "oa-principles.s01",
           "oa-limits.s01",
           "oa-safeguards.s01"
-        ]
+        ],
+        "commentary": "Two labs might agree to require a review at the same point while disagreeing about how far either should ever go. OpenAI asks for agreement on both questions.",
+        "note_id": "oa-competition.s05#dec1"
       },
       {
         "from": "oa-human-relative-limit",
         "to": "oa-two-principles",
         "relation": "illustrates",
-        "label": "the first principle",
+        "label": "how far ahead",
         "why": "The first principle concerns how far ahead of people AI may get, including when developers think the system is aligned.",
         "reads_as": "The first principle concerns how far ahead of people AI may get, including when developers think the system is aligned.",
         "basis": "stated",
@@ -23574,150 +23729,182 @@
           "oa-principles.s01",
           "oa-limits.s01",
           "oa-limits.s02"
-        ]
+        ],
+        "commentary": "A lab might be able to explain every decision its present model makes. The first principle asks how large a gap people are prepared to accept as later models become harder to understand.",
+        "note_id": "oa-limits.s01#r8-2"
       },
       {
         "from": "oa-safeguards-first",
         "to": "oa-two-principles",
         "relation": "illustrates",
-        "label": "the second principle",
+        "label": "what has to be shown",
         "why": "The second principle requires evidence of protection each time a developer wants to go beyond a capability threshold.",
         "reads_as": "The second principle requires evidence of protection each time a developer wants to go beyond a capability threshold.",
         "basis": "stated",
         "stated_in": [
           "oa-principles.s01",
           "oa-safeguards.s01"
-        ]
+        ],
+        "commentary": "If a model crosses another threshold, a reviewer needs to know which protections still work at that level. A previous approval can supply evidence, but the proposal calls for another demonstration.",
+        "note_id": "oa-safeguards.s01#r10-1"
       },
       {
         "from": "oa-moving-limit",
         "to": "oa-human-relative-limit",
         "relation": "qualifies",
-        "label": "allows the limit to move",
+        "label": "when the limit can move",
         "why": "The authors allow for changes in the permitted gap as people’s abilities grow and confidence in safety measures improves.",
         "reads_as": "The authors allow for changes in the permitted gap as people’s abilities grow and confidence in safety measures improves.",
         "basis": "stated",
         "stated_in": [
           "oa-limits.s01",
           "oa-limits.s03"
-        ]
+        ],
+        "commentary": "Better evidence about safety and better human abilities could arrive at different times. The essay allows the limit to change but supplies no formula for turning either improvement into permission to proceed.",
+        "note_id": "oa-limits.s03#astra-eval"
       },
       {
         "from": "oa-standard-design",
         "to": "oa-safeguards-first",
         "relation": "qualifies",
-        "label": "allows different methods",
+        "label": "different ways to comply",
         "why": "The authors want different technical approaches to count towards the same standard while protecting against misuse by third parties.",
         "reads_as": "The authors want different technical approaches to count towards the same standard while protecting against misuse by third parties.",
         "basis": "stated",
         "stated_in": [
           "oa-safeguards.s01",
           "oa-safeguards.s03"
-        ]
+        ],
+        "commentary": "Two labs might use different tools to catch the same failure. A common standard could ask each to show what its method catches under comparable conditions and where it still falls short.",
+        "note_id": "oa-safeguards.s03#r8-1"
       },
       {
         "from": "oa-perplexity-plus",
         "to": "oa-safeguards-first",
         "relation": "addresses",
-        "label": "locates the threshold",
+        "label": "when the rule applies",
         "why": "Perplexity with other evaluations helps identify when the rule applies. The developer must then show that its protections are sufficient.",
         "reads_as": "Perplexity with other evaluations helps identify when the rule applies. The developer must then show that its protections are sufficient.",
         "basis": "stated",
         "stated_in": [
           "oa-safeguards.s01",
           "oa-measurement.s01"
-        ]
+        ],
+        "commentary": "A score that tracks progress in one family of models might tell us less about a different family. Where would the cutoff fall if the same score meant different things at two labs?",
+        "note_id": "oa-measurement.s01#r8-2"
       },
       {
         "from": "oa-monitoring-trend",
         "to": "oa-monitorability",
         "relation": "motivates",
-        "label": "explains the priority",
+        "label": "why monitoring comes first",
         "why": "OpenAI gives the growing difficulty of observing stronger models as its reason to focus the first threshold on monitorability.",
         "reads_as": "OpenAI gives the growing difficulty of observing stronger models as its reason to focus the first threshold on monitorability.",
         "basis": "stated",
         "stated_in": [
           "oa-measurement.s02"
-        ]
+        ],
+        "commentary": "A shorter explanation leaves a monitor less to read. Compare models at the same reasoning length, then at the settings people actually use. The answer can change with the comparison.",
+        "note_id": "oa-measurement.s02#r8-2"
       },
       {
         "from": "oa-publish-loss",
         "to": "oa-perplexity-plus",
         "relation": "illustrates",
-        "label": "offers a series to compare",
+        "label": "a series others can check",
         "why": "The company presents its own prediction scores over time as a step towards a common measure of progress.",
         "reads_as": "The company presents its own prediction scores over time as a step towards a common measure of progress.",
         "basis": "stated",
         "stated_in": [
           "oa-measurement.s01",
           "oa-reported-pause.s04"
-        ]
+        ],
+        "commentary": "If the test material gets easier each year, the scores could improve even if the models stayed the same. Holding the sample fixed removes one reason for a change in the curve.",
+        "note_id": "oa-reported-pause.s04#r8-1"
       },
       {
         "from": "oa-comparable-practice",
         "to": "oa-compete-coordinate",
         "relation": "motivates",
-        "label": "explains the uncertainty",
-        "why": "OpenAI cites uncertainty about the requirements other labs follow when explaining why it wants shared standards.",
-        "reads_as": "OpenAI cites uncertainty about the requirements other labs follow when explaining why it wants shared standards.",
+        "label": "what rivals require",
+        "why": "OpenAI says it often has to make safety decisions without knowing whether rivals face comparable requirements. It gives that uncertainty as a reason to seek common standards.",
+        "reads_as": "OpenAI says it often has to make safety decisions without knowing whether rivals face comparable requirements. It gives that uncertainty as a reason to seek common standards.",
         "basis": "stated",
         "stated_in": [
           "oa-reported-pause.s01",
           "oa-reported-pause.s03",
           "oa-competition.s05"
-        ]
+        ],
+        "commentary": "Two companies can announce similar policies and disagree on a hard case. Knowing what each required before letting work resume would tell a rival more than comparing their public promises.",
+        "note_id": "oa-reported-pause.s01#withheld"
       },
       {
         "from": "oa-september-pause",
         "to": "oa-comparable-practice",
         "relation": "illustrates",
-        "label": "a decision taken alone",
+        "label": "a decision in September",
         "why": "OpenAI uses its own costly decision as an example of having to act without knowing whether competitors face comparable requirements.",
         "reads_as": "OpenAI uses its own costly decision as an example of having to act without knowing whether competitors face comparable requirements.",
         "basis": "stated",
         "stated_in": [
           "oa-reported-pause.s01",
           "oa-reported-pause.s02"
-        ]
+        ],
+        "commentary": "“Without knowing” matters here. OpenAI describes the information it lacked when it decided to pause. The sentence leaves open whether another lab was being more cautious or less.",
+        "note_id": "oa-reported-pause.s02#r8-2"
       },
       {
         "from": "oa-shared-pledge",
         "to": "oa-conditional-stop",
         "relation": "qualifies",
-        "label": "extends the pledge",
-        "why": "The authors extend their own stopping condition to a commitment they want every frontier lab to make.",
-        "reads_as": "The authors extend their own stopping condition to a commitment they want every frontier lab to make.",
+        "label": "a promise for every lab",
+        "why": "OpenAI asks every frontier lab to promise it would give up superintelligence if building it meant losing human control.",
+        "reads_as": "OpenAI asks every frontier lab to promise it would give up superintelligence if building it meant losing human control.",
         "basis": "stated",
         "stated_in": [
           "oa-commitment.s01",
           "oa-commitment.s02"
-        ]
+        ],
+        "commentary": "The speaker changes from one company to every developer at the frontier. OpenAI can state its own preference. The next sentence asks other companies to make the same commitment.",
+        "note_id": "oa-commitment.s02#r8-2"
       },
       {
         "from": "oa-comparable-practice",
         "to": "oa-publish-loss",
         "relation": "complements",
-        "label": "two kinds of disclosure",
+        "label": "scores and decisions",
         "why": "Publishing scores helps rivals compare progress. Comparing safety decisions would also require evidence about what each lab did when its scores changed.",
         "reads_as": "Publishing scores helps rivals compare progress. Comparing safety decisions would also require evidence about what each lab did when its scores changed.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "Imagine two labs publish identical curves. One required an extra review before every increase. The other allowed work to proceed immediately. A reader could learn the difference only from a record of the decisions.",
+        "note_id": "oa-reported-pause.s04#internal-dates",
+        "inferred_from": [
+          "oa-reported-pause.s01",
+          "oa-reported-pause.s04"
+        ]
       },
       {
         "from": "oa-society-chooses-limit",
         "to": "oa-perplexity-plus",
         "relation": "complements",
-        "label": "measurement and authority",
+        "label": "who interprets a score",
         "why": "Researchers could agree on the same prediction scores and still disagree on how large a lead over people to permit. OpenAI gives the latter decision to society.",
         "reads_as": "Researchers could agree on the same prediction scores and still disagree on how large a lead over people to permit. OpenAI gives the latter decision to society.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "Suppose everyone accepts the measurement. A parent and a developer might still disagree about how much independence to give an automated tutor. Agreement on the measurement leaves that choice open.",
+        "note_id": "oa-measurement.s03#r8-1",
+        "inferred_from": [
+          "oa-measurement.s03",
+          "oa-measurement.s01"
+        ]
       },
       {
         "from": "research-feedback",
         "to": "waiting-period-policy",
         "relation": "motivates",
-        "label": "where the wait intervenes",
+        "label": "slowing a feedback loop",
         "why": "Amodei would delay the use of each stronger model on work that improves future models. The delay targets the step that feeds a gain back into research.",
         "reads_as": "Amodei would delay the use of each stronger model on work that improves future models. The delay targets the step that feeds a gain back into research.",
         "basis": "stated",
@@ -23726,26 +23913,30 @@
           "recursive-speed-limit.s06",
           "recursive-speed-limit.s07",
           "recursive-speed-limit.s08"
-        ]
+        ],
+        "commentary": "Draw a line between finishing one model and using it to improve the next. The wait goes on that line. It can slow the feedback even if people continue working on both sides of it.",
+        "note_id": "recursive-speed-limit.s08#r8-2"
       },
       {
         "from": "safety-review-methods",
         "to": "six-week-delay-example",
         "relation": "illustrates",
-        "label": "work during the delay",
+        "label": "review before training",
         "why": "Amodei lists reviewing changes to training methods among the safety projects Anthropic can advance before its next large run.",
         "reads_as": "Amodei lists reviewing changes to training methods among the safety projects Anthropic can advance before its next large run.",
         "basis": "stated",
         "stated_in": [
           "training-delay.s06",
           "algorithm-safety-review.s01"
-        ]
+        ],
+        "commentary": "A change to the training method can affect which behaviours reviewers will later be able to see. Amodei wants staff to ask about that effect while they can still leave the change out.",
+        "note_id": "algorithm-safety-review.s01#astra-checkpoints"
       },
       {
         "from": "protect-research",
         "to": "six-week-delay-example",
         "relation": "illustrates",
-        "label": "work before training",
+        "label": "protecting the next model",
         "why": "Amodei gives the protection of valuable model files as one reason for the delay and describes restrictions intended to protect them.",
         "reads_as": "Amodei gives the protection of valuable model files as one reason for the delay and describes restrictions intended to protect them.",
         "basis": "stated",
@@ -23754,39 +23945,45 @@
           "training-delay.s06",
           "restricted-computing.s01",
           "restricted-computing.s02"
-        ]
+        ],
+        "commentary": "The lab wants stronger protection in place by the time the next model exists. One question for January is which parts of the plan are already working and which still depend on future changes.",
+        "note_id": "restricted-computing.s01#clusters"
       },
       {
         "from": "redirect-research",
         "to": "six-week-delay-example",
         "relation": "illustrates",
-        "label": "who works on safeguards",
+        "label": "moving staff to safety",
         "why": "Amodei includes the transfer of technical staff among the changes intended to advance safety before the next run.",
         "reads_as": "Amodei includes the transfer of technical staff among the changes intended to advance safety before the next run.",
         "basis": "stated",
         "stated_in": [
           "training-delay.s06",
           "staffing-shift.s01"
-        ]
+        ],
+        "commentary": "A transfer could affect both schedules. It adds people to a safety project and takes people away from the team advancing the model. The headcount gives no estimate of either effect.",
+        "note_id": "staffing-shift.s01#moves"
       },
       {
         "from": "defensive-work",
         "to": "risk-shapeable",
         "relation": "supports",
-        "label": "uses AI to reduce risk",
+        "label": "putting models to work",
         "why": "Amodei argues that people can direct capable models towards defence as well as misuse. That choice affects the risk other people face.",
         "reads_as": "Amodei argues that people can direct capable models towards defence as well as misuse. That choice affects the risk other people face.",
         "basis": "stated",
         "stated_in": [
           "risk-is-shaped.s04",
           "safety-levers.s04"
-        ]
+        ],
+        "commentary": "A model that helps find a fault could reduce risk for many people if someone repairs it. To judge the benefit, follow a finding through to the people who received the fix.",
+        "note_id": "safety-levers.s04#1"
       },
       {
         "from": "voluntary-coordination",
         "to": "common-rules",
         "relation": "qualifies",
-        "label": "what firms can do now",
+        "label": "the reach of a pledge",
         "why": "Amodei credits joint action by developers while arguing that a law is needed to reach a company that declines to participate.",
         "reads_as": "Amodei credits joint action by developers while arguing that a law is needed to reach a company that declines to participate.",
         "basis": "stated",
@@ -23795,50 +23992,63 @@
           "collective-action.s04",
           "collective-action.s05",
           "collective-action.s06"
-        ]
+        ],
+        "commentary": "An agreement can change the behaviour of every firm that signs it. Amodei’s objection concerns the firm that never signs. The success of the first effort leaves that problem intact.",
+        "note_id": "collective-action.s03#1"
       },
       {
         "from": "public-account",
         "to": "public-trust",
         "relation": "supports",
-        "label": "enables public scrutiny",
+        "label": "a public record to check",
         "why": "A dated record would let people compare a company’s previous promises with its decisions. An evaluator with access to internal work could check details omitted from the public account.",
         "reads_as": "A dated record would let people compare a company’s previous promises with its decisions. An evaluator with access to internal work could check details omitted from the public account.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "A promise can disappear from a progress report because the company fulfilled it, changed it or abandoned it. A dated explanation would let a reader tell those outcomes apart.",
+        "note_id": "public-updates.s01#r8-1",
+        "inferred_from": [
+          "public-updates.s01",
+          "public-updates.s04",
+          "embedded-evaluators.s02"
+        ]
       },
       {
         "from": "oa-competitive-pressure",
         "to": "oa-compete-coordinate",
         "relation": "supports",
-        "label": "makes caution affordable",
-        "why": "OpenAI argues that shared requirements could let labs take precautions without handing an advantage to competitors who skip them.",
-        "reads_as": "OpenAI argues that shared requirements could let labs take precautions without handing an advantage to competitors who skip them.",
+        "label": "the incentive to wait",
+        "why": "OpenAI wants common standards so a lab that takes precautions faces less risk of losing ground to rivals.",
+        "reads_as": "OpenAI wants common standards so a lab that takes precautions faces less risk of losing ground to rivals.",
         "basis": "stated",
         "stated_in": [
           "oa-competition.s05",
           "oa-safeguards.s02",
           "oa-reported-pause.s03"
-        ]
+        ],
+        "commentary": "If waiting costs a lab customers and every rival can go ahead, the commercial reward goes to the lab that waits least. A shared rule could change that calculation. The cost of complying can still differ by firm.",
+        "note_id": "oa-safeguards.s02#r8-2"
       },
       {
         "from": "race-to-top",
         "to": "net-risk",
         "relation": "supports",
-        "label": "others could adopt the work",
+        "label": "when a safeguard spreads",
         "why": "If rivals copy a protective practice, Amodei argues that the benefit of developing it could extend beyond Anthropic’s own products.",
         "reads_as": "If rivals copy a protective practice, Amodei argues that the benefit of developing it could extend beyond Anthropic’s own products.",
         "basis": "stated",
         "stated_in": [
           "race-to-the-top.s03",
           "race-to-the-top.s04"
-        ]
+        ],
+        "commentary": "Another team adopting the method is an observable step in Amodei’s argument. The harder question is what that company would have done if Anthropic had never developed it.",
+        "note_id": "race-to-the-top.s03#7"
       },
       {
         "from": "hiring-pressure",
         "to": "race-to-top",
         "relation": "illustrates",
-        "label": "a reason to copy a rival",
+        "label": "why a rival might listen",
         "why": "Amodei says employers pay attention when several applicants tell them that a particular safety practice helped win them over.",
         "reads_as": "Amodei says employers pay attention when several applicants tell them that a particular safety practice helped win them over.",
         "basis": "stated",
@@ -23847,85 +24057,109 @@
           "competition-mechanism.s03",
           "competition-mechanism.s04",
           "competition-mechanism.s05"
-        ]
+        ],
+        "commentary": "Notice where the information goes. The person who took the job already knows what mattered. Amodei asks them to tell the employer that lost out, because that is the employer he hopes will change.",
+        "note_id": "competition-mechanism.s03#r8-1"
       },
       {
         "from": "leadership-tradeoff",
         "to": "net-risk",
         "relation": "qualifies",
-        "label": "counts the cost of a lead",
+        "label": "weighing the trade-off",
         "why": "To judge the effect of adding another lab, weigh the safeguards competitors adopt against any extra risk from faster development.",
         "reads_as": "To judge the effect of adding another lab, weigh the safeguards competitors adopt against any extra risk from faster development.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "Start with a world in which Anthropic never entered the race. Would another lab have developed the same safeguard? Would the next model have arrived later? Both answers affect the comparison.",
+        "note_id": "leadership-tension.s01#1",
+        "inferred_from": [
+          "leadership-tension.s01",
+          "race-to-the-top.s03",
+          "race-to-the-top.s04"
+        ]
       },
       {
         "from": "net-risk",
         "to": "pace-frontier",
         "relation": "motivates",
-        "label": "why the pace matters",
+        "label": "time for others to catch up",
         "why": "Slowing down at critical moments could give other companies time to adopt safeguards before the next advance changes what they have to defend against.",
         "reads_as": "Slowing down at critical moments could give other companies time to adopt safeguards before the next advance changes what they have to defend against.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "Suppose another team can copy a safeguard in a month but a stronger model arrives every fortnight. The team may always be protecting against yesterday’s problem. A slower pace could give it time to catch up.",
+        "note_id": "race-to-the-top.s03#7",
+        "inferred_from": [
+          "race-to-the-top.s03",
+          "race-to-the-top.s04",
+          "case-for-pacing.s04"
+        ]
       },
       {
         "from": "evaluator-policy",
         "to": "five-principles",
         "relation": "illustrates",
-        "label": "3 · give evaluators access",
+        "label": "3 · who gets access",
         "why": "Third, independent evaluators would get enough access inside the company to check how its safeguards work in practice.",
         "reads_as": "Third, independent evaluators would get enough access inside the company to check how its safeguards work in practice.",
         "basis": "stated",
         "stated_in": [
           "five-part-framework.s02",
           "embedded-evaluators.s01"
-        ]
+        ],
+        "commentary": "A tester can ask how a model performs today. Someone working alongside staff can also ask what the company did the last time a result fell short.",
+        "note_id": "embedded-evaluators.s01#r8-1"
       },
       {
         "from": "waiting-period-policy",
         "to": "five-principles",
         "relation": "illustrates",
-        "label": "4 · slow the feedback loop",
+        "label": "4 · when research can start",
         "why": "Fourth, Amodei would make developers wait before putting a new frontier model to work on improving its successors.",
         "reads_as": "Fourth, Amodei would make developers wait before putting a new frontier model to work on improving its successors.",
         "basis": "stated",
         "stated_in": [
           "five-part-framework.s02",
           "recursive-speed-limit.s07"
-        ]
+        ],
+        "commentary": "The relevant date is when the team may first use the new model to improve a successor. A team could put that model to other permitted uses during the interval.",
+        "note_id": "recursive-speed-limit.s07#r8-2"
       },
       {
         "from": "safety-gate-policy",
         "to": "five-principles",
         "relation": "illustrates",
-        "label": "5 · require safeguards",
+        "label": "5 · when work must wait",
         "why": "Fifth, an agency could set safeguards for each level of capability and block work when a developer fell short.",
         "reads_as": "Fifth, an agency could set safeguards for each level of capability and block work when a developer fell short.",
         "basis": "stated",
         "stated_in": [
           "five-part-framework.s02",
           "safety-thresholds.s04"
-        ]
+        ],
+        "commentary": "Amodei names an agency as a possible choice. Giving it power to stop a training run is part of the proposal. Its name on this list tells us nothing by itself about the authority it has today.",
+        "note_id": "safety-thresholds.s04#1"
       },
       {
         "from": "measurement-open",
         "to": "safety-gate-policy",
         "relation": "addresses",
-        "label": "when a rule would apply",
+        "label": "a measure for the cutoff",
         "why": "Amodei suggests using capability measures to help officials decide when a safeguard requirement applies.",
         "reads_as": "Amodei suggests using capability measures to help officials decide when a safeguard requirement applies.",
         "basis": "stated",
         "stated_in": [
           "capability-measurement.s01",
           "safety-thresholds.s04"
-        ]
+        ],
+        "commentary": "If two models near the cutoff are hard to distinguish, a small change in scoring could decide which one faces extra requirements. What would officials do with a borderline result?",
+        "note_id": "capability-measurement.s01#difficulty"
       },
       {
         "from": "liability-retained",
         "to": "common-rules",
         "relation": "qualifies",
-        "label": "preserves existing claims",
+        "label": "claims after compliance",
         "why": "Amodei wants legislation to leave open the possibility of a damages claim even when a company has complied with the new rules.",
         "reads_as": "Amodei wants legislation to leave open the possibility of a damages claim even when a company has complied with the new rules.",
         "basis": "stated",
@@ -23933,7 +24167,9 @@
           "legislative-commitment.s01",
           "civil-liability.s01",
           "civil-liability.s03"
-        ]
+        ],
+        "commentary": "Imagine a lab kept every report the law required but ignored a warning in one of them. Amodei wants an injured person to be able to raise that warning even if the paperwork was complete.",
+        "note_id": "civil-liability.s01#1"
       },
       {
         "from": "prevention-and-redress",
@@ -23946,13 +24182,15 @@
         "stated_in": [
           "civil-liability.s01",
           "civil-liability.s04"
-        ]
+        ],
+        "commentary": "A rule can require a precaution before a model reaches customers. A claim for damages can make a company answer for a harm the rule failed to anticipate. Amodei sees a place for each.",
+        "note_id": "civil-liability.s04#1"
       },
       {
         "from": "coordinate-with-controls",
         "to": "geopolitical-objection",
         "relation": "addresses",
-        "label": "two policies can coexist",
+        "label": "cooperation amid rivalry",
         "why": "Amodei favours talks with China on safety while keeping export controls in place. That would let governments cooperate on risks while still protecting a lead.",
         "reads_as": "Amodei favours talks with China on safety while keeping export controls in place. That would let governments cooperate on risks while still protecting a lead.",
         "basis": "stated",
@@ -23961,38 +24199,49 @@
           "geopolitical-buffer.s01",
           "geopolitical-buffer.s04",
           "fn-2.s01"
-        ]
+        ],
+        "commentary": "Two governments could agree on whom to call after a serious incident while continuing to disagree about access to chips. The hotline gives a concrete example of the narrower agreement.",
+        "note_id": "september-plan.s01#r8-5"
       },
       {
         "from": "prototypes-provisional",
         "to": "pace-frontier",
         "relation": "illustrates",
-        "label": "how a lab could learn",
+        "label": "what a trial can teach",
         "why": "Amodei offers voluntary trials as a way to learn which pacing rules lawmakers could put into practice.",
         "reads_as": "Amodei offers voluntary trials as a way to learn which pacing rules lawmakers could put into practice.",
         "basis": "stated",
         "stated_in": [
+          "case-for-pacing.s04",
           "policy-and-practice.s01",
+          "provisional-experiments.s01",
           "provisional-experiments.s02",
-          "delay-as-prototype.s02",
-          "case-for-pacing.s04"
-        ]
+          "delay-as-prototype.s02"
+        ],
+        "commentary": "A regulator drafting a rule might ask which requirement actually caused a delay and what evidence let the company resume. That is information a company can collect during a trial.",
+        "note_id": "provisional-experiments.s01#r8-1"
       },
       {
         "from": "internal-rollout",
         "to": "internal-assessment-example",
         "relation": "illustrates",
-        "label": "who can use a new model",
+        "label": "permission for whom",
         "why": "An internal review can authorise a narrow use while delaying access for other teams. A decision to proceed need not cover every use at once.",
         "reads_as": "An internal review can authorise a narrow use while delaying access for other teams. A decision to proceed need not cover every use at once.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "“Internal use” could cover a small pilot or access for the whole company. To understand an approval, find out which staff it covered and what they could do with the model.",
+        "note_id": "release-and-use-delays.s05#stage-three",
+        "inferred_from": [
+          "release-and-use-delays.s05",
+          "internal-risk-reports.s04"
+        ]
       },
       {
         "from": "internal-rollout",
         "to": "release-delay-example",
         "relation": "complements",
-        "label": "different audiences",
+        "label": "staff and customers",
         "why": "Amodei distinguishes delaying public access to improve misuse checks from limiting staff access while monitoring and controls are tested.",
         "reads_as": "Amodei distinguishes delaying public access to improve misuse checks from limiting staff access while monitoring and controls are tested.",
         "basis": "stated",
@@ -24000,13 +24249,15 @@
           "release-and-use-delays.s03",
           "release-and-use-delays.s04",
           "release-and-use-delays.s05"
-        ]
+        ],
+        "commentary": "The two holds could end on different dates. Staff might get wider access once monitoring improves while customers still wait for the company to improve its checks on misuse.",
+        "note_id": "release-and-use-delays.s04#a1"
       },
       {
         "from": "release-delay-example",
         "to": "prototypes-provisional",
         "relation": "illustrates",
-        "label": "a decision about release",
+        "label": "holding back a launch",
         "why": "Amodei offers a delayed launch as an example of a precaution Anthropic took while it was working out how to apply its proposed principles.",
         "reads_as": "Amodei offers a delayed launch as an example of a precaution Anthropic took while it was working out how to apply its proposed principles.",
         "basis": "stated",
@@ -24014,17 +24265,25 @@
           "provisional-experiments.s01",
           "release-and-use-delays.s03",
           "release-and-use-delays.s04"
-        ]
+        ],
+        "commentary": "A postponed launch tells us what happened on one occasion. To predict what the company will do next time, we would need to know whether the same rule still applies and who can make an exception.",
+        "note_id": "release-and-use-delays.s04#a1"
       },
       {
         "from": "internal-assessment-example",
         "to": "blocking-authority",
         "relation": "complements",
-        "label": "different decision makers",
+        "label": "who can stop a run",
         "why": "An officer can withhold approval inside one company. Amodei wants government to have a separate power that reaches a developer unwilling to stop.",
         "reads_as": "An officer can withhold approval inside one company. Amodei wants government to have a separate power that reaches a developer unwilling to stop.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "A company officer can act through authority the company gives them. What happens if a different lab has no such officer or chooses to proceed despite advice to stop? That is where a public power would matter.",
+        "note_id": "internal-risk-reports.s04#a1",
+        "inferred_from": [
+          "internal-risk-reports.s04",
+          "testing-and-auditing.s03"
+        ]
       },
       {
         "from": "fourteen-days-example",
@@ -24034,7 +24293,14 @@
         "why": "The six-week delay concerns the start of one large training run. The 14-day trial would limit one kind of research after a qualifying model is trained.",
         "reads_as": "The six-week delay concerns the start of one large training run. The 14-day trial would limit one kind of research after a qualifying model is trained.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "The two numbers cannot simply be added. To put both waits on one calendar, first identify the model whose training was postponed and the model whose research use is restricted. They could be different.",
+        "note_id": "training-delay.s02#new-run",
+        "inferred_from": [
+          "fourteen-day-experiment.s02",
+          "training-delay.s02",
+          "training-delay.s05"
+        ]
       },
       {
         "from": "embedded-access-example",
@@ -24044,13 +24310,19 @@
         "why": "An evaluator may be able to inspect a record that the public cannot see. Readers then need to know who decides what the evaluator may publish.",
         "reads_as": "An evaluator may be able to inspect a record that the public cannot see. Readers then need to know who decides what the evaluator may publish.",
         "basis": "reconstructed",
-        "stated_in": []
+        "stated_in": [],
+        "commentary": "A lab could give an evaluator extensive access and still restrict what the evaluator can publish. A short public report alone tells readers little about how much the reviewer actually saw.",
+        "note_id": "evaluator-access.s01#r8-1",
+        "inferred_from": [
+          "evaluator-access.s01",
+          "risk-assessments.s05"
+        ]
       },
       {
         "from": "leadership-tradeoff",
         "relation": "qualifies",
         "to": "race-to-top",
-        "label": "which shapes how far",
+        "label": "the price of leading",
         "reads_as": "Amodei says a leading company has more influence on rivals’ safety practices while also speeding up AI development, and that some influence is still possible without a lead.",
         "why": "Amodei says leading strengthens a company’s influence on rivals’ safety practices while also speeding up the field, and that some influence remains possible without a lead.",
         "basis": "stated",
@@ -24058,13 +24330,15 @@
           "race-to-the-top.s03",
           "leadership-tension.s01",
           "fn-1.s01"
-        ]
+        ],
+        "commentary": "The footnote matters. Amodei says a company behind the leader can still influence its rivals. That leaves room to ask how much extra influence first place buys and whether it is worth the extra speed.",
+        "note_id": "leadership-tension.s01#3"
       },
       {
         "from": "common-rules",
         "relation": "supports",
         "to": "pace-frontier",
-        "label": "including the rule that",
+        "label": "a rule for every rival",
         "reads_as": "Amodei wants every frontier company legally required to follow his pacing and safety requirements, including companies that would not adopt them voluntarily.",
         "why": "Amodei wants law to make his pacing and safety requirements apply to every frontier company, including companies that would not adopt them voluntarily.",
         "basis": "stated",
@@ -24074,13 +24348,15 @@
           "collective-action.s05",
           "collective-action.s06",
           "voluntary-action-rationale.s01"
-        ]
+        ],
+        "commentary": "If a single firm can undermine the precautions others take, voluntary restraint has a limit. Amodei uses that concern to argue for a duty that follows every firm near the frontier.",
+        "note_id": "voluntary-action-rationale.s01#r8-2"
       },
       {
         "from": "plain-cap-alternative",
         "relation": "supports",
         "to": "pace-frontier",
-        "label": "for how",
+        "label": "limiting computing power",
         "reads_as": "Amodei remains open to limiting computing resources for AI research to slow capability growth, while preferring safety requirements.",
         "why": "Amodei keeps limits on computing resources for AI research as another possible way to moderate capability growth, while preferring safety requirements.",
         "basis": "stated",
@@ -24089,26 +24365,30 @@
           "safety-thresholds.s01",
           "safety-thresholds.s02",
           "safety-thresholds.s03"
-        ]
+        ],
+        "commentary": "A limit on computing power might give a lab more time. A condition tied to a particular protection gives the lab a reason to spend that time improving the protection. That incentive drives his preference.",
+        "note_id": "safety-thresholds.s02#2"
       },
       {
         "from": "target-frontier",
         "relation": "qualifies",
         "to": "common-rules",
-        "label": "which limits how far",
+        "label": "who falls within the law",
         "reads_as": "Amodei would apply the proposed legal duties to companies at or near the most advanced level of AI capability.",
         "why": "Amodei would apply the proposed legal duties to companies at or near the AI capability frontier.",
         "basis": "stated",
         "stated_in": [
           "frontier-scope.s02",
           "voluntary-action-rationale.s01"
-        ]
+        ],
+        "commentary": "A new entrant might start well behind the leading labs and then catch up. Any law built around proximity to the frontier would need a way to decide when that company came within its reach.",
+        "note_id": "frontier-scope.s02#2"
       },
       {
         "from": "state-federal-floor",
         "relation": "qualifies",
         "to": "common-rules",
-        "label": "even though",
+        "label": "room for stronger rules",
         "reads_as": "Amodei wants federal safety law mainly to set minimum protection, with states free to require more in most areas.",
         "why": "Amodei wants federal safety law mainly to set minimum protection, with states free to require more in most areas.",
         "basis": "stated",
@@ -24116,13 +24396,15 @@
           "legislative-commitment.s01",
           "federal-floor.s01",
           "federal-floor.s03"
-        ]
+        ],
+        "commentary": "The words “in most areas” matter. Amodei leaves open which issues would need one national rule and where a state could still require more.",
+        "note_id": "federal-floor.s03#15"
       },
       {
         "from": "geopolitical-objection",
         "relation": "qualifies",
         "to": "pace-frontier",
-        "label": "but still",
+        "label": "a rival could catch up",
         "reads_as": "Amodei accepts that domestic safety rules could help authoritarian rivals catch up and says democracies must balance that concern with building safely.",
         "why": "Amodei accepts that domestic safety rules could help authoritarian rivals catch up and says democracies must balance that concern with building safely.",
         "basis": "stated",
@@ -24131,13 +24413,15 @@
           "geopolitical-buffer.s01",
           "geopolitical-buffer.s02",
           "geopolitical-buffer.s03"
-        ]
+        ],
+        "commentary": "The same delay could look modest to a lab with a long lead and dangerous to one only weeks ahead. The argument turns partly on how well anyone can estimate that lead.",
+        "note_id": "geopolitical-buffer.s01#r8-1"
       },
       {
         "from": "prototypes-provisional",
         "relation": "complements",
         "to": "common-rules",
-        "label": "which could inform how",
+        "label": "from trials to law",
         "reads_as": "Amodei hopes lawmakers will use experience from company trials to design the safety duties he wants applied to every frontier company.",
         "why": "Amodei hopes lessons from company trials will help lawmakers design the safety duties he wants applied to every frontier company.",
         "basis": "stated",
@@ -24145,13 +24429,15 @@
           "voluntary-action-rationale.s01",
           "provisional-experiments.s02",
           "delay-as-prototype.s02"
-        ]
+        ],
+        "commentary": "A company trying a rule can change it when a difficult case arises. A law must also say who can change the rule for everyone else and how labs will learn about the change.",
+        "note_id": "voluntary-action-rationale.s01#r8-2"
       },
       {
         "from": "internal-assessment-example",
         "relation": "illustrates",
         "to": "risk-assessment-policy",
-        "label": "which already shows how",
+        "label": "an internal sign-off",
         "reads_as": "Amodei presents Anthropic’s reported internal assessments and requirement for approval as early company steps towards his proposed assessment requirements.",
         "why": "Amodei presents Anthropic’s reported internal assessments and approval gate as early company steps towards his proposed assessment requirements.",
         "basis": "stated",
@@ -24160,13 +24446,15 @@
           "internal-risk-reports.s02",
           "internal-risk-reports.s04",
           "voluntary-action-rationale.s05"
-        ]
+        ],
+        "commentary": "The officer’s approval is already part of Anthropic’s account. Amodei describes an independent audit before proceeding as an aim. A reader should expect different evidence for those two steps.",
+        "note_id": "internal-risk-reports.s04#6"
       },
       {
         "from": "embedded-access-example",
         "relation": "illustrates",
         "to": "evaluator-policy",
-        "label": "which illustrates how",
+        "label": "granting access in practice",
         "reads_as": "Amodei presents Anthropic’s reported evaluator access as an early example of the access he wants all frontier companies legally required to give.",
         "why": "Amodei presents Anthropic’s reported evaluator access as an early example of the access he wants all frontier companies legally required to give.",
         "basis": "stated",
@@ -24174,40 +24462,48 @@
           "embedded-evaluators.s01",
           "evaluator-access.s01",
           "voluntary-action-rationale.s05"
-        ]
+        ],
+        "commentary": "“Begun” leaves room for wide differences between evaluators. A useful check is to ask one of them which records it saw and whether it could repeat the work independently.",
+        "note_id": "evaluator-access.s01#request"
       },
       {
         "from": "six-week-delay-example",
         "relation": "illustrates",
         "to": "safety-gate-policy",
-        "label": "on the principle that",
+        "label": "a condition for starting",
         "reads_as": "Amodei presents postponing Anthropic’s next pretraining run as an example of holding back development until safety and security requirements are met.",
         "why": "Amodei presents postponing Anthropic’s next pretraining run as an example of holding back development until safety and security requirements are met.",
         "basis": "stated",
         "stated_in": [
           "safety-thresholds.s04",
           "training-delay.s02",
+          "training-delay.s05",
           "delay-as-prototype.s01"
-        ]
+        ],
+        "commentary": "January is a target date. Amodei says the delay could last longer if he is dissatisfied with progress. That makes the safety judgement more important than the date.",
+        "note_id": "training-delay.s02#new-run"
       },
       {
         "from": "bank-precedent",
         "relation": "illustrates",
         "to": "evaluator-policy",
-        "label": "including how",
+        "label": "what banks might teach",
         "reads_as": "Amodei suggests borrowing ideas from legally required bank supervision when designing rules for embedded AI evaluators.",
         "why": "Amodei points to legally required bank supervision as a source of ideas for designing embedded AI evaluation.",
         "basis": "stated",
         "stated_in": [
           "embedded-evaluators.s01",
+          "embedded-evaluators.s02",
           "embedded-evaluators.s04"
-        ]
+        ],
+        "commentary": "The feature Amodei wants lawmakers to borrow is continuing access to an organisation from inside it. The analogy leaves open what expertise an AI examiner needs and who can act on a finding.",
+        "note_id": "embedded-evaluators.s04#r8-1"
       },
       {
         "from": "spend-a-lead",
         "relation": "supports",
         "to": "pace-frontier",
-        "label": "and in that way",
+        "label": "how much time to spend",
         "reads_as": "Amodei proposes using part of an enlarged lead to give democracies room to build more slowly and carefully while seeking to stay ahead.",
         "why": "Amodei proposes using part of an enlarged lead to give democracies room to build more slowly and carefully while seeking to stay ahead.",
         "basis": "stated",
@@ -24215,46 +24511,55 @@
           "case-for-pacing.s04",
           "geopolitical-buffer.s03",
           "geopolitical-buffer.s05"
-        ]
+        ],
+        "commentary": "Officials have to estimate how much time the extra lead buys and how much of it they are prepared to use. A large uncertainty in the first estimate makes the second decision harder.",
+        "note_id": "geopolitical-buffer.s05#19"
       },
       {
         "from": "risk-assessment-policy",
         "relation": "illustrates",
         "to": "five-principles",
-        "label": "1 · report the risks",
+        "label": "1 · assessing internal work",
         "reads_as": "First, the developer would have to assess risks at the start of training and internal deployment and disclose serious incidents.",
         "why": "First, the developer would have to assess risks at the start of training and internal deployment and disclose serious incidents.",
         "basis": "stated",
         "stated_in": [
           "five-part-framework.s02",
+          "risk-assessments.s03",
           "risk-assessments.s04"
-        ]
+        ],
+        "commentary": "The proposal has two triggers. Starting training or internal use calls for an assessment. A serious incident attributed to the model calls for public disclosure.",
+        "note_id": "five-part-framework.s02#4"
       },
       {
         "from": "independent-audit-policy",
         "relation": "illustrates",
         "to": "five-principles",
-        "label": "2 · test independently",
+        "label": "2 · an outside test",
         "reads_as": "Second, government or a body it licenses would test the developer’s models.",
         "why": "Second, government or a body it licenses would test the developer’s models.",
         "basis": "stated",
         "stated_in": [
           "five-part-framework.s02",
           "testing-and-auditing.s01"
-        ]
+        ],
+        "commentary": "A tester outside the company might choose a different task or question the way the company scored a result. The second look is most useful when it can challenge the first.",
+        "note_id": "testing-and-auditing.s01#controls"
       },
       {
         "from": "blocking-authority",
         "relation": "illustrates",
         "to": "common-rules",
-        "label": "a public veto",
+        "label": "power to stop work",
         "reads_as": "Amodei would give officials power to stop work that poses an unacceptable risk to the public.",
         "why": "Amodei would give officials power to stop work that poses an unacceptable risk to the public.",
         "basis": "stated",
         "stated_in": [
           "testing-and-auditing.s03",
           "voluntary-action-rationale.s01"
-        ]
+        ],
+        "commentary": "Amodei pairs the power to intervene with a procedure meant to constrain it. A proposal that named only the official with a veto would leave out his concern about arbitrary decisions.",
+        "note_id": "testing-and-auditing.s03#r8-2"
       },
       {
         "from": "five-principles",
@@ -24267,9 +24572,11 @@
           "legislative-commitment.s01",
           "voluntary-action-rationale.s01"
         ],
-        "label": "duties for every lab",
+        "label": "who must follow the rules",
         "why": "Amodei says that for these five measures to work over time, the law must bind every frontier company, including those that would decline a voluntary pledge.",
-        "reads_as": "Amodei says that for these five measures to work over time, the law must bind every frontier company, including those that would decline a voluntary pledge."
+        "reads_as": "Amodei says that for these five measures to work over time, the law must bind every frontier company, including those that would decline a voluntary pledge.",
+        "commentary": "The list says what developers would have to do. The later passage supplies the condition Amodei thinks the list needs to work over time. Every company at the frontier has to be covered.",
+        "note_id": "voluntary-action-rationale.s01#r8-2"
       },
       {
         "from": "safety-gate-policy",
@@ -25523,7 +25830,8 @@
       ],
       "safety-work-exception": [
         "fn-3.s01#r8-1",
-        "fn-7.s02#6"
+        "fn-7.s02#6",
+        "fn-7.s02#r8-1"
       ],
       "sensitive-review": [
         "risk-assessments.s05#r8-2",
@@ -26152,6 +26460,236 @@
           "amodei": "algorithm-safety-review.s01#earlier-build",
           "openai": "oa-safeguards.s03#instructions"
         }
+      }
+    },
+    "edges_revised": {
+      "ai-benefits>pace-frontier": {
+        "label": "benefits worth protecting",
+        "commentary": "Imagine a hospital has to abandon a useful tool because the developer rushed it past a safety check. Time saved at launch could cost patients much more time later.",
+        "note_id": "personal-motivation.s03#5",
+        "reads_as": "Amodei wants AI to improve lives. He argues that reaching that goal sometimes requires developers to slow down.",
+        "why": "Amodei wants AI to improve lives. He argues that reaching that goal sometimes requires developers to slow down.",
+        "stated_in": [
+          "personal-motivation.s03",
+          "case-for-pacing.s03",
+          "case-for-pacing.s04",
+          "public-updates.s02",
+          "public-updates.s03"
+        ]
+      },
+      "risk-shapeable>pace-frontier": {
+        "label": "a choice about timing",
+        "commentary": "Imagine two teams find the same problem on Friday. One can postpone Monday’s launch. The other must go ahead. The teams have learnt the same thing, but only one can act on it in time.",
+        "note_id": "safety-levers.s03#look-back",
+        "inferred_from": [
+          "risk-is-shaped.s04",
+          "safety-levers.s03",
+          "case-for-pacing.s04"
+        ],
+        "reads_as": "One choice a developer can make is how much time to leave between finding a problem and deciding whether to proceed.",
+        "why": "One choice a developer can make is how much time to leave between finding a problem and deciding whether to proceed."
+      },
+      "speed-pressure>pace-frontier": {
+        "label": "less time to react",
+        "commentary": "A lab that used to finish a review before the next model arrived might now have two models waiting for review. The relevant comparison is between those two rates of work.",
+        "note_id": "case-for-pacing.s01#old-scores"
+      },
+      "single-company-defection>common-rules": {
+        "label": "one firm can opt out",
+        "commentary": "Suppose all but one developer sign an agreement. Adding another precaution to the agreement still leaves the last company free to ignore it. That is the gap Amodei wants a law to close.",
+        "note_id": "collective-action.s05#r8-1"
+      },
+      "evaluator-policy>independent-audit-policy": {
+        "label": "two ways to check a lab",
+        "commentary": "A tester can run a model through a difficult case. An evaluator inside the lab can ask whether staff saw the same problem earlier and what they did about it. Each might find something the other missed.",
+        "note_id": "testing-and-auditing.s01#14",
+        "inferred_from": [
+          "embedded-evaluators.s01",
+          "testing-and-auditing.s01"
+        ],
+        "reads_as": "Amodei proposes both independent tests of the model and continuing access to the people and records behind it.",
+        "why": "Amodei proposes both independent tests of the model and continuing access to the people and records behind it."
+      },
+      "waiting-period-policy>speed-pressure": {
+        "label": "delays the next use",
+        "commentary": "Follow one improvement through two generations. The wait starts to matter when the lab wants to use the improved model to make the next one. Work done with an older model could still save time.",
+        "note_id": "recursive-speed-limit.s08#r8-2"
+      },
+      "safety-gate-policy>pace-frontier": {
+        "label": "permission to proceed",
+        "commentary": "A team that meets the requirement immediately could proceed immediately. A team still missing a safeguard might have to wait for months. The length of the delay depends on what the team does.",
+        "note_id": "safety-thresholds.s04#dec1"
+      },
+      "waiting-period-policy>safety-gate-policy": {
+        "label": "two ways to slow work",
+        "commentary": "Suppose a lab has every required safeguard in place on day one. It could pass the safety check and still have days left to wait. When the wait ends, missing safeguards could still hold it up.",
+        "note_id": "recursive-speed-limit.s07#r8-2",
+        "inferred_from": [
+          "recursive-speed-limit.s07",
+          "safety-thresholds.s04"
+        ],
+        "reads_as": "One rule sets a minimum wait for a particular use. The other makes permission to train or deploy depend on safeguards.",
+        "why": "One rule sets a minimum wait for a particular use. The other makes permission to train or deploy depend on safeguards."
+      },
+      "export-buffer>geopolitical-objection": {
+        "label": "time to build carefully",
+        "commentary": "A longer lead helps his argument only if the extra time lasts. A rival that catches up through a different route could leave much less time for review than the policy was meant to buy.",
+        "note_id": "geopolitical-buffer.s01#r8-1"
+      },
+      "fourteen-days-example>waiting-period-policy": {
+        "label": "a shorter trial",
+        "commentary": "A two-week trial could reveal which projects staff struggle to classify. It tells lawmakers less about what a team would do in the third month of a wait.",
+        "note_id": "fourteen-day-experiment.s01#dec1",
+        "reads_as": "Amodei announced a 14-day experiment. Amodei suggests starting a legal wait at perhaps 60 to 90 days, with power to extend it.",
+        "why": "Amodei announced a 14-day experiment. Amodei suggests starting a legal wait at perhaps 60 to 90 days, with power to extend it."
+      },
+      "oa-understanding-control>oa-human-relative-limit": {
+        "label": "beyond our understanding",
+        "commentary": "Grant the strongest assumption in the essay. The system wants exactly what we want. Could we still recognise a mistake in a plan too complicated for anyone to check? That is the concern the first principle addresses.",
+        "note_id": "oa-limits.s02#astra-review"
+      },
+      "oa-monitorability>oa-safeguards-first": {
+        "label": "the first safety check",
+        "commentary": "A lab has to say what its reviewer gets to see. A reviewer who can compare a user’s edit with the model’s next action can catch changes that leave no trace in the model’s explanation.",
+        "note_id": "oa-measurement.s02#astra-edits",
+        "reads_as": "OpenAI wants evidence that people can monitor the model before a developer crosses the first threshold.",
+        "why": "OpenAI wants evidence that people can monitor the model before a developer crosses the first threshold."
+      },
+      "oa-september-pause>oa-competitive-pressure": {
+        "label": "the cost of pausing",
+        "commentary": "A pause has a competitive cost if another team can use that interval to gain ground. OpenAI reports a cost but gives no estimate here of how far a rival moved.",
+        "note_id": "oa-reported-pause.s02#r8-2"
+      },
+      "oa-safeguards-first>oa-human-relative-limit": {
+        "label": "two conditions to meet",
+        "commentary": "A lab could show how it would supervise the next model and still face a separate question. Would that model be further ahead of people than society is prepared to allow?",
+        "note_id": "oa-limits.s01#r8-2",
+        "reads_as": "OpenAI proposes a limit on the gap between people and AI as well as checks on safeguards along the way.",
+        "why": "OpenAI proposes a limit on the gap between people and AI as well as checks on safeguards along the way."
+      },
+      "small-residual-risk>pace-frontier": {
+        "label": "confidence in safety",
+        "commentary": "His judgement concerns what careful developers could achieve. To use it in a decision about a particular model, someone would have to show which precautions are in place and how well they work.",
+        "note_id": "safety-levers.s06#3",
+        "reads_as": "Amodei believes people can make the remaining risks small. That belief helps explain why he wants to keep building carefully.",
+        "why": "Amodei believes people can make the remaining risks small. That belief helps explain why he wants to keep building carefully."
+      },
+      "conditional-stop>pace-frontier": {
+        "label": "when Anthropic would stop",
+        "commentary": "The same sentence contains a judgement about the whole field and a promise about one company. Amodei doubts that everyone could pause together. He still says what would make his own company stop.",
+        "note_id": "case-for-pacing.s03#3"
+      },
+      "oa-conditional-stop>oa-ai-benefits": {
+        "label": "when progress must stop",
+        "commentary": "The opening urges developers to build smarter AI. The closing names a price OpenAI says it would refuse to pay, even if refusal meant giving up the most capable system it could imagine.",
+        "note_id": "oa-commitment.s01#altman-control"
+      },
+      "internal-exposure>risk-assessment-policy": {
+        "label": "risk before release",
+        "commentary": "A decision made at launch comes too late for anything that has already happened during training or staff use. Amodei moves the first assessment back to the start of each activity.",
+        "note_id": "risk-assessments.s03#2"
+      },
+      "sensitive-review>risk-assessment-policy": {
+        "label": "who sees the report",
+        "commentary": "Separate the duty to tell the public about a serious incident from the duty to share sensitive parts of an assessment. A company could owe different accounts of the same problem to different readers.",
+        "note_id": "risk-assessments.s05#r8-2",
+        "reads_as": "Amodei would give evaluators or regulators key details that a company could withhold from the public.",
+        "why": "Amodei would give evaluators or regulators key details that a company could withhold from the public."
+      },
+      "independent-audit-policy>blocking-authority": {
+        "label": "from test to decision",
+        "commentary": "Imagine an outside tester finds a problem and the company disputes it. Someone must decide how much weight to give the result. The essay calls for a review process but leaves its rules open.",
+        "note_id": "testing-and-auditing.s03#3",
+        "inferred_from": [
+          "testing-and-auditing.s01",
+          "testing-and-auditing.s03"
+        ]
+      },
+      "safety-gate-policy>blocking-authority": {
+        "label": "two grounds to intervene",
+        "commentary": "An official might point to a specific danger. Under the fifth proposal the official could instead point to a missing precaution at a particular level of ability, before a specific incident was imminent.",
+        "note_id": "safety-thresholds.s04#dec1"
+      },
+      "waiting-period-policy>review-time": {
+        "label": "time for human review",
+        "commentary": "The first day counts on the calendar even if the reviewers are still waiting for access. How much of the interval can they actually use to test the model, report a problem and check a repair?",
+        "note_id": "recursive-speed-limit.s09#r8-1"
+      },
+      "fourteen-days-example>review-time": {
+        "label": "time to study the model",
+        "commentary": "Even a short wait rules out one sequence of events. A team cannot finish training the new model in the morning and immediately put it to work improving its successor that afternoon.",
+        "note_id": "fourteen-day-experiment.s04#r10-1",
+        "reads_as": "Amodei expects a 14-day wait to give researchers a chance to study a new model before using it to improve the next one.",
+        "why": "Amodei expects a 14-day wait to give researchers a chance to study a new model before using it to improve the next one."
+      },
+      "safety-work-exception>waiting-period-policy": {
+        "label": "a narrow exception",
+        "commentary": "A team might find a way to make models more capable while investigating a failure. The hard decision then concerns who may use the result, even if the original investigation clearly qualified for the exception.",
+        "note_id": "fn-3.s01#r8-1"
+      },
+      "safety-work-exception>fourteen-days-example": {
+        "label": "safety work can start",
+        "commentary": "There are two decisions here. First the company has to judge the model safe for some internal use. Then it has to decide whether the proposed project falls on the permitted side of the line.",
+        "note_id": "fourteen-day-experiment.s02#trial-scope",
+        "reads_as": "Anthropic says it would put a model to work on safety during the trial once it had cleared the model for internal use.",
+        "why": "Anthropic says it would put a model to work on safety during the trial once it had cleared the model for internal use."
+      },
+      "evaluator-policy>safety-work-exception": {
+        "label": "who classifies the work",
+        "commentary": "Consider a project that improves both reliability and performance. An evaluator could compare its stated purpose with where its results went. Amodei leaves open who would have the last word.",
+        "note_id": "fn-7.s02#r8-1",
+        "inferred_from": [
+          "embedded-evaluators.s01",
+          "fn-7.s01",
+          "fn-7.s02"
+        ]
+      },
+      "oa-society-chooses-limit>oa-human-relative-limit": {
+        "label": "who chooses the limit",
+        "commentary": "An estimate of how far ahead a model is could inform a public decision. People would still have to decide how much of a gap they are willing to live with. The essay names no voting or consultation process.",
+        "note_id": "oa-measurement.s03#r8-1",
+        "reads_as": "OpenAI says society should decide how far ahead of people AI may become.",
+        "why": "OpenAI says society should decide how far ahead of people AI may become."
+      },
+      "fault-based-responsibility>liability-retained": {
+        "label": "who bears the cost",
+        "commentary": "If two companies contributed to the same injury, Amodei would ask what care each took and how much fault each bore. A rule requiring assessment before release answers a different question.",
+        "note_id": "civil-liability.s02#1"
+      },
+      "export-buffer>spend-a-lead": {
+        "label": "spending part of a lead",
+        "commentary": "Suppose a policy buys three months and a review uses two of them. Only one extra month remains. Counting the full three months again as a competitive advantage would count the same time twice.",
+        "note_id": "geopolitical-buffer.s05#19"
+      },
+      "export-buffer>coordinate-with-controls": {
+        "label": "room to negotiate",
+        "commentary": "Amodei gives the extra time two jobs. Some can go towards safety work at home. He expects the lead that remains to give the US a stronger position in talks abroad.",
+        "note_id": "september-plan.s01#r8-5"
+      },
+      "smaller-research-continues>six-week-delay-example": {
+        "label": "research still under way",
+        "commentary": "The start date can slip by six weeks while researchers improve the methods they will use on day one. A change in the start date alone tells us little about when a competing model will catch up.",
+        "note_id": "fn-8.s01#posttraining"
+      },
+      "risk-shapeable>race-to-top": {
+        "label": "other labs can copy",
+        "commentary": "A safeguard developed at one lab could protect people who never use that lab’s product. For this to happen, another developer has to learn about it, adopt it and make it work in a different setting.",
+        "note_id": "race-to-the-top.s03#r10-1"
+      },
+      "risk-assessment-policy>independent-audit-policy": {
+        "label": "a second assessment",
+        "commentary": "A company and an outside tester could independently report the same result because they used the same narrow test. Their agreement carries more weight if one also checked what the other might have missed.",
+        "note_id": "testing-and-auditing.s01#controls"
+      },
+      "public-trust>evaluator-policy": {
+        "label": "a reason to grant access",
+        "commentary": "Someone outside the lab needs a way to compare what the company says it does with a decision it actually made. Access to the record of that decision makes the comparison possible.",
+        "note_id": "embedded-evaluators.s02#shared-tool"
+      },
+      "fourteen-days-example>prototypes-provisional": {
+        "label": "a trial for lawmakers",
+        "commentary": "Watch the verbs. Anthropic says it will try the wait. Amodei hopes lawmakers will learn from it. Making a rule permanent would require a further decision.",
+        "note_id": "provisional-experiments.s01#r8-2"
       }
     }
   },

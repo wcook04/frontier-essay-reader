@@ -463,8 +463,7 @@ html[data-view="map"] .app {
 }
 
 /* A link's words, in the middle of its line: the line runs into one side of them and out of the
-   other. The arrow after them points the way the line runs there. Selecting them selects the claim
-   at the link's other end. */
+   other. The arrow after them points the way the line runs there. Selecting the label opens the passages behind the link. */
 .map-word {
   position: absolute;
   z-index: 4;
@@ -840,6 +839,26 @@ html[data-view="map"] .app {
 }
 
 /* The author's sentences, each with its paragraph in the margin. */
+.map-panel--link .map-panel__top {
+  margin: 0 0 var(--space-2) var(--space-2);
+}
+
+.map-panel--link .map-panel__text {
+  clear: both;
+  font-size: 0.9375rem;
+}
+
+.map-panel--link .map-panel__section {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+}
+
+.map-conn__read {
+  justify-self: start;
+  font-size: var(--fs-sm);
+}
+
+.map-panel--link .map-panel__quotes li,
 .map-panel--claim .map-panel__quotes li {
   display: grid;
   grid-template-columns: 2.5rem minmax(0, 1fr);
