@@ -327,6 +327,12 @@ export interface ClaimEdge {
 
 /** A blue line identifies two claims. Its words are an editorial reading of the quoted evidence. */
 export interface ComparisonPair {
+  /** An editorial question with one note on each of the two quotations. */
+  test?: {
+    question: string;
+    reason: string;
+    notes: Record<EditionId, Pick<Note, "id" | "heading" | "publisher" | "source_title" | "locator" | "url"> & { sentence_id: string }>;
+  };
   id: string;
   label: string;
   reading: string;

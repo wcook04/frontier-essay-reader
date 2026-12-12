@@ -176,8 +176,8 @@ def apply_editorial(payload: dict, notes: dict, events: dict, research: dict, co
     events["events"] = sorted([*events["events"], *added], key=lambda row: _day_key(row["start"]))
 
     changes = editorial.get("argument", {})
-    _fields(changes, {"nodes", "nodes_added", "edges", "edges_removed", "focus", "evidence"}, "editorial.argument")
-    for field in ("focus", "evidence", "nodes_added"):
+    _fields(changes, {"nodes", "nodes_added", "edges", "edges_removed", "focus", "evidence", "tests"}, "editorial.argument")
+    for field in ("focus", "evidence", "nodes_added", "tests"):
         if not isinstance(changes.get(field, {}), dict):
             raise ValueError(f"editorial.argument.{field}: expected an object")
     argument = payload["argument"]

@@ -3,12 +3,12 @@
 // between the essays, or the list of places where the essays meet.
 
 import { useEffect, useRef } from "react";
-import { ComparisonActions, Records } from "../compare/OutsideEvidence";
+import { ComparisonActions, PairTest, Records } from "../compare/OutsideEvidence";
 import { NoteRow } from "../read/Pane";
 import type { Comparison, EditionId } from "../api";
 import { useCorpus } from "../corpus";
 import { Words } from "../read/Words";
-import { href, navigate } from "../router";
+import { href, navigate, useRoute } from "../router";
 import { MAP_COMPARE, MAP_EVIDENCE, STANCE, RELATION, RELATION_ORDER, dayWords } from "../words";
 import type { ClaimEdge, Voice } from "../api";
 import { StanceMark } from "../compare/StanceMark";
@@ -84,6 +84,8 @@ function ComparisonRow({ c, onPin, onHoverRow }: { c: Comparison; onPin(id: stri
 
 export function Panel({ model, selected, comparison, pairId, context, meet, tab, noteOpen, onTab, hot, onHot, onSelect, onPin, onHoverRow, onClose }: Props) {
   const corpus = useCorpus();
+  const route = useRoute();
+  const testing = route.view === "map" && route.test;
   const evidenceBody = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const row = evidenceBody.current?.querySelector<HTMLElement>(".snote[data-open]");
@@ -122,12 +124,13 @@ export function Panel({ model, selected, comparison, pairId, context, meet, tab,
         </p>
         <p className="map-panel__text">{chosen ? <><strong>{MAP_COMPARE.reading}.</strong> {chosen.reading}</> : c.crux}</p>
         <ComparisonActions point={c} pair={chosen?.id}>
-          <a className="comparison-link textlink" href={href({ view: "compare", row: c.id, pair: chosen?.id })}>{MAP_COMPARE.open}</a>
-          {chosen && <a className="comparison-link textlink" href={href({ view: "map", row: c.id, pair: chosen.id, context: !context })}>
+          <a className="comparison-link textlink" href={href({ view: "compare", row: c.id, pair: chosen?.id, test: testing })}>{MAP_COMPARE.open}</a>
+          {chosen && <a className="comparison-link textlink" href={href({ view: "map", row: c.id, pair: chosen.id, context: !context, test: testing })}>
             {context ? MAP_COMPARE.isolate : MAP_COMPARE.context}
           </a>}
           {chosen && <a className="comparison-link textlink" href={href({ view: "map", row: c.id })}>{MAP_COMPARE.allLines}</a>}
         </ComparisonActions>
+        {chosen && <PairTest point={c} pair={chosen} />}
         <Records point={c} pair={chosen?.id} />
         {pairs && (!chosen || context) && (
           <section className="map-conns">

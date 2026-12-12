@@ -372,6 +372,7 @@ class Corpus:
             self._evidence_by_claim[key] = [available[nid] for nid in ids]
             for nid in ids:
                 self._claims_by_note[nid].append({"id": key, "title": self._argument["nodes"][key]["title"]})
+        self._resolve_pair_tests((editorial or {}).get("argument", {}).get("tests", {}))
         self._validate_events()
         self._validate_research()
         self._validate_commentary()
@@ -807,6 +808,31 @@ class Corpus:
                 "events": self._events,
                 "source_ids": {key: [self._catalog_ids[page] for page in pages]
                                for key, pages in self._event_pages.items()}}
+
+    def _resolve_pair_tests(self, tests: dict) -> None:
+        """Keep the site’s questions separate from the authors’ claims and dated events."""
+        pairs = {pair["id"]: pair for group in self._pairs_by_point.values() for pair in group}
+        known(tests, pairs, "comparison tests", empty=True)
+        for key, test in tests.items():
+            pair = pairs[key]
+            require(isinstance(test, dict) and test.keys() == {"question", "reason", "notes"},
+                    f"{key}: comparison test needs a question, reason and notes")
+            for name in ("question", "reason"):
+                _nonempty_text(test[name], f"{key}.test.{name}")
+            require(test["question"].endswith("?"), f"{key}: expected a comparison question")
+            ids = test["notes"]
+            require(isinstance(ids, dict) and ids.keys() == pair["sides"].keys(),
+                    f"{key}: comparison test needs one note per essay")
+            notes = {}
+            for side, claim in pair["claims"].items():
+                # A note on a neighbouring sentence of the very same claim
+                # may belong to a different comparison. Require both anchors.
+                ref = next((n for n in self._evidence_by_claim.get(claim, [])
+                            if n["id"] == ids[side] and n["sentence_id"] in pair["sides"][side]), None)
+                require(ref is not None, f"{key}: expected map evidence for the quoted {side} passage")
+                notes[side] = {field: ref[field] for field in
+                               ("id", "sentence_id", "heading", "publisher", "source_title", "locator", "url")}
+            pair["test"] = {**test, "notes": notes}
 
     def _validate_notes(self) -> None:
         """Each note adds one sourced fact to one sentence and names where in the source it is."""

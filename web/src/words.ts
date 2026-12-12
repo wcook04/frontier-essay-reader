@@ -191,6 +191,7 @@ export const SEARCH = {
   both: "Amodei and OpenAI",
   comparison: "Compare",
   pair: "Across essays",
+  test: "Test the comparison",
   outside: "Compare · Outside the essays",
   note: "Research note",
   locator: "In the source",
@@ -208,6 +209,8 @@ export const SEARCH = {
 };
 
 export const COMPARISON = {
+  noteOn: (name: string, place: string) => `Note on ${name} ${place}`,
+  returnTest: (question: string) => `Back to the comparison · ${question}`,
   tab: (other: string, stance?: Stance | null) => {
     if (stance === "disagree") return `${other} disagrees`;
     if (stance === "differently") return `${other} differs`;

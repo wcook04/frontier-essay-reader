@@ -12,7 +12,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import type { ClaimEdge } from "../api";
 import { useCorpus } from "../corpus";
-import { navigate } from "../router";
+import { navigate, useRoute } from "../router";
 import { MAP_COMPARE } from "../words";
 import { PeerGlyph } from "../read/glyphs";
 import { reducedMotion } from "../theme";
@@ -108,6 +108,7 @@ const rootSize = () => parseFloat(getComputedStyle(document.documentElement).fon
 
 export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers, camera, hot, onHot, onSelect, onBackground }: Props) {
   const corpus = useCorpus();
+  const route = useRoute();
   const canvas = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const measurer = useRef<HTMLDivElement>(null);
@@ -550,7 +551,10 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
                 aria-label={link.comparison ? link.text + " · " + model.comparisons.find((row) => row.id === link.comparison)?.title : undefined}
                 style={{ left: link.label.x - link.label.w / 2, top: link.label.y - link.label.h / 2, width: link.label.w, height: link.label.h }}
                 title={link.reads}
-                onClick={() => link.comparison ? navigate({ view: "compare", row: link.comparison, pair: link.key }) : onSelect(link.other)}
+                onClick={() => link.comparison ? navigate({
+                  view: "compare", row: link.comparison, pair: link.key,
+                  test: route.view === "map" && route.pair === link.key && route.test,
+                }) : onSelect(link.other)}
                 onFocus={() => onHot(link.key)}
                 onBlur={() => onHot(null)}
                 onPointerEnter={() => onHot(link.key)}

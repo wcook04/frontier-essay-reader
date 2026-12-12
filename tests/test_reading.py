@@ -715,6 +715,57 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(quotes["smaller-research-continues"], ["fn-8.s01"])
         self.assertNotEqual(quotes["smaller-research-continues"], quotes["internal-rollout"])
 
+    def test_comparison_questions_resolve_one_anchored_note_on_each_side(self):
+        c = self.reader
+        graph = c.full_graph()
+        tests = self.record["editorial"]["argument"]["tests"]
+        seen = set()
+        for point, mapped in zip(c.comparison()["rows"], graph["comparisons"], strict=True):
+            self.assertEqual(point["pairs"], mapped["pairs"])
+            for pair in point["pairs"]:
+                test = pair["test"]
+                self.assertEqual(test["question"], tests[pair["id"]]["question"])
+                self.assertNotIn(test["question"], seen)
+                seen.add(test["question"])
+                self.assertEqual(test["notes"].keys(), pair["sides"].keys())
+                for side, ref in test["notes"].items():
+                    self.assertIn(ref["sentence_id"], pair["sides"][side])
+                    claim = graph["nodes"][pair["claims"][side]]
+                    note, = [n for n in claim["evidence"] if n["id"] == ref["id"]]
+                    self.assertEqual(ref, {field: note[field] for field in ref})
+                    self.assertIn(ref["url"], [n["url"] for n in c.statement(ref["sentence_id"])["notes"]])
+        self.assertEqual(len(seen), len(tests))
+
+    def test_comparison_question_rejects_an_unquoted_neighbour_of_the_same_claim(self):
+        key = "six-week-delay-example>oa-competitive-pressure"
+        # The same Amodei claim also appears in a comparison with the September pause.
+        # That comparison quotes s02. This one only quotes s03.
+        for note in ("training-delay.s02#new-run", "oa-reported-pause.s03#r8-1", "missing"):
+            overlay = copy.deepcopy(self.record["editorial"])
+            overlay["argument"]["tests"][key]["notes"]["amodei"] = note
+            with self.assertRaisesRegex(CorpusError, "quoted amodei passage"):
+                self._load_edition(overlay)
+        for change, message in [({"notes": {}}, "one note per essay"), ({"reason": ""}, "expected text"),
+                                ({"question": "A claim."}, "expected a comparison question")]:
+            overlay = copy.deepcopy(self.record["editorial"])
+            overlay["argument"]["tests"][key].update(change)
+            with self.assertRaisesRegex(CorpusError, message):
+                self._load_edition(overlay)
+        overlay = copy.deepcopy(self.record["editorial"])
+        overlay["argument"]["tests"]["unknown"] = overlay["argument"]["tests"].pop(key)
+        with self.assertRaisesRegex(CorpusError, "comparison tests"):
+            self._load_edition(overlay)
+
+    def test_study_accounts_keep_their_versions_and_denominators(self):
+        reader = self.reader
+        item = next(q for q in reader.statement("oa-benefits.s04")["reading"]["questions"]
+                    if "gap on the coding quiz" in q["q"])
+        self.assertIn("17 percentage points", item["a"])
+        self.assertIn("4.15 marks out of 27", item["a"])
+        self.assertEqual(item["source"]["date"], "2026-01-29")
+        self.assertEqual([a["source"]["date"] for a in item["also"]], ["2026-11-23"] * 2)
+        self.assertTrue(item["also"][0]["source"]["url"].endswith("v3.pdf#page=9"))
+
     def test_sentence_graph_has_every_link_of_the_displayed_claim(self):
         c = self.reader
         edges = c.full_graph()["edges"]
@@ -781,8 +832,10 @@ class ReadingTests(unittest.TestCase):
         self.assertIn("p. 97", cite["locator"])
         self.assertIn(target, [row.get("url") for row in source["notes"]])
         self.assertIn(target, [row["url"] for row in c.full_graph()["nodes"]["oa-monitorability"]["evidence"]])
-        question, = [q for q in c.statement("oa-purpose.s02")["reading"]["questions"] if (q["source"] or {}).get("id") == key]
-        self.assertEqual(question["source"]["url"], f"{url}#page={question['pdf_page']}")
+        questions = [q for q in c.statement("oa-purpose.s02")["reading"]["questions"] if (q["source"] or {}).get("id") == key]
+        self.assertEqual({q["pdf_page"] for q in questions}, {79, 89})
+        for question in questions:
+            self.assertEqual(question["source"]["url"], f"{url}#page={question['pdf_page']}")
         event = next(row for row in c.timeline()["events"] if row["id"] == "openai-astra-assessment-2026-12-11")
         self.assertEqual(event["sources"][0]["url"], target)
         row = next(row for row in c.comparison()["rows"] if row["id"] == "monitoring-control")

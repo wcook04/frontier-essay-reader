@@ -17,7 +17,7 @@ import { useCitationSource, useComparisons, useCorpus, useGraph, useSources, use
 import { Glossed, useGloss } from "../glossary/gloss";
 import { LocalGraph } from "../graph/LocalGraph";
 import { href, navigate, type PaneView } from "../router";
-import { ComparisonActions, OutsideEvidence, Records } from "../compare/OutsideEvidence";
+import { ComparisonActions, OutsideEvidence, PairTest, Records } from "../compare/OutsideEvidence";
 import { StanceMark } from "../compare/StanceMark";
 import { SentenceTimeline } from "../timeline/SentenceTimeline";
 import { byPlace, placeLabels } from "../sources/where";
@@ -128,7 +128,7 @@ function answerCitations(sid: string, item: Question, index: number) {
 }
 
 /** One sourced note. Closed, it shows its heading, how it bears on the sentence and whose document it cites. */
-export function NoteRow({ note, open, onOpen, passage }: { note: Note; passage?: { label: string; href: string }; open: boolean; onOpen(): void }) {
+export function NoteRow({ note, open, onOpen, passage }: { note: Note; passage?: { label: string; href: string; showClaims?: boolean }; open: boolean; onOpen(): void }) {
   const where = note.source_title ?? host(note.url);
   return (
     <article className="snote" data-open={open ? "" : undefined} data-bears={note.bears}>
@@ -157,7 +157,7 @@ export function NoteRow({ note, open, onOpen, passage }: { note: Note; passage?:
             <span>{note.locator}</span>
             {note.date && <span>{dateWords(note.date)}</span>}
             {passage && <a href={passage.href}>{passage.label}</a>}
-            <CitationLink occurrence={note.id} showClaims={!passage} />
+            <CitationLink occurrence={note.id} showClaims={!passage || passage.showClaims} />
           </p>
         </div>
       )}
@@ -438,7 +438,7 @@ function SourceLine({ source, detail, row, tag, flash, self }: LineProps) {
  * facts put aside as repeating a neighbour. The earlier rounds' lists of what was looked for and
  * not found are no longer shown: later research found some of it, so a list of absences goes stale.
  */
-function Sources({ edition, statement, focus, cite, note, onNote, point, pair }: { onNote(note?: string): void; pair?: string; point?: string; edition: Edition; statement: Statement; focus: string | null; cite: number | null; note?: string }) {
+function Sources({ edition, statement, focus, cite, note, onNote, point, pair }: { onNote(note?: string): void; pair?: ComparisonPair; point?: string; edition: Edition; statement: Statement; focus: string | null; cite: number | null; note?: string }) {
   const corpus = useCorpus();
   const reading = statement.reading;
   // A fact put aside repeats a neighbour. Where every fact was put aside there is no neighbour in view, so they are shown.
@@ -446,6 +446,11 @@ function Sources({ edition, statement, focus, cite, note, onNote, point, pair }:
   const notes = inView.length ? inView : statement.notes;
   const aside = inView.length ? statement.notes.filter((each) => each.aside) : [];
   const open = note;
+  const test = pair?.test;
+  const back = test && point && pair && test.notes[edition.info.id].id === open ? {
+    label: COMPARISON.returnTest(test.question), showClaims: true,
+    href: href({ view: "compare", row: point, pair: pair.id, test: true }),
+  } : undefined;
   const [more, setMore] = useState<"aside" | null>(null);
   const container = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -534,7 +539,7 @@ function Sources({ edition, statement, focus, cite, note, onNote, point, pair }:
         <section className="snotes">
           <p className="view__label">Found in research for this site</p>
           {notes.map((each) => (
-            <NoteRow key={each.id} note={each} open={open === each.id} onOpen={() => onNote(open === each.id ? undefined : each.id)} />
+            <NoteRow key={each.id} note={each} passage={open === each.id ? back : undefined} open={open === each.id} onOpen={() => onNote(open === each.id ? undefined : each.id)} />
           ))}
         </section>
       )}
@@ -550,7 +555,7 @@ function Sources({ edition, statement, focus, cite, note, onNote, point, pair }:
                   <span className="src__meta">{[source.publisher || host(url), PARTY[source.party].toLowerCase(), source.date && dateWords(source.date)].filter(Boolean).join(", ")}</span>
                   {refs.map((ref) => (
                     <div className="src__answer" key={ref.id}>
-                      <a href={href({ view: "read", edition: edition.info.id, sentence: statement.id, pane: "notes", ask: ref.number, row: point, pair })}
+                      <a href={href({ view: "read", edition: edition.info.id, sentence: statement.id, pane: "notes", ask: ref.number, row: point, pair: pair?.id })}
                          title={EVIDENCE.returnToQuestion(ref.question)}>{ref.question}</a>
                       <span className="src__where">{ref.locator}</span>
                     </div>
@@ -567,7 +572,7 @@ function Sources({ edition, statement, focus, cite, note, onNote, point, pair }:
             <Fold quiet label={aside.length === 1 ? "One more fact from the research" : `${aside.length} more facts from the research`} open={more === "aside"} onToggle={toggle("aside")}>
               <div className="snotes">
                 {aside.map((each) => (
-                  <NoteRow key={each.id} note={each} open={open === each.id} onOpen={() => onNote(open === each.id ? undefined : each.id)} />
+                  <NoteRow key={each.id} note={each} passage={open === each.id ? back : undefined} open={open === each.id} onOpen={() => onNote(open === each.id ? undefined : each.id)} />
                 ))}
               </div>
             </Fold>
@@ -643,6 +648,7 @@ function Compare({ edition, sentence, statement, onSentence, point, selected }: 
                 <a href={href({ view: "compare", row: row.id })}>{COMPARISON.detail}</a>
               </ComparisonActions>
             </p>
+            {pair && <PairTest point={row} pair={pair} />}
             {pair && <Records point={row} pair={pair.id} />}
           </article>
         );
@@ -819,7 +825,7 @@ export function Pane(props: Props) {
   if (!sentence || !marks) body = <p className="view view--empty">Scroll the essay or select a sentence. Its notes appear here.</p>;
   else if (!held) body = <p className="view view--empty" role="status">{EVIDENCE.loading}</p>;
   else if (shown === "timeline") body = <SentenceTimeline selected={props.event} edition={edition} statement={held} />;
-  else if (shown === "sources") body = <Sources edition={edition} statement={held} focus={focus} cite={props.cite ? props.cite - 1 : null} note={props.note} point={props.comparison} pair={props.pair?.id} onNote={(note) => props.onView("sources", { note })} />;
+  else if (shown === "sources") body = <Sources edition={edition} statement={held} focus={focus} cite={props.cite ? props.cite - 1 : null} note={props.note} point={props.comparison} pair={props.pair} onNote={(note) => props.onView("sources", { note })} />;
   else if (shown === "compare") body = <Compare point={props.comparison} selected={props.pair} edition={edition} sentence={held.id} statement={held} onSentence={props.onSentence} />;
   else body = <Context edition={edition} statement={held} focus={focus} ask={props.ask} onAsk={(ask) => props.onView("notes", { ask })} onSentence={(id) => props.onSentence(id)} onOther={() => props.onView("compare")} onCite={(index) => props.onView("sources", { cite: index + 1 })} />;
 

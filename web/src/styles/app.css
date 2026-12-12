@@ -1135,19 +1135,58 @@ a.textlink.comparison-link, .comparison-link {
 }
 
 /* What a company said outside its essay: beside the comparison, never inside a position. */
+.pair-test,
 .map-records {
   margin-top: var(--space-3);
   color: var(--ink-2);
   font-size: var(--fs-sm);
 }
+.pair-test summary,
 .map-records summary {
   cursor: pointer;
   font-weight: 600;
 }
+.pair-test summary:hover,
 .map-records summary:hover {
   color: var(--ink);
 }
 
+.pair-test {
+  scroll-margin-top: var(--space-2);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.pair-test li + li {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--rule);
+}
+
+.pair-test[open] summary {
+  color: var(--ink);
+  margin-bottom: var(--space-2);
+}
+
+/* A wrapped note title should have a single, continuous hit area. */
+.pair-test li > a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  color: var(--ink);
+}
+
+.pair-test__place .out {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.pair-test__place {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+
+.pair-test .elsewhere,
 .map-records .elsewhere {
   overflow-wrap: anywhere;
 }

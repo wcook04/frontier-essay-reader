@@ -310,6 +310,16 @@
 }
 
 @media (min-width: 56.01em) {
+  /* Keep the dated records directly beneath both quotations when the
+     question in the first column takes more room than the excerpts. */
+  .pt__more:has(.pair-test) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .pt__more:has(.pair-test) .pt__crux {
+    grid-row: 1 / span 2;
+  }
+
   .pt__more > .map-records {
     grid-column: 2 / -1;
   }

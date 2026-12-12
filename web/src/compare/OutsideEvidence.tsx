@@ -1,9 +1,11 @@
 // The same dated record in Compare, the sentence pane and the map. An event
 // can precede its public announcement or be a plan for the future.
-import type { ReactNode } from "react";
-import type { Comparison, EditionId } from "../api";
+import { useEffect, useRef, type ReactNode } from "react";
+import type { Comparison, ComparisonPair, EditionId } from "../api";
+import { useCorpus } from "../corpus";
+import { sentenceLabel } from "../sources/where";
 import { OutGlyph } from "../read/glyphs";
-import { href } from "../router";
+import { href, navigate, useRoute } from "../router";
 import { COMPARISON, dayWords, host } from "../words";
 
 function recordsFor(point: Comparison, pair?: string) {
@@ -21,6 +23,50 @@ export function ComparisonActions({ point, children, pair }: { point: Comparison
         <a className="textlink comparison-link" href={href({ view: "timeline", row: point.id })}>{COMPARISON.allEvents}</a>
       )}
     </span>
+  );
+}
+
+/** An editorial thought experiment. The linked notes assess the individual
+ * sentences, never the views of the other author or the hypothetical outcome. */
+export function PairTest({ point, pair }: { point: Comparison; pair: ComparisonPair }) {
+  const corpus = useCorpus();
+  const route = useRoute();
+  const test = pair.test;
+  const address = (route.view === "map" || route.view === "compare") && route.pair === pair.id ? route : undefined;
+  const section = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const node = section.current;
+    const panel = node?.closest(".map-panel");
+    if (node && panel && address?.test && node.getBoundingClientRect().bottom > panel.getBoundingClientRect().bottom)
+      node.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [address?.test, pair.id]);
+  if (!test) return null;
+  return (
+    <details className="pair-test" ref={section} key={pair.id} open={!!address?.test}>
+      <summary onClick={address ? (event) => {
+        event.preventDefault();
+        navigate({ ...address, test: !address.test }, { replace: true });
+      } : undefined}>{test.question}</summary>
+      <p>{test.reason}</p>
+      <ul className="elsewhere">
+        {(["amodei", "openai"] as const).map((side) => {
+          const note = test.notes[side];
+          const place = sentenceLabel(corpus.editions[side], note.sentence_id);
+          return (
+            <li key={side}>
+              <span className="elsewhere__lead">{COMPARISON.noteOn(corpus.short(side), place)}</span>{" "}
+              <a href={href({ view: "read", edition: side, sentence: note.sentence_id, pane: "sources",
+                note: note.id, row: point.id, pair: pair.id })}>{note.heading}</a>{" "}
+              <span className="pair-test__place">
+                <a className="out" href={note.url} target="_blank" rel="noopener" title={note.source_title}>
+                  {note.publisher || host(note.url)}<OutGlyph />
+                </a>{" · "}{note.locator}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   );
 }
 

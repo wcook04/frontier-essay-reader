@@ -281,6 +281,21 @@ On the map a valid `pair` frames two author-labelled cards. Appending
 `&context=1` keeps that line selected in the overview. Both views use the same
 measured titles, link label and comparison ID.
 
+The optional `argument.tests` in the editorial layer maps a pair ID to
+`question`, `reason` and `notes`. The first two are the site’s thought
+experiment. They are separate from the authors’ words and from dated reports.
+The last maps each edition to one note ID. The resolver requires that the
+claim cites the note **and** the comparison quotes its sentence on that side.
+For example, the links about the six-week delay cite different sentences
+depending on whether the question concerns an interruption or the cost to a
+competitor. A reference valid for one can be wrong for the other.
+
+The resolved `pair.test` in Compare and Graph includes the note and sentence
+IDs, heading, publisher, source title, locator and link from the current note.
+The full note stays with the sentence. In Compare and Map, `&test=1` keeps
+the question open for that pair. An unsupported pair falls back to the whole
+comparison. A search hit on the question or its explanation opens that question.
+
 A static statement keeps the comparison’s positions, argument and sentence
 IDs. Use its comparison ID to read `elsewhere` and `pairs` on the matching
 row of the manifest’s `comparison` document. This keeps the same dated

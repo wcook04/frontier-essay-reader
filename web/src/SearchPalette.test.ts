@@ -64,6 +64,17 @@ describe("locations within a source", () => {
   });
 });
 
+describe("questions on a comparison", () => {
+  it("keeps a question attached to one blue link", () => {
+    for (const view of ["compare", "map"]) {
+      const path = "#/" + view + "?r=limits&pair=cap%3Epolicy&test=1";
+      expect(href(parse(path))).toBe(path);
+      expect(href(parse("#/" + view + "?r=limits&test=1"))).toBe("#/" + view + "?r=limits");
+    }
+    expect(href(parse("#/map?c=cap&r=limits&pair=cap%3Epolicy&test=1"))).toBe("#/map?c=cap");
+  });
+});
+
 describe("timeline citations", () => {
   it("keeps the source number within the event and comparison", () => {
     const path = "#/timeline?e=september&r=pauses&ref=5";
@@ -185,6 +196,7 @@ describe("following an argument", () => {
   });
 
   it("distinguishes a claim, an editorial comparison and a dated record", () => {
+    const note = { id: "a#1", sentence_id: "a", heading: "Research", publisher: "Lab", url: "https://example.com/", locator: "p. 1" };
     const index = buildSearchIndex([], [], [{
       id: "rollout", start: "2026", title: "A report", text: "The experiment began", limit: "No date for staff access",
       actor: "Lab", public: "", end: "", planned: false, sentences: [], context: [], sources: [], kind: "publication",
@@ -194,6 +206,7 @@ describe("following an argument", () => {
       comparisons: [{ id: "wait", title: "How long should a lab wait?", topic_id: "wait", crux: "A threshold could be met immediately",
         sides: { amodei: ["a"], openai: ["b"] }, short: { amodei: "Wait", openai: "Check" },
         pairs: [{ id: "delay>pause", label: "Which experiment", reading: "A smaller project continued.",
+          test: { question: "What marked the restart?", reason: "Look at the first job.", notes: { amodei: note, openai: { ...note, id: "b#1", sentence_id: "b" } } },
           titles: { amodei: "Delay", openai: "Pause" }, sides: { amodei: ["a"], openai: ["b"] }, claims: { amodei: "delay", openai: "pause" } }],
         stance: "differently", positions: { amodei: "Fixed time", openai: "Check safeguards" },
         elsewhere: [{ edition: "amodei", event_id: "rollout", title: "A report", start: "2026", url: "https://example.com/",
@@ -206,6 +219,9 @@ describe("following an argument", () => {
     expect(first("met immediately")).toHaveProperty("target.row", "wait");
     expect(first("which experiment")).toHaveProperty("target.pair", "delay>pause");
     expect(first("smaller project")).toHaveProperty("target.row", "wait");
+    expect(first("restart first job")).toHaveProperty("target", {
+      view: "compare", row: "wait", pair: "delay>pause", test: true,
+    });
     expect(first("earlier deployments")).toHaveProperty("target", {
       view: "timeline", row: "wait", event: "rollout", ref: 3, pair: "delay>pause",
     });

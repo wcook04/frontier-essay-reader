@@ -10,7 +10,7 @@ import { useComparisons, useCorpus, useSynthesis } from "../corpus";
 import { Words } from "../read/Words";
 import { href, navigate, type Route } from "../router";
 import { numberWord, sentenceLabel } from "../sources/where";
-import { ComparisonActions, OutsideEvidence, Records } from "./OutsideEvidence";
+import { ComparisonActions, OutsideEvidence, PairTest, Records } from "./OutsideEvidence";
 import { COMPARISON, MAP_COMPARE, STANCE, STANCE_ORDER } from "../words";
 import { StanceMark } from "./StanceMark";
 import "./compare.css";
@@ -66,13 +66,17 @@ export function ComparePage({ route }: { route: Route }) {
 
   // A link can arrive before either of the two data requests completes.
   const loaded = !!rows && !!synthesis;
+  const testing = route.view === "compare" && route.test;
   useEffect(() => {
     if (!open || !loaded) return;
-    const node = document.getElementById(`cmp-${open}`);
-    if (!node) return;
+    const card = document.getElementById(`cmp-${open}`);
+    if (!card) return;
+    const question = testing && card.querySelector(".pair-test");
+    const node = question && question.getBoundingClientRect().top - card.getBoundingClientRect().top > window.innerHeight * 0.56
+      ? question : card;
     const box = node.getBoundingClientRect();
     if (box.top < (document.querySelector(".topbar")?.clientHeight ?? 70) || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
-  }, [loaded, open, only, pairId]);
+  }, [loaded, open, only, pairId, testing]);
 
   if (!synthesis || !rows) return <p className="app-state">Loading the comparisons</p>;
 
@@ -119,7 +123,7 @@ export function ComparePage({ route }: { route: Route }) {
               <StanceMark stance={stance} /> {STANCE[stance].heading} <span className="count">{list.length}</span>
             </h2>
             {list.map((comparison) => (
-              <Point key={comparison.id} comparison={comparison} pairId={pairId} open={comparison.id === open} onToggle={() => toggle(comparison.id)} />
+              <Point key={comparison.id} comparison={comparison} pairId={pairId} testing={testing} open={comparison.id === open} onToggle={() => toggle(comparison.id)} />
             ))}
           </section>
         ))}
@@ -202,7 +206,7 @@ function Short({ text, mark }: { text: string; mark?: string }) {
   );
 }
 
-function Point({ comparison, pairId, open, onToggle }: { comparison: Comparison; pairId?: string; open: boolean; onToggle(): void }) {
+function Point({ comparison, pairId, testing, open, onToggle }: { comparison: Comparison; pairId?: string; testing?: boolean; open: boolean; onToggle(): void }) {
   const corpus = useCorpus();
   const pair = open ? comparison.pairs?.find((p) => p.id === pairId) : undefined;
   const headings = pair?.titles ?? comparison.short;
@@ -234,9 +238,10 @@ function Point({ comparison, pairId, open, onToggle }: { comparison: Comparison;
             )}
             {pair ? <p><strong>{MAP_COMPARE.reading}.</strong> {pair.reading}</p> : comparison.crux}
             <ComparisonActions point={comparison} pair={pair?.id}>
-              <a className="textlink comparison-link" href={href({ view: "map", row: comparison.id, pair: pair?.id })}>{MAP_COMPARE.map}</a>
+              <a className="textlink comparison-link" href={href({ view: "map", row: comparison.id, pair: pair?.id, test: testing })}>{MAP_COMPARE.map}</a>
               {pair && <a className="textlink comparison-link" href={href({ view: "compare", row: comparison.id })}>{MAP_COMPARE.overview}</a>}
             </ComparisonActions>
+            {pair && <PairTest point={comparison} pair={pair} />}
           </div>
           {SIDES.map((edition) => (
               <div key={edition} className="pt__side">

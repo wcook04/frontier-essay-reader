@@ -174,6 +174,25 @@ def check_linked_views(browser):
         assert page.locator(".map-word").count() == 1
         page.get_by_text("Focus on these two claims", exact=True).click()
         page.locator(".map-word[data-compare]").click()
+        # Keep the editorial question separate from the dated accounts. Its
+        # notes must lead to the precise passages and back to this same link.
+        page.locator(".pt .pair-test summary").click()
+        test_url = page.url
+        assert test_url.endswith("&test=1")
+        page.get_by_text("Show on the reasoning map", exact=True).click()
+        page.locator(".map-panel .pair-test[open]").wait_for()
+        page.locator(".map-word[data-compare]").click()
+        page.wait_for_url(test_url)
+        for i, pdf in enumerate((35, 85)):
+            note = page.locator(".pt .pair-test[open] li").nth(i)
+            note.locator(f'a.out[href$="#page={pdf}"]').wait_for()
+            note.locator('a[href*="/read/"]').click()
+            opened = page.locator(".snote[data-open]")
+            opened.locator(f'a.out[href$="#page={pdf}"]').wait_for()
+            opened.get_by_role("link", name="Back to the comparison").click()
+            page.wait_for_url(test_url)
+        page.reload()
+        page.locator(".pt .pair-test[open] summary").click()
         page.locator(".pt .map-records summary").click()
         page.locator(".pt .map-records li", has_text="21.57%").locator(".elsewhere__lead").click()
         passage = page.locator(".ev__cited li[data-chosen]")
@@ -234,12 +253,17 @@ def check_linked_views(browser):
         assert point.locator('a[href$="#page=24"]').count() == 1
         # Five blue links share this question. Only one singles out the footnote.
         focus = point.get_by_label("Choose a link between the essays")
+        focus.select_option(label="access and workloads")
+        point.locator(".pair-test summary").click()
+        restart = point.get_by_role("link", name="OpenAI reports an October restart", exact=True)
+        restart.wait_for()
+        assert restart.evaluate("a => a.getClientRects().length === 1")
         focus.select_option(label="what kept running")
         page.reload()
         assert "smaller-research-continues" in focus.input_value()
         assert point.locator(".pt__quotes .quote").count() == 2
         point.locator('a.quote[href*="oa-reported-pause.s02"]').click()
-        page.locator('.compare__row:first-child a[href*="fn-8.s01"]').wait_for()
+        page.locator('.compare__row:first-child a.quote[href*="fn-8.s01"]').wait_for()
         page.keyboard.press("e")
         page.wait_for_url("**/read/amodei/fn-8.s01?v=compare&r=company-pauses&pair=*")
         page.get_by_role("tab", name="Sources", exact=True).click()

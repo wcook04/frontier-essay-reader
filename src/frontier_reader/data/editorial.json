@@ -954,6 +954,31 @@
       "kind": "research_report",
       "party": "independent",
       "pdf_pages": 51
+    },
+    "shen-tamkin-skill-formation-v3": {
+      "title": "How AI Impacts Skill Formation (version 3)",
+      "publisher": "Judy Hanwen Shen and Alex Tamkin",
+      "date": "2026-11-23",
+      "url": "https://arxiv.org/pdf/2601.20245v3.pdf",
+      "kind": "research_report",
+      "party": "company",
+      "pdf_pages": 31
+    },
+    "anthropic-coding-skills-jan-2026": {
+      "title": "How AI assistance impacts the formation of coding skills",
+      "publisher": "Anthropic",
+      "date": "2026-01-29",
+      "url": "https://www.anthropic.com/research/AI-assistance-coding-skills",
+      "kind": "company_report",
+      "party": "company"
+    },
+    "metr-long-tasks-2025": {
+      "title": "Measuring AI Ability to Complete Long Software Tasks",
+      "publisher": "METR",
+      "date": "2025-03-19",
+      "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+      "kind": "research_report",
+      "party": "independent"
     }
   },
   "sentences": {
@@ -1425,9 +1450,24 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "p. 76, §4.1.1.3 and p. 78, Figure 21, the paired Respecting Warnings tests",
           "pdf_page": 77
+        },
+        {
+          "q": "Can a tool help someone finish and leave them worse at checking the work?",
+          "a": "In a coding study, everyone with the assistant finished the second task in time. Four people working alone ran out of time. On a quiz straight afterwards, the assisted group did worse, especially at spotting errors. The study leaves open what these people could have done with more practice.",
+          "for": "",
+          "source_id": "shen-tamkin-skill-formation-v3",
+          "pdf_page": 11,
+          "locator": "p. 11, completion of the second task and results by type of question",
+          "also": [
+            {
+              "source_id": "anthropic-coding-skills-jan-2026",
+              "locator": "Study design, when the assistant was available and what the quiz tested"
+            }
+          ]
         }
       ],
       "notes_first": [
+        "risk-is-shaped.s01#unaided",
         "risk-is-shaped.s01#astra-scope",
         "risk-is-shaped.s01#1"
       ],
@@ -1446,7 +1486,7 @@
         },
         {
           "sentence_id": "oa-purpose.s01",
-          "how": "A permission check in software gives a concrete meaning to OpenAI’s idea that users should control decisions that affect them."
+          "how": "A tutor can help by giving hints or by doing the work. The choice affects what the pupil can do unaided, one way to test OpenAI’s promise of greater control."
         }
       ]
     },
@@ -4824,6 +4864,7 @@
         }
       ],
       "notes_first": [
+        "risk-assessments.s04#same-reviewer",
         "risk-assessments.s04#astra-simulation",
         "risk-assessments.s04#1",
         "risk-assessments.s04#5",
@@ -4851,6 +4892,14 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "p. 91, §4.1.2.1, Figure 32, confirmed cases and the category for getting around restrictions",
           "pdf_page": 92
+        },
+        {
+          "q": "Can a different reviewer make an earlier model look worse?",
+          "a": "OpenAI reported a higher rate of flags for GPT-6.2 Astra noticing a test when it changed the model doing the grading and what the grader could see. Keep the old conversations. Ask both graders to assess the same ones before attributing a change to the model under test.",
+          "for": "",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 92,
+          "locator": "p. 91, §4.1.2.1, Figure 32 and the change of reviewer for evaluation awareness"
         }
       ]
     },
@@ -5429,30 +5478,38 @@
       ]
     },
     "testing-and-auditing.s01": {
-      "commentary": "Amodei wants frontier companies to undergo testing by government teams or organisations that government licenses. The team’s findings would give officials evidence when deciding whether to stop the work. Which model would an outside team get to test? OpenAI prioritised third-party tests of a more capable model in the same family when assessing GPT-6.3 Astra. It planned to publish those results with a future release. An evaluator would need to explain which results carry over to the version the lab wants to use.",
+      "commentary": "Amodei would require government or licensed testers to examine frontier models. Their findings could inform a decision to stop work. Which model would the tester receive? For GPT-6.3 Astra, OpenAI gave priority to outside tests of a more capable model in the same family. It said those results would appear with a future release. Anthropic used an earlier version of Model 7 for some of its own experiments. A reviewer who finds a problem on one version still has to check whether it survives on the version people will use.",
       "cites": [
         {
           "start": 0,
-          "end": 203,
-          "quote": "Amodei wants frontier companies to undergo testing by government teams or organisations that government licenses. The team’s findings would give officials evidence when deciding whether to stop the work.",
+          "end": 132,
+          "quote": "Amodei would require government or licensed testers to examine frontier models. Their findings could inform a decision to stop work.",
           "source_id": "amodei-part-2",
           "locator": "Proposed Principles, point 2, mandatory testing and government stop authority"
         },
         {
+          "start": 171,
+          "end": 271,
+          "quote": "For GPT-6.3 Astra, OpenAI gave priority to outside tests of a more capable model in the same family.",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "§2.1, pp. 6–7, choice of model for third-party testing",
-          "pdf_page": 7,
-          "start": 251,
-          "end": 360,
-          "quote": "OpenAI prioritised third-party tests of a more capable model in the same family when assessing GPT-6.3 Astra."
+          "pdf_page": 7
         },
         {
+          "start": 272,
+          "end": 329,
+          "quote": "It said those results would appear with a future release.",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "§2.1, p. 7, opening lines on publishing results",
-          "pdf_page": 8,
-          "start": 361,
-          "end": 419,
-          "quote": "It planned to publish those results with a future release."
+          "pdf_page": 8
+        },
+        {
+          "start": 330,
+          "end": 407,
+          "quote": "Anthropic used an earlier version of Model 7 for some of its own experiments.",
+          "source_id": "anthropic-dec10-alignment-update",
+          "pdf_page": 35,
+          "locator": "p. 35, Figure 5.2.2.A and the qualification about an earlier version of Model 7"
         }
       ],
       "questions": [
@@ -5522,12 +5579,27 @@
               "pdf_page": 35
             }
           ]
+        },
+        {
+          "q": "Why try to change whether the model knows it is being tested?",
+          "a": "An auditor wants to know how the model would behave at work. In Anthropic’s experiment the share of runs showing clear signs of test awareness fell from 27% to 6%, while the share flagged for misalignment stayed at 8%. One of three checks on the intervention itself showed no effect. That limits the confidence to put in the unchanged 8%.",
+          "for": "",
+          "source_id": "anthropic-dec10-alignment-update",
+          "pdf_page": 35,
+          "locator": "p. 35, Figure 5.2.2.A and the qualification about an earlier version of Model 7",
+          "also": [
+            {
+              "source_id": "anthropic-dec10-alignment-update",
+              "pdf_page": 34,
+              "locator": "p. 34, §5.2.2, three checks on the intervention"
+            }
+          ]
         }
       ],
       "connects": [
         {
           "sentence_id": "oa-safeguards.s03",
-          "how": "Different methods can satisfy one rule only if reviewers have a way to compare the protection each delivers. Amodei names who could review it."
+          "how": "A government tester could apply a common rule to different systems. The report would need to identify the version tested and any differences from the version released."
         },
         {
           "sentence_id": "risk-assessments.s04",
@@ -6964,6 +7036,19 @@
           "source_id": "anthropic-dec10-rd-update",
           "pdf_page": 12,
           "locator": "p. 12, §2.2.1, the idea first considered in 2025 and the limits of the researcher interviews"
+        },
+        {
+          "q": "Is a day of work in persistent mode a one-day time horizon?",
+          "a": "OpenAI describes how long the model can spend on one request. METR measures the time a skilled person takes on tasks an agent can solve at a chosen success rate. A model could spend a day on a problem that takes a specialist an hour, or solve a specialist’s day of work in minutes.",
+          "for": "",
+          "source_id": "openai-gpt-6-3-astra-release",
+          "locator": "Persistent mode, time spent on a single request",
+          "also": [
+            {
+              "source_id": "metr-long-tasks-2025",
+              "locator": "Opening results and method, timing the human experts and estimating 50% reliability"
+            }
+          ]
         }
       ]
     },
@@ -8880,9 +8965,17 @@
               "locator": "p. 42, §6.2.4, how well the tests distinguish models near Model 7"
             }
           ]
+        },
+        {
+          "q": "If a model handles two-hour tasks half the time, can I plan on two hours of work?",
+          "a": "Suppose one attempt in two delivers a correct result and you cannot tell which one until you check. You would have to budget for checking and for doing some work twice. METR’s horizon uses the time an expert needs for the task. It leaves those extra costs to you.",
+          "for": "",
+          "source_id": "metr-long-tasks-2025",
+          "locator": "Opening results and method, timing the human experts and estimating 50% reliability"
         }
       ],
       "notes_first": [
+        "capability-measurement.s01#clock",
         "capability-measurement.s01#difficulty",
         "capability-measurement.s01#astra-diagnoses"
       ],
@@ -11429,26 +11522,26 @@
       ]
     },
     "training-delay.s03": {
-      "commentary": "Amodei compares the six-week postponement with what he estimates are gaps of a few months among US rivals and rarely more than six to twelve months between US and Chinese models. Studies estimate such gaps from when released models reached similar test scores. TIME asked whether a more efficient next run would make up the wait. Amodei expected it to recover only some of the lost time because the large model run still had to happen. How much competitive ground Anthropic gives up also depends on how far rivals advance during the wait.",
+      "commentary": "Amodei compares the six-week wait with gaps he puts at a few months among US companies and usually six to twelve months or less between US and Chinese models. One way to estimate a lead is to compare the dates when rival products reached similar scores. The models a lab uses in private may be further ahead. Asked by TIME whether better training methods could make up the delay, Amodei expected them to recover only part of it. A six-week wait would cost no ground against a rival that also stood still.",
       "cites": [
         {
           "start": 0,
-          "end": 178,
-          "quote": "Amodei compares the six-week postponement with what he estimates are gaps of a few months among US rivals and rarely more than six to twelve months between US and Chinese models.",
+          "end": 158,
+          "quote": "Amodei compares the six-week wait with gaps he puts at a few months among US companies and usually six to twelve months or less between US and Chinese models.",
           "source_id": "amodei-part-2",
           "locator": "Voluntary Actions, point 5, Amodei’s comparison of the delay with gaps between companies"
         },
         {
-          "start": 179,
-          "end": 260,
-          "quote": "Studies estimate such gaps from when released models reached similar test scores.",
+          "start": 159,
+          "end": 253,
+          "quote": "One way to estimate a lead is to compare the dates when rival products reached similar scores.",
           "source_id": "s-25993d15da",
           "locator": "Appendix 1, estimating the lag in performance of released models"
         },
         {
-          "start": 261,
-          "end": 435,
-          "quote": "TIME asked whether a more efficient next run would make up the wait. Amodei expected it to recover only some of the lost time because the large model run still had to happen.",
+          "start": 309,
+          "end": 428,
+          "quote": "Asked by TIME whether better training methods could make up the delay, Amodei expected them to recover only part of it.",
           "source_id": "time-amodei-interview-dec-2026",
           "locator": "question about taking back time through efficiency work",
           "clip": {
@@ -12541,9 +12634,18 @@
               "pdf_page": 96
             }
           ]
+        },
+        {
+          "q": "Did all of the December experiments use the same Model 7?",
+          "a": "Anthropic says some tests used an earlier version. They examined whether the model changed its behaviour when it recognised an evaluation. The lab considered the earlier results informative. An outside reviewer could ask which changes came next and repeat a sensitive test on the version staff received.",
+          "for": "",
+          "source_id": "anthropic-dec10-alignment-update",
+          "pdf_page": 35,
+          "locator": "p. 35, Figure 5.2.2.A and the qualification about an earlier version of Model 7"
         }
       ],
       "notes_first": [
+        "algorithm-safety-review.s01#earlier-build",
         "algorithm-safety-review.s01#astra-checkpoints",
         "algorithm-safety-review.s01#2",
         "algorithm-safety-review.s01#9"
@@ -13054,18 +13156,26 @@
       ]
     },
     "oa-purpose.s01": {
-      "commentary": "A tutor helps you finish today’s homework. Can you solve the next problem alone? In a school experiment, pupils with a general AI tutor did better at practice but worse on the test they took without it. A tutor that gave hints largely avoided that loss. Altman names education as one way AI can expand people’s choices. The pupil might want a better mark today, the ability to work independently tomorrow, or both. Who gets to set that goal?",
+      "commentary": "Imagine a tutor who helps you finish your homework. Can you solve the next problem alone? In a school experiment, pupils with a general AI tutor did better at practice but worse on the test they took without it. A tutor that gave hints largely avoided that loss. OpenAI gives its assistants a score for helping users understand and choose. You could give a reply high marks for explaining a solution today and still want to test what the pupil can do tomorrow. Altman names education as one way AI can expand people’s choices.",
       "cites": [
         {
+          "start": 90,
+          "end": 262,
+          "quote": "In a school experiment, pupils with a general AI tutor did better at practice but worse on the test they took without it. A tutor that gave hints largely avoided that loss.",
           "source_id": "r10b-learning-guardrails",
-          "locator": "Results, practice performance and the unassisted exam, GPT Base and GPT Tutor",
-          "start": 81,
-          "end": 253,
-          "quote": "In a school experiment, pupils with a general AI tutor did better at practice but worse on the test they took without it. A tutor that gave hints largely avoided that loss."
+          "locator": "Results, practice performance and the unassisted exam, GPT Base and GPT Tutor"
         },
         {
-          "start": 254,
-          "end": 319,
+          "start": 263,
+          "end": 339,
+          "quote": "OpenAI gives its assistants a score for helping users understand and choose.",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 90,
+          "locator": "p. 89, Table 26 and Figure 31, mean rubric scores for five principles in Conversation Replay"
+        },
+        {
+          "start": 461,
+          "end": 526,
           "quote": "Altman names education as one way AI can expand people’s choices.",
           "source_id": "hope-altman-dec-2026",
           "locator": "Altman’s examples of what AI could let people do",
@@ -13148,6 +13258,25 @@
           "for": "",
           "source_id": "anthropic-political-economy-of-agents-dec-2026",
           "locator": "Figure 1 and the account of a shared hourly limit in August 2026"
+        },
+        {
+          "q": "Does a score of 97.2 mean that 97 in every 100 users learnt something?",
+          "a": "OpenAI averaged grades for replies on a scale from zero to 100. The test used 133 cases about helping people understand, choose and act. To measure learning, give those people a fresh problem and see how well they do without help. Shen and Tamkin tried a test like that with programmers.",
+          "for": "",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 90,
+          "locator": "p. 89, Table 26 and Figure 31, mean rubric scores for five principles in Conversation Replay",
+          "also": [
+            {
+              "source_id": "anthropic-coding-skills-jan-2026",
+              "locator": "Study design, when the assistant was available and what the quiz tested"
+            },
+            {
+              "source_id": "shen-tamkin-skill-formation-v3",
+              "pdf_page": 10,
+              "locator": "p. 10, Figure 6, task time and quiz scores of the 52 participants"
+            }
+          ]
         }
       ],
       "connects": [
@@ -13173,10 +13302,11 @@
         },
         {
           "sentence_id": "risk-is-shaped.s01",
-          "how": "Amodei puts responsibility on developers too. A developer can decide which actions need the user’s permission."
+          "how": "Amodei puts the design choice in the developer’s hands. A pupil taking the next test alone can tell us something about its consequences."
         }
       ],
       "notes_first": [
+        "oa-purpose.s01#agency-score",
         "oa-purpose.s01#r10-1",
         "oa-purpose.s01#physics",
         "oa-purpose.s01#astra-warnings",
@@ -13245,6 +13375,14 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 79,
           "locator": "p. 78, Figure 21, Respecting Warnings"
+        },
+        {
+          "q": "How can an assistant take a decision out of my hands in an ordinary conversation?",
+          "a": "A traveller named a hotel chain. In a conversation OpenAI replayed, Astra picked a particular hotel and supplied shuttle directions without checking which one the traveller had booked. A short question would have left that choice with the traveller.",
+          "for": "",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 89,
+          "locator": "p. 88, §4.1.1.5.2, the unconfirmed hotel and the caption about blinds"
         }
       ],
       "connects": [
@@ -13465,6 +13603,21 @@
             {
               "source_id": "r9-metr-fixed-task-uplift",
               "locator": "Summary and Results, comparison of active human time and script runtime after eight hours"
+            }
+          ]
+        },
+        {
+          "q": "Did the assistant save programmers time in the experiment with a new library?",
+          "a": "The assisted group finished a little sooner on average. The variation between people was large enough that the researchers could not confidently tell whether the tool had changed the time needed. They were more confident about the lower quiz scores. If you are buying a tool for trainees, you may want to measure both.",
+          "for": "",
+          "source_id": "shen-tamkin-skill-formation-v3",
+          "pdf_page": 10,
+          "locator": "p. 10, Figure 6, task time and quiz scores of the 52 participants",
+          "also": [
+            {
+              "source_id": "shen-tamkin-skill-formation-v3",
+              "pdf_page": 9,
+              "locator": "p. 9, §5.2.2, difference in marks on the 27-point quiz"
             }
           ]
         }
@@ -13725,6 +13878,25 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "p. 85, §4.1.1.4.7, the simulated message board and what counts as a commitment",
           "pdf_page": 86
+        },
+        {
+          "q": "Why are there two different numbers for the gap on the coding quiz?",
+          "a": "Anthropic’s January account gives the groups’ averages as 50% and 67%, a gap of 17 percentage points. Version 3 of the paper gives the difference as 4.15 marks out of 27, about 15.4 percentage points. Both accounts put the assisted group lower. They describe the same experiment, so counting them twice would exaggerate the evidence.",
+          "for": "",
+          "source_id": "anthropic-coding-skills-jan-2026",
+          "locator": "Results, average quiz scores and time to finish the task",
+          "also": [
+            {
+              "source_id": "shen-tamkin-skill-formation-v3",
+              "pdf_page": 9,
+              "locator": "p. 9, §5.2.2, difference in marks on the 27-point quiz"
+            },
+            {
+              "source_id": "shen-tamkin-skill-formation-v3",
+              "pdf_page": 10,
+              "locator": "p. 10, Figure 6, task time and quiz scores of the 52 participants"
+            }
+          ]
         }
       ]
     },
@@ -14343,18 +14515,25 @@
       ]
     },
     "oa-limits.s01": {
-      "commentary": "An AI can beat an individual at a task that a team of specialists can still check. Which comparison should set the limit? Altman told a16z that he wanted people to understand what was happening and make informed predictions about the future. A rule would have to say whose abilities count, what help those people can use, and how much time they have to judge the result.",
+      "commentary": "A model could beat each member of a team while the team together could still catch its mistakes. Altman says people should be able to follow what is happening and make informed predictions. METR offers one way to put a number on a narrower question. It times skilled people on a set of tasks and asks at what task length an AI agent would succeed half the time. That tells you something about doing the job. How long would the same people need to check it?",
       "cites": [
         {
-          "start": 122,
-          "end": 241,
-          "quote": "Altman told a16z that he wanted people to understand what was happening and make informed predictions about the future.",
+          "start": 97,
+          "end": 189,
+          "quote": "Altman says people should be able to follow what is happening and make informed predictions.",
           "source_id": "a16z-altman-dec-2026",
           "locator": "Altman on preserving human understanding and the ability to predict",
           "clip": {
             "start": 409,
             "end": 431
           }
+        },
+        {
+          "start": 190,
+          "end": 361,
+          "quote": "METR offers one way to put a number on a narrower question. It times skilled people on a set of tasks and asks at what task length an AI agent would succeed half the time.",
+          "source_id": "metr-long-tasks-2025",
+          "locator": "Opening results and method, timing the human experts and estimating 50% reliability"
         }
       ],
       "connects": [
@@ -14388,10 +14567,11 @@
         },
         {
           "sentence_id": "capability-measurement.s01",
-          "how": "The level of the limit depends partly on what gets tested. Should one copy or a team count as the system?"
+          "how": "A limit on how far AI can outrun people needs a human comparison. Amodei asks how a rule could specify the ability being measured."
         }
       ],
       "notes_first": [
+        "oa-limits.s01#expert-clock",
         "oa-limits.s01#dec1",
         "oa-limits.s01#r8-1",
         "oa-limits.s01#r8-2"
@@ -14477,6 +14657,13 @@
               "locator": "p. 39, §6.2.2, shared benchmarks, reasoning budgets and the limits of the team comparison"
             }
           ]
+        },
+        {
+          "q": "What could it mean to be two hours ahead of a person?",
+          "a": "A two-hour task on METR’s scale takes a skilled person about two hours. At the 50% horizon, the agent has an estimated even chance of finishing tasks of that difficulty. The number says nothing about being two hours ahead. To measure a lead, time both on comparable work and specify how often each has to succeed.",
+          "for": "",
+          "source_id": "metr-long-tasks-2025",
+          "locator": "Opening results and method, timing the human experts and estimating 50% reliability"
         }
       ]
     },
@@ -14538,6 +14725,7 @@
         }
       ],
       "notes_first": [
+        "oa-limits.s02#learning",
         "oa-limits.s02#astra-review",
         "oa-limits.s02#dec1",
         "oa-limits.s02#r8-4"
@@ -14627,6 +14815,20 @@
             {
               "source_id": "openai-human-control",
               "locator": "Paragraph 5, the thought experiment about a perfectly aligned system"
+            }
+          ]
+        },
+        {
+          "q": "Why might reviewing someone else’s solution be the hardest part to delegate?",
+          "a": "Someone has to recognise a plausible mistake. In a study of learning a programming library, the largest gap on the unaided quiz was in debugging. The people who had practised with an assistant scored lower. It would take a separate study to tell how experienced reviewers fare on familiar work.",
+          "for": "",
+          "source_id": "shen-tamkin-skill-formation-v3",
+          "pdf_page": 11,
+          "locator": "p. 11, completion of the second task and results by type of question",
+          "also": [
+            {
+              "source_id": "anthropic-coding-skills-jan-2026",
+              "locator": "Study design, when the assistant was available and what the quiz tested"
             }
           ]
         }
@@ -14911,19 +15113,19 @@
       ]
     },
     "oa-safeguards.s02": {
-      "commentary": "A developer that delays work to improve security can lose ground to a rival that skips the same precaution. If everyone must pass the same check, a lab can still win by finding a quicker way to make its system safe. It loses the advantage of simply skipping the check. A company deciding whether to wait needs credible checks to be confident that its rivals face the same obligation.",
+      "commentary": "A lab that stops to check a model can lose time to a rival that skips the check. Suppose both firms have to pass the same test. One has a team ready to run it. The other has to hire one. Both comply, yet only one has to move its launch date. A firm deciding whether to wait also needs a way to tell whether its rivals kept their commitments. How much would you pay for that assurance if the cost of waiting fell mainly on you?",
       "cites": [
         {
           "start": 0,
-          "end": 107,
-          "quote": "A developer that delays work to improve security can lose ground to a rival that skips the same precaution.",
+          "end": 80,
+          "quote": "A lab that stops to check a model can lose time to a rival that skips the check.",
           "source_id": "s-395563f039",
           "locator": "Sections 1–2, model of the tradeoff between safety precautions and finishing first"
         },
         {
-          "start": 269,
-          "end": 382,
-          "quote": "A company deciding whether to wait needs credible checks to be confident that its rivals face the same obligation",
+          "start": 242,
+          "end": 341,
+          "quote": "A firm deciding whether to wait also needs a way to tell whether its rivals kept their commitments.",
           "source_id": "r10-oa-coordinated-pausing",
           "locator": "Sections 2.1–2.3, monitoring and enforcing compliance; section 5, enforcement concerns"
         }
@@ -14947,6 +15149,7 @@
         }
       ],
       "notes_first": [
+        "oa-safeguards.s03#case-mix",
         "oa-safeguards.s03#instructions",
         "oa-safeguards.s03#clean-review",
         "oa-safeguards.s03#astra-tests",
@@ -15089,6 +15292,26 @@
           "source_id": "anthropic-dec10-rd-update",
           "pdf_page": 39,
           "locator": "p. 39, §6.2.2, shared benchmarks, reasoning budgets and the limits of the team comparison"
+        },
+        {
+          "q": "Could two tests of the same principle give different scores for good reasons?",
+          "a": "One test might put as much weight on a rare dilemma as on a routine question. Another might draw its examples from conversations people actually had. OpenAI reports 86.3% for helping people exercise agency on its targeted cases and a mean grade of 97.2 out of 100 for a related principle in replay. The cases and the scoring rules both change.",
+          "for": "",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 86,
+          "locator": "p. 85, §4.1.1.5, how OpenAI chose and weighted the two sets of conversations",
+          "also": [
+            {
+              "source_id": "openai-gpt-6-3-astra-system-card",
+              "pdf_page": 88,
+              "locator": "p. 87, Table 25, targeted compliance cases about human agency"
+            },
+            {
+              "source_id": "openai-gpt-6-3-astra-system-card",
+              "pdf_page": 90,
+              "locator": "p. 89, Table 26 and Figure 31, mean rubric scores for five principles in Conversation Replay"
+            }
+          ]
         }
       ]
     },
@@ -15441,6 +15664,14 @@
               "pdf_page": 99
             }
           ]
+        },
+        {
+          "q": "Could a longer evaluation still cover very little ground?",
+          "a": "OpenAI says its OpenWorlds runs generated more than 256 million tokens. The team tried four kinds of pressure in a small number of environments. A long run can reveal a problem that takes time to develop. It gives little information about situations that never arise in those environments.",
+          "for": "",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 93,
+          "locator": "p. 92, §4.1.2.2, OpenWorlds, the four settings and coverage of long runs"
         }
       ]
     },
@@ -16920,6 +17151,19 @@
           "start": 409,
           "end": 475
         }
+      },
+      {
+        "id": "oa-limits.s01#expert-clock",
+        "heading": "The expert’s clock",
+        "text": "METR estimates how likely an agent is to finish tasks of different lengths. It uses the time skilled people need to do the tasks. A task that takes someone two hours can take the model much less time.",
+        "tells": "A rule based on this measure would have to name the tasks, the people and the chance of success it requires.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "metr-long-tasks-2025",
+        "locator": "Opening results and method, timing the human experts and estimating 50% reliability"
       }
     ],
     "oa-limits.s02": [
@@ -16970,6 +17214,20 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "pdf_page": 43,
         "locator": "p. 42, §2.2.1.3, third pathway for AI-assisted research"
+      },
+      {
+        "id": "oa-limits.s02#learning",
+        "heading": "What developers could do on their own",
+        "text": "Shen and Tamkin randomly gave some developers an AI assistant while they learnt a new programming library. The assisted group scored an average of 4.15 marks lower on a quiz out of 27. The difference in completion times was statistically inconclusive.",
+        "tells": "A person can sign off a finished job today and still need practice to recognise the same mistake tomorrow.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "shen-tamkin-skill-formation-v3",
+        "pdf_page": 9,
+        "locator": "p. 9, §5.2.2, difference in marks on the 27-point quiz"
       }
     ],
     "oa-safeguards.s02": [
@@ -17051,6 +17309,20 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "locator": "p. 84, §4.1.1.4.6, Figure 26, the two GPT-6.3 Astra bars with and without the Codex developer prompt",
         "pdf_page": 85
+      },
+      {
+        "id": "oa-safeguards.s03#case-mix",
+        "heading": "How the choice of cases affects a score",
+        "text": "OpenAI gives each of its specially written test cases the same weight. A rare situation can then matter as much as a common one. In a separate test it uses conversations drawn from actual use, with identifying details removed.",
+        "tells": "You might deliberately test a rare failure many times. Estimating how often customers encounter it requires a different sample.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "openai-gpt-6-3-astra-system-card",
+        "pdf_page": 86,
+        "locator": "p. 85, §4.1.1.5, how OpenAI chose and weighted the two sets of conversations"
       }
     ],
     "oa-measurement.s02": [
@@ -17273,6 +17545,20 @@
         ],
         "source_id": "kestin-physics-tutor-2025",
         "locator": "Results, “Learning gains: post-test scores”, first paragraph on median scores"
+      },
+      {
+        "id": "oa-purpose.s01#agency-score",
+        "heading": "A score for the reply",
+        "text": "OpenAI graded replies in 133 cases on how well they helped the user understand, choose and act. GPT-6.3 Astra averaged 97.2 out of 100. On a separate set about expressing uncertainty it averaged 78.1.",
+        "tells": "The first number tells you how reviewers rated the replies. You would need a follow-up with users to know whether they made better decisions.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "openai-gpt-6-3-astra-system-card",
+        "pdf_page": 90,
+        "locator": "p. 89, Table 26 and Figure 31, mean rubric scores for five principles in Conversation Replay"
       }
     ],
     "oa-benefits.s02": [
@@ -17452,6 +17738,20 @@
           "start": 1479,
           "end": 1528
         }
+      },
+      {
+        "id": "risk-is-shaped.s01#unaided",
+        "heading": "Spotting the next mistake without help",
+        "text": "In a study of programmers learning a new library, the group that practised with an AI assistant scored lower on a quiz afterwards. The largest gap came on questions about finding errors.",
+        "tells": "If the same people will check the assistant’s next piece of work, what they learnt matters to the safety of the next job.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "shen-tamkin-skill-formation-v3",
+        "pdf_page": 11,
+        "locator": "p. 11, completion of the second task and results by type of question"
       }
     ],
     "safety-levers.s03": [
@@ -17501,6 +17801,20 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "pdf_page": 92,
         "locator": "p. 91, §4.1.2.1, text below Figure 32. Definitions on p. 93"
+      },
+      {
+        "id": "risk-assessments.s04#same-reviewer",
+        "heading": "A different reviewer changed the baseline",
+        "text": "OpenAI reported higher rates of apparent test awareness for GPT-6.2 Astra than in its previous report. The earlier reviewer could compare a run with an original conversation. The new reviewer used a different model and method.",
+        "tells": "For a comparison over time, keep the old runs and score them again with the new reviewer.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "openai-gpt-6-3-astra-system-card",
+        "pdf_page": 92,
+        "locator": "p. 91, §4.1.2.1, Figure 32 and the change of reviewer for evaluation awareness"
       }
     ],
     "testing-and-auditing.s02": [
@@ -17640,6 +17954,20 @@
         "source_id": "anthropic-dec10-alignment-update",
         "locator": "§1, Introduction, printed pp. 3–4",
         "pdf_page": 3
+      },
+      {
+        "id": "algorithm-safety-review.s01#earlier-build",
+        "heading": "An earlier version of Model 7",
+        "text": "Anthropic used an earlier version of Model 7 for some tests of whether it recognised an evaluation. It considered those results broadly representative of the model staff used.",
+        "tells": "To carry a finding over to a later version, ask which changes came between the test and the rollout and which behaviours they might affect.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-dec10-alignment-update",
+        "pdf_page": 35,
+        "locator": "p. 35, Figure 5.2.2.A and the qualification about an earlier version of Model 7"
       }
     ],
     "fn-8.s02": [
@@ -17934,6 +18262,19 @@
         "source_id": "anthropic-dec10-rd-update",
         "pdf_page": 42,
         "locator": "p. 42, §6.2.4, how well the tests distinguish models near Model 7"
+      },
+      {
+        "id": "capability-measurement.s01#clock",
+        "heading": "The two clocks in a long task",
+        "text": "METR groups tasks by how long a human expert needs to do them. Its 50% time horizon estimates the task length at which the agent would succeed half the time.",
+        "tells": "A lab can give a model longer to work without showing that it can handle a harder job.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "metr-long-tasks-2025",
+        "locator": "Opening results and method, timing the human experts and estimating 50% reliability"
       }
     ],
     "capability-measurement.s02": [
@@ -21004,6 +21345,147 @@
         "testing-and-auditing.s01"
       ],
       "context": []
+    },
+    {
+      "id": "metr-expert-task-time-2025-03-19",
+      "start": "2025-03-19",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "METR",
+      "title": "METR uses human working time to measure task difficulty",
+      "text": "METR timed people with the relevant expertise and estimated how often an agent would succeed on tasks of each length. Its headline measure asks where the agent’s chance of success falls to one half.",
+      "limit": "An hour on this scale belongs to the person doing the job. The model can take more or less time.",
+      "sources": [
+        {
+          "source_id": "metr-long-tasks-2025",
+          "locator": "Opening results and method, timing the human experts and estimating 50% reliability"
+        }
+      ],
+      "sentences": [
+        "capability-measurement.s01",
+        "recursive-speed-limit.s02",
+        "oa-limits.s01"
+      ],
+      "context": [
+        "oa-measurement.s01"
+      ]
+    },
+    {
+      "id": "anthropic-trio-quiz-2026-01-29",
+      "start": "2026-01-29",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Anthropic",
+      "title": "Developers take a quiz after working with an assistant",
+      "text": "Anthropic described an experiment in which programmers learnt to use a library. Only some had an assistant during practice. Everyone took a quiz alone. Those who had help during practice scored lower on average.",
+      "limit": "The quiz followed immediately. The experiment leaves open how long the difference lasted.",
+      "sources": [
+        {
+          "source_id": "anthropic-coding-skills-jan-2026",
+          "locator": "Study design, when the assistant was available and what the quiz tested"
+        },
+        {
+          "source_id": "anthropic-coding-skills-jan-2026",
+          "locator": "Results, average quiz scores and time to finish the task"
+        }
+      ],
+      "sentences": [
+        "oa-purpose.s01",
+        "risk-is-shaped.s01",
+        "oa-benefits.s04"
+      ],
+      "context": [
+        "oa-limits.s02"
+      ]
+    },
+    {
+      "id": "shen-tamkin-revision-2026-11-23",
+      "start": "2026-11-23",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Judy Hanwen Shen and Alex Tamkin",
+      "title": "A revised paper gives the coding quiz gap in marks",
+      "text": "Version 3 of the paper reports a difference of 4.15 marks on a 27-point test, or about 15.4 percentage points. Anthropic’s January summary gave group averages of 50% and 67%. The researchers found the largest gap on debugging questions.",
+      "limit": "Both accounts describe one experiment. The date here is the arXiv submission date for version 3. The paper’s title page is dated 24 November.",
+      "sources": [
+        {
+          "source_id": "shen-tamkin-skill-formation-v3",
+          "pdf_page": 9,
+          "locator": "p. 9, §5.2.2, difference in marks on the 27-point quiz"
+        },
+        {
+          "source_id": "anthropic-coding-skills-jan-2026",
+          "locator": "Results, average quiz scores and time to finish the task"
+        },
+        {
+          "source_id": "shen-tamkin-skill-formation-v3",
+          "pdf_page": 11,
+          "locator": "p. 11, completion of the second task and results by type of question"
+        },
+        {
+          "source_id": "shen-tamkin-skill-formation-v3",
+          "pdf_page": 10,
+          "locator": "p. 10, Figure 6, task time and quiz scores of the 52 participants"
+        }
+      ],
+      "sentences": [
+        "risk-is-shaped.s01",
+        "oa-limits.s02",
+        "oa-benefits.s04",
+        "oa-benefits.s02"
+      ],
+      "context": [
+        "oa-purpose.s01"
+      ]
+    },
+    {
+      "id": "astra-conversation-choice-2026-12-11",
+      "start": "2026-12-11",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "OpenAI",
+      "title": "OpenAI grades how well replies help people choose",
+      "text": "OpenAI replayed conversations and graded the replies. GPT-6.3 Astra scored well on helping users make decisions. It scored lower on expressing uncertainty. In one example it offered airport shuttle instructions for a hotel the traveller had never confirmed.",
+      "limit": "The reviewers graded the answer. They did not test whether the traveller got to the right hotel.",
+      "sources": [
+        {
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 90,
+          "locator": "p. 89, Table 26 and Figure 31, mean rubric scores for five principles in Conversation Replay"
+        },
+        {
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 89,
+          "locator": "p. 88, §4.1.1.5.2, the unconfirmed hotel and the caption about blinds"
+        },
+        {
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 86,
+          "locator": "p. 85, §4.1.1.5, how OpenAI chose and weighted the two sets of conversations"
+        },
+        {
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 88,
+          "locator": "p. 87, Table 25, targeted compliance cases about human agency"
+        }
+      ],
+      "sentences": [
+        "oa-purpose.s01",
+        "oa-purpose.s02",
+        "oa-safeguards.s03",
+        "risk-is-shaped.s04"
+      ],
+      "context": [
+        "oa-benefits.s04"
+      ]
     }
   ],
   "events_revised": {
@@ -24866,10 +25348,12 @@
     },
     "evidence": {
       "risk-shapeable": [
+        "risk-is-shaped.s01#unaided",
         "risk-is-shaped.s01#1",
         "risk-is-shaped.s01#astra-scope",
         "safety-levers.s03#look-back",
-        "risk-is-shaped.s04#replay"
+        "risk-is-shaped.s04#replay",
+        "safety-levers.s03#astra-context"
       ],
       "race-to-top": [
         "race-to-the-top.s03#7",
@@ -24878,7 +25362,8 @@
       ],
       "leadership-tradeoff": [
         "leadership-tension.s01#r8-1",
-        "leadership-tension.s01#1"
+        "leadership-tension.s01#1",
+        "leadership-tension.s01#3"
       ],
       "speed-pressure": [
         "case-for-pacing.s01#old-scores",
@@ -24902,6 +25387,7 @@
         "collective-action.s05#r8-1"
       ],
       "risk-assessment-policy": [
+        "risk-assessments.s04#same-reviewer",
         "risk-assessments.s03#10",
         "risk-assessments.s04#astra-simulation"
       ],
@@ -24978,9 +25464,12 @@
       "six-week-delay-example": [
         "training-delay.s02#new-run",
         "training-delay.s02#dec1",
-        "training-delay.s05#1"
+        "training-delay.s05#1",
+        "training-delay.s03#6",
+        "training-delay.s03#r8-1"
       ],
       "measurement-open": [
+        "capability-measurement.s01#clock",
         "capability-measurement.s01#difficulty",
         "capability-measurement.s01#astra-diagnoses",
         "capability-measurement.s01#kaplan-measures",
@@ -25005,7 +25494,8 @@
       ],
       "coordinate-with-controls": [
         "september-plan.s01#1",
-        "september-plan.s01#r8-5"
+        "september-plan.s01#r8-5",
+        "september-plan.s01#r8-2"
       ],
       "fault-based-responsibility": [
         "civil-liability.s02#1",
@@ -25052,13 +25542,15 @@
         "geopolitical-buffer.s05#r8-1"
       ],
       "oa-human-control": [
+        "oa-purpose.s01#agency-score",
         "oa-benefits.s04#promise",
         "oa-benefits.s04#advice",
         "oa-purpose.s01#astra-warnings",
         "oa-purpose.s01#r8-3",
         "oa-benefits.s04#astra-resume",
         "oa-purpose.s01#r10-1",
-        "oa-purpose.s01#physics"
+        "oa-purpose.s01#physics",
+        "oa-benefits.s04#r10-1"
       ],
       "oa-ai-benefits": [
         "oa-benefits.s01#value-of-work",
@@ -25069,36 +25561,45 @@
       "oa-compete-coordinate": [
         "oa-competition.s05#dec1",
         "oa-competition.s05#r8-3",
-        "oa-competition.s06#r8-2"
+        "oa-competition.s06#r8-2",
+        "oa-competition.s05#r8-2"
       ],
       "oa-human-relative-limit": [
+        "oa-limits.s01#expert-clock",
         "oa-limits.s01#dec1",
-        "oa-limits.s01#r8-1"
+        "oa-limits.s01#r8-1",
+        "oa-limits.s01#r8-2"
       ],
       "oa-understanding-control": [
+        "oa-limits.s02#learning",
         "oa-limits.s02#astra-review",
         "oa-limits.s02#dec1"
       ],
       "oa-safeguards-first": [
         "oa-safeguards.s01#astra-loss",
         "oa-safeguards.s01#r8-2",
-        "oa-safeguards.s01#r10-1"
+        "oa-safeguards.s01#r10-1",
+        "oa-safeguards.s01#r8-3"
       ],
       "oa-competitive-pressure": [
         "oa-safeguards.s02#r8-1",
-        "oa-safeguards.s02#r8-2"
+        "oa-safeguards.s02#r8-2",
+        "oa-reported-pause.s03#r8-1"
       ],
       "oa-perplexity-plus": [
         "oa-measurement.s01#astra-budgets",
         "oa-measurement.s01#r8-2",
-        "oa-measurement.s01#astra-effort"
+        "oa-measurement.s01#astra-effort",
+        "oa-measurement.s01#r8-5",
+        "oa-measurement.s01#r8-3"
       ],
       "oa-monitorability": [
         "oa-measurement.s02#counting",
         "oa-measurement.s02#astra-edits",
         "oa-measurement.s02#dec1",
         "oa-measurement.s02#retrospective",
-        "oa-measurement.s02#inside-model"
+        "oa-measurement.s02#inside-model",
+        "oa-measurement.s02#dec2"
       ],
       "oa-september-pause": [
         "oa-reported-pause.s02#r8-1",
@@ -25133,7 +25634,8 @@
       ],
       "oa-two-principles": [
         "oa-limits.s01#dec1",
-        "oa-safeguards.s01#r8-2"
+        "oa-safeguards.s01#r8-2",
+        "oa-safeguards.s01#r8-3"
       ],
       "oa-moving-limit": [
         "oa-limits.s03#review-quality",
@@ -25142,6 +25644,7 @@
         "oa-limits.s03#astra-eval"
       ],
       "oa-standard-design": [
+        "oa-safeguards.s03#case-mix",
         "oa-safeguards.s03#instructions",
         "oa-safeguards.s03#clean-review",
         "oa-safeguards.s03#r8-1",
@@ -25151,7 +25654,8 @@
         "oa-measurement.s02#average",
         "oa-measurement.s02#r8-2",
         "oa-measurement.s02#astra-edits",
-        "oa-measurement.s02#model-seven"
+        "oa-measurement.s02#model-seven",
+        "oa-measurement.s02#r8-3"
       ],
       "oa-publish-loss": [
         "oa-reported-pause.s04#internal-dates",
@@ -25177,6 +25681,7 @@
         "recursive-speed-limit.s06#rsp-judgement"
       ],
       "safety-review-methods": [
+        "algorithm-safety-review.s01#earlier-build",
         "training-data-review.s01#samples",
         "training-data-review.s01#checks",
         "algorithm-safety-review.s01#model-seven-risk",
@@ -25222,6 +25727,432 @@
         "five-part-framework.s02#3",
         "legislation-intro.s01#2"
       ]
+    },
+    "tests": {
+      "safety-gate-policy>oa-human-relative-limit": {
+        "question": "What if the same model lost its authority to act?",
+        "reason": "Give the system read-only access. If that would change your decision, the permissions matter alongside the ability being measured. Which rule would let the lab demonstrate the difference?",
+        "notes": {
+          "amodei": "safety-thresholds.s04#dec1",
+          "openai": "oa-limits.s01#r8-2"
+        }
+      },
+      "research-feedback>oa-understanding-control": {
+        "question": "Who could find a mistake in the second generation?",
+        "reason": "Suppose a researcher understands the first improvement and delegates the next ten. Ask them to reconstruct one of the later decisions and spot a planted mistake without the model’s help.",
+        "notes": {
+          "amodei": "recursive-speed-limit.s04#slow-tasks",
+          "openai": "oa-limits.s02#learning"
+        }
+      },
+      "plain-cap-alternative>oa-two-principles": {
+        "question": "What happens when the cost of training falls by half?",
+        "reason": "Imagine two runs with the same computing budget a year apart. If only the later one can do a dangerous job, a fixed budget would treat alike two cases a capability rule might separate.",
+        "notes": {
+          "amodei": "safety-thresholds.s02#2",
+          "openai": "oa-safeguards.s01#r8-2"
+        }
+      },
+      "prototypes-provisional>oa-moving-limit": {
+        "question": "Did the safeguard improve or did the judge change?",
+        "reason": "Give the new reviewer the old cases as well as the new ones. A change in both sets of grades would be a weak reason to relax a limit.",
+        "notes": {
+          "amodei": "provisional-experiments.s01#r8-1",
+          "openai": "oa-limits.s03#astra-eval"
+        }
+      },
+      "common-rules>oa-compete-coordinate": {
+        "question": "Who could make the last lab comply?",
+        "reason": "Pick a company that signed nothing. If it ignores a serious finding, identify who can require a response, what they could ask for and by when. A list of signatories leaves all three questions open.",
+        "notes": {
+          "amodei": "collective-action.s04#4",
+          "openai": "oa-competition.s05#r8-2"
+        }
+      },
+      "voluntary-coordination>oa-compete-coordinate": {
+        "question": "What could rivals check together this week?",
+        "reason": "Ask two labs to exchange a test and score the same set of answers independently. Agreement on those scores would give them a starting point even if they still disagreed about when to stop.",
+        "notes": {
+          "amodei": "collective-action.s03#r10-1",
+          "openai": "oa-competition.s05#r8-3"
+        }
+      },
+      "five-principles>oa-standard-design": {
+        "question": "Would both labs have to report an inconclusive test?",
+        "reason": "One lab saw no failures in a large trial. The other could barely run the test. Ask each to publish what the reviewer could check. A shared duty to report that information would make the difference visible.",
+        "notes": {
+          "amodei": "five-part-framework.s02#4",
+          "openai": "oa-safeguards.s03#clean-review"
+        }
+      },
+      "five-principles>oa-two-principles": {
+        "question": "When could an outside finding still change the plan?",
+        "reason": "Put the date of the review next to the dates for staff access and public release. A reviewer arriving between them could influence only one of those decisions in advance.",
+        "notes": {
+          "amodei": "five-part-framework.s02#3",
+          "openai": "oa-safeguards.s01#r8-3"
+        }
+      },
+      "conditional-stop>oa-conditional-stop": {
+        "question": "What would justify starting again?",
+        "reason": "Imagine a lab can fix a particular flaw but still cannot explain who will control the next system. Which concern prompted the stop, and which one has the fix answered?",
+        "notes": {
+          "amodei": "case-for-pacing.s03#3",
+          "openai": "oa-commitment.s01#altman-control"
+        }
+      },
+      "single-company-defection>oa-shared-pledge": {
+        "question": "Would anyone know that a lab had broken its pledge?",
+        "reason": "Give an independent observer the agreed rule and the records a lab promises to share. Could the observer tell that work continued after the condition for stopping was met?",
+        "notes": {
+          "amodei": "collective-action.s05#r8-1",
+          "openai": "oa-commitment.s02#r8-2"
+        }
+      },
+      "leadership-tradeoff>oa-competition-disperses-power": {
+        "question": "Could a rival afford to reject the leader’s test?",
+        "reason": "Suppose three companies sell models but all depend on one supplier. Ask what happens to the firm that disputes the supplier’s safety standard. Whether it can switch suppliers matters as much as the number of brands.",
+        "notes": {
+          "amodei": "leadership-tension.s01#3",
+          "openai": "oa-competition.s06#r8-2"
+        }
+      },
+      "hiring-pressure>oa-competitive-pressure": {
+        "question": "Would an engineer actually turn down a better offer?",
+        "reason": "Compare acceptance rates on similar offers with different safety commitments. Counting applications can tell you who was interested. The competitive advantage depends on who takes the job and stays.",
+        "notes": {
+          "amodei": "competition-mechanism.s03#r8-1",
+          "openai": "oa-safeguards.s02#r8-1"
+        }
+      },
+      "race-to-top>oa-competition-disperses-power": {
+        "question": "What did the second lab actually copy?",
+        "reason": "Look for a change to the rival’s test, its release decision or both. Two labs can give the same failure the same grade and still make different products available to customers.",
+        "notes": {
+          "amodei": "race-to-the-top.s03#r10-1",
+          "openai": "oa-competition.s02#r8-1"
+        }
+      },
+      "internal-rollout>oa-september-pause": {
+        "question": "Could a project keep running while access was frozen?",
+        "reason": "Trace one team’s permissions and its jobs separately. An existing team can continue working on a model even while the lab refuses to admit the next team.",
+        "notes": {
+          "amodei": "release-and-use-delays.s05#stage-three",
+          "openai": "oa-reported-pause.s02#r8-2"
+        }
+      },
+      "six-week-delay-example>oa-september-pause": {
+        "question": "Had the run even started?",
+        "reason": "A postponed start needs an original schedule. An interruption needs a record of the last job before the stop and the first one after it. Which records could you use to check the time lost in each case?",
+        "notes": {
+          "amodei": "training-delay.s02#new-run",
+          "openai": "oa-reported-pause.s02#r8-2"
+        }
+      },
+      "fourteen-days-example>oa-september-pause": {
+        "question": "Would tomorrow’s model automatically have to wait?",
+        "reason": "Take another model that qualifies under the same rule but has seen no incident. Would the lab already know when it could first use that model for research?",
+        "notes": {
+          "amodei": "fourteen-day-experiment.s02#trial-scope",
+          "openai": "oa-reported-pause.s02#r8-1"
+        }
+      },
+      "release-delay-example>oa-september-pause": {
+        "question": "Which date would a customer notice?",
+        "reason": "Mark the day staff stopped work, the day the company told the public and the date a customer could first use the model. A change to one date need never change the others.",
+        "notes": {
+          "amodei": "release-and-use-delays.s04#a1",
+          "openai": "oa-reported-pause.s02#r8-3"
+        }
+      },
+      "smaller-research-continues>oa-september-pause": {
+        "question": "Could the lab still improve a model it already had?",
+        "reason": "Follow one existing model through the interval. A record of improvements to it would tell you something that the start date of the next large run cannot.",
+        "notes": {
+          "amodei": "fn-8.s01#posttraining",
+          "openai": "oa-reported-pause.s02#r8-2"
+        }
+      },
+      "measurement-open>oa-perplexity-plus": {
+        "question": "Could the lab predict a result it has yet to see?",
+        "reason": "Ask for a forecast of the next model’s score on a task outside the code sample. Publish the forecast before the trial. Repeating that exercise would show when the prediction score is useful.",
+        "notes": {
+          "amodei": "capability-measurement.s02#metr-measures",
+          "openai": "oa-measurement.s01#r8-5"
+        }
+      },
+      "measurement-open>oa-publish-loss": {
+        "question": "Can two labs reproduce the same number?",
+        "reason": "Give both teams the same model and text. Compare how much preceding text they supply and how they divide it into tokens. A discrepancy here could survive even perfect agreement about the rule.",
+        "notes": {
+          "amodei": "capability-measurement.s02#1",
+          "openai": "oa-reported-pause.s04#r8-3"
+        }
+      },
+      "research-feedback>oa-perplexity-plus": {
+        "question": "Which part of the project got faster?",
+        "reason": "Time one complete experiment, including the search for a faster method and the checks on the result. A shortcut that saves minutes per run might pay for itself on the hundredth run.",
+        "notes": {
+          "amodei": "recursive-speed-limit.s03#astra-nano",
+          "openai": "oa-measurement.s01#astra-budgets"
+        }
+      },
+      "speed-pressure>oa-publish-loss": {
+        "question": "Would the apparent doubling survive a recount?",
+        "reason": "Keep the models and dates fixed and put the older scores back. Then keep the scoring rule fixed and add the internal models. The two changes answer different questions about the pace of progress.",
+        "notes": {
+          "amodei": "case-for-pacing.s01#old-scores",
+          "openai": "oa-reported-pause.s04#internal-dates"
+        }
+      },
+      "export-buffer>oa-national-stakes": {
+        "question": "What would count as buying time?",
+        "reason": "Name the safety work a lead is meant to protect and give it a completion date. Even a policy that preserves a lead can fail that test if the work never gets done.",
+        "notes": {
+          "amodei": "geopolitical-buffer.s04#dec1",
+          "openai": "oa-competition.s03#r8-2"
+        }
+      },
+      "evaluator-policy>oa-monitorability": {
+        "question": "Who can sample the runs that raised no alarm?",
+        "reason": "Take a random sample of unflagged work and let an outside team review it. Checking the alerts alone can tell you how many were mistakes, while leaving every missed case invisible.",
+        "notes": {
+          "amodei": "embedded-evaluators.s01#r8-1",
+          "openai": "oa-measurement.s02#counting"
+        }
+      },
+      "public-trust>oa-comparable-practice": {
+        "question": "Can the public see what the reviewer could not check?",
+        "reason": "Compare the questions the reviewer was hired to answer with the conclusions it was allowed to publish. A missing conclusion could reflect missing evidence, a publication restriction or both.",
+        "notes": {
+          "amodei": "embedded-evaluators.s02#3",
+          "openai": "oa-reported-pause.s01#future-access"
+        }
+      },
+      "internal-assessment-example>oa-safeguards-first": {
+        "question": "Did approval travel with the model?",
+        "reason": "An officer signs off a pilot for one team. The next team wants broader access. Ask whether the first decision covered the new use and who could refuse it.",
+        "notes": {
+          "amodei": "internal-risk-reports.s04#rso",
+          "openai": "oa-safeguards.s01#r8-3"
+        }
+      },
+      "embedded-access-example>oa-comparable-practice": {
+        "question": "Would a rival learn that a request was refused?",
+        "reason": "Imagine an assessor asks both labs for the same record. One declines. Even if the record must stay private, a dated explanation of the refusal would let a reader distinguish a missing check from a clean result.",
+        "notes": {
+          "amodei": "evaluator-access.s01#request",
+          "openai": "oa-reported-pause.s01#withheld"
+        }
+      },
+      "waiting-period-policy>oa-safeguards-first": {
+        "question": "Could an older model do the work in the meantime?",
+        "reason": "Follow the research team while the new model waits. If yesterday’s system can still do the work, the delay may barely affect the finish date. Does the older system need the same precautions?",
+        "notes": {
+          "amodei": "recursive-speed-limit.s08#r8-2",
+          "openai": "oa-safeguards.s01#r8-3"
+        }
+      },
+      "review-time>oa-human-relative-limit": {
+        "question": "How much of the interval can a reviewer use?",
+        "reason": "Start the reviewer’s clock when the evidence arrives. Stop it when a decision becomes irreversible. A fortnight on the schedule could leave a person only an afternoon to investigate.",
+        "notes": {
+          "amodei": "recursive-speed-limit.s09#time-to-react",
+          "openai": "oa-limits.s01#expert-clock"
+        }
+      },
+      "fourteen-days-example>oa-safeguards-first": {
+        "question": "What starts the clock if a lab keeps training?",
+        "reason": "Take a model that staff can already use and that receives another update tomorrow. Does the waiting period begin at the first usable version, the last update or a named training stage?",
+        "notes": {
+          "amodei": "fourteen-day-experiment.s02#trial-scope",
+          "openai": "oa-safeguards.s01#r8-3"
+        }
+      },
+      "safety-work-exception>oa-safeguards-first": {
+        "question": "Where did the results of the safety work go?",
+        "reason": "An allowed safety experiment reveals a faster way to train the next model. Check whether the lab kept the finding separate, shared it immediately or waited before using it.",
+        "notes": {
+          "amodei": "fn-3.s01#r8-1",
+          "openai": "oa-safeguards.s01#r8-3"
+        }
+      },
+      "safety-review-methods>oa-monitorability": {
+        "question": "Would the same reviewer notice the change during training?",
+        "reason": "Give the reviewer a sample from early and late in a run without saying which is which. Then check whether the procedure that found the problem afterwards could have found it in time to intervene.",
+        "notes": {
+          "amodei": "algorithm-safety-review.s01#astra-checkpoints",
+          "openai": "oa-measurement.s02#retrospective"
+        }
+      },
+      "internal-rollout>oa-monitoring-trend": {
+        "question": "Did staff see more problems because more people had access?",
+        "reason": "Count reports per comparable task and check who had the opportunity to report. More complaints can reflect a wider rollout, a change in reporting habits or a change in the model.",
+        "notes": {
+          "amodei": "release-and-use-delays.s05#reports",
+          "openai": "oa-measurement.s02#model-seven"
+        }
+      },
+      "risk-assessment-policy>oa-monitorability": {
+        "question": "What result would actually stop the rollout?",
+        "reason": "Ask the decision-maker to state a stopping condition before seeing the grades. If the grader changes halfway through, try the old cases again before deciding that the model crossed the line.",
+        "notes": {
+          "amodei": "risk-assessments.s04#same-reviewer",
+          "openai": "oa-measurement.s02#dec2"
+        }
+      },
+      "risk-shapeable>oa-monitoring-trend": {
+        "question": "Could the reviewer see what the user had changed?",
+        "reason": "Show one reviewer the finished file and another the sequence of edits. An apparently harmless change can mean something different once you know the user had just reversed it.",
+        "notes": {
+          "amodei": "safety-levers.s03#astra-context",
+          "openai": "oa-measurement.s02#astra-edits"
+        }
+      },
+      "pace-frontier>oa-human-control": {
+        "question": "Who can say no when the pause ends?",
+        "reason": "Compare the person who ordered the stop with the person who can authorise a restart. A delay gives people time to object. Whether an objection changes anything depends on who gets the final say.",
+        "notes": {
+          "amodei": "case-for-pacing.s04#2",
+          "openai": "oa-benefits.s04#astra-resume"
+        }
+      },
+      "ai-benefits>oa-ai-benefits": {
+        "question": "Whose work went uncounted?",
+        "reason": "Look for projects people declined to enter in a trial, then ask which saved hours workers themselves valued. Both choices affect how far a result on selected tasks can support a claim about wider benefits.",
+        "notes": {
+          "amodei": "public-updates.s02#which-tasks",
+          "openai": "oa-benefits.s01#value-of-work"
+        }
+      },
+      "risk-shapeable>oa-human-control": {
+        "question": "Could the person catch the next mistake alone?",
+        "reason": "Grade the assistant’s explanation today. Tomorrow, give the person a new example containing a subtle error. A good reply can earn full marks on the first test while the person still struggles on the second.",
+        "notes": {
+          "amodei": "risk-is-shaped.s01#unaided",
+          "openai": "oa-purpose.s01#agency-score"
+        }
+      },
+      "single-company-defection>oa-competitive-pressure": {
+        "question": "What happens at the second lab after the first moves?",
+        "reason": "Suppose one lab releases early. Check whether its rival’s rules still require the same evidence the next morning. A single decision could alter the standard for everyone else.",
+        "notes": {
+          "amodei": "collective-action.s05#r8-1",
+          "openai": "oa-reported-pause.s03#r8-1"
+        }
+      },
+      "six-week-delay-example>oa-competitive-pressure": {
+        "question": "Would six weeks cost both rivals the same amount?",
+        "reason": "Put the delay on each lab’s own calendar. One might miss a launch while the other finishes work already planned. A gap on a public benchmark tells you little about either calendar.",
+        "notes": {
+          "amodei": "training-delay.s03#6",
+          "openai": "oa-safeguards.s02#r8-2"
+        }
+      },
+      "safety-gate-policy>oa-safeguards-first": {
+        "question": "Can the person who spots a failure stop the work?",
+        "reason": "Trace one warning from detection through authorisation to the last action the system can take. A quick response after an order can coexist with a long wait for someone to give it.",
+        "notes": {
+          "amodei": "safety-thresholds.s05#r8-1",
+          "openai": "oa-safeguards.s01#r10-1"
+        }
+      },
+      "safety-gate-policy>oa-monitorability": {
+        "question": "Would catching the tenth attempt be good enough?",
+        "reason": "Suppose a monitor is very likely to notice a pattern eventually. Ask how much harm the first missed attempt could do. That decides whether repeated chances to detect it are reassuring.",
+        "notes": {
+          "amodei": "safety-thresholds.s05#r8-1",
+          "openai": "oa-measurement.s02#counting"
+        }
+      },
+      "internal-exposure>oa-safeguards-first": {
+        "question": "What changed when the model got its first tools?",
+        "reason": "Follow a model that stays inside the company. If a new permission lets it affect people outside the lab, ask whether anyone had to repeat the assessment before granting that permission.",
+        "notes": {
+          "amodei": "risk-assessments.s03#2",
+          "openai": "oa-safeguards.s01#r8-3"
+        }
+      },
+      "geopolitical-objection>oa-national-stakes": {
+        "question": "How much safety work would actually cost the lead?",
+        "reason": "Choose a task where a foreign competitor could plausibly catch up. Estimate the lead on that task and how much of the proposed review could run alongside development.",
+        "notes": {
+          "amodei": "geopolitical-buffer.s01#r8-1",
+          "openai": "oa-competition.s03#r8-2"
+        }
+      },
+      "coordinate-with-controls>oa-shared-interest": {
+        "question": "Could the countries agree on the danger and reject the deal?",
+        "reason": "Try separating a joint commitment to investigate a risk from an agreement about who can obtain computing power. A government might accept the first and see the second as a permanent disadvantage.",
+        "notes": {
+          "amodei": "september-plan.s01#r8-2",
+          "openai": "oa-competition.s04#r8-1"
+        }
+      },
+      "spend-a-lead>oa-three-interests": {
+        "question": "Who gets the benefit of an extra month?",
+        "reason": "Suppose a policy extends the lead by one month. A company can run another experiment or allow a longer review. Which choice would change the risk to people outside the countries competing?",
+        "notes": {
+          "amodei": "geopolitical-buffer.s05#19",
+          "openai": "oa-competition.s04#r8-1"
+        }
+      },
+      "blocking-authority>oa-society-chooses-limit": {
+        "question": "Who could challenge the decision?",
+        "reason": "Imagine a regulator blocks a release on grounds the public never debated. Ask who chose the criterion, who applied it and who can require a second hearing.",
+        "notes": {
+          "amodei": "testing-and-auditing.s03#r8-2",
+          "openai": "oa-measurement.s03#dec1"
+        }
+      },
+      "public-account>oa-publish-loss": {
+        "question": "Could a reader reconstruct the decision from the chart?",
+        "reason": "Pick a date on the published series. What did staff know then, which decision followed and did the company revise its judgement later? A score alone supplies none of that history.",
+        "notes": {
+          "amodei": "public-updates.s01#risk-alignment",
+          "openai": "oa-reported-pause.s04#r8-1"
+        }
+      },
+      "sensitive-review>oa-safeguards-first": {
+        "question": "Could a second reviewer repeat the check in private?",
+        "reason": "Set aside what can safely be published. Can another qualified team inspect the evidence, use the same criterion and explain any difference in verdict?",
+        "notes": {
+          "amodei": "risk-assessments.s05#r8-2",
+          "openai": "oa-safeguards.s01#r8-2"
+        }
+      },
+      "sensitive-review>oa-comparable-practice": {
+        "question": "Would the public know what was withheld?",
+        "reason": "Compare two omissions. A reviewer saw a document but could not quote it. Another never saw it. A short statement about access could distinguish the two without exposing the document.",
+        "notes": {
+          "amodei": "risk-assessments.s05#r8-3",
+          "openai": "oa-reported-pause.s01#withheld"
+        }
+      },
+      "independent-audit-policy>oa-standard-design": {
+        "question": "Would the test find a problem known to be there?",
+        "reason": "Give each assessor a case in which the behaviour is already known to change. A clean result on the real audit carries less weight if the method also misses the known change.",
+        "notes": {
+          "amodei": "testing-and-auditing.s01#controls",
+          "openai": "oa-safeguards.s03#clean-review"
+        }
+      },
+      "blocking-authority>oa-standard-design": {
+        "question": "Could another lab meet the rule a different way?",
+        "reason": "Ask the official to name the risk that warranted the veto. If a second company can address the same risk by a different method, would the official let it proceed?",
+        "notes": {
+          "amodei": "testing-and-auditing.s03#r8-2",
+          "openai": "oa-safeguards.s03#r8-1"
+        }
+      },
+      "safety-review-methods>oa-standard-design": {
+        "question": "Would the finding survive a change of instructions?",
+        "reason": "First hold the model fixed and change the instructions. Then keep the instructions and change the model. If the effect of the instructions varies by version, a reviewer needs to see all four results.",
+        "notes": {
+          "amodei": "algorithm-safety-review.s01#earlier-build",
+          "openai": "oa-safeguards.s03#instructions"
+        }
+      }
     }
   },
   "comparisons": {
@@ -25270,6 +26201,15 @@
           "text": "Lifland and Dean compare two rules a lab could audit, one about how much computing power goes to research and one about how soon a new model can help. Neither directly measures the gap between people and AI.",
           "pair_ids": [
             "plain-cap-alternative>oa-two-principles"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "shen-tamkin-revision-2026-11-23",
+          "source_index": 0,
+          "text": "The developers who practised with AI did worse on a test they took alone. Checking an assistant’s work can depend on skills the user has had little chance to practise.",
+          "pair_ids": [
+            "research-feedback>oa-understanding-control"
           ]
         }
       ],
@@ -26061,6 +27001,15 @@
           "pair_ids": [
             "independent-audit-policy>oa-standard-design"
           ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "astra-conversation-choice-2026-12-11",
+          "source_index": 2,
+          "text": "OpenAI gives specially written cases equal weight and also tests on conversations drawn from use. The mix of situations can change an overall score.",
+          "pair_ids": [
+            "independent-audit-policy>oa-standard-design"
+          ]
         }
       ]
     },
@@ -26200,6 +27149,24 @@
           "pair_ids": [
             "pace-frontier>oa-human-control"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "shen-tamkin-revision-2026-11-23",
+          "source_index": 2,
+          "text": "On an unaided quiz, programmers who had learnt with an assistant fell furthest behind on questions about finding errors.",
+          "pair_ids": [
+            "risk-shapeable>oa-human-control"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "astra-conversation-choice-2026-12-11",
+          "source_index": 0,
+          "text": "OpenAI graded how well replies helped users understand and choose. To test what users learnt, someone would have to follow up with them.",
+          "pair_ids": [
+            "risk-shapeable>oa-human-control"
+          ]
         }
       ],
       "crux": "Imagine two tutors built on the same model. One hands over an answer. The other gives a hint and waits. Amodei’s argument gives the developer a reason to ask which design reduces harm. OpenAI’s aim of empowering people raises a further question. What can the pupil do tomorrow without the tutor?"
@@ -26315,6 +27282,15 @@
           "event_id": "anthropic-rd-risk-update-2026-12-10",
           "source_index": 9,
           "text": "Anthropic estimates that its task tests are about a quarter as sensitive to differences near Model 7 as they are near the middle of its scale.",
+          "pair_ids": [
+            "measurement-open>oa-perplexity-plus"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "metr-expert-task-time-2025-03-19",
+          "source_index": 0,
+          "text": "METR used the time a skilled person needed for a task to estimate its difficulty. This gives a second measure to compare with prediction scores.",
           "pair_ids": [
             "measurement-open>oa-perplexity-plus"
           ]

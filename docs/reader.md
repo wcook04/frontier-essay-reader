@@ -8,6 +8,8 @@ A sentence may address several questions. If you follow a quotation from Compare
 
 A blue link opens the passages behind that line, alongside the site’s reading of them. Use the blue menu to choose a different link or **All passages**. **Show on the reasoning map** puts the two claims and their authors on screen together. Choose **Show this link on the full map** to see where they fit in both arguments. Open a quotation and press `e` to read the other end in context. When several sentences belong to the same end, switching back returns to the last one you read. Open **Evidence for this link** for the dated accounts that bear on those two claims. Follow a date to the cited passage. Its source page marks where you came from and offers a way back, even after a reload.
 
+Each blue link has a question written for this site. Open it in Compare, on the map or beside a sentence. It suggests an observation that would help you judge the comparison. The two notes below it give a source for each passage. Choose a note title to see it beside the sentence, or choose the publisher to open the original source. On the map and in Compare, the address keeps the question open. Press `/` to find a question by its wording or its explanation.
+
 Open the dated records to check the evidence. The date takes you to the event, the source link opens the cited page or recording, and the event lists the comparisons that cite it. A link from an event to a sentence keeps that event open beside the text.
 
 A sentence’s timeline also links to events on the same subject. When you open one and choose **Back to the sentence**, the selected event appears in date order with the label **Related context**. The other background events stay on the wider timeline.

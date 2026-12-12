@@ -26,8 +26,8 @@ export type Route =
   | { view: "questions"; reader?: ReaderKind; edition?: EditionId; find?: string }
   | { view: "background"; piece?: number }
   | { view: "glossary"; term?: string }
-  | { view: "compare"; row?: string; pair?: string }
-  | { view: "map"; claim?: string; row?: string; pair?: string; context?: boolean; panel?: "links" | "evidence"; note?: string }
+  | { view: "compare"; row?: string; pair?: string; test?: boolean }
+  | { view: "map"; claim?: string; row?: string; pair?: string; test?: boolean; context?: boolean; panel?: "links" | "evidence"; note?: string }
   | { view: "sources"; source?: string; page?: number; second?: number; from?: string; event?: string; row?: string; ref?: number; pair?: string }
   | { view: "timeline"; event?: string; sentence?: string; row?: string; ref?: number; pair?: string };
 
@@ -51,11 +51,13 @@ export function parse(hash: string): Route {
   const params = new URLSearchParams(query);
   const point = params.get("r") || undefined;
   const pair = point ? params.get("pair") || undefined : undefined;
-  if (parts[0] === "compare") return { view: "compare", row: point, pair };
+  const test = pair && params.get("test") === "1" ? true : undefined;
+  if (parts[0] === "compare") return { view: "compare", row: point, pair, test };
   if (parts[0] === "map") {
     const claim = params.get("c") || undefined;
     const panel = claim && params.get("v");
     return { view: "map", claim, row: claim ? undefined : point, pair: claim ? undefined : pair,
+      test: claim ? undefined : test,
       context: !claim && pair && params.get("context") === "1" ? true : undefined,
       panel: panel === "links" || panel === "evidence" ? panel : undefined,
       note: panel === "evidence" ? params.get("n") || undefined : undefined };
@@ -152,6 +154,7 @@ export function href(route: Route): string {
   if ("pair" in route && params.has("r") && route.pair)
     params.set("pair", route.pair);
   if (route.view === "map" && route.context && params.has("pair")) params.set("context", "1");
+  if ((route.view === "compare" || route.view === "map") && route.test && params.has("pair")) params.set("test", "1");
   const query = params.toString();
   return `#/${path}${query ? `?${query}` : ""}`;
 }
