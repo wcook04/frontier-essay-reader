@@ -1858,6 +1858,16 @@
   text-align: right;
 }
 
+.src__answer {
+  display: grid;
+  gap: 0.12rem;
+  margin-top: 0.4rem;
+}
+
+.src__answer a {
+  justify-self: start;
+}
+
 .src__where q {
   color: var(--ink);
   quotes: "“" "”";

@@ -32,11 +32,19 @@ def check_graph_ports(browser):
       const subject = root.querySelector(".lg__subject").getBoundingClientRect();
       const reasons = [...root.querySelectorAll('.lg__group[data-side="before"]')];
       const wires = [...root.querySelectorAll(".lg__wires g")];
-      if (reasons.length !== 1 || targets.length !== 2 || wires.length !== 3)
-        throw new Error("Expected one incoming and two outgoing relations");
+      const peer = root.querySelector('.lg__group[data-side="beside"]').getBoundingClientRect();
+      if (reasons.length !== 1 || targets.length !== 2 || wires.length !== 4)
+        throw new Error("Expected three arrows and a cross-essay link");
       const projected = path => path.getPointAtLength(0).matrixTransform(path.getScreenCTM());
       return wires.flatMap((wire, index) => {
-        const tail = projected(wire.querySelector(".wire"));
+        const line = wire.querySelector(".wire");
+        const tail = projected(line);
+        if (line.dataset.rel === "comparison") {
+          if (wire.querySelector(".wire-head")) throw new Error("A comparison must not imply direction");
+          const end = line.getPointAtLength(line.getTotalLength()).matrixTransform(line.getScreenCTM());
+          return [Math.abs(tail.y - subject.bottom), Math.abs(tail.x - subject.left - subject.width / 2),
+                  Math.abs(end.y - peer.top), Math.abs(end.x - peer.left - peer.width / 2)];
+        }
         const tip = projected(wire.querySelector(".wire-head"));
         if (index < reasons.length) {
           const reason = reasons[index].getBoundingClientRect();
@@ -60,7 +68,7 @@ def check_graph_ports(browser):
             subject.wait_for()
             graph.locator(".wire-head").nth(2).wait_for(state="attached")
             assert graph.locator(".lg__group .claim__title").all_text_contents() == [
-                "AI can help people find and fix faults",
+                "AI can help people find and fix faults", "People must stay in control of the future",
                 "AI should be built with time for safety", "A company can encourage rivals to be safer",
             ]
             page.evaluate("document.fonts.ready")
@@ -82,6 +90,22 @@ def check_graph_ports(browser):
                 attached()
                 box = subject.bounding_box()
                 assert all(abs(box[k]-resting[k]) < 1 for k in ["x","y","width","height"]), (width, motion, resting, box)
+            # Some claims have two groups below the subject. Both must be
+            # attached to it and the cross-essay line must be distinguishable.
+            page.goto(URL + "/#/read/openai/oa-measurement.s02?c=oa-monitorability")
+            graph.locator(".wire[data-rel=comparison]").wait_for(state="attached")
+            graph.locator(".wire[data-rel=complements]").wait_for(state="attached")
+            for key in ["0", "+", "-"]:
+                graph.locator(".lg__subject").press(key)
+                page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                for group, rel in [("compare", "comparison"), ("beside", "complements")]:
+                    bounds = graph.locator(f'[data-group="{group}"]').bounding_box()
+                    end = graph.locator(f".wire[data-rel={rel}]").evaluate("""path => {
+                      const tip = path.getPointAtLength(path.getTotalLength()).matrixTransform(path.getScreenCTM());
+                      return [tip.x, tip.y];
+                    }""")
+                    assert abs(end[0] - bounds["x"] - bounds["width"] / 2) < 1.5
+                    assert abs(end[1] - bounds["y"]) < 1.5
             print("connected graph", {"width": width, "height": height, "motion": motion})
         finally:
             page.close()
@@ -167,6 +191,32 @@ def check_linked_views(browser):
         page.wait_for_url("**/read/amodei/**")
         assert title.inner_text().startswith("Should new models wait")
 
+        # Switching twice must return to the original quotation, even when
+        # more than one sentence on that side addresses the same question.
+        page.keyboard.press("e")
+        page.wait_for_url("**/read/openai/oa-safeguards.s01?v=compare&r=waiting-versus-capability")
+
+        page.goto(URL + "/#/read/amodei/risk-is-shaped.s01?v=sources")
+        group = page.locator(".srcs--answers .src", has_text="Excessive Agency")
+        assert group.locator(".src__answer").first.inner_text()
+        assert group.locator(".src__answer").count() == 2
+        assert "Complete mediation" in group.inner_text()
+        group.locator('a[href$="q=4"]').click()
+        page.locator(".ask[data-open]", has_text="Why enforce permissions").wait_for()
+        page.keyboard.press("/")
+        field.fill("who owned the process")
+        page.locator(".search__hit", has_text="Research note").first.click()
+        page.locator('.snote[data-open] a[href*="map?c=risk-shapeable"]').click()
+        page.locator(".map-panel .snote[data-open]", has_text="Excel").wait_for()
+
+        page.goto(URL + "/#/read/amodei/release-and-use-delays.s03?q=1")
+        primary = page.locator(".ask[data-open] .snote__source")
+        primary.first.wait_for()
+        assert primary.count() == 2
+        primary.last.locator('a[href*="sources?s="]').click()
+        page.locator('.srcnotes [data-origin] a[href$="q=1"]').wait_for()
+        page.go_back()
+        primary.last.wait_for()
         page.goto(URL + "/#/map?c=speed-pressure&v=evidence&n=case-for-pacing.s01%23slope")
         page.locator('.map-panel .snote[data-open] a[href*="read/amodei/"]').click()
         page.locator('.pane .snote[data-open] a[href$="#page=39"]').wait_for()

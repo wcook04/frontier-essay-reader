@@ -360,6 +360,7 @@ class Corpus:
         # The map cites a selected subset of the sentence notes by ID. Resolve
         # them after the editorial corrections and source locators are applied.
         self._evidence_by_claim = {}
+        self._claims_by_note: dict[str, list[dict]] = defaultdict(list)
         for key, ids in self._claim_evidence.items():
             require(key in self._argument["nodes"], f"unknown evidence claim: {key}")
             available = {note["id"]: {**note, "sentence_id": sid} for sid in self._argument["nodes"][key]["sentence_ids"]
@@ -367,6 +368,8 @@ class Corpus:
             require(isinstance(ids, list), f"{key}: expected a list of evidence IDs")
             known(ids, available, f"{key}: evidence must belong to an anchored sentence")
             self._evidence_by_claim[key] = [available[nid] for nid in ids]
+            for nid in ids:
+                self._claims_by_note[nid].append({"id": key, "title": self._argument["nodes"][key]["title"]})
         self._validate_events()
         self._validate_research()
         self._validate_commentary()
@@ -846,6 +849,22 @@ class Corpus:
                         f"{label}: cites an unknown source, or gives a place with no source")
                 if source:
                     _passage_fields(item, source, label)
+                also = item.get("also", [])
+                require(isinstance(also, list) and (not also or bool(source)),
+                        f"{label}: additional citations need a primary source and a list")
+                seen = set()
+                for passage in [item, *also] if source else []:
+                    require(isinstance(passage, dict) and (passage is item or
+                            set(passage) <= {"source_id", "locator", "pdf_page", "clip"}),
+                            f"{label}: invalid additional citation")
+                    key = passage.get("source_id")
+                    require(isinstance(key, str) and key in self._cited_sources, f"{label}: unknown source")
+                    citation = self._citation(passage)
+                    if passage is not item:
+                        _nonempty_text(citation["locator"], f"{label}.also.locator")
+                    address = (citation["source"]["url"], citation["locator"])
+                    require(address not in seen, f"{label}: duplicate answer citation")
+                    seen.add(address)
             for link in row["connects"]:
                 require(link["sentence_id"] in self._sentences and link["sentence_id"] != sid, f"{sid}: links to an unknown sentence")
                 _nonempty_text(link["how"], f"{sid}.connects")
@@ -1038,6 +1057,10 @@ class Corpus:
 
     def source(self, key: str) -> dict:
         """Return a shared source and the passages or findings where it is used."""
+        # Editorial citations can name an older source ID for the same document.
+        # Resolve that name without publishing duplicate catalogue entries.
+        if key not in self._sources and key not in self._supplemental_sources and key in self._cited_sources:
+            key = self._catalog_ids.get(_same_page(self._cited_sources[key]["url"]), key)
         if key in self._additional_sources:
             return {"id": key, **self._additional_sources[key], "citations": [], "finding_ids": []}
         source = self._sources[key] if key in self._sources else self._supplemental_sources[key]
@@ -1090,7 +1113,10 @@ class Corpus:
                 add(note, sid, "note")
             for index, item in enumerate(self._commentary.get(sid, {}).get("questions", [])):
                 if item["source_id"]:
-                    add(self._citation_use(item, f"{sid}?{index + 1}", item["q"]), sid, "question", index + 1)
+                    for ordinal, ref in enumerate([item, *item.get("also", [])], 1):
+                        # Older links to the first citation must keep working.
+                        occurrence = f"{sid}?{index + 1}" + (f".{ordinal}" if ordinal > 1 else "")
+                        add(self._citation_use(ref, occurrence, item["q"]), sid, "question", index + 1)
             for index, cite in enumerate(self._commentary.get(sid, {}).get("cites", [])):
                 add(self._citation_use(cite, f"{sid}~{index + 1}", cite["quote"]), sid, "phrase", index + 1)
         for event in self._events:
@@ -1157,15 +1183,14 @@ class Corpus:
         return {"id": reference_id, "heading": heading, "url": source["url"], "source_title": source["title"],
                 "source_id": source["id"], **{field: citation[field] for field in ("clip", "pdf_page", "locator") if field in citation}}
 
-    @staticmethod
-    def _source_note(ref: dict) -> dict:
-        fields = ["id", "heading", "sentence_id", "use"]
-        if "number" in ref:
-            fields.append("number")
-        for field in ("clip", "pdf_page"):
-            if field in ref:
-                fields.extend(("url", "locator", field))
-        return {field: ref[field] for field in fields}
+    def _source_note(self, ref: dict) -> dict:
+        # Each use has a location, even when several share a URL. A section
+        # heading is just as important to a reader as a PDF page or a clip.
+        fields = ("id", "heading", "sentence_id", "use", "number", "url", "locator", "clip", "pdf_page")
+        item = {field: ref[field] for field in fields if field in ref}
+        if claims := self._claims_by_note.get(ref["id"]):
+            item["claims"] = claims
+        return item
 
     def _source_usage(self, page: str) -> dict:
         notes = self._source_uses.get(page, [])
@@ -1316,7 +1341,8 @@ class Corpus:
         lead = self._commentary.get(key)
         if lead is None:
             return {field: row[field] for field in ("kind", "explains", "open", "searched", "other_essay")}
-        questions = [{**{field: item[field] for field in ("q", "a", "for")}, **self._citation(item)}
+        questions = [{**{field: item[field] for field in ("q", "a", "for")}, **self._citation(item),
+                      **({"also": [self._citation(ref) for ref in item["also"]]} if item.get("also") else {})}
                      for item in lead["questions"]]
         links = [{**link, "edition_id": self._blocks[self._sentences[link["sentence_id"]]["anchor"]]["edition"]} for link in lead["connects"]]
         # The page counts a string in UTF-16 units, so the spans are given that way.
@@ -1436,14 +1462,23 @@ class Corpus:
             terms = [self._glossary[term]["label"] for term in row["term_ids"]]
             lead = self._commentary.get(key, {})
             asked = [{"q": item["q"], "a": item["a"], "for": item["for"]} for item in lead.get("questions", [])]
-            record = {"id": key, "edition_id": edition_id, "text": row["original_text"],
+            # Keep the long text in the on-demand search object. The catalogue
+            # owns the locator and map links, joined by the unique occurrence ID.
+            evidence = [{"id": item["id"], "text": item["text"], "tells": item.get("tells", "")}
+                        for item in self._ordered_notes(key)]
+            record = {"id": key, "edition_id": edition_id, "text": row["original_text"], "notes": evidence,
                       "plain_language": note["plain_language"], "commentary": lead.get("commentary", ""), "questions": asked,
                       "topic_ids": row["topic_ids"], "terms": terms}
             self._search_rows.append(record)
             explains = self._research.get(key, {}).get("explains", "")
             answers = [item["a"] for item in lead.get("questions", [])]
+            evidence_text = " ".join(item.get(field, "") for item in self._notes.get(key, [])
+                                     for field in ("heading", "text", "tells", "locator"))
+            locations = [ref["locator"] for item in (*lead.get("questions", []), *lead.get("cites", []))
+                         for ref in (item, *item.get("also", [])) if ref.get("locator")]
             self._search_tokens.append(set(_words(" ".join([record["text"], record["plain_language"], note["reader_context"], explains,
-                                                            record["commentary"], *(item["q"] for item in asked), *answers, *terms]))))
+                                                            record["commentary"], *(item["q"] for item in asked), *answers, *terms,
+                                                            evidence_text, *locations]))))
 
     def search_index(self) -> list[dict]:
         """Return the on-demand search payload using stable statement IDs."""
@@ -1464,7 +1499,8 @@ class Corpus:
             if edition_id is not None and row["edition_id"] != edition_id or not tokens <= vocabulary:
                 continue
             author = " ".join(_words(row["text"]))
-            note = " ".join(_words(" ".join([row["plain_language"], row["commentary"], *(item[field] for item in row["questions"] for field in ("q", "a"))])))
+            note = " ".join(_words(" ".join([row["plain_language"], row["commentary"], *(item[field] for item in row["questions"] for field in ("q", "a")),
+                                            *(item[field] for item in row["notes"] for field in ("text", "tells"))])))
             score = 2 if normalized in author else int(normalized in note)
             ranked.append((-score, i, row))
         return [row for _, _, row in sorted(ranked)[:limit]]

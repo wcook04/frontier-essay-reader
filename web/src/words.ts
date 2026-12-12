@@ -114,6 +114,9 @@ export const RELATION: Record<Relation, { name: string; incoming: string; outgoi
 };
 export const EVIDENCE = {
   open: "Where this source is used",
+  onMap: (title: string) => `On the map · ${title}`,
+  answers: "Sources for the answers",
+  returnToQuestion: (q: string) => `Read the answer to “${q}”`,
   timeline: "Events this source documents",
   planned: "Planned for ",
   uses: "Passages that cite this source",
@@ -140,12 +143,13 @@ export const EVIDENCE = {
 
 export const SEARCH = {
   prompt: "Search both essays and their notes",
-  help: "Search both essays, explanations, questions, answers, map claims, comparisons, research note headings, timeline entries and source titles.",
+  help: "Search both essays, explanations, questions, answers, map claims, comparisons, research notes, timeline entries, titles and locations within sources.",
   claim: "Reasoning map",
   both: "Amodei and OpenAI",
   comparison: "Compare",
   outside: "Compare · Outside the essays",
   note: "Research note",
+  locator: "In the source",
   event: "Timeline",
   planned: "Planned",
   empty: "No result contains all those words.",

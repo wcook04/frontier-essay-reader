@@ -24,7 +24,7 @@ EDITORIAL_FIELDS = {
 }
 READING_FIELDS = {"commentary", "cites", "questions", "questions_add", "connects", "caveat", "other_essay", "notes_first"}
 CITE_FIELDS = {"start", "end", "quote", "source_id", "locator", "clip", "pdf_page"}
-QUESTION_FIELDS = {"q", "a", "for", "source_id", "locator", "clip", "pdf_page"}
+QUESTION_FIELDS = {"q", "a", "for", "also", "source_id", "locator", "clip", "pdf_page"}
 READING_LISTS = {"cites": CITE_FIELDS, "questions": QUESTION_FIELDS, "questions_add": QUESTION_FIELDS,
                  "connects": {"sentence_id", "how"}}
 SOURCE_FIELDS = {"url", "title", "publisher", "date", "kind", "party"}

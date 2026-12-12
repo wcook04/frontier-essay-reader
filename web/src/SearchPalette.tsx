@@ -44,12 +44,21 @@ export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[
       ...row.terms.map((term) => passage(term, SEARCH.term, 1)),
     ],
   }));
+  const notes = new Map(rows.flatMap((row) => (row.notes ?? []).map((note) => [note.id, note] as const)));
   const date = (s: IndexedSource) => s.date || ("published" in s && s.published) || "";
   const newest = [...sources].sort((a, b) => date(b).localeCompare(date(a)));
   for (const source of newest) {
     entries.push({ source, fields: [passage(source.title, SEARCH.source, 5)] });
-    for (const note of source.notes)
-      if (note.use === "note") entries.push({ source, note, fields: [passage(note.heading, SEARCH.note, 3)] });
+    for (const note of source.notes) {
+      const fields: Passage[] = [];
+      if (note.use === "note") {
+        fields.push(passage(note.heading, SEARCH.note, 3));
+        const body = notes.get(note.id);
+        if (body) fields.push(passage(body.tells, SEARCH.note, 2), passage(body.text, SEARCH.note, 2));
+      }
+      if (note.locator) fields.push(passage(note.locator, SEARCH.locator, 1));
+      if (fields.length) entries.push({ source, note, fields });
+    }
   }
   for (const event of [...events].reverse())
     entries.push({ event, fields: [passage(event.title, SEARCH.event, 4), passage(event.text, SEARCH.event, 2),

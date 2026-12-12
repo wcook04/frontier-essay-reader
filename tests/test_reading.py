@@ -130,6 +130,31 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(c.catalog()["counts"]["notes"], len(rows))
         self.assert_rejected(lambda d: d["sentences"].pop("personal-motivation.s01"), "unassigned|unknown|coverage")
 
+    def test_note_search_and_reverse_map_links_match_the_reading(self):
+        c = self.reader
+        catalog = c.source_catalog()
+        actual = {(ref["id"], claim["id"], claim["title"])
+                  for row in catalog["sources"] + catalog["cited_in_notes"]
+                  for ref in row["notes"] for claim in ref.get("claims", [])}
+        expected = {(note["id"], key, claim["title"])
+                    for key, claim in c.full_graph()["nodes"].items() for note in claim["evidence"]}
+        self.assertEqual(actual, expected)
+        for row in c.search_index():
+            notes = c.statement(row["id"])["notes"]
+            self.assertEqual(row["notes"], [{"id": n["id"], "text": n["text"], "tells": n.get("tells", "")} for n in notes])
+        self.assertIn("risk-is-shaped.s01", {r["id"] for r in c.search("complete mediation")})
+        self.assertIn("oa-purpose.s01", {r["id"] for r in c.search("introductory physics class")})
+
+    def test_multiple_sources_for_one_answer(self):
+        statement = self.reader.statement("release-and-use-delays.s03")
+        q = statement["reading"]["questions"][0]
+        self.assertEqual([r["source"]["id"] for r in [q, *q["also"]]], ["openai-human-control", "amodei-part-2"])
+        def bad_question(data, refs):
+            data["sentences"]["oa-limits.s01"]["questions"][0]["also"] = refs
+        self.assert_rejected_commentary(lambda data: bad_question(data, [{"source_id": "missing"}]), "unknown source")
+        source = {"source_id": "amodei-part-2", "locator": "Voluntary Actions"}
+        self.assert_rejected_commentary(lambda data: bad_question(data, [source, source]), "duplicate answer citation")
+
     def test_every_note_source_is_listed_once(self):
         catalog = self.reader.source_catalog()
         notes = self.record["notes"]
@@ -138,6 +163,8 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(sorted(each for each in listed if "#" in each), sorted(note["id"] for rows in notes["sentences"].values() for note in rows))
         commentary = self.record["commentary"]["sentences"]
         answers = [f"{sid}?{index + 1}" for sid, row in commentary.items() for index, item in enumerate(row["questions"]) if item["source_id"]]
+        answers.extend(f"{sid}?{index + 1}.{ordinal}" for sid, row in commentary.items()
+                       for index, item in enumerate(row["questions"]) for ordinal, _ in enumerate(item.get("also", []), 2))
         # And for the phrases of a sentence's paragraph that cite it ("sentence~n").
         phrases = [f"{sid}~{index + 1}" for sid, row in commentary.items() for index, _cite in enumerate(row.get("cites", []))]
         self.assertEqual(sorted(each for each in listed if "#" not in each), sorted(answers + phrases))
@@ -177,14 +204,20 @@ class ReadingTests(unittest.TestCase):
                 self.assertIn(sid, row["sentence_ids"])
                 statement = statements[sid]
                 if ref["use"] == "note":
-                    self.assertIn(ref["id"], {note["id"] for note in statement["notes"]})
+                    note = next(note for note in statement["notes"] if note["id"] == ref["id"])
+                    self.assertEqual((ref["url"], ref["locator"]), (note["url"], note["locator"]))
                 elif ref["use"] == "question":
                     question = statement["reading"]["questions"][ref["number"] - 1]
                     self.assertEqual(ref["heading"], question["q"])
+                    ordinal = ref["id"].split("?")[1].partition(".")[2]
+                    use = question["also"][int(ordinal) - 2] if ordinal else question
+                    self.assertEqual((ref["url"], ref["locator"]), (use["source"]["url"], use["locator"]))
+                    self.assertEqual(c.source(use["source"]["id"])["id"], key)
                 else:
                     self.assertEqual(ref["use"], "phrase")
                     reading = statement["reading"]
                     cite = reading["cites"][ref["number"] - 1]
+                    self.assertEqual((ref["url"], ref["locator"]), (cite["source"]["url"], cite["locator"]))
                     chars = reading["commentary"].encode("utf-16-le")
                     self.assertEqual(ref["heading"], chars[cite["start"] * 2:cite["end"] * 2].decode("utf-16-le"))
         self.assertIn("personal-motivation.s01", sources["pace-frontier-part-1"]["sentence_ids"])

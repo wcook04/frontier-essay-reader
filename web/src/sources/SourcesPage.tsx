@@ -16,7 +16,7 @@ import "./sources.css";
 function matches(row: SourceRow | CitedRow, words: string) {
   if (!words) return true;
   const values = [row.title, host(row.url), row.kind && plain(row.kind), row.party && PARTY[row.party],
-    "publisher" in row && row.publisher, ...row.notes.map((n) => n.heading)];
+    "publisher" in row && row.publisher, ...row.notes.flatMap((n) => [n.heading, n.locator])];
   return values.some((v) => v && v.toLowerCase().includes(words));
 }
 
@@ -192,6 +192,11 @@ function NoteLinks({ notes, corpus }: { notes: NoteRef[]; corpus: Corpus }) {
               <a href={href(evidenceRoute(side, note))} title={firstWords(corpus.editions[side].text(note.sentence_id))}>
                 {note.heading}
               </a>{" "}
+              {note.claims?.map((claim) => (
+                <a key={claim.id} className="srcnotes__locator" href={href({ view: "map", claim: claim.id, panel: "evidence", note: note.id })}>
+                  {EVIDENCE.onMap(claim.title)}
+                </a>
+              ))}
               {note.url && note.locator && (
                 <a className="out srcnotes__locator" href={note.url} target="_blank" rel="noopener">{note.locator}{"\u00a0"}<OutGlyph /></a>
               )}

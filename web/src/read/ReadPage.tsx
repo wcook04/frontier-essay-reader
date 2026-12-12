@@ -19,6 +19,7 @@ import "./read.css";
 const EssaySources = lazy(() => import("../sources/EssaySources").then((m) => ({ default: m.EssaySources })));
 
 type ReadRoute = Extract<Route, { view: "read" }>;
+type PickEvidence = { ask?: number; note?: string; cite?: number };
 
 const editable = (target: EventTarget | null) => target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
 const POINT_DWELL = 160;
@@ -195,9 +196,11 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     const row = edition.marks.get(subject);
     const point = comparison ?? row?.comparison_ids[0];
     if (!point) return setPeer(null);
-    // The comparison rows are in each statement; the first peer is enough for the switch, and the
-    // sections already name the comparison, so read it from the other essay's marks.
-    const peer = corpus.editions[other].order.find((id) => corpus.editions[other].marks.get(id)!.comparison_ids.includes(point));
+    // Switching back should recover the paragraph we were reading, even if
+    // several passages in the other essay answer the same question.
+    const last = place.last[other];
+    const matches = (id: string) => corpus.editions[other].marks.get(id)?.comparison_ids.includes(point);
+    const peer = comparison && last && matches(last) ? last : corpus.editions[other].order.find(matches);
     setPeer(peer ?? null);
   }, [subject, route.edition, edition, corpus, other, comparison]);
   useEffect(() => () => setPeer(null), []);
@@ -257,13 +260,12 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     [pin, follow, edition, select, route.pane],
   );
   const setView = useCallback(
-    (view: PaneView) => {
-      // Choosing a view keeps the sentence in hand: a followed sentence becomes the selection.
-      const sentence = pin ?? point ?? follow;
-      if (sentence) select(sentence, view, !!pin);
-      else navigate({ view: "read", edition: route.edition, pane: view });
+    (view: PaneView, target?: PickEvidence) => {
+      // The URL of an opened note, answer or citation is also its share link.
+      navigate({ view: "read", edition: route.edition, sentence: subject ?? undefined, pane: view,
+        claim: route.claim, row: comparison, ...target }, { replace: !!pin });
     },
-    [pin, point, follow, route.edition, select],
+    [pin, subject, route.edition, route.claim, comparison],
   );
   const setClaim = useCallback(
     (claim: string | null) => {

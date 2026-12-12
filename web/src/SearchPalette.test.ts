@@ -79,6 +79,17 @@ describe("following a source", () => {
     expect(findMatches(entries, words("owns a process"))[0].entry).toHaveProperty("note.id", note.id);
     expect(findMatches(entries, words("assessment is published"))[0].entry).toHaveProperty("event.id", event.id);
   });
+  it("finds evidence by its contents and opens the answer for an additional locator", () => {
+    const item = { ...row, notes: [{ id: note.id, text: "The assistant closed Excel", tells: "Check permission first" }] };
+    const other: NoteRef = { ...note, use: "question", id: "a?2.2", number: 2, locator: "Appendix on reviewer error" };
+    const index = buildSearchIndex([item], [{ ...secondary, notes: [note, other] }]);
+    for (const query of ["closed Excel", "permission first", "process Excel"])
+      expect(findMatches(index, words(query))[0].entry).toHaveProperty("note.id", note.id);
+    const [match] = findMatches(index, words("reviewer error"));
+    expect(match.fields[0].label).toBe(SEARCH.locator);
+    expect(match.entry).toHaveProperty("note.id", "a?2.2");
+    expect(href(evidenceRoute("amodei", other))).toBe("#/read/amodei/a?q=2");
+  });
   it("ignores malformed links and invalid citation numbers", () => {
     expect(parse("#/read/amodei/%ef?q=-1&cite=2.5")).toMatchObject({ view: "read", ask: undefined, cite: undefined });
   });

@@ -238,6 +238,7 @@ export interface PrimerDoc {
 /** The kind of reader a question is for; empty is any reader. */
 export type ReaderKind = "" | "economics" | "law" | "technical" | "security" | "history" | "policy" | "international" | "business";
 export interface Question {
+  also?: Pick<Cite, "source" | "locator">[];
   q: string;
   a: string;
   for: ReaderKind;
@@ -457,6 +458,7 @@ export interface TimelineDoc {
 
 /** A research note as a list names it: its heading and the sentence it sits beside. */
 export interface NoteRef {
+  claims?: { id: string; title: string }[];
   use: "note" | "question" | "phrase";
   number?: number;
   url?: string;
@@ -501,6 +503,7 @@ export interface SourceRow extends SourceCard {
 }
 
 export interface SearchRow {
+  notes?: { id: string; text: string; tells: string }[];
   id: string;
   edition_id: EditionId;
   text: string;

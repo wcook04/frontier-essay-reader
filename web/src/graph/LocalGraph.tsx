@@ -113,7 +113,9 @@ export function LocalGraph({ nodes, edges, subject, otherEssay, home, moreHref, 
       if (edge.comparison_id) add("compare", MAP_COMPARE.with(otherEssay), "beside", byId.get(other)!, edge);
       else add("beside", RELATION.complements.below, "beside", byId.get(other)!, edge);
     }
-    const list = [...groups.values()];
+    // A cross-essay link belongs next to the subject, even when several
+    // same-essay claims share the column and extend below the visible frame.
+    const list = [...groups.values()].sort((a, b) => Number(b.key === "compare") - Number(a.key === "compare"));
     return { center: byId.get(subject), before: list.filter((g) => g.side === "before"), after: list.filter((g) => g.side === "after"), beside: list.filter((g) => g.side === "beside") };
   }, [nodes, edges, subject, otherEssay]);
 
@@ -218,12 +220,19 @@ export function LocalGraph({ nodes, edges, subject, otherEssay, home, moreHref, 
       const gy = g.y + g.h / 2;
       list.push({ key: el.dataset.group!, d: run(c.x + c.w, c.y + c.h / 2 + spread(after.length, i), g.x, gy), head: arrow(g.x, gy), plain: false });
     });
-    const below = w.querySelector<HTMLElement>('.lg__group[data-side="beside"]');
-    const beside = box(below);
-    if (beside) {
-      const x = c.x + c.w / 2;
-      list.push({ key: below!.dataset.group!, d: `M${x} ${c.y + c.h} V${beside.y}`, head: null, plain: true });
-    }
+    // The two undirected groups are independent links to the subject. Use
+    // the side gutter for the second line so it never runs through a card.
+    const below = w.querySelectorAll<HTMLElement>('.lg__group[data-side="beside"]');
+    below.forEach((el, index) => {
+      const g = box(el)!;
+      const start = c.x + c.w / 2;
+      const end = g.x + g.w / 2;
+      const bottom = c.y + c.h;
+      const path = index === 0
+        ? `M${start} ${bottom} V${g.y}`
+        : `M${start + 12} ${bottom} v7 H${Math.max(c.x + c.w, g.x + g.w) + 8} V${g.y - 7} H${end} V${g.y}`;
+      list.push({ key: el.dataset.group!, d: path, head: null, plain: true });
+    });
     setWires((prior) => prior.length === list.length && prior.every((wire, i) => wire.key === list[i].key && wire.d === list[i].d && wire.head === list[i].head) ? prior : list);
   }, []);
 

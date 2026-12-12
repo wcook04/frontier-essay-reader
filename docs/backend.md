@@ -296,7 +296,9 @@ comparison uses `?v=compare&r=<point>`. The reader keeps a dated event in
 opens a note by its URL-encoded ID. A link beside the note opens the same ID under
 `?v=sources&n=<note>` on the original sentence. The search palette reads claims,
 comparisons and their cited accounts from the graph. It also searches the timeline’s event
-descriptions and qualifications.
+descriptions and qualifications. Search rows carry each research note’s ID, text
+and takeaway in `notes`. When search opens, the palette joins them to source records by
+occurrence ID so a match in a note or a source location opens the exact passage.
 
 The editorial layer can update an existing note’s viewer page with `notes_revised`.
 The registered PDF length still bounds the page. An entry in `primer_text` replaces the
@@ -310,10 +312,20 @@ entry in `source_index`. Existing named records keep their IDs. An otherwise unn
 record uses the first 16 hexadecimal digits of the SHA-256 of its normalised address,
 prefixed with `ref-`. The loader rejects duplicate keys. The address includes document
 query parameters. A registered clip or PDF page uses the parent document for indexing
-while retaining its own playback or viewer URL.
+while retaining its own playback or viewer URL. `Corpus.source()` resolves older editorial
+IDs that refer to the same document to the current catalogue entry.
 
-Each entry in a source’s `notes` identifies its `use`. A `note` points to a stable
-research note ID. A `question` or `phrase` carries a one-based `number` in the displayed
+Each question keeps its first citation in the existing fields. An optional `also` list
+holds additional references in reading order. Each requires a `source_id` and a
+`locator`, with an optional `pdf_page` or `clip`. The loader rejects duplicate references
+to the same URL and location in one answer. The first occurrence keeps its existing ID,
+for example `release-and-use-delays.s03?1`. The second appends `.2`. Both open question
+1 at `?q=1` and each keeps its own position in the source it cites.
+
+Each entry in a source’s `notes` identifies its `use` and preserves its own `url` and
+`locator`, including section names on ordinary web pages. A `note` points to a stable
+research note ID. Its optional `claims` list is the reverse of the argument map’s
+evidence references. A note can support more than one claim. A `question` or `phrase` carries a one-based `number` in the displayed
 sentence’s questions or citations. Two phrases with the same publisher URL can lead
 to different passages. The source’s sentence list includes direct event links, author
 citations, findings and editorial uses. Sentences linked only as event context are
