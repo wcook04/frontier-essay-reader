@@ -335,6 +335,33 @@ def check_linked_views(browser):
         page.locator('.srow--cited[data-open] a[href*="q=4"]').click()
         page.locator(".ask[data-open]", has_text="Can legislation allow technical thresholds to change?").wait_for()
 
+        # Two positions come from the very same article. Preserve which one
+        # the reader followed across the source catalogue and a reload.
+        page.goto(URL + "/#/map?c=oa-publish-loss&v=evidence")
+        reading = page.locator(".map-reading a")
+        reading.nth(1).press("Enter")
+        published = page.locator(".map-voice[data-open]")
+        published.locator('a[href*="sources?s=metr-perplexity-review"]').click()
+        origin = page.locator(".source-arguments li[data-origin]")
+        origin.wait_for()
+        page.reload()
+        origin.locator('a[href*="map?c=oa-publish-loss"]').click()
+        published.wait_for()
+        assert "no METR consensus" in published.inner_text()
+        # The panel changes height when entering the map. A selected row
+        # can exist in the DOM and still be below the phone screen.
+        assert published.evaluate("""el => {
+          const row = el.getBoundingClientRect();
+          const panel = el.closest(".map-panel");
+          const top = panel.querySelector(".map-tabs").getBoundingClientRect().bottom;
+          return row.top >= top - 1 && row.top < panel.getBoundingClientRect().bottom - 40;
+        }""")
+        published.locator(".map-reading__back").press("Enter")
+        page.wait_for_selector(".map-reading a:focus")
+        assert reading.nth(1).evaluate("a => document.activeElement === a")
+        reading.nth(2).click()
+        page.locator(".map-panel .snote[data-open]", has_text="same internal code").wait_for()
+
         # A reading on one passage must not inherit the other links from the same PDF.
         page.goto(URL + "/#/timeline?later=1")
         page.locator(".tlp__filter input").fill("missing parentheses")

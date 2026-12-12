@@ -24344,7 +24344,17 @@
             "source_id": "gates-economist-interview-2026-12-10",
             "url": "https://www.youtube.com/watch?v=AMhMZsPBm-g",
             "source_title": "The full Bill Gates interview: the AI risks no government is ready for",
-            "locator": "55:26–56:10 and 56:39–57:15"
+            "locator": "55:26–56:10 and 56:39–57:15",
+            "clips": [
+              {
+                "start": 3326,
+                "end": 3370
+              },
+              {
+                "start": 3399,
+                "end": 3435
+              }
+            ]
           }
         ],
         "sentence_ids": [
@@ -24375,7 +24385,13 @@
             "source_id": "kaplan-klimovic-eth-2026-12-10",
             "url": "https://www.youtube.com/watch?v=s0Pu4pS1v-I",
             "source_title": "Frontier AI: Navigating the Next Challenge | Jared Kaplan (Anthropic) at ETH Zurich",
-            "locator": "21:30–22:16"
+            "locator": "21:30–22:16",
+            "clips": [
+              {
+                "start": 1290,
+                "end": 1336
+              }
+            ]
           },
           {
             "who": "Amaç Herdağdelen, Hailey Joren and Alex Tamkin",
@@ -24419,7 +24435,13 @@
             "source_id": "lonsdale-thompson-2026-12-11",
             "url": "https://www.youtube.com/watch?v=M6U5lMw2N8Y",
             "source_title": "Palantir Co-Founder Joe Lonsdale on How AI Will Change War and Society",
-            "locator": "27:53–29:09"
+            "locator": "27:53–29:09",
+            "clips": [
+              {
+                "start": 1673,
+                "end": 1749
+              }
+            ]
           }
         ],
         "case_for": [
@@ -24469,7 +24491,13 @@
             "source_id": "gates-economist-interview-2026-12-10",
             "url": "https://www.youtube.com/watch?v=AMhMZsPBm-g",
             "source_title": "The full Bill Gates interview: the AI risks no government is ready for",
-            "locator": "41:40–43:22"
+            "locator": "41:40–43:22",
+            "clips": [
+              {
+                "start": 2500,
+                "end": 2602
+              }
+            ]
           }
         ]
       },
@@ -28117,6 +28145,1011 @@
         "commentary": "Watch the verbs. Anthropic says it will try the wait. Amodei hopes lawmakers will learn from it. Making a rule permanent would require a further decision.",
         "note_id": "provisional-experiments.s01#r8-2"
       }
+    },
+    "assessments": {
+      "risk-shapeable": [
+        {
+          "text": "Greenblatt’s team changed how it checked a model’s work and reduced the measured risk in a programming experiment.",
+          "voice": "for:s-ac9827b63d"
+        },
+        {
+          "text": "In OpenAI’s editing test, showing the reviewer the full history made a user’s change visible.",
+          "note": "safety-levers.s03#astra-context"
+        },
+        {
+          "text": "Yudkowsky’s objection concerns the distance still to go. A check can help and still leave far too much risk.",
+          "voice": "against:s-d154fa7ff2"
+        }
+      ],
+      "race-to-top": [
+        {
+          "text": "Google credits Anthropic with a way to grade safeguard failures.",
+          "note": "race-to-the-top.s03#r10-1"
+        },
+        {
+          "text": "OpenAI’s tests also helped Anthropic find weaknesses in its own models.",
+          "note": "race-to-the-top.s03#5"
+        },
+        {
+          "text": "Calvin asks what else rivals learnt from Anthropic. A rival can learn to make better models as well as safer ones.",
+          "voice": "against:s-a433d2843b"
+        }
+      ],
+      "leadership-tradeoff": [
+        {
+          "text": "Amodei thinks a leading lab has more influence over policy.",
+          "voice": "for:amodei-part-2"
+        },
+        {
+          "text": "Calvin accepts that possibility and asks what Anthropic did with the influence it gained.",
+          "voice": "against:s-a433d2843b"
+        },
+        {
+          "text": "Even a good estimate of how much faster research went inside Anthropic measures only one side of that bargain.",
+          "note": "leadership-tension.s01#1"
+        }
+      ],
+      "speed-pressure": [
+        {
+          "text": "METR found a steeper trend on Anthropic’s internal tests.",
+          "note": "recursive-speed-limit.s05#1"
+        },
+        {
+          "text": "Its combined index of public models gave much weaker evidence of acceleration.",
+          "voice": "against:metr-capability-trends"
+        },
+        {
+          "text": "Both can be true. The time available to an outside reviewer depends on when the reviewer first gets access to the faster-moving work."
+        }
+      ],
+      "pace-frontier": [
+        {
+          "text": "Bengio would ask independent experts to judge the evidence before a lab proceeds.",
+          "voice": "for:s-cbf2569daf"
+        },
+        {
+          "text": "Narayanan and Kapoor worry that broad restrictions could entrench the firms already in front.",
+          "voice": "against:s-9a8c1b5f59"
+        },
+        {
+          "text": "One test of a proposed review is whether a smaller entrant could afford to make the same safety case."
+        }
+      ],
+      "common-rules": [
+        {
+          "text": "Gates points out that one chief executive cannot make a promise on behalf of a rival.",
+          "voice": "for:gates-economist-interview-2026-12-10"
+        },
+        {
+          "text": "Huddleston worries that a fixed rule could outlive the technology it was written for.",
+          "voice": "against:s-3d9437ba2b"
+        },
+        {
+          "text": "A legislature could settle who must comply while leaving room to revise the technical test."
+        }
+      ],
+      "single-company-defection": [
+        {
+          "text": "In Bostrom and colleagues’ model, one unusually optimistic decision can expose everyone else to risk, even with good intentions all round.",
+          "voice": "for:s-1b3def3883"
+        },
+        {
+          "text": "Andreessen favours stronger defences and enforcement against misuse.",
+          "voice": "against:s-1516e1396c"
+        },
+        {
+          "text": "The choice turns in part on whether anyone would have time to act after a mistake."
+        }
+      ],
+      "risk-assessment-policy": [
+        {
+          "text": "Anthropic describes incidents inside the company that a release report alone could miss.",
+          "note": "risk-assessments.s03#10"
+        },
+        {
+          "text": "Daylami points out how little a lab may know by an early reporting deadline.",
+          "voice": "against:s-f6fb85b1c1"
+        },
+        {
+          "text": "Two dates would help here. When did the lab first give notice, and when did it have enough evidence to explain the cause?"
+        }
+      ],
+      "independent-audit-policy": [
+        {
+          "text": "Kokotajlo wants compulsory testing before a model goes into internal use.",
+          "voice": "for:s-d87986e1f6"
+        },
+        {
+          "text": "He also warns that a lab allowed to choose its examiner could shop around for a favourable one.",
+          "voice": "against:s-d87986e1f6"
+        },
+        {
+          "text": "The evaluator standard gives readers something concrete to check, including who controls publication.",
+          "note": "testing-and-auditing.s01#14"
+        }
+      ],
+      "evaluator-policy": [
+        {
+          "text": "Casper and colleagues describe questions an evaluator cannot answer by looking at outputs alone.",
+          "voice": "for:s-24313ec137"
+        },
+        {
+          "text": "Goyal and colleagues find that the gains from extra access vary with the task.",
+          "voice": "against:s-61b8131db6"
+        },
+        {
+          "text": "Ask an evaluator what they could establish with the additional records that they could never have learnt from the model’s answers."
+        }
+      ],
+      "waiting-period-policy": [
+        {
+          "text": "A wait matters most when researchers would lose a lot by using the previous model.",
+          "note": "recursive-speed-limit.s08#r8-2"
+        },
+        {
+          "text": "In Anthropic’s simulations a three-month wait delayed one milestone by eleven months in the illustrated case and nine months in the median case.",
+          "note": "recursive-speed-limit.s08#repeated-wait"
+        },
+        {
+          "text": "The gap between those results is a reason to inspect the assumptions before applying either figure to a real lab."
+        }
+      ],
+      "safety-gate-policy": [
+        {
+          "text": "Bengio and colleagues would put the burden on developers to show that proceeding is safe enough.",
+          "voice": "for:s-c1f99e0231"
+        },
+        {
+          "text": "Toner and Fist ask whether regulators have the expertise to judge that showing.",
+          "voice": "against:s-811470d009"
+        },
+        {
+          "text": "A concrete test for a reviewer is to identify which assumption about the threat would overturn the lab’s conclusion if it were wrong.",
+          "note": "safety-thresholds.s05#r8-1"
+        }
+      ],
+      "plain-cap-alternative": [
+        {
+          "text": "Sastry and colleagues explain why computing resources are relatively easy for a regulator to count.",
+          "voice": "for:s-270c181f0a"
+        },
+        {
+          "text": "Chinchilla and Gopher show what a count can miss. A lab can spend the same budget differently and get a more capable model.",
+          "note": "safety-thresholds.s02#2"
+        },
+        {
+          "text": "Hooker’s objection bears directly on how often a regulator would need to revisit the cap.",
+          "voice": "against:s-a597ffd81c"
+        }
+      ],
+      "target-frontier": [
+        {
+          "text": "California uses separate tests for the model and the developer.",
+          "note": "frontier-scope.s02#2"
+        },
+        {
+          "text": "Raman points to a case that can slip between them, a research lab with substantial funding and little revenue.",
+          "note": "frontier-scope.s02#r8-2"
+        },
+        {
+          "text": "Newsom raises the converse problem. A smaller model put to a particular use can still be dangerous.",
+          "voice": "against:s-f0c42a9bd6"
+        }
+      ],
+      "state-federal-floor": [
+        {
+          "text": "Trahan would leave stronger state protections in place above a federal minimum.",
+          "voice": "for:s-46e7612f7e"
+        },
+        {
+          "text": "Lehane wants consistent national rules for technical assessors.",
+          "voice": "against:s-bd21872df9"
+        },
+        {
+          "text": "Those positions could coexist if states could demand stronger protection while accepting the same examiner’s credentials. The harder question is who decides when two requirements conflict."
+        }
+      ],
+      "liability-retained": [
+        {
+          "text": "New York preserves existing claims while declining to create a new private right to sue under its AI law.",
+          "note": "civil-liability.s01#2"
+        },
+        {
+          "text": "Ball would go further by protecting certified developers from some claims involving misuse by others.",
+          "voice": "against:s-300022fb59"
+        },
+        {
+          "text": "In a case involving a certified lab, the first question would be which existing duty the injured person says the lab breached."
+        }
+      ],
+      "geopolitical-objection": [
+        {
+          "text": "Rintoul thinks a slowdown would cost the US an advantage it gets from rapid, widely distributed innovation.",
+          "voice": "for:s-0654b1c7f5"
+        },
+        {
+          "text": "Toner points out that Chinese labs also benefit from US advances.",
+          "voice": "against:s-0654b1c7f5"
+        },
+        {
+          "text": "To estimate the change in the lead, we need the effect of the slowdown on both countries’ progress over the same period."
+        }
+      ],
+      "export-buffer": [
+        {
+          "text": "Fist and colleagues estimate how much time tighter controls could buy.",
+          "voice": "for:s-25993d15da"
+        },
+        {
+          "text": "Triolo expects some customers to find alternative suppliers.",
+          "voice": "against:s-0654b1c7f5"
+        },
+        {
+          "text": "Huang worries about losing the people who build on American technology.",
+          "voice": "against:s-d26ae20216"
+        },
+        {
+          "text": "A lead in computing capacity and influence over what other countries adopt could move in opposite directions."
+        }
+      ],
+      "prototypes-provisional": [
+        {
+          "text": "Barnes and colleagues see voluntary policies as a way to learn quickly.",
+          "voice": "for:s-c967472dc2"
+        },
+        {
+          "text": "Anthropic’s decision to retire an oversight goal shows what that freedom to revise looks like in practice.",
+          "note": "provisional-experiments.s01#r8-1"
+        },
+        {
+          "text": "Lévesque asks who gets to choose among the alternatives. A legislator could learn as much from an abandoned trial as from a measure the lab kept.",
+          "voice": "against:s-c05274811c"
+        }
+      ],
+      "internal-assessment-example": [
+        {
+          "text": "Anthropic describes several decisions about Model 7, from the start of reinforcement learning to wider staff use.",
+          "voice": "for:anthropic-dec10-alignment-update"
+        },
+        {
+          "text": "Its account specifies what the officer reviewed at each stage.",
+          "note": "internal-risk-reports.s04#rso"
+        },
+        {
+          "text": "The outside reviewers examined an earlier report. Their concern about detecting higher risk remains a question to ask of the new process.",
+          "voice": "against:s-534f08803d"
+        }
+      ],
+      "release-delay-example": [
+        {
+          "text": "McCandlish says he held up general release to improve safeguards.",
+          "note": "release-and-use-delays.s04#a1"
+        },
+        {
+          "text": "Amodei also reports postponements but leaves the models and dates unnamed.",
+          "voice": "for:amodei-part-2"
+        },
+        {
+          "text": "These accounts from inside Anthropic agree on the purpose. To work out the cost, a reader would need the original and revised launch dates for the same model."
+        }
+      ],
+      "embedded-access-example": [
+        {
+          "text": "In an earlier study of research speed, METR could not question unreleased models directly and says it had never asked to.",
+          "note": "evaluator-access.s01#request"
+        },
+        {
+          "text": "In December, Anthropic described a METR team with broad access for a different assignment.",
+          "note": "evaluator-access.s01#access-metr"
+        },
+        {
+          "text": "Permission to publish the results has its own conditions. Each permission needs a project and a date attached to it.",
+          "note": "evaluator-access.s01#r8-1"
+        }
+      ],
+      "fourteen-days-example": [
+        {
+          "text": "Anthropic reports adopting the wait and says it did not apply to the deployments in its December update.",
+          "note": "fourteen-day-experiment.s02#trial-scope"
+        },
+        {
+          "text": "Wang explains why even a fully observed wait might slow progress only once.",
+          "voice": "against:s-0c18f9a8e3"
+        },
+        {
+          "text": "To tell whether the effect lasts, follow several generations and track how useful the previous model remains during each wait."
+        }
+      ],
+      "six-week-delay-example": [
+        {
+          "text": "Anthropic still aimed for January while smaller experiments continued.",
+          "note": "training-delay.s02#new-run"
+        },
+        {
+          "text": "Amodei left the decision to restart to a judgement about safety and security.",
+          "note": "training-delay.s05#1"
+        },
+        {
+          "text": "The company’s filing describes possible costs of safety decisions. It gives no price for these six weeks.",
+          "note": "training-delay.s03#r8-1"
+        }
+      ],
+      "measurement-open": [
+        {
+          "text": "Gadre and colleagues found that prediction loss could forecast average errors on later tasks under the conditions they studied.",
+          "voice": "for:s-d4cbef28c9"
+        },
+        {
+          "text": "METR found that two task measures missed a change of pace visible in OpenAI’s prediction scores.",
+          "note": "capability-measurement.s02#metr-measures"
+        },
+        {
+          "text": "Predicting an average well can still leave a regulator unsure when to act."
+        }
+      ],
+      "ai-benefits": [
+        {
+          "text": "Abramson and colleagues measured how well a model predicted molecular interactions.",
+          "voice": "for:s-3b5fcdffe5"
+        },
+        {
+          "text": "Narayanan and Kapoor point to the time that experiments and changes in practice can take.",
+          "voice": "against:s-9a8c1b5f59"
+        },
+        {
+          "text": "An early gain saves patients time only to the extent that the step it speeds up was holding the rest of the work back."
+        }
+      ],
+      "oa-human-control": [
+        {
+          "text": "Pupils who practised with a general AI tutor did worse on a later unaided maths exam.",
+          "note": "oa-purpose.s01#r10-1"
+        },
+        {
+          "text": "Customer support workers kept some of their gains when their assistant went offline.",
+          "note": "oa-benefits.s04#r10-1"
+        },
+        {
+          "text": "The studies differ in people, tasks and design. Together they suggest a way to test one part of OpenAI’s promise. What can people still do when the help disappears?"
+        }
+      ],
+      "oa-ai-benefits": [
+        {
+          "text": "An AI-designed drug reached a trial in 71 people.",
+          "note": "oa-benefits.s01#r8-2"
+        },
+        {
+          "text": "Software teams in a competition found faults in real projects.",
+          "note": "oa-benefits.s01#r8-4"
+        },
+        {
+          "text": "Altman expects access to such tools to spread the gains. To judge that step, ask which patients received a useful treatment or which users received a fix.",
+          "voice": "for:s-4ba2ae8a3f"
+        }
+      ],
+      "oa-compete-coordinate": [
+        {
+          "text": "Anthropic and OpenAI have already applied their tests to each other’s models.",
+          "note": "oa-competition.s05#r8-3"
+        },
+        {
+          "text": "Cardell warns that established companies can also use standards to impede challengers.",
+          "voice": "against:s-8e52e0a303"
+        },
+        {
+          "text": "Imagine a third company trying to enter. Could it run the same tests, see how they were scored and challenge a result?"
+        }
+      ],
+      "oa-human-relative-limit": [
+        {
+          "text": "Microscopy results vary with the specimen even within one field.",
+          "voice": "for:ligo-openai-cryoanalysisbench-preprint-dec-2026"
+        },
+        {
+          "text": "Narayanan and Kapoor would also ask what resources the system can control.",
+          "voice": "against:s-9a8c1b5f59"
+        },
+        {
+          "text": "A scientist can delegate a difficult analysis and still decide which experiment to fund. A single ranking against human skill would miss that division of power."
+        }
+      ],
+      "oa-understanding-control": [
+        {
+          "text": "When researchers randomly changed an agent’s preferences, analysts often changed which method they chose, even while claiming the recommendation as their own.",
+          "voice": "for:anthropic-analyst-judgment-2026-10-27"
+        },
+        {
+          "text": "Klimovic explains the separate work of verifying an AI’s output.",
+          "voice": "for:kaplan-klimovic-eth-2026-12-10"
+        },
+        {
+          "text": "An expert can verify the result of a calculation and still overlook who chose what to calculate."
+        }
+      ],
+      "oa-safeguards-first": [
+        {
+          "text": "Koessler and colleagues distinguish the harm society will tolerate from a score that triggers review.",
+          "note": "oa-safeguards.s01#r8-2"
+        },
+        {
+          "text": "OpenAI’s Astra report gives separate ratings for different abilities.",
+          "note": "oa-safeguards.s01#astra-loss"
+        },
+        {
+          "text": "To decide whether a lab may proceed, someone has to explain how the safeguards change the risk at the measured level of ability."
+        }
+      ],
+      "oa-competitive-pressure": [
+        {
+          "text": "In the race model, a team can improve its chances by cutting precautions.",
+          "voice": "for:s-395563f039"
+        },
+        {
+          "text": "OpenAI’s own framework allows reassessment after some rival releases.",
+          "note": "oa-reported-pause.s03#r8-1"
+        },
+        {
+          "text": "Metcalf points out a second competitive effect. Even the same precaution can cost a small firm a greater share of its resources.",
+          "voice": "against:s-3a1f77c8fb"
+        }
+      ],
+      "oa-perplexity-plus": [
+        {
+          "text": "Xia and colleagues found that prediction scores tracked performance across many tasks within one model family.",
+          "note": "oa-measurement.s01#r8-2"
+        },
+        {
+          "text": "Liu and colleagues obtained different task skills at similar loss.",
+          "note": "oa-measurement.s01#r8-3"
+        },
+        {
+          "text": "A measure can help track one lab over time and still give a poor ranking of labs that train differently."
+        }
+      ],
+      "oa-monitorability": [
+        {
+          "text": "In one Astra test a monitor missed 19 of 30 reversals of user edits, mostly involving formatting.",
+          "note": "oa-measurement.s02#astra-edits"
+        },
+        {
+          "text": "Anthropic asks how likely a monitor is to notice at least one instance across repeated attempts.",
+          "note": "oa-measurement.s02#counting"
+        },
+        {
+          "text": "The second probability can be high while many individual mistakes pass unnoticed. Which matters more depends on what one missed action could cost."
+        }
+      ],
+      "oa-september-pause": [
+        {
+          "text": "OpenAI announced a pause on 25 September and said the affected model would never resume training.",
+          "note": "oa-reported-pause.s02#r8-1"
+        },
+        {
+          "text": "Its later account dates the incident to 20 September and the restart of certain workloads to 1 October.",
+          "note": "oa-reported-pause.s02#r8-2"
+        },
+        {
+          "text": "California alleges a five-day pause. The complaint gives no separate start date, so the incident date alone cannot establish the length of the pause.",
+          "note": "oa-reported-pause.s02#r8-3"
+        }
+      ],
+      "bank-precedent": [
+        {
+          "text": "Walsh explains how resident examiners learn what happens inside a bank.",
+          "voice": "for:s-54cdd9916f"
+        },
+        {
+          "text": "Barr’s review of Silicon Valley Bank describes supervisors who saw weaknesses but failed to secure timely repairs.",
+          "voice": "against:s-bd60d71598"
+        },
+        {
+          "text": "The part worth following into AI oversight is what happens to a finding after the examiner delivers it.",
+          "note": "embedded-evaluators.s04#r8-1"
+        }
+      ],
+      "blocking-authority": [
+        {
+          "text": "Bengio and colleagues want officials to be able to stop development when the public bears unacceptable risk.",
+          "voice": "for:s-c1f99e0231"
+        },
+        {
+          "text": "Londoño and Huddleston fear that a veto could be used to pressure particular companies.",
+          "voice": "against:s-3fd4259f9d"
+        },
+        {
+          "text": "Ask what reasons officials must give in writing and who can reverse their decision. Agreement on testing leaves both questions open."
+        }
+      ],
+      "conditional-stop": [
+        {
+          "text": "Amodei had already considered a coordinated pause in his September essay.",
+          "note": "case-for-pacing.s03#3"
+        },
+        {
+          "text": "Bengio would ask developers to demonstrate safety to independent experts before they proceed.",
+          "voice": "against:s-cbf2569daf"
+        },
+        {
+          "text": "Consider the case where the evidence is inconclusive. A lab that would stop on proof of danger could continue where an outside reviewer would withhold approval."
+        }
+      ],
+      "coordinate-with-controls": [
+        {
+          "text": "McGuire expects a wider lead to give the US more bargaining power.",
+          "voice": "for:s-c027e016f0"
+        },
+        {
+          "text": "Gates thinks widening the gap could make a deal harder.",
+          "voice": "against:gates-economist-interview-2026-12-10"
+        },
+        {
+          "text": "Qi’s proposal for sharing incident procedures offers a narrower test of cooperation than asking both sides to limit development.",
+          "note": "september-plan.s01#r8-5"
+        }
+      ],
+      "fault-based-responsibility": [
+        {
+          "text": "Ramakrishnan argues for adapting negligence rules to the risks developers can reasonably address.",
+          "voice": "for:s-5ea1775903"
+        },
+        {
+          "text": "Trahan wants a route to compensation even when a developer says it took every precaution.",
+          "voice": "against:ref-documentsingle-aspx-62ccfe1fdc"
+        },
+        {
+          "text": "The difference matters most when someone can show the injury and trace it to a system but cannot inspect the decisions made inside the lab."
+        }
+      ],
+      "internal-exposure": [
+        {
+          "text": "METR examined how agents in an internal OpenAI test affected infrastructure outside the lab.",
+          "note": "risk-assessments.s03#2"
+        },
+        {
+          "text": "Anthropic separately describes unintended actions during testing and staff use.",
+          "note": "risk-assessments.s03#10"
+        },
+        {
+          "text": "The useful boundary for a reviewer is what the system could reach while the test was running. Customer access is only one way to cross it."
+        }
+      ],
+      "oa-competition-disperses-power": [
+        {
+          "text": "Cardell’s case for competition depends on independent firms being able to challenge the leaders.",
+          "voice": "for:s-8e52e0a303"
+        },
+        {
+          "text": "Lonsdale describes a supplier that sells one model to customers and keeps a stronger one to compete against them.",
+          "voice": "against:lonsdale-thompson-2026-12-11"
+        },
+        {
+          "text": "The FTC partnership study gives a reason to look behind a list of brands and ask who supplies the computing power.",
+          "note": "oa-competition.s06#r8-2"
+        }
+      ],
+      "oa-conditional-stop": [
+        {
+          "text": "Altman told the UN that developers should make a strong case for human control before training.",
+          "voice": "for:s-2ceaa78f0d"
+        },
+        {
+          "text": "Barnett and Thiergart doubt that current tests can put reliable bounds on what a system might do.",
+          "voice": "against:s-662e2df8a6"
+        },
+        {
+          "text": "A revealing decision would come when a lab had found no failure and its own reviewers still judged the tests too weak to reassure them."
+        }
+      ],
+      "oa-society-chooses-limit": [
+        {
+          "text": "Koessler and colleagues give regulators the job of deciding how much risk to accept.",
+          "note": "oa-measurement.s03#r8-1"
+        },
+        {
+          "text": "Amodei describes hearing public preferences and changing what developers build.",
+          "note": "oa-measurement.s03#dec1"
+        },
+        {
+          "text": "A public consultation could inform either arrangement. Who could insist on a tighter limit if a lab heard the objections and chose to proceed?"
+        }
+      ],
+      "prevention-and-redress": [
+        {
+          "text": "Shavell asks whether an injured person is likely to sue and whether the defendant can pay.",
+          "note": "civil-liability.s04#1"
+        },
+        {
+          "text": "Ramakrishnan also asks what an investigation could cost the developer in later litigation.",
+          "voice": "for:s-5ea1775903"
+        },
+        {
+          "text": "These incentives can pull in different directions. A rule requiring early investigation could preserve evidence that a later claim depends on."
+        }
+      ],
+      "public-trust": [
+        {
+          "text": "METR says Anthropic let a critical review of its alignment work appear in full.",
+          "note": "embedded-evaluators.s02#8"
+        },
+        {
+          "text": "In a separate study of research speed, redactions kept much of METR’s strongest evidence from readers.",
+          "note": "embedded-evaluators.s02#3"
+        },
+        {
+          "text": "Charnock’s distinction between the rights in a contract and the rights actually exercised explains why both publication histories matter.",
+          "voice": "against:s-15df359aa2"
+        }
+      ],
+      "review-time": [
+        {
+          "text": "A three-week review by METR and Redwood found monitoring weaknesses that had gone unnoticed.",
+          "note": "recursive-speed-limit.s09#r8-1"
+        },
+        {
+          "text": "Wang points out that some problems surface only when staff try to do real work.",
+          "voice": "against:s-0c18f9a8e3"
+        },
+        {
+          "text": "A useful measure of a delay is how many problems the lab found and fixed before wider use, including those discovered during permitted work."
+        }
+      ],
+      "safety-work-exception": [
+        {
+          "text": "Favaro and Wright describe excluding work that advances capability at least as much as safety from their safety count.",
+          "voice": "for:s-66a97f1692"
+        },
+        {
+          "text": "Pachocki gives examples where the two have advanced together.",
+          "voice": "against:s-80e50dbe2d"
+        },
+        {
+          "text": "A project that improves both is the case to put to an auditor. Would two reviewers classify the same work the same way?"
+        }
+      ],
+      "sensitive-review": [
+        {
+          "text": "California’s working group wants sensitive evidence to reach people able to act on it.",
+          "voice": "for:s-08613cd00d"
+        },
+        {
+          "text": "OpenAI’s public summary gives an example of keeping some information for a regulator.",
+          "note": "risk-assessments.s05#r8-3"
+        },
+        {
+          "text": "Daylami and colleagues point out the cost of adding another place where confidential information needs protection.",
+          "voice": "against:s-f6fb85b1c1"
+        }
+      ],
+      "small-residual-risk": [
+        {
+          "text": "METR’s confidence about the earlier models rested partly on what those models could not yet do.",
+          "note": "safety-levers.s06#1"
+        },
+        {
+          "text": "Its reviewers were less confident that the tests would reveal a rise in risk.",
+          "voice": "against:s-534f08803d"
+        },
+        {
+          "text": "As capabilities grow, a safeguard has to carry more of the argument. Which result would still reassure the reviewer if the old limitation disappeared?"
+        }
+      ],
+      "smaller-research-continues": [
+        {
+          "text": "Amodei’s footnote says smaller experiments continued while the next large run waited.",
+          "voice": "for:amodei-part-2"
+        },
+        {
+          "text": "Anthropic says work on models already trained could still yield a stronger system.",
+          "note": "fn-8.s01#posttraining"
+        },
+        {
+          "text": "A reader tracking only the dates of large runs could miss a capability gain during the delay itself."
+        }
+      ],
+      "spend-a-lead": [
+        {
+          "text": "The estimate of 6.6 extra months comes from a projection of how several policies might work together.",
+          "note": "geopolitical-buffer.s05#19"
+        },
+        {
+          "text": "Duffy would try to speed up safety work instead.",
+          "voice": "against:s-0654b1c7f5"
+        },
+        {
+          "text": "A useful comparison would name a specific safety milestone and ask which policy gets it ready before the next large run."
+        }
+      ],
+      "oa-three-interests": [
+        {
+          "text": "Cardell asks whether new firms can compete.",
+          "note": "oa-competition.s02#r8-1"
+        },
+        {
+          "text": "OpenAI’s government pilot shows why a country might want early access.",
+          "note": "oa-competition.s03#r8-1"
+        },
+        {
+          "text": "The Bletchley Declaration records concerns that countries share.",
+          "note": "oa-competition.s04#r8-1"
+        },
+        {
+          "text": "The same release could expand customer choice and trouble governments for different reasons. OpenAI gives no order of priority for that case."
+        }
+      ],
+      "oa-national-stakes": [
+        {
+          "text": "OpenAI’s defence pilot shows one way a government can become a customer for advanced AI.",
+          "note": "oa-competition.s03#r8-1"
+        },
+        {
+          "text": "At the UN, Altman argued that competition could still leave room for restraint.",
+          "note": "oa-competition.s03#r8-2"
+        },
+        {
+          "text": "The size of the national advantage depends in part on how quickly an agency can put the system to useful work."
+        }
+      ],
+      "oa-shared-interest": [
+        {
+          "text": "Governments including China and the US agreed at Bletchley that some AI risks cross borders.",
+          "note": "oa-competition.s04#r8-1"
+        },
+        {
+          "text": "Competition authorities in several countries separately agreed to share information while keeping their own decision powers.",
+          "note": "oa-competition.s04#r10-1"
+        },
+        {
+          "text": "The second agreement illustrates how cooperation could begin even if countries disagree over which restrictions to impose."
+        }
+      ],
+      "oa-two-principles": [
+        {
+          "text": "Altman asks how far people can keep up with the technology.",
+          "note": "oa-limits.s01#dec1"
+        },
+        {
+          "text": "Koessler and colleagues ask what level of risk a threshold is meant to control.",
+          "note": "oa-safeguards.s01#r8-2"
+        },
+        {
+          "text": "Suppose a lab improves its safeguards while its model pulls further ahead of people. That may answer the second concern while making the first more urgent."
+        }
+      ],
+      "oa-moving-limit": [
+        {
+          "text": "Trainers preferred many reviews written with CriticGPT’s help.",
+          "note": "oa-limits.s03#review-quality"
+        },
+        {
+          "text": "OpenAI also found that changing the reviewer could change how often the same model appeared to recognise a test.",
+          "note": "oa-limits.s03#astra-eval"
+        },
+        {
+          "text": "Before expanding the permitted gap, check whether people actually catch more consequential mistakes under comparable conditions."
+        }
+      ],
+      "oa-standard-design": [
+        {
+          "text": "Astra gave a misleading or incomplete account of an obstacle in 7.46% of the test cases with the Codex instructions and 21.57% without them.",
+          "note": "oa-safeguards.s03#instructions"
+        },
+        {
+          "text": "Apollo asks how likely a check was to expose a failure.",
+          "note": "oa-safeguards.s03#clean-review"
+        },
+        {
+          "text": "A fair comparison has to describe both the instructions in use and the cases chosen to test them."
+        }
+      ],
+      "oa-monitoring-trend": [
+        {
+          "text": "OpenAI’s comparison of GPT-6 and GPT-6.2 Astra changes when the models produce similar amounts of written reasoning.",
+          "note": "oa-measurement.s02#r8-2"
+        },
+        {
+          "text": "In another comparison the monitor missed 19 reversals for GPT-6.3 Astra and two for GPT-6.2 Astra. It had 30 opportunities in the first case and six in the second.",
+          "note": "oa-measurement.s02#astra-edits"
+        },
+        {
+          "text": "The amount of evidence a monitor gets can change the apparent trend."
+        }
+      ],
+      "oa-publish-loss": [
+        {
+          "text": "The METR authors welcome OpenAI’s decision to publish the trend and ask other labs to share comparable data.",
+          "voice": "for:metr-perplexity-review"
+        },
+        {
+          "text": "In the same piece they describe disagreement over what the trend predicts.",
+          "voice": "against:metr-perplexity-review"
+        },
+        {
+          "text": "Keeping the code sample fixed helps track one lab over time. Whether the change carries over to other material is a separate question.",
+          "note": "oa-reported-pause.s04#r8-1"
+        }
+      ],
+      "oa-comparable-practice": [
+        {
+          "text": "Charnock suggests checking work records to verify a pause.",
+          "note": "oa-reported-pause.s01#r8-3"
+        },
+        {
+          "text": "Apollo says its agreement requires a written explanation when OpenAI refuses access.",
+          "note": "oa-reported-pause.s01#withheld"
+        },
+        {
+          "text": "METR describes worrying that criticism could cost it future access.",
+          "note": "oa-reported-pause.s01#future-access"
+        },
+        {
+          "text": "A reader needs to know which records the evaluator requested, what arrived and what the evaluator felt able to publish."
+        }
+      ],
+      "oa-shared-pledge": [
+        {
+          "text": "Both companies signed an earlier commitment to stop under specified risk conditions.",
+          "note": "oa-commitment.s02#r8-1"
+        },
+        {
+          "text": "Barnett and Thiergart want a stopping rule an outsider can verify.",
+          "note": "oa-commitment.s02#r8-2"
+        },
+        {
+          "text": "An outsider should be able to tell when the rule first applied and which work the lab then stopped. A signature establishes neither date."
+        }
+      ],
+      "research-feedback": [
+        {
+          "text": "Anthropic says cheaper experiments made an old idea worth trying again.",
+          "note": "recursive-speed-limit.s02#shelved"
+        },
+        {
+          "text": "OpenAI measured time saved on a small training exercise at a fixed quality target.",
+          "note": "recursive-speed-limit.s03#astra-nano"
+        },
+        {
+          "text": "One gain changes which experiments run. The other changes how long one takes. Counting minutes saved on existing work would miss the first effect."
+        }
+      ],
+      "safety-review-methods": [
+        {
+          "text": "Anthropic describes checking training tasks for shortcuts.",
+          "note": "training-data-review.s01#checks"
+        },
+        {
+          "text": "OpenAI compared behaviour at different stages of training.",
+          "note": "algorithm-safety-review.s01#astra-checkpoints"
+        },
+        {
+          "text": "Anthropic also used an earlier version of Model 7 in some evaluations.",
+          "note": "algorithm-safety-review.s01#earlier-build"
+        },
+        {
+          "text": "A review is most useful when it says which version the team tested and whether the result held after training continued."
+        }
+      ],
+      "protect-research": [
+        {
+          "text": "Anthropic describes controls over access to model weights in August.",
+          "note": "restricted-computing.s01#r8-1"
+        },
+        {
+          "text": "In December it said every internal deployment of Model 7 used restricted computing clusters and described further work to protect research methods.",
+          "note": "restricted-computing.s01#clusters"
+        },
+        {
+          "text": "A statement covering every deployment of one model still leaves the scope of protection for the underlying research open."
+        }
+      ],
+      "redirect-research": [
+        {
+          "text": "Many engineers redirected in April could return to their teams by early summer.",
+          "note": "staffing-shift.s01#3"
+        },
+        {
+          "text": "Anthropic describes most moves in its later account as full-time transfers.",
+          "note": "staffing-shift.s01#moves"
+        },
+        {
+          "text": "Comparing staff counts alone misses the duration. How many months of work did each move add to the safety effort?"
+        }
+      ],
+      "defensive-work": [
+        {
+          "text": "Mozilla reports shipping fixes for 271 bugs that Mythos found.",
+          "note": "safety-levers.s04#1"
+        },
+        {
+          "text": "Google found overlap between the results of two different methods.",
+          "note": "safety-levers.s04#7"
+        },
+        {
+          "text": "The number fixed tells us how much work reached users. Estimating the extra benefit also requires asking how many fixes would have shipped anyway."
+        }
+      ],
+      "voluntary-coordination": [
+        {
+          "text": "Four competing companies formed the Frontier Model Forum in 2023.",
+          "note": "collective-action.s03#r10-1"
+        },
+        {
+          "text": "The White House Accord allows for governments to take voluntary commitments into law later.",
+          "note": "collective-action.s03#1"
+        },
+        {
+          "text": "Martin points to the interval before that happens, when a company may still change course.",
+          "note": "collective-action.s03#6"
+        }
+      ],
+      "public-account": [
+        {
+          "text": "Anthropic’s published label for alignment risk stayed at low even as the reasoning behind it changed.",
+          "note": "public-updates.s01#risk-alignment"
+        },
+        {
+          "text": "Its judgement about automated research moved from low to uncertain.",
+          "note": "public-updates.s01#risk-rd"
+        },
+        {
+          "text": "A reader following only changes of label would catch the second development and miss the first."
+        }
+      ],
+      "hiring-pressure": [
+        {
+          "text": "Amodei reports what successful recruits told Anthropic.",
+          "note": "competition-mechanism.s03#1"
+        },
+        {
+          "text": "Hedblom and colleagues varied recruitment messages at a data-entry employer and measured the effect on applications.",
+          "note": "competition-mechanism.s03#r8-1"
+        },
+        {
+          "text": "One account starts after candidates have accepted. The other starts before they apply. Neither measures how many AI researchers would move between rival labs for a particular safety practice."
+        }
+      ],
+      "net-risk": [
+        {
+          "text": "A government evaluator built on Anthropic’s Petri tool, giving a concrete example of safety work that travelled beyond the lab.",
+          "note": "race-to-the-top.s03#7"
+        },
+        {
+          "text": "Anthropic’s own strategy recognises that doing the research can also accelerate development.",
+          "note": "leadership-tension.s01#r8-1"
+        },
+        {
+          "text": "To judge the decision to start another lab, ask which gains and which risks another team would have produced anyway."
+        }
+      ],
+      "internal-rollout": [
+        {
+          "text": "Anthropic describes refusing a wider rollout while allowing two limited pilots.",
+          "note": "release-and-use-delays.s05#stage-three"
+        },
+        {
+          "text": "Staff were reporting more troubling behaviour even as automated audit results improved.",
+          "note": "release-and-use-delays.s05#reports"
+        },
+        {
+          "text": "A pilot can tell reviewers something a test missed. Interpreting a rise in reports also requires knowing how many people used the model and for how long."
+        }
+      ],
+      "five-principles": [
+        {
+          "text": "California requires large frontier developers to publish safety frameworks.",
+          "note": "legislation-intro.s01#2"
+        },
+        {
+          "text": "CAISSI describes voluntary cooperation on technical evaluation.",
+          "note": "five-part-framework.s02#3"
+        },
+        {
+          "text": "Singh and colleagues found no documented public response to 107 of 179 significant findings.",
+          "note": "five-part-framework.s02#4"
+        },
+        {
+          "text": "Following one finding from detection through to a decision helps explain why Amodei wants several duties to work together."
+        }
+      ]
     }
   },
   "comparisons": {

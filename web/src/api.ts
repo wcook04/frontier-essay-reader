@@ -269,8 +269,27 @@ export interface Reference {
   terms: (Cited & { term: string; definition: string })[];
 }
 
+export interface CaseClip {
+  clip: { start: number; end: number };
+  locator: string;
+  url: string;
+}
+
+export interface MapUse {
+  id: string;
+  claim: string;
+  title: string;
+  side: "for" | "against";
+  who: string;
+  locator: string;
+  clips?: CaseClip[];
+}
+
 /** A named person or group making the case for or against a claim, in a published source. */
 export interface Voice {
+  id: string;
+  catalog_id: string;
+  clips?: CaseClip[];
   who: string;
   role: string;
   says: string;
@@ -310,6 +329,7 @@ export interface ClaimNode {
   distance?: number;
   /** The published case for and against the claim. Only the whole graph carries these. */
   evidence?: (Note & { sentence_id: string })[];
+  assessment?: { text: string; note?: string; voice?: string }[];
   case_for?: Voice[];
   case_against?: Voice[];
   /** What was looked for when no named case was found. */
@@ -528,11 +548,13 @@ export interface NoteRef {
 export type SourceLocation = ({ page: number } | { second: number }) & {
   url: string;
   note_ids: string[];
+  case_ids?: string[];
   events: { event_id: string; source_index: number }[];
 };
 
 /** A source that only the notes beside single sentences cite. */
 export interface CitedRow {
+  map_uses?: MapUse[];
   id: string;
   event_ids?: string[];
   locations?: SourceLocation[];
@@ -548,6 +570,7 @@ export interface CitedRow {
 }
 
 export interface SourceRow extends SourceCard {
+  map_uses?: MapUse[];
   /** Address-based bookmark used before the document had a catalogue name. */
   reference_id?: string;
   event_ids?: string[];

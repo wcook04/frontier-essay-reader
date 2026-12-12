@@ -2,14 +2,14 @@
 // selected claim with the author's sentences behind it and its links in words, a comparison
 // between the essays, or the list of places where the essays meet.
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { ComparisonActions, PairTest, Records } from "../compare/OutsideEvidence";
 import { NoteRow } from "../read/Pane";
 import type { Comparison, EditionId } from "../api";
 import { useCorpus } from "../corpus";
 import { Words } from "../read/Words";
 import { href, navigate, useRoute } from "../router";
-import { MAP_COMPARE, MAP_EVIDENCE, SEARCH, STANCE, RELATION, RELATION_ORDER, dayWords } from "../words";
+import { EVIDENCE, MAP_COMPARE, MAP_EVIDENCE, SEARCH, STANCE, RELATION, RELATION_ORDER, dayWords } from "../words";
 import type { ClaimEdge, Voice } from "../api";
 import { StanceMark } from "../compare/StanceMark";
 import { numberWord, placeLabels, sentenceLabel } from "../sources/where";
@@ -87,17 +87,24 @@ export function Panel({ model, selected, comparison, pairId, link, context, meet
   const corpus = useCorpus();
   const route = useRoute();
   const testing = route.view === "map" && route.test;
+  const voiceOpen = route.view === "map" ? route.voice : undefined;
   const evidenceBody = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const row = evidenceBody.current?.querySelector<HTMLElement>(".snote[data-open]");
+    const body = evidenceBody.current;
+    const citation = body?.querySelector<HTMLElement>(".snote[data-open], .map-voice[data-open]");
+    const row = citation ?? body?.querySelector<HTMLElement>(".map-reading");
     if (!row) return;
     const panel = row.closest(".map-panel");
     const top = panel?.querySelector(".map-tabs")?.getBoundingClientRect().bottom;
     if (!panel) return;
+    // A keyboard reader following a number should land at the cited
+    // argument, then return to that number in the reading.
+    if (citation && document.activeElement?.closest(".map-reading"))
+      (citation.querySelector("button") ?? citation).focus({ preventScroll: true });
     const box = row.getBoundingClientRect();
     if (box.top < (top ?? panel.getBoundingClientRect().top) || box.bottom > panel.getBoundingClientRect().bottom)
       row.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [noteOpen, tab, link]);
+  }, [noteOpen, voiceOpen, tab, link]);
   const close = (
     <button type="button" className="control control--plain map-panel__close" onClick={onClose} title="Close (Escape)">
       Close
@@ -234,10 +241,15 @@ export function Panel({ model, selected, comparison, pairId, link, context, meet
       if (groups[groups.length - 1]?.words !== row.words) groups.push({ words: row.words, rows: [] });
       groups[groups.length - 1].rows.push(row);
     }
+    const reading = href({ view: "map", claim: claim.id, panel: "evidence" });
+    const back = <a className="map-reading__back" href={reading} onClick={(event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      evidenceBody.current?.querySelector<HTMLAnchorElement>(".map-reading a[aria-current]")?.focus({ preventScroll: true });
+    }}>{MAP_EVIDENCE.return}</a>;
     const voices = (list: Voice[]) => (
       <ul className="map-voices">
         {list.map((voice) => (
-          <li key={voice.who + voice.url} className="map-voice">
+          <li key={voice.id} className="map-voice" tabIndex={-1} data-open={voiceOpen === voice.id ? "" : undefined}>
             <p className="map-voice__who">
               <strong>{voice.who}</strong>
               <span>{voice.role}</span>
@@ -248,8 +260,12 @@ export function Panel({ model, selected, comparison, pairId, link, context, meet
                 {voice.source_title}
               </a>
               {voice.date && <span>{dayWords(voice.date)}</span>}
-              <span>{voice.locator}</span>
+              {voice.clips?.map((clip) => (
+                <a key={clip.url} className="out" href={clip.url} target="_blank" rel="noopener">{MAP_EVIDENCE.play(clip.locator)}</a>
+              )) ?? <span>{voice.locator}</span>}
+              <a href={href({ view: "sources", source: voice.catalog_id, voice: voice.id })}>{EVIDENCE.open}</a>
             </p>
+            {voiceOpen === voice.id && claim.assessment && back}
           </li>
         ))}
       </ul>
@@ -258,6 +274,12 @@ export function Panel({ model, selected, comparison, pairId, link, context, meet
     const edition = corpus.editions[claim.edition];
     const forIt = claim.case_for ?? [];
     const againstIt = claim.case_against ?? [];
+    const references = new Map([
+      ...evidence.map((n) => [n.id, n.heading] as const),
+      ...forIt.map((v) => [v.id, MAP_EVIDENCE.title(MAP_EVIDENCE.sides.for, v.who)] as const),
+      ...againstIt.map((v) => [v.id, MAP_EVIDENCE.title(MAP_EVIDENCE.sides.against, v.who)] as const),
+    ]);
+    let number = 0;
     // One thing at a time: the author's own sentences, the claim's links, or what other people
     // have published. A tab with nothing to show is left out, and the tab stays from claim to claim.
     const tabs = (
@@ -360,31 +382,52 @@ export function Panel({ model, selected, comparison, pairId, link, context, meet
             ))}
           {shown === "others" && (
             <>
+              {claim.assessment && (
+                <section className="map-conns map-reading">
+                  <h3 className="map-panel__h">{MAP_EVIDENCE.assessment}</h3>
+                  <p className="map-panel__text">
+                    {claim.assessment.map(({ text, note, voice }, i) => {
+                      const target = note ?? voice;
+                      const label = target && MAP_EVIDENCE.citation(++number, references.get(target)!);
+                      return <span key={i}>
+                        {i > 0 && " "}{text}
+                        {target && <sup className="cite-n">
+                          <a title={label} aria-label={label} aria-current={target === (voiceOpen ?? noteOpen) ? "location" : undefined}
+                            href={href({ view: "map", claim: claim.id, panel: "evidence", note, voice })}>{number}</a>
+                        </sup>}
+                      </span>;
+                    })}
+                  </p>
+                </section>
+              )}
               {evidence.length > 0 && (
                 <section className="map-conns">
                   <h3 className="map-panel__h">{MAP_EVIDENCE.notes}</h3>
                   {evidence.map((note) => (
-                    <NoteRow key={note.id} note={note} open={noteOpen === note.id}
-                      passage={{
-                        label: MAP_EVIDENCE.passage(corpus.short(claim.edition), sentenceLabel(edition, note.sentence_id)),
-                        href: href({ view: "read", edition: claim.edition, sentence: note.sentence_id, pane: "sources", note: note.id }),
-                      }}
-                      onOpen={() => onTab("others", noteOpen === note.id ? undefined : note.id)} />
+                    <Fragment key={note.id}>
+                      <NoteRow note={note} open={noteOpen === note.id}
+                        passage={{
+                          label: MAP_EVIDENCE.passage(corpus.short(claim.edition), sentenceLabel(edition, note.sentence_id)),
+                          href: href({ view: "read", edition: claim.edition, sentence: note.sentence_id, pane: "sources", note: note.id }),
+                        }}
+                        onOpen={() => onTab("others", noteOpen === note.id ? undefined : note.id)} />
+                      {claim.assessment && noteOpen === note.id && back}
+                    </Fragment>
                   ))}
                 </section>
               )}
               {forIt.length + againstIt.length > 0 && (
-                <p className="map-panel__aside">Named people, in their own published work. Most wrote before the essay and are not replying to it.</p>
+                <p className="map-panel__aside">{MAP_EVIDENCE.voices}</p>
               )}
               {forIt.length > 0 && (
                 <section className="map-conns">
-                  <h3 className="map-panel__h">The case made for it</h3>
+                  <h3 className="map-panel__h">{MAP_EVIDENCE.sides.for}</h3>
                   {voices(forIt)}
                 </section>
               )}
               {againstIt.length > 0 && (
                 <section className="map-conns">
-                  <h3 className="map-panel__h">Objections and qualifications</h3>
+                  <h3 className="map-panel__h">{MAP_EVIDENCE.sides.against}</h3>
                   {voices(againstIt)}
                 </section>
               )}

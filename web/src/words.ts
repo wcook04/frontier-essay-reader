@@ -156,7 +156,7 @@ export const EVIDENCE = {
   events: (n: number) => n === 1 ? "1 event" : `${n} events`,
   more: "Details",
   close: "Close",
-  filter: "Title, publisher, site or passage",
+  filter: "Title, author, site or passage",
   strip: "Each coloured mark links to a sentence that draws on this source. Gaps divide the sections.",
   stripCount: (n: number) => `The same for OpenAI’s ${n} sentences.`,
   intro: (amodei: number, openai: number, shared: number, extra: number) =>
@@ -195,7 +195,7 @@ export const QUESTIONS = {
 
 export const SEARCH = {
   prompt: "Search both essays and their notes",
-  help: "Search both essays, explanations, questions, answers, map claims and links, comparisons, research notes, timeline entries, later evidence, titles and locations within sources.",
+  help: "Search both essays, explanations, questions, answers, map claims, published arguments, comparisons, research notes, timeline entries, later evidence, titles and locations within sources.",
   claim: "Reasoning map",
   link: "Link within the essay",
   both: "Amodei and OpenAI",
@@ -289,6 +289,17 @@ export const MAP_COMPARE = {
 
 export const MAP_EVIDENCE = {
   tab: "Evidence",
+  assessment: "Our reading of the evidence",
+  return: "Back to our reading",
+  voices: "These summaries were written for this site. Many authors wrote before the essays appeared.",
+  sides: { for: "In support", against: "Objections and qualifications" },
+  citation: (n: number, label: string) => `Reference ${n} · ${label}`,
+  arguments: (n: number) => n === 1 ? "1 argument on the map" : `${n} arguments on the map`,
+  onMap: (label: string) => `Read on the map · ${label}`,
+  sourceReturn: "Back to this argument",
+  play: (locator: string) => `Play ${locator}`,
+  voice: "Published argument",
+  title: (side: string, claim: string) => `${side} · ${claim}`,
   notes: "Evidence for individual sentences",
   passage: (who: string, place: string) => `Read this note beside ${who} ${place}`,
   stated: "Stated by the author",

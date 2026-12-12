@@ -4,6 +4,7 @@
 //                                     (?q=<n> for an answer, ?v=sources&n=<id> for a note or &cite=<n> for a phrase)
 //                                     (?v=compare&r=<point> or ?v=timeline&e=<event> to keep a specific result open)
 //   #/compare   #/map?c=<claim>   #/map?r=<comparison>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
+//   #/map?c=<claim>&v=evidence&case=<argument>    the same case can be selected under #/sources?s=<source>
 //   #/map?c=<claim>&v=links&link=<neighbour>  one link within an essay, optionally &n=<note>
 //   &pair=<from>%3E<to>              the two claims behind a blue link in Compare, Map or Read
 //   #/timeline?later=1&e=<event>     a reading by source date, with optional sentence and filters
@@ -33,8 +34,8 @@ export type Route =
   | { view: "background"; piece?: number }
   | { view: "glossary"; term?: string }
   | { view: "compare"; row?: string; pair?: string; test?: boolean }
-  | { view: "map"; claim?: string; row?: string; pair?: string; test?: boolean; context?: boolean; panel?: "links" | "evidence"; link?: string; note?: string }
-  | { view: "sources"; source?: string; page?: number; second?: number; from?: string; event?: string; row?: string; ref?: number; pair?: string }
+  | { view: "map"; claim?: string; row?: string; pair?: string; test?: boolean; context?: boolean; panel?: "links" | "evidence"; voice?: string; link?: string; note?: string }
+  | { view: "sources"; voice?: string; source?: string; page?: number; second?: number; from?: string; event?: string; row?: string; ref?: number; pair?: string }
   | { view: "timeline"; later?: boolean; find?: string; kind?: EventKind; event?: string; sentence?: string; row?: string; ref?: number; pair?: string };
 
 /** A catalogue occurrence names a specific note, answer or quoted phrase. */
@@ -55,6 +56,7 @@ export function parse(hash: string): Route {
     try { return decodeURIComponent(part); } catch { return ""; }
   });
   const params = new URLSearchParams(query);
+  const voice = params.get("case") || undefined;
   const point = params.get("r") || undefined;
   const pair = point ? params.get("pair") || undefined : undefined;
   const test = pair && params.get("test") === "1" ? true : undefined;
@@ -67,6 +69,7 @@ export function parse(hash: string): Route {
       test: claim ? undefined : test,
       context: !claim && pair && params.get("context") === "1" ? true : undefined,
       panel: panel === "links" || panel === "evidence" ? panel : undefined,
+      voice: panel === "evidence" && !params.get("n") ? voice : undefined,
       link, note: panel === "evidence" || link ? params.get("n") || undefined : undefined };
   }
   if (parts[0] === "glossary") return { view: "glossary", term: params.get("t") ?? undefined };
@@ -84,6 +87,7 @@ export function parse(hash: string): Route {
     if (source && (page || second !== undefined))
       return { view: "sources", source, ...(page ? { page } : { second }) };
     if (source && !from && event && ref && point) return { view: "sources", source, event, ref, row: point, pair };
+    if (source && !from && voice) return { view: "sources", source, voice };
     return { view: "sources", source, from };
   }
   if (parts[0] === "questions") {
@@ -142,6 +146,7 @@ export function href(route: Route): string {
       const link = route.panel === "links" && route.link;
       if (link) params.set("link", link);
       if ((route.panel === "evidence" || link) && route.note) params.set("n", route.note);
+      else if (route.panel === "evidence" && route.voice) params.set("case", route.voice);
     }
     if (route.view === "sources" && route.source) {
       params.set("s", route.source);
@@ -152,7 +157,7 @@ export function href(route: Route): string {
         params.set("e", route.event);
         params.set("r", route.row);
         params.set("ref", String(route.ref));
-      }
+      } else if (route.voice) params.set("case", route.voice);
     }
     if (route.view === "timeline" && route.find) params.set("find", route.find);
     if (route.view === "timeline" && route.kind) params.set("kind", route.kind);

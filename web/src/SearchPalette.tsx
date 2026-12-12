@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { CitedRow, DatedEvent, Followup, Graph, NoteRef, SearchRow, SourceRow } from "./api";
 import { useCited, useCorpus, useGraph, useSearchRows, useSources, useTimeline } from "./corpus";
 import { evidenceRoute, navigate, type QuestionKey, type Route } from "./router";
-import { QUESTIONS, SEARCH, TIMELINE, dayWords, host } from "./words";
+import { QUESTIONS, SEARCH, MAP_EVIDENCE, TIMELINE, dayWords, host } from "./words";
 
 const fold = (text: string) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/×/g, "x");
 // A time or decimal score is one search term. Retain the original text for display.
@@ -84,6 +84,22 @@ export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[
     for (const [id, claim] of Object.entries(graph.nodes)) {
       entries.push({ target: { view: "map", claim: id }, key: "claim-" + id, sid: claim.sentence_ids[0],
         fields: [passage(claim.title, SEARCH.claim, 5), passage(claim.text, SEARCH.claim, 3)] });
+      if (claim.assessment) entries.push({
+        target: { view: "map", claim: id, panel: "evidence" }, key: "assessment-" + id, sid: claim.sentence_ids[0],
+        fields: [passage(claim.assessment.map((part) => part.text).join(" "), MAP_EVIDENCE.assessment, 3)],
+      });
+      // Keep the attribution and the position together. A single publication
+      // may give reasons both to accept and to qualify one claim.
+      for (const side of ["for", "against"] as const) {
+        for (const voice of claim[side === "for" ? "case_for" : "case_against"] ?? []) {
+          const label = MAP_EVIDENCE.title(MAP_EVIDENCE.sides[side], claim.title);
+          entries.push({
+            target: { view: "map", claim: id, panel: "evidence", voice: voice.id }, key: "voice-" + voice.id,
+            fields: [passage(voice.who, label, 4), passage(voice.says, label, 3), passage(voice.locator, label, 1),
+              passage(voice.source_title, label, 1), passage(voice.role, label, 1)],
+          });
+        }
+      }
     }
     for (const edge of graph.edges) {
       if (edge.comparison_id || !edge.commentary) continue;
@@ -199,7 +215,8 @@ export function SearchPalette({ onClose }: { onClose(): void }) {
                       <span className="topic__dot" />{corpus.topic(entry.row.topic_ids[0]).label}
                     </span>
                   </> : "target" in entry ? (
-                    <strong>{entry.target.view === "timeline" ? (entry.target.later ? TIMELINE.later : SEARCH.event) : entry.sid ? corpus.short(corpus.editionOf(entry.sid)!) : SEARCH.both}</strong>
+                    <strong>{entry.target.view === "timeline" ? (entry.target.later ? TIMELINE.later : SEARCH.event)
+                      : entry.target.view === "map" && entry.target.voice ? MAP_EVIDENCE.voice : entry.sid ? corpus.short(corpus.editionOf(entry.sid)!) : SEARCH.both}</strong>
                   ) : "event" in entry ? (
                     <strong>{entry.event.planned && `${SEARCH.planned} · `}{dayWords(entry.event.start)}</strong>
                   ) : (

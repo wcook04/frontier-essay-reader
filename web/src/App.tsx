@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { ReadPage } from "./read/ReadPage";
 import { useRoute } from "./router";
 import { SearchPalette } from "./SearchPalette";
@@ -25,7 +25,9 @@ export function App() {
   const touring = useTour().running;
   const [about, setAbout] = useState(false);
 
-  useEffect(() => {
+  // The map sizes its scrolling panel against the viewport. Apply that
+  // layout before child effects scroll to a citation from Search or Sources.
+  useLayoutEffect(() => {
     document.documentElement.dataset.view = route.view;
   }, [route.view]);
 

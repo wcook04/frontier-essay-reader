@@ -8,7 +8,7 @@ import type { CitedRow, EditionId, NoteRef, SourceLocation, SourceRow, Synthesis
 import { useCited, useCorpus, useSearchRows, useSources, useSynthesis, useTimeline, type Corpus } from "../corpus";
 import { StatusGlyph, OutGlyph } from "../read/glyphs";
 import { evidenceRoute, href, navigate, useRoute, type Route } from "../router";
-import { EVIDENCE, COPY, PARTY, STATUS, dayWords, host, plain } from "../words";
+import { EVIDENCE, MAP_EVIDENCE, COPY, PARTY, STATUS, dayWords, host, plain } from "../words";
 import { excerpt, includesTerm, words } from "../SearchPalette";
 import { Strip } from "./Strip";
 import { byPlace, firstWords, inGroups, isAdded, placeLabels, plural, provenanceWords, type Provenance } from "./where";
@@ -17,6 +17,7 @@ import "./sources.css";
 function matches(row: SourceRow | CitedRow, words: string) {
   if (!words) return true;
   const values = [row.title, host(row.url), row.kind && plain(row.kind), row.party && PARTY[row.party],
+    ...(row.map_uses?.flatMap((item) => [item.who, item.title, item.locator]) ?? []),
     "publisher" in row && row.publisher, ...row.notes.flatMap((n) => [n.heading, n.locator])];
   return values.some((v) => v && v.toLowerCase().includes(words));
 }
@@ -34,7 +35,7 @@ export function SourcesPage({ route }: { route: Route }) {
   const synthesis = useSynthesis();
   const requested = route.view === "sources" ? route.source : undefined;
   const selected = requested && (sources?.find((row) => row.reference_id === requested)?.id ?? requested);
-  const origin = route.view === "sources" ? route.from ?? route.event ?? route.page ?? route.second : undefined;
+  const origin = route.view === "sources" ? route.from ?? route.event ?? route.voice ?? route.page ?? route.second : undefined;
   const [show, setShow] = useState<Provenance>("all");
   const [query, setQuery] = useState("");
 
@@ -238,6 +239,38 @@ function addressWords(url: string): string {
   }
 }
 
+function PublishedArguments({ row, at }: { row: SourceRow | CitedRow; at?: SourceLocation }) {
+  const route = useRoute();
+  const origin = route.view === "sources" ? route.voice : undefined;
+  const items = row.map_uses?.filter((item) => !at || at.case_ids?.includes(item.id))
+    .sort((a, b) => Number(b.id === origin) - Number(a.id === origin));
+  if (!items?.length) return null;
+  return (
+    <details className="source-citations source-arguments" open={!!at || items[0].id === origin || (!row.notes.length && !row.event_ids?.length)}>
+      <summary className="sdetail__h">{MAP_EVIDENCE.arguments(items.length)}</summary>
+      <ul className="srcnotes">
+        {items.map((item) => (
+          <li key={item.id} data-origin={origin === item.id ? "" : undefined}>
+            <span className="srcnotes__place">
+              {origin === item.id && `${EVIDENCE.from} · `}{MAP_EVIDENCE.sides[item.side]}
+            </span>
+            <strong>{item.who}</strong>
+            <a className="srcnotes__locator" href={href({ view: "map", claim: item.claim, panel: "evidence", voice: item.id })}>
+              {origin === item.id ? `${MAP_EVIDENCE.sourceReturn} · ${item.title}` : MAP_EVIDENCE.onMap(item.title)}
+            </a>
+            {item.clips?.filter(({ clip }) => !at || ("second" in at && clip.start <= at.second && at.second < clip.end))
+              .map((clip) => (
+                <a key={clip.url} className="out srcnotes__locator" href={clip.url} target="_blank" rel="noopener">
+                  {MAP_EVIDENCE.play(clip.locator)}{" "}<OutGlyph />
+                </a>
+              )) ?? <span className="srcnotes__locator">{item.locator}</span>}
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 function Events({ ids, source, at }: { ids: string[]; source: string; at?: SourceLocation }) {
   const timeline = useTimeline();
   const route = useRoute();
@@ -354,6 +387,7 @@ function Locations({ row, children }: { row: SourceRow | CitedRow; children: Rea
           <NoteLinks notes={notes} corpus={corpus} shared={shared} />
         </section>}
         {ids.length > 0 && <Events ids={ids} source={row.id} at={at} />}
+        <PublishedArguments row={row} at={at} />
       </div>
     ) : children}
   </>;
@@ -383,6 +417,7 @@ function Cited({ row, corpus, open }: { row: CitedRow; corpus: Corpus; open: boo
             {row.date && <span>{dayWords(row.date)}</span>}
             <span>{EVIDENCE.count(row.notes.length)}</span>
             {row.event_ids?.length && <span>{EVIDENCE.events(row.event_ids.length)}</span>}
+            {row.map_uses?.length && <span>{MAP_EVIDENCE.arguments(row.map_uses.length)}</span>}
             <button type="button" className="srow__more" aria-expanded={open} onClick={toggle}>
               {open ? EVIDENCE.close : EVIDENCE.more}
             </button>
@@ -404,6 +439,7 @@ function Cited({ row, corpus, open }: { row: CitedRow; corpus: Corpus; open: boo
       {open && (
         <Locations row={row}>
           <div className="sdetail sdetail--cited">
+            <PublishedArguments row={row} />
             {row.event_ids?.length && <Events ids={row.event_ids} source={row.id} />}
             <h3 className="sdetail__h">{EVIDENCE.uses} ({row.notes.length})</h3>
             <NoteLinks notes={row.notes} corpus={corpus} />
@@ -438,6 +474,7 @@ function Row({ row, open, corpus, synthesis }: { row: SourceRow; open: boolean; 
             {row.finding_ids.length > 0 && <span>{plural(row.finding_ids.length, "finding")}</span>}
             {row.notes.length > 0 && <span>{EVIDENCE.count(row.notes.length)}</span>}
             {row.event_ids?.length && <span>{EVIDENCE.events(row.event_ids.length)}</span>}
+            {row.map_uses?.length && <span>{MAP_EVIDENCE.arguments(row.map_uses.length)}</span>}
             <span className="srow__prov" data-added={added ? "" : undefined}>
               {provenance}
             </span>
@@ -479,6 +516,7 @@ function Detail({ row, corpus, synthesis }: { row: SourceRow; corpus: Corpus; sy
   return (
     <div id={`srcd-${row.id}`} className="sdetail">
       <div className="sdetail__about">
+        <PublishedArguments row={row} />
         {row.event_ids?.length && <Events ids={row.event_ids} source={row.id} />}
         {row.note && <p className="sdetail__note">{row.note}</p>}
         <dl className="sdetail__facts">
@@ -519,7 +557,7 @@ function Detail({ row, corpus, synthesis }: { row: SourceRow; corpus: Corpus; sy
           (row.mentioned_in.length > 0 ? (
             <p className="sdetail__none sdetail__links">Named in the notes on {sentenceLinks(row.mentioned_in)}</p>
           ) : (
-            !row.notes.length && !row.event_ids?.length && !cited.length && <p className="sdetail__none">{EVIDENCE.noUses}</p>
+            !row.notes.length && !row.map_uses?.length && !row.event_ids?.length && !cited.length && <p className="sdetail__none">{EVIDENCE.noUses}</p>
           ))}
         <ul className="sdetail__list">
           {findings.map((finding) => {

@@ -957,7 +957,7 @@ html[data-view="map"] .app {
 }
 
 .map-panel--claim .map-panel__aside {
-  margin-bottom: var(--space-4);
+  margin-block: var(--space-4);
 }
 
 .map-panel--claim .map-panel__note {
@@ -965,7 +965,40 @@ html[data-view="map"] .app {
   font-size: var(--fs-xs);
 }
 
-/* Keep the heading of a targeted note below the sticky tab bar. */
+/* Keep the paragraph rhythm while leaving room to tap a reference. */
+.map-reading .cite-n {
+  font-size: 0.76em;
+  vertical-align: 0.35em;
+}
+
+.map-reading .cite-n a {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.25em;
+  font-weight: 600;
+  line-height: 1;
+  text-underline-offset: 0.16em;
+}
+
+.map-reading .cite-n a::after {
+  content: "";
+  position: absolute;
+  inset: -0.45em;
+}
+
+.map-reading__back {
+  display: inline-block;
+  margin-block: var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+.map-panel--claim .map-voice[data-open] {
+  border-left: 3px solid var(--lit-line);
+  background: var(--pin-wash);
+}
+
+.map-reading,
+.map-voice,
 .map-panel__body .snote {
   scroll-margin-block-start: 3rem;
 }

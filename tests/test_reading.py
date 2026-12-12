@@ -196,6 +196,62 @@ class ReadingTests(unittest.TestCase):
             self.assertEqual(row["sentence_ids"], list(dict.fromkeys(used)))
         self.assertEqual(len({row["url"] for row in catalog["cited_in_notes"]}), len(catalog["cited_in_notes"]))
 
+    def test_map_readings_and_published_arguments_are_traceable_in_both_directions(self):
+        graph = self.reader.full_graph()["nodes"]
+        catalogue = self.reader.source_catalog()
+        positions = {}
+        for row in catalogue["sources"] + catalogue["cited_in_notes"]:
+            key = row["id"]
+            if "map_uses" in row:
+                self.assertEqual(row["map_uses"], self.reader.source(key)["map_uses"])
+            for item in row.get("map_uses", []):
+                self.assertNotIn(item["id"], positions)
+                positions[item["id"]] = (key, item["claim"], item["side"], item["who"], item["locator"])
+        for claim, node in graph.items():
+            notes = {note["id"] for note in node["evidence"]}
+            voices = set()
+            for side in ("for", "against"):
+                for voice in node.get(f"case_{side}", []):
+                    voices.add(voice["id"])
+                    key = self.reader.source(voice["source_id"])["id"]
+                    self.assertEqual(voice["catalog_id"], key)
+                    self.assertEqual(positions.pop(voice["id"]),
+                                     (key, claim, side, voice["who"], voice["locator"]))
+            refs = set()
+            for part in node["assessment"]:
+                if "note" in part:
+                    self.assertIn(part["note"], notes)
+                    refs.add(part["note"])
+                if "voice" in part:
+                    self.assertIn(part["voice"], voices)
+                    refs.add(part["voice"])
+            self.assertGreaterEqual(len(refs), 2)
+        self.assertFalse(positions)
+        uses = self.reader.source("metr-perplexity-review")["map_uses"]
+        self.assertEqual({v["side"] for v in uses if v["claim"] == "oa-publish-loss"}, {"for", "against"})
+        gates = self.reader.source("gates-economist-interview-2026-12-10")
+        clips = next(v["clips"] for v in gates["map_uses"] if v["claim"] == "common-rules")
+        self.assertEqual([x["url"].split("&t=")[1] for x in clips], ["3326s", "3399s"])
+        gap = next(v for v in gates["locations"] if v["second"] == 3373)
+        self.assertFalse(gap.get("case_ids"))
+
+    def test_map_assessments_reject_unrelated_evidence_and_changed_locations(self):
+        for change, message in [
+            (lambda a: a["assessments"]["risk-shapeable"][0].update(voice="for:metr-perplexity-review"),
+             "published argument on this claim"),
+            (lambda a: a["assessments"]["risk-shapeable"][1].update(note="embedded-evaluators.s04#r8-1"),
+             "evidence on this claim"),
+            (lambda a: a["assessments"]["risk-shapeable"].__delitem__(slice(1, None)), "two distinct"),
+            (lambda a: a["nodes"]["common-rules"]["case_for"][1]["clips"][1].update(start=3400),
+             "clips disagree"),
+            (lambda a: a["nodes"]["common-rules"]["case_for"][1].update(source_id="metr-perplexity-review"),
+             "argument source mismatch"),
+        ]:
+            with self.subTest(message=message), self.assertRaisesRegex(CorpusError, message):
+                overlay = copy.deepcopy(self.record["editorial"])
+                change(overlay["argument"])
+                self._load_edition(overlay)
+
     def test_locations_cover_each_cited_page_and_instant(self):
         c = self.reader
         catalog = c.source_catalog()
@@ -207,7 +263,8 @@ class ReadingTests(unittest.TestCase):
             refs = {(eid, i): events[eid]["sources"][i]
                     for eid in row.get("event_ids", [])
                     for i, sid in enumerate(timeline["source_ids"][eid]) if sid == key}
-            cited = [*notes, *refs.values()]
+            cases = row.get("map_uses", [])
+            cited = [*notes, *refs.values(), *(clip for use in cases for clip in use.get("clips", []))]
             pages = {r["pdf_page"] for r in cited if "pdf_page" in r}
             times = {r["clip"]["start"] for r in cited if "clip" in r}
             self.assertFalse(pages and times, key)
@@ -227,6 +284,8 @@ class ReadingTests(unittest.TestCase):
                 self.assertIn(loc["url"], {r["url"] for r in cited if contains(r) and
                                            (pages or r["clip"]["start"] == value)}, key)
                 self.assertEqual(loc["note_ids"], [n["id"] for n in notes if contains(n)], key)
+                self.assertEqual(loc.get("case_ids", []), [use["id"] for use in cases
+                                 if any(contains(clip) for clip in use.get("clips", []))], key)
                 self.assertEqual(loc["events"], [{"event_id": eid, "source_index": i}
                                                  for (eid, i), r in refs.items() if contains(r)], key)
 

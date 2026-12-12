@@ -258,6 +258,26 @@ edge by its exact `from`, `relation` and `to` in `edges_removed`. Only one relat
 join a given pair. In the current map, a stated relationship cites sentences for both claims.
 A relationship reconstructed by the editors has an empty `stated_in`.
 
+The editorial table `argument.assessments` supplies a reading for each claim
+in the full graph. Each part has `text` and optionally a `note` ID or a
+`voice` reference such as `against:metr-perplexity-review`. Each reading
+must cite at least two distinct items attached to that claim. The two items
+may come from the same publication. Uncited parts give the editors’ inference.
+
+The full graph expands each `voice` reference to `<claim>:<side>:<source_id>`.
+Both the map and Sources take that value in the `case` parameter. A published
+argument carries the original `source_id` and the `catalog_id` of the document
+at the same address. The catalogue and source detail list the reverse links
+in `map_uses`. One document can have separate entries for an argument in
+support and a qualification, even on the same claim.
+
+For a recording, each item in `clips` gives a start and end in seconds.
+The backend checks the times against the written locator and builds a playback
+link for each interval. A source location includes an argument in `case_ids`
+only if its time falls in one of those intervals, including the start and
+excluding the end. Two excerpts from an interview can therefore support one
+argument without including the intervening discussion.
+
 Within an essay, `argument.edges_revised` uses the inherited link’s `from>to` key.
 It can change the wording and references. To change endpoints or the kind of
 relationship, retire the old link and add the new one. For newer edges the

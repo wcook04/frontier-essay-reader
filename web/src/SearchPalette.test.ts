@@ -112,6 +112,28 @@ describe("following a link within one essay", () => {
   });
 });
 
+describe("arguments on the map", () => {
+  it("distinguishes two positions by the same authors on the same claim", () => {
+    const voice = { catalog_id: "paper", who: "Pat", source_title: "Study", locator: "Section 3", date: "2026",
+      url: "https://example.com/", role: "Author" };
+    const index = buildSearchIndex([], [], [], { edges: [], theses: [], comparisons: [], nodes: {
+      scores: { title: "Scores", kind: "premise", text: "Progress", sentence_ids: ["s"], topic_ids: ["t"],
+        case_for: [{ ...voice, id: "scores:for:paper", says: "Sharing helps." }],
+        case_against: [{ ...voice, id: "scores:against:paper", says: "Overfitting matters." }],
+        assessment: [{ text: "The results diverge." }] },
+    } });
+    const first = (s: string) => findMatches(index, words(s))[0].entry;
+    expect(first("Pat sharing")).toHaveProperty("target.voice", "scores:for:paper");
+    expect(first("Pat overfitting")).toHaveProperty("target.voice", "scores:against:paper");
+    expect(first("results diverge")).toHaveProperty("target.panel", "evidence");
+    expect(findMatches(index, words("sharing overfitting"))).toHaveLength(0);
+    for (const path of ["#/map?c=scores&v=evidence&case=scores%3Afor%3Apaper",
+      "#/sources?s=paper&case=scores%3Aagainst%3Apaper"]) expect(href(parse(path))).toBe(path);
+    expect(href(parse("#/map?c=x&v=evidence&n=note&case=other"))).toBe("#/map?c=x&v=evidence&n=note");
+    expect(href(parse("#/sources?s=paper&t=0&case=other"))).toBe("#/sources?s=paper&t=0");
+  });
+});
+
 describe("timeline citations", () => {
   it("keeps later evidence separate from comparison passages and remembers filters", () => {
     const path = "#/timeline?find=two+dates&kind=action&later=1&e=wait&s=sentence";

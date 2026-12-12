@@ -566,6 +566,11 @@
   color: var(--comparison);
 }
 
+/* A map argument belongs to one claim. Reserve blue for comparisons. */
+.source-arguments summary {
+  color: var(--ink);
+}
+
 .source-citations .srcnotes {
   margin-top: var(--space-3);
 }

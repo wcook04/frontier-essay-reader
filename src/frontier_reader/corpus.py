@@ -379,6 +379,7 @@ class Corpus:
         self._validate_commentary()
         self._validate_revision()
         self.sentence_ids = tuple(key for values in self._edition_sentences.values() for key in values)
+        self._prepare_cases((editorial or {}).get("argument", {}).get("assessments", {}))
         self._prepare_source_uses()
         self._followups = self._resolve_followups((editorial or {}).get("followups", {}))
         self.source_ids = (*self._sources, *self._supplemental_sources, *self._additional_sources)
@@ -1231,6 +1232,64 @@ class Corpus:
         return {"id": key, **source, **usage, "sentence_ids": list(sentences),
                 "citations": citations, "finding_ids": findings}
 
+    def _prepare_cases(self, assessments: dict) -> None:
+        """A publication can support and qualify the same claim. Keep both uses."""
+        nodes = self._argument["nodes"]
+        require(assessments.keys() <= nodes.keys(), "assessment of an unknown claim")
+        self._case_uses: dict[str, list[dict]] = defaultdict(list)
+        self._cases: dict[str, dict] = {}
+        for key, node in nodes.items():
+            # IDs survive unrelated edits and reordering of the published arguments.
+            entry = self._cases[key] = {}
+            voices = set()
+            for field in ("case_for", "case_against"):
+                if field not in node:
+                    continue
+                items = entry[field] = []
+                for voice in node[field]:
+                    source_id = voice["source_id"]
+                    side = field.removeprefix("case_")
+                    ref = f"{side}:{source_id}"
+                    label = f"{key}:{ref}"
+                    require(ref not in voices, f"{label}: duplicate argument citation")
+                    voices.add(ref)
+                    source = self._cited_sources.get(source_id)
+                    if self._cited_sources:
+                        require(source and source["url"] == voice["url"], f"{label}: argument source mismatch")
+                    clips = []
+                    if "clips" in voice:
+                        require(source and isinstance(voice["clips"], list) and voice["clips"],
+                                f"{label}: expected cited clips")
+                        clips = [_passage_fields({"clip": clip}, source, label) for clip in voice["clips"]]
+                        require(" and ".join(clip["locator"] for clip in clips) == voice["locator"],
+                                f"{label}: clips disagree with the published locator")
+                    passages = {"clips": clips} if clips else {}
+                    items.append({**voice, "id": label, **passages})
+                    self._case_uses[_same_page(voice["url"])].append({
+                        "id": label, "claim": key, "title": node["title"], "side": side,
+                        "who": voice["who"], "locator": voice["locator"], "source_id": source_id, **passages})
+            if key not in assessments:
+                continue
+            parts = assessments[key]
+            require(isinstance(parts, list), f"{key}: expected a list of assessment passages")
+            notes = {note["id"] for note in self._evidence_by_claim.get(key, [])}
+            cited = set()
+            reading = []
+            for part in parts:
+                require(isinstance(part, dict) and set(part) in ({"text"}, {"text", "note"}, {"text", "voice"}),
+                        f"{key}: invalid assessment passage")
+                _nonempty_text(part.get("text"), f"{key}: assessment")
+                if "voice" in part:
+                    require(part["voice"] in voices, f"{key}: assessment needs a published argument on this claim")
+                    cited.add(part["voice"])
+                    part = {**part, "voice": f"{key}:{part['voice']}"}
+                if "note" in part:
+                    require(part["note"] in notes, f"{key}: assessment needs evidence on this claim")
+                    cited.add(part["note"])
+                reading.append(part)
+            require(len(cited) >= 2, f"{key}: assessment needs at least two distinct references")
+            entry["assessment"] = reading
+
     def _prepare_source_uses(self) -> None:
         """Index where each canonical source appears, keeping page and time links on individual references."""
         videos = {}
@@ -1289,6 +1348,7 @@ class Corpus:
                     raw_events.setdefault(page, ref)
                 self._event_pages[event["id"]].append(page)
                 self._events_by_source[page][event["id"]] = None
+        used.update(row["source_id"] for uses in self._case_uses.values() for row in uses)
         require(self._editorial_sources.keys() <= used,
                 f"editorial.sources: unused source IDs {', '.join(sorted(self._editorial_sources.keys() - used))}")
         primary_pages = {_same_page(source["url"]) for source in self._sources.values()}
@@ -1310,6 +1370,15 @@ class Corpus:
                 self._supplemental_sources[key] = {
                     "url": ref["url"].split("#")[0], "title": ref["title"] or _site(ref["url"]),
                     "kind": "timeline_source"}
+        # Only add documents unique to the map. A source already cited beside
+        # a sentence keeps its address-based bookmark and catalogue position.
+        for page, uses in self._case_uses.items():
+            key = uses[0]["source_id"]
+            if page in primary_pages or page in self._source_uses or key not in self._cited_sources:
+                continue
+            source = self._cited_sources[key]
+            require(key not in self._sources and key not in self._supplemental_sources, f"duplicate source {key}")
+            self._supplemental_sources[key] = {k: source[k] for k in ("url", "title", "publisher", "date", "kind", "party")}
         for key, source in {**self._sources, **self._supplemental_sources}.items():
             page = _same_page(source["url"])
             require(page not in self._catalog_ids, f"{key}: duplicate catalogue address")
@@ -1372,8 +1441,9 @@ class Corpus:
         refs = [(row, row["id"]) for row in notes]
         dated = [(self._events_by_id[eid]["sources"][index], {"event_id": eid, "source_index": index})
                  for eid in event_ids for index, url in enumerate(self._event_pages[eid]) if url == page]
+        cases = [(clip, use["id"]) for use in self._case_uses.get(page, []) for clip in use.get("clips", [])]
         anchors = {}
-        for row, _ in [*refs, *dated]:
+        for row, _ in [*refs, *dated, *cases]:
             if "pdf_page" in row:
                 anchors[("page", row["pdf_page"])] = row["url"]
             elif "clip" in row:
@@ -1387,7 +1457,9 @@ class Corpus:
                 clip = row.get("clip")
                 return bool(clip and clip["start"] <= value < clip["end"])
 
+            arguments = list(dict.fromkeys(key for row, key in cases if covers(row)))
             locations.append({kind: value, "url": url,
+                              **({"case_ids": arguments} if arguments else {}),
                               "note_ids": [key for row, key in refs if covers(row)],
                               "events": [ref for row, ref in dated if covers(row)]})
         return locations
@@ -1400,7 +1472,9 @@ class Corpus:
             event = self._events_by_id[event_id]
             sentence_ids.extend(event["sentences"])
         locations = self._source_locations(page, notes, event_ids)
+        cases = self._case_uses.get(page)
         return {**({"event_ids": event_ids} if event_ids else {}),
+                **({"map_uses": cases} if cases else {}),
                 **({"locations": locations} if locations else {}),
                 "sentence_ids": list(dict.fromkeys(sentence_ids)), "notes": [self._source_note(note) for note in notes]}
 
@@ -1583,8 +1657,14 @@ class Corpus:
 
     def full_graph(self) -> dict:
         """Return the shared argument graph with distinct comparison relations."""
-        nodes = {key: {**node, "evidence": self._evidence_by_claim.get(key, [])}
-                 for key, node in self._argument["nodes"].items()}
+        nodes = {}
+        for key, node in self._argument["nodes"].items():
+            result = {**node, **self._cases[key], "evidence": self._evidence_by_claim.get(key, [])}
+            for side in ("case_for", "case_against"):
+                if side in result:
+                    result[side] = [{**v, "catalog_id": self._catalog_ids.get(_same_page(v["url"]))}
+                                    for v in result[side]]
+            nodes[key] = result
         return {**self._argument, "nodes": nodes, "comparisons": self.comparison()["rows"]}
 
     def synthesis(self) -> dict:
