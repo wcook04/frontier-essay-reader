@@ -32,6 +32,8 @@ export function MapPage({ route }: { route: Route }) {
   const pinned = row && model?.members.has(row) ? row : null;
   const pairId = route.view === "map" ? route.pair : undefined;
   const pair = pinned ? model?.pairs.get(pinned)?.find((e) => edgeKey(e) === pairId) : undefined;
+  const context = route.view === "map" && !!route.context;
+  const focused = !!pair && !context;
   const [meet, setMeet] = useState(false);
   const [hoverRow, setHoverRow] = useState<string | null>(null);
   const [hoverTopic, setHoverTopic] = useState<string | null>(null);
@@ -208,14 +210,14 @@ export function MapPage({ route }: { route: Route }) {
             <button type="button" className="control control--plain map-head__btn map-head__btn--icon" onClick={() => camera.current?.zoomBy(1.25)} aria-label="Zoom in" title="Zoom in">
               +
             </button>
-            <button type="button" className="control map-head__btn" onClick={() => camera.current?.fit()} title="Show the whole map">
+            <button type="button" className="control map-head__btn" onClick={() => camera.current?.fit()} title={focused ? MAP_COMPARE.fitPair : MAP_COMPARE.fit}>
               Fit
             </button>
           </span>
         </div>
       </div>
       <div className="map-body">
-        <MapCanvas model={model} selected={selected} focus={focus} pinned={pinned} pair={pair} peers={meet && !pinned && !selected} camera={camera} hot={hot} onHot={setHot} onSelect={select} onBackground={clearSelection} />
+        <MapCanvas model={model} selected={selected} focus={focus} pinned={pinned} pair={pair} focused={focused && !hoverTopic} peers={meet && !pinned && !selected} camera={camera} hot={hot} onHot={setHot} onSelect={select} onBackground={clearSelection} />
         {open && (
           <Panel
             key={pair ? edgeKey(pair) : pinned ?? selected ?? "meet"}
@@ -223,6 +225,7 @@ export function MapPage({ route }: { route: Route }) {
             selected={selected}
             comparison={pinned}
             pairId={pair && edgeKey(pair)}
+            context={context}
             meet={meet}
             tab={tab}
             noteOpen={note}

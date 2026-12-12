@@ -155,6 +155,33 @@ export interface Scene {
   fitK: number;
 }
 
+/** Keep a single crossing at reading size. Use the overview's measured
+ * cards and the same link router, with enough room for the blue label. */
+export function focusPair(model: MapModel, pair: ClaimEdge, heights: Map<number, Map<string, number>>,
+  canvas: { w: number; h: number }, unit: number): Scene {
+  const cardW = Math.max(...heights.keys());
+  const measured = heights.get(cardW)!;
+  const ids = model.claims.get(pair.from)!.edition === "amodei" ? [pair.from, pair.to] : [pair.to, pair.from];
+  // One line for the author plus the gap on .claim.
+  const [a, b] = ids.map((id) => measured.get(id)! + Math.ceil(1.25 * unit) + 2);
+  const space = 19 * unit;
+  const gap = 3.75 * unit;
+  const h = Math.max(a, b);
+  const k = (width: number, height: number) => Math.min(canvas.w / width, canvas.h / height);
+  const row = k(2 * cardW + space, h);
+  const column = k(Math.max(cardW, space), a + b + gap);
+  const stacked = row < 1 && column > row;
+  const width = stacked ? Math.max(cardW, space) : 2 * cardW + space;
+  const x = (width - cardW) / 2;
+  const boxes = new Map<string, Rect>([
+    [ids[0], { x: stacked ? x : 0, y: stacked ? 0 : (h - a) / 2, w: cardW, h: a }],
+    [ids[1], { x: stacked ? x : cardW + space, y: stacked ? a + gap : (h - b) / 2, w: cardW, h: b }],
+  ]);
+  return { cardW, wrap: { amodei: 0, openai: 0 }, boxes, wires: [], heads: [], trees: [],
+    headH: 0, treeGap: 0, bounds: { x0: 0, y0: 0, x1: width, y1: stacked ? a + b + gap : h },
+    fitK: stacked ? column : row };
+}
+
 interface Candidate {
   layout: Layout;
   plan: Plan;

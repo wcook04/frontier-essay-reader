@@ -524,6 +524,25 @@
   overflow-wrap: anywhere;
 }
 
+.source-citations {
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-ui);
+  overflow-wrap: anywhere;
+}
+
+.source-citations summary {
+  cursor: pointer;
+  color: var(--comparison);
+}
+
+.source-citations .srcnotes {
+  margin-top: var(--space-3);
+}
+
+.source-citations .out {
+  white-space: normal;
+}
+
 .source-events:not(:last-child) {
   margin-bottom: var(--space-4);
 }

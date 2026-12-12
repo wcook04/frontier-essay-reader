@@ -585,6 +585,43 @@ class ReadingTests(unittest.TestCase):
         with self.assertRaisesRegex(CorpusError, "duplicate outside citation"):
             self._load_edition(editorial)
 
+    def test_dated_evidence_belongs_to_specific_links_on_both_maps(self):
+        c = self.reader
+        timeline = c.timeline()
+        points = {point["id"]: point for point in c.comparison()["rows"]}
+        seen = set()
+        for graph_point in c.full_graph()["comparisons"]:
+            point = points[graph_point["id"]]
+            self.assertEqual(graph_point["elsewhere"], point["elsewhere"])
+            for pair in point["pairs"]:
+                pid = pair["id"]
+                seen.add(pid)
+                self.assertEqual(timeline["pair_labels"][pid], pair["label"])
+                records = [entry for entry in point["elsewhere"] if pid in entry.get("pair_ids", [])]
+                self.assertTrue(records, pid)
+                for item in records:
+                    event = item["event_id"]
+                    link, = [ref for row in timeline["compared_in"][event] if row["id"] == point["id"]
+                             for ref in row["citations"] if ref["source_index"] == item.get("source_index", 0)
+                             and ref["edition"] == item["edition"]]
+                    self.assertEqual(link["pair_ids"], item["pair_ids"])
+                    self.assertEqual(link["text"], item["text"])
+                    self.assertEqual(timeline["source_ids"][event][link["source_index"]], item["source_id"])
+        self.assertEqual(seen, set(timeline["pair_labels"]))
+        # Input and outcome measures are distinct passages of the same document.
+        linked = points["applying-safety-rules"]["elsewhere"]
+        self.assertTrue(any(row["url"].endswith("#page=85") and "21.57%" in row["text"] for row in linked))
+
+    def test_rejects_duplicate_malformed_and_unrelated_citation_links(self):
+        overlay = copy.deepcopy(self.record["editorial"])
+        item = overlay["comparisons"]["company-pauses"]["elsewhere"][0]
+        key = item["pair_ids"][0]
+        other = overlay["comparisons"]["outside-checkers"]["elsewhere"][0]["pair_ids"][0]
+        for invalid in ([key, key], [other], [], key, [None]):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(CorpusError, "company-pauses"):
+                item["pair_ids"] = invalid
+                self._load_edition(copy.deepcopy(overlay))
+
     def test_cross_essay_links_open_points_quoting_both_claims(self):
         graph = self.reader.full_graph()
         comparisons = {point["id"]: point for point in graph["comparisons"]}

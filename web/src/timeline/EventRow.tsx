@@ -11,6 +11,7 @@ import { COMPARISON, EVIDENCE, EVENT_KIND, TIMELINE, dayShort, dayWords, host } 
 interface Props {
   event: DatedEvent;
   point?: EventPoint;
+  pair?: string;
   /** A one-based address in the original list, before grouping by document. */
   passage?: number;
   open: boolean;
@@ -33,7 +34,7 @@ function span(event: DatedEvent, underYear: boolean): string {
   return `${from}–\u200b${dayShort(event.end, !sameYear)}`;
 }
 
-export function EventRow({ event, point, passage, open, onOpen, underYear = false, id, aside, children }: Props) {
+export function EventRow({ event, point, pair, passage, open, onOpen, underYear = false, id, aside, children }: Props) {
   const range = event.end && event.end !== event.start ? `${dayWords(event.start)} to ${dayWords(event.end)}` : dayWords(event.start);
   return (
     <article id={id} className="ev" data-open={open ? "" : undefined} data-planned={event.planned ? "" : undefined}>
@@ -58,7 +59,7 @@ export function EventRow({ event, point, passage, open, onOpen, underYear = fals
             {event.actor && <span>{event.actor}</span>}
             {event.public && <span>On the public record from {dayWords(event.public)}</span>}
           </p>
-          <EventSources event={event} point={point} passage={passage} />
+          <EventSources event={event} point={point} pair={pair} passage={passage} />
           <EventComparisons event={event} />
           {children}
         </div>
@@ -80,8 +81,9 @@ function EventComparisons({ event }: { event: DatedEvent }) {
 }
 
 /** Keep every page or clip, but name a document only once per event. */
-function EventSources({ event, point, passage }: Pick<Props, "event" | "point" | "passage">) {
-  const ids = useTimeline()?.source_ids[event.id];
+function EventSources({ event, point, pair, passage }: Pick<Props, "event" | "point" | "pair" | "passage">) {
+  const timeline = useTimeline();
+  const ids = timeline?.source_ids[event.id];
   const cited = point?.citations ?? [];
   const positions = new Set(cited.map((item) => item.source_index));
   const groups = new Map<string, DatedEvent["sources"]>();
@@ -102,7 +104,7 @@ function EventSources({ event, point, passage }: Pick<Props, "event" | "point" |
     <section className="ev__cited">
       <strong>{TIMELINE.cited}</strong>
       <ul className="ev__sources">
-        {entries.map(({ edition, source_index: index, source_date: dated, text }) => {
+        {entries.map(({ edition, source_index: index, source_date: dated, text, pair_ids }) => {
           const source = event.sources[index];
           const id = ids?.[index];
           return (
@@ -112,7 +114,12 @@ function EventSources({ event, point, passage }: Pick<Props, "event" | "point" |
               <a className="out" href={source.url} target="_blank" rel="noopener">
                 {source.title || host(source.url)}{source.locator && ` · ${source.locator}`} <OutGlyph />
               </a>
-              {id && <a href={href({ view: "sources", source: id })}>{EVIDENCE.open}</a>}
+              {id && <a href={href({ view: "sources", source: id, event: event.id, ref: index + 1, row: point?.id, pair })}>{EVIDENCE.open}</a>}
+              {timeline && pair_ids?.filter((link) => !pair || link === pair).map((link) => (
+                <a className="comparison-link" key={link} href={href({ view: "compare", row: point?.id, pair: link })}>
+                  {EVIDENCE.compareLink(timeline.pair_labels[link])}
+                </a>
+              ))}
             </li>
           );
         })}

@@ -69,6 +69,7 @@ def check_graph_ports(browser):
             graph.locator(".wire-head").nth(2).wait_for(state="attached")
             assert graph.locator(".lg__group .claim__title").all_text_contents() == [
                 "AI can help people find and fix faults", "People must stay in control of the future",
+                "Stronger models can be harder to monitor",
                 "AI should be built with time for safety", "A company can encourage rivals to be safer",
             ]
             page.evaluate("document.fonts.ready")
@@ -145,6 +146,51 @@ def check_linked_views(browser):
     """Open a pair on a narrow screen, change views and find evidence by its words."""
     page = browser.new_page(viewport={"width": 531, "height": 717}, reduced_motion="reduce")
     try:
+        # Follow one blue line through two reports and back to the exact
+        # passage on a document used by several different comparisons.
+        pair = "safety-review-methods%3Eoa-standard-design"
+        point_id = "applying-safety-rules"
+        page.goto(URL + f"/#/map?r={point_id}&pair={pair}")
+        page.locator(".map-word[data-compare]").wait_for()
+        assert page.locator(".map-world .map-card__author").all_text_contents() == ["Amodei", "OpenAI"]
+        for width, height in [(2560, 1313), (320, 711), (531, 717)]:
+            page.set_viewport_size({"width": width, "height": height})
+            page.wait_for_function("""() => {
+              const bounds = document.querySelector(".map-canvas").getBoundingClientRect();
+              const cards = document.querySelectorAll(".map-world .map-card, .map-word");
+              if (cards.length !== 3) return false;
+              const [a, b, label] = [...cards].map(el => el.getBoundingClientRect());
+              const offset = a.right <= b.left ? a.right + b.left - label.left - label.right
+                                               : a.bottom + b.top - label.top - label.bottom;
+              return Math.abs(offset) < 2 && [...cards].every(el => {
+                const box = el.getBoundingClientRect();
+                return box.left >= bounds.left && box.right <= bounds.right &&
+                  box.top >= bounds.top && box.bottom <= bounds.bottom &&
+                  el.scrollHeight <= el.clientHeight + 2 && el.scrollWidth <= el.clientWidth + 2;
+              });
+            }""")
+        page.get_by_text("Show this link on the full map", exact=True).click()
+        page.locator(".map-tree-head").first.wait_for()
+        assert page.locator(".map-word").count() == 1
+        page.get_by_text("Focus on these two claims", exact=True).click()
+        page.locator(".map-word[data-compare]").click()
+        page.locator(".pt .map-records summary").click()
+        page.locator(".pt .map-records li", has_text="21.57%").locator(".elsewhere__lead").click()
+        passage = page.locator(".ev__cited li[data-chosen]")
+        passage.locator('a[href$="#page=85"]').wait_for()
+        assert page.locator(".tlp__rows .ev").count() == 2
+        record_url = page.url
+        passage.locator('a[href*="sources?s="]').click()
+        page.locator(".source-citations li[data-origin]").wait_for()
+        page.reload()
+        entry = page.locator(".source-citations li[data-origin]")
+        assert "7.46%" in entry.inner_text()
+        entry.get_by_text("Back to the cited passage", exact=False).click()
+        page.wait_for_url(record_url)
+        page.goto(record_url.replace(pair, "blocking-authority%3Eoa-standard-design"))
+        # This other line is real but does not use Figure 26.
+        passage.locator('a[href$="#page=85"]').wait_for()
+        assert "pair=" not in page.locator(".tlp__scope a[href*='compare?r=']").get_attribute("href")
         page.goto(URL + "/#/sources?s=ref-f9e9a266567f4114")
         page.wait_for_selector("#src-s-63d18346c1[data-open]")
         assert page.locator(".srow[data-open]").count() == 1
@@ -279,7 +325,7 @@ def check_linked_views(browser):
         page.locator('.map-panel a[href="#/timeline?r=company-pauses"]').click()
         scope = page.locator(".tlp__scope--comparison")
         scope.wait_for()
-        assert page.locator(".tlp .ev").count() == 4
+        assert page.locator(".tlp .ev").count() == 5
         field = page.locator(".tlp__filter input")
         for phrase in ("25 September 2026", "16 November 2026", "paragraph 85"):
             field.fill(phrase)

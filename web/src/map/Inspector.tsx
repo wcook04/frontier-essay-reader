@@ -3,13 +3,13 @@
 // between the essays, or the list of places where the essays meet.
 
 import { useEffect, useRef } from "react";
-import { ComparisonActions, OutsideEvidence } from "../compare/OutsideEvidence";
+import { ComparisonActions, Records } from "../compare/OutsideEvidence";
 import { NoteRow } from "../read/Pane";
 import type { Comparison, EditionId } from "../api";
 import { useCorpus } from "../corpus";
 import { Words } from "../read/Words";
 import { href, navigate } from "../router";
-import { MAP_COMPARE, MAP_EVIDENCE, COMPARISON, STANCE, RELATION, RELATION_ORDER, dayWords } from "../words";
+import { MAP_COMPARE, MAP_EVIDENCE, STANCE, RELATION, RELATION_ORDER, dayWords } from "../words";
 import type { ClaimEdge, Voice } from "../api";
 import { StanceMark } from "../compare/StanceMark";
 import { numberWord, placeLabels, sentenceLabel } from "../sources/where";
@@ -23,6 +23,7 @@ interface Props {
   selected: string | null;
   comparison: string | null;
   pairId?: string;
+  context?: boolean;
   meet: boolean;
   tab: PanelTab;
   noteOpen?: string;
@@ -81,7 +82,7 @@ function ComparisonRow({ c, onPin, onHoverRow }: { c: Comparison; onPin(id: stri
   );
 }
 
-export function Panel({ model, selected, comparison, pairId, meet, tab, noteOpen, onTab, hot, onHot, onSelect, onPin, onHoverRow, onClose }: Props) {
+export function Panel({ model, selected, comparison, pairId, context, meet, tab, noteOpen, onTab, hot, onHot, onSelect, onPin, onHoverRow, onClose }: Props) {
   const corpus = useCorpus();
   const evidenceBody = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -120,17 +121,15 @@ export function Panel({ model, selected, comparison, pairId, meet, tab, noteOpen
           </span>
         </p>
         <p className="map-panel__text">{chosen ? <><strong>{MAP_COMPARE.reading}.</strong> {chosen.reading}</> : c.crux}</p>
-        <ComparisonActions point={c} focused={!!chosen}>
+        <ComparisonActions point={c} pair={chosen?.id}>
           <a className="comparison-link textlink" href={href({ view: "compare", row: c.id, pair: chosen?.id })}>{MAP_COMPARE.open}</a>
+          {chosen && <a className="comparison-link textlink" href={href({ view: "map", row: c.id, pair: chosen.id, context: !context })}>
+            {context ? MAP_COMPARE.isolate : MAP_COMPARE.context}
+          </a>}
           {chosen && <a className="comparison-link textlink" href={href({ view: "map", row: c.id })}>{MAP_COMPARE.allLines}</a>}
         </ComparisonActions>
-        {!chosen && c.elsewhere.length > 0 && (
-          <details className="map-records">
-            <summary>{COMPARISON.records(c.elsewhere.length)}</summary>
-            <OutsideEvidence point={c} />
-          </details>
-        )}
-        {pairs && (
+        <Records point={c} pair={chosen?.id} />
+        {pairs && (!chosen || context) && (
           <section className="map-conns">
             <h3 className="map-panel__h">{MAP_COMPARE.pairs}</h3>
             {pairs.map((pair) => {

@@ -37,17 +37,29 @@ export function TimelinePage({ route }: { route: Route }) {
   const filter = route.view === "timeline" ? route.sentence : undefined;
   const row = route.view === "timeline" ? route.row : undefined;
   const ref = route.view === "timeline" ? route.ref : undefined;
-  const points = useMemo(() => {
+  const requested = route.view === "timeline" ? route.pair : undefined;
+  const { points, pair } = useMemo(() => {
     const byEvent = new Map<string, EventPoint>();
-    if (!row || !doc) return byEvent;
+    if (!row || !doc) return { points: byEvent };
     for (const [id, uses] of Object.entries(doc.compared_in)) {
       const point = uses.find((item) => item.id === row);
       if (point) byEvent.set(id, point);
     }
     // An unrelated comparison in an old link must not hide the named event.
     if (selected && !byEvent.has(selected)) byEvent.clear();
-    return byEvent;
-  }, [doc, row, selected]);
+    if (requested) {
+      const linked = new Map<string, EventPoint>();
+      for (const [id, point] of byEvent) {
+        const citations = point.citations.filter((item) => item.pair_ids?.includes(requested));
+        if (citations.length) linked.set(id, { ...point, citations });
+      }
+      // A stale link must never substitute another citation for the one
+      // requested. Keep the broader comparison if it still has that source.
+      const includesPassage = !selected || linked.get(selected)?.citations.some((item) => !ref || item.source_index + 1 === ref);
+      if (linked.size && includesPassage) return { points: linked, pair: requested };
+    }
+    return { points: byEvent };
+  }, [doc, row, selected, requested, ref]);
   const point = points.values().next().value;
   const chosen = selected && doc?.events.find((event) => event.id === selected);
   const sentence = filter && corpus.editionOf(filter) && (!chosen || chosen.sentences.includes(filter) || chosen.context.includes(filter)) ? filter : undefined;
@@ -104,11 +116,11 @@ export function TimelinePage({ route }: { route: Route }) {
     if (!node) return;
     const box = node.getBoundingClientRect();
     if (box.top < 110 || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [selected, visible, ref, row]);
+  }, [selected, visible, ref, row, pair]);
 
   if (!doc) return <p className="app-state">Loading the timeline</p>;
 
-  const open = (id: string) => navigate({ view: "timeline", sentence, row: point?.id, event: selected === id ? undefined : id }, { replace: true });
+  const open = (id: string) => navigate({ view: "timeline", sentence, row: point?.id, pair, event: selected === id ? undefined : id }, { replace: true });
   const most = Math.max(1, ...years.flatMap(([, events]) => MONTHS.map((_, m) => events.filter((event) => Number(monthOf(event)) === m + 1).length)));
   const essayDay = doc.essays.amodei;
   const essayYear = essayDay.slice(0, 4);
@@ -133,10 +145,11 @@ export function TimelinePage({ route }: { route: Route }) {
       <h1 className="page__title">Timeline</h1>
       {point ? (
         <div className="tlp__scope tlp__scope--comparison">
-          <strong>{point.title}</strong>
-          <span>{TIMELINE.filtered(shown.length, scope.length)}</span>
-          <a className="comparison-link" href={href({ view: "compare", row: point.id })}>{MAP_COMPARE.open}</a>
-          <a className="comparison-link" href={href({ view: "map", row: point.id })}>{MAP_COMPARE.map}</a>
+          <strong>{point.title}{pair && ` · ${doc.pair_labels[pair]}`}</strong>
+          <span>{pair ? TIMELINE.forLink(shown.length, scope.length) : TIMELINE.filtered(shown.length, scope.length)}</span>
+          <a className="comparison-link" href={href({ view: "compare", row: point.id, pair })}>{pair ? MAP_COMPARE.pair : MAP_COMPARE.open}</a>
+          <a className="comparison-link" href={href({ view: "map", row: point.id, pair })}>{MAP_COMPARE.map}</a>
+          {pair && <a href={href({ view: "timeline", row: point.id, event: selected, ref })}>{TIMELINE.whole}</a>}
           <a href={href({ view: "timeline" })}>{TIMELINE.all}</a>
         </div>
       ) : <p className="page__lede">
@@ -204,6 +217,7 @@ export function TimelinePage({ route }: { route: Route }) {
               id={`ev-${event.id}`}
               event={event}
               point={points.get(event.id)}
+              pair={pair}
               passage={selected === event.id ? ref : undefined}
               underYear
               open={selected === event.id}

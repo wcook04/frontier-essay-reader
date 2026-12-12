@@ -147,6 +147,19 @@ describe("following an argument", () => {
     expect(href(parse("#/map?c=duration&v=links&n=wrong"))).toBe("#/map?c=duration&v=links");
   });
 
+  it("carries a cited passage through a source and back to the same pair", () => {
+    for (const url of [
+      "#/timeline?r=pauses&pair=small%3Epause",
+      "#/timeline?e=day&r=pauses&ref=3&pair=small%3Epause",
+      "#/sources?s=report&e=day&r=pauses&ref=3&pair=small%3Epause",
+      "#/map?r=pauses&pair=small%3Epause&context=1",
+    ]) expect(href(parse(url))).toBe(url);
+    expect(href(parse("#/map?r=pauses&context=1"))).toBe("#/map?r=pauses");
+    expect(href(parse("#/sources?s=report&r=pauses&ref=2"))).toBe("#/sources?s=report");
+    expect(href(parse("#/sources?s=report&from=a&e=day&r=pauses&ref=2"))).toBe("#/sources?s=report&from=a");
+    expect(href(parse("#/timeline?s=text&r=wait&pair=a%3Eb"))).toBe("#/timeline?s=text");
+  });
+
   it("keeps a selected pair inside its comparison only", () => {
     for (const route of ["compare?r=wait", "read/amodei/a?v=compare&r=wait", "map?r=wait"]) {
       const url = "#/" + route + "&pair=delay%3Epause";
@@ -170,14 +183,20 @@ describe("following an argument", () => {
           titles: { amodei: "Delay", openai: "Pause" }, sides: { amodei: ["a"], openai: ["b"] }, claims: { amodei: "delay", openai: "pause" } }],
         stance: "differently", positions: { amodei: "Fixed time", openai: "Check safeguards" },
         elsewhere: [{ edition: "amodei", event_id: "rollout", title: "A report", start: "2026", url: "https://example.com/",
-          text: "The rule excluded earlier deployments" }] }],
+          text: "The rule excluded earlier deployments", pair_ids: ["delay>pause"], source_index: 2, locator: "Figure 23" },
+          { edition: "openai", event_id: "rollout", title: "A report", start: "2026", url: "https://example.com/",
+            text: "Approved larger batches", locator: "Figure 48" }] }],
     });
     const first = (s: string) => findMatches(index, words(s))[0].entry;
     expect(first("deciding when")).toHaveProperty("target.claim", "timing");
     expect(first("met immediately")).toHaveProperty("target.row", "wait");
     expect(first("which experiment")).toHaveProperty("target.pair", "delay>pause");
     expect(first("smaller project")).toHaveProperty("target.row", "wait");
-    expect(first("earlier deployments")).toHaveProperty("target.row", "wait");
+    expect(first("earlier deployments")).toHaveProperty("target", {
+      view: "timeline", row: "wait", event: "rollout", ref: 3, pair: "delay>pause",
+    });
+    expect(first("earlier figure 23")).toHaveProperty("target.ref", 3);
+    expect(findMatches(index, words("earlier batches"))).toHaveLength(0);
     expect(first("staff access")).toHaveProperty("event.id", "rollout");
   });
 });

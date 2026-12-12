@@ -5,7 +5,8 @@
 //                                     (?v=compare&r=<point> or ?v=timeline&e=<event> to keep a specific result open)
 //   #/compare   #/map?c=<claim>   #/map?r=<comparison>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
 //   &pair=<from>%3E<to>              the two claims behind a blue link in Compare, Map or Read
-//   #/timeline?r=<comparison>         only the events cited in this comparison
+//   #/timeline?r=<comparison>&pair=<link>   events cited for these two claims
+//   #/sources?s=<source>&e=<event>&r=<comparison>&ref=<n>   return to this dated citation
 //   #/timeline?e=<event>&r=<comparison>&ref=<n>  the nth source of that event
 //   #/questions?for=<kind of reader>&e=<essay>&find=<words>
 //   #/background?p=<piece>            what to know before reading; p opens one piece
@@ -25,9 +26,9 @@ export type Route =
   | { view: "background"; piece?: number }
   | { view: "glossary"; term?: string }
   | { view: "compare"; row?: string; pair?: string }
-  | { view: "map"; claim?: string; row?: string; pair?: string; panel?: "links" | "evidence"; note?: string }
-  | { view: "sources"; source?: string; from?: string }
-  | { view: "timeline"; event?: string; sentence?: string; row?: string; ref?: number };
+  | { view: "map"; claim?: string; row?: string; pair?: string; context?: boolean; panel?: "links" | "evidence"; note?: string }
+  | { view: "sources"; source?: string; from?: string; event?: string; row?: string; ref?: number; pair?: string }
+  | { view: "timeline"; event?: string; sentence?: string; row?: string; ref?: number; pair?: string };
 
 /** A catalogue occurrence names a specific note, answer or quoted phrase. */
 export function evidenceRoute(edition: EditionId, ref: NoteRef): Route {
@@ -54,6 +55,7 @@ export function parse(hash: string): Route {
     const claim = params.get("c") || undefined;
     const panel = claim && params.get("v");
     return { view: "map", claim, row: claim ? undefined : point, pair: claim ? undefined : pair,
+      context: !claim && pair && params.get("context") === "1" ? true : undefined,
       panel: panel === "links" || panel === "evidence" ? panel : undefined,
       note: panel === "evidence" ? params.get("n") || undefined : undefined };
   }
@@ -61,7 +63,14 @@ export function parse(hash: string): Route {
   // The glossary was once the foot of the Background page: an older link to a term there opens the glossary.
   if (parts[0] === "background" && params.get("t")) return { view: "glossary", term: params.get("t")! };
   if (parts[0] === "background") return { view: "background", piece: params.get("p") !== null && /^\d+$/.test(params.get("p")!) ? Number(params.get("p")) : undefined };
-  if (parts[0] === "sources") return { view: "sources", source: params.get("s") ?? undefined, from: params.get("from") ?? undefined };
+  if (parts[0] === "sources") {
+    const source = params.get("s") || undefined;
+    const from = params.get("from") || undefined;
+    const event = params.get("e") || undefined;
+    const ref = ordinal(params.get("ref"));
+    if (source && !from && event && ref && point) return { view: "sources", source, event, ref, row: point, pair };
+    return { view: "sources", source, from };
+  }
   if (parts[0] === "questions") {
     const reader = params.get("for");
     const edition = params.get("e");
@@ -73,7 +82,7 @@ export function parse(hash: string): Route {
     const event = params.get("e") || undefined;
     const sentence = params.get("s") || undefined;
     const row = sentence ? undefined : params.get("r") || undefined;
-    return { view: "timeline", event, sentence, row, ref: event && row ? ordinal(params.get("ref")) : undefined };
+    return { view: "timeline", event, sentence, row, pair: row ? pair : undefined, ref: event && row ? ordinal(params.get("ref")) : undefined };
   }
   return {
     view: "read",
@@ -114,6 +123,11 @@ export function href(route: Route): string {
     if (route.view === "sources" && route.source) {
       params.set("s", route.source);
       if (route.from) params.set("from", route.from);
+      else if (route.event && route.row && route.ref) {
+        params.set("e", route.event);
+        params.set("r", route.row);
+        params.set("ref", String(route.ref));
+      }
     }
     if (route.view === "timeline" && route.event) params.set("e", route.event);
     if (route.view === "timeline" && route.sentence) params.set("s", route.sentence);
@@ -127,8 +141,9 @@ export function href(route: Route): string {
     if (route.view === "questions" && route.edition) params.set("e", route.edition);
     if (route.view === "questions" && route.find) params.set("find", route.find);
   }
-  if ((route.view === "compare" || route.view === "read" || route.view === "map") && params.has("r") && route.pair)
+  if ("pair" in route && params.has("r") && route.pair)
     params.set("pair", route.pair);
+  if (route.view === "map" && route.context && params.has("pair")) params.set("context", "1");
   const query = params.toString();
   return `#/${path}${query ? `?${query}` : ""}`;
 }

@@ -33,7 +33,7 @@ export function SourcesPage({ route }: { route: Route }) {
   const synthesis = useSynthesis();
   const requested = route.view === "sources" ? route.source : undefined;
   const selected = requested && (sources?.find((row) => row.reference_id === requested)?.id ?? requested);
-  const origin = route.view === "sources" ? route.from : undefined;
+  const origin = route.view === "sources" ? route.from ?? route.event : undefined;
   const [show, setShow] = useState<Provenance>("all");
   const [query, setQuery] = useState("");
 
@@ -220,12 +220,49 @@ function addressWords(url: string): string {
   }
 }
 
-function Events({ ids }: { ids: string[] }) {
+function Events({ ids, source }: { ids: string[]; source: string }) {
   const timeline = useTimeline();
+  const route = useRoute();
   if (!timeline) return null;
   const events = timeline.events.filter((event) => ids.includes(event.id)).reverse();
+  // One event may have a lab report, a recording and an independent review.
+  // Credit only the passage actually cited from this document.
+  const citations = events.flatMap((event) =>
+    (timeline.compared_in[event.id] ?? []).flatMap((point) =>
+      point.citations.flatMap((item) => {
+        const index = item.source_index;
+        if (timeline.source_ids[event.id][index] !== source) return [];
+        const origin = route.view === "sources" && route.event === event.id &&
+          route.row === point.id && route.ref === index + 1;
+        const pair = origin && route.pair && item.pair_ids?.includes(route.pair) ? route.pair : undefined;
+        return [{ event, item, point, origin, pair, ref: index + 1, link: event.sources[index] }];
+      }))).sort((a, b) => Number(b.origin) - Number(a.origin));
   return (
     <section className="source-events">
+      {citations.length > 0 && (
+        <details className="source-citations" open={citations[0].origin}>
+          <summary className="sdetail__h">{EVIDENCE.inComparisons(citations.length)}</summary>
+          <ul className="srcnotes">
+            {citations.map(({ event, item, point, origin, pair, ref, link }) => (
+              <li key={event.id + ":" + point.id + ":" + ref + ":" + item.edition} data-origin={origin ? "" : undefined}>
+                <span className="srcnotes__place">{origin && `${EVIDENCE.from} · `}{point.title}</span>
+                <p>{item.text}</p>
+                <a className="srcnotes__locator" href={href({ view: "timeline", event: event.id, row: point.id, ref, pair })}>
+                  {origin ? EVIDENCE.returnToRecord : event.title} · {dayWords(event.start)}
+                </a>
+                <a className="out srcnotes__locator" href={link.url} target="_blank" rel="noopener">
+                  {link.locator || link.title || EVIDENCE.linked}{" "}<OutGlyph />
+                </a>
+                {item.pair_ids?.map((id) => (
+                  <a className="comparison-link srcnotes__locator" key={id} href={href({ view: "compare", row: point.id, pair: id })}>
+                    {EVIDENCE.compareLink(timeline.pair_labels[id])}
+                  </a>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       <h3 className="sdetail__h">{EVIDENCE.timeline} ({events.length})</h3>
       <ul className="srcnotes">
         {events.map((event) => (
@@ -283,7 +320,7 @@ function Cited({ row, corpus, open }: { row: CitedRow; corpus: Corpus; open: boo
       </div>
       {open && (
         <div className="sdetail sdetail--cited">
-          {row.event_ids?.length && <Events ids={row.event_ids} />}
+          {row.event_ids?.length && <Events ids={row.event_ids} source={row.id} />}
           <h3 className="sdetail__h">{EVIDENCE.uses} ({row.notes.length})</h3>
           <NoteLinks notes={row.notes} corpus={corpus} />
         </div>
@@ -357,7 +394,7 @@ function Detail({ row, corpus, synthesis }: { row: SourceRow; corpus: Corpus; sy
   return (
     <div id={`srcd-${row.id}`} className="sdetail">
       <div className="sdetail__about">
-        {row.event_ids?.length && <Events ids={row.event_ids} />}
+        {row.event_ids?.length && <Events ids={row.event_ids} source={row.id} />}
         {row.note && <p className="sdetail__note">{row.note}</p>}
         <dl className="sdetail__facts">
           {row.locator && (

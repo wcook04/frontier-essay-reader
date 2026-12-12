@@ -4,7 +4,7 @@
      topic        a hue (computed, corpus.json topics) on a rail, an underline, a dot, a card's bar
      selection    amber, and nothing else is amber
      a finding    a shape and a word (disc, half disc, diamond, ring), never a colour
-     an essay     its authors' short name in words; no essay has a colour
+     an essay     its authors’ names in the same colours as the comparison headings
      a relation   a line pattern and a word */
 
 html {
@@ -1135,6 +1135,23 @@ a.textlink.comparison-link, .comparison-link {
 }
 
 /* What a company said outside its essay: beside the comparison, never inside a position. */
+.map-records {
+  margin-top: var(--space-3);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+.map-records summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.map-records summary:hover {
+  color: var(--ink);
+}
+
+.map-records .elsewhere {
+  overflow-wrap: anywhere;
+}
+
 .elsewhere {
   display: grid;
   gap: 0.3rem;

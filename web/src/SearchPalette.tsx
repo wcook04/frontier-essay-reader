@@ -26,7 +26,7 @@ type Entry = { fields: Passage[] } & (
   | { row: SearchRow; question?: number }
   | { source: IndexedSource; note?: NoteRef }
   | { event: DatedEvent }
-  | { target: Extract<Route, {view: "map" | "compare"}>; key: string; sid?: string }
+  | { target: Extract<Route, {view: "map" | "compare" | "timeline"}>; key: string; sid?: string }
 );
 
 export function excerpt(text: string, tokens: string[], full = false) {
@@ -86,8 +86,17 @@ export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[
       }
       entries.push({ target: { view: "compare", row: point.id }, key: "point-" + point.id,
         fields: [passage(point.title, SEARCH.comparison, 5), passage(point.crux, SEARCH.comparison, 4),
-          ...Object.values(point.positions).map((text) => passage(text, SEARCH.comparison, 3)),
-          ...point.elsewhere.map((item) => passage(item.text, SEARCH.outside, 2))] });
+          ...Object.values(point.positions).map((text) => passage(text, SEARCH.comparison, 3))] });
+      // Keep dates, figures and locators on their own account. Two sources
+      // for the same comparison need not agree, even about the date.
+      for (const item of point.elsewhere) {
+        const ref = (item.source_index ?? 0) + 1;
+        entries.push({ key: `record-${point.id}-${item.event_id}-${ref}-${item.edition}`,
+          target: { view: "timeline", row: point.id, event: item.event_id, ref,
+            pair: item.pair_ids?.length === 1 ? item.pair_ids[0] : undefined },
+          fields: [passage(item.text, SEARCH.outside, 2),
+            ...(item.locator ? [passage(item.locator, SEARCH.locator, 1)] : [])] });
+      }
     }
   }
   return entries;
@@ -173,7 +182,7 @@ export function SearchPalette({ onClose }: { onClose(): void }) {
                       <span className="topic__dot" />{corpus.topic(entry.row.topic_ids[0]).label}
                     </span>
                   </> : "target" in entry ? (
-                    <strong>{entry.sid ? corpus.short(corpus.editionOf(entry.sid)!) : SEARCH.both}</strong>
+                    <strong>{entry.target.view === "timeline" ? SEARCH.event : entry.sid ? corpus.short(corpus.editionOf(entry.sid)!) : SEARCH.both}</strong>
                   ) : "event" in entry ? (
                     <strong>{entry.event.planned && `${SEARCH.planned} · `}{dayWords(entry.event.start)}</strong>
                   ) : (

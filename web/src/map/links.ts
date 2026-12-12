@@ -154,7 +154,9 @@ export function drawLinks(hub: string, links: readonly Link[], boxes: ReadonlyMa
     // are then set at the edge of the other card, centred on the point the line meets it, where
     // the cards beside it leave each link its own width.
     const apart = fromSide === "top" || fromSide === "bottom" ? Math.abs(tip.y - start.y) : Math.abs(tip.x - start.x);
-    if (!arch && apart < high * 2.6) {
+    // A focused pair has a clear gap of its own. Keep its label midway
+    // between the two authors, even on a short vertical line.
+    if (boxes.size > 2 && !arch && apart < high * 2.6) {
       const far = link.from === hub ? { point: tip, side: toSide, t: 0.92 } : { point: start, side: fromSide, t: 0.08 };
       tries.unshift({ t: far.t, at: { x: far.point.x + OUT[far.side].x * (high / 2 + 2), y: far.point.y + OUT[far.side].y * (high / 2 + 2) } });
     }

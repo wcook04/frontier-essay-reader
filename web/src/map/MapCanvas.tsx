@@ -19,7 +19,7 @@ import { reducedMotion } from "../theme";
 import { clampView, fitBounds, revealBox, zoomPath, travelMs, type Bounds, type View, type Viewport } from "./engine/camera";
 import { graphWheel } from "./graphWheel";
 import { drawLinks, type Link } from "./links";
-import { chooseScene, edgeKey, FIT_MAX, type MapClaim, type MapModel, type Scene } from "./model";
+import { chooseScene, focusPair, edgeKey, FIT_MAX, type MapClaim, type MapModel, type Scene } from "./model";
 
 export interface CameraApi {
   zoomBy(factor: number): void;
@@ -37,6 +37,7 @@ interface Props {
   selected: string | null;
   pinned: string | null;
   pair?: ClaimEdge;
+  focused: boolean;
   focus: MapFocus | null;
   /** Show the facing-pages sign on claims with an editorial comparison. */
   peers: boolean;
@@ -61,6 +62,7 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 interface CardProps {
   claim: MapClaim;
   peer: boolean;
+  author?: string;
   comparison?: boolean;
   other: string;
   selected?: boolean;
@@ -73,7 +75,7 @@ interface CardProps {
   onHover?(on: boolean): void;
 }
 
-function Card({ claim, peer, comparison, other, selected, lit, dimmed, hot, style, onClick, onHover }: CardProps) {
+function Card({ claim, peer, author, comparison, other, selected, lit, dimmed, hot, style, onClick, onHover }: CardProps) {
   return (
     <button
       type="button"
@@ -90,6 +92,7 @@ function Card({ claim, peer, comparison, other, selected, lit, dimmed, hot, styl
       onPointerEnter={onHover && (() => onHover(true))}
       onPointerLeave={onHover && (() => onHover(false))}
     >
+      {author && <span className="map-card__author" data-essay={claim.edition}>{author}</span>}
       <span className="claim__title">{claim.title}</span>
       {peer && (
         <span className="map-card__peer" title={MAP_COMPARE.peer(other)}>
@@ -101,27 +104,39 @@ function Card({ claim, peer, comparison, other, selected, lit, dimmed, hot, styl
   );
 }
 
-export function MapCanvas({ model, selected, focus, pinned, pair, peers, camera, hot, onHot, onSelect, onBackground }: Props) {
+const rootSize = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+
+export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers, camera, hot, onHot, onSelect, onBackground }: Props) {
   const corpus = useCorpus();
   const canvas = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const measurer = useRef<HTMLDivElement>(null);
   const [heights, setHeights] = useState<Map<number, Map<string, number>> | null>(null);
-  const [scene, setScene] = useState<Scene | null>(null);
+  const [overview, setOverview] = useState<Scene | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const view = useRef<View>({ x: 0, y: 0, k: 1 });
   const anim = useRef<number | null>(null);
   // The inspector can sit beside the canvas or below it. Measure the actual
   // space left by the layout, including changes to the toolbar and text size.
   const [size, setSize] = useState("");
+  const [unit, setUnit] = useState(rootSize);
   useLayoutEffect(() => {
     const el = canvas.current!;
-    const measure = () => setSize(`${el.clientWidth}x${el.clientHeight}`);
+    const measure = () => {
+      setSize(`${el.clientWidth}x${el.clientHeight}`);
+      // The site's fluid type can change both line breaks and label widths.
+      const next = rootSize();
+      if (next !== unit) {
+        setHeights(null);
+        setOverview(null);
+        setUnit(next);
+      }
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [unit]);
   const otherName = (claim: MapClaim) => corpus.short(corpus.other(claim.edition));
 
   // 1. Measure every card at every candidate width, once the fonts have arrived.
@@ -143,9 +158,13 @@ export function MapCanvas({ model, selected, focus, pinned, pair, peers, camera,
     };
   }, [heights]);
 
-  const unit = useMemo(() => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, []);
   const widths = useMemo(() => WIDTHS_REM.map((r) => Math.round(r * unit)), [unit]);
-  const bottom = Math.round(CAPTION_REM * unit);
+  const bottom = focused ? 0 : Math.round(CAPTION_REM * unit);
+  const scene = useMemo(() => {
+    if (!focused || !pair || !heights || !size) return overview;
+    const [width, height] = size.split("x").map(Number);
+    return focusPair(model, pair, heights, { w: width - 2 * INSET, h: height - 2 * INSET }, unit);
+  }, [overview, focused, pair, model, heights, size, unit]);
 
   const viewport = useCallback(
     (): Viewport => {
@@ -242,20 +261,25 @@ export function MapCanvas({ model, selected, focus, pinned, pair, peers, camera,
 
   // 2. Lay out once the cards are measured, for the canvas as it is now (the panel closed).
   useLayoutEffect(() => {
-    if (!heights || scene || !canvas.current) return;
+    if (!heights || overview || focused || !canvas.current) return;
     const vp = viewport();
     const avail = { w: vp.width - vp.insets.left - vp.insets.right, h: vp.height - vp.insets.top - vp.insets.bottom };
     // Titles are 0.9375rem; 12.5px on screen is the smallest a title may be.
-    setScene(chooseScene(model, heights, avail, unit, 12.5 / (0.9375 * unit)));
-  }, [heights, scene, model, unit, viewport]);
+    setOverview(chooseScene(model, heights, avail, unit, 12.5 / (0.9375 * unit)));
+  }, [heights, overview, focused, model, unit, viewport]);
 
   // Keep both ends of a comparison in view. When a claim is selected, frame
   // all its neighbours together so the panel cannot cover the other essay.
-  const fitted = useRef(false);
+  const fitted = useRef<Scene | null>(null);
   useLayoutEffect(() => {
     if (!scene) return;
-    const first = !fitted.current;
-    fitted.current = true;
+    // The overview and the two-card layout have different coordinate systems.
+    const first = fitted.current !== scene;
+    fitted.current = scene;
+    if (focused) {
+      moveTo(fitBounds(scene.bounds, viewport(), { min: K_MIN, max: FIT_MAX }), false);
+      return;
+    }
     if (first) apply(fitBounds(scene.bounds, viewport(), { min: K_MIN, max: FIT_MAX }));
     const edges = pair ? [pair] : pinned ? model.pairs.get(pinned) ?? []
       : selected ? model.edges.filter((edge) => edge.from === selected || edge.to === selected) : [];
@@ -273,7 +297,7 @@ export function MapCanvas({ model, selected, focus, pinned, pair, peers, camera,
       ? fitBounds(bounds, viewport(), { min: K_MIN, max: 1 })
       : revealBox(bounds, viewport(), view.current, K_MIN);
     if (next) moveTo(next, !first);
-  }, [scene, pinned, pair, selected, model, size, viewport, moveTo, reveal, fit, apply]);
+  }, [scene, focused, pinned, pair, selected, model, size, viewport, moveTo, reveal, fit, apply]);
 
   useEffect(() => stop, []);
 
@@ -411,15 +435,15 @@ export function MapCanvas({ model, selected, focus, pinned, pair, peers, camera,
     if (pen) pen.font = `600 ${size}px ${getComputedStyle(document.body).fontFamily}`;
     const wide = (text: string, arrow: boolean) => Math.ceil((pen ? pen.measureText(text).width : text.length * size * 0.55) + size * (arrow ? 2.2 : 1.1));
     const shared = [list[0].from, list[0].to].find((id) => list.every((link) => link.from === id || link.to === id));
-    return drawLinks(comparison ? shared ?? list[0].from : subject!, list, scene.boxes, wide, Math.round(size * 1.5));
-  }, [subject, preview, comparison, pair, pinned, scene, model, unit]);
+    return drawLinks(comparison ? shared ?? list[0].from : subject!, list, scene.boxes, wide, Math.round(focused ? 2 * unit : size * 1.5));
+  }, [subject, preview, comparison, pair, pinned, scene, model, unit, focused]);
   const direct = links.length > 0 && (!!preview || (!!focus && links.every((link) => focus.cards.has(link.from) && focus.cards.has(link.to))));
   // The link under the pointer: its words here, the card at its other end, or its row in the panel.
   const pointed = direct ? links.find((link) => link.key === hot) : undefined;
   const linkTo = (id: string) => (direct ? links.find((link) => link.other === id || (comparison && (link.from === id || link.to === id))) : undefined);
 
   let svg: ReactNode = null;
-  if (scene) {
+  if (scene && !focused) {
     const litEdge = (key: string) => !direct && !!focus?.edges.has(key);
     const wires = [...scene.wires].sort((a, b) => Number(litEdge(a.key)) - Number(litEdge(b.key)));
     const divider = scene.trees[0].frame.x + scene.trees[0].frame.w + scene.treeGap / 2;
@@ -445,7 +469,7 @@ export function MapCanvas({ model, selected, focus, pinned, pair, peers, camera,
       className="map-canvas"
       tabIndex={0}
       role="group"
-      aria-label="Map of both essays’ claims. Drag to move, scroll or pinch to zoom, arrow keys move, plus and minus zoom, 0 fits the whole map."
+      aria-label={focused ? MAP_COMPARE.canvasPair : MAP_COMPARE.canvas}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -485,6 +509,7 @@ export function MapCanvas({ model, selected, focus, pinned, pair, peers, camera,
               <Card
                 key={id}
                 claim={claim}
+                author={focused ? corpus.short(claim.edition) : undefined}
                 peer={peers && claim.comparisons.length > 0}
                 other={otherName(claim)}
                 selected={selected === id}
@@ -541,9 +566,9 @@ export function MapCanvas({ model, selected, focus, pinned, pair, peers, camera,
             ))}
         </div>
       )}
-      <p className="map-caption" aria-live="polite" style={{ right: INSET }}>
+      {!focused && <p className="map-caption" aria-live="polite" style={{ right: INSET }}>
         {caption}
-      </p>
+      </p>}
     </div>
   );
 }

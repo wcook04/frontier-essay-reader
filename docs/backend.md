@@ -277,6 +277,9 @@ title and the sentences cited by both that claim and this comparison, in the
 comparison’s order. The explanation comes from the reconstructed edge. The
 reader ignores a pair that belongs to another point or excludes the selected
 sentence. A point without an explicit pair still opens the full comparison.
+On the map a valid `pair` frames two author-labelled cards. Appending
+`&context=1` keeps that line selected in the overview. Both views use the same
+measured titles, link label and comparison ID.
 
 A static statement keeps the comparison’s positions, argument and sentence
 IDs. Use its comparison ID to read `elsewhere` and `pairs` on the matching
@@ -324,6 +327,20 @@ The timeline’s `compared_in` maps event IDs to the comparisons that cite them 
 the edition, source index, source date and explanation for each passage. The
 validator rejects a repeated event, source index and edition within one point.
 Sharing a topic does not create a citation.
+
+An outside account may name the blue links it concerns in `pair_ids`. If present,
+the list must be nonempty, distinct and local to the comparison. Omitting the list
+keeps the account at the level of the whole comparison. The timeline carries
+these IDs on each citation and resolves their text through `pair_labels`.
+Appending `&pair=<from>%3E<to>` filters both the events and the passages within
+each event. If a saved pair excludes the requested passage, the reader drops
+the narrower filter and keeps the passage in view.
+
+`#/sources?s=<source>&e=<event>&r=<point>&ref=<n>&pair=<pair>` brings the
+cited account to the top of the source’s comparison list. The reader checks
+the event’s ordered `source_ids` as well as the point and source index. Two
+figures in the same PDF can therefore lead back to different citations. The
+pair parameter is optional.
 
 `#/timeline?r=<point>` shows just those events. In
 `#/timeline?e=<event>&r=<point>&ref=<n>`, `ref` counts from one in the event’s

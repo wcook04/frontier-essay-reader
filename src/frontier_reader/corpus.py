@@ -658,10 +658,18 @@ class Corpus:
         for key, comparison in self._comparisons.items():
             require(comparison["stance"] in COMPARISON_STANCES and comparison["topic_id"] in self._topics,
                     f"{key}: invalid comparison label")
+            pair_ids = {pair["id"]: pair for pair in self._pairs_by_point.get(key, [])}
             for row in comparison.get("elsewhere", []):
                 # What a company has said outside its essay, kept apart from the essay's own position.
                 require(row["edition"] in self._editions and bool(row["event_id"]), f"{key}: invalid outside statement")
                 _nonempty_text(row["text"], f"{key}: outside statement")
+                # A dated account can qualify one line without saying anything
+                # about the other claims grouped under the same question.
+                if "pair_ids" in row:
+                    ids = row["pair_ids"]
+                    require(isinstance(ids, list) and all(isinstance(i, str) for i in ids),
+                            f"{key}: expected a list of comparison links")
+                    known(ids, pair_ids, f"{key}: outside citation links")
             require(comparison["sides"].keys() == self._editions.keys() == comparison["positions"].keys()
                     == comparison["short"].keys(), f"{key}: missing comparison side")
             texts = [comparison["title"], comparison["crux"], *comparison["positions"].values(), *comparison["short"].values()]
@@ -787,11 +795,14 @@ class Corpus:
                 citations[event_id].append({
                     "source_index": index, "source_date": self._event_source_date(event_id, index),
                     "edition": item["edition"], "text": item["text"],
+                    "pair_ids": item.get("pair_ids", []),
                 })
             for event_id, passages in citations.items():
                 compared_in[event_id].append({"id": key, "title": point["title"], "citations": passages})
         return {"as_of": self._data["as_of"],
                 "compared_in": dict(compared_in),
+                "pair_labels": {pair["id"]: pair["label"]
+                                for pairs in self._pairs_by_point.values() for pair in pairs},
                 "essays": {key: edition["published"] for key, edition in self._editions.items()},
                 "events": self._events,
                 "source_ids": {key: [self._catalog_ids[page] for page in pages]

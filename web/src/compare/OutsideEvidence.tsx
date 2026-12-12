@@ -6,15 +6,33 @@ import { OutGlyph } from "../read/glyphs";
 import { href } from "../router";
 import { COMPARISON, dayWords, host } from "../words";
 
-export function ComparisonActions({ point, children, focused }: { point: Comparison; children: ReactNode; focused?: boolean }) {
-  const count = new Set(point.elsewhere.map((item) => item.event_id)).size;
+function recordsFor(point: Comparison, pair?: string) {
+  return pair ? point.elsewhere.filter((item) => item.pair_ids?.includes(pair)) : point.elsewhere;
+}
+
+export function ComparisonActions({ point, children, pair }: { point: Comparison; children: ReactNode; pair?: string }) {
+  const count = new Set(recordsFor(point, pair).map((item) => item.event_id)).size;
   return (
     <span className="comparison-actions">
       {children}
-      {count > 0 && (
-        <a className="textlink comparison-link" href={href({ view: "timeline", row: point.id })}>{focused ? COMPARISON.allEvents : COMPARISON.chronology(count)}</a>
+      {count > 0 ? (
+        <a className="textlink comparison-link" href={href({ view: "timeline", row: point.id, pair })}>{pair ? COMPARISON.linkedEvents(count) : COMPARISON.chronology(count)}</a>
+      ) : pair && point.elsewhere.length > 0 && (
+        <a className="textlink comparison-link" href={href({ view: "timeline", row: point.id })}>{COMPARISON.allEvents}</a>
       )}
     </span>
+  );
+}
+
+/** A claim's own words stay above the site's supporting evidence. */
+export function Records({ point, pair }: { point: Comparison; pair?: string }) {
+  const count = recordsFor(point, pair).length;
+  if (!count) return null;
+  return (
+    <details className="map-records" key={pair ?? point.id}>
+      <summary>{pair ? COMPARISON.linkedRecords(count) : COMPARISON.records(count)}</summary>
+      <OutsideEvidence point={point} pair={pair} />
+    </details>
   );
 }
 
@@ -28,8 +46,8 @@ function recordDate(record: Comparison["elsewhere"][number]) {
   return announced && announced !== start ? `${event} · ${COMPARISON.public(dayWords(announced))}` : event;
 }
 
-export function OutsideEvidence({ point, side }: { point: Comparison; side?: EditionId }) {
-  const records = point.elsewhere
+export function OutsideEvidence({ point, side, pair }: { point: Comparison; side?: EditionId; pair?: string }) {
+  const records = recordsFor(point, pair)
     .filter((record) => !side || record.edition === side)
     .sort((a, b) => a.start.localeCompare(b.start) || (a.source_date ?? "").localeCompare(b.source_date ?? ""));
   if (!records.length) return null;
@@ -37,7 +55,7 @@ export function OutsideEvidence({ point, side }: { point: Comparison; side?: Edi
     <ul className="elsewhere">
       {records.map((each) => (
         <li key={each.event_id + ":" + (each.source_index ?? 0) + ":" + each.edition}>
-          <a className="elsewhere__lead" href={href({ view: "timeline", event: each.event_id, row: point.id, ref: (each.source_index ?? 0) + 1 })} title={COMPARISON.timeline}>
+          <a className="elsewhere__lead" href={href({ view: "timeline", event: each.event_id, row: point.id, pair, ref: (each.source_index ?? 0) + 1 })} title={COMPARISON.timeline}>
             {COMPARISON.record} · {recordDate(each)}
           </a>{" "}{each.text}{" "}
           <a className="out" href={each.url} target="_blank" rel="noopener" title={each.source_title ?? each.title}>

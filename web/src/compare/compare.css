@@ -309,6 +309,12 @@
   margin-top: 0;
 }
 
+@media (min-width: 56.01em) {
+  .pt__more > .map-records {
+    grid-column: 2 / -1;
+  }
+}
+
 .pt__position {
   color: var(--ink);
   font-size: 0.9375rem;

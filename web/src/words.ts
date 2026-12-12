@@ -119,6 +119,9 @@ export const EVIDENCE = {
   answers: "Sources for the answers",
   returnToQuestion: (q: string) => `Read the answer to “${q}”`,
   timeline: "Events this source documents",
+  inComparisons: (count: number) => count === 1 ? "One passage used in Compare" : `${count} passages used in Compare`,
+  returnToRecord: "Back to the cited passage",
+  compareLink: (label: string) => `Compare · ${label}`,
   planned: "Planned for ",
   uses: "Passages that cite this source",
   locate: "Find a passage that cites this source",
@@ -208,6 +211,8 @@ export const COMPARISON = {
   chronology: (n: number) => n === 1 ? "View the cited event" : `See ${n} events on the timeline`,
   detail: "Read the full comparison and sources",
   allEvents: "Timeline for the full comparison",
+  linkedRecords: (n: number) => n === 1 ? "Evidence for this link · 1 citation" : `Evidence for this link · ${n} citations`,
+  linkedEvents: (n: number) => n === 1 ? "One event for this link" : `${n} events for this link`,
 };
 
 export const MAP_COMPARE = {
@@ -223,6 +228,12 @@ export const MAP_COMPARE = {
   all: "All passages",
   overview: "See the whole comparison",
   allLines: "Show all links for this comparison",
+  isolate: "Focus on these two claims",
+  context: "Show this link on the full map",
+  canvasPair: "Two claims from different essays. Select either claim for its argument or the blue line to compare the passages.",
+  canvas: "Map of both essays’ claims. Drag to move, scroll or pinch to zoom, arrow keys move, plus and minus zoom, 0 fits the whole map.",
+  fit: "Show the whole map",
+  fitPair: "Fit both claims",
   reading: "Our reading",
   guide: "Select a claim to see its argument. Blue links open Compare.",
   key: "Across essays",
@@ -248,6 +259,9 @@ export const TIMELINE = {
   filtered: (shown: number, total: number) =>
     `${shown === total ? total : `Showing ${shown} of ${total}`} ${total === 1 ? "event" : "events"} cited in this comparison.`,
   all: "Show every event",
+  whole: "All events for this comparison",
+  forLink: (shown: number, total: number) =>
+    `${shown === total ? total : `Showing ${shown} of ${total}`} ${total === 1 ? "event" : "events"} cited for this link.`,
   filter: "Date, name, event or source",
   cited: "Cited in this comparison",
   other: (count: number) => count === 1 ? "One other passage" : `${count} other passages`,

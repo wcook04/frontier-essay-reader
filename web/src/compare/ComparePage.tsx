@@ -10,7 +10,7 @@ import { useComparisons, useCorpus, useSynthesis } from "../corpus";
 import { Words } from "../read/Words";
 import { href, navigate, type Route } from "../router";
 import { numberWord, sentenceLabel } from "../sources/where";
-import { ComparisonActions, OutsideEvidence } from "./OutsideEvidence";
+import { ComparisonActions, OutsideEvidence, Records } from "./OutsideEvidence";
 import { COMPARISON, MAP_COMPARE, STANCE, STANCE_ORDER } from "../words";
 import { StanceMark } from "./StanceMark";
 import "./compare.css";
@@ -233,7 +233,7 @@ function Point({ comparison, pairId, open, onToggle }: { comparison: Comparison;
               </label>
             )}
             {pair ? <p><strong>{MAP_COMPARE.reading}.</strong> {pair.reading}</p> : comparison.crux}
-            <ComparisonActions point={comparison} focused={!!pair}>
+            <ComparisonActions point={comparison} pair={pair?.id}>
               <a className="textlink comparison-link" href={href({ view: "map", row: comparison.id, pair: pair?.id })}>{MAP_COMPARE.map}</a>
               {pair && <a className="textlink comparison-link" href={href({ view: "compare", row: comparison.id })}>{MAP_COMPARE.overview}</a>}
             </ComparisonActions>
@@ -260,6 +260,7 @@ function Point({ comparison, pairId, open, onToggle }: { comparison: Comparison;
                 </details>
               </div>
             ))}
+          {pair && <Records point={comparison} pair={pair.id} />}
         </div>
       )}
     </article>

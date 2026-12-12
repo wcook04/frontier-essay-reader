@@ -247,6 +247,17 @@ html[data-view="map"] .app {
   line-height: 1.22;
 }
 
+.map-card__author {
+  font-size: var(--fs-sm);
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--essay-amodei);
+}
+
+.map-card__author[data-essay="openai"] {
+  color: var(--essay-openai);
+}
+
 .map-card__peer {
   position: absolute;
   top: 3px;
@@ -933,19 +944,6 @@ html[data-view="map"] .app {
 .map-panel--claim .map-panel__note {
   margin-top: var(--space-5);
   font-size: var(--fs-xs);
-}
-
-.map-records {
-  margin-top: var(--space-3);
-  color: var(--ink-2);
-  font-size: var(--fs-sm);
-}
-.map-records summary {
-  cursor: pointer;
-  font-weight: 600;
-}
-.map-records summary:hover {
-  color: var(--ink);
 }
 
 /* Keep the heading of a targeted note below the sticky tab bar. */

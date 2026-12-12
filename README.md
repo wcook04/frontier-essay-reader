@@ -58,7 +58,9 @@ npm --prefix web test
 
 On the [reasoning map](https://wcook04.github.io/frontier-essay-reader/#/map), select a claim and open **Links**. Paragraph and sentence numbers lead back to the author’s words. **Evidence** shows the research notes chosen for that claim, including later reports. A blue line joins claims across essays. Follow its label into Compare, or choose **Show on the reasoning map** in an open comparison.
 
-[What kept running?](https://wcook04.github.io/frontier-essay-reader/#/compare?r=company-pauses&pair=smaller-research-continues%3Eoa-september-pause) pairs Amodei’s footnote 8 with OpenAI’s sentence about September. Choose another blue link from the menu to change the passages, or **All passages** for the full comparison and its dated evidence. Press `/` to search the words on the blue lines and their explanations.
+[What kept running?](https://wcook04.github.io/frontier-essay-reader/#/compare?r=company-pauses&pair=smaller-research-continues%3Eoa-september-pause) pairs Amodei’s footnote 8 with OpenAI’s sentence about September. Choose another blue link from the menu to change the passages, or **All passages** for the full comparison. Press `/` to search the words on the blue lines and their explanations.
+
+[Which version was tested?](https://wcook04.github.io/frontier-essay-reader/#/map?r=applying-safety-rules&pair=safety-review-methods%3Eoa-standard-design) connects Amodei’s proposal for safety reviews to OpenAI’s call for common standards. Open **Evidence for this link** and choose 11 December. Figure 26 shows what happened when OpenAI changed the instructions given to the same model.
 
 Try [the note on how Anthropic scored progress](https://wcook04.github.io/frontier-essay-reader/#/map?c=speed-pressure&v=evidence&n=case-for-pacing.s01%23slope). Open the report at page 39, or follow the note back to the sentence it qualifies. From [OpenAI’s passage on safeguards](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s01?v=compare&r=waiting-versus-capability), press `e` to read Amodei’s answer to the same question.
 
