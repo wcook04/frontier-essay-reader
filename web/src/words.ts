@@ -113,6 +113,7 @@ export const RELATION: Record<Relation, { name: string; incoming: string; outgoi
   complements: { name: "Goes with", incoming: "Goes with", outgoing: "Goes with", above: "Goes with", below: "Goes with" },
 };
 export const EVIDENCE = {
+  loading: "Loading notes…",
   open: "Where this source is used",
   onMap: (title: string) => `On the map · ${title}`,
   answers: "Sources for the answers",

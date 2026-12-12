@@ -111,6 +111,36 @@ def check_graph_ports(browser):
             page.close()
 
 
+def check_loading_answer(browser):
+    """A position in one sentence must never select an answer in the previous one."""
+    page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+    try:
+        page.goto(URL + "/#/read/openai/oa-purpose.s01?v=sources&n=oa-purpose.s01%23physics")
+        page.locator(".snote[data-open]", has_text="Kestin").wait_for()
+        # Inspect the pane after the selection changes, before releasing the
+        # new sentence. Other requests, including prefetches, proceed normally.
+        data = URL.rstrip("/") + "/data/"
+        manifest = page.request.get(data + "manifest.json").json()
+        index = page.request.get(data + manifest["statement_index"]["path"]).json()
+        observations = []
+
+        def before_reply(route):
+            page.locator('.s[data-pin][data-s="oa-benefits.s02"]').wait_for()
+            observations.append((page.locator(".ask[data-open]").count(),
+                                 page.locator('.pane__body[aria-busy="true"]').count()))
+            route.continue_()
+
+        page.route(data + index["oa-benefits.s02"]["path"], before_reply)
+        page.goto(URL + "/#/read/openai/oa-benefits.s02?q=6")
+        answer = page.locator(".ask[data-open]", has_text="Could a change in teaching")
+        answer.wait_for()
+        assert observations == [(0, 1)], "The loading pane must not show an answer from the previous sentence"
+        assert answer.locator(".snote__source").count() == 2
+        print("slow answer  correct sentence and both sources")
+    finally:
+        page.close()
+
+
 def check_linked_views(browser):
     """Open a pair on a narrow screen, change views and find evidence by its words."""
     page = browser.new_page(viewport={"width": 531, "height": 717}, reduced_motion="reduce")
@@ -231,6 +261,7 @@ def check_linked_views(browser):
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
+    check_loading_answer(browser)
     check_linked_views(browser)
     check_graph_ports(browser)
     if "--graph-only" in sys.argv:

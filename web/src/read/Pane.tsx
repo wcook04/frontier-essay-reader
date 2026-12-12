@@ -778,10 +778,13 @@ export function Pane(props: Props) {
   const corpus = useCorpus();
   const statement = useStatement(sentence);
   const ready = statement && statement.id === sentence ? statement : undefined;
-  // The last statement stays on screen while the next arrives, so a step never blanks the pane.
+  // Keep the pane steady during automatic scrolling within an essay. An explicit
+  // selection must wait for its own text, since question and citation numbers
+  // start again in every sentence.
   const last = useRef<Statement | undefined>(undefined);
   if (ready) last.current = ready;
-  const held = ready ?? (sentence ? last.current : undefined);
+  const preview = state !== "selected" && sentence && last.current && edition.marks.has(last.current.id);
+  const held = ready ?? (preview ? last.current : undefined);
   const marks = sentence ? edition.marks.get(sentence) : undefined;
   const there = corpus.short(corpus.other(edition.info.id));
   // The marks that came with the essay say what each tab holds, before the sentence's detail arrives.
@@ -803,7 +806,7 @@ export function Pane(props: Props) {
 
   let body: ReactNode;
   if (!sentence || !marks) body = <p className="view view--empty">Scroll the essay or select a sentence. Its notes appear here.</p>;
-  else if (!held) body = <div className="view" aria-busy="true" />;
+  else if (!held) body = <p className="view view--empty" role="status">{EVIDENCE.loading}</p>;
   else if (shown === "timeline") body = <SentenceTimeline selected={props.event} edition={edition} statement={held} />;
   else if (shown === "sources") body = <Sources edition={edition} statement={held} focus={focus} cite={props.cite ? props.cite - 1 : null} note={props.note} point={props.comparison} onNote={(note) => props.onView("sources", { note })} />;
   else if (shown === "compare") body = <Compare point={props.comparison} edition={edition} sentence={held.id} statement={held} onSentence={props.onSentence} />;
@@ -847,7 +850,7 @@ export function Pane(props: Props) {
         ))}
       </div>
       {/* A new passage starts at the top. A linked answer, source or event then positions itself. */}
-      <div key={held?.id + ":" + shown} className="pane__body" role="tabpanel">
+      <div key={held?.id + ":" + shown} className="pane__body" role="tabpanel" aria-busy={!!sentence && !ready} inert={!!held && !ready}>
         {body}
       </div>
       {held && sentence && marks && <GraphDock edition={edition} statement={held} claim={claim} tab={shown} onSentence={(id) => props.onSentence(id)} onClaim={props.onClaim} onPlaces={props.onPlaces} />}
