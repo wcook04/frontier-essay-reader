@@ -451,7 +451,7 @@ export interface DatedEvent {
   text: string;
   /** What the record does not show. */
   limit: string;
-  sources: { url: string; title: string; locator: string }[];
+  sources: { url: string; title: string; locator: string; pdf_page?: number; clip?: { start: number; end: number } }[];
   /** Sentences of either essay the event bears on. */
   sentences: string[];
   /** Set on the event that is an essay's own publication. */
@@ -481,6 +481,8 @@ export interface TimelineDoc {
 
 /** A research note as a list names it: its heading and the sentence it sits beside. */
 export interface NoteRef {
+  pdf_page?: number;
+  clip?: { start: number; end: number };
   claims?: { id: string; title: string }[];
   use: "note" | "question" | "phrase";
   number?: number;
@@ -491,10 +493,18 @@ export interface NoteRef {
   sentence_id: string;
 }
 
+/** Each cited PDF page or clip start, including overlapping interview extracts. */
+export type SourceLocation = ({ page: number } | { second: number }) & {
+  url: string;
+  note_ids: string[];
+  events: { event_id: string; source_index: number }[];
+};
+
 /** A source that only the notes beside single sentences cite. */
 export interface CitedRow {
   id: string;
   event_ids?: string[];
+  locations?: SourceLocation[];
   url: string;
   /** The source's title where the research recorded one; otherwise empty. */
   title: string;
@@ -510,6 +520,7 @@ export interface SourceRow extends SourceCard {
   /** Address-based bookmark used before the document had a catalogue name. */
   reference_id?: string;
   event_ids?: string[];
+  locations?: SourceLocation[];
   party?: Party;
   date?: string;
   /** The edition this source is the text of, when it is one of the two essays. */

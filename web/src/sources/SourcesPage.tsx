@@ -3,12 +3,13 @@
 // the source is used; selecting a row opens what it contributes, the findings that cite it and
 // the notes that cite it. Sources that only a note beside one sentence cites come last, by site.
 
-import { useEffect, useMemo, useState } from "react";
-import type { CitedRow, EditionId, NoteRef, SourceRow, Synthesis } from "../api";
-import { useCited, useCorpus, useSources, useSynthesis, useTimeline, type Corpus } from "../corpus";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import type { CitedRow, EditionId, NoteRef, SourceLocation, SourceRow, Synthesis } from "../api";
+import { useCited, useCorpus, useSearchRows, useSources, useSynthesis, useTimeline, type Corpus } from "../corpus";
 import { StatusGlyph, OutGlyph } from "../read/glyphs";
 import { evidenceRoute, href, navigate, useRoute, type Route } from "../router";
 import { EVIDENCE, COPY, PARTY, STATUS, dayWords, host, plain } from "../words";
+import { excerpt, includesTerm, words } from "../SearchPalette";
 import { Strip } from "./Strip";
 import { byPlace, firstWords, inGroups, isAdded, placeLabels, plural, provenanceWords, type Provenance } from "./where";
 import "./sources.css";
@@ -33,7 +34,7 @@ export function SourcesPage({ route }: { route: Route }) {
   const synthesis = useSynthesis();
   const requested = route.view === "sources" ? route.source : undefined;
   const selected = requested && (sources?.find((row) => row.reference_id === requested)?.id ?? requested);
-  const origin = route.view === "sources" ? route.from ?? route.event : undefined;
+  const origin = route.view === "sources" ? route.from ?? route.event ?? route.page ?? route.second : undefined;
   const [show, setShow] = useState<Provenance>("all");
   const [query, setQuery] = useState("");
 
@@ -160,17 +161,31 @@ export function SourcesPage({ route }: { route: Route }) {
 }
 
 /** A note as a link to its sentence, with the place in the essay beside it. */
-function NoteLinks({ notes, corpus }: { notes: NoteRef[]; corpus: Corpus }) {
+function NoteLinks({ notes, corpus, shared }: { notes: NoteRef[]; corpus: Corpus; shared?: string }) {
   const route = useRoute();
   const [query, setQuery] = useState("");
   const origin = route.view === "sources" ? route.from : undefined;
   const places = { amodei: placeLabels(corpus.editions.amodei), openai: placeLabels(corpus.editions.openai) };
-  const words = query.trim().toLowerCase();
+  const tokens = words(query);
+  const rows = useSearchRows(tokens.length > 0);
+  const bodies = useMemo(() => {
+    const text = new Map<string, string>();
+    for (const row of rows ?? []) {
+      for (const note of row.notes ?? []) text.set(note.id, [note.text, note.tells].join(" "));
+      row.questions.forEach((q, i) => text.set(row.id + "?" + (i + 1), q.a));
+    }
+    return text;
+  }, [rows]);
+  const body = (n: NoteRef) => bodies.get(n.use === "question" ? n.sentence_id + "?" + n.number : n.id);
+  const fields = (n: NoteRef) => {
+    const side = corpus.editionOf(n.sentence_id) ?? "amodei";
+    return words([n.heading, n.locator, EVIDENCE.kind[n.use], corpus.short(side), places[side].get(n.sentence_id),
+      ...(n.claims ?? []).map((c) => c.title)].join(" ")).join(" ");
+  };
   const shown = notes.filter((note) => {
-    if (!words) return true;
-    const side = corpus.editionOf(note.sentence_id) ?? "amodei";
-    return [note.heading, note.locator, EVIDENCE.kind[note.use], corpus.short(side), places[side].get(note.sentence_id)]
-      .some((text) => text?.toLowerCase().includes(words));
+    if (!tokens.length) return true;
+    const all = fields(note) + " " + words(body(note) ?? "").join(" ");
+    return tokens.every((term) => includesTerm(all, term));
   });
   // Keep the passage that brought you here in sight, even on a long source.
   const from = shown.findIndex((note) => note.id === origin);
@@ -184,6 +199,7 @@ function NoteLinks({ notes, corpus }: { notes: NoteRef[]; corpus: Corpus }) {
           <span role="status">{EVIDENCE.match(shown.length, notes.length)}</span>
         </label>
       )}
+      {!shown.length && tokens.length > 0 && <p role="status">{rows ? EVIDENCE.noPassages : EVIDENCE.loading}</p>}
       <ul className="srcnotes">
         {shown.map((note) => {
           const side = corpus.editionOf(note.sentence_id) ?? "amodei";
@@ -193,12 +209,14 @@ function NoteLinks({ notes, corpus }: { notes: NoteRef[]; corpus: Corpus }) {
               <a href={href(evidenceRoute(side, note))} title={firstWords(corpus.editions[side].text(note.sentence_id))}>
                 {note.heading}
               </a>{" "}
+              {tokens.length > 0 && body(note) && tokens.some((t) => !includesTerm(fields(note), t)) &&
+                <p className="srcnotes__excerpt">{excerpt(body(note)!, tokens)}</p>}
               {note.claims?.map((claim) => (
                 <a key={claim.id} className="srcnotes__locator" href={href({ view: "map", claim: claim.id, panel: "evidence", note: note.id })}>
                   {EVIDENCE.onMap(claim.title)}
                 </a>
               ))}
-              {note.url && note.locator && (
+              {note.url && note.locator && note.locator !== shared && (
                 <a className="out srcnotes__locator" href={note.url} target="_blank" rel="noopener">{note.locator}{"\u00a0"}<OutGlyph /></a>
               )}
             </li>
@@ -220,7 +238,7 @@ function addressWords(url: string): string {
   }
 }
 
-function Events({ ids, source }: { ids: string[]; source: string }) {
+function Events({ ids, source, at }: { ids: string[]; source: string; at?: SourceLocation }) {
   const timeline = useTimeline();
   const route = useRoute();
   if (!timeline) return null;
@@ -231,7 +249,8 @@ function Events({ ids, source }: { ids: string[]; source: string }) {
     (timeline.compared_in[event.id] ?? []).flatMap((point) =>
       point.citations.flatMap((item) => {
         const index = item.source_index;
-        if (timeline.source_ids[event.id][index] !== source) return [];
+        if (timeline.source_ids[event.id][index] !== source ||
+          (at && !at.events.some((ref) => ref.event_id === event.id && ref.source_index === index))) return [];
         const origin = route.view === "sources" && route.event === event.id &&
           route.row === point.id && route.ref === index + 1;
         const pair = origin && route.pair && item.pair_ids?.includes(route.pair) ? route.pair : undefined;
@@ -240,7 +259,7 @@ function Events({ ids, source }: { ids: string[]; source: string }) {
   return (
     <section className="source-events">
       {citations.length > 0 && (
-        <details className="source-citations" open={citations[0].origin}>
+        <details className="source-citations" open={!!at || citations[0].origin}>
           <summary className="sdetail__h">{EVIDENCE.inComparisons(citations.length)}</summary>
           <ul className="srcnotes">
             {citations.map(({ event, item, point, origin, pair, ref, link }) => (
@@ -269,11 +288,75 @@ function Events({ ids, source }: { ids: string[]; source: string }) {
           <li key={event.id}>
             <span className="srcnotes__place">{event.planned && EVIDENCE.planned}{dayWords(event.start)}</span>
             <a href={href({ view: "timeline", event: event.id })}>{event.title}</a>
+            {at?.events.filter((ref) => ref.event_id === event.id &&
+              !citations.some((c) => c.event.id === event.id && c.ref === ref.source_index + 1)
+            ).map(({ source_index: index }) => (
+              <a key={index} href={event.sources[index].url} className="out srcnotes__locator" target="_blank" rel="noopener">
+                {event.sources[index].locator}<OutGlyph />
+              </a>
+            ))}
           </li>
         ))}
       </ul>
     </section>
   );
+}
+
+const locationNumber = (at: SourceLocation) => "page" in at ? at.page : at.second;
+const locationLabel = (at: SourceLocation) => "page" in at ? EVIDENCE.page(at.page) : EVIDENCE.time(at.second);
+const locationRoute = (source: string, at?: SourceLocation): Route =>
+  ({ view: "sources", source, ...(at && ("page" in at ? { page: at.page } : { second: at.second })) });
+
+/** A source retains the full catalogue view unless the reader asks for just one location. */
+function Locations({ row, children }: { row: SourceRow | CitedRow; children: ReactNode }) {
+  const route = useRoute();
+  const corpus = useCorpus();
+  const places = row.locations;
+  if (route.view !== "sources" || !places?.length) return <>{children}</>;
+  const video = "second" in places[0];
+  const all = video ? EVIDENCE.allTimes : EVIDENCE.allPages;
+  const at = places.find((p) => "page" in p ? p.page === route.page : p.second === route.second);
+  const from = route.from && row.notes.find((n) => n.id === route.from);
+  // For a video, an earlier extract may overlap the one the reader followed.
+  // Only its own starting second is the return point.
+  const origin = from ? places.find((p) => "page" in p ? p.page === from.pdf_page : p.second === from.clip?.start)
+    : places.find((p) => p.events.some((e) => e.event_id === route.event && e.source_index + 1 === route.ref));
+  const notes = at ? row.notes.filter((n) => at.note_ids.includes(n.id)) : [];
+  const ids = [...new Set(at?.events.map((e) => e.event_id))];
+  const shared = at && !video && notes.length > 1 && notes.every((n) => n.url === at.url && n.locator === notes[0].locator)
+    ? notes[0].locator : undefined;
+  return <>
+    <div className="source-locations">
+      <label className="map-jump">
+        <span>{at ? locationLabel(at) : all} ▾</span>
+        <select aria-label={video ? EVIDENCE.chooseTime : EVIDENCE.choosePage} value={at ? locationNumber(at) : ""}
+          onChange={(event) => navigate(locationRoute(row.id, places.find((p) => String(locationNumber(p)) === event.target.value)))}>
+          <option value="">{all}</option>
+          {places.map((p) => <option key={locationNumber(p)} value={locationNumber(p)}>{locationLabel(p)}</option>)}
+        </select>
+      </label>
+      {at ? <>
+        <a className="out" href={at.url} target="_blank" rel="noopener">
+          {video ? EVIDENCE.playTime(locationLabel(at)) : EVIDENCE.openPage}<OutGlyph />
+        </a>
+        <a href={href(locationRoute(row.id))}>{all}</a>
+      </> : origin ? <a href={href(locationRoute(row.id, origin))}>
+        {"page" in origin ? EVIDENCE.seePage(origin.page) : EVIDENCE.seeTime(locationLabel(origin))}
+      </a> : <span>{video ? EVIDENCE.timeHelp : EVIDENCE.pageHelp}</span>}
+    </div>
+    {at ? (
+      <div id={`srcd-${row.id}`} className="sdetail sdetail--location" key={locationNumber(at)}>
+        {notes.length > 0 && <section>
+          <h3 className="sdetail__h">{EVIDENCE.here} ({notes.length})</h3>
+          {shared && <a className="out srcnotes__locator" href={at.url} target="_blank" rel="noopener">
+            {shared}{"\u00a0"}<OutGlyph />
+          </a>}
+          <NoteLinks notes={notes} corpus={corpus} shared={shared} />
+        </section>}
+        {ids.length > 0 && <Events ids={ids} source={row.id} at={at} />}
+      </div>
+    ) : children}
+  </>;
 }
 
 function Cited({ row, corpus, open }: { row: CitedRow; corpus: Corpus; open: boolean }) {
@@ -319,11 +402,13 @@ function Cited({ row, corpus, open }: { row: CitedRow; corpus: Corpus; open: boo
         </div>
       </div>
       {open && (
-        <div className="sdetail sdetail--cited">
-          {row.event_ids?.length && <Events ids={row.event_ids} source={row.id} />}
-          <h3 className="sdetail__h">{EVIDENCE.uses} ({row.notes.length})</h3>
-          <NoteLinks notes={row.notes} corpus={corpus} />
-        </div>
+        <Locations row={row}>
+          <div className="sdetail sdetail--cited">
+            {row.event_ids?.length && <Events ids={row.event_ids} source={row.id} />}
+            <h3 className="sdetail__h">{EVIDENCE.uses} ({row.notes.length})</h3>
+            <NoteLinks notes={row.notes} corpus={corpus} />
+          </div>
+        </Locations>
       )}
     </li>
   );
@@ -367,7 +452,7 @@ function Row({ row, open, corpus, synthesis }: { row: SourceRow; open: boolean; 
           </div>
         ))}
       </div>
-      {open && <Detail row={row} corpus={corpus} synthesis={synthesis} />}
+      {open && <Locations row={row}><Detail row={row} corpus={corpus} synthesis={synthesis} /></Locations>}
     </li>
   );
 }

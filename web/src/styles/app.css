@@ -898,7 +898,7 @@ a.quote:hover {
   font-size: var(--fs-sm);
 }
 
-.search__hit mark, .qsp__row mark, .qsp__source mark {
+.search__hit mark, .qsp__row mark, .qsp__source mark, .srcnotes__excerpt mark {
   background: var(--lit-wash);
   color: var(--ink);
   font-weight: 650;

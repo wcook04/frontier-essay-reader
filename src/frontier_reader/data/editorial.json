@@ -2079,35 +2079,30 @@
       ]
     },
     "case-for-pacing.s01": {
-      "commentary": "Amodei wants other labs to follow Anthropic’s safety practices. As models improve, he worries about how long researchers have to check each advance. In METR’s tests, public models often matched skilled people on coding and optimisation tasks. They struggled more when a researcher had to exercise judgement without quick feedback. METR found rapid gains but no clear acceleration on its combined measure. Suppose a safety review takes a month. With one month between advances, reviewers would have to start checking the next model as soon as they finished the last one.",
+      "commentary": "How much time does a lab have to check a model before the next one arrives? METR found rapid improvement on a combined test of publicly available models, with no clear change in the rate of progress. In a separate study that included models used only inside Anthropic, METR found that the lab’s own benchmark index was rising about 1.9 times as fast as before October 2025. The internal models helped explain the difference between two estimates for Anthropic. A reviewer who starts work at public release could miss part of the period Amodei worries about.",
       "cites": [
         {
-          "start": 0,
-          "end": 148,
-          "quote": "Amodei wants other labs to follow Anthropic’s safety practices. As models improve, he worries about how long researchers have to check each advance.",
-          "source_id": "amodei-part-2",
-          "locator": "Opening argument, Race to the Top paragraphs and the paragraph beginning Our theory of change remains the same today"
-        },
-        {
-          "start": 149,
-          "end": 242,
-          "quote": "In METR’s tests, public models often matched skilled people on coding and optimisation tasks.",
-          "source_id": "metr-capability-trends",
-          "locator": "Overview and Section 3.A, human-relative performance on coding and optimisation tasks"
-        },
-        {
-          "start": 243,
-          "end": 330,
-          "quote": "They struggled more when a researcher had to exercise judgement without quick feedback.",
-          "source_id": "metr-capability-trends",
-          "locator": "Overview and Section 3.B.2, tasks requiring choices without clear empirical feedback"
-        },
-        {
-          "start": 331,
-          "end": 404,
-          "quote": "METR found rapid gains but no clear acceleration on its combined measure.",
+          "start": 76,
+          "end": 199,
+          "quote": "METR found rapid improvement on a combined test of publicly available models, with no clear change in the rate of progress.",
           "source_id": "metr-capability-trends",
           "locator": "Overview and Section 3.C.2, trends in the combined index and sensitivity to measurement choices"
+        },
+        {
+          "start": 200,
+          "end": 373,
+          "quote": "In a separate study that included models used only inside Anthropic, METR found that the lab’s own benchmark index was rising about 1.9 times as fast as before October 2025.",
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 2,
+          "locator": "p. 2, Executive summary, October assessment, uncertainty and the separate estimate for the index"
+        },
+        {
+          "start": 374,
+          "end": 460,
+          "quote": "The internal models helped explain the difference between two estimates for Anthropic.",
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 31,
+          "locator": "p. 31, Why the estimate differs from the Haiku system card and the fifteen tests used for Model 4"
         }
       ],
       "questions": [
@@ -2167,9 +2162,38 @@
             "start": 278,
             "end": 351
           }
+        },
+        {
+          "q": "Did the estimate rise from 1.9 to 2.17 because the lab sped up again?",
+          "a": "You cannot read the two numbers as consecutive months of growth. METR’s October assessment and Anthropic’s December report each compare a long stretch of progress with an earlier one. The later report includes more internal models. The two analyses also depend on which results count. To check for a second change in pace, fit both periods with one scoring rule and look at the new observations.",
+          "for": "",
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 2,
+          "locator": "p. 2, Executive summary, October assessment, uncertainty and the separate estimate for the index",
+          "also": [
+            {
+              "source_id": "anthropic-dec10-rd-update",
+              "pdf_page": 7,
+              "locator": "p. 7, §2.1.1, the internal snapshots and Models 5, 6 and 7"
+            },
+            {
+              "source_id": "anthropic-dec10-rd-update",
+              "pdf_page": 8,
+              "locator": "p. 8, Figure 2.1.1.A and footnote 4, internal release dates, fitted rates and the date of the underlying research"
+            }
+          ]
+        },
+        {
+          "q": "Why might an old model change the estimate for a new one?",
+          "a": "Anthropic went back and tested early models on jobs that required clicking. Some had barely trained for that and scored close to zero. Including those scores made the older models look weaker on the combined scale and changed the shape of the trend. Anthropic reports both answers and says it saw the effect before it decided which to publish as its main estimate.",
+          "for": "",
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 40,
+          "locator": "p. 40, §6.2.3, Figure 6.2.3.A and the decision to omit 15 early computer-use results"
         }
       ],
       "notes_first": [
+        "case-for-pacing.s01#old-scores",
         "case-for-pacing.s01#slope",
         "case-for-pacing.s01#1",
         "case-for-pacing.s01#2"
@@ -2177,7 +2201,7 @@
       "connects": [
         {
           "sentence_id": "oa-reported-pause.s04",
-          "how": "Both labs publish curves. One tracks performance across tests and the other prediction errors on code. Neither curve alone tells us how much the lab owes to AI assistance."
+          "how": "One graph follows internal access and another follows prediction scores. Which dates tell you how long a safety team had?"
         },
         {
           "sentence_id": "recursive-speed-limit.s03",
@@ -6266,7 +6290,7 @@
         },
         {
           "sentence_id": "oa-reported-pause.s01",
-          "how": "OpenAI also describes uncertainty about other labs’ safety standards. Outside reviewers could provide companies and the public with better evidence."
+          "how": "How could two labs check one another’s practices if their reviewers rely on the same tools?"
         },
         {
           "sentence_id": "oa-measurement.s02",
@@ -6333,9 +6357,18 @@
           "source_id": "anthropic-dec10-alignment-update",
           "locator": "p. 16, §3, two pending METR reports and possible reasons for disagreement",
           "pdf_page": 16
+        },
+        {
+          "q": "Did the outside reviewers use the lab’s own AI to check its work?",
+          "a": "Yes. METR says Claude helped with much of the analysis it received and with most of its own analysis. METR checked its account against staff interviews and found no significant discrepancy suggesting systematic bias. A useful follow-up would be to repeat one important calculation independently of that tool.",
+          "for": "",
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 40,
+          "locator": "p. 40, Adversarial robustness, reliance on two contacts, the other interviews and Claude’s role in the analysis"
         }
       ],
       "notes_first": [
+        "embedded-evaluators.s02#shared-tool",
         "embedded-evaluators.s02#briefing"
       ]
     },
@@ -6737,6 +6770,14 @@
               "locator": "The terms of the pilot, Access and Escalation"
             }
           ]
+        },
+        {
+          "q": "Who picked the people the outside team could talk to?",
+          "a": "In an earlier assessment, METR received most of its data through two technical staff at Anthropic. It interviewed about fifteen other employees and says it chose many of them itself. That gave it a way to check the account its main contacts supplied. This describes the October assessment under the earlier agreement.",
+          "for": "",
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 40,
+          "locator": "p. 40, Adversarial robustness, reliance on two contacts, the other interviews and Claude’s role in the analysis"
         }
       ],
       "connects": [
@@ -6820,6 +6861,7 @@
         }
       ],
       "notes_first": [
+        "recursive-speed-limit.s02#shelved",
         "recursive-speed-limit.s02#dec1",
         "recursive-speed-limit.s02#1",
         "recursive-speed-limit.s02#r8-1"
@@ -6914,6 +6956,14 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 7,
           "locator": "p. 6, §2.1, simulated time in Persistent mode"
+        },
+        {
+          "q": "Could the idea be a year old even if AI made the discovery possible?",
+          "a": "Anthropic describes an idea from 2025 that researchers pursued only after AI made it cheap enough to try. Asking who proposed the idea would miss the contribution. Asking how long the experiment would otherwise have taken assumes someone would have run it at all.",
+          "for": "",
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 12,
+          "locator": "p. 12, §2.2.1, the idea first considered in 2025 and the limits of the researcher interviews"
         }
       ]
     },
@@ -6956,6 +7006,14 @@
           "for": "technical",
           "source_id": "r9-metr-fixed-task-uplift",
           "locator": "Summary and Results, comparison of active human time and script runtime after eight hours"
+        },
+        {
+          "q": "Does saving 89% of training time mean a researcher finishes the job nine times sooner?",
+          "a": "OpenAI gave the agent two hours to develop a script. The saving applies to the time that script then took to train a small model to a target quality. If a ten-minute run falls to one minute, the saving is nine minutes per run. Whether it was worth spending two hours on the script depends on how often it runs.",
+          "for": "",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 34,
+          "locator": "p. 33, Figure 11, two hours for development and the baseline used to calculate savings"
         }
       ],
       "notes_first": [
@@ -7092,21 +7150,23 @@
       ]
     },
     "recursive-speed-limit.s05": {
-      "commentary": "METR judges that Anthropic’s models were improving about twice as fast on well-specified tasks as they did earlier. They also consider rates closer to 1.3 or 3 times the earlier pace plausible. The assessors judge that AI assistance probably explains most of the acceleration. Anthropic withheld much of the evidence METR considered most informative. To reach Amodei’s “full RSI”, a model would also have to choose worthwhile questions, judge the answers and repeat the process with each successor. The pace of progress on tasks with a known scoring rule cannot establish when that will happen.",
+      "commentary": "Looking at October, METR judged that Anthropic’s pace on tasks with clear scoring rules had roughly doubled. It considered rates of 1.3 or 3 times the earlier pace plausible too. Anthropic later described cases where a model proposed a useful change, carried it out and checked the result. A person could still decide whether to use it. Imagine that decision recurs at every generation. Even a much faster lab would still depend on a person at each step. Amodei’s prediction concerns when the whole sequence could run without one.",
       "cites": [
         {
           "start": 0,
-          "end": 193,
-          "quote": "METR judges that Anthropic’s models were improving about twice as fast on well-specified tasks as they did earlier. They also consider rates closer to 1.3 or 3 times the earlier pace plausible.",
-          "source_id": "metr-embedded-assessment",
-          "locator": "Executive summary, subjective conclusions as of October 2026 and uncertainty around the earlier comparison period"
+          "end": 178,
+          "quote": "Looking at October, METR judged that Anthropic’s pace on tasks with clear scoring rules had roughly doubled. It considered rates of 1.3 or 3 times the earlier pace plausible too.",
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 2,
+          "locator": "p. 2, Executive summary, October assessment, uncertainty and the separate estimate for the index"
         },
         {
-          "start": 194,
-          "end": 350,
-          "quote": "The assessors judge that AI assistance probably explains most of the acceleration. Anthropic withheld much of the evidence METR considered most informative.",
-          "source_id": "metr-embedded-assessment",
-          "locator": "Redaction summary; Executive summary, attribution to AI assistance"
+          "start": 179,
+          "end": 336,
+          "quote": "Anthropic later described cases where a model proposed a useful change, carried it out and checked the result. A person could still decide whether to use it.",
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 13,
+          "locator": "p. 13, §2.2.2, which decisions can remain with people in an end-to-end contribution"
         }
       ],
       "connects": [
@@ -7125,6 +7185,10 @@
         {
           "sentence_id": "public-updates.s02",
           "how": "Which gains survive outside a research lab?"
+        },
+        {
+          "sentence_id": "recursive-speed-limit.s02",
+          "how": "A researcher can still decide which projects to pursue even when an assistant does the experiments."
         }
       ],
       "notes_first": [
@@ -7230,6 +7294,14 @@
               }
             }
           ]
+        },
+        {
+          "q": "Who chooses whether to put an autonomous discovery into the next model?",
+          "a": "In Anthropic’s account a person may make that call. The lab counts some individual improvements as autonomous if a model develops and verifies them. Amodei imagines a stronger case in which successive generations of models take over the process. The gap between the two includes deciding which changes belong together.",
+          "for": "",
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 13,
+          "locator": "p. 13, §2.2.2, which decisions can remain with people in an end-to-end contribution"
         }
       ]
     },
@@ -8793,9 +8865,25 @@
               }
             }
           ]
+        },
+        {
+          "q": "What happens when the strongest models outgrow the test?",
+          "a": "A student who gets every question right could be just good enough to pass them all or capable of much harder work. METR found that Model 4 already scored above 50% on each of the fifteen benchmarks available for it. Anthropic later estimated that its collection of tests was only about a quarter as sensitive to differences near Model 7 as near the middle of the scale.",
+          "for": "",
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 31,
+          "locator": "p. 31, Why the estimate differs from the Haiku system card and the fifteen tests used for Model 4",
+          "also": [
+            {
+              "source_id": "anthropic-dec10-rd-update",
+              "pdf_page": 42,
+              "locator": "p. 42, §6.2.4, how well the tests distinguish models near Model 7"
+            }
+          ]
         }
       ],
       "notes_first": [
+        "capability-measurement.s01#difficulty",
         "capability-measurement.s01#astra-diagnoses"
       ],
       "connects": [
@@ -8810,6 +8898,10 @@
         {
           "sentence_id": "oa-reported-pause.s04",
           "how": "What can another lab infer from a published score?"
+        },
+        {
+          "sentence_id": "oa-limits.s01",
+          "how": "OpenAI would compare the system with people. A test that both sides can ace leaves the size of the gap open."
         }
       ]
     },
@@ -14293,6 +14385,10 @@
         {
           "sentence_id": "fourteen-day-experiment.s02",
           "how": "A waiting period after training could still apply to a model that remains below OpenAI’s proposed capability limit."
+        },
+        {
+          "sentence_id": "capability-measurement.s01",
+          "how": "The level of the limit depends partly on what gets tested. Should one copy or a team count as the system?"
         }
       ],
       "notes_first": [
@@ -14366,6 +14462,21 @@
             "start": 409,
             "end": 431
           }
+        },
+        {
+          "q": "Would the limit apply to one model or to a team of copies?",
+          "a": "Anthropic compared models acting alone with teams of ten copies. Some settings differed, including the budget for reasoning. A rule about one copy could miss what a customer can do with ten. A rule about the whole service would have to specify what time and computing resources each side of the comparison gets.",
+          "for": "",
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 38,
+          "locator": "p. 38, Figure 6.2.2.A, ten copies of each model and the comparison with individual scores",
+          "also": [
+            {
+              "source_id": "anthropic-dec10-rd-update",
+              "pdf_page": 39,
+              "locator": "p. 39, §6.2.2, shared benchmarks, reasoning budgets and the limits of the team comparison"
+            }
+          ]
         }
       ]
     },
@@ -14776,6 +14887,26 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "p. 91, §4.1.2.1, Figure 32, confirmed cases and the category for getting around restrictions",
           "pdf_page": 92
+        },
+        {
+          "q": "Why would an auditor hesitate to average the five scores in one table?",
+          "a": "One column of results includes partial credit for diagnosing bugs, the share of training time saved and the share of a gap to a reference model closed. An extra point has a different meaning in each row. An auditor could instead specify which task matters for the decision and what would count as a failure on it.",
+          "for": "",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 31,
+          "locator": "p. 30, Table 5, the five metrics and the rule for selecting the reasoning budget",
+          "also": [
+            {
+              "source_id": "openai-gpt-6-3-astra-system-card",
+              "pdf_page": 32,
+              "locator": "p. 31, Figure 9, credit for partial diagnoses and missing scores"
+            },
+            {
+              "source_id": "openai-gpt-6-3-astra-system-card",
+              "pdf_page": 35,
+              "locator": "p. 34, Figure 12, averaging, the reference model and replacement attempts"
+            }
+          ]
         }
       ]
     },
@@ -14950,6 +15081,14 @@
               "pdf_page": 86
             }
           ]
+        },
+        {
+          "q": "How would you tell whether teamwork helped?",
+          "a": "Give one copy the same total budget as the team. Then compare the quality of their work on the same tasks. Anthropic says it had yet to separate the benefits of cooperation from those of extra computing time. Its estimates for teams drew on only five to seventeen benchmarks.",
+          "for": "technical",
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 39,
+          "locator": "p. 39, §6.2.2, shared benchmarks, reasoning budgets and the limits of the team comparison"
         }
       ]
     },
@@ -15110,6 +15249,14 @@
               "pdf_page": 31
             }
           ]
+        },
+        {
+          "q": "Can a score move because a lab changed the old results it included?",
+          "a": "Yes. Anthropic kept computer-use benchmarks for newer models but left out fifteen older scores. With those scores included, the estimated increase in the pace of improvement fell from 2.17 times to 1.78 times. This example concerns a combined task index. OpenAI’s code prediction series is a different measure.",
+          "for": "technical",
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 40,
+          "locator": "p. 40, §6.2.3, Figure 6.2.3.A and the decision to omit 15 early computer-use results"
         }
       ]
     },
@@ -15459,6 +15606,21 @@
           "for": "",
           "source_id": "r10-apollo-principles",
           "locator": "Part 2, Verdicts, grades A, B and E and the evidence for each"
+        },
+        {
+          "q": "What could make a reviewer hesitate to describe a limit on access?",
+          "a": "METR says it considered how reporting on access and redactions could affect negotiations with this lab and others. It focused discussion of withheld material on cases that affected what it could say about its main conclusions. Readers can ask which limits the reviewer encountered and which it decided were important enough to describe.",
+          "for": "policy",
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 41,
+          "locator": "p. 41, Process transparency disclosures, informal pressures from negotiating future access",
+          "also": [
+            {
+              "source_id": "metr-acceleration-report-pdf-2026",
+              "pdf_page": 42,
+              "locator": "p. 42, Process transparency disclosures, choices about discussing redactions and reporting exploratory work"
+            }
+          ]
         }
       ],
       "connects": [
@@ -15481,9 +15643,14 @@
         {
           "sentence_id": "evaluator-access.s03",
           "how": "The evaluators describe which records and people they can consult inside OpenAI."
+        },
+        {
+          "sentence_id": "embedded-evaluators.s02",
+          "how": "METR describes the pressure to preserve access. Amodei asks what the public could check without that access."
         }
       ],
       "notes_first": [
+        "oa-reported-pause.s01#future-access",
         "oa-reported-pause.s01#withheld",
         "oa-reported-pause.s01#astra-vetting",
         "oa-reported-pause.s01#r8-2",
@@ -15707,21 +15874,29 @@
       ]
     },
     "oa-reported-pause.s04": {
-      "commentary": "OpenAI kept the code sample fixed and measured how accurately successive models predicted it after pretraining. Lower numbers mean better predictions. Anthropic later published its own trend and proposed pairing it with direct tests of what models can do. Two pupils can both improve on their own practice papers. To rank them you would want to know whether the papers were equally hard and marked the same way. The two labs face the same problem.",
+      "commentary": "OpenAI used the same sample of code to test successive models after pretraining. A falling score means the next piece of code became easier for the model to predict. Anthropic later published its own trend and proposed pairing it with tests of what models can do. For its separate index of capabilities, Anthropic plotted models at the dates staff got access. A reader comparing the two graphs needs to ask what improved and when the clock started. A better prediction, a working program and a release to the public can happen months apart.",
       "cites": [
         {
           "start": 0,
-          "end": 150,
-          "quote": "OpenAI kept the code sample fixed and measured how accurately successive models predicted it after pretraining. Lower numbers mean better predictions.",
+          "end": 165,
+          "quote": "OpenAI used the same sample of code to test successive models after pretraining. A falling score means the next piece of code became easier for the model to predict.",
           "source_id": "openai-perplexity",
           "locator": "Pretraining progress, opening graph and footnotes 2–4 on internal code and choice of sample"
         },
         {
-          "start": 151,
-          "end": 255,
-          "quote": "Anthropic later published its own trend and proposed pairing it with direct tests of what models can do.",
+          "start": 166,
+          "end": 263,
+          "quote": "Anthropic later published its own trend and proposed pairing it with tests of what models can do.",
           "source_id": "anthropic-capabilities-pacing-dec-2026",
           "locator": "Figures 1–2 and Our proposal"
+        },
+        {
+          "start": 264,
+          "end": 359,
+          "quote": "For its separate index of capabilities, Anthropic plotted models at the dates staff got access.",
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 8,
+          "locator": "p. 8, Figure 2.1.1.A and footnote 4, internal release dates, fitted rates and the date of the underlying research"
         }
       ],
       "questions": [
@@ -15790,7 +15965,7 @@
       "connects": [
         {
           "sentence_id": "case-for-pacing.s01",
-          "how": "A faster rise in Anthropic’s capability index raises a second question about OpenAI’s curve. How much of the improvement came from models helping to build their successors?"
+          "how": "Amodei worries about the time between advances. Models already in staff hands can change that interval before a public release."
         },
         {
           "sentence_id": "capability-measurement.s02",
@@ -15843,7 +16018,33 @@
               "pdf_page": 31
             }
           ]
+        },
+        {
+          "q": "What is the first date you would ask another lab to supply?",
+          "a": "For a question about when the public benefited, ask for the release date. For a question about when a model could help to train its successor, ask when researchers could first use it. Anthropic dates its capability chart by internal release. METR says adding recent internal models explained much of the difference between its estimate and an earlier public one.",
+          "for": "",
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 8,
+          "locator": "p. 8, Figure 2.1.1.A and footnote 4, internal release dates, fitted rates and the date of the underlying research",
+          "also": [
+            {
+              "source_id": "metr-acceleration-report-pdf-2026",
+              "pdf_page": 31,
+              "locator": "p. 31, Why the estimate differs from the Haiku system card and the fifteen tests used for Model 4"
+            }
+          ]
+        },
+        {
+          "q": "Could a steady rise in a test score still bring a sudden change at work?",
+          "a": "Suppose a model can prepare a draft in minutes but every draft takes a day to check. Small improvements might save little time until the drafts become reliable enough to review in batches. METR also describes the reverse case. A score can keep climbing after the particular skill it measures has stopped saving people much time.",
+          "for": "",
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 34,
+          "locator": "p. 34, Two reasons a change in scores may misstate the change in real-world impact"
         }
+      ],
+      "notes_first": [
+        "oa-reported-pause.s04#internal-dates"
       ]
     },
     "oa-commitment.s01": {
@@ -16273,6 +16474,20 @@
           "start": 2565,
           "end": 2652
         }
+      },
+      {
+        "id": "recursive-speed-limit.s02#shelved",
+        "heading": "A project came off the shelf",
+        "text": "Anthropic says an idea from 2025 became worth trying once AI brought down the cost of running the experiment. It also says it had stopped conducting these interviews systematically after September 2026.",
+        "tells": "A count of hours saved on existing projects would miss new work that nobody would otherwise have tried.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "anthropic-dec10-rd-update",
+        "pdf_page": 12,
+        "locator": "p. 12, §2.2.1, the idea first considered in 2025 and the limits of the researcher interviews"
       }
     ],
     "recursive-speed-limit.s05": [
@@ -17190,6 +17405,20 @@
         ],
         "source_id": "s-51e4a9bfdd",
         "locator": "Access, written reasons for refusing information and the process for challenging a refusal"
+      },
+      {
+        "id": "oa-reported-pause.s01#future-access",
+        "heading": "Publishing a criticism could affect future access",
+        "text": "METR says it weighed the possibility that a critical account of one company’s restrictions would discourage that company or others from cooperating later.",
+        "tells": "The terms of a review matter even when the outside team can publish its conclusions.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "metr-acceleration-report-pdf-2026",
+        "pdf_page": 41,
+        "locator": "p. 41, Process transparency disclosures, informal pressures from negotiating future access"
       }
     ],
     "risk-is-shaped.s01": [
@@ -17691,6 +17920,20 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "locator": "p. 31, §2.1.3.1.1 and Figure 9, partial credit for diagnosing a failed experiment",
         "pdf_page": 32
+      },
+      {
+        "id": "capability-measurement.s01#difficulty",
+        "heading": "Harder to tell the leading models apart",
+        "text": "Only four tests in Anthropic’s chart had an estimated difficulty above Model 7’s score. The lab estimates that the tests are most sensitive around 150 on its scale and about a quarter as sensitive near Model 7.",
+        "tells": "A small gap between scores near the top may leave a large uncertainty about the difference in ability.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-dec10-rd-update",
+        "pdf_page": 42,
+        "locator": "p. 42, §6.2.4, how well the tests distinguish models near Model 7"
       }
     ],
     "capability-measurement.s02": [
@@ -17741,6 +17984,20 @@
         "source_id": "anthropic-dec10-rd-update",
         "pdf_page": 39,
         "locator": "p. 39, alternative curves for the capability index. See p. 8 for the estimate and interval"
+      },
+      {
+        "id": "case-for-pacing.s01#old-scores",
+        "heading": "Fifteen scores changed the estimate",
+        "text": "Several early models struggled with clicking on a screen. Anthropic excluded fifteen results from those models while keeping the tests for later ones. Including the results would lower its estimate of the change in pace from 2.17 times to 1.78 times.",
+        "tells": "Both calculations point to faster progress. Whether the measured pace more than doubled depends on the choice.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-dec10-rd-update",
+        "pdf_page": 40,
+        "locator": "p. 40, §6.2.3, Figure 6.2.3.A and the decision to omit 15 early computer-use results"
       }
     ],
     "risk-is-shaped.s04": [
@@ -17803,6 +18060,20 @@
         "source_id": "anthropic-dec10-alignment-update",
         "locator": "pp. 12–13, §2, response to METR on decisions about safety",
         "pdf_page": 12
+      },
+      {
+        "id": "embedded-evaluators.s02#shared-tool",
+        "heading": "The reviewer and the lab used Claude",
+        "text": "METR says Claude helped produce much of the material it received and most of its own analysis. It found no significant discrepancies suggesting systematic bias when checking against human interviews.",
+        "tells": "Two teams can reach the same conclusion while relying on the same tool. The interviews gave METR a separate check.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "metr-acceleration-report-pdf-2026",
+        "pdf_page": 40,
+        "locator": "p. 40, Adversarial robustness, reliance on two contacts, the other interviews and Claude’s role in the analysis"
       }
     ],
     "testing-and-auditing.s01": [
@@ -17819,6 +18090,22 @@
         "source_id": "anthropic-dec10-alignment-update",
         "locator": "p. 34, §5.2.2, behavioural audit and the three tests of the intervention itself",
         "pdf_page": 34
+      }
+    ],
+    "oa-reported-pause.s04": [
+      {
+        "id": "oa-reported-pause.s04#internal-dates",
+        "heading": "The models missing from a public chart",
+        "text": "METR put the change in the rate of improvement at 1.9 times the earlier pace. An earlier Anthropic estimate was 1.7. METR identifies the newer internal models as the main reason for the difference.",
+        "tells": "To judge how much time researchers had to respond, check which models they could use before release.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "metr-acceleration-report-pdf-2026",
+        "pdf_page": 31,
+        "locator": "p. 31, Why the estimate differs from the Haiku system card and the fifteen tests used for Model 4"
       }
     ]
   },
@@ -19440,6 +19727,41 @@
           "source_id": "anthropic-dec10-rd-update",
           "locator": "p. 27, footnote 11, the chance of detecting at least one case across many attempts",
           "pdf_page": 27
+        },
+        {
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 8,
+          "locator": "p. 8, Figure 2.1.1.A and footnote 4, internal release dates, fitted rates and the date of the underlying research"
+        },
+        {
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 40,
+          "locator": "p. 40, §6.2.3, Figure 6.2.3.A and the decision to omit 15 early computer-use results"
+        },
+        {
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 42,
+          "locator": "p. 42, §6.2.4, how well the tests distinguish models near Model 7"
+        },
+        {
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 38,
+          "locator": "p. 38, Figure 6.2.2.A, ten copies of each model and the comparison with individual scores"
+        },
+        {
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 39,
+          "locator": "p. 39, §6.2.2, shared benchmarks, reasoning budgets and the limits of the team comparison"
+        },
+        {
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 12,
+          "locator": "p. 12, §2.2.1, the idea first considered in 2025 and the limits of the researcher interviews"
+        },
+        {
+          "source_id": "anthropic-dec10-rd-update",
+          "pdf_page": 13,
+          "locator": "p. 13, §2.2.2, which decisions can remain with people in an end-to-end contribution"
         }
       ],
       "sentences": [
@@ -19447,7 +19769,13 @@
         "fourteen-day-experiment.s01",
         "fourteen-day-experiment.s02",
         "public-updates.s01",
-        "recursive-speed-limit.s05"
+        "recursive-speed-limit.s05",
+        "case-for-pacing.s01",
+        "capability-measurement.s01",
+        "oa-limits.s01",
+        "oa-safeguards.s03",
+        "oa-measurement.s01",
+        "oa-reported-pause.s04"
       ],
       "context": [
         "fourteen-day-experiment.s06"
@@ -20752,7 +21080,8 @@
         },
         {
           "source_id": "anthropic-dec10-rd-update",
-          "locator": "§3.2.1, p. 20, pretraining delay and work that continued"
+          "locator": "§3.2.1, p. 20, pretraining delay and work that continued",
+          "pdf_page": 20
         }
       ],
       "sentences": [
@@ -20890,7 +21219,8 @@
         },
         {
           "source_id": "anthropic-dec10-rd-update",
-          "locator": "§3.2.5, p. 21, adoption and scope of the experimental 14-day wait"
+          "locator": "§3.2.5, p. 21, adoption and scope of the experimental 14-day wait",
+          "pdf_page": 21
         }
       ]
     },
@@ -21529,7 +21859,8 @@
         },
         {
           "source_id": "anthropic-dec10-alignment-update",
-          "locator": "§2, p. 12, August’s evidence and published risk rating"
+          "locator": "§2, p. 12, August’s evidence and published risk rating",
+          "pdf_page": 12
         }
       ]
     },
@@ -21542,7 +21873,8 @@
         },
         {
           "source_id": "anthropic-dec10-rd-update",
-          "locator": "§4, p. 28, 19 October roadmap update and the original 1 January target"
+          "locator": "§4, p. 28, 19 October roadmap update and the original 1 January target",
+          "pdf_page": 28
         }
       ]
     },
@@ -21556,11 +21888,13 @@
         },
         {
           "source_id": "anthropic-dec10-rd-update",
-          "locator": "§3.2.4, p. 21, METR’s access under the newer arrangement"
+          "locator": "§3.2.4, p. 21, METR’s access under the newer arrangement",
+          "pdf_page": 21
         },
         {
           "source_id": "anthropic-dec10-alignment-update",
-          "locator": "§3, p. 16, two outside reports in preparation"
+          "locator": "§3, p. 16, two outside reports in preparation",
+          "pdf_page": 16
         }
       ]
     },
@@ -21711,6 +22045,59 @@
         "public-updates.s04"
       ],
       "context": []
+    },
+    "e-2026-11-05-a": {
+      "text": "METR estimated that Anthropic’s internal benchmark index had risen about 1.9 times as fast since October 2025 as before. It separately judged that AI assistance probably explained most of the acceleration. Anthropic withheld much of the evidence METR considered most informative.",
+      "limit": "METR conducted the study under its earlier agreement with Anthropic. The report appeared on 5 November and the web page was updated on 6 November. Its findings cover Anthropic’s research through October.",
+      "sources": [
+        {
+          "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+          "title": "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026",
+          "locator": "Redaction summary; publication date"
+        },
+        {
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 2,
+          "locator": "p. 2, Executive summary, October assessment, uncertainty and the separate estimate for the index"
+        },
+        {
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 31,
+          "locator": "p. 31, Why the estimate differs from the Haiku system card and the fifteen tests used for Model 4"
+        },
+        {
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 40,
+          "locator": "p. 40, Adversarial robustness, reliance on two contacts, the other interviews and Claude’s role in the analysis"
+        },
+        {
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 41,
+          "locator": "p. 41, Process transparency disclosures, informal pressures from negotiating future access"
+        },
+        {
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 42,
+          "locator": "p. 42, Process transparency disclosures, choices about discussing redactions and reporting exploratory work"
+        },
+        {
+          "source_id": "metr-acceleration-report-pdf-2026",
+          "pdf_page": 34,
+          "locator": "p. 34, Two reasons a change in scores may misstate the change in real-world impact"
+        }
+      ],
+      "sentences": [
+        "risk-assessments.s05",
+        "embedded-evaluators.s02",
+        "internal-risk-reports.s03",
+        "evaluator-access.s01",
+        "case-for-pacing.s01",
+        "recursive-speed-limit.s05",
+        "oa-reported-pause.s04",
+        "oa-reported-pause.s01",
+        "evaluator-access.s03",
+        "capability-measurement.s01"
+      ]
     }
   },
   "argument": {
@@ -23607,8 +23994,8 @@
         "basis": "reconstructed",
         "stated_in": [],
         "label": "independent scrutiny",
-        "why": "Amodei worries that the public cannot check a lab’s assurances. OpenAI says even rival developers struggle to judge one another’s practices. Independent access could narrow that information gap.",
-        "reads_as": "Amodei worries that the public cannot check a lab’s assurances. OpenAI says even rival developers struggle to judge one another’s practices. Independent access could narrow that information gap.",
+        "why": "Amodei wants the public to be able to trust a company’s account. OpenAI wants to know what other labs actually require. A reviewer could check both labs in private yet have permission to publish only a conclusion. A reader would still have to take the comparison on trust.",
+        "reads_as": "Amodei wants the public to be able to trust a company’s account. OpenAI wants to know what other labs actually require. A reviewer could check both labs in private yet have permission to publish only a conclusion. A reader would still have to take the comparison on trust.",
         "comparison_id": "outside-checkers"
       },
       {
@@ -23915,8 +24302,8 @@
         "basis": "reconstructed",
         "stated_in": [],
         "label": "how fast is progress?",
-        "why": "OpenAI offers a series of prediction scores to show how quickly models improve. Amodei worries that progress leaves less time for safety work. To measure the time reviewers had, look for the dates of training, first staff use and the next major run.",
-        "reads_as": "OpenAI offers a series of prediction scores to show how quickly models improve. Amodei worries that progress leaves less time for safety work. To measure the time reviewers had, look for the dates of training, first staff use and the next major run.",
+        "why": "Amodei worries about how little time remains between advances. OpenAI publishes a trend in code prediction. To tell how much time a reviewer had, mark when staff could first use each model and when they started work on the next one.",
+        "reads_as": "Amodei worries about how little time remains between advances. OpenAI publishes a trend in code prediction. To tell how much time a reviewer had, mark when staff could first use each model and when they started work on the next one.",
         "comparison_id": "perplexity-as-input"
       },
       {
@@ -24494,6 +24881,7 @@
         "leadership-tension.s01#1"
       ],
       "speed-pressure": [
+        "case-for-pacing.s01#old-scores",
         "recursive-speed-limit.s05#model-four-poll",
         "case-for-pacing.s01#slope",
         "case-for-pacing.s01#1",
@@ -24593,6 +24981,7 @@
         "training-delay.s05#1"
       ],
       "measurement-open": [
+        "capability-measurement.s01#difficulty",
         "capability-measurement.s01#astra-diagnoses",
         "capability-measurement.s01#kaplan-measures",
         "capability-measurement.s02#1",
@@ -24631,6 +25020,7 @@
         "civil-liability.s04#6"
       ],
       "public-trust": [
+        "embedded-evaluators.s02#shared-tool",
         "embedded-evaluators.s02#briefing",
         "embedded-evaluators.s02#8",
         "embedded-evaluators.s02#3",
@@ -24764,11 +25154,13 @@
         "oa-measurement.s02#model-seven"
       ],
       "oa-publish-loss": [
+        "oa-reported-pause.s04#internal-dates",
         "oa-reported-pause.s04#r8-1",
         "oa-reported-pause.s04#r8-3",
         "oa-reported-pause.s04#r8-4"
       ],
       "oa-comparable-practice": [
+        "oa-reported-pause.s01#future-access",
         "oa-reported-pause.s01#withheld",
         "oa-reported-pause.s01#r8-3",
         "oa-reported-pause.s01#astra-vetting"
@@ -24778,6 +25170,7 @@
         "oa-commitment.s02#r8-2"
       ],
       "research-feedback": [
+        "recursive-speed-limit.s02#shelved",
         "recursive-speed-limit.s04#slow-tasks",
         "recursive-speed-limit.s03#astra-nano",
         "recursive-speed-limit.s04#astra-workflow",
@@ -25204,6 +25597,25 @@
           "text": "In a separate project, METR says it had no direct way to query unreleased models because the team had not asked for one.",
           "pair_ids": [
             "evaluator-policy>oa-monitorability"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "e-2026-11-05-a",
+          "source_index": 3,
+          "text": "METR relied on Claude for much of its analysis of Anthropic. It also checked the evidence in interviews with employees, many of whom it chose itself.",
+          "pair_ids": [
+            "public-trust>oa-comparable-practice",
+            "embedded-access-example>oa-comparable-practice"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "e-2026-11-05-a",
+          "source_index": 4,
+          "text": "METR says it considered whether criticising restrictions on access might make other companies less willing to work with it.",
+          "pair_ids": [
+            "public-trust>oa-comparable-practice"
           ]
         }
       ],
@@ -25640,6 +26052,15 @@
           "pair_ids": [
             "blocking-authority>oa-standard-design"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-rd-risk-update-2026-12-10",
+          "source_index": 11,
+          "text": "When testing teams of models, Anthropic says it could not yet separate gains from cooperation from gains due to extra computing time. A reviewer would need a common budget to test that distinction.",
+          "pair_ids": [
+            "independent-audit-policy>oa-standard-design"
+          ]
         }
       ]
     },
@@ -25868,6 +26289,34 @@
           "text": "Figure 10 gives the same model 90.04% at the best observed reasoning budget and 82.89% with a simulated time budget. A common test name alone would leave labs room to report different numbers.",
           "pair_ids": [
             "research-feedback>oa-perplexity-plus"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "e-2026-11-05-a",
+          "source_index": 2,
+          "text": "METR attributes much of the difference between two estimates of progress at Anthropic to the inclusion of models that only staff could use.",
+          "pair_ids": [
+            "speed-pressure>oa-publish-loss"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-rd-risk-update-2026-12-10",
+          "source_index": 8,
+          "text": "Anthropic’s estimate of the change in pace falls from 2.17 times to 1.78 times if it includes fifteen early computer-use scores. A rule triggered by a doubling would give different answers.",
+          "pair_ids": [
+            "speed-pressure>oa-publish-loss",
+            "measurement-open>oa-perplexity-plus"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-rd-risk-update-2026-12-10",
+          "source_index": 9,
+          "text": "Anthropic estimates that its task tests are about a quarter as sensitive to differences near Model 7 as they are near the middle of its scale.",
+          "pair_ids": [
+            "measurement-open>oa-perplexity-plus"
           ]
         }
       ],

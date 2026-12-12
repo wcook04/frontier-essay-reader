@@ -6,6 +6,7 @@
 //   #/compare   #/map?c=<claim>   #/map?r=<comparison>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
 //   &pair=<from>%3E<to>              the two claims behind a blue link in Compare, Map or Read
 //   #/timeline?r=<comparison>&pair=<link>   events cited for these two claims
+//   #/sources?s=<source>&page=<pdf page> or &t=<seconds>  references at that location
 //   #/sources?s=<source>&e=<event>&r=<comparison>&ref=<n>   return to this dated citation
 //   #/timeline?e=<event>&r=<comparison>&ref=<n>  the nth source of that event
 //   #/questions?for=<kind of reader>&e=<essay>&find=<words>
@@ -27,7 +28,7 @@ export type Route =
   | { view: "glossary"; term?: string }
   | { view: "compare"; row?: string; pair?: string }
   | { view: "map"; claim?: string; row?: string; pair?: string; context?: boolean; panel?: "links" | "evidence"; note?: string }
-  | { view: "sources"; source?: string; from?: string; event?: string; row?: string; ref?: number; pair?: string }
+  | { view: "sources"; source?: string; page?: number; second?: number; from?: string; event?: string; row?: string; ref?: number; pair?: string }
   | { view: "timeline"; event?: string; sentence?: string; row?: string; ref?: number; pair?: string };
 
 /** A catalogue occurrence names a specific note, answer or quoted phrase. */
@@ -68,6 +69,11 @@ export function parse(hash: string): Route {
     const from = params.get("from") || undefined;
     const event = params.get("e") || undefined;
     const ref = ordinal(params.get("ref"));
+    const page = ordinal(params.get("page"));
+    const t = params.get("t");
+    const second = t === "0" ? 0 : ordinal(t);
+    if (source && (page || second !== undefined))
+      return { view: "sources", source, ...(page ? { page } : { second }) };
     if (source && !from && event && ref && point) return { view: "sources", source, event, ref, row: point, pair };
     return { view: "sources", source, from };
   }
@@ -122,7 +128,9 @@ export function href(route: Route): string {
     }
     if (route.view === "sources" && route.source) {
       params.set("s", route.source);
-      if (route.from) params.set("from", route.from);
+      if (route.page) params.set("page", String(route.page));
+      else if (route.second !== undefined) params.set("t", String(route.second));
+      else if (route.from) params.set("from", route.from);
       else if (route.event && route.row && route.ref) {
         params.set("e", route.event);
         params.set("r", route.row);

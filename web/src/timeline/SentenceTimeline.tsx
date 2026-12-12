@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { DatedEvent, Edition, Statement } from "../api";
 import { useTimeline } from "../corpus";
 import { href } from "../router";
-import { dayKey, dayShort } from "../words";
+import { dayKey, dayShort, TIMELINE } from "../words";
 import { EventRow } from "./EventRow";
 import "./timeline.css";
 
@@ -16,7 +16,10 @@ export function SentenceTimeline({ edition, statement, selected }: { selected?: 
   const doc = useTimeline();
   // With three events or fewer there is room to show each in full, so they start open.
   const [open, setOpen] = useState<Set<string>>(new Set());
-  const target = selected && statement.events.direct.includes(selected) ? selected : undefined;
+  // Preserve the exact event on a return from the wider topic timeline. Only
+  // the requested background event joins the usual list of direct evidence.
+  const related = selected && statement.events.context.includes(selected) ? selected : undefined;
+  const target = selected && statement.events.direct.includes(selected) ? selected : related;
   const view = useRef<HTMLDivElement>(null);
   useEffect(() => {
     setOpen(new Set(target ? [target] : statement.events.direct.length <= 3 ? statement.events.direct : []));
@@ -41,11 +44,9 @@ export function SentenceTimeline({ edition, statement, selected }: { selected?: 
 
   const years = useMemo(() => {
     if (!doc) return [];
-    const byId = new Map(doc.events.map((event) => [event.id, event]));
-    const items: Item[] = statement.events.direct.flatMap((id) => {
-      const event = byId.get(id);
-      return event ? [{ event }] : [];
-    });
+    const ids = new Set(statement.events.direct);
+    if (related) ids.add(related);
+    const items: Item[] = doc.events.filter((event) => ids.has(event.id)).map((event) => ({ event }));
     const day = doc.essays[edition.info.id];
     const at = items.findIndex((item) => !item.essay && dayKey(item.event.start) > dayKey(day));
     items.splice(at < 0 ? items.length : at, 0, { essay: true, day });
@@ -55,10 +56,10 @@ export function SentenceTimeline({ edition, statement, selected }: { selected?: 
       out.set(year, [...(out.get(year) ?? []), item]);
     }
     return [...out];
-  }, [doc, statement, edition]);
+  }, [doc, statement, edition, related]);
 
   if (!doc) return <div className="view" aria-busy="true" />;
-  const loose = statement.events.context.length;
+  const loose = statement.events.context.length - (related ? 1 : 0);
   return (
     <div className="view stl" ref={view}>
       {years.map(([year, items]) => (
@@ -72,9 +73,11 @@ export function SentenceTimeline({ edition, statement, selected }: { selected?: 
                   <span>This essay is published</span>
                 </p>
               ) : (
-                <EventRow id={"timeline-" + item.event.id} key={item.event.id} event={item.event} underYear open={open.has(item.event.id)} onOpen={() => toggle(item.event.id)}>
+                <EventRow id={"timeline-" + item.event.id} key={item.event.id} event={item.event} contextual={item.event.id === related} underYear open={open.has(item.event.id)} onOpen={() => toggle(item.event.id)}>
                   <p className="ev__more">
-                    <a href={href({ view: "timeline", event: item.event.id })}>See it among all the events</a>
+                    {item.event.id === related
+                      ? <a href={href({ view: "timeline", event: related, sentence: statement.id })}>{TIMELINE.backToSubject}</a>
+                      : <a href={href({ view: "timeline", event: item.event.id })}>{TIMELINE.amongAll}</a>}
                   </p>
                 </EventRow>
               ),

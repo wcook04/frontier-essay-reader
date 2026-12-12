@@ -50,6 +50,20 @@ describe("finding questions and their evidence", () => {
   });
 });
 
+describe("locations within a source", () => {
+  it("preserves PDF pages and clip starts, including the start of a recording", () => {
+    for (const key of ["page=85", "t=469", "t=0"]) {
+      const path = "#/sources?s=doc&" + key;
+      expect(href(parse(path))).toBe(path);
+      expect(href(parse(path + "&from=note&e=day&r=row&ref=2"))).toBe(path);
+    }
+    expect(href(parse("#/sources?s=doc&page=85&t=0"))).toBe("#/sources?s=doc&page=85");
+    expect(href(parse("#/sources?page=7"))).toBe("#/sources");
+    for (const key of ["page=0", "t=-1", "t=1.2", "page=5pages", "t="])
+      expect(href(parse("#/sources?s=doc&" + key))).toBe("#/sources?s=doc");
+  });
+});
+
 describe("timeline citations", () => {
   it("keeps the source number within the event and comparison", () => {
     const path = "#/timeline?e=september&r=pauses&ref=5";

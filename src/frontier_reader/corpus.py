@@ -1259,6 +1259,36 @@ class Corpus:
             item["claims"] = claims
         return item
 
+    def _source_locations(self, page: str, notes: list[dict], event_ids: list[str]) -> list[dict]:
+        """Group the references that a reader can visit at each cited page or clip start.
+
+        An interview answer may be quoted in overlapping extracts. A timestamp
+        is in [start, end), so adjacent extracts do not borrow one another's
+        evidence. Keep the original event source slots even on multi-source dates.
+        """
+        refs = [(row, row["id"]) for row in notes]
+        dated = [(self._events_by_id[eid]["sources"][index], {"event_id": eid, "source_index": index})
+                 for eid in event_ids for index, url in enumerate(self._event_pages[eid]) if url == page]
+        anchors = {}
+        for row, _ in [*refs, *dated]:
+            if "pdf_page" in row:
+                anchors[("page", row["pdf_page"])] = row["url"]
+            elif "clip" in row:
+                anchors[("second", row["clip"]["start"])] = row["url"]
+
+        locations = []
+        for (kind, value), url in sorted(anchors.items()):
+            def covers(row: dict) -> bool:
+                if kind == "page":
+                    return row.get("pdf_page") == value
+                clip = row.get("clip")
+                return bool(clip and clip["start"] <= value < clip["end"])
+
+            locations.append({kind: value, "url": url,
+                              "note_ids": [key for row, key in refs if covers(row)],
+                              "events": [ref for row, ref in dated if covers(row)]})
+        return locations
+
     def _source_usage(self, page: str) -> dict:
         notes = self._source_uses.get(page, [])
         event_ids = list(self._events_by_source.get(page, ()))
@@ -1266,7 +1296,9 @@ class Corpus:
         for event_id in event_ids:
             event = self._events_by_id[event_id]
             sentence_ids.extend(event["sentences"])
+        locations = self._source_locations(page, notes, event_ids)
         return {**({"event_ids": event_ids} if event_ids else {}),
+                **({"locations": locations} if locations else {}),
                 "sentence_ids": list(dict.fromkeys(sentence_ids)), "notes": [self._source_note(note) for note in notes]}
 
     def source_catalog(self) -> dict:

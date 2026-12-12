@@ -216,6 +216,7 @@ export function TimelinePage({ route }: { route: Route }) {
               key={event.id}
               id={`ev-${event.id}`}
               event={event}
+              contextual={!!sentence && event.context.includes(sentence)}
               point={points.get(event.id)}
               pair={pair}
               passage={selected === event.id ? ref : undefined}

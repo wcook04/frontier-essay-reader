@@ -10,6 +10,8 @@ import { COMPARISON, EVIDENCE, EVENT_KIND, TIMELINE, dayShort, dayWords, host } 
 
 interface Props {
   event: DatedEvent;
+  /** Only within the timeline for a particular sentence. */
+  contextual?: boolean;
   point?: EventPoint;
   pair?: string;
   /** A one-based address in the original list, before grouping by document. */
@@ -34,20 +36,23 @@ function span(event: DatedEvent, underYear: boolean): string {
   return `${from}–\u200b${dayShort(event.end, !sameYear)}`;
 }
 
-export function EventRow({ event, point, pair, passage, open, onOpen, underYear = false, id, aside, children }: Props) {
+export function EventRow({ event, contextual, point, pair, passage, open, onOpen, underYear = false, id, aside, children }: Props) {
   const range = event.end && event.end !== event.start ? `${dayWords(event.start)} to ${dayWords(event.end)}` : dayWords(event.start);
   return (
     <article id={id} className="ev" data-open={open ? "" : undefined} data-planned={event.planned ? "" : undefined}>
       <div className="ev__line">
         <button type="button" className="ev__head" aria-expanded={open} onClick={onOpen}>
           <span className="ev__date num">{span(event, underYear)}</span>
-          <span className="ev__title">{event.title}</span>
+          <span className="ev__title">
+            {contextual && <span className="ev__whose">{TIMELINE.related} · </span>}{event.title}
+          </span>
           <span className="ev__kind">{event.planned ? "Planned" : EVENT_KIND[event.kind]}</span>
         </button>
         {aside}
       </div>
       {open && (
         <div className="ev__body">
+          {contextual && <p className="ev__limit">{TIMELINE.contextNote}</p>}
           <p className="ev__text">{event.text}</p>
           {event.limit && (
             <p className="ev__limit">
@@ -157,7 +162,11 @@ function SourceGroups({ groups, indexed }: { groups: Map<string, DatedEvent["sou
                 ))}
               </>
             )}
-            {indexed && <a href={href({ view: "sources", source: id })}>{EVIDENCE.open}</a>}
+            {indexed && <a href={href({
+              view: "sources", source: id,
+              page: entries.length === 1 ? first.pdf_page : undefined,
+              second: entries.length === 1 ? first.clip?.start : undefined,
+            })}>{EVIDENCE.open}</a>}
           </li>
         );
       })}

@@ -398,3 +398,19 @@ its original references, including older entries that only supplied a URL. Sever
 pages of one PDF can repeat an ID here. The reverse `event_ids` on the source lists
 the event once. The source catalogue and timeline carry these indexes so the reader
 can load a single sentence without downloading every source record.
+
+The catalogue and each source record include `locations` when at least one
+reference gives a PDF page or timed extract. Entries are ordered by one-based
+`page` in the PDF viewer or by `second` from the start of the recording. Each
+has a direct `url`, a list of `note_ids` referring to uses on this source, and
+`events` with an `event_id` and zero-based `source_index` into that event’s
+references. Two passages from one interview can share an event and keep
+different source numbers. Only those specific references can supply the
+comparisons shown at this location.
+
+Recordings have one entry per cited start time. At a given second the index
+includes every extract whose start has passed or just arrived and whose end is
+still ahead (`start <= second < end`). The reader links to these groups with
+`#/sources?s=<id>&t=<second>` or `#/sources?s=<id>&page=<page>`. An unknown
+location opens the full source. A link back from an individual note or comparison
+keeps its original reference and offers a separate link to the group.

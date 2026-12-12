@@ -185,12 +185,34 @@ def check_linked_views(browser):
         page.reload()
         entry = page.locator(".source-citations li[data-origin]")
         assert "7.46%" in entry.inner_text()
+        page.get_by_role("link", name="See citations on PDF page 85").click()
+        page.locator(".sdetail--location .source-citations li", has_text="21.57%").wait_for()
+        assert page.locator(".source-locations select").input_value() == "85"
+        page.go_back()
         entry.get_by_text("Back to the cited passage", exact=False).click()
         page.wait_for_url(record_url)
         page.goto(record_url.replace(pair, "blocking-authority%3Eoa-standard-design"))
         # This other line is real but does not use Figure 26.
         passage.locator('a[href$="#page=85"]').wait_for()
         assert "pair=" not in page.locator(".tlp__scope a[href*='compare?r=']").get_attribute("href")
+        # A clip, its question, and the exact starting second survive the round trip.
+        clip_url = URL + "/#/sources?s=kaplan-klimovic-eth-2026-12-10&t=469"
+        page.goto(clip_url)
+        page.locator('.sdetail--location a[href$="q=10"]').click()
+        page.locator('.ask[data-open] a[href$="t=469s"]').wait_for()
+        page.locator('.ask[data-open] a[href*="from="][href*="kaplan"]').click()
+        page.get_by_role("link", name="See citations at 7:49").click()
+        page.wait_for_url(clip_url)
+        # A related event stays selected on the way back without becoming direct evidence.
+        background = "p01-r8-concrete-safety"
+        page.goto(URL + "/#/timeline?e=" + background + "&s=risk-is-shaped.s01")
+        page.locator("#ev-" + background + "[data-open] .ev__title", has_text="Related context").wait_for()
+        topic_url = page.url
+        page.get_by_role("link", name="Back to the sentence").click()
+        related = page.locator("#timeline-" + background + "[data-open]")
+        related.get_by_text("Related context", exact=False).wait_for()
+        related.get_by_role("link", name="See all events on this subject").click()
+        page.wait_for_url(topic_url)
         page.goto(URL + "/#/sources?s=ref-f9e9a266567f4114")
         page.wait_for_selector("#src-s-63d18346c1[data-open]")
         assert page.locator(".srow[data-open]").count() == 1
@@ -241,6 +263,8 @@ def check_linked_views(browser):
         source.wait_for()
         assert "Company publications" in source.evaluate("e => e.closest('section').querySelector('h2,h3').textContent")
         # Follow each type of source occurrence, including the return path and a reload.
+        source.locator(".srcnotes__filter input").fill("21.57")
+        source.locator(".srcnotes__excerpt mark").first.wait_for()
         source.locator(".srcnotes__filter input").fill("owns a process")
         source.get_by_role("link", name="Checking who owns a process", exact=True).click()
         note = page.locator(".snote[data-open]", has_text="AgentReplay")

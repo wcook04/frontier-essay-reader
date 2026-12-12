@@ -804,7 +804,8 @@ export function Pane(props: Props) {
   const stance = props.comparison
     ? ready?.comparisons.find((row) => row.id === props.comparison)?.stance
     : marks?.comparison_stance;
-  const eventCount = marks?.events ?? 0;
+  const related = props.event && ready?.events.context.includes(props.event);
+  const eventCount = (marks?.events ?? 0) + (related ? 1 : 0);
   const has: Record<PaneView, boolean> = { notes: true, timeline: eventCount > 0, sources: sourceCount > 0, compare: compareCount > 0 };
   const shown: PaneView = has[view] ? view : "notes";
   const tabs: { id: PaneView; label: string; count?: number; none: string }[] = [

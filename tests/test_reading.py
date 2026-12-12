@@ -196,6 +196,51 @@ class ReadingTests(unittest.TestCase):
             self.assertEqual(row["sentence_ids"], list(dict.fromkeys(used)))
         self.assertEqual(len({row["url"] for row in catalog["cited_in_notes"]}), len(catalog["cited_in_notes"]))
 
+    def test_locations_cover_each_cited_page_and_instant(self):
+        c = self.reader
+        catalog = c.source_catalog()
+        timeline = c.timeline()
+        events = {event["id"]: event for event in timeline["events"]}
+        for row in catalog["sources"] + catalog["cited_in_notes"]:
+            key = row["id"]
+            notes = row["notes"]
+            refs = {(eid, i): events[eid]["sources"][i]
+                    for eid in row.get("event_ids", [])
+                    for i, sid in enumerate(timeline["source_ids"][eid]) if sid == key}
+            cited = [*notes, *refs.values()]
+            pages = {r["pdf_page"] for r in cited if "pdf_page" in r}
+            times = {r["clip"]["start"] for r in cited if "clip" in r}
+            self.assertFalse(pages and times, key)
+            locations = row.get("locations", [])
+            self.assertEqual(c.source(key).get("locations", []), locations, key)
+            field = "page" if pages else "second"
+            self.assertEqual([loc[field] for loc in locations], sorted(pages | times), key)
+            for loc in locations:
+                value = loc[field]
+
+                def contains(ref):
+                    if pages:
+                        return ref.get("pdf_page") == value
+                    clip = ref.get("clip")
+                    return clip and value in range(clip["start"], clip["end"])
+
+                self.assertIn(loc["url"], {r["url"] for r in cited if contains(r) and
+                                           (pages or r["clip"]["start"] == value)}, key)
+                self.assertEqual(loc["note_ids"], [n["id"] for n in notes if contains(n)], key)
+                self.assertEqual(loc["events"], [{"event_id": eid, "source_index": i}
+                                                 for (eid, i), r in refs.items() if contains(r)], key)
+
+    def test_overlapping_passages_keep_their_own_event_source_numbers(self):
+        def at(key, time):
+            return next(loc for loc in self.reader.source(key)["locations"] if loc["second"] == time)
+
+        clip = at("kaplan-klimovic-eth-2026-12-10", 469)
+        self.assertEqual([event["source_index"] for event in clip["events"]], [0, 5])
+        self.assertGreaterEqual(len(clip["note_ids"]), 2)
+        boundary = at("time-amodei-interview-dec-2026", 2408)
+        self.assertEqual([ref["source_index"] for ref in boundary["events"]
+                          if ref["event_id"] == "e-2026-11-30-e"], [4])
+
     def test_every_source_opens_the_corresponding_evidence_in_both_directions(self):
         c = self.reader
         catalog = c.source_catalog()

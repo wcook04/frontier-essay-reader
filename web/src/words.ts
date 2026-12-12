@@ -125,7 +125,25 @@ export const EVIDENCE = {
   planned: "Planned for ",
   uses: "Passages that cite this source",
   locate: "Find a passage that cites this source",
-  find: "Filter passages",
+  find: "Search answers, notes and citations",
+  allPages: "All PDF pages",
+  allTimes: "Whole recording",
+  choosePage: "Choose a cited PDF page",
+  chooseTime: "Choose a cited time",
+  page: (n: number) => `PDF page ${n}`,
+  time: (seconds: number) => {
+    const two = (n: number) => String(n).padStart(2, "0");
+    const minutes = Math.floor(seconds / 60);
+    return (minutes < 60 ? String(minutes) : Math.floor(minutes / 60) + ":" + two(minutes % 60)) + ":" + two(seconds % 60);
+  },
+  seePage: (n: number) => `See citations on PDF page ${n}`,
+  seeTime: (at: string) => `See citations at ${at}`,
+  openPage: "Open this page",
+  playTime: (at: string) => `Play at ${at}`,
+  here: "Cited here",
+  noPassages: "No passages match. Try another word or clear the filter.",
+  pageHelp: "Page numbers follow the PDF viewer. The printed number may differ.",
+  timeHelp: "Choose a time to see every cited clip that includes it.",
   match: (shown: number, count: number) => `${shown} of ${count}`,
   from: "You came from here",
   linked: "Open the original",
@@ -256,6 +274,10 @@ export const MAP_EVIDENCE = {
 export const RELATION_ORDER: Relation[] = ["supports", "motivates", "qualifies", "illustrates", "addresses", "complements"];
 
 export const TIMELINE = {
+  related: "Related context",
+  contextNote: "This event concerns the same subject. The reader does not count it as evidence for this sentence.",
+  backToSubject: "See all events on this subject",
+  amongAll: "See it among all the events",
   filtered: (shown: number, total: number) =>
     `${shown === total ? total : `Showing ${shown} of ${total}`} ${total === 1 ? "event" : "events"} cited in this comparison.`,
   all: "Show every event",
