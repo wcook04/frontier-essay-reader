@@ -58,7 +58,9 @@ On the [reasoning map](https://wcook04.github.io/frontier-essay-reader/#/map), s
 
 Try [the note on how Anthropic scored progress](https://wcook04.github.io/frontier-essay-reader/#/map?c=speed-pressure&v=evidence&n=case-for-pacing.s01%23slope). Open the report at page 39, or follow the note back to the sentence it qualifies. From [OpenAI’s passage on safeguards](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s01?v=compare&r=waiting-versus-capability), press `e` to read Amodei’s answer to the same question.
 
-For example, [the pauses](https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses) separate a launch, staff access, the start of training and research use after training. [Monitoring](https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control) connects what an observer can see with the decision to let work proceed.
+On the map, [the pauses](https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses) separate a launch, staff access, the start of training and research use after training. The [timeline for this comparison](https://wcook04.github.io/frontier-essay-reader/#/timeline?r=company-pauses) puts three accounts of the September pause together. Open [California’s account](https://wcook04.github.io/frontier-essay-reader/#/timeline?e=e-2026-09-20-b&r=company-pauses&ref=5) to check paragraph 85 against OpenAI’s October and November reports.
+
+[Monitoring](https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control) connects what an observer can see with the decision to let work proceed.
 
 ## Repository map
 

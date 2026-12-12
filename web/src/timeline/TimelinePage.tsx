@@ -4,11 +4,11 @@
 // beside it are those sentences' topics.
 
 import { useEffect, useMemo, useState } from "react";
-import type { DatedEvent, EventKind } from "../api";
+import type { DatedEvent, EventKind, EventPoint } from "../api";
 import { useCorpus, useTimeline } from "../corpus";
 import { href, navigate, type Route } from "../router";
 import { byPlace, firstWords, placeLabels, plural } from "../sources/where";
-import { EVENT_KIND, MONTHS, TIMELINE, dayKey, dayWords } from "../words";
+import { EVENT_KIND, MONTHS, MAP_COMPARE, TIMELINE, dayKey, dayWords } from "../words";
 import { EventRow } from "./EventRow";
 import "./timeline.css";
 
@@ -19,11 +19,35 @@ const CROWDED = 24;
 const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
 const monthOf = (event: DatedEvent) => event.start.slice(5, 7);
 
+const normalize = (value: string) => value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ");
+
+function searchable(event: DatedEvent, point?: EventPoint) {
+  const dates = [event.start, event.end, event.public, ...(point?.citations.map((item) => item.source_date) ?? [])]
+    .filter(Boolean).flatMap((date) => [date, dayWords(date)]);
+  return normalize([event.title, event.actor, event.text, event.limit, ...dates,
+    ...event.sources.flatMap((source) => [source.title, source.locator]),
+    ...(point?.citations.map((item) => item.text) ?? [])].join(" "));
+}
+
 export function TimelinePage({ route }: { route: Route }) {
   const corpus = useCorpus();
   const doc = useTimeline();
   const selected = route.view === "timeline" ? route.event : undefined;
   const filter = route.view === "timeline" ? route.sentence : undefined;
+  const row = route.view === "timeline" ? route.row : undefined;
+  const ref = route.view === "timeline" ? route.ref : undefined;
+  const points = useMemo(() => {
+    const byEvent = new Map<string, EventPoint>();
+    if (!row || !doc) return byEvent;
+    for (const [id, uses] of Object.entries(doc.compared_in)) {
+      const point = uses.find((item) => item.id === row);
+      if (point) byEvent.set(id, point);
+    }
+    // An unrelated comparison in an old link must not hide the named event.
+    if (selected && !byEvent.has(selected)) byEvent.clear();
+    return byEvent;
+  }, [doc, row, selected]);
+  const point = points.values().next().value;
   const chosen = selected && doc?.events.find((event) => event.id === selected);
   const sentence = filter && corpus.editionOf(filter) && (!chosen || chosen.sentences.includes(filter) || chosen.context.includes(filter)) ? filter : undefined;
   const [kind, setKind] = useState<EventKind | null>(null);
@@ -33,16 +57,17 @@ export function TimelinePage({ route }: { route: Route }) {
   const essay = corpus.editions[home];
   const SIDES = ["amodei", "openai"] as const;
 
-  const shown = useMemo(() => {
-    if (!doc) return [];
-    const words = query.trim().toLowerCase();
-    return doc.events.filter(
-      (event) =>
-        (!sentence || event.sentences.includes(sentence) || event.context.includes(sentence)) &&
-        (!kind || event.kind === kind) &&
-        (!words || `${event.title} ${event.actor} ${event.text} ${event.limit} ${event.sources.map((source) => source.title).join(" ")}`.toLowerCase().includes(words)),
-    ).reverse();
-  }, [doc, sentence, kind, query]);
+  const scope = useMemo(() => (doc?.events ?? []).filter((event) =>
+    (!sentence || event.sentences.includes(sentence) || event.context.includes(sentence)) &&
+    (!points.size || points.has(event.id))), [doc, sentence, points]);
+
+  // Keep dates, recording locations and PDF page labels searchable. The
+  // buttons count matches within this sentence or comparison, before kind.
+  const matches = useMemo(() => {
+    const phrase = normalize(query).trim();
+    return phrase ? scope.filter((event) => searchable(event, points.get(event.id)).includes(phrase)) : scope;
+  }, [scope, points, query]);
+  const shown = useMemo(() => matches.filter((event) => !kind || event.kind === kind).reverse(), [matches, kind]);
 
   const years = useMemo(() => {
     const out = new Map<string, DatedEvent[]>();
@@ -52,9 +77,9 @@ export function TimelinePage({ route }: { route: Route }) {
 
   const counts = useMemo(() => {
     const out = new Map<EventKind, number>();
-    for (const event of doc?.events ?? []) out.set(event.kind, (out.get(event.kind) ?? 0) + 1);
+    for (const event of matches) out.set(event.kind, (out.get(event.kind) ?? 0) + 1);
     return out;
-  }, [doc]);
+  }, [matches]);
 
   // A linked event is always in the list: drop a filter that hides it, then bring it into view.
   useEffect(() => {
@@ -73,11 +98,11 @@ export function TimelinePage({ route }: { route: Route }) {
     if (!node) return;
     const box = node.getBoundingClientRect();
     if (box.top < 110 || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [selected, visible]);
+  }, [selected, visible, ref, row]);
 
   if (!doc) return <p className="app-state">Loading the timeline</p>;
 
-  const open = (id: string) => navigate({ view: "timeline", sentence, event: selected === id ? undefined : id }, { replace: true });
+  const open = (id: string) => navigate({ view: "timeline", sentence, row: point?.id, event: selected === id ? undefined : id }, { replace: true });
   const most = Math.max(1, ...years.flatMap(([, events]) => MONTHS.map((_, m) => events.filter((event) => Number(monthOf(event)) === m + 1).length)));
   const essayDay = doc.essays.amodei;
   const essayYear = essayDay.slice(0, 4);
@@ -100,32 +125,40 @@ export function TimelinePage({ route }: { route: Route }) {
   return (
     <div className="page tlp">
       <h1 className="page__title">Timeline</h1>
-      <p className="page__lede">
+      {point ? (
+        <div className="tlp__scope tlp__scope--comparison">
+          <strong>{point.title}</strong>
+          <span>{TIMELINE.filtered(shown.length, scope.length)}</span>
+          <a className="comparison-link" href={href({ view: "compare", row: point.id })}>{MAP_COMPARE.open}</a>
+          <a className="comparison-link" href={href({ view: "map", row: point.id })}>{MAP_COMPARE.map}</a>
+          <a href={href({ view: "timeline" })}>{TIMELINE.all}</a>
+        </div>
+      ) : <p className="page__lede">
         {TIMELINE.intro(doc.events.length, first, last, dayWords(doc.as_of))}
-      </p>
+      </p>}
 
       {sentence && essay.position.has(sentence) && (
         <p className="tlp__scope">
           Showing the {plural(shown.length, "event")} on the subject of {places.get(sentence)}: “{firstWords(essay.text(sentence), 14)}”{" "}
-          <a href={href({ view: "read", edition: home, sentence, pane: "timeline" })}>Back to the sentence</a>
-          <a href={href({ view: "timeline" })}>Show every event</a>
+          <a href={href({ view: "read", edition: home, sentence, pane: "timeline", event: chosen ? selected : undefined })}>Back to the sentence</a>
+          <a href={href({ view: "timeline" })}>{TIMELINE.all}</a>
         </p>
       )}
 
       <div className="tlp__tools">
         <div className="seg" role="group" aria-label="Kind of event">
           <button type="button" className="seg__side" aria-pressed={kind === null} onClick={() => setKind(null)}>
-            All <span className="count">{doc.events.length}</span>
+            All <span className="count">{matches.length}</span>
           </button>
-          {KINDS.filter((each) => counts.get(each)).map((each) => (
+          {KINDS.filter((each) => each === kind || counts.get(each)).map((each) => (
             <button key={each} type="button" className="seg__side" aria-pressed={kind === each} onClick={() => setKind(kind === each ? null : each)}>
-              {EVENT_KIND[each]} <span className="count">{counts.get(each)}</span>
+              {EVENT_KIND[each]} <span className="count">{counts.get(each) ?? 0}</span>
             </button>
           ))}
         </div>
         <label className="tlp__filter">
           <span>Filter</span>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Title, who or what" />
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={TIMELINE.filter} />
         </label>
       </div>
 
@@ -164,6 +197,8 @@ export function TimelinePage({ route }: { route: Route }) {
               key={event.id}
               id={`ev-${event.id}`}
               event={event}
+              point={points.get(event.id)}
+              passage={selected === event.id ? ref : undefined}
               underYear
               open={selected === event.id}
               onOpen={() => open(event.id)}

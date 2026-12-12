@@ -743,14 +743,28 @@ class Corpus:
             for sid in loose:
                 self._events_by_sentence.setdefault(sid, {"direct": [], "context": []})["context"].append(key)
 
+    def _event_source_date(self, event_id: str, index: int) -> str:
+        """Date of this account, which may differ from the event and its first public mention."""
+        key = self._catalog_ids[self._event_pages[event_id][index]]
+        record = (self._cited_sources.get(key) or self._sources.get(key)
+                  or self._supplemental_sources.get(key) or self._additional_sources[key])
+        return record.get("date") or record.get("published") or ""
+
     def timeline(self) -> dict:
         """Return every dated event in order, with the day each essay was published."""
         # An event may supply two passages for one point. Link back to the
         # comparison once, without inferring links from shared topics.
         compared_in: dict[str, list[dict]] = defaultdict(list)
         for key, point in self._comparisons.items():
-            for event_id in dict.fromkeys(item["event_id"] for item in point.get("elsewhere", [])):
-                compared_in[event_id].append({"id": key, "title": point["title"]})
+            citations = defaultdict(list)
+            for item in point.get("elsewhere", []):
+                event_id, index = item["event_id"], item.get("source_index", 0)
+                citations[event_id].append({
+                    "source_index": index, "source_date": self._event_source_date(event_id, index),
+                    "edition": item["edition"], "text": item["text"],
+                })
+            for event_id, passages in citations.items():
+                compared_in[event_id].append({"id": key, "title": point["title"], "citations": passages})
         return {"as_of": self._data["as_of"],
                 "compared_in": dict(compared_in),
                 "essays": {key: edition["published"] for key, edition in self._editions.items()},
@@ -787,12 +801,16 @@ class Corpus:
     def _validate_research(self) -> None:
         """Each sentence has a kind and an explanation; reference rows name the sentences they serve."""
         for key, comparison in self._comparisons.items():
+            seen = set()
             for row in comparison.get("elsewhere", []):
                 event = self._events_by_id.get(row["event_id"])
                 require(event is not None, f"{key}: outside statement cites an unknown event")
                 index = row.get("source_index", 0)
                 require(type(index) is int and 0 <= index < len(event["sources"]),
                         f"{key}: outside statement source_index is outside event's sources")
+                address = (row["event_id"], index, row["edition"])
+                require(address not in seen, f"{key}: duplicate outside citation on the same side")
+                seen.add(address)
         if not self._research:
             return
         require(self._research_source == {key: edition["snapshot"]["sha256"] for key, edition in self._editions.items()},
@@ -1363,7 +1381,8 @@ class Corpus:
             source = event["sources"][index]
             link = {**item, "start": event["start"], "title": event["title"], "url": source["url"]}
             if details:
-                link.update(source_title=source["title"], locator=source["locator"], planned=event["planned"],
+                link.update(end=event["end"], source_date=self._event_source_date(event["id"], index),
+                            source_title=source["title"], locator=source["locator"], planned=event["planned"],
                             public=event["public"], source_id=self._catalog_ids[self._event_pages[event["id"]][index]])
             outside.append(link)
         return {"id": key, **row, "elsewhere": outside}

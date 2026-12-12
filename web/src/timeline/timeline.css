@@ -232,6 +232,46 @@
   font-size: var(--fs-ui);
 }
 
+.tlp__scope--comparison {
+  border-color: var(--comparison);
+  background: color-mix(in oklab, var(--comparison) 6%, transparent);
+}
+
+.tlp__scope--comparison strong,
+.tlp__scope--comparison span,
+.ev__cited li p {
+  flex-basis: 100%;
+}
+
+.ev__cited {
+  margin-block: var(--space-3);
+  font-size: var(--fs-ui);
+}
+
+.ev__cited > .ev__sources > li {
+  padding-inline-start: var(--space-3);
+  border-left: 2px solid var(--rule-control);
+}
+
+.ev__cited > .ev__sources > li[data-chosen] {
+  border-color: var(--comparison);
+  background: color-mix(in oklab, var(--comparison) 6%, transparent);
+}
+
+.ev__cited li p {
+  color: var(--ink);
+  font-size: var(--fs-ui);
+}
+
+.ev__cited details {
+  margin-top: var(--space-2);
+  color: var(--ink-2);
+}
+
+.ev__cited summary {
+  cursor: pointer;
+}
+
 .tlp__tools {
   display: flex;
   flex-wrap: wrap;

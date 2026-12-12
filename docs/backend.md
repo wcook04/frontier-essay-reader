@@ -280,14 +280,22 @@ It loads the source catalogue when search opens and uses the publisher category
 keep their own group. A missing category falls back to the source kind.
 
 Each entry in a comparison’s `elsewhere` list selects a dated event and the zero-based
-index of a source on that event. The detailed comparison returns its catalogue `source_id`,
-title, URL and locator alongside the event’s `start`, `public` and `planned` fields. Two items may cite different pages of one document or different accounts
-of the same event. The event date can describe a planned milestone. The text should say
-when the source reported it if that distinction matters.
+index of a source on that event. The detailed comparison returns the catalogue
+`source_id`, title, URL, locator and `source_date` for the selected account. A missing
+source date stays empty. The event has its own `start`, `end`, `public` and `planned`
+fields. For instance, a statement in December may give a target for January.
 
-The timeline’s `compared_in` maps event IDs to the titles and IDs of the comparisons that
-cite them in `elsewhere`. It counts each comparison once per event, even if two sources
-are cited. Sharing a topic does not create a citation.
+The timeline’s `compared_in` maps event IDs to the comparisons that cite them in
+`elsewhere`. Each comparison occurs once per event. Its `citations` array preserves
+the edition, source index, source date and explanation for each passage. The
+validator rejects a repeated event, source index and edition within one point.
+Sharing a topic does not create a citation.
+
+`#/timeline?r=<point>` shows just those events. In
+`#/timeline?e=<event>&r=<point>&ref=<n>`, `ref` counts from one in the event’s
+original source list, before grouping by document or sorting by date. The selected
+account comes first. If the comparison does not cite the event, the event opens
+on the full timeline. A sentence filter (`s`) takes precedence over a comparison.
 
 The reader keeps a selected comparison in `r=<point>` across tabs on the quoted sentence.
 It checks that the sentence belongs to that point before using it. A link to the open

@@ -10,7 +10,7 @@ import { useComparisons, useCorpus, useSynthesis } from "../corpus";
 import { Words } from "../read/Words";
 import { href, navigate, type Route } from "../router";
 import { numberWord, sentenceLabel } from "../sources/where";
-import { OutsideEvidence } from "./OutsideEvidence";
+import { ComparisonActions, OutsideEvidence } from "./OutsideEvidence";
 import { COMPARISON, MAP_COMPARE, STANCE, STANCE_ORDER } from "../words";
 import { StanceMark } from "./StanceMark";
 import "./compare.css";
@@ -219,7 +219,9 @@ function Point({ comparison, open, onToggle }: { comparison: Comparison; open: b
         <div className="pt__more">
           <p className="pt__crux">
             {comparison.crux}{" "}
-            <a className="textlink comparison-link" href={href({ view: "map", row: comparison.id })}>{MAP_COMPARE.map}</a>
+            <ComparisonActions point={comparison}>
+              <a className="textlink comparison-link" href={href({ view: "map", row: comparison.id })}>{MAP_COMPARE.map}</a>
+            </ComparisonActions>
           </p>
           {SIDES.map((edition) => (
               <div key={edition} className="pt__side">

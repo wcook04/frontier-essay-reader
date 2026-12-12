@@ -20,6 +20,16 @@ const source = (date: string): SourceRow => ({
   finding_ids: [], sentence_ids: [], mentioned_in: [],
 });
 
+describe("timeline citations", () => {
+  it("keeps the source number within the event and comparison", () => {
+    const path = "#/timeline?e=september&r=pauses&ref=5";
+    expect(href(parse(path))).toBe(path);
+    expect(href(parse("#/timeline?r=pauses&ref=5"))).toBe("#/timeline?r=pauses");
+    expect(href(parse("#/timeline?e=day&r=point&ref=0"))).toBe("#/timeline?e=day&r=point");
+    expect(href(parse("#/timeline?e=day&s=text&r=point&ref=4"))).toBe("#/timeline?e=day&s=text");
+  });
+});
+
 describe("finding a passage", () => {
   const index = buildSearchIndex([row, { ...row, id: "b", text: "Astra" }], [source("2025"), source("2026")]);
   it("orders exact essay matches before source titles and explanations", () => {

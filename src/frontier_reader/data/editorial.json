@@ -912,6 +912,23 @@
       "date": "2025-06-03",
       "kind": "research_paper",
       "party": "academic"
+    },
+    "openai-criticgpt-2024": {
+      "title": "Finding GPT-4’s mistakes with GPT-4",
+      "date": "2024-06-27",
+      "url": "https://openai.com/index/finding-gpt4s-mistakes-with-gpt-4/",
+      "publisher": "OpenAI",
+      "kind": "company_publication",
+      "party": "company"
+    },
+    "bucinca-overreliance-2021": {
+      "title": "To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making",
+      "date": "2021-04-22",
+      "url": "https://iis.seas.harvard.edu/papers/bucinca21trust.pdf",
+      "publisher": "Proceedings of the ACM on Human-Computer Interaction",
+      "kind": "research_paper",
+      "party": "academic",
+      "pdf_pages": 21
     }
   },
   "sentences": {
@@ -2503,6 +2520,21 @@
         {
           "sentence_id": "collective-action.s04",
           "how": "The same study bears on voluntary action. What could another company learn from a fix that the developer never described?"
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Why does Amodei list five principles where OpenAI lists two?",
+          "a": "Amodei describes what a law would require and who would carry it out. OpenAI gives two conditions for making progress. For example, an evaluator working inside a lab could check a safeguard. The evaluator’s access alone would tell us little about how far beyond people the system should be allowed to go.",
+          "for": "policy",
+          "source_id": "amodei-part-2",
+          "locator": "Proposed Principles for AI Legislation, items 1–3",
+          "also": [
+            {
+              "source_id": "openai-human-control",
+              "locator": "The two principles, the limit relative to people and the safeguards required for each advance"
+            }
+          ]
         }
       ]
     },
@@ -5362,37 +5394,37 @@
       ]
     },
     "testing-and-auditing.s03": {
-      "commentary": "The UK’s AI Security Institute reports its findings to developers. They decide how to respond. Amodei wants officials to be able to halt a release, training run or internal use that puts the public at unacceptable risk. He told TIME that Anthropic had resisted pressure it considered unethical. Even so, he backed giving officials power to block his own staff’s use of a model. How could a company challenge a decision? When the US Food and Drug Administration halts a drug trial, it gives written reasons and the sponsor can ask it to reconsider.",
+      "commentary": "The UK’s AI Security Institute tells developers what it finds. They decide how to respond. Amodei would give officials a veto. He told TIME that this should extend to Anthropic’s own internal work. What if officials get it wrong? When the US Food and Drug Administration halts a drug trial, it gives written reasons. The sponsor can ask it to reconsider.",
       "cites": [
         {
           "start": 0,
-          "end": 94,
-          "quote": "The UK’s AI Security Institute reports its findings to developers. They decide how to respond.",
+          "end": 90,
+          "quote": "The UK’s AI Security Institute tells developers what it finds. They decide how to respond.",
           "source_id": "s-2fee723e87",
           "locator": "Q167–168, reporting findings to developers"
         },
         {
-          "start": 95,
-          "end": 219,
-          "quote": "Amodei wants officials to be able to halt a release, training run or internal use that puts the public at unacceptable risk.",
+          "start": 91,
+          "end": 126,
+          "quote": "Amodei would give officials a veto.",
           "source_id": "amodei-part-2",
           "locator": "Proposed Principles, point 2, grounds and scope of stop powers"
         },
         {
-          "start": 220,
-          "end": 377,
-          "quote": "He told TIME that Anthropic had resisted pressure it considered unethical. Even so, he backed giving officials power to block his own staff’s use of a model.",
+          "start": 127,
+          "end": 197,
+          "quote": "He told TIME that this should extend to Anthropic’s own internal work.",
           "source_id": "time-amodei-interview-dec-2026",
-          "locator": "11:43–13:28 · Official pressure and the power to block internal use",
+          "locator": "Amodei on blocking internal use",
           "clip": {
             "start": 703,
             "end": 808
           }
         },
         {
-          "start": 378,
-          "end": 547,
-          "quote": "How could a company challenge a decision? When the US Food and Drug Administration halts a drug trial, it gives written reasons and the sponsor can ask it to reconsider.",
+          "start": 230,
+          "end": 354,
+          "quote": "When the US Food and Drug Administration halts a drug trial, it gives written reasons. The sponsor can ask it to reconsider.",
           "source_id": "s-a82cbe5d87",
           "locator": "Procedures for Clinical Hold, written reasons and reconsideration"
         }
@@ -5400,27 +5432,27 @@
       "connects": [
         {
           "sentence_id": "embedded-evaluators.s01",
-          "how": "An evaluator can document a problem. Officials would decide whether to halt work."
+          "how": "Who can report a problem?"
         },
         {
           "sentence_id": "testing-and-auditing.s01",
-          "how": "Government or licensed testing could supply the evidence for an order."
+          "how": "Who supplies the evidence?"
         },
         {
           "sentence_id": "risk-assessments.s03",
-          "how": "A model can cause harm before it reaches customers."
+          "how": "Why intervene before release?"
         },
         {
           "sentence_id": "safety-thresholds.s05",
-          "how": "A missing safeguard could also trigger intervention at a specified capability level."
+          "how": "A missing safeguard can trigger a separate test."
         },
         {
           "sentence_id": "oa-limits.s02",
-          "how": "A veto depends on the ability to recognise a danger in time."
+          "how": "A veto requires timely warning."
         },
         {
           "sentence_id": "civil-liability.s01",
-          "how": "An order can prevent harm. A lawsuit can seek redress after it occurs."
+          "how": "After harm, who pays?"
         }
       ],
       "questions": [
@@ -8138,6 +8170,21 @@
           "locator": "PDF pp. 5–6 and 33, §2 and §6.1, forecast for Anthropic as a whole and Model 7’s individual designation",
           "pdf_page": 5
         }
+      ],
+      "questions_add": [
+        {
+          "q": "What decision would a stronger safeguard change?",
+          "a": "Under Amodei’s preferred option, a lab could address the shortfall that kept a particular run from starting. OpenAI adds a second question about the gap between people and the system. A safeguard that protects model files might satisfy a security requirement while doing little to help a reviewer understand the model’s work.",
+          "for": "policy",
+          "source_id": "amodei-part-2",
+          "locator": "Proposed legislation, item 5, options (a) and (b)",
+          "also": [
+            {
+              "source_id": "openai-human-control",
+              "locator": "The two principles, the limit relative to people and the safeguards required for each advance"
+            }
+          ]
+        }
       ]
     },
     "safety-thresholds.s04": {
@@ -10621,6 +10668,26 @@
           "source_id": "r10-vc-rsp-components",
           "locator": "Accountability: Revising the RSP, including the stated purpose and example review process"
         }
+      ],
+      "questions_add": [
+        {
+          "q": "What would make a temporary delay informative?",
+          "a": "Before a run is due, name the safeguards the delay is meant to buy and what would count as enough progress. Anthropic says it might extend the wait beyond January. Amodei also says each generation calls for a fresh decision. To learn from the trial, a reader would need to see what changed between those decisions.",
+          "for": "",
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "p. 20, §3.2.1, what continued and why the delay might be extended",
+          "pdf_page": 20,
+          "also": [
+            {
+              "source_id": "time-amodei-interview-dec-2026",
+              "locator": "Amodei distinguishes taking one step from deciding how far to go",
+              "clip": {
+                "start": 1841,
+                "end": 1912
+              }
+            }
+          ]
+        }
       ]
     },
     "provisional-experiments.s02": {
@@ -10954,6 +11021,26 @@
           "for": "business",
           "source_id": "ref-anthropicpbc-sx1-htm-b8eac1ac6e",
           "locator": "Risk Factors, “Our product and investment decisions may not prioritize short-term financial results”, printed pp. 80–81"
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "If Anthropic waited six weeks, did a rival gain six weeks?",
+          "a": "Imagine a rival waiting for equipment at the same time. The gap could barely change. Or the rival might finish a new model while Anthropic waits. Amodei says efficiency work could recover some of Anthropic’s own lost time. Measuring the change in its lead would also require the rival’s schedule.",
+          "for": "economics",
+          "source_id": "time-amodei-interview-dec-2026",
+          "locator": "Amodei replies to the suggestion that research might make up all the lost time",
+          "clip": {
+            "start": 2408,
+            "end": 2440
+          },
+          "also": [
+            {
+              "source_id": "anthropic-dec10-rd-update",
+              "locator": "p. 20, §3.2.1, what continued and why the delay might be extended",
+              "pdf_page": 20
+            }
+          ]
         }
       ]
     },
@@ -12349,14 +12436,21 @@
         },
         {
           "q": "Is the remaining delay still a real cost?",
-          "a": "Amodei told TIME that Anthropic could make up a little of the delay through smaller research. He still expects to fall behind the progress it could have made by using the computing time for frontier training. He did not give an estimate of how much time the smaller work would recover.",
+          "a": "Amodei says the team can recover some time by improving the next run while it waits. Anthropic’s December report also says further training of an existing model could make it considerably more capable. A delayed start for a new base model leaves room for progress on the old one.",
           "for": "economics",
           "source_id": "time-amodei-interview-dec-2026",
           "locator": "TIME asks how much of the training delay continued efficiency work could recover",
           "clip": {
             "start": 2411,
             "end": 2439
-          }
+          },
+          "also": [
+            {
+              "source_id": "anthropic-dec10-rd-update",
+              "locator": "p. 20, §3.2.1, what continued and why the delay might be extended",
+              "pdf_page": 20
+            }
+          ]
         }
       ],
       "notes_first": [
@@ -12961,6 +13055,7 @@
         }
       ],
       "notes_first": [
+        "oa-benefits.s04#advice",
         "oa-benefits.s04#astra-resume",
         "oa-benefits.s04#dec1",
         "oa-benefits.s04#r8-1",
@@ -13052,18 +13147,33 @@
             "start": 2383,
             "end": 2454
           }
+        },
+        {
+          "q": "Does it matter whether I see the AI’s answer before making up my mind?",
+          "a": "In one experiment, a simulated adviser sometimes pointed to the wrong ingredient in a meal. People followed that mistake less often when they had to wait, ask for advice or choose first. Researchers analysed those three versions together. The result gives a reason to test the order of decisions in a real workplace.",
+          "for": "",
+          "source_id": "bucinca-overreliance-2021",
+          "locator": "p. 7, §§3.2.2 and 3.3, three ways to show a suggestion and how the adviser was simulated",
+          "pdf_page": 7,
+          "also": [
+            {
+              "source_id": "bucinca-overreliance-2021",
+              "locator": "p. 11, Table 2, Carb Source Detection and Overall, rows marked “overrelied”",
+              "pdf_page": 11
+            }
+          ]
         }
       ]
     },
     "oa-competition.s01": {
-      "commentary": "Take a company that sells software for finding flaws in computer systems. Governments can use that ability to defend their systems, while attackers can use it against people elsewhere. The company wants customers, a government wants reliable access, and people in several countries have an interest in how the flaws are handled. One sale can raise all three questions.",
+      "commentary": "Imagine a company selling an AI tutor. The company wants schools to renew their subscriptions. A government wants its pupils to have access to the best tutor available. Families everywhere want to know what children can do once the tutor is switched off. OpenAI asks developers to consider commercial competition, a country’s interests and the interests people share across borders.",
       "cites": [
         {
-          "start": 74,
-          "end": 184,
-          "quote": "Governments can use that ability to defend their systems, while attackers can use it against people elsewhere.",
-          "source_id": "s-3e022dce9e",
-          "locator": "Section 2.1.3, Cyberattacks, It is unclear whether general-purpose AI benefits attackers or defenders more"
+          "start": 255,
+          "end": 382,
+          "quote": "OpenAI asks developers to consider commercial competition, a country’s interests and the interests people share across borders.",
+          "source_id": "openai-human-control",
+          "locator": "Paragraph beginning “We look at AI development”, three overlapping lenses"
         }
       ],
       "questions": [
@@ -13102,7 +13212,7 @@
       ],
       "questions_add": [
         {
-          "q": "What did Brockman say when asked if cybersecurity would become a major business for OpenAI?",
+          "q": "Did Brockman say how much OpenAI might earn from security tools?",
           "a": "Brockman says OpenAI plans a service to help vendors check software on devices. When Shontell asks whether it could become a major business, he says developers should have security tools as part of their everyday work. He gives a reason for wide adoption and leaves the business forecast open.",
           "for": "economics",
           "source_id": "fortune-brockman-dec-2026",
@@ -13557,18 +13667,18 @@
       ]
     },
     "oa-principles.s01": {
-      "commentary": "OpenAI proposes a limit on how far AI may exceed people and a series of safety checks along the way. Imagine a lab whose next model would pass every safety check but exceed the limit. The lab would still have to stop. Now reverse the case. A lab below the limit could still be missing a safeguard it needs to go further. Altman later told a16z that OpenAI was working on a more specific proposal.",
+      "commentary": "OpenAI proposes two tests. How far ahead of people would the next model be? What could the lab show to justify taking that step? A lab might stay within the permitted lead and still lack a way to spot a serious error. It could also pass every required safety check yet build something people could no longer direct. Altman later told a16z that OpenAI was working on a more specific proposal.",
       "cites": [
         {
           "start": 0,
-          "end": 100,
-          "quote": "OpenAI proposes a limit on how far AI may exceed people and a series of safety checks along the way.",
+          "end": 128,
+          "quote": "OpenAI proposes two tests. How far ahead of people would the next model be? What could the lab show to justify taking that step?",
           "source_id": "openai-human-control",
-          "locator": "First and second principles, paragraphs beginning “First” and “Second”"
+          "locator": "The two principles, the limit relative to people and the safeguards required for each advance"
         },
         {
-          "start": 321,
-          "end": 396,
+          "start": 316,
+          "end": 391,
           "quote": "Altman later told a16z that OpenAI was working on a more specific proposal.",
           "source_id": "a16z-altman-dec-2026",
           "locator": "Altman on work to specify the proposal further",
@@ -13635,6 +13745,19 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 7,
           "locator": "p. 6, §2, footnote 2, loss-of-control assessment"
+        },
+        {
+          "q": "Are Amodei’s two options the same as OpenAI’s two principles?",
+          "a": "Amodei describes a limit on computing power and a rule tying progress to safeguards as alternatives. He prefers the second. OpenAI wants safeguards alongside a limit measured against people’s abilities. A lab that improves its safeguards still has to ask how large the gap has grown.",
+          "for": "policy",
+          "source_id": "openai-human-control",
+          "locator": "The two principles, the limit relative to people and the safeguards required for each advance",
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Proposed legislation, item 5, options (a) and (b)"
+            }
+          ]
         }
       ],
       "connects": [
@@ -13765,25 +13888,25 @@
       ]
     },
     "oa-limits.s02": {
-      "commentary": "Grant OpenAI the strongest possible assumption. The system pursues exactly the goals you intended. Can you tell what accepting its recommendation would commit you to? Brockman gives the example of a developer reviewing code written by AI. The developer needs to understand what the change does in broad terms and take responsibility for fixing problems. A person can have formal authority to intervene and still lack the understanding needed to use it.",
+      "commentary": "Suppose a model does exactly what you asked. Could you recognise a bad decision before you approved it? Brockman describes a developer accepting a change to a program. The developer should understand the change well enough to question it and take responsibility for fixing it. OpenAI has also tested an AI assistant that helps reviewers find errors in code. If the assistant overlooks the same mistake as the author, what else could the developer check?",
       "cites": [
         {
-          "start": 167,
-          "end": 353,
-          "quote": "Brockman gives the example of a developer reviewing code written by AI. The developer needs to understand what the change does in broad terms and take responsibility for fixing problems.",
+          "start": 104,
+          "end": 276,
+          "quote": "Brockman describes a developer accepting a change to a program. The developer should understand the change well enough to question it and take responsibility for fixing it.",
           "source_id": "fortune-brockman-dec-2026",
-          "locator": "Brockman on reviewing code and responsibility if an AI-written change fails",
+          "locator": "Brockman on the developer who accepts a change and has to put it right",
           "clip": {
             "start": 986,
             "end": 1019
           }
         },
         {
-          "start": 354,
-          "end": 452,
-          "quote": "A person can have formal authority to intervene and still lack the understanding needed to use it.",
-          "source_id": "r10-oa-comprehension-audits",
-          "locator": "Section 2, Volume Overwhelms Oversight, final paragraph, and section 8, limits of operational controls"
+          "start": 277,
+          "end": 357,
+          "quote": "OpenAI has also tested an AI assistant that helps reviewers find errors in code.",
+          "source_id": "openai-criticgpt-2024",
+          "locator": "CriticGPT, comparison of assisted and unassisted trainers, and Limitations"
         }
       ],
       "connects": [
@@ -13852,14 +13975,20 @@
         },
         {
           "q": "What would a person check before approving code written by AI?",
-          "a": "Brockman says a developer who accepts AI-written code should understand what the change does in broad terms and ask questions about possible problems. He compares this with someone on a company board, who can take responsibility without following every action the company takes. The developer should be the person who gets the problem fixed if something goes wrong.",
+          "a": "Ask what the change is meant to do, which users it affects and how to put things right if it fails. Brockman says a developer need not follow every line to take responsibility. An assistant can suggest faults to investigate. The developer still needs a way to check the suggestion.",
           "for": "",
           "source_id": "fortune-brockman-dec-2026",
           "clip": {
             "start": 986,
             "end": 1026
           },
-          "locator": "Greg Brockman on a developer’s responsibility after accepting generated code"
+          "locator": "Greg Brockman on a developer’s responsibility after accepting generated code",
+          "also": [
+            {
+              "source_id": "openai-criticgpt-2024",
+              "locator": "CriticGPT, comparison of assisted and unassisted trainers, and Limitations"
+            }
+          ]
         }
       ],
       "questions_add": [
@@ -13892,21 +14021,32 @@
       ]
     },
     "oa-limits.s03": {
-      "commentary": "OpenAI gives two reasons to reconsider the limit. People might become more capable, or developers might show that their precautions work better. In a school maths study, OpenAI trained models to produce solutions that weaker models could verify. Human readers also found the solutions easier to assess. Easier checking could narrow the gap for that task. Would those readers also spot a bad assumption in a proposal to change a power grid? A rule for widening the limit needs to say how far evidence from one task can travel.",
+      "commentary": "OpenAI would reconsider the limit as people’s abilities and confidence in safeguards grow. Altman suggests that a model could help by explaining its work more clearly. In one OpenAI study, a second trainer preferred code reviews written with AI assistance more than 60% of the time. Imagine the assistant doubles the amount of code a person can check. If the system under review starts writing ten times as much, who checks the rest?",
       "cites": [
         {
-          "source_id": "openai-human-control",
-          "locator": "First principle, final sentence on reconsidering the limits",
           "start": 0,
-          "end": 144,
-          "quote": "OpenAI gives two reasons to reconsider the limit. People might become more capable, or developers might show that their precautions work better."
+          "end": 90,
+          "quote": "OpenAI would reconsider the limit as people’s abilities and confidence in safeguards grow.",
+          "source_id": "openai-human-control",
+          "locator": "First principle, final sentence on reconsidering the limits"
         },
         {
-          "start": 145,
-          "end": 302,
-          "quote": "In a school maths study, OpenAI trained models to produce solutions that weaker models could verify. Human readers also found the solutions easier to assess.",
-          "source_id": "p07-r9-prover-verifier-legibility",
-          "locator": "Opening summary; Improving Legibility Through Optimization; How It Works"
+          "start": 91,
+          "end": 167,
+          "quote": "Altman suggests that a model could help by explaining its work more clearly.",
+          "source_id": "a16z-altman-dec-2026",
+          "locator": "Altman on what a person can predict and why the limit might change",
+          "clip": {
+            "start": 409,
+            "end": 452
+          }
+        },
+        {
+          "start": 168,
+          "end": 282,
+          "quote": "In one OpenAI study, a second trainer preferred code reviews written with AI assistance more than 60% of the time.",
+          "source_id": "openai-criticgpt-2024",
+          "locator": "CriticGPT, comparison of assisted and unassisted trainers, and Limitations"
         }
       ],
       "questions": [
@@ -13933,10 +14073,10 @@
         },
         {
           "q": "Would the ceiling only ever move upwards?",
-          "a": "OpenAI describes a limit that can evolve as confidence in safeguards increases and human capability grows. It specifies no rule that the limit can only rise. Those setting the rule would also need to respond when confidence falls if they want changes to follow the evidence. That is an implication for the rule’s design, not an additional promise by OpenAI.",
+          "a": "OpenAI leaves that open. Suppose a new test shows that reviewers missed errors they thought they could catch. A rule tied to confidence in oversight would have a reason to tighten the limit. The essay leaves the decision procedure to others.",
           "for": "policy",
           "source_id": "openai-human-control",
-          "locator": "Supplied essay, First principle, sentence on evolving limits"
+          "locator": "First principle, conditions for revisiting the limit"
         },
         {
           "q": "What has weak-to-strong supervision actually shown?",
@@ -13980,25 +14120,35 @@
         }
       ],
       "notes_first": [
+        "oa-limits.s03#review-quality",
         "oa-limits.s03#openworlds",
         "oa-limits.s03#astra-eval",
         "oa-limits.s03#r8-1"
+      ],
+      "questions_add": [
+        {
+          "q": "Does “preferred more than 60% of the time” mean reviewers found 60% more mistakes?",
+          "a": "No. Another trainer chose between two reviews. A clear explanation of a single important error could win that vote. To measure the share of errors caught, researchers need to know which faults were there in the first place. One way OpenAI tested this was to have trainers put mistakes into code deliberately.",
+          "for": "",
+          "source_id": "openai-criticgpt-2024",
+          "locator": "CriticGPT, comparison of assisted and unassisted trainers, and Limitations"
+        }
       ]
     },
     "oa-safeguards.s01": {
-      "commentary": "A capability test asks what a model can do. A safeguard test asks whether the protections can keep that ability from causing harm. In December, OpenAI reported testing GPT-6.3 Astra without the protections it uses in production. It rated the model Critical for cybersecurity and High for AI self-improvement under its own Preparedness Framework. The essay asks labs to agree on the evidence required to go further. A company’s rating alone cannot answer that question.",
+      "commentary": "What can this model do? How well do its safeguards protect people when it does? OpenAI tested GPT-6.3 Astra with production safeguards turned off. It rated Astra Critical for cybersecurity and High for AI self-improvement. Those ratings answer the first question. What would another lab need to see to judge the second?",
       "cites": [
         {
-          "start": 44,
-          "end": 130,
-          "quote": "A safeguard test asks whether the protections can keep that ability from causing harm.",
+          "start": 24,
+          "end": 79,
+          "quote": "How well do its safeguards protect people when it does?",
           "source_id": "s-9f7fb8500e",
           "locator": "A Structured Approach to Safety Arguments, safeguard evaluations and deployment decisions"
         },
         {
-          "start": 131,
-          "end": 345,
-          "quote": "In December, OpenAI reported testing GPT-6.3 Astra without the protections it uses in production. It rated the model Critical for cybersecurity and High for AI self-improvement under its own Preparedness Framework.",
+          "start": 80,
+          "end": 222,
+          "quote": "OpenAI tested GPT-6.3 Astra with production safeguards turned off. It rated Astra Critical for cybersecurity and High for AI self-improvement.",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 7,
           "locator": "p. 6, §§2–2.1, capability ratings and test settings"
@@ -14078,19 +14228,19 @@
       "connects": [
         {
           "sentence_id": "oa-principles.s01",
-          "how": "Each threshold requires fresh evidence even if the model remains below the overall limit."
+          "how": "Each step needs evidence."
         },
         {
           "sentence_id": "oa-limits.s01",
-          "how": "Imagine a company passes every safeguard test. Under the first principle the system could still exceed the limit society chose."
+          "how": "A separate limit concerns the gap with people."
         },
         {
           "sentence_id": "safety-thresholds.s04",
-          "how": "Under Amodei’s proposal, legislation and a qualified agency would set and apply capability and safeguard requirements."
+          "how": "Amodei would put an agency in charge."
         },
         {
           "sentence_id": "oa-measurement.s02",
-          "how": "OpenAI later proposes monitorability as the focus at the first capability threshold."
+          "how": "What should the first test measure?"
         }
       ]
     },
@@ -14198,10 +14348,20 @@
         },
         {
           "q": "Why does applying a standard still require judgement?",
-          "a": "A model allowed tools and repeated attempts can perform differently from the same model tested once. Reviewers must decide whether a test resembles the danger in actual use. In its draft guidance, NIST asks evaluators to record those conditions. Policymakers must still choose how much remaining risk to accept.",
+          "a": "A lab may give a model tools and a second try. Another may score only the first answer. NIST asks evaluators to record those conditions. Brockman says the tests themselves will have to change as models improve. A reviewer still needs to explain why the chosen conditions resemble the use that concerns them.",
           "for": "policy",
           "source_id": "s-dccedf1238",
-          "locator": "Practices 1.2, 2.1, 3.2 and 3.3"
+          "locator": "Practices 1.2, 2.1, 3.2 and 3.3",
+          "also": [
+            {
+              "source_id": "fortune-brockman-dec-2026",
+              "locator": "Brockman on changing the tests and explaining the risks of a run",
+              "clip": {
+                "start": 1156,
+                "end": 1187
+              }
+            }
+          ]
         },
         {
           "q": "Could a choice of permitted safeguards affect state damages claims?",
@@ -14481,10 +14641,17 @@
         },
         {
           "q": "Is detecting a dangerous action enough?",
-          "a": "No. OpenAI says a person acknowledged an alert on 20 September, but the automatic stop failed. Staff had to stop the run by hand. How long could the model keep working after an alert?",
+          "a": "An alert can arrive after the action. OpenAI says a person acknowledged a September alert but the automatic stop failed. Staff stopped the run by hand. Ask when the action began, when the warning arrived and when work actually stopped.",
           "for": "security",
           "source_id": "s-43425298a1",
-          "locator": "Investigation and response, incident timeline and response gaps"
+          "locator": "Investigation and response, incident timeline and response gaps",
+          "also": [
+            {
+              "source_id": "openai-gpt-6-3-astra-system-card",
+              "locator": "p. 49, §2.2.4.1, monitor inputs and timing",
+              "pdf_page": 50
+            }
+          ]
         },
         {
           "q": "What should happen if an oversight service goes down?",
@@ -14777,11 +14944,17 @@
         },
         {
           "q": "Does the announcement date explain the different durations?",
-          "a": "The complaint gives the date of the public announcement and says the suspension lasted five days. It gives no separate date for when work stopped. To compare that duration with OpenAI’s eleven days, we’d need the stop and restart dates for each training and evaluation job.",
+          "a": "No. California gives 25 September as the announcement date and describes a five-day suspension. OpenAI dates its pause from 20 September to 1 October. An announcement tells us when people heard the news. Job records would show which work stopped on which day.",
           "for": "law",
           "source_id": "s-695996f7de",
-          "locator": "Paragraph 85, printed p. 24, announcement and alleged duration. For OpenAI’s account, see ‘When does OpenAI say work resumed?’",
-          "pdf_page": 24
+          "locator": "Paragraph 85, printed p. 24, announcement and alleged duration",
+          "pdf_page": 24,
+          "also": [
+            {
+              "source_id": "s-16cd912d30",
+              "locator": "During research: contain models in sandboxed environments, dated pause for training and evaluation"
+            }
+          ]
         },
         {
           "q": "Why can an internet ban fail while a sandbox still runs?",
@@ -15717,6 +15890,20 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "pdf_page": 50,
         "locator": "p. 49, §2.2.4.1, pausing and resuming conversations"
+      },
+      {
+        "id": "oa-benefits.s04#advice",
+        "heading": "When the suggested answer was wrong",
+        "text": "Buçinca and colleagues asked people to pick the ingredient contributing most carbohydrate to a meal. When a simulated adviser picked the wrong one, participants followed it an estimated 64% of the time with advice shown immediately and 48% across three designs that held it back.",
+        "tells": "The difference was clear for picking the ingredient. On the whole task, which also required choosing a substitute, the difference in following bad advice was statistically inconclusive.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "bucinca-overreliance-2021",
+        "locator": "p. 11, Table 2, Carb Source Detection and Overall, rows marked “overrelied”",
+        "pdf_page": 11
       }
     ],
     "oa-competition.s02": [
@@ -16155,6 +16342,19 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "pdf_page": 93,
         "locator": "pp. 92–93, §4.1.2.2, OpenWorlds and Figure 33"
+      },
+      {
+        "id": "oa-limits.s03#review-quality",
+        "heading": "What a second reviewer preferred",
+        "text": "OpenAI asked trainers to review short pieces of code. Another trainer preferred the review written with CriticGPT’s help more than 60% of the time. The study also counted which mistakes reviewers noticed.",
+        "tells": "The 60% is a vote between reviews. To judge whether a person can supervise a new system, ask which consequential mistakes still got through.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "openai-criticgpt-2024",
+        "locator": "CriticGPT, comparison of assisted and unassisted trainers, and Limitations"
       }
     ],
     "oa-safeguards.s01": [
@@ -19226,6 +19426,60 @@
         "risk-is-shaped.s04"
       ],
       "context": []
+    },
+    {
+      "id": "review-advice-2021-04-22",
+      "start": "2021-04-22",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Zana Buçinca, Maja Barbara Malaya and Krzysztof Z. Gajos",
+      "title": "A study tests when to show people advice",
+      "text": "Researchers compared immediate suggestions with three alternatives. Participants had to request the suggestion, make their own choice first or wait 30 seconds. As a group, they followed fewer wrong suggestions when identifying an ingredient.",
+      "limit": "The study used a simulated adviser. It could not establish that one of the three alternatives worked best. The date marks online publication.",
+      "sources": [
+        {
+          "source_id": "bucinca-overreliance-2021",
+          "locator": "p. 11, Table 2, Carb Source Detection and Overall, rows marked “overrelied”",
+          "pdf_page": 11
+        },
+        {
+          "source_id": "bucinca-overreliance-2021",
+          "locator": "p. 7, §§3.2.2 and 3.3, three ways to show a suggestion and how the adviser was simulated",
+          "pdf_page": 7
+        }
+      ],
+      "sentences": [
+        "oa-benefits.s04",
+        "oa-limits.s02",
+        "risk-is-shaped.s04"
+      ],
+      "context": []
+    },
+    {
+      "id": "criticgpt-2024-06-27",
+      "start": "2024-06-27",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "OpenAI",
+      "title": "OpenAI tests an assistant for people reviewing code",
+      "text": "Trainers reviewed code with and without CriticGPT. A second trainer preferred the assisted review in more than six comparisons out of ten. The assistant could also report faults that were not there.",
+      "limit": "The examples were short. A reviewer following a project over many days might face mistakes that depend on decisions made much earlier.",
+      "sources": [
+        {
+          "source_id": "openai-criticgpt-2024",
+          "locator": "CriticGPT, comparison of assisted and unassisted trainers, and Limitations"
+        }
+      ],
+      "sentences": [
+        "oa-limits.s03",
+        "oa-limits.s02",
+        "oa-principles.s01"
+      ],
+      "context": []
     }
   ],
   "events_revised": {
@@ -22261,13 +22515,79 @@
         "reads_as": "A developer can decide when a tutor gives away the answer. That choice could raise a pupil’s marks in practice while leaving them less able to work alone. Compare the risk a developer can change with the ability OpenAI wants people to keep.",
         "comparison_id": "benefit-and-control",
         "from": "risk-shapeable"
+      },
+      {
+        "from": "plain-cap-alternative",
+        "to": "oa-two-principles",
+        "relation": "complements",
+        "basis": "reconstructed",
+        "stated_in": [],
+        "label": "two meanings of a limit",
+        "why": "Amodei considers capping the computing power used for research. OpenAI would limit how far systems can outstrip people. A more efficient training method could move the second measure while leaving the first unchanged.",
+        "reads_as": "Amodei considers capping the computing power used for research. OpenAI would limit how far systems can outstrip people. A more efficient training method could move the second measure while leaving the first unchanged.",
+        "comparison_id": "safe-or-capped"
+      },
+      {
+        "from": "prototypes-provisional",
+        "to": "oa-moving-limit",
+        "relation": "complements",
+        "basis": "reconstructed",
+        "stated_in": [],
+        "label": "what gets revised",
+        "why": "Amodei would revisit an experimental precaution after seeing how it worked. OpenAI would revisit the permitted gap as human abilities and safeguards improve. One decision changes the test, the other changes what the lab may build.",
+        "reads_as": "Amodei would revisit an experimental precaution after seeing how it worked. OpenAI would revisit the permitted gap as human abilities and safeguards improve. One decision changes the test, the other changes what the lab may build.",
+        "comparison_id": "safe-or-capped"
+      },
+      {
+        "from": "five-principles",
+        "to": "oa-two-principles",
+        "relation": "complements",
+        "basis": "reconstructed",
+        "stated_in": [],
+        "label": "who checks the next step",
+        "why": "OpenAI asks for evidence before the next advance. Amodei sketches who could gather it, who would check it and who could act if it fell short.",
+        "reads_as": "OpenAI asks for evidence before the next advance. Amodei sketches who could gather it, who would check it and who could act if it fell short.",
+        "comparison_id": "law-or-shared-standards"
+      },
+      {
+        "from": "spend-a-lead",
+        "to": "oa-three-interests",
+        "relation": "complements",
+        "basis": "reconstructed",
+        "stated_in": [],
+        "label": "what a lead buys",
+        "why": "For Amodei a national lead could buy time for precautions. OpenAI’s three perspectives help explain the tension. Slowing down could cost a firm sales while reducing a risk shared across borders.",
+        "reads_as": "For Amodei a national lead could buy time for precautions. OpenAI’s three perspectives help explain the tension. Slowing down could cost a firm sales while reducing a risk shared across borders.",
+        "comparison_id": "compete-and-coordinate"
+      },
+      {
+        "from": "smaller-research-continues",
+        "to": "oa-september-pause",
+        "relation": "complements",
+        "basis": "reconstructed",
+        "stated_in": [],
+        "label": "what kept running",
+        "why": "Anthropic names smaller projects that continued during its delay. OpenAI names work it restarted. Neither description establishes that every other experiment stopped.",
+        "reads_as": "Anthropic names smaller projects that continued during its delay. OpenAI names work it restarted. Neither description establishes that every other experiment stopped.",
+        "comparison_id": "company-pauses"
+      },
+      {
+        "from": "six-week-delay-example",
+        "to": "oa-competitive-pressure",
+        "relation": "complements",
+        "basis": "reconstructed",
+        "stated_in": [],
+        "label": "the cost of waiting",
+        "why": "Amodei compares six weeks with the distance between rivals. OpenAI argues that a common standard could reduce the cost of being the only lab to wait.",
+        "reads_as": "Amodei compares six weeks with the distance between rivals. OpenAI argues that a common standard could reduce the cost of being the only lab to wait.",
+        "comparison_id": "cautious-companies"
       }
     ],
     "nodes_added": {
       "oa-three-interests": {
-        "title": "One technology affects three groups",
+        "title": "One decision can affect three interests",
         "kind": "premise",
-        "text": "OpenAI asks what a company stands to gain, why a country might want a lead and what people everywhere have at stake. The same advance can give the three groups different reasons to act.",
+        "text": "OpenAI distinguishes what a firm can sell, what a country wants to secure and what people everywhere have at stake. One person can have an interest in all three.",
         "sentence_ids": [
           "oa-competition.s01",
           "oa-competition.s02",
@@ -22307,7 +22627,7 @@
       "oa-two-principles": {
         "title": "Limit the gap and check each advance",
         "kind": "recommendation",
-        "text": "OpenAI proposes two conditions. One concerns the furthest lead over people society should allow. The other concerns what developers must demonstrate before each step along the way.",
+        "text": "Passing a safety check answers one question about the next step. OpenAI would also ask whether the system had moved too far beyond the people meant to direct it. Either condition could stop a lab.",
         "sentence_ids": [
           "oa-principles.s01",
           "oa-limits.s01",
@@ -22321,7 +22641,7 @@
       "oa-moving-limit": {
         "title": "The permitted gap could change",
         "kind": "qualification",
-        "text": "OpenAI would reconsider the limit as people become more capable and gain confidence in methods for safety, security and alignment. The authors give no formula for translating those gains into a wider gap.",
+        "text": "People might get better at checking a model’s work. Safeguards might improve too. OpenAI would revisit the permitted lead as those things change. It leaves open how to tell whether reviewers are catching up.",
         "sentence_ids": [
           "oa-limits.s03"
         ],
@@ -22932,6 +23252,7 @@
         "geopolitical-buffer.s05#r8-1"
       ],
       "oa-human-control": [
+        "oa-benefits.s04#advice",
         "oa-purpose.s01#astra-warnings",
         "oa-purpose.s01#r8-3",
         "oa-benefits.s04#astra-resume",
@@ -23011,6 +23332,7 @@
         "oa-safeguards.s01#r8-2"
       ],
       "oa-moving-limit": [
+        "oa-limits.s03#review-quality",
         "oa-limits.s03#openworlds",
         "oa-limits.s03#r8-1",
         "oa-limits.s03#astra-eval"
@@ -23101,6 +23423,18 @@
           "edition": "openai",
           "event_id": "a16z-altman-relative-limits-2026-12-06",
           "text": "Altman says the boundary should evolve with what people can understand and anticipate."
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-time-interview-2026-11-30",
+          "source_index": 8,
+          "text": "Amodei describes deciding afresh for each generation whether a lab can safely build the next one."
+        },
+        {
+          "edition": "openai",
+          "event_id": "criticgpt-2024-06-27",
+          "source_index": 0,
+          "text": "Trainers preferred reviews written with AI help in a study of short answers. Could people also check a much longer job?"
         }
       ],
       "title": "What should limit the capabilities of frontier AI?",
@@ -23108,9 +23442,10 @@
         "amodei": "Amodei considers a cap on computing power. He prefers giving an agency power to halt work when safeguards fall short. A lab could remedy the shortfall and proceed.",
         "openai": "OpenAI wants safeguards at each threshold and a limit on how far AI may exceed people. Even an obedient system could outrun our understanding. The limit could change as people and safety methods improve."
       },
-      "crux": "Suppose a developer could demonstrate every required safeguard. Amodei’s proposed agency would then have no reason under that particular rule to block the work. OpenAI asks a further question. Would the model still be too far ahead of people for them to direct it?",
+      "crux": "A lab has met every safeguard required at its next threshold. That clears one hurdle in Amodei’s preferred proposal. Under OpenAI’s principles the lab faces another. Has the system grown too capable for people to direct it?",
       "sides": {
         "amodei": [
+          "provisional-experiments.s01",
           "safety-thresholds.s02",
           "safety-thresholds.s03",
           "safety-thresholds.s04",
@@ -23118,6 +23453,7 @@
           "recursive-speed-limit.s04"
         ],
         "openai": [
+          "oa-principles.s01",
           "oa-limits.s01",
           "oa-limits.s02",
           "oa-limits.s03",
@@ -23323,13 +23659,13 @@
         ]
       },
       "title": "What work does each company say it delayed?",
-      "crux": "Amodei says Anthropic moved the start of a future training run. OpenAI says it interrupted work already under way. Anthropic’s separate 14-day trial limits what researchers may do with a model after training finishes. Adding those days to the pretraining delay would count two different decisions.",
+      "crux": "Anthropic’s six weeks come before a training run. Its 14 days come after training and restrict how researchers can use the model. OpenAI interrupted work already under way. Which teams could keep working during each pause?",
       "elsewhere": [
         {
           "edition": "amodei",
           "event_id": "e-2027-01-a",
           "source_index": 2,
-          "text": "On 10 December Anthropic still described January as a target. It said smaller experiments and work on existing models continued."
+          "text": "Anthropic still aimed to start pretraining in January. It said smaller experiments and work on existing models continued."
         },
         {
           "edition": "openai",
@@ -23342,6 +23678,24 @@
           "event_id": "e-2026-09-20-b",
           "source_index": 4,
           "text": "California’s complaint alleges a five-day pause ending on 1 October. The records leave open whether both accounts count the same work."
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-time-interview-2026-11-30",
+          "source_index": 1,
+          "text": "Amodei separates the 14 days Anthropic chose for research use from longer waits he suggested for legislation."
+        },
+        {
+          "edition": "amodei",
+          "event_id": "e-2026-11-30-e",
+          "source_index": 3,
+          "text": "Amodei says research into improving the next run continued during the pretraining delay."
+        },
+        {
+          "edition": "openai",
+          "event_id": "e-2026-09-20-b",
+          "source_index": 1,
+          "text": "OpenAI’s November report dates the pause in training and evaluation from 20 September to 1 October."
         }
       ]
     },
@@ -23381,10 +23735,10 @@
     },
     "law-or-shared-standards": {
       "positions": {
-        "amodei": "Amodei says voluntary action can help while laws are being developed. To make the rules apply to every frontier developer, he proposes legislation that would let a public agency block frontier training or deployment.",
-        "openai": "OpenAI asks developers to work together on standards while they compete. It calls for consistent application across different technical approaches, with room for judgement about how to apply the standards."
+        "amodei": "Amodei would bind every frontier developer by law. A public agency could halt training or deployment.",
+        "openai": "OpenAI asks rivals to agree on standards and apply them consistently across different technical approaches."
       },
-      "crux": "Amodei’s essay names law as the way to make safety requirements binding. OpenAI’s November essay asks developers to agree on common standards and leaves their enforcement open.",
+      "crux": "A lab refuses to sign. Amodei’s law would still apply to it. OpenAI’s essay leaves enforcement open.",
       "elsewhere": [
         {
           "edition": "openai",
@@ -23408,6 +23762,7 @@
           "legislative-commitment.s01"
         ],
         "openai": [
+          "oa-principles.s01",
           "oa-competition.s05",
           "oa-safeguards.s03"
         ]
@@ -23431,6 +23786,12 @@
           "event_id": "brockman-fortune-2026-12-08",
           "source_index": 6,
           "text": "Brockman said every lab should make the commitment and that he could speak only for OpenAI."
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-time-interview-2026-11-30",
+          "source_index": 8,
+          "text": "Amodei says he believes the next generation could be built safely with higher standards. He leaves open whether later ones could be."
         }
       ]
     },
@@ -23494,10 +23855,10 @@
     },
     "applying-safety-rules": {
       "positions": {
-        "amodei": "Amodei would let officials block a release, training run or internal deployment that puts the public at unacceptable risk. A defined procedure would guard against arbitrary decisions.",
-        "openai": "OpenAI wants consistent judgements across different technical approaches and protection against misuse by others. It leaves open who would apply the rules."
+        "amodei": "Amodei wants a defined procedure for blocking work that puts the public at unacceptable risk.",
+        "openai": "OpenAI asks for consistent decisions across different designs, with room for judgement."
       },
-      "crux": "Two labs use different precautions. OpenAI asks how reviewers can judge them by the same standard. If officials stop one lab’s work, Amodei wants a process that makes them account for their decision.",
+      "crux": "Two labs pass different tests. OpenAI asks how to judge them consistently. If the government blocks one lab, Amodei wants a process for reviewing that decision.",
       "sides": {
         "amodei": [
           "testing-and-auditing.s03",
@@ -23506,7 +23867,15 @@
         "openai": [
           "oa-safeguards.s03"
         ]
-      }
+      },
+      "elsewhere": [
+        {
+          "edition": "openai",
+          "event_id": "p07-e-2025-05-29",
+          "source_index": 0,
+          "text": "The UK AI Security Institute asks which assumptions connect a test to a real risk."
+        }
+      ]
     },
     "cautious-companies": {
       "sides": {
@@ -23522,7 +23891,21 @@
           "oa-safeguards.s02"
         ]
       },
-      "crux": "If one lab waits and another carries on, the first may lose ground. OpenAI wants a common standard to reduce that penalty. Amodei points to a cost even the most careful labs cannot avoid. A rival’s unsafe release could still harm everyone."
+      "crux": "Suppose two rivals delay training for a month. One keeps improving its training methods, the other suspends research too. Equal waits can have unequal costs. Even a lab willing to bear the cost cannot protect the public from a rival that takes too much risk.",
+      "elsewhere": [
+        {
+          "edition": "amodei",
+          "event_id": "e-2026-11-30-e",
+          "source_index": 4,
+          "text": "Amodei expects smaller experiments to recover only part of the time lost by delaying pretraining."
+        },
+        {
+          "edition": "openai",
+          "event_id": "brockman-fortune-2026-12-08",
+          "source_index": 3,
+          "text": "Brockman says OpenAI passed up a possible performance gain so researchers could keep following a model’s reasoning. He gives no estimate of the competitive cost."
+        }
+      ]
     },
     "benefit-and-control": {
       "sides": {
@@ -23572,13 +23955,19 @@
           "edition": "amodei",
           "event_id": "physics-tutor-study-2025-06-03",
           "text": "In two physics lessons, students scored higher on quizzes after working with a specially designed tutor than after learning in class."
+        },
+        {
+          "edition": "openai",
+          "event_id": "review-advice-2021-04-22",
+          "source_index": 0,
+          "text": "In a study with a simulated adviser, when people saw the advice affected how often they followed one kind of mistaken suggestion."
         }
       ],
       "crux": "Imagine two tutors built on the same model. One hands over an answer. The other gives a hint and waits. Amodei’s argument gives the developer a reason to ask which design reduces harm. OpenAI’s aim of empowering people raises a further question. What can the pupil do tomorrow without the tutor?"
     },
     "compete-and-coordinate": {
       "title": "Who should cooperate on safety while competition continues?",
-      "crux": "Amodei proposes that democratic governments and labs coordinate the pace of development. He wants the US to keep export controls in place while pursuing safety talks with China. OpenAI asks developers to work on common standards while they compete commercially and nationally.",
+      "crux": "A government might want its own labs to get ahead and still want every lab to adopt the same safety checks. Amodei sees a lead as time to spend on safety and leverage in talks. OpenAI asks competing developers to agree on standards.",
       "elsewhere": [
         {
           "edition": "openai",
@@ -23586,7 +23975,21 @@
           "source_index": 0,
           "text": "OpenAI and Anthropic both joined a committee working on how to put four voluntary commitments into practice. Membership alone leaves compliance open."
         }
-      ]
+      ],
+      "sides": {
+        "amodei": [
+          "september-plan.s01",
+          "geopolitical-buffer.s02",
+          "geopolitical-buffer.s03",
+          "geopolitical-buffer.s05"
+        ],
+        "openai": [
+          "oa-competition.s01",
+          "oa-competition.s03",
+          "oa-competition.s04",
+          "oa-competition.s05"
+        ]
+      }
     },
     "perplexity-as-input": {
       "elsewhere": [
@@ -23612,7 +24015,15 @@
       "crux": "If two labs both report better predictions on their own tests, which has crossed the threshold? OpenAI favours perplexity alongside other tests. Amodei welcomes the publication of OpenAI’s scores and leaves the choice of measure open. A shared threshold would need comparable tests as well as published results."
     },
     "competition-with-leaders": {
-      "crux": "Suppose a leading lab persuades its rivals to adopt a safety test. Amodei sees a reason to seek the lead. OpenAI wants several companies to succeed so that no one company holds too much power. The harder question is how the rivals could challenge a test that favours the leader."
+      "crux": "A leading lab invents a useful safety test. Will rivals copy it? That prospect gives Amodei a reason to seek the lead. Could rivals afford to challenge the test if it favoured the leader? That question matters to OpenAI’s case for keeping several firms in the race.",
+      "elsewhere": [
+        {
+          "edition": "openai",
+          "event_id": "a16z-altman-relative-limits-2026-12-06",
+          "source_index": 3,
+          "text": "Altman names access to computing power and models as a practical test of whether several firms can compete."
+        }
+      ]
     }
   },
   "notes_revised": {

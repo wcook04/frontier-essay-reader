@@ -341,7 +341,7 @@ export interface Comparison {
   crux: string;
   sides: Record<EditionId, string[]>;
   /** What a company has said outside its essay, as a dated event. Never part of the essay's position. */
-  elsewhere: { edition: EditionId; text: string; event_id: string; start: string; title: string; url: string; source_id?: string; source_title?: string; locator?: string; planned?: boolean; public?: string }[];
+  elsewhere: { edition: EditionId; text: string; event_id: string; source_index?: number; source_date?: string; start: string; end?: string; title: string; url: string; source_id?: string; source_title?: string; locator?: string; planned?: boolean; public?: string }[];
 }
 
 export interface StatementRef {
@@ -445,9 +445,15 @@ export interface DatedEvent {
   context: string[];
 }
 
+export interface EventPoint {
+  id: string;
+  title: string;
+  citations: { source_index: number; source_date: string; edition: EditionId; text: string }[];
+}
+
 export interface TimelineDoc {
   /** Only comparisons which explicitly cite this event, once per point. */
-  compared_in: Record<string, Pick<Comparison, "id" | "title">[]>;
+  compared_in: Record<string, EventPoint[]>;
   /** Catalogue IDs in the order of the sources listed on each event. */
   source_ids: Record<string, string[]>;
   as_of: string;

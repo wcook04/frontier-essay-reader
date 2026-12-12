@@ -175,6 +175,7 @@ export const COMPARISON = {
     `The essays agree on ${agree} points and take different approaches on ${differ}. Only one essay raises each of ${single} further proposals. ${oppose ? `They contradict each other on ${oppose} points. ` : ""}Select a point to compare the authors’ words and check the evidence.`,
   quotes: (name: string, count: number) => `${name}’s words · ${count} ${count === 1 ? "sentence" : "sentences"}`,
   record: "Outside the essay",
+  dated: (date: string) => `Source dated ${date}`,
   records: (n: number) => n === 1 ? "One citation outside the essays" : `Outside the essays · ${n} citations`,
   public: (date: string) => `Public from ${date}`,
   passages: "Read the evidence for this passage",
@@ -182,6 +183,7 @@ export const COMPARISON = {
   sources: "Sources",
   planned: "Planned for",
   timeline: "View the timeline entry",
+  chronology: (n: number) => n === 1 ? "View the cited event" : `See ${n} events on the timeline`,
   detail: "Read the full comparison and sources",
 };
 
@@ -214,6 +216,12 @@ export const MAP_EVIDENCE = {
 export const RELATION_ORDER: Relation[] = ["supports", "motivates", "qualifies", "illustrates", "addresses", "complements"];
 
 export const TIMELINE = {
+  filtered: (shown: number, total: number) =>
+    `${shown === total ? total : `Showing ${shown} of ${total}`} ${total === 1 ? "event" : "events"} cited in this comparison.`,
+  all: "Show every event",
+  filter: "Date, name, event or source",
+  cited: "Cited in this comparison",
+  other: (count: number) => count === 1 ? "One other passage" : `${count} other passages`,
   intro: (count: number, first: string, last: string, cutoff: string) =>
     `Explore ${count} events from ${first} to ${last}. Select an event to see its sources, or a paragraph number to read the passage it helps explain. “Planned” marks a target or deadline in the record as of ${cutoff}.`,
 };

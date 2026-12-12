@@ -8,6 +8,8 @@ A sentence may address several questions. If you follow a quotation from Compare
 
 Follow a blue link on the map to see what connects two claims. Open the dated records to check the evidence. The date takes you to the event, the source link opens the cited page or recording, and the event lists the comparisons that cite it. A link from an event to a sentence keeps that event open beside the text.
 
+Each comparison has a timeline of the events it cites. Choose a date beside a passage to put that account first, or open the timeline from the comparison to see all its events. Try searching for a source date, a paragraph number or a time in a recording. The counts follow the search. **Show every event** returns to the full timeline.
+
 On a wide screen, choose among a sentence’s claims above the small graph. On a phone, use **Map** beside **Manual** to open the selected claim on the full map. The address preserves an open evidence note, including its place on the map. The note also links to the same evidence beside the author’s words.
 
 ## What a reader can do

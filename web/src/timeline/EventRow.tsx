@@ -2,14 +2,17 @@
 // on a click. The pane and the Timeline page both use it, so an event reads the same in both.
 
 import type { ReactNode } from "react";
-import type { DatedEvent } from "../api";
+import type { DatedEvent, EventPoint } from "../api";
 import { OutGlyph } from "../read/glyphs";
 import { useTimeline } from "../corpus";
 import { href } from "../router";
-import { COMPARISON, EVIDENCE, EVENT_KIND, dayShort, dayWords, host } from "../words";
+import { COMPARISON, EVIDENCE, EVENT_KIND, TIMELINE, dayShort, dayWords, host } from "../words";
 
 interface Props {
   event: DatedEvent;
+  point?: EventPoint;
+  /** A one-based address in the original list, before grouping by document. */
+  passage?: number;
   open: boolean;
   onOpen(): void;
   /** Leave the year out of the date: the row sits under a year heading. */
@@ -30,7 +33,7 @@ function span(event: DatedEvent, underYear: boolean): string {
   return `${from}–\u200b${dayShort(event.end, !sameYear)}`;
 }
 
-export function EventRow({ event, open, onOpen, underYear = false, id, aside, children }: Props) {
+export function EventRow({ event, point, passage, open, onOpen, underYear = false, id, aside, children }: Props) {
   const range = event.end && event.end !== event.start ? `${dayWords(event.start)} to ${dayWords(event.end)}` : dayWords(event.start);
   return (
     <article id={id} className="ev" data-open={open ? "" : undefined} data-planned={event.planned ? "" : undefined}>
@@ -55,7 +58,7 @@ export function EventRow({ event, open, onOpen, underYear = false, id, aside, ch
             {event.actor && <span>{event.actor}</span>}
             {event.public && <span>On the public record from {dayWords(event.public)}</span>}
           </p>
-          <EventSources event={event} />
+          <EventSources event={event} point={point} passage={passage} />
           <EventComparisons event={event} />
           {children}
         </div>
@@ -77,15 +80,54 @@ function EventComparisons({ event }: { event: DatedEvent }) {
 }
 
 /** Keep every page or clip, but name a document only once per event. */
-function EventSources({ event }: { event: DatedEvent }) {
+function EventSources({ event, point, passage }: Pick<Props, "event" | "point" | "passage">) {
   const ids = useTimeline()?.source_ids[event.id];
+  const cited = point?.citations ?? [];
+  const positions = new Set(cited.map((item) => item.source_index));
   const groups = new Map<string, DatedEvent["sources"]>();
   event.sources.forEach((source, index) => {
+    if (positions.has(index)) return;
     const key = ids?.[index] ?? source.url;
     const group = groups.get(key) ?? [];
     group.push(source);
     groups.set(key, group);
   });
+  if (!cited.length) return <SourceGroups groups={groups} indexed={!!ids} />;
+  // Put the chosen account first. Different passages of the same document
+  // may support different statements, even when both links use the same URL.
+  const chosen = (index: number) => index + 1 === passage;
+  const entries = [...cited].sort((a, b) =>
+    Number(chosen(b.source_index)) - Number(chosen(a.source_index)) || a.source_date.localeCompare(b.source_date));
+  return (
+    <section className="ev__cited">
+      <strong>{TIMELINE.cited}</strong>
+      <ul className="ev__sources">
+        {entries.map(({ edition, source_index: index, source_date: dated, text }) => {
+          const source = event.sources[index];
+          const id = ids?.[index];
+          return (
+            <li key={edition + index} data-chosen={chosen(index) ? "" : undefined}>
+              <p>{text}</p>
+              {dated && dated !== event.start && <span>{COMPARISON.dated(dayWords(dated))}</span>}
+              <a className="out" href={source.url} target="_blank" rel="noopener">
+                {source.title || host(source.url)}{source.locator && ` · ${source.locator}`} <OutGlyph />
+              </a>
+              {id && <a href={href({ view: "sources", source: id })}>{EVIDENCE.open}</a>}
+            </li>
+          );
+        })}
+      </ul>
+      {groups.size > 0 && (
+        <details>
+          <summary>{TIMELINE.other(event.sources.length - positions.size)}</summary>
+          <SourceGroups groups={groups} indexed={!!ids} />
+        </details>
+      )}
+    </section>
+  );
+}
+
+function SourceGroups({ groups, indexed }: { groups: Map<string, DatedEvent["sources"]>; indexed: boolean }) {
   return (
     <ul className="ev__sources">
       {[...groups].map(([id, entries]) => {
@@ -108,7 +150,7 @@ function EventSources({ event }: { event: DatedEvent }) {
                 ))}
               </>
             )}
-            {ids && <a href={href({ view: "sources", source: id })}>{EVIDENCE.open}</a>}
+            {indexed && <a href={href({ view: "sources", source: id })}>{EVIDENCE.open}</a>}
           </li>
         );
       })}

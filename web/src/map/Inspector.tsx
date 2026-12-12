@@ -3,7 +3,7 @@
 // between the essays, or the list of places where the essays meet.
 
 import { useEffect, useRef } from "react";
-import { OutsideEvidence } from "../compare/OutsideEvidence";
+import { ComparisonActions, OutsideEvidence } from "../compare/OutsideEvidence";
 import { NoteRow } from "../read/Pane";
 import type { Comparison, EditionId } from "../api";
 import { useCorpus } from "../corpus";
@@ -118,7 +118,9 @@ export function Panel({ model, selected, comparison, meet, tab, noteOpen, onTab,
           </span>
         </p>
         <p className="map-panel__text">{c.crux}</p>
-        <a className="comparison-link textlink" href={href({ view: "compare", row: c.id })}>{MAP_COMPARE.open}</a>
+        <ComparisonActions point={c}>
+          <a className="comparison-link textlink" href={href({ view: "compare", row: c.id })}>{MAP_COMPARE.open}</a>
+        </ComparisonActions>
         {c.elsewhere.length > 0 && (
           <details className="map-records">
             <summary>{COMPARISON.records(c.elsewhere.length)}</summary>

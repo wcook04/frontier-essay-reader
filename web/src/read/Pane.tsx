@@ -17,7 +17,7 @@ import { useCitationSource, useComparisons, useCorpus, useGraph, useSources, use
 import { Glossed, useGloss } from "../glossary/gloss";
 import { LocalGraph } from "../graph/LocalGraph";
 import { href, navigate, type PaneView } from "../router";
-import { OutsideEvidence } from "../compare/OutsideEvidence";
+import { ComparisonActions, OutsideEvidence } from "../compare/OutsideEvidence";
 import { StanceMark } from "../compare/StanceMark";
 import { SentenceTimeline } from "../timeline/SentenceTimeline";
 import { byPlace, placeLabels } from "../sources/where";
@@ -632,7 +632,9 @@ function Compare({ edition, sentence, statement, onSentence, point }: { point?: 
                   Paired with this sentence and <Places edition={edition} sentences={mine} onSentence={(id) => onSentence(id, "compare", row.id)} /> of {corpus.short(here)}’s essay.{" "}
                 </>
               )}
-              <a href={href({ view: "compare", row: row.id })}>{COMPARISON.detail}</a>
+              <ComparisonActions point={row}>
+                <a href={href({ view: "compare", row: row.id })}>{COMPARISON.detail}</a>
+              </ComparisonActions>
             </p>
           </article>
         );

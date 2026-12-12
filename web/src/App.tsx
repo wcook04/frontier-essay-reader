@@ -58,7 +58,7 @@ export function App() {
           {route.view === "compare" && <ComparePage route={route} />}
           {route.view === "map" && <MapPage route={route} />}
           {route.view === "sources" && <SourcesPage route={route} />}
-          {route.view === "timeline" && <TimelinePage route={route} />}
+          {route.view === "timeline" && <TimelinePage key={JSON.stringify([route.sentence, route.row])} route={route} />}
           {route.view === "questions" && <QuestionsPage route={route} />}
           {route.view === "background" && <BackgroundPage route={route} />}
           {route.view === "glossary" && <GlossaryPage route={route} />}

@@ -4,6 +4,8 @@
 //                                     (?q=<n> for an answer, ?v=sources&n=<id> for a note or &cite=<n> for a phrase)
 //                                     (?v=compare&r=<point> or ?v=timeline&e=<event> to keep a specific result open)
 //   #/compare   #/map?c=<claim>   #/map?r=<comparison>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
+//   #/timeline?r=<comparison>         only the events cited in this comparison
+//   #/timeline?e=<event>&r=<comparison>&ref=<n>  the nth source of that event
 //   #/questions?for=<kind of reader>&e=<essay>
 //   #/background?p=<piece>            what to know before reading; p opens one piece
 //   #/glossary?t=<term>               every defined term; t opens one
@@ -23,7 +25,7 @@ export type Route =
   | { view: "compare"; row?: string }
   | { view: "map"; claim?: string; row?: string; panel?: "links" | "evidence"; note?: string }
   | { view: "sources"; source?: string; from?: string }
-  | { view: "timeline"; event?: string; sentence?: string };
+  | { view: "timeline"; event?: string; sentence?: string; row?: string; ref?: number };
 
 /** A catalogue occurrence names a specific note, answer or quoted phrase. */
 export function evidenceRoute(edition: EditionId, ref: NoteRef): Route {
@@ -58,7 +60,12 @@ export function parse(hash: string): Route {
   if (parts[0] === "sources") return { view: "sources", source: params.get("s") ?? undefined, from: params.get("from") ?? undefined };
   if (parts[0] === "questions")
     return { view: "questions", reader: (params.get("for") as ReaderKind | null) ?? undefined, edition: params.get("e") === "amodei" || params.get("e") === "openai" ? (params.get("e") as EditionId) : undefined };
-  if (parts[0] === "timeline") return { view: "timeline", event: params.get("e") ?? undefined, sentence: params.get("s") ?? undefined };
+  if (parts[0] === "timeline") {
+    const event = params.get("e") || undefined;
+    const sentence = params.get("s") || undefined;
+    const row = sentence ? undefined : params.get("r") || undefined;
+    return { view: "timeline", event, sentence, row, ref: event && row ? ordinal(params.get("ref")) : undefined };
+  }
   return {
     view: "read",
     edition: parts[1] === "openai" ? "openai" : "amodei",
@@ -101,6 +108,10 @@ export function href(route: Route): string {
     }
     if (route.view === "timeline" && route.event) params.set("e", route.event);
     if (route.view === "timeline" && route.sentence) params.set("s", route.sentence);
+    if (route.view === "timeline" && !route.sentence && route.row) {
+      params.set("r", route.row);
+      if (route.event && route.ref) params.set("ref", String(route.ref));
+    }
     if (route.view === "background" && route.piece !== undefined) params.set("p", String(route.piece));
     if (route.view === "glossary" && route.term) params.set("t", route.term);
     if (route.view === "questions" && route.reader) params.set("for", route.reader);

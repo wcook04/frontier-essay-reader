@@ -523,7 +523,7 @@ class ReadingTests(unittest.TestCase):
                 self.assertEqual(record["source_id"], doc["source_ids"][eid][index])
                 self.assertEqual(record["url"], event["sources"][index]["url"])
                 self.assertEqual(record["locator"], event["sources"][index]["locator"])
-                for field in ("planned", "start", "public"):
+                for field in ("planned", "start", "end", "public"):
                     self.assertEqual(record[field], event[field])
                 expected.setdefault(eid, {})[row["id"]] = row["title"]
         self.assertEqual(set(expected), set(doc["compared_in"]))
@@ -532,6 +532,29 @@ class ReadingTests(unittest.TestCase):
             self.assertEqual({row["id"]: row["title"] for row in points}, expected[eid])
         self.assertGreater(len(expected["openai-astra-assessment-2026-12-11"]), 1)
         self.assertIn("company-pauses", expected["e-2026-09-20-b"])
+
+    def test_timeline_retains_each_comparison_passage_on_the_right_event(self):
+        c = self.reader
+        timeline = c.timeline()
+        expected = [(point["id"], passage["event_id"], passage.get("source_index", 0),
+                     passage["edition"], passage["text"], passage["source_date"])
+                    for point in c.comparison()["rows"] for passage in point["elsewhere"]]
+        actual = [(point["id"], event_id, passage["source_index"], passage["edition"], passage["text"], passage["source_date"])
+                  for event_id, points in timeline["compared_in"].items() for point in points
+                  for passage in point["citations"]]
+        self.assertCountEqual(actual, expected)
+        dates = {index: date for key, event, index, _, _, date in actual
+                 if key == "company-pauses" and event == "e-2026-09-20-b"}
+        self.assertEqual(dates, {1: "2026-11-18", 2: "2026-10-23", 4: "2026-11-16"})
+        for point in c.comparison()["rows"]:
+            self.assertTrue(point["elsewhere"], point["id"])
+            for reference in point["elsewhere"]:
+                self.assertNotIn(reference["source_id"], {"amodei-part-2", "openai-human-control"})
+        editorial = copy.deepcopy(self.record["editorial"])
+        passages = editorial["comparisons"]["company-pauses"]["elsewhere"]
+        passages.append(dict(passages[0]))
+        with self.assertRaisesRegex(CorpusError, "duplicate outside citation"):
+            self._load_edition(editorial)
 
     def test_cross_essay_links_open_points_quoting_both_claims(self):
         graph = self.reader.full_graph()

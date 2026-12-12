@@ -254,6 +254,28 @@ def check_linked_views(browser):
         page.locator(".pane__map select").select_option("safety-gate-policy")
         page.wait_for_selector('.map-card[data-selected][data-claim="safety-gate-policy"]')
         page.wait_for_selector('.map-word[data-compare="safe-or-capped"]')
+        # The comparison groups three accounts under one event. Following the
+        # complaint should retain the selected passage and its date on reload.
+        page.goto(URL + "/#/map?r=company-pauses")
+        page.locator('.map-panel a[href="#/timeline?r=company-pauses"]').click()
+        scope = page.locator(".tlp__scope--comparison")
+        scope.wait_for()
+        assert page.locator(".tlp .ev").count() == 4
+        field = page.locator(".tlp__filter input")
+        for phrase in ("25 September 2026", "16 November 2026", "paragraph 85"):
+            field.fill(phrase)
+            assert page.locator(".tlp .ev").count() == 1
+        field.fill("")
+        scope.locator('a[href="#/compare?r=company-pauses"]').click()
+        point.locator('a[href*="timeline?e=e-2026-09-20-b"][href$="ref=5"]').click()
+        selected = page.locator(".ev__cited li[data-chosen]")
+        selected.locator('a[href$="#page=24"]').wait_for()
+        page.reload()
+        assert "16 November 2026" in selected.inner_text()
+        assert page.locator(".ev__cited > ul > li").count() == 3
+        page.goto(URL + "/#/timeline?e=e-2026-09-20-b&r=benefit-and-control")
+        page.locator("#ev-e-2026-09-20-b[data-open]").wait_for()
+        assert not scope.count()
         print("linked views", "map, comparison, search, source occurrences, event, answer and linked notes")
     finally:
         page.close()

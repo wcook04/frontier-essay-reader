@@ -1033,6 +1033,14 @@ a.quote:hover {
   stroke-width: 2.5;
 }
 
+.comparison-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: var(--space-2);
+  font-size: var(--fs-ui);
+}
+
 a.textlink.comparison-link, .comparison-link {
   color: var(--comparison);
 }
