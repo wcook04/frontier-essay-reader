@@ -145,6 +145,9 @@ def check_linked_views(browser):
     """Open a pair on a narrow screen, change views and find evidence by its words."""
     page = browser.new_page(viewport={"width": 531, "height": 717}, reduced_motion="reduce")
     try:
+        page.goto(URL + "/#/sources?s=ref-f9e9a266567f4114")
+        page.wait_for_selector("#src-s-63d18346c1[data-open]")
+        assert page.locator(".srow[data-open]").count() == 1
         page.goto(URL + "/#/map")
         page.get_by_label("Find a claim").select_option("oa-monitorability")
         page.wait_for_selector(".map-panel--claim")
@@ -160,6 +163,22 @@ def check_linked_views(browser):
           const top = document.querySelector('#cmp-company-pauses[data-open]')?.getBoundingClientRect().top;
           return top >= document.querySelector('.topbar').offsetHeight && top < innerHeight * 0.6;
         }""")
+        assert point.locator('a[href$="#page=24"]').count() == 1
+        # Five blue links share this question. Only one singles out the footnote.
+        focus = point.get_by_label("Choose a link between the essays")
+        focus.select_option(label="what kept running")
+        page.reload()
+        assert "smaller-research-continues" in focus.input_value()
+        assert point.locator(".pt__quotes .quote").count() == 2
+        point.locator('a.quote[href*="oa-reported-pause.s02"]').click()
+        page.locator('.compare__row:first-child a[href*="fn-8.s01"]').wait_for()
+        page.keyboard.press("e")
+        page.wait_for_url("**/read/amodei/fn-8.s01?v=compare&r=company-pauses&pair=*")
+        page.get_by_role("tab", name="Sources", exact=True).click()
+        page.locator('.essay-switch__option[data-essay="openai"][href*="pair="]').click()
+        page.wait_for_url("**/read/openai/oa-reported-pause.s02?v=sources&r=company-pauses&pair=*")
+        page.goto(URL + "/#/compare?r=company-pauses&pair=unknown")
+        assert focus.input_value() == ""
         assert point.locator('a[href$="#page=24"]').count() == 1
         page.keyboard.press("/")
         field = page.locator(".search__field")
@@ -532,8 +551,16 @@ with sync_playwright() as p:
     assert len(strokes) == 2, strokes
     bridge.click()
     point = page.locator("#cmp-monitoring-control[data-open]")
-    point.locator('a[href="#/map?r=monitoring-control"]').click()
+    selected = point.get_by_label("Choose a link between the essays").input_value()
+    assert selected and point.locator(".pt__passages[open]").count() == 2
+    point.locator('a[href^="#/map?r=monitoring-control&pair="]').click()
     page.wait_for_selector('.map-word[data-compare="monitoring-control"]')
+    assert page.locator(".map-word").count() == 1
+    page.locator(".map-panel a[href*='compare?r=monitoring-control&pair=']").click()
+    assert point.get_by_label("Choose a link between the essays").input_value() == selected
+    point.locator('a[href^="#/map?r=monitoring-control&pair="]').click()
+    page.get_by_text("Show all links for this comparison", exact=True).click()
+    page.wait_for_function("document.querySelectorAll('.map-word[data-compare=monitoring-control]').length > 1")
     assert not page.locator(".map-word:not([data-compare])").count()
     print("comparison  ", {"colours": strokes, "back": page.url})
     # A topic in the contents key: pointing at it opens its card, and each click goes to its next

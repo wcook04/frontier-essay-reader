@@ -325,7 +325,21 @@ export interface ClaimEdge {
   stated_in: string[];
 }
 
+/** A blue line identifies two claims. Its words are an editorial reading of the quoted evidence. */
+export interface ComparisonPair {
+  id: string;
+  label: string;
+  reading: string;
+  claims: Record<EditionId, string>;
+  titles: Record<EditionId, string>;
+  sides: Record<EditionId, string[]>;
+}
+
+export const edgeKey = (e: Pick<ClaimEdge, "from" | "to">) => `${e.from}>${e.to}`;
+
 export interface Comparison {
+  /** Available in the comparison and graph bundles. */
+  pairs?: ComparisonPair[];
   id: string;
   stance: Stance;
   topic_id: string;
@@ -379,7 +393,8 @@ export interface Statement {
     edges: ClaimEdge[];
     truncated: boolean;
   };
-  comparisons: Comparison[];
+  /** Dated records and individual claim pairs arrive in the shared comparison document. */
+  comparisons: Omit<Comparison, "elsewhere" | "pairs">[];
   source_check: { snapshot_sha256: string; source_url: string };
   previous: string | null;
   next: string | null;
@@ -490,6 +505,8 @@ export interface CitedRow {
 }
 
 export interface SourceRow extends SourceCard {
+  /** Address-based bookmark used before the document had a catalogue name. */
+  reference_id?: string;
   event_ids?: string[];
   party?: Party;
   date?: string;

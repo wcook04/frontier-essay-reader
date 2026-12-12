@@ -31,7 +31,8 @@ export function SourcesPage({ route }: { route: Route }) {
   const sources = useSources();
   const cited = useCited();
   const synthesis = useSynthesis();
-  const selected = route.view === "sources" ? route.source : undefined;
+  const requested = route.view === "sources" ? route.source : undefined;
+  const selected = requested && (sources?.find((row) => row.reference_id === requested)?.id ?? requested);
   const origin = route.view === "sources" ? route.from : undefined;
   const [show, setShow] = useState<Provenance>("all");
   const [query, setQuery] = useState("");

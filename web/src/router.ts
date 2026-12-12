@@ -4,6 +4,7 @@
 //                                     (?q=<n> for an answer, ?v=sources&n=<id> for a note or &cite=<n> for a phrase)
 //                                     (?v=compare&r=<point> or ?v=timeline&e=<event> to keep a specific result open)
 //   #/compare   #/map?c=<claim>   #/map?r=<comparison>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
+//   &pair=<from>%3E<to>              the two claims behind a blue link in Compare, Map or Read
 //   #/timeline?r=<comparison>         only the events cited in this comparison
 //   #/timeline?e=<event>&r=<comparison>&ref=<n>  the nth source of that event
 //   #/questions?for=<kind of reader>&e=<essay>&find=<words>
@@ -19,12 +20,12 @@ export type PaneView = "notes" | "timeline" | "sources" | "compare";
 export const PANES: readonly PaneView[] = ["notes", "timeline", "sources", "compare"];
 
 export type Route =
-  | { view: "read"; edition: EditionId; sentence?: string; pane: PaneView; claim?: string; ask?: number; note?: string; cite?: number; row?: string; event?: string }
+  | { view: "read"; edition: EditionId; sentence?: string; pane: PaneView; claim?: string; ask?: number; note?: string; cite?: number; row?: string; pair?: string; event?: string }
   | { view: "questions"; reader?: ReaderKind; edition?: EditionId; find?: string }
   | { view: "background"; piece?: number }
   | { view: "glossary"; term?: string }
-  | { view: "compare"; row?: string }
-  | { view: "map"; claim?: string; row?: string; panel?: "links" | "evidence"; note?: string }
+  | { view: "compare"; row?: string; pair?: string }
+  | { view: "map"; claim?: string; row?: string; pair?: string; panel?: "links" | "evidence"; note?: string }
   | { view: "sources"; source?: string; from?: string }
   | { view: "timeline"; event?: string; sentence?: string; row?: string; ref?: number };
 
@@ -46,11 +47,13 @@ export function parse(hash: string): Route {
     try { return decodeURIComponent(part); } catch { return ""; }
   });
   const params = new URLSearchParams(query);
-  if (parts[0] === "compare") return { view: "compare", row: params.get("r") ?? undefined };
+  const point = params.get("r") || undefined;
+  const pair = point ? params.get("pair") || undefined : undefined;
+  if (parts[0] === "compare") return { view: "compare", row: point, pair };
   if (parts[0] === "map") {
     const claim = params.get("c") || undefined;
     const panel = claim && params.get("v");
-    return { view: "map", claim, row: claim ? undefined : params.get("r") || undefined,
+    return { view: "map", claim, row: claim ? undefined : point, pair: claim ? undefined : pair,
       panel: panel === "links" || panel === "evidence" ? panel : undefined,
       note: panel === "evidence" ? params.get("n") || undefined : undefined };
   }
@@ -83,7 +86,7 @@ export function parse(hash: string): Route {
     note: params.get("n") || undefined,
     cite: ordinal(params.get("cite")),
     // A question belongs to the sentence, including while its sources are open.
-    row: parts[2] ? params.get("r") || undefined : undefined,
+    row: parts[2] ? point : undefined, pair: parts[2] ? pair : undefined,
     event: params.get("v") === "timeline" ? params.get("e") || undefined : undefined,
   };
 }
@@ -124,6 +127,8 @@ export function href(route: Route): string {
     if (route.view === "questions" && route.edition) params.set("e", route.edition);
     if (route.view === "questions" && route.find) params.set("find", route.find);
   }
+  if ((route.view === "compare" || route.view === "read" || route.view === "map") && params.has("r") && route.pair)
+    params.set("pair", route.pair);
   const query = params.toString();
   return `#/${path}${query ? `?${query}` : ""}`;
 }

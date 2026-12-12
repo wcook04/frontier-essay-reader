@@ -592,6 +592,7 @@ class Corpus:
         drawn = TopologicalSorter({key: () for key in nodes})
         # Legacy imports predate explicit links to Compare. A map that opts in
         # must identify every crossing, so none can look like the author's reasoning.
+        self._pairs_by_point = defaultdict(list)
         paired = any("comparison_id" in edge for edge in self._argument["edges"])
         for edge in self._argument["edges"]:
             start, target = edge["from"], edge["to"]
@@ -610,10 +611,18 @@ class Corpus:
                 point = self._comparisons.get(edge["comparison_id"])
                 require(not same_essay and point is not None and edge.get("basis") == "reconstructed",
                         f"{start} to {target}: comparison needs two essays and a known point")
-                for key in (start, target):
-                    passages = point["sides"][claim_edition[key]]
-                    require(set(nodes[key]["sentence_ids"]).intersection(passages),
-                            f"{key}: comparison must quote a sentence of the linked claim")
+                # One point can cover several distinct lines on the map. Only quote
+                # sentences cited by both that point and the claim at this end.
+                claims = {claim_edition[k]: k for k in (start, target)}
+                sides = {}
+                for side, key in claims.items():
+                    sides[side] = [s for s in point["sides"][side] if s in nodes[key]["sentence_ids"]]
+                    require(sides[side], f"{key}: comparison must quote a sentence of the linked claim")
+                self._pairs_by_point[edge["comparison_id"]].append({
+                    "id": f"{start}>{target}", "claims": claims, "sides": sides,
+                    "titles": {side: nodes[k]["title"] for side, k in claims.items()},
+                    "label": edge.get("label"), "reading": edge.get("reads_as"),
+                })
             provenance = {"basis", "stated_in", "label", "reads_as"}
             if provenance.intersection(edge):
                 require(provenance <= edge.keys(), f"{start} to {target}: incomplete edge provenance")
@@ -733,6 +742,17 @@ class Corpus:
             require(isinstance(event["sources"], list) and bool(event["sources"]), f"{key}: event has no source")
             for ref in event["sources"]:
                 _https(ref["url"], key)
+                if "revised_on" in ref:
+                    # A dated correction applies to one cited passage. It must
+                    # never change the release date for the whole document.
+                    source = self._cited_sources.get(ref.get("source_id"), {})
+                    issued = source.get("date")
+                    revised = ref["revised_on"]
+                    require(isinstance(issued, str) and isinstance(revised, str)
+                            and re.fullmatch(r"\d{4}-\d{2}-\d{2}", revised)
+                            and issued and issued <= revised <= self._data["as_of"]
+                            and ref.get("locator"), f"{key}: invalid dated revision")
+                    date.fromisoformat(revised)
                 require(isinstance(ref["title"], str) and isinstance(ref["locator"], str), f"{key}: source title and location are text")
             direct, loose = event["sentences"], event["context"]
             require(len(set(direct)) == len(direct) and len(set(loose)) == len(loose) and not set(direct) & set(loose),
@@ -747,6 +767,9 @@ class Corpus:
 
     def _event_source_date(self, event_id: str, index: int) -> str:
         """Date of this account, which may differ from the event and its first public mention."""
+        revision = self._events_by_id[event_id]["sources"][index].get("revised_on")
+        if revision:
+            return revision
         key = self._catalog_ids[self._event_pages[event_id][index]]
         record = (self._cited_sources.get(key) or self._sources.get(key)
                   or self._supplemental_sources.get(key) or self._additional_sources[key])
@@ -1077,6 +1100,7 @@ class Corpus:
 
     def source(self, key: str) -> dict:
         """Return a shared source and the passages or findings where it is used."""
+        key = self._source_aliases.get(key, key)
         # Editorial citations can name an older source ID for the same document.
         # Resolve that name without publishing duplicate catalogue entries.
         if key not in self._sources and key not in self._supplemental_sources and key in self._cited_sources:
@@ -1191,6 +1215,18 @@ class Corpus:
                 "url": refs[0]["url"], "title": title, **self._source_usage(page),
                 **{field: source.get(field, "") for field in ("publisher", "date", "kind", "party")}}
 
+        # A document can acquire a name when it moves from a footnote into
+        # the registry. Readers may still have its address-based ID saved.
+        self._source_aliases: dict[str, str] = {}
+        for page, key in self._catalog_ids.items():
+            alias = self._address_id(page)
+            if alias == key:
+                continue
+            require(alias not in self._sources and alias not in self._supplemental_sources
+                    and alias not in self._additional_sources and alias not in self._source_aliases,
+                    f"duplicate source alias {alias}")
+            self._source_aliases[alias] = key
+
     @staticmethod
     def _address_id(page: str) -> str:
         # These documents have no permanent name in the essays. A title,
@@ -1228,6 +1264,9 @@ class Corpus:
         rows = []
         for key in (*self._sources, *self._supplemental_sources):
             source = self.source(key)
+            alias = self._address_id(_same_page(source["url"]))
+            if alias != key:
+                source["reference_id"] = alias
             linked_by = list(dict.fromkeys(
                 self._blocks[self._sentences[row["sentence_id"]]["anchor"]]["edition"] for row in source["citations"]))
             rows.append({**{k: v for k, v in source.items() if k not in ("cited_in_essay", "aliases")},
@@ -1387,7 +1426,10 @@ class Corpus:
                             source_title=source["title"], locator=source["locator"], planned=event["planned"],
                             public=event["public"], source_id=self._catalog_ids[self._event_pages[event["id"]][index]])
             outside.append(link)
-        return {"id": key, **row, "elsewhere": outside}
+        result = {"id": key, **row, "elsewhere": outside}
+        if details:
+            result["pairs"] = self._pairs_by_point.get(key, [])
+        return result
 
     def comparison(self) -> dict:
         """Read curated editorial cross-edition links with reciprocal sentence anchors."""

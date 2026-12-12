@@ -3,6 +3,7 @@
 // the Library's layered engine and placed side by side, at the card width and band width that let
 // the whole map fit the canvas at the largest scale.
 
+import { edgeKey } from "../api";
 import type { ClaimEdge, ClaimNode, Comparison, EditionId, Graph } from "../api";
 import type { Corpus } from "../corpus";
 import { layoutBounds, layoutTree } from "./engine/layout";
@@ -33,7 +34,7 @@ export interface MapModel {
   members: Map<string, Set<string>>;
 }
 
-export const edgeKey = (e: Pick<ClaimEdge, "from" | "to">) => `${e.from}>${e.to}`;
+export { edgeKey };
 
 export function buildModel(graph: Graph, corpus: Corpus): MapModel {
   const claims = new Map<string, MapClaim>();

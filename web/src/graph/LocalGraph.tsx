@@ -18,7 +18,7 @@
 // frame's own width would be cut off.
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { ClaimEdge, ClaimNode, Relation } from "../api";
+import { edgeKey, type ClaimEdge, type ClaimNode, type Relation } from "../api";
 import { navigate } from "../router";
 import { MAP_COMPARE, RELATION } from "../words";
 import "./local-graph.css";
@@ -44,7 +44,7 @@ interface Group {
   key: string;
   label: string;
   side: "before" | "after" | "beside";
-  rows: { node: ClaimNode; why: string; comparison?: string }[];
+  rows: { node: ClaimNode; why: string; comparison?: ClaimEdge }[];
 }
 
 interface Wire {
@@ -98,7 +98,7 @@ export function LocalGraph({ nodes, edges, subject, otherEssay, home, moreHref, 
       if (seen.has(node.id)) return;
       seen.add(node.id);
       if (!groups.has(key)) groups.set(key, { key, label, side, rows: [] });
-      groups.get(key)!.rows.push({ node, why: edge.reads_as ?? edge.why, comparison: edge.comparison_id });
+      groups.get(key)!.rows.push({ node, why: edge.reads_as ?? edge.why, comparison: edge.comparison_id ? edge : undefined });
     };
     for (const relation of ORDER)
       for (const edge of edges) {
@@ -350,13 +350,13 @@ export function LocalGraph({ nodes, edges, subject, otherEssay, home, moreHref, 
     setHot(node?.id ?? null);
     onNote?.(node ? { id: node.id, title: node.title, text: why ?? node.text } : null);
   };
-  const card = (node: ClaimNode, why?: string, center = false, comparison?: string) => (
+  const card = (node: ClaimNode, why?: string, center = false, comparison?: ClaimEdge) => (
     <button
       key={node.id}
       type="button"
       className={`claim lg__card${center ? " lg__subject" : ""}`}
       data-claim={node.id}
-      data-compare={comparison}
+      data-compare={comparison?.comparison_id}
       aria-label={comparison ? MAP_COMPARE.label + " · " + node.title : undefined}
       data-tone={node.topic_ids[0]}
       data-selected={center ? "" : undefined}
@@ -365,7 +365,7 @@ export function LocalGraph({ nodes, edges, subject, otherEssay, home, moreHref, 
       data-lit={hot === node.id ? "" : undefined}
       onClick={() => {
         if (suppress.current) return;
-        if (comparison) return navigate({ view: "compare", row: comparison });
+        if (comparison) return navigate({ view: "compare", row: comparison.comparison_id, pair: edgeKey(comparison) });
         refocus.current = !center;
         onOpen(node.id);
       }}

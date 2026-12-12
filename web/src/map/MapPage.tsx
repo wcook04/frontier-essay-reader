@@ -30,6 +30,8 @@ export function MapPage({ route }: { route: Route }) {
   const selected = claimParam && model?.claims.has(claimParam) ? claimParam : null;
   const row = route.view === "map" && !selected ? route.row : undefined;
   const pinned = row && model?.members.has(row) ? row : null;
+  const pairId = route.view === "map" ? route.pair : undefined;
+  const pair = pinned ? model?.pairs.get(pinned)?.find((e) => edgeKey(e) === pairId) : undefined;
   const [meet, setMeet] = useState(false);
   const [hoverRow, setHoverRow] = useState<string | null>(null);
   const [hoverTopic, setHoverTopic] = useState<string | null>(null);
@@ -47,7 +49,7 @@ export function MapPage({ route }: { route: Route }) {
   useEffect(() => {
     setHot(null);
     setHoverRow(null);
-  }, [selected, pinned]);
+  }, [selected, pinned, pair]);
 
   const open = !!(selected || pinned || meet);
 
@@ -104,7 +106,7 @@ export function MapPage({ route }: { route: Route }) {
     }
     const comparison = hoverRow ?? pinned;
     if (comparison) {
-      const pairs = model.pairs.get(comparison);
+      const pairs = pair && pinned === comparison ? [pair] : model.pairs.get(comparison);
       const cards = pairs ? new Set(pairs.flatMap((e) => [e.from, e.to])) : model.members.get(comparison) ?? new Set<string>();
       return { cards, edges: new Set<string>(), comparison };
     }
@@ -124,7 +126,7 @@ export function MapPage({ route }: { route: Route }) {
       return { cards, edges: between(cards) };
     }
     return null;
-  }, [model, hoverTopic, hoverRow, pinned, selected, meet]);
+  }, [model, hoverTopic, hoverRow, pinned, pair, selected, meet]);
 
   if (!model) return <p className="app-state">Loading the map</p>;
 
@@ -213,13 +215,14 @@ export function MapPage({ route }: { route: Route }) {
         </div>
       </div>
       <div className="map-body">
-        <MapCanvas model={model} selected={selected} focus={focus} pinned={pinned} peers={meet && !pinned && !selected} camera={camera} hot={hot} onHot={setHot} onSelect={select} onBackground={clearSelection} />
+        <MapCanvas model={model} selected={selected} focus={focus} pinned={pinned} pair={pair} peers={meet && !pinned && !selected} camera={camera} hot={hot} onHot={setHot} onSelect={select} onBackground={clearSelection} />
         {open && (
           <Panel
-            key={pinned ?? selected ?? "meet"}
+            key={pair ? edgeKey(pair) : pinned ?? selected ?? "meet"}
             model={model}
             selected={selected}
             comparison={pinned}
+            pairId={pair && edgeKey(pair)}
             meet={meet}
             tab={tab}
             noteOpen={note}

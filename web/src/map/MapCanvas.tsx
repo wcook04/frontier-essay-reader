@@ -10,6 +10,7 @@
 // (quantum-proof-reader web/src/map/FocusGraph.tsx), written here without d3.
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import type { ClaimEdge } from "../api";
 import { useCorpus } from "../corpus";
 import { navigate } from "../router";
 import { MAP_COMPARE } from "../words";
@@ -35,6 +36,7 @@ interface Props {
   model: MapModel;
   selected: string | null;
   pinned: string | null;
+  pair?: ClaimEdge;
   focus: MapFocus | null;
   /** Show the facing-pages sign on claims with an editorial comparison. */
   peers: boolean;
@@ -99,7 +101,7 @@ function Card({ claim, peer, comparison, other, selected, lit, dimmed, hot, styl
   );
 }
 
-export function MapCanvas({ model, selected, focus, pinned, peers, camera, hot, onHot, onSelect, onBackground }: Props) {
+export function MapCanvas({ model, selected, focus, pinned, pair, peers, camera, hot, onHot, onSelect, onBackground }: Props) {
   const corpus = useCorpus();
   const canvas = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
@@ -255,7 +257,7 @@ export function MapCanvas({ model, selected, focus, pinned, peers, camera, hot, 
     const first = !fitted.current;
     fitted.current = true;
     if (first) apply(fitBounds(scene.bounds, viewport(), { min: K_MIN, max: FIT_MAX }));
-    const edges = pinned ? model.pairs.get(pinned) ?? []
+    const edges = pair ? [pair] : pinned ? model.pairs.get(pinned) ?? []
       : selected ? model.edges.filter((edge) => edge.from === selected || edge.to === selected) : [];
     if (!edges.length) {
       if (selected) reveal(selected, !first);
@@ -271,7 +273,7 @@ export function MapCanvas({ model, selected, focus, pinned, peers, camera, hot, 
       ? fitBounds(bounds, viewport(), { min: K_MIN, max: 1 })
       : revealBox(bounds, viewport(), view.current, K_MIN);
     if (next) moveTo(next, !first);
-  }, [scene, pinned, selected, model, size, viewport, moveTo, reveal, fit, apply]);
+  }, [scene, pinned, pair, selected, model, size, viewport, moveTo, reveal, fit, apply]);
 
   useEffect(() => stop, []);
 
@@ -395,7 +397,7 @@ export function MapCanvas({ model, selected, focus, pinned, peers, camera, hot, 
   const subject = selected ?? preview;
   const links = useMemo(() => {
     if (!scene || (!comparison && !subject)) return [];
-    const touching = comparison ? model.pairs.get(comparison) ?? []
+    const touching = comparison ? (pair && comparison === pinned ? [pair] : model.pairs.get(comparison) ?? [])
       : model.edges.filter((edge) => (edge.from === subject || edge.to === subject) && (!preview || edge.comparison_id));
     if (!touching.length) return [];
     const list: Link[] = touching.map((edge) => {
@@ -410,7 +412,7 @@ export function MapCanvas({ model, selected, focus, pinned, peers, camera, hot, 
     const wide = (text: string, arrow: boolean) => Math.ceil((pen ? pen.measureText(text).width : text.length * size * 0.55) + size * (arrow ? 2.2 : 1.1));
     const shared = [list[0].from, list[0].to].find((id) => list.every((link) => link.from === id || link.to === id));
     return drawLinks(comparison ? shared ?? list[0].from : subject!, list, scene.boxes, wide, Math.round(size * 1.5));
-  }, [subject, preview, comparison, scene, model, unit]);
+  }, [subject, preview, comparison, pair, pinned, scene, model, unit]);
   const direct = links.length > 0 && (!!preview || (!!focus && links.every((link) => focus.cards.has(link.from) && focus.cards.has(link.to))));
   // The link under the pointer: its words here, the card at its other end, or its row in the panel.
   const pointed = direct ? links.find((link) => link.key === hot) : undefined;
@@ -523,7 +525,7 @@ export function MapCanvas({ model, selected, focus, pinned, peers, camera, hot, 
                 aria-label={link.comparison ? link.text + " · " + model.comparisons.find((row) => row.id === link.comparison)?.title : undefined}
                 style={{ left: link.label.x - link.label.w / 2, top: link.label.y - link.label.h / 2, width: link.label.w, height: link.label.h }}
                 title={link.reads}
-                onClick={() => link.comparison ? navigate({ view: "compare", row: link.comparison }) : onSelect(link.other)}
+                onClick={() => link.comparison ? navigate({ view: "compare", row: link.comparison, pair: link.key }) : onSelect(link.other)}
                 onFocus={() => onHot(link.key)}
                 onBlur={() => onHot(null)}
                 onPointerEnter={() => onHot(link.key)}

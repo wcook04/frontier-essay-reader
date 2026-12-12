@@ -167,4 +167,7 @@ export function useSearchRows(wanted: boolean) {
   const corpus = useCorpus();
   return useObject<SearchRow[]>(wanted ? corpus.manifest.search : null);
 }
-export const useComparisons = () => useObject<{ rows: Comparison[] }>(useCorpus().manifest.comparison)?.rows;
+export function useComparisons(enabled = true) {
+  const { manifest } = useCorpus();
+  return useObject<{ rows: Comparison[] }>(enabled ? manifest.comparison : null)?.rows;
+}

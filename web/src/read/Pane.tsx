@@ -12,7 +12,7 @@
 // (reader/page/ModeSwitch.tsx): Auto follows the sentence on the reading line; selecting holds it.
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { Cite, Question, ClaimNode, Edition, EditionId, Mention, Note, SourceCard, SourceRow, Statement } from "../api";
+import type { Cite, ComparisonPair, Question, ClaimNode, Edition, EditionId, Mention, Note, SourceCard, SourceRow, Statement } from "../api";
 import { useCitationSource, useComparisons, useCorpus, useGraph, useSources, useStatement } from "../corpus";
 import { Glossed, useGloss } from "../glossary/gloss";
 import { LocalGraph } from "../graph/LocalGraph";
@@ -42,6 +42,7 @@ interface Props {
   note?: string;
   cite?: number;
   comparison?: string;
+  pair?: ComparisonPair;
   event?: string;
   onAuto(): void;
   onManual(): void;
@@ -437,7 +438,7 @@ function SourceLine({ source, detail, row, tag, flash, self }: LineProps) {
  * facts put aside as repeating a neighbour. The earlier rounds' lists of what was looked for and
  * not found are no longer shown: later research found some of it, so a list of absences goes stale.
  */
-function Sources({ edition, statement, focus, cite, note, onNote, point }: { onNote(note?: string): void; point?: string; edition: Edition; statement: Statement; focus: string | null; cite: number | null; note?: string }) {
+function Sources({ edition, statement, focus, cite, note, onNote, point, pair }: { onNote(note?: string): void; pair?: string; point?: string; edition: Edition; statement: Statement; focus: string | null; cite: number | null; note?: string }) {
   const corpus = useCorpus();
   const reading = statement.reading;
   // A fact put aside repeats a neighbour. Where every fact was put aside there is no neighbour in view, so they are shown.
@@ -549,7 +550,7 @@ function Sources({ edition, statement, focus, cite, note, onNote, point }: { onN
                   <span className="src__meta">{[source.publisher || host(url), PARTY[source.party].toLowerCase(), source.date && dateWords(source.date)].filter(Boolean).join(", ")}</span>
                   {refs.map((ref) => (
                     <div className="src__answer" key={ref.id}>
-                      <a href={href({ view: "read", edition: edition.info.id, sentence: statement.id, pane: "notes", ask: ref.number, row: point })}
+                      <a href={href({ view: "read", edition: edition.info.id, sentence: statement.id, pane: "notes", ask: ref.number, row: point, pair })}
                          title={EVIDENCE.returnToQuestion(ref.question)}>{ref.question}</a>
                       <span className="src__where">{ref.locator}</span>
                     </div>
@@ -577,25 +578,28 @@ function Sources({ edition, statement, focus, cite, note, onNote, point }: { onN
   );
 }
 
-function Compare({ edition, sentence, statement, onSentence, point }: { point?: string; edition: Edition; sentence: string; statement: Statement; onSentence: Props["onSentence"] }) {
+function Compare({ edition, sentence, statement, onSentence, point, selected }: { point?: string; selected?: ComparisonPair; edition: Edition; sentence: string; statement: Statement; onSentence: Props["onSentence"] }) {
   const corpus = useCorpus();
   const here = edition.info.id;
   const there = corpus.other(here);
   const other = corpus.editions[there];
-  // Fetch the fuller source locators only when the comparison tab is open.
+  // Use the local quotations while the dated accounts are loading.
   const full = useComparisons();
-  const comparisons = statement.comparisons.map((row) => full?.find((each) => each.id === row.id) ?? row);
+  const comparisons = statement.comparisons.map((row) =>
+    full?.find((each) => each.id === row.id) ?? { ...row, elsewhere: [] });
   const first = comparisons.findIndex((row) => row.id === point);
   if (first > 0) comparisons.unshift(...comparisons.splice(first, 1));
   const view = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const body = view.current?.closest<HTMLElement>(".pane__body");
     if (body) body.scrollTop = 0;
-  }, [sentence, point]);
+  }, [sentence, point, selected]);
   return (
     <div className="view compare" ref={view}>
       {comparisons.map((row) => {
-        const mine = row.sides[here].filter((id) => id !== sentence);
+        const pair = point === row.id && selected?.sides[here].includes(sentence) ? selected : undefined;
+        const sides = pair?.sides ?? row.sides;
+        const mine = sides[here].filter((id) => id !== sentence);
         return (
           <article key={row.id} className="compare__row" data-stance={row.stance}>
             <p className="compare__kind">
@@ -608,20 +612,22 @@ function Compare({ edition, sentence, statement, onSentence, point }: { point?: 
               </span>
             </p>
             <h3 className="compare__title">{row.title}</h3>
-            <dl className="compare__short">
-              {[there, here].map((side) => (
-                <div key={side} data-absent={/doesn’t mention/.test(row.short[side]) ? "" : undefined}>
-                  <dt>{corpus.short(side)}</dt>
-                  <dd>{row.short[side]}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="compare__crux">{row.crux}</p>
-            <OutsideEvidence point={row} />
+            {pair ? <p className="compare__crux"><strong>{MAP_COMPARE.reading}.</strong> {pair.reading}</p> : <>
+              <dl className="compare__short">
+                {[there, here].map((side) => (
+                  <div key={side} data-absent={/doesn’t mention/.test(row.short[side]) ? "" : undefined}>
+                    <dt>{corpus.short(side)}</dt>
+                    <dd>{row.short[side]}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="compare__crux">{row.crux}</p>
+              <OutsideEvidence point={row} />
+            </>}
             <p className="view__label">In {corpus.short(there)}’s words</p>
             <div className="compare__quotes">
-              {row.sides[there].map((id) => (
-                <a key={id} className="quote" data-tone={other.marks.get(id)?.topic_ids[0]} href={href({ view: "read", edition: there, sentence: id, pane: "compare", row: row.id })} title={`Open this sentence in ${corpus.short(there)}’s essay`}>
+              {sides[there].map((id) => (
+                <a key={id} className="quote" data-tone={other.marks.get(id)?.topic_ids[0]} href={href({ view: "read", edition: there, sentence: id, pane: "compare", row: row.id, pair: pair?.id })} title={`Open this sentence in ${corpus.short(there)}’s essay`}>
                   <Words edition={other} sentence={id} />
                 </a>
               ))}
@@ -632,7 +638,8 @@ function Compare({ edition, sentence, statement, onSentence, point }: { point?: 
                   Paired with this sentence and <Places edition={edition} sentences={mine} onSentence={(id) => onSentence(id, "compare", row.id)} /> of {corpus.short(here)}’s essay.{" "}
                 </>
               )}
-              <ComparisonActions point={row}>
+              <ComparisonActions point={row} focused={!!pair}>
+                {pair && <a className="comparison-link" href={href({ view: "compare", row: row.id, pair: pair.id })}>{MAP_COMPARE.pair}</a>}
                 <a href={href({ view: "compare", row: row.id })}>{COMPARISON.detail}</a>
               </ComparisonActions>
             </p>
@@ -810,8 +817,8 @@ export function Pane(props: Props) {
   if (!sentence || !marks) body = <p className="view view--empty">Scroll the essay or select a sentence. Its notes appear here.</p>;
   else if (!held) body = <p className="view view--empty" role="status">{EVIDENCE.loading}</p>;
   else if (shown === "timeline") body = <SentenceTimeline selected={props.event} edition={edition} statement={held} />;
-  else if (shown === "sources") body = <Sources edition={edition} statement={held} focus={focus} cite={props.cite ? props.cite - 1 : null} note={props.note} point={props.comparison} onNote={(note) => props.onView("sources", { note })} />;
-  else if (shown === "compare") body = <Compare point={props.comparison} edition={edition} sentence={held.id} statement={held} onSentence={props.onSentence} />;
+  else if (shown === "sources") body = <Sources edition={edition} statement={held} focus={focus} cite={props.cite ? props.cite - 1 : null} note={props.note} point={props.comparison} pair={props.pair?.id} onNote={(note) => props.onView("sources", { note })} />;
+  else if (shown === "compare") body = <Compare point={props.comparison} selected={props.pair} edition={edition} sentence={held.id} statement={held} onSentence={props.onSentence} />;
   else body = <Context edition={edition} statement={held} focus={focus} ask={props.ask} onAsk={(ask) => props.onView("notes", { ask })} onSentence={(id) => props.onSentence(id)} onOther={() => props.onView("compare")} onCite={(index) => props.onView("sources", { cite: index + 1 })} />;
 
   return (

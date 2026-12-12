@@ -271,6 +271,25 @@ A relationship reconstructed by the editors has an empty `stated_in`.
   draws the selected pairs for that point. Two claims that happen to share a topic or appear
   in a long list of quotations do not acquire a link automatically.
 
+The detailed comparison and the graph expose the same `pairs` on each point.
+A pair’s ID is the existing map key `from>to`. Each side lists the claim, its
+title and the sentences cited by both that claim and this comparison, in the
+comparison’s order. The explanation comes from the reconstructed edge. The
+reader ignores a pair that belongs to another point or excludes the selected
+sentence. A point without an explicit pair still opens the full comparison.
+
+A static statement keeps the comparison’s positions, argument and sentence
+IDs. Use its comparison ID to read `elsewhere` and `pairs` on the matching
+row of the manifest’s `comparison` document. This keeps the same dated
+accounts out of dozens of sentence downloads. The Python `statement` and
+CLI still include the outside accounts inline.
+
+An event citation can name a dated correction to a registered source with
+`revised_on` and a locator. Its date applies to that passage in Compare and
+Timeline. The catalogue retains the original publication date. For example,
+METR delivered its research acceleration report on 22 October, published
+the public version on 5 November and corrected its checklist on 6 November.
+
 ### Locating evidence from the reader
 
 The search index keeps each question and answer together in the same order as the
@@ -336,7 +355,10 @@ record uses the first 16 hexadecimal digits of the SHA-256 of its normalised add
 prefixed with `ref-`. The loader rejects duplicate keys. The address includes document
 query parameters. A registered clip or PDF page uses the parent document for indexing
 while retaining its own playback or viewer URL. `Corpus.source()` resolves older editorial
-IDs that refer to the same document to the current catalogue entry.
+IDs that refer to the same document to the current catalogue entry. When an unnamed
+document gains a name, the catalogue keeps its address-based ID in `reference_id`.
+Both the Sources page and `Corpus.source()` accept that ID so old bookmarks still
+open the same document. The index lists each document once.
 
 Each question keeps its first citation in the existing fields. An optional `also` list
 holds additional references in reading order. Each requires a `source_id` and a

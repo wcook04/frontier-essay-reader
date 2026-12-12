@@ -80,6 +80,10 @@ export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[
         fields: [passage(claim.title, SEARCH.claim, 5), passage(claim.text, SEARCH.claim, 3)] });
     }
     for (const point of graph.comparisons) {
+      for (const pair of point.pairs ?? []) {
+        entries.push({ target: { view: "compare", row: point.id, pair: pair.id }, key: "pair-" + pair.id,
+          fields: [passage(pair.label, SEARCH.pair, 5), passage(pair.reading, SEARCH.pair, 3)] });
+      }
       entries.push({ target: { view: "compare", row: point.id }, key: "point-" + point.id,
         fields: [passage(point.title, SEARCH.comparison, 5), passage(point.crux, SEARCH.comparison, 4),
           ...Object.values(point.positions).map((text) => passage(text, SEARCH.comparison, 3)),

@@ -89,6 +89,16 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(rows["machines-of-loving-grace"]["linked_by"], [])
         self.assertIn("personal-motivation.s01", rows["machines-of-loving-grace"]["mentioned_in"])
 
+    def test_address_bookmark_survives_a_named_catalogue_entry(self):
+        catalog = self.reader.source_catalog()
+        rows = catalog["sources"] + catalog["cited_in_notes"]
+        old = "ref-f9e9a266567f4114"
+        self.assertNotIn(old, {row["id"] for row in rows})
+        self.assertEqual([row["id"] for row in rows if row.get("reference_id") == old], ["s-63d18346c1"])
+        for row in catalog["sources"]:
+            if "reference_id" in row:
+                self.assertEqual(self.reader.source(row["reference_id"]), self.reader.source(row["id"]))
+
     def test_topics_have_families_and_claims_have_titles(self):
         catalog = self.reader.catalog()
         families = [family["id"] for family in catalog["families"]]
@@ -518,6 +528,17 @@ class ReadingTests(unittest.TestCase):
                          {"risk-assessment-policy", "independent-audit-policy", "evaluator-policy",
                           "waiting-period-policy", "safety-gate-policy"})
 
+    def test_a_correction_dates_the_passage_without_redating_the_report(self):
+        points = self.reader.timeline()["compared_in"]
+        corrected = points["e-2026-11-06-a"][0]["citations"][0]
+        initial = points["metr-full-report-2026-10-22"][0]["citations"][0]
+        self.assertEqual(corrected["source_date"], "2026-11-06")
+        self.assertEqual(initial["source_date"], "2026-11-05")
+        overlay = copy.deepcopy(self.record["editorial"])
+        overlay["events_revised"]["e-2026-11-06-a"]["sources"][0]["revised_on"] = "2026-11-04"
+        with self.assertRaisesRegex(CorpusError, "invalid dated revision"):
+            self._load_edition(overlay)
+
     def test_comparisons_and_timeline_agree_on_records_and_pages(self):
         c = self.reader
         doc = c.timeline()
@@ -589,6 +610,28 @@ class ReadingTests(unittest.TestCase):
         pair["comparison_id"] = "perplexity-as-input"
         with self.assertRaisesRegex(CorpusError, "must quote a sentence"):
             self._load_edition(editorial)
+
+    def test_a_comparison_link_quotes_only_the_two_claims_on_that_line(self):
+        graph = self.reader.full_graph()
+        self.assertEqual(graph["comparisons"], self.reader.comparison()["rows"])
+        expected = {f"{e['from']}>{e['to']}": e for e in graph["edges"] if e.get("comparison_id")}
+        for row in graph["comparisons"]:
+            for pair in row["pairs"]:
+                edge = expected.pop(pair["id"])
+                self.assertEqual(row["id"], edge["comparison_id"])
+                self.assertEqual((pair["label"], pair["reading"]), (edge["label"], edge["reads_as"]))
+                for side, claim in pair["claims"].items():
+                    self.assertIn(claim, (edge["from"], edge["to"]))
+                    self.assertEqual(pair["titles"][side], graph["nodes"][claim]["title"])
+                    anchors = graph["nodes"][claim]["sentence_ids"]
+                    self.assertEqual(pair["sides"][side], [s for s in row["sides"][side] if s in anchors])
+                    self.assertTrue(pair["sides"][side])
+                self.assertEqual(pair["sides"].keys(), row["sides"].keys())
+        self.assertFalse(expected)
+        pauses = next(r for r in graph["comparisons"] if r["id"] == "company-pauses")
+        quotes = {p["claims"]["amodei"]: p["sides"]["amodei"] for p in pauses["pairs"]}
+        self.assertEqual(quotes["smaller-research-continues"], ["fn-8.s01"])
+        self.assertNotEqual(quotes["smaller-research-continues"], quotes["internal-rollout"])
 
     def test_sentence_graph_has_every_link_of_the_displayed_claim(self):
         c = self.reader

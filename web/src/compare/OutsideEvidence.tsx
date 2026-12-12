@@ -6,13 +6,13 @@ import { OutGlyph } from "../read/glyphs";
 import { href } from "../router";
 import { COMPARISON, dayWords, host } from "../words";
 
-export function ComparisonActions({ point, children }: { point: Comparison; children: ReactNode }) {
+export function ComparisonActions({ point, children, focused }: { point: Comparison; children: ReactNode; focused?: boolean }) {
   const count = new Set(point.elsewhere.map((item) => item.event_id)).size;
   return (
     <span className="comparison-actions">
       {children}
       {count > 0 && (
-        <a className="textlink comparison-link" href={href({ view: "timeline", row: point.id })}>{COMPARISON.chronology(count)}</a>
+        <a className="textlink comparison-link" href={href({ view: "timeline", row: point.id })}>{focused ? COMPARISON.allEvents : COMPARISON.chronology(count)}</a>
       )}
     </span>
   );

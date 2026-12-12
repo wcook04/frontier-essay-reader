@@ -169,6 +169,7 @@ export const SEARCH = {
   claim: "Reasoning map",
   both: "Amodei and OpenAI",
   comparison: "Compare",
+  pair: "Across essays",
   outside: "Compare · Outside the essays",
   note: "Research note",
   locator: "In the source",
@@ -206,6 +207,7 @@ export const COMPARISON = {
   timeline: "View the timeline entry",
   chronology: (n: number) => n === 1 ? "View the cited event" : `See ${n} events on the timeline`,
   detail: "Read the full comparison and sources",
+  allEvents: "Timeline for the full comparison",
 };
 
 export const MAP_COMPARE = {
@@ -216,6 +218,12 @@ export const MAP_COMPARE = {
   peer: (other: string) => `Compare this passage with ${other}’s essay`,
   jump: "Find a claim",
   pairs: "Why these claims connect",
+  pair: "Compare these passages",
+  choosePair: "Choose a link between the essays",
+  all: "All passages",
+  overview: "See the whole comparison",
+  allLines: "Show all links for this comparison",
+  reading: "Our reading",
   guide: "Select a claim to see its argument. Blue links open Compare.",
   key: "Across essays",
   label: "Compare",

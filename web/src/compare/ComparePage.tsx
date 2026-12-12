@@ -25,6 +25,7 @@ export function ComparePage({ route }: { route: Route }) {
   const synthesis = useSynthesis();
   const rows = useComparisons();
   const open = route.view === "compare" ? route.row : undefined;
+  const pairId = route.view === "compare" ? route.pair : undefined;
   // A topic chosen in the key: only its points are shown, so they stand together at the top. The
   // rest come back when the topic is selected again, on Escape, or on a click anywhere that is not
   // a topic or a point.
@@ -71,7 +72,7 @@ export function ComparePage({ route }: { route: Route }) {
     if (!node) return;
     const box = node.getBoundingClientRect();
     if (box.top < (document.querySelector(".topbar")?.clientHeight ?? 70) || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
-  }, [loaded, open, only]);
+  }, [loaded, open, only, pairId]);
 
   if (!synthesis || !rows) return <p className="app-state">Loading the comparisons</p>;
 
@@ -118,7 +119,7 @@ export function ComparePage({ route }: { route: Route }) {
               <StanceMark stance={stance} /> {STANCE[stance].heading} <span className="count">{list.length}</span>
             </h2>
             {list.map((comparison) => (
-              <Point key={comparison.id} comparison={comparison} open={comparison.id === open} onToggle={() => toggle(comparison.id)} />
+              <Point key={comparison.id} comparison={comparison} pairId={pairId} open={comparison.id === open} onToggle={() => toggle(comparison.id)} />
             ))}
           </section>
         ))}
@@ -201,41 +202,57 @@ function Short({ text, mark }: { text: string; mark?: string }) {
   );
 }
 
-function Point({ comparison, open, onToggle }: { comparison: Comparison; open: boolean; onToggle(): void }) {
+function Point({ comparison, pairId, open, onToggle }: { comparison: Comparison; pairId?: string; open: boolean; onToggle(): void }) {
   const corpus = useCorpus();
+  const pair = open ? comparison.pairs?.find((p) => p.id === pairId) : undefined;
+  const headings = pair?.titles ?? comparison.short;
+  const sides = pair?.sides ?? comparison.sides;
   const tone = (sid: string) => corpus.editions[corpus.editionOf(sid) ?? "amodei"].marks.get(sid)?.topic_ids[0];
   return (
     <article id={`cmp-${comparison.id}`} className="pt" data-stance={comparison.stance} data-tone={comparison.topic_id} data-open={open ? "" : undefined}>
       <button type="button" className="pt__row" aria-expanded={open} onClick={onToggle}>
         <span className="pt__title">{comparison.title}</span>
         {SIDES.map((edition) => (
-          <span key={edition} className="pt__short" data-absent={/doesn’t mention/.test(comparison.short[edition]) ? "" : undefined}>
-            {!comparison.short[edition].startsWith(corpus.short(edition)) && <span className="pt__who">{corpus.short(edition)}</span>}
-            <Short text={comparison.short[edition]} mark={comparison.key?.[edition]} />
+          <span key={edition} className="pt__short" data-absent={/doesn’t mention/.test(headings[edition]) ? "" : undefined}>
+            {!headings[edition].startsWith(corpus.short(edition)) && <span className="pt__who">{corpus.short(edition)}</span>}
+            <Short text={headings[edition]} mark={pair ? undefined : comparison.key?.[edition]} />
           </span>
         ))}
       </button>
       {open && (
         <div className="pt__more">
-          <p className="pt__crux">
-            {comparison.crux}{" "}
-            <ComparisonActions point={comparison}>
-              <a className="textlink comparison-link" href={href({ view: "map", row: comparison.id })}>{MAP_COMPARE.map}</a>
+          <div className="pt__crux">
+            {!!comparison.pairs?.length && (
+              <label className="pt__choose map-jump comparison-link">
+                <span>{pair?.label ?? MAP_COMPARE.all} ▾</span>
+                <select aria-label={MAP_COMPARE.choosePair} value={pair?.id ?? ""}
+                  onChange={(event) => navigate({ view: "compare", row: comparison.id, pair: event.target.value || undefined })}>
+                  <option value="">{MAP_COMPARE.all}</option>
+                  {comparison.pairs.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+                </select>
+              </label>
+            )}
+            {pair ? <p><strong>{MAP_COMPARE.reading}.</strong> {pair.reading}</p> : comparison.crux}
+            <ComparisonActions point={comparison} focused={!!pair}>
+              <a className="textlink comparison-link" href={href({ view: "map", row: comparison.id, pair: pair?.id })}>{MAP_COMPARE.map}</a>
+              {pair && <a className="textlink comparison-link" href={href({ view: "compare", row: comparison.id })}>{MAP_COMPARE.overview}</a>}
             </ComparisonActions>
-          </p>
+          </div>
           {SIDES.map((edition) => (
               <div key={edition} className="pt__side">
-                <p className="pt__position">{!comparison.positions[edition].startsWith(corpus.short(edition)) && <span className="pt__who">{corpus.short(edition)}</span>}{comparison.positions[edition]}</p>
-                <OutsideEvidence point={comparison} side={edition} />
-                <details className="pt__passages" open={comparison.sides[edition].length <= 3}>
-                  <summary>{COMPARISON.quotes(corpus.short(edition), comparison.sides[edition].length)}</summary>
+                {!pair && <>
+                  <p className="pt__position">{!comparison.positions[edition].startsWith(corpus.short(edition)) && <span className="pt__who">{corpus.short(edition)}</span>}{comparison.positions[edition]}</p>
+                  <OutsideEvidence point={comparison} side={edition} />
+                </>}
+                <details className="pt__passages" key={pair?.id ?? ""} open={!!pair || sides[edition].length <= 3}>
+                  <summary>{COMPARISON.quotes(corpus.short(edition), sides[edition].length)}</summary>
                   <ul className="pt__quotes">
-                    {comparison.sides[edition].map((sid) => (
+                    {sides[edition].map((sid) => (
                       <li key={sid}>
-                        <a className="quote" data-tone={tone(sid)} href={href({ view: "read", edition, sentence: sid, pane: "compare", row: comparison.id })}>
+                        <a className="quote" data-tone={tone(sid)} href={href({ view: "read", edition, sentence: sid, pane: "compare", row: comparison.id, pair: pair?.id })}>
                           <Words edition={corpus.editions[edition]} sentence={sid} />
                         </a>
-                        <a className="pt__sources textlink" href={href({ view: "read", edition, sentence: sid, pane: "sources", row: comparison.id })}
+                        <a className="pt__sources textlink" href={href({ view: "read", edition, sentence: sid, pane: "sources", row: comparison.id, pair: pair?.id })}
                           title={COMPARISON.passages}>{COMPARISON.sources}</a>
                       </li>
                     ))}

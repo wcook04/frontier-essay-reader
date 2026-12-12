@@ -22,6 +22,7 @@ interface Props {
   model: MapModel;
   selected: string | null;
   comparison: string | null;
+  pairId?: string;
   meet: boolean;
   tab: PanelTab;
   noteOpen?: string;
@@ -35,7 +36,7 @@ interface Props {
   onClose(): void;
 }
 
-function Quote({ sentence, place, point }: { sentence: string; place?: boolean; point?: string }) {
+function Quote({ sentence, place, point, pair }: { sentence: string; place?: boolean; point?: string; pair?: string }) {
   const corpus = useCorpus();
   const edition = corpus.editionOf(sentence);
   if (!edition) return null;
@@ -48,7 +49,7 @@ function Quote({ sentence, place, point }: { sentence: string; place?: boolean; 
         className="quote map-panel__quote"
         data-tone={tone}
         title={`Open this sentence in ${corpus.short(edition)}’s essay`}
-        onClick={() => navigate({ view: "read", edition, sentence, pane: point ? "compare" : "notes", row: point })}
+        onClick={() => navigate({ view: "read", edition, sentence, pane: point ? "compare" : "notes", row: point, pair })}
       >
         <Words edition={corpus.editions[edition]} sentence={sentence} />
       </button>
@@ -80,7 +81,7 @@ function ComparisonRow({ c, onPin, onHoverRow }: { c: Comparison; onPin(id: stri
   );
 }
 
-export function Panel({ model, selected, comparison, meet, tab, noteOpen, onTab, hot, onHot, onSelect, onPin, onHoverRow, onClose }: Props) {
+export function Panel({ model, selected, comparison, pairId, meet, tab, noteOpen, onTab, hot, onHot, onSelect, onPin, onHoverRow, onClose }: Props) {
   const corpus = useCorpus();
   const evidenceBody = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -101,7 +102,8 @@ export function Panel({ model, selected, comparison, meet, tab, noteOpen, onTab,
 
   const c = comparison ? model.comparisons.find((x) => x.id === comparison) : null;
   if (c) {
-    const pairs = model.pairs.get(c.id);
+    const chosen = c.pairs?.find((p) => p.id === pairId);
+    const pairs = model.pairs.get(c.id)?.filter((e) => !chosen || edgeKey(e) === chosen.id);
     return (
       <aside className="map-panel" aria-label="Where the essays meet">
         <div className="map-panel__top">{close}</div>
@@ -117,11 +119,12 @@ export function Panel({ model, selected, comparison, meet, tab, noteOpen, onTab,
             {corpus.topic(c.topic_id).label}
           </span>
         </p>
-        <p className="map-panel__text">{c.crux}</p>
-        <ComparisonActions point={c}>
-          <a className="comparison-link textlink" href={href({ view: "compare", row: c.id })}>{MAP_COMPARE.open}</a>
+        <p className="map-panel__text">{chosen ? <><strong>{MAP_COMPARE.reading}.</strong> {chosen.reading}</> : c.crux}</p>
+        <ComparisonActions point={c} focused={!!chosen}>
+          <a className="comparison-link textlink" href={href({ view: "compare", row: c.id, pair: chosen?.id })}>{MAP_COMPARE.open}</a>
+          {chosen && <a className="comparison-link textlink" href={href({ view: "map", row: c.id })}>{MAP_COMPARE.allLines}</a>}
         </ComparisonActions>
-        {c.elsewhere.length > 0 && (
+        {!chosen && c.elsewhere.length > 0 && (
           <details className="map-records">
             <summary>{COMPARISON.records(c.elsewhere.length)}</summary>
             <OutsideEvidence point={c} />
@@ -142,7 +145,12 @@ export function Panel({ model, selected, comparison, meet, tab, noteOpen, onTab,
                       {corpus.short(member.edition)} · {member.title}
                     </button>;
                   })}
-                  <span className="map-conn__says">{pair.reads_as ?? pair.why}</span>
+                  {!chosen && <>
+                    <span className="map-conn__says">{pair.reads_as ?? pair.why}</span>
+                    <a className="comparison-link textlink" href={href({ view: "compare", row: c.id, pair: key })}>
+                      {MAP_COMPARE.pair} · {pair.label}
+                    </a>
+                  </>}
                 </div>
               );
             })}
@@ -153,8 +161,8 @@ export function Panel({ model, selected, comparison, meet, tab, noteOpen, onTab,
             <section key={e} className="map-panel__section">
               <h3 className="map-panel__h">{corpus.short(e)}’s essay</h3>
               <ul className="map-panel__quotes">
-                {c.sides[e].map((s) => (
-                  <Quote key={s} sentence={s} point={c.id} />
+                {(chosen ?? c).sides[e].map((s) => (
+                  <Quote key={s} sentence={s} point={c.id} pair={chosen?.id} />
                 ))}
               </ul>
             </section>
@@ -281,7 +289,7 @@ export function Panel({ model, selected, comparison, meet, tab, noteOpen, onTab,
                       <span className="map-conn__says">{r.edge.reads_as ?? r.edge.why}</span>
                     </button>
                     {r.edge.comparison_id && (
-                      <a className="comparison-link textlink" href={href({ view: "compare", row: r.edge.comparison_id })}>
+                      <a className="comparison-link textlink" href={href({ view: "compare", row: r.edge.comparison_id, pair: r.key })}>
                         {MAP_COMPARE.label} · {model.comparisons.find((c) => c.id === r.edge.comparison_id)?.title}
                       </a>
                     )}

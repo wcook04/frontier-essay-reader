@@ -6,7 +6,9 @@ The interface in [`web/`](../web/src/main.tsx) shows the two essays word for wor
 
 A sentence may address several questions. If you follow a quotation from Compare, the panel opens that question first. The tab says **Compare** when only one author proposes something. You can check **Sources** and return to the same question, or switch essays with `e` to see the other author’s passage. Under each sentence in the two short summaries, the paragraph numbers link to the passages it draws on.
 
-Follow a blue link on the map to see what connects two claims. Open the dated records to check the evidence. The date takes you to the event, the source link opens the cited page or recording, and the event lists the comparisons that cite it. A link from an event to a sentence keeps that event open beside the text.
+A blue link opens the passages behind that line, alongside the site’s reading of them. Use the blue menu to choose a different link or **All passages**. **Show on the reasoning map** isolates that line. Open a quotation and press `e` to read the other end in context. When several sentences belong to the same end, switching back returns to the last one you read. The timeline covers the whole comparison.
+
+Open the dated records to check the evidence. The date takes you to the event, the source link opens the cited page or recording, and the event lists the comparisons that cite it. A link from an event to a sentence keeps that event open beside the text.
 
 Each comparison has a timeline of the events it cites. Choose a date beside a passage to put that account first, or open the timeline from the comparison to see all its events. Try searching for a source date, a paragraph number or a time in a recording. The counts follow the search. **Show every event** returns to the full timeline.
 

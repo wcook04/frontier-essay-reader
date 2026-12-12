@@ -287,6 +287,28 @@
   text-wrap: pretty;
 }
 
+.pt__choose {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: var(--space-2);
+  border-bottom: 1px dotted currentColor;
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+
+.pt__choose span {
+  display: block;
+}
+
+.pt__choose span::first-letter {
+  text-transform: uppercase;
+}
+
+.pt__side > .pt__passages:first-child {
+  margin-top: 0;
+}
+
 .pt__position {
   color: var(--ink);
   font-size: 0.9375rem;

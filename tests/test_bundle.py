@@ -54,6 +54,18 @@ class BundleTests(unittest.TestCase):
             self.assertLess(bootstrap + size(first), 25 * 1024)
         ids = json.loads((root / m["statement_index"]["path"]).read_bytes())
         self.assertLess(max(size(ref) for ref in ids.values()), 12 * 1024)
+        # Every compact row resolves to its full evidence by the same comparison ID.
+        rows = json.loads((root / m["comparison"]["path"]).read_bytes())["rows"]
+        complete = {row["id"]: row for row in rows}
+        seen = set()
+        for sid, descriptor in ids.items():
+            statement = json.loads((root / descriptor["path"]).read_bytes())
+            for card in statement["comparisons"]:
+                point = complete[card["id"]]
+                seen.add(card["id"])
+                self.assertIn(sid, point["sides"][statement["edition_id"]])
+                self.assertEqual(card, {k: v for k, v in point.items() if k not in {"pairs", "elsewhere"}})
+        self.assertEqual(seen, complete.keys())
         detail = root / ids["oa-measurement.s01"]["path"]
         detail.write_bytes(detail.read_bytes().replace(b"perplexity", b"perplexitx", 1))
         with self.assertRaisesRegex(BundleError, "SHA-256 mismatch"):

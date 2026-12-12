@@ -202,6 +202,14 @@ def _put_object(directory: int, data: bytes, suffix: str) -> Descriptor:
     return {"path": f"objects/{filename}", "sha256": digest, "bytes": len(data)}
 
 
+def _statement_bytes(statement: dict[str, Any]) -> bytes:
+    """Keep both positions and the quotations here. Dated accounts live once per comparison."""
+    if statement.get("comparisons"):
+        points = [{k: v for k, v in row.items() if k != "elsewhere"} for row in statement["comparisons"]]
+        statement = {**statement, "comparisons": points}
+    return _json_bytes(statement)
+
+
 def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
     """Export corpus objects and atomically publish manifest.json after them."""
 
@@ -216,7 +224,7 @@ def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
             pass
         with _directory("objects", root) as objects:
             statements = {
-                sentence_id: _put_object(objects, _json_bytes(corpus.statement(sentence_id)), "json")
+                sentence_id: _put_object(objects, _statement_bytes(corpus.statement(sentence_id)), "json")
                 for sentence_id in corpus.sentence_ids
             }
             sources = {

@@ -7,7 +7,7 @@
 // Links to a specific question, comparison, claim, event or source keep the selection.
 
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { prefetch, useCorpus } from "../corpus";
+import { prefetch, useComparisons, useCorpus } from "../corpus";
 import { navigate, PANES, type PaneView, type Route } from "../router";
 import { reducedMotion } from "../theme";
 import { Contents } from "./Contents";
@@ -44,6 +44,9 @@ export function ReadPage({ route }: { route: ReadRoute }) {
   const pointer = useRef({ x: -1, y: -1, free: true });
   const subject = pin ?? point ?? follow;
   const comparison = route.row && pin && edition.marks.get(pin)?.comparison_ids.includes(route.row) ? route.row : undefined;
+  const rows = useComparisons(!!comparison && !!route.pair);
+  const pair = rows?.find((r) => r.id === comparison)?.pairs?.find((p) =>
+    p.id === route.pair && pin && p.sides[route.edition].includes(pin));
   const state: PaneState = pin ? "selected" : point ? "preview" : "following";
 
   const span = useCallback((sentence: string) => column.current?.querySelector<HTMLElement>(`.s[data-s="${CSS.escape(sentence)}"]`) ?? null, []);
@@ -199,10 +202,11 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     // Switching back should recover the paragraph we were reading, even if
     // several passages in the other essay answer the same question.
     const last = place.last[other];
-    const matches = (id: string) => corpus.editions[other].marks.get(id)?.comparison_ids.includes(point);
-    const peer = comparison && last && matches(last) ? last : corpus.editions[other].order.find(matches);
+    const candidates = pair?.sides[other] ?? corpus.editions[other].order.filter(
+      (id) => corpus.editions[other].marks.get(id)?.comparison_ids.includes(point));
+    const peer = comparison && last && candidates.includes(last) ? last : candidates[0];
     setPeer(peer ?? null);
-  }, [subject, route.edition, edition, corpus, other, comparison]);
+  }, [subject, route.edition, edition, corpus, other, comparison, pair]);
   useEffect(() => () => setPeer(null), []);
 
   // The notes of the sentences either side are fetched ahead, so a step shows at once.
@@ -220,9 +224,10 @@ export function ReadPage({ route }: { route: ReadRoute }) {
   const select = useCallback(
     (sentence: string, view: PaneView = route.pane, replace = false, question = comparison) => {
       const row = question && edition.marks.get(sentence)?.comparison_ids.includes(question) ? question : undefined;
-      navigate({ view: "read", edition: route.edition, sentence, pane: view, row }, { replace });
+      navigate({ view: "read", edition: route.edition, sentence, pane: view, row,
+        pair: row === comparison && pair?.sides[route.edition].includes(sentence) ? pair.id : undefined }, { replace });
     },
-    [route.edition, route.pane, edition, comparison],
+    [route.edition, route.pane, edition, comparison, pair],
   );
   const onPick = useCallback(
     (pick: Pick) => {
@@ -263,9 +268,9 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     (view: PaneView, target?: PickEvidence) => {
       // The URL of an opened note, answer or citation is also its share link.
       navigate({ view: "read", edition: route.edition, sentence: subject ?? undefined, pane: view,
-        claim: route.claim, row: comparison, ...target }, { replace: !!pin });
+        claim: route.claim, row: comparison, pair: pair?.id, ...target }, { replace: !!pin });
     },
-    [pin, subject, route.edition, route.claim, comparison],
+    [pin, subject, route.edition, route.claim, comparison, pair],
   );
   const setClaim = useCallback(
     (claim: string | null) => {
@@ -316,13 +321,13 @@ export function ReadPage({ route }: { route: ReadRoute }) {
       } else if (event.key >= "1" && event.key <= "4") {
         setView(PANES[Number(event.key) - 1]);
       } else if (event.key === "e") {
-        navigate({ view: "read", edition: other, sentence: place.peer ?? undefined, pane: place.peer ? route.pane : "notes", row: comparison });
+        navigate({ view: "read", edition: other, sentence: place.peer ?? undefined, pane: place.peer ? route.pane : "notes", row: comparison, pair: pair?.id });
       } else return;
       event.preventDefault();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [step, release, setView, setClaim, pin, follow, edition, other, route.pane, route.claim, spot, comparison]);
+  }, [step, release, setView, setClaim, pin, follow, edition, other, route.pane, route.claim, spot, comparison, pair]);
 
   return (
     <div className="read" data-contents={contents ? "open" : undefined}>
@@ -348,6 +353,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
         note={route.note}
         cite={route.cite}
         comparison={comparison}
+        pair={pair}
         event={route.event}
         onAuto={release}
         onManual={() => subject && select(subject)}
