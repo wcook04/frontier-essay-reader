@@ -8,6 +8,8 @@ The reader loads the selected sentence’s explanation and looks ahead to nearby
 
 If the notes fail to arrive, **Try again** keeps the selected sentence and the question in the address. A missed download for a nearby sentence gets another chance when you select it.
 
+**Order of the compared points.** The points keep one order on the Compare page and in the map’s list: where the essays differ, what only Amodei proposes, where they agree, most important first inside each group. The order is `COMPARISON_ORDER` in `src/frontier_reader/revision.py` and must name every point once. On the map a blue line’s words give the stance and then what its two claims are compared on (“They differ: who must comply”); pointing at a card shows them, and they can be chosen once the card or its point is selected.
+
 ## Following a question through the site
 
 On **Questions**, choose **Weigh the evidence** to find a question by its wording,

@@ -28,6 +28,18 @@ QUESTION_FIELDS = {"q", "a", "for", "also", "source_id", "locator", "clip", "pdf
 READING_LISTS = {"cites": CITE_FIELDS, "questions": QUESTION_FIELDS, "questions_add": QUESTION_FIELDS,
                  "connects": {"sentence_id", "how"}}
 SOURCE_FIELDS = {"url", "title", "publisher", "date", "kind", "party"}
+
+# The points the essays are compared on, most important first inside each group: where they differ,
+# what only Amodei proposes, where they agree. The first in each group is the one the others turn on.
+# Whether a common rule binds a company that refuses it leads, because the limits, the thresholds and
+# the waiting period all depend on who can enforce them.
+COMPARISON_ORDER = (
+    "law-or-shared-standards", "who-decides-the-limits", "safe-or-capped", "when-to-stop", "monitoring-control",
+    "company-pauses", "applying-safety-rules", "what-companies-publish", "perplexity-as-input",
+    "competition-with-leaders", "competition-and-safety",
+    "waiting-versus-capability", "outside-checkers", "national-and-shared",
+    "conditioning-progress", "cautious-companies", "benefit-and-control", "compete-and-coordinate",
+)
 EVENT_FIELDS = {"start", "end", "public", "planned", "kind", "actor", "title", "text", "limit", "sources", "sentences", "context", "essay"}
 NODE_FIELDS = {"title", "text", "sentence_ids", "topic_ids", "case_for", "case_against", "case_searched", "kind"}
 COMPARISON_FIELDS = {"title", "stance", "short", "positions", "crux", "sides", "topic_id", "key", "elsewhere"}
@@ -84,6 +96,10 @@ def apply(payload: dict, notes: dict, events: dict, research: dict, commentary: 
     argument["edges"] = revision["argument"]["edges"]
     for key, row in revision["comparisons"].items():
         payload["comparisons"][key] = {**payload["comparisons"].get(key, {}), **row}
+    if set(COMPARISON_ORDER) != set(payload["comparisons"]) or len(COMPARISON_ORDER) != len(payload["comparisons"]):
+        raise ValueError("COMPARISON_ORDER must name every comparison once: "
+                         f"{sorted(set(COMPARISON_ORDER) ^ set(payload['comparisons']))}")
+    payload["comparisons"] = {key: payload["comparisons"][key] for key in COMPARISON_ORDER}
     # A point added to the comparison joins the theme it belongs to.
     for thread in payload["synthesis"]["threads"]:
         thread["comparison_ids"] = [*thread["comparison_ids"], *revision.get("threads", {}).get(thread["id"], [])]

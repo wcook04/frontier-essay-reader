@@ -545,6 +545,12 @@ html[data-view="map"] .app {
   cursor: pointer;
 }
 
+/* Pointing at a card shows its blue lines with their words. The words are read there, and chosen after
+   the card or its point is selected, so they never take the pointer away from the card. */
+.map-word[data-preview] {
+  pointer-events: none;
+}
+
 .map-word svg {
   flex: none;
   color: var(--lit);

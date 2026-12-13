@@ -264,7 +264,7 @@ export const COMPARISON = {
     return `${other} on this`;
   },
   intro: (agree: string, differ: string, single: string, oppose: string | null) =>
-    `The essays agree on ${agree} points and take different approaches on ${differ}. Only one essay raises each of ${single} further proposals. ${oppose ? `They contradict each other on ${oppose} points. ` : ""}Select a point to compare the authors’ words and check the evidence.`,
+    `The essays agree on ${agree} points and take different approaches on ${differ}. Only one essay raises each of ${single} further proposals. ${oppose ? `They contradict each other on ${oppose} points. ` : ""}Each group starts with its most important point. Select a point to compare the authors’ words and check the evidence.`,
   quotes: (name: string) => `${name}’s words`,
   moreQuotes: (n: number) => n === 1 ? "Show one more sentence" : `Show ${n} more sentences`,
   fewerQuotes: "Show fewer sentences",
@@ -317,6 +317,9 @@ export const MAP_COMPARE = {
   comparePassages: (label: string) => `Compare the passages on ${label}`,
   readLink: (label: string) => `Read the link “${label}”`,
   label: "Compare",
+  /** The words on a blue line: how the essays stand on the point, then what the two claims are compared on. */
+  stance: { disagree: "They disagree", differently: "They differ", agree: "They agree", amodei_only: "Only Amodei", openai_only: "Only OpenAI" } as Record<string, string>,
+  lineWords: (stance: string, label: string) => `${stance}: ${label}`,
   with: (name: string) => `Compare with ${name}`,
   open: "Read the comparison",
   map: "Show on the reasoning map",

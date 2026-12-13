@@ -431,7 +431,8 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
     if (!touching.length) return [];
     const list: Link[] = touching.map((edge) => {
       const arrow = edge.relation !== "complements";
-      const text = edge.comparison_id ? `${MAP_COMPARE.label} · ${edge.label}` : edge.label || MAP_COMPARE.together;
+      const point = edge.comparison_id ? model.comparisons.find((row) => row.id === edge.comparison_id) : undefined;
+      const text = point ? MAP_COMPARE.lineWords(MAP_COMPARE.stance[point.stance], edge.label) : edge.label || MAP_COMPARE.together;
       return { key: edgeKey(edge), from: edge.from, to: edge.to, rel: edge.comparison_id ? "comparison" : edge.relation,
         text, reads: edge.reads_as ?? edge.why, arrow, comparison: edge.comparison_id };
     });
@@ -542,7 +543,7 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
               ))}
             </svg>
           )}
-          {direct && !preview &&
+          {direct &&
             links.map((link) => (
               <button
                 key={link.key}
@@ -552,8 +553,10 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
                 data-quiet={pointed && pointed.key !== link.key ? "" : undefined}
                 data-plain={link.arrow ? undefined : ""}
                 data-compare={link.comparison}
-                aria-label={link.comparison ? link.text + " · " + model.comparisons.find((row) => row.id === link.comparison)?.title
-                  : pair ? link.text + " · " + MAP_COMPARE.links : MAP_COMPARE.labelFor(link.text, model.claims.get(link.other)!.title)}
+                data-preview={preview ? "" : undefined}
+                tabIndex={preview ? -1 : undefined}
+                aria-label={link.comparison ? link.text + ". " + model.comparisons.find((row) => row.id === link.comparison)?.title
+                  : pair ? link.text + ". " + MAP_COMPARE.links : MAP_COMPARE.labelFor(link.text, model.claims.get(link.other)!.title)}
                 style={{ left: link.label.x - link.label.w / 2, top: link.label.y - link.label.h / 2, width: link.label.w, height: link.label.h }}
                 title={pair && !link.comparison ? MAP_COMPARE.links : link.reads}
                 onClick={() => link.comparison ? navigate({
