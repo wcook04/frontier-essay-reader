@@ -10,7 +10,7 @@
 // characters of prose.
 
 import { useGloss } from "../glossary/gloss";
-import { memo, useLayoutEffect, useRef, type MouseEvent, type ReactNode } from "react";
+import { memo, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { READING, MAP_COMPARE } from "../words";
 import { StanceMark } from "../compare/StanceMark";
 import { tour, useTour } from "../tourState";
@@ -176,6 +176,7 @@ function placeSigns(root: HTMLElement) {
  */
 function HowTo() {
   const { done } = useTour();
+  const [keys, setKeys] = useState(false);
   const Key = ({ children }: { children: ReactNode }) => <kbd className="kbd">{children}</kbd>;
   return (
     <div className="howto">
@@ -185,14 +186,16 @@ function HowTo() {
           Show me around
         </button>
       )}
-      <details className="howto__desk">
-        <summary>{READING.keys}</summary>
-        <ul className="howto__keys">
+      <button type="button" className="howto__desk textlink" aria-expanded={keys} aria-controls="howto-keys" onClick={() => setKeys(!keys)}>
+        {READING.keys}
+      </button>
+      {keys && (
+        <ul className="howto__keys" id="howto-keys">
           <li>
             <Key>←</Key> <Key>→</Key> next or previous sentence
           </li>
           <li>
-            <Key>Esc</Key> follow your reading again
+            <Key>Esc</Key> return to Auto select
           </li>
           <li>
             <Key>1</Key>–<Key>4</Key> change the panel’s tab
@@ -207,7 +210,7 @@ function HowTo() {
             Hover a <span className="howto__term">dotted word</span> for its definition
           </li>
         </ul>
-      </details>
+      )}
     </div>
   );
 }

@@ -139,18 +139,15 @@ export function TimelinePage({ route }: { route: Route }) {
   const most = Math.max(1, ...years.flatMap(([, events]) => MONTHS.map((_, m) => events.filter((event) => Number(monthOf(event)) === m + 1).length)));
   const essayDay = doc.essays.amodei;
   const essayYear = essayDay.slice(0, 4);
-  const first = doc.events[0]?.start.slice(0, 4);
-  const last = doc.events[doc.events.length - 1]?.start.slice(0, 4);
   const places = placeLabels(essay);
 
   /** A month heading before the first event of each month, in a crowded year. */
   const heading = (year: string, events: DatedEvent[], event: DatedEvent, previous?: DatedEvent) => {
     if (events.length <= CROWDED || (previous && monthOf(previous) === monthOf(event))) return null;
     const month = monthOf(event);
-    const n = events.filter((each) => monthOf(each) === month).length;
     return (
       <h3 key={`m-${month}`} id={`m-${year}-${month}`} className="tlp__month">
-        {month ? MONTHS[Number(month) - 1] : "Month not recorded"} <span className="count num">{n}</span>
+        {month ? MONTHS[Number(month) - 1] : "Month not recorded"}
       </h3>
     );
   };
@@ -160,7 +157,7 @@ export function TimelinePage({ route }: { route: Route }) {
       <h1 className="page__title">Timeline</h1>
       {point ? (
         <div className="tlp__scope tlp__scope--comparison">
-          <strong>{point.title}{pair && ` · ${doc.pair_labels[pair]}`}</strong>
+          <strong>{point.title}{pair && `: ${doc.pair_labels[pair]}`}</strong>
           <span>{pair ? TIMELINE.forLink(shown.length, scope.length) : TIMELINE.filtered(shown.length, scope.length)}</span>
           <a className="comparison-link" href={href({ view: "compare", row: point.id, pair })}>{pair ? MAP_COMPARE.pair : MAP_COMPARE.open}</a>
           <a className="comparison-link" href={href({ view: "map", row: point.id, pair })}>{MAP_COMPARE.map}</a>
@@ -169,7 +166,7 @@ export function TimelinePage({ route }: { route: Route }) {
         </div>
       ) : <p className="page__lede">
         {later ? TIMELINE.afterIntro(dayWords(essayDay), dayWords(doc.as_of))
-          : TIMELINE.intro(doc.events.length, first, last, dayWords(doc.as_of))}
+          : TIMELINE.intro(doc.events.length, dayWords(doc.as_of))}
       </p>}
 
       {sentence && essay.position.has(sentence) && (
@@ -180,33 +177,30 @@ export function TimelinePage({ route }: { route: Route }) {
         </p>
       )}
 
-      {!point && accounts.length > 0 && (
-        <nav className="tlp__mode" aria-label={TIMELINE.choose}>
-          <a aria-current={!later ? "page" : undefined} href={href({ view: "timeline", sentence, event: selected })}>
-            {TIMELINE.byEvent} <span className="count">{eventsInScope.length}</span>
-          </a>
-          <a aria-current={later ? "page" : undefined}
-            href={href({ view: "timeline", later: true, sentence, event: selected && notes?.[selected] ? selected : undefined })}>
-            {TIMELINE.later} <span className="count">{accounts.length}</span>
-          </a>
-        </nav>
-      )}
-
+      {/* One line: which dates the list follows, the kind of event, and a search. */}
       <div className="tlp__tools">
-        <div className="seg" role="group" aria-label="Kind of event">
-          <button type="button" className="seg__side" aria-pressed={!kind} onClick={() => filterBy(query)}>
-            All <span className="count">{matches.length}</span>
+        {!point && accounts.length > 0 && (
+          <nav className="tlp__mode" aria-label={TIMELINE.choose}>
+            <a aria-current={!later ? "page" : undefined} href={href({ view: "timeline", sentence, event: selected })}>
+              {TIMELINE.byEvent}
+            </a>
+            <a aria-current={later ? "page" : undefined}
+              href={href({ view: "timeline", later: true, sentence, event: selected && notes?.[selected] ? selected : undefined })}>
+              {TIMELINE.later}
+            </a>
+          </nav>
+        )}
+        <div className="tlp__kinds" role="group" aria-label="Kind of event">
+          <button type="button" aria-pressed={!kind} onClick={() => filterBy(query)}>
+            {TIMELINE.allKinds} <span className="count">{matches.length}</span>
           </button>
           {KINDS.filter((each) => each === kind || counts.get(each)).map((each) => (
-            <button key={each} type="button" className="seg__side" aria-pressed={kind === each} onClick={() => filterBy(query, kind === each ? undefined : each)}>
-              {EVENT_KIND[each]} <span className="count">{counts.get(each) ?? 0}</span>
+            <button key={each} type="button" aria-pressed={kind === each} onClick={() => filterBy(query, kind === each ? undefined : each)}>
+              {EVENT_KIND[each]}
             </button>
           ))}
         </div>
-        <label className="tlp__filter">
-          <span>Filter</span>
-          <input type="search" value={query} onChange={(e) => filterBy(e.target.value, kind)} placeholder={later ? TIMELINE.laterFilter : TIMELINE.filter} />
-        </label>
+        <input className="tlp__filter" type="search" aria-label={TIMELINE.search} value={query} onChange={(e) => filterBy(e.target.value, kind)} placeholder={later ? TIMELINE.laterFilter : TIMELINE.filter} />
       </div>
 
       {!later && <nav className="tlp__years" aria-label="Jump to a year or a month">
@@ -225,7 +219,7 @@ export function TimelinePage({ route }: { route: Route }) {
               }).reverse()}
             </div>
             <button type="button" className="tlp__yrname" onClick={() => jump(`y-${year}`)} title={`${plural(events.length, "event")} in ${year}`}>
-              <span className="num">{year}</span> <span className="count num">{events.length}</span>
+              <span className="num">{year}</span>
             </button>
           </div>
         ))}
@@ -236,7 +230,7 @@ export function TimelinePage({ route }: { route: Route }) {
       {years.map(([year, events]) => {
         if (later) return (
           <section key={year} className="tlp__year tlp__year--later" aria-labelledby={`yh-${year}`}>
-            <h2 id={`yh-${year}`} className="tlp__y num">{year} <span className="count">{events.length}</span></h2>
+            <h2 id={`yh-${year}`} className="tlp__y num">{year}</h2>
             <div className="tlp__rows">
               {events.map((event) => {
                 const note = notes![event.id];
@@ -286,9 +280,9 @@ export function TimelinePage({ route }: { route: Route }) {
                   ))}
                   {sides.map(({ side, ids }) => (
                     <span key={side} className="ev__side">
-                      {side === "openai" && <span className="ev__whose">OpenAI</span>}
+                      {side === "openai" && <span className="ev__essay" data-essay="openai">{corpus.short(side)}</span>}
                       {byPlace(corpus.editions[side], ids)
-                        .slice(0, side === "openai" ? 3 : 5)
+                        .slice(0, side === "openai" ? 2 : 4)
                         .map(({ sid, label, count }) => (
                           <a key={sid} href={href({ view: "read", edition: side, sentence: sid, pane: "timeline", event: event.id })} title={`${count > 1 ? `${count} sentences, from: ` : ""}${firstWords(corpus.editions[side].text(sid))}`}>
                             {label}
@@ -315,9 +309,7 @@ export function TimelinePage({ route }: { route: Route }) {
         };
         return (
           <section key={year} id={`y-${year}`} className="tlp__year" aria-labelledby={`yh-${year}`}>
-            <h2 id={`yh-${year}`} className="tlp__y num">
-              {year} <span className="count">{events.length}</span>
-            </h2>
+            <h2 id={`yh-${year}`} className="tlp__y num">{year}</h2>
             <div className="tlp__rows">
               {after.map((event, index) => [heading(year, events, event, after[index - 1]), row(event)])}
               {year === essayYear && !kind && !query.trim() && (

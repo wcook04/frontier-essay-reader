@@ -38,7 +38,8 @@ export function TermTip() {
     };
     const over = (event: PointerEvent) => {
       const el = term(event.target);
-      if (el) show(el, 140);
+      // Long enough that a pointer crossing the line opens nothing; with a card already open, the next term answers at once.
+      if (el) show(el, card.current ? 0 : 40);
       else if (card.current?.contains(event.target as Node)) window.clearTimeout(timer.current);
     };
     const out = (event: PointerEvent) => {

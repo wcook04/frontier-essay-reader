@@ -1,8 +1,11 @@
-// The left column: the essay's parts, a ribbon of its sentences coloured by topic, and the topics
-// as a key that also filters. After the Library reader's
-// outline (reader/page/Outline.tsx): contents coloured by topic, sticky, with its own scroll.
+// The left column: the essay's parts and the topics as a key that also filters. After the Library
+// reader's outline (reader/page/Outline.tsx): contents coloured by topic, sticky, with its own scroll.
+//
+// Topics are shown unless you turned them off with the Topics switch; only "off" is stored. While
+// they are on, each part of the list carries its topic's dot, the essay's margin carries each
+// sentence's colour, and the key below lists the topics, with the ones of the sentence in hand tinted.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { Edition } from "../api";
 import { useCorpus } from "../corpus";
 import { READING } from "../words";
@@ -17,16 +20,24 @@ interface Props {
   onSpot(topic: string | null): void;
   /** Go to the topic's next sentence (the one before it with `back`), in this essay and then the other. */
   onTopic(topic: string, back: boolean): void;
-  onSentence(sentence: string): void;
   open: boolean;
   onClose(): void;
 }
 
+const TOPICS_KEY = "fer-topics-off";
+const topicsOff = (): boolean => {
+  try {
+    return localStorage.getItem(TOPICS_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+
 const go = (id: string) => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
 
-export function Contents({ edition, subject, lit, spot, onSpot, onTopic, onSentence, open, onClose }: Props) {
+export function Contents({ edition, subject, lit, spot, onSpot, onTopic, open, onClose }: Props) {
   const corpus = useCorpus();
-  const [topics, setTopics] = useState(false);
+  const [topics, setTopics] = useState(() => !topicsOff());
   const current = subject ? (edition.sectionOf(subject)?.id ?? "footnotes") : null;
   const counts = useMemo(() => {
     const tally = new Map<string, number>();
@@ -36,25 +47,6 @@ export function Contents({ edition, subject, lit, spot, onSpot, onTopic, onSente
   const named = edition.sections.every((section) => section.title_by === "reader");
   const scroller = useRef<HTMLDivElement>(null);
 
-  // The tick of the sentence in hand stays in view inside the column's own scroll.
-  useEffect(() => {
-    const tick = subject ? scroller.current?.querySelector<HTMLElement>(`[data-tick="${CSS.escape(subject)}"]`) : null;
-    const box = scroller.current;
-    if (!topics || !tick || !box) return;
-    const a = tick.getBoundingClientRect();
-    const b = box.getBoundingClientRect();
-    if (a.top < b.top + 8 || a.bottom > b.bottom - 8) box.scrollTop += a.top - b.top - b.height / 3;
-  }, [subject, topics]);
-
-  const ribbon = (ids: readonly string[]) => topics && (
-    <div className="ribbon" aria-hidden="true">
-      {ids.map((id) => {
-        const row = edition.marks.get(id)!;
-        return <i key={id} data-tick={id} data-tone={row.topic_ids[0]} data-on={id === subject ? "" : undefined} title={edition.text(id)} onClick={() => onSentence(id)} />;
-      })}
-    </div>
-  );
-
   const lifted = [...new Set([...(spot ? [spot] : []), ...(lit ? (edition.marks.get(lit)?.topic_ids ?? []) : [])])].filter((id) => counts.get(id));
   // Which of a topic's sentences in this essay the one in hand is, counted from one.
   const nth = (id: string) => (subject && edition.marks.get(subject)?.topic_ids.includes(id) ? edition.order.filter((sid) => edition.marks.get(sid)!.topic_ids.includes(id)).indexOf(subject) + 1 : 0);
@@ -62,7 +54,7 @@ export function Contents({ edition, subject, lit, spot, onSpot, onTopic, onSente
     <button key={id} type="button" className="topics__row" data-tone={id} data-now={now ? "" : undefined} aria-pressed={spot === id} onClick={(event) => onTopic(id, event.shiftKey)} data-topic-tip={id} data-topic-does="Click to go through its sentences one at a time, in this essay and then the other.">
       <span className="topic__dot" />
       <span className="topics__label">{corpus.topic(id).label}</span>
-      <span className="count">{spot === id && nth(id) ? `${nth(id)} of ${counts.get(id)}` : counts.get(id)}</span>
+      {spot === id && <span className="count">{nth(id) ? `${nth(id)} of ${counts.get(id)}` : counts.get(id)}</span>}
     </button>
   );
 
@@ -74,11 +66,18 @@ export function Contents({ edition, subject, lit, spot, onSpot, onTopic, onSente
         </button>
         <div className="contents__head">
           <h2 className="contents__h">Contents</h2>
-          <button type="button" className="textlink contents__topics" aria-expanded={topics} onClick={() => {
+          <button type="button" role="switch" className="pane-switch contents__topics" aria-checked={topics} title={READING.topicsTip} onClick={() => {
             if (topics) onSpot(null);
             setTopics(!topics);
+            try {
+              if (topics) localStorage.setItem(TOPICS_KEY, "1");
+              else localStorage.removeItem(TOPICS_KEY);
+            } catch {
+              // Keep the choice for this visit when storage is disabled.
+            }
           }}>
-            {topics ? READING.hideTopics : READING.topics}
+            {READING.topics}
+            <span className="pane-switch__track" aria-hidden="true" />
           </button>
         </div>
         <ol className="toc">
@@ -116,7 +115,6 @@ export function Contents({ edition, subject, lit, spot, onSpot, onTopic, onSente
                     ))}
                 </ol>
               )}
-              {ribbon(section.blocks.flatMap((block) => block.sentence_ids))}
             </li>
           ))}
           {edition.footnotes.length > 0 && (
@@ -132,7 +130,6 @@ export function Contents({ edition, subject, lit, spot, onSpot, onTopic, onSente
               >
                 Footnotes
               </a>
-              {ribbon(edition.footnotes.flatMap((block) => block.sentence_ids))}
             </li>
           )}
         </ol>
@@ -154,8 +151,7 @@ export function Contents({ edition, subject, lit, spot, onSpot, onTopic, onSente
               const shown = group.topics.filter((id) => counts.get(id));
               if (!shown.length) return null;
               return (
-                <div key={group.id} className="topics__family">
-                  <p className="topics__name">{group.name}</p>
+                <div key={group.id} className="topics__family" role="group" aria-label={group.name}>
                   {shown.map((id) => topicRow(id, lifted.includes(id)))}
                 </div>
               );

@@ -60,9 +60,15 @@ const K_MAX = 2;
 const SMALLEST_TITLE = 10;
 /** A title this size on screen is still easy to read: the frame need be no taller than the drawing at that size. */
 const EASY_TITLE = 13;
-/** The scales the fit tries, largest first. The first keeps a title in a tall frame no larger than the notes above it. */
-const FITS = [1.1, 1.05, 1, 0.94, 0.88, 0.82, 0.77, 0.72, 0.68, 0.64, 0.6];
-const MARGIN = 12;
+/**
+ * The scales the fit tries, largest first. A card's title is 0.875rem, so the first keeps it within
+ * about 1.2 times the notes above it (1rem) and below the essay's own type: a large frame gets a
+ * large drawing, never a loud one.
+ */
+const FITS = [1.4, 1.34, 1.28, 1.22, 1.16, 1.1, 1.04, 0.98, 0.92, 0.86, 0.8, 0.75, 0.7, 0.66, 0.62, 0.6];
+/** A group with more claims than this may lay them in two columns when the drawing is too tall for its frame. */
+const PAIRED = 2;
+const MARGIN = 6;
 /** The world's side padding in local-graph.css. */
 const PAD = 14;
 /** The most claims one group shows. No sentence's own graph has a larger group; a claim opened from the graph can. */
@@ -141,36 +147,58 @@ export function LocalGraph({ nodes, edges, subject, otherEssay, home, moreHref, 
     // That height depends on the frame's width alone, so the frame and the fit cannot chase each other.
     const title = w.querySelector<HTMLElement>(".lg__group .claim__title") ?? w.querySelector<HTMLElement>(".claim__title");
     const size = title ? parseFloat(getComputedStyle(title).fontSize) : 14;
-    let k = 0;
-    let over = 0;
-    let last = 1;
-    let need = 0;
-    for (const each of FITS) {
-      const easy = each <= 1 && each * size >= EASY_TITLE;
-      if (k && !easy && each < 1) break;
-      if (each !== FITS[0] && each * size < SMALLEST_TITLE && !easy) break;
-      w.style.width = `${Math.round(wide / each)}px`;
-      const { left, right } = span();
-      // The columns are inside the world's own side padding unless their least widths overflow it.
-      const across = right - left <= w.clientWidth - 2 * PAD + 1;
-      const tall = Math.ceil(w.offsetHeight * each);
-      last = each;
-      if (across && (easy || each === 1)) need = need ? Math.min(need, tall) : tall;
-      if (!k && across && tall <= room) k = each;
-      else if (!k) over = each;
-    }
-    if (!k) {
-      k = last;
-      over = 0;
-    }
-    // The scales tried are steps. Between the last that did not fit and the first that did, four
-    // halvings find the largest that fits, so the drawing uses the frame it has.
-    for (let step = 0; over && step < 4; step++) {
-      const mid = (k + over) / 2;
-      w.style.width = `${Math.round(wide / mid)}px`;
-      const { left, right } = span();
-      if (right - left <= w.clientWidth - 2 * PAD + 1 && Math.ceil(w.offsetHeight * mid) <= room) k = mid;
-      else over = mid;
+    // The steps end at the scale that puts a title at exactly the smallest size, so a tight frame
+    // gets every pixel the floor allows.
+    const floor = SMALLEST_TITLE / size;
+    const steps = [...FITS.filter((each) => each === FITS[0] || each > floor), floor];
+    const search = (paired: boolean) => {
+      w.toggleAttribute("data-paired", paired);
+      let k = 0;
+      let over = 0;
+      let last = 1;
+      let need = 0;
+      for (const each of steps) {
+        const easy = each <= 1 && each * size >= EASY_TITLE;
+        if (k && !easy && each < 1) break;
+        if (each !== steps[0] && each * size < SMALLEST_TITLE - 0.01 && !easy) break;
+        w.style.width = `${Math.round(wide / each)}px`;
+        const { left, right } = span();
+        // The columns are inside the world's own side padding unless their least widths overflow it.
+        const across = right - left <= w.clientWidth - 2 * PAD + 1;
+        const tall = Math.ceil(w.offsetHeight * each);
+        last = each;
+        if (across && (easy || each === 1)) need = need ? Math.min(need, tall) : tall;
+        if (!k && across && tall <= room) k = each;
+        else if (!k) over = each;
+      }
+      if (!k) {
+        k = last;
+        over = 0;
+      }
+      // The scales tried are steps. Between the last that did not fit and the first that did, four
+      // halvings find the largest that fits, so the drawing uses the frame it has.
+      for (let step = 0; over && step < 4; step++) {
+        const mid = (k + over) / 2;
+        w.style.width = `${Math.round(wide / mid)}px`;
+        const { left, right } = span();
+        if (right - left <= w.clientWidth - 2 * PAD + 1 && Math.ceil(w.offsetHeight * mid) <= room) k = mid;
+        else over = mid;
+      }
+      return { k, need };
+    };
+    // A claim with many neighbours is a tall drawing in a wide frame: laid out in one column a group
+    // is fitted down to small titles with empty space either side. Its claims may then stand in two
+    // columns, which is chosen when it gives clearly larger titles. Both layouts are measured for the
+    // least height, so that height still depends on the frame's width alone.
+    const one = search(false);
+    let { k } = one;
+    let need = one.need;
+    if (w.querySelector(".lg__cards[data-many]")) {
+      const two = search(true);
+      need = Math.min(need || Infinity, two.need || Infinity);
+      if (need === Infinity) need = 0;
+      if (two.k > one.k * 1.08) k = two.k;
+      else w.toggleAttribute("data-paired", false);
     }
     w.style.width = `${Math.round(wide / k)}px`;
     onHeight?.(need || Math.ceil(w.offsetHeight * k));
@@ -357,7 +385,7 @@ export function LocalGraph({ nodes, edges, subject, otherEssay, home, moreHref, 
       className={`claim lg__card${center ? " lg__subject" : ""}`}
       data-claim={node.id}
       data-compare={comparison?.comparison_id}
-      aria-label={comparison ? MAP_COMPARE.label + " · " + node.title : undefined}
+      aria-label={comparison ? MAP_COMPARE.label + ": " + node.title : undefined}
       data-tone={node.topic_ids[0]}
       data-selected={center ? "" : undefined}
       data-home={!center && home?.includes(node.id) ? "" : undefined}
@@ -374,13 +402,13 @@ export function LocalGraph({ nodes, edges, subject, otherEssay, home, moreHref, 
       onFocus={() => point(node, why)}
       onBlur={() => point(null)}
     >
-      <span className="claim__title">{node.title}</span>
+      <span className="claim__title">{whole(node.title)}</span>
     </button>
   );
   const group = (g: Group) => (
     <div key={g.key} className="lg__group" data-group={g.key} data-side={g.side}>
       <p className="lg__label">{g.label}</p>
-      <div className="lg__cards">{g.rows.slice(0, MOST).map((row) => card(row.node, row.why, false, row.comparison))}</div>
+      <div className="lg__cards" data-many={g.side !== "beside" && g.rows.length > PAIRED ? "" : undefined}>{g.rows.slice(0, MOST).map((row) => card(row.node, row.why, false, row.comparison))}</div>
       {g.rows.length > MOST && (
         <a className="lg__more" href={moreHref} title="See all of them on the whole map">
           and {g.rows.length - MOST} more
@@ -432,4 +460,10 @@ export function LocalGraph({ nodes, edges, subject, otherEssay, home, moreHref, 
       </div>
     </div>
   );
+}
+
+/** A hyphenated word ("14-day") stays on one line, so a title never breaks after its hyphen. */
+function whole(title: string) {
+  const parts = title.split(/(\S+-\S+)/);
+  return parts.length === 1 ? title : parts.map((part, i) => i % 2 ? <span key={i} className="lg__word">{part}</span> : part);
 }

@@ -6,8 +6,9 @@
   grid-template-columns: var(--col-contents) minmax(24rem, var(--measure)) minmax(22rem, 1fr);
   column-gap: var(--col-gap);
   align-items: start;
-  /* The essay keeps its measure; the pane takes what is left, up to 46rem; a wider window centres all three. */
-  max-width: calc(var(--col-contents) + var(--measure) + 46rem + 2 * var(--col-gap) + var(--space-5));
+  /* The essay keeps its measure; the pane takes what is left, up to 58rem, so a large monitor gives
+     the notes and the graph the room; a still wider window centres all three. */
+  max-width: calc(var(--col-contents) + var(--measure) + 58rem + 2 * var(--col-gap) + var(--space-5));
   margin: 0 auto;
   padding: 0 0 0 var(--space-5);
 }
@@ -303,6 +304,22 @@
   visibility: hidden;
 }
 
+/* With topics on, a sentence the other essay also takes up gets a small mark in the margin. The
+   name is printed only for the sentence in hand, the one under the pointer and a disagreement, so
+   the margin does not repeat one word beside every paragraph. */
+.read:has(.contents[data-topics-open]) .sign:not([data-stance="disagree"], [data-pin], [data-point], [data-follow]) {
+  width: 0.4rem;
+  height: 0.4rem;
+  min-height: 0;
+  margin-top: 0.5em;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink-3);
+  font-size: 0;
+  opacity: 0.6;
+}
+
 .rail i[data-follow],
 .rail i[data-pin] {
   background: var(--lit-line);
@@ -432,7 +449,7 @@
 }
 
 .contents__topics {
-  font-size: var(--fs-sm);
+  align-self: center;
 }
 
 .contents__scroll > .contents__h {
@@ -499,44 +516,9 @@
   align-self: center;
 }
 
-/* One tick per sentence. */
-.ribbon {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  margin-top: 0.5rem;
-}
-
-.ribbon i {
-  width: 5px;
-  height: 13px;
-  border-radius: 1.5px;
-  background: var(--tone, var(--ink-3));
-  cursor: pointer;
-  transition: transform var(--t-hover) var(--ease-out);
-}
-
-.ribbon i:hover {
-  transform: scaleY(1.3);
-}
-
-.ribbon i[data-on] {
-  position: relative;
-  z-index: 1;
-  background: var(--lit-line);
-  box-shadow:
-    0 0 0 1.5px var(--ground),
-    0 0 0 3px var(--lit-line);
-}
-
+/* The topics stand in their families' order; a small gap, not a heading, divides the families. */
 .topics__family + .topics__family {
-  margin-top: 0.65rem;
-}
-
-.topics__name {
-  margin-bottom: 0.15rem;
-  color: var(--ink-3);
-  font-size: var(--fs-xs);
+  margin-top: 0.5rem;
 }
 
 .topics__row {
@@ -592,32 +574,140 @@
   background: var(--surface);
 }
 
-/* The actions sit below the explanation. The paragraph link returns to
-   the selected line without closing a question, note or comparison. */
-.pane__band {
+/* One quiet bar between the notes and the graph: what the notes follow, the way back to the
+   highlighted sentence, then the whole map and the graph switch at the far end. The paragraph link
+   returns to the selected line without closing a question, note or comparison. */
+.pane__bar {
   display: flex;
   align-items: center;
   flex: none;
   gap: var(--space-3);
-  min-height: 2.65rem;
-  padding: 0.25rem var(--space-4);
+  min-height: 2.35rem;
+  padding: 0.2rem var(--space-3) 0.2rem var(--space-4);
   border-top: 1px solid var(--rule);
   color: var(--ink-2);
   font-size: var(--fs-sm);
 }
 
-.pane__band button {
-  min-height: 2rem;
+.pane__place,
+.pane__back {
   color: inherit;
   font-size: inherit;
-}
-
-.pane__place {
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
+.pane__map {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.pane__map:hover,
+.pane__place:hover,
+.pane__back:hover {
+  color: var(--ink);
+}
+
+/* Auto select and Manual: two sides of one switch in the site's segmented style (app.css .seg),
+   the side in force a quiet tint with ink words rather than a filled block. */
 .mode-switch {
-  margin-right: auto;
+  flex: none;
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rule-control);
+  border-radius: var(--radius-m);
+}
+
+.mode-switch__side {
+  min-height: 1.6rem;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: calc(var(--radius-m) - 3px);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    color var(--t-hover) var(--ease-out);
+}
+
+.mode-switch__side:hover:not([aria-pressed="true"]):not(:disabled) {
+  color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+
+.mode-switch__side[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--ink) 10%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: default;
+}
+
+.mode-switch__side:disabled {
+  color: var(--ink-3);
+  cursor: default;
+}
+
+/* An on/off switch with its name: Graph under the notes, Topics in the contents. The same frame as
+   Auto select and Manual; the knob sits right and the track is ink when it is on. */
+.pane-switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 1.6rem;
+  padding: 0 0.15rem 0 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pane-switch:hover {
+  color: var(--ink);
+}
+
+.pane-switch__track {
+  position: relative;
+  width: 1.75rem;
+  height: 1rem;
+  border: 1px solid var(--rule-control);
+  border-radius: 999px;
+  background: transparent;
+  transition: background-color var(--t-state) var(--ease-out), border-color var(--t-state) var(--ease-out);
+}
+
+.pane-switch__track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: calc(1rem - 6px);
+  height: calc(1rem - 6px);
+  border-radius: 50%;
+  background: var(--ink-2);
+  transform: translateY(-50%);
+  transition: transform var(--t-state) var(--ease-out), background-color var(--t-state) var(--ease-out);
+}
+
+.pane-switch[aria-checked="true"] {
+  color: var(--ink);
+}
+
+.pane-switch[aria-checked="true"] .pane-switch__track {
+  border-color: var(--ink-2);
+  background: var(--ink-2);
+}
+
+.pane-switch[aria-checked="true"] .pane-switch__track::after {
+  background: var(--surface);
+  transform: translate(0.75rem, -50%);
 }
 
 .pane[data-state="selected"] {
@@ -662,7 +752,7 @@
     font-size: var(--fs-ui);
     margin-left: 0;
   }
-  .pane__band {
+  .pane__bar {
     padding-inline: var(--space-3);
     gap: var(--space-2);
   }
@@ -680,6 +770,13 @@
   border-bottom-color: var(--ink);
   color: var(--ink);
   font-weight: 600;
+}
+
+/* The selected tab already carries its rule; a keyboard focus is a tint inside the tab, not a box around it. */
+.tabs__tab:focus-visible {
+  outline: none;
+  background: color-mix(in oklab, var(--lit) 12%, transparent);
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
 }
 
 .tabs__tab:disabled {
@@ -702,12 +799,16 @@
     linear-gradient(transparent, var(--shade)) bottom / 100% 7px no-repeat scroll;
 }
 
-/* While the graph is open, the notes take the height they need and the graph takes all the rest,
-   so no empty band separates them. With many notes the graph keeps its least height (set on
+/* While the graph is open, the notes take the height they need and the graph takes most of the rest. With many notes the graph keeps its least height (set on
    .dock__canvas) and the notes scroll. */
 .pane:has(.dock) .pane__body {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   min-height: min(9rem, 20dvh);
+}
+
+/* The rows of Context that only a phone needs (it has no graph). */
+.ask[data-narrow] {
+  display: none;
 }
 
 /* A view: this site's words in the sans face. The authors' words are always serif. */
@@ -1256,63 +1357,46 @@
 }
 
 /* The graph, docked under the notes. Open, it grows into whatever height the notes leave. */
+/* On a tall window with short notes, the height left over is shared about evenly between three
+   bands: under the notes, above the drawing and below it. No one band is left blank. */
 .dock {
-  flex: 1 0 auto;
+  flex: 2.5 0 auto;
   display: flex;
   flex-direction: column;
   min-height: 0;
-  border-top: 1px solid var(--rule-strong);
 }
 
-.dock__bar {
+/* When a sentence makes two or three claims: their titles in a row above the drawing, the one
+   drawn in ink with the amber rule of its framed card. */
+.dock__claims {
   flex: none;
-  position: relative;
   display: flex;
-  align-items: center;
-  min-height: 2.4rem;
-  gap: 0.2rem var(--space-3);
-  padding: 0.3rem var(--space-3) 0.3rem var(--space-4);
-  background: var(--surface);
+  flex-wrap: wrap;
+  gap: 0.15rem var(--space-4);
+  padding: 0.35rem var(--space-4) 0.4rem;
+  border-top: 1px solid var(--rule);
 }
 
-.dock__name {
-  flex: none;
-  font-size: var(--fs-ui);
-  font-weight: 600;
-}
-
-.dock__lead {
-  flex: 1 1 0;
-  min-width: 0;
-  color: var(--ink-2);
-  font-size: var(--fs-sm);
-  line-height: 1.4;
-}
-
-/* The way back from a claim opened in the graph: a button, in the place the eye is already on. */
-.dock__back {
-  min-height: 26px;
-  padding: 0 0.6rem 0 0.4rem;
-  font-size: var(--fs-sm);
-}
-
-.dock__map,
-.dock__toggle {
-  flex: none;
-  padding: 0;
+.dock__claim {
+  padding: 0.15rem 0;
   border: 0;
+  border-bottom: 2px solid transparent;
   background: none;
   color: var(--ink-2);
   font-size: var(--fs-sm);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
-  text-underline-offset: 0.18em;
+  line-height: 1.3;
+  text-align: left;
   cursor: pointer;
 }
 
-.dock__map:hover,
-.dock__toggle:hover {
+.dock__claim:hover:not([aria-pressed="true"]) {
   color: var(--ink);
+}
+
+.dock__claim[aria-pressed="true"] {
+  border-bottom-color: var(--lit-line);
+  color: var(--ink);
+  cursor: default;
 }
 
 /* Its height in the markup is the least it is given; it grows with the dock. The drawing fills it
@@ -1321,6 +1405,10 @@
   position: relative;
   flex: 1 0 auto;
   border-top: 1px solid var(--rule);
+}
+
+.dock__claims + .dock__canvas {
+  border-top: 0;
 }
 
 .dock__canvas > .lg {
@@ -1333,16 +1421,23 @@
 .dock__explain {
   display: grid;
   flex: none;
-  max-height: 6.2rem;
+  max-height: 4.6rem;
   margin: 0;
-  padding: 0.5rem var(--space-4) 0.65rem;
+  padding: 0.45rem var(--space-4) 0.55rem;
   overflow-y: auto;
   overscroll-behavior: contain;
   border-top: 1px solid var(--rule);
   color: var(--ink-2);
-  font-size: var(--fs-ui);
+  font-size: var(--fs-sm);
   line-height: 1.45;
   text-wrap: pretty;
+}
+
+/* On a short window the line under the drawing keeps to two lines and scrolls inside itself. */
+@media (max-height: 56em) {
+  .dock__explain {
+    max-height: 3.5rem;
+  }
 }
 
 .dock__explain > p {
@@ -1511,7 +1606,7 @@
     display: none;
   }
 
-  .pane__band {
+  .pane__bar {
     padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
   }
 
@@ -1529,9 +1624,12 @@
     overflow-x: auto;
   }
 
-  .dock,
-  .dock__toggle {
+  .dock {
     display: none;
+  }
+
+  .ask[data-narrow] {
+    display: block;
   }
 
   .pane:has(.dock) .pane__body {
@@ -1558,7 +1656,7 @@
 
 /* Questions a reader would ask here: every question in view, one answer open. */
 .asks {
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -1905,25 +2003,40 @@
   font-size: var(--fs-sm);
 }
 
-.dock__claims {
-  color: var(--ink);
-  background-color: var(--surface);
-  border: 1px solid var(--rule-control);
-  border-radius: var(--radius-s, 6px);
-  font: inherit;
-  font-size: var(--fs-sm);
-  min-width: 0;
-  max-width: 55%;
-  padding: 0.2em;
-  text-overflow: ellipsis;
+
+/* A source as one row: its title and who published it when, on one line where there is room; the
+   words it backs or the questions it answers open under it on request. */
+.srcrow__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6em;
 }
 
-.pane__map {
-  display: none;
+.srcrow__open {
+  justify-self: start;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
 }
-@media (max-width: 56em) {
-  .pane__map {
-    display: inline-flex;
-    font-size: var(--fs-sm);
-  }
+
+.srcrow__open:hover,
+.srcrow[data-open] .srcrow__open {
+  color: var(--ink-2);
+}
+
+.srcrow__body {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 0.25rem;
+}
+
+.srcrow__body > a {
+  justify-self: start;
+  font-size: var(--fs-sm);
+}
+
+/* Under Sources the group headings say where a source came from, in grey: the rows carry the ink. */
+.sources .view__label {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
 }

@@ -9,9 +9,8 @@
   touch-action: none;
   cursor: grab;
   user-select: none;
+  /* A plain well under the drawing: the cards and lines carry it, not a dotted ground. */
   background-color: var(--ground);
-  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px);
-  background-size: 18px 18px;
 }
 
 .lg.is-panning {
@@ -95,6 +94,24 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
+}
+
+/* A tall drawing in a wide frame: a group of several claims stands in two columns (LocalGraph's fit). */
+.lg__world[data-paired] .lg__cards[data-many] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(min-content, 1fr));
+}
+
+.lg__world[data-paired] {
+  grid-template-columns: fit-content(46%) auto fit-content(46%);
+}
+
+.lg__world[data-paired][data-shape="before"] {
+  grid-template-columns: fit-content(64%) auto;
+}
+
+.lg__world[data-paired][data-shape="after"] {
+  grid-template-columns: auto fit-content(64%);
 }
 
 /* The claims a group has no room for are on the whole map. */
@@ -204,4 +221,8 @@
 
 .lg__tool--word {
   font-size: var(--fs-sm);
+}
+
+.lg__word {
+  white-space: nowrap;
 }

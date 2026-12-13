@@ -11,6 +11,7 @@ import { evidenceRoute, href, navigate, useRoute, type Route } from "../router";
 import { EVIDENCE, MAP_EVIDENCE, COPY, PARTY, STATUS, dayWords, host, plain } from "../words";
 import { excerpt, includesTerm, words } from "../SearchPalette";
 import { Strip } from "./Strip";
+import { Disclosure } from "../compare/Disclosure";
 import { byPlace, firstWords, inGroups, isAdded, placeLabels, plural, provenanceWords, type Provenance } from "./where";
 import "./sources.css";
 
@@ -246,8 +247,8 @@ function PublishedArguments({ row, at }: { row: SourceRow | CitedRow; at?: Sourc
     .sort((a, b) => Number(b.id === origin) - Number(a.id === origin));
   if (!items?.length) return null;
   return (
-    <details className="source-citations source-arguments" open={!!at || items[0].id === origin || (!row.notes.length && !row.event_ids?.length)}>
-      <summary className="sdetail__h">{MAP_EVIDENCE.arguments(items.length)}</summary>
+    <Disclosure className="source-citations source-arguments" key={at ? "at" : "all"} initial={!!at || items[0].id === origin || (!row.notes.length && !row.event_ids?.length)}
+      label={MAP_EVIDENCE.arguments(items.length)}>
       <ul className="srcnotes">
         {items.map((item) => (
           <li key={item.id} data-origin={origin === item.id ? "" : undefined}>
@@ -267,7 +268,7 @@ function PublishedArguments({ row, at }: { row: SourceRow | CitedRow; at?: Sourc
           </li>
         ))}
       </ul>
-    </details>
+    </Disclosure>
   );
 }
 
@@ -292,8 +293,7 @@ function Events({ ids, source, at }: { ids: string[]; source: string; at?: Sourc
   return (
     <section className="source-events">
       {citations.length > 0 && (
-        <details className="source-citations" open={!!at || citations[0].origin}>
-          <summary className="sdetail__h">{EVIDENCE.inComparisons(citations.length)}</summary>
+        <Disclosure className="source-citations" key={at ? "at" : "all"} initial={!!at || citations[0].origin} label={EVIDENCE.inComparisons(citations.length)}>
           <ul className="srcnotes">
             {citations.map(({ event, item, point, origin, pair, ref, link }) => (
               <li key={event.id + ":" + point.id + ":" + ref + ":" + item.edition} data-origin={origin ? "" : undefined}>
@@ -313,7 +313,7 @@ function Events({ ids, source, at }: { ids: string[]; source: string; at?: Sourc
               </li>
             ))}
           </ul>
-        </details>
+        </Disclosure>
       )}
       <h3 className="sdetail__h">{EVIDENCE.timeline} ({events.length})</h3>
       <ul className="srcnotes">
@@ -332,6 +332,28 @@ function Events({ ids, source, at }: { ids: string[]; source: string; at?: Sourc
         ))}
       </ul>
     </section>
+  );
+}
+
+/** The cited pages or times themselves, as a wrapped row of links; the first dozen until asked for all. */
+function LocationChoice({ row, places, at, all, video }: { row: string; places: SourceLocation[]; at?: SourceLocation; all: string; video: boolean }) {
+  const [whole, setWhole] = useState(false);
+  const FIRST = 12;
+  const index = at ? places.indexOf(at) : -1;
+  const list = whole || places.length <= FIRST + 2 || index >= FIRST ? places : places.slice(0, FIRST);
+  return (
+    <nav className="locs" aria-label={video ? EVIDENCE.chooseTime : EVIDENCE.choosePage}>
+      <a href={href(locationRoute(row))} aria-current={at ? undefined : "true"}>{all}</a>
+      {list.map((p) => (
+        <a key={locationNumber(p)} className="num" href={href(locationRoute(row, p))} aria-current={p === at ? "true" : undefined}
+          title={locationLabel(p)}>
+          {"page" in p ? p.page : EVIDENCE.time(p.second)}
+        </a>
+      ))}
+      {list.length < places.length && (
+        <button type="button" className="locs__all" onClick={() => setWhole(true)}>{EVIDENCE.showAll(places.length)}</button>
+      )}
+    </nav>
   );
 }
 
@@ -360,19 +382,11 @@ function Locations({ row, children }: { row: SourceRow | CitedRow; children: Rea
     ? notes[0].locator : undefined;
   return <>
     <div className="source-locations">
-      <label className="map-jump">
-        <span>{at ? locationLabel(at) : all} ▾</span>
-        <select aria-label={video ? EVIDENCE.chooseTime : EVIDENCE.choosePage} value={at ? locationNumber(at) : ""}
-          onChange={(event) => navigate(locationRoute(row.id, places.find((p) => String(locationNumber(p)) === event.target.value)))}>
-          <option value="">{all}</option>
-          {places.map((p) => <option key={locationNumber(p)} value={locationNumber(p)}>{locationLabel(p)}</option>)}
-        </select>
-      </label>
+      <LocationChoice row={row.id} places={places} at={at} all={all} video={video} />
       {at ? <>
         <a className="out" href={at.url} target="_blank" rel="noopener">
           {video ? EVIDENCE.playTime(locationLabel(at)) : EVIDENCE.openPage}<OutGlyph />
         </a>
-        <a href={href(locationRoute(row.id))}>{all}</a>
       </> : origin ? <a href={href(locationRoute(row.id, origin))}>
         {"page" in origin ? EVIDENCE.seePage(origin.page) : EVIDENCE.seeTime(locationLabel(origin))}
       </a> : <span>{video ? EVIDENCE.timeHelp : EVIDENCE.pageHelp}</span>}

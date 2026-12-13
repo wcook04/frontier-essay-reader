@@ -123,7 +123,7 @@ export function BackgroundPage({ route }: { route: Route }) {
                   <p className="where-line bg__links">
                     <a href={href({ view: "read", edition: id, pane: "notes" })}>Read the essay</a>
                     <a href={href({ view: "map" })}>Each claim on the reasoning map</a>
-                    <a href={href({ view: "compare" })}>Where the two essays meet</a>
+                    <a href={href({ view: "compare" })}>Where the essays differ and where they agree</a>
                   </p>
                 </Row>
               );

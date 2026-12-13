@@ -1,6 +1,6 @@
-// One line across the top: the site's name, the two essays as a switch, four views (Read, Compare,
+// One line across the top: Will Cook's plait and name (his home page), a short rule and the site's name, the two essays as a switch, four views (Read, Compare,
 // Reasoning map, Timeline), and a "More" menu that holds the other four views, search, what the site is and the
-// reading library. At the end: the "?" that starts the guided tour, the scheme, and whose site it is.
+// reading library. At the end: the "?" that starts the guided tour and the scheme.
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { EditionId } from "./api";
@@ -141,10 +141,17 @@ export function TopBar({ route, onSearch, onAbout }: { route: Route; onSearch():
     view === "read" ? href({ view: "read", edition: reading, pane: "notes" }) : href({ view } as Route);
   return (
     <header className="topbar">
-      <a className="topbar__mark" href={href({ view: "read", edition: reading, pane: "notes" })} translate="no" aria-label="Frontier Essay Reader">
-        <SiteMark />
-        <span className="topbar__name">Frontier Essay Reader</span>
-      </a>
+      <span className="fam-lockup">
+        <a className="fam-lockup__home topbar__owner" href={HOME} rel="author" aria-label="Will Cook, home page" title="All of Will Cook’s projects and videos">
+          <img src={`${import.meta.env.BASE_URL}plectis.svg`} alt="" width={24} height={24} />
+          <span className="fam-lockup__owner" translate="no">Will Cook</span>
+        </a>
+        <span className="fam-lockup__rule topbar__rule" aria-hidden="true" />
+        <a className="fam-lockup__site topbar__mark" href={href({ view: "read", edition: reading, pane: "notes" })} translate="no" aria-label="Frontier Essay Reader">
+          <SiteMark />
+          <span className="fam-lockup__name topbar__name">Frontier Essay Reader</span>
+        </a>
+      </span>
       <nav className="essay-switch" aria-label="Essay">
         {(["amodei", "openai"] as const).map((id) => {
           const on = route.view === "read" && route.edition === id;
@@ -212,10 +219,6 @@ export function TopBar({ route, onSearch, onAbout }: { route: Route; onSearch():
             )}
           </svg>
         </button>
-        <a className="topbar__owner" href={HOME} rel="author" title="All of Will Cook’s projects and videos">
-          <img src={`${import.meta.env.BASE_URL}plectis.svg`} alt="" width={24} height={24} />
-          <span translate="no">Will Cook</span>
-        </a>
       </div>
     </header>
   );

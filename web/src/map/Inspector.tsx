@@ -1,6 +1,6 @@
 // The panel over the right edge of the map. It opens only when there is something to show: a
 // selected claim with the author's sentences behind it and its links in words, a comparison
-// between the essays, or the list of places where the essays meet.
+// between the essays, or the list of points the essays are compared on.
 
 import { Fragment, useEffect, useRef } from "react";
 import { ComparisonActions, PairTest, Records } from "../compare/OutsideEvidence";
@@ -60,7 +60,6 @@ function Quote({ sentence, place, point, pair }: { sentence: string; place?: boo
 }
 
 function ComparisonRow({ c, onPin, onHoverRow }: { c: Comparison; onPin(id: string): void; onHoverRow?(id: string | null): void }) {
-  const corpus = useCorpus();
   return (
     <button
       type="button"
@@ -72,12 +71,9 @@ function ComparisonRow({ c, onPin, onHoverRow }: { c: Comparison; onPin(id: stri
       onFocus={() => onHoverRow?.(c.id)}
       onBlur={() => onHoverRow?.(null)}
     >
-      <span className="map-row__kind" title={STANCE[c.stance].label}>
-        <StanceMark stance={c.stance} /> {c.title}
-      </span>
-      <span className="topic map-row__topic">
-        <span className="topic__dot" />
-        {corpus.topic(c.topic_id).label}
+      <span className="map-row__kind">{c.title}</span>
+      <span className="map-row__stance">
+        <StanceMark stance={c.stance} /> {STANCE[c.stance].label}
       </span>
     </button>
   );
@@ -154,7 +150,7 @@ export function Panel({ model, selected, comparison, pairId, link, context, meet
     const chosen = c.pairs?.find((p) => p.id === pairId);
     const pairs = model.pairs.get(c.id)?.filter((e) => !chosen || edgeKey(e) === chosen.id);
     return (
-      <aside className="map-panel" aria-label="Where the essays meet">
+      <aside className="map-panel" aria-label={c.title}>
         <div className="map-panel__top">{close}</div>
         <p className="map-panel__stance">
           <span className="stance-tag" data-stance={c.stance}>
@@ -190,13 +186,13 @@ export function Panel({ model, selected, comparison, pairId, link, context, meet
                   {[pair.from, pair.to].map((id) => {
                     const member = model.claims.get(id)!;
                     return <button type="button" key={id} className="map-link__claim" onClick={() => onSelect(id)}>
-                      {corpus.short(member.edition)} · {member.title}
+                      <span className="map-link__who">{corpus.short(member.edition)}</span>{member.title}
                     </button>;
                   })}
                   {!chosen && <>
                     <span className="map-conn__says">{pair.reads_as ?? pair.why}</span>
                     <a className="comparison-link textlink" href={href({ view: "compare", row: c.id, pair: key })}>
-                      {MAP_COMPARE.pair} · {pair.label}
+                      {MAP_COMPARE.comparePassages(pair.label)}
                     </a>
                   </>}
                 </div>
@@ -321,7 +317,7 @@ export function Panel({ model, selected, comparison, pairId, link, context, meet
               </ul>
               {claim.comparisons.length > 0 && (
                 <section className="map-panel__sub">
-                  <h3 className="map-panel__h">Where {corpus.short(corpus.other(claim.edition))}’s essay meets it</h3>
+                  <h3 className="map-panel__h">{MAP_COMPARE.comparedWith(corpus.short(corpus.other(claim.edition)))}</h3>
                   <div className="map-rows">
                     {claim.comparisons.map((id) => (
                       <ComparisonRow key={id} c={model.comparisons.find((x) => x.id === id)!} onPin={onPin} />
@@ -353,21 +349,21 @@ export function Panel({ model, selected, comparison, pairId, link, context, meet
                     </button>
                     {r.edge.comparison_id && (
                       <a className="comparison-link textlink" href={href({ view: "compare", row: r.edge.comparison_id, pair: r.key })}>
-                        {MAP_COMPARE.label} · {model.comparisons.find((c) => c.id === r.edge.comparison_id)?.title}
+                        {MAP_COMPARE.comparePassages(r.edge.label)}
                       </a>
                     )}
                     {r.edge.note_id && <a className="textlink map-conn__read" data-link={r.key}
                       href={href({ view: "map", claim: claim.id, panel: "links", link: r.other })}>
-                      {MAP_COMPARE.link} · {r.edge.label}
+                      {MAP_COMPARE.readLink(r.edge.label)}
                     </a>}
                     <span className="map-conn__basis" data-basis={r.edge.basis}>
                       {r.edge.basis === "stated" ? MAP_EVIDENCE.stated : MAP_EVIDENCE.reading}
-                      {(r.edge.inferred_from ?? r.edge.stated_in)?.map((sid) => {
+                      {(r.edge.inferred_from ?? r.edge.stated_in)?.map((sid, i) => {
                         const block = edition.blocks.get(edition.marks.get(sid)!.block)!;
                         const position = block.sentence_ids.indexOf(sid) + 1;
                         return (
                           <span key={sid}>
-                            {" · "}
+                            {i === 0 ? " in " : ", "}
                             <a className="textlink" href={href({ view: "read", edition: claim.edition, sentence: sid, pane: "notes" })}
                               title={edition.text(sid)} aria-label={MAP_EVIDENCE.open + " — " + edition.text(sid)}>
                               {placeLabels(edition).get(sid)}{block.sentence_ids.length > 1 && "." + position}
@@ -441,10 +437,10 @@ export function Panel({ model, selected, comparison, pairId, link, context, meet
 
   if (!meet) return null;
   return (
-    <aside className="map-panel map-panel--list" aria-label="Where the essays meet">
+    <aside className="map-panel map-panel--list" aria-label={MAP_COMPARE.between}>
       <div className="map-panel__top">{close}</div>
       <p className="map-panel__text">
-        <strong>Where the essays meet.</strong> {numberWord(model.comparisons.length).replace(/^./, (c) => c.toUpperCase())} points, {numberWord(model.comparisons.filter((c) => c.stance === "differently" || c.stance === "disagree").length)} of them where the essays differ. Point at one to light its claims on both sides. Select it to read each author’s sentences.
+        {MAP_COMPARE.betweenLead(numberWord(model.comparisons.length).replace(/^./, (c) => c.toUpperCase()))}
       </p>
       <div className="map-rows">
         {model.comparisons.map((c) => (

@@ -251,12 +251,42 @@
   font-size: var(--fs-sm);
 }
 
-.source-locations .map-jump {
-  border: 1px solid var(--rule-control);
-  border-radius: var(--radius-m);
-  padding: 0.35rem 0.6rem;
-  color: var(--ink);
+/* The cited pages or times, as plain links in a wrapped row; the chosen one is marked in amber. */
+.locs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.2rem;
+  flex-basis: 100%;
   font-size: var(--fs-ui);
+}
+
+.locs a,
+.locs__all {
+  padding: 0.1rem 0.4rem;
+  border: 0;
+  border-radius: var(--radius-s, 6px);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.locs a:hover,
+.locs__all:hover {
+  color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+
+.locs a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  background: color-mix(in oklab, var(--lit-line) 22%, transparent);
+}
+
+.locs__all {
+  color: var(--ink);
 }
 
 .sdetail--location > :only-child {
@@ -543,12 +573,11 @@
   gap: 2px 0.4em;
 }
 
+/* The essay's name in its publisher's colour, as in the top bar. */
 .srow__whose {
-  color: var(--ink-3);
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
+  color: var(--essay-openai);
+  font-size: var(--fs-sm);
+  font-weight: 600;
 }
 
 .srcnotes li {
@@ -561,14 +590,13 @@
   overflow-wrap: anywhere;
 }
 
-.source-citations summary {
-  cursor: pointer;
-  color: var(--comparison);
+.source-citations.dis {
+  margin-top: 0;
 }
 
-/* A map argument belongs to one claim. Reserve blue for comparisons. */
-.source-arguments summary {
+.source-citations > .dis__head {
   color: var(--ink);
+  font-weight: 600;
 }
 
 .source-citations .srcnotes {

@@ -4,13 +4,14 @@
 // is shown apart from the essay's position. The essay summaries and the themes wait behind
 // openers at the foot.
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Comparison, EditionId } from "../api";
 import { useComparisons, useCorpus, useSynthesis } from "../corpus";
 import { Words } from "../read/Words";
 import { href, navigate, type Route } from "../router";
 import { numberWord, sentenceLabel } from "../sources/where";
-import { ComparisonActions, OutsideEvidence, PairTest, Records } from "./OutsideEvidence";
+import { ComparisonActions, OutsideEvidence, PairTest } from "./OutsideEvidence";
+import "./disclosure.css";
 import { COMPARISON, MAP_COMPARE, STANCE, STANCE_ORDER } from "../words";
 import { StanceMark } from "./StanceMark";
 import "./compare.css";
@@ -206,12 +207,51 @@ function Short({ text, mark }: { text: string; mark?: string }) {
   );
 }
 
+/** How many of each author's sentences to show at first: enough that the two columns end near the
+ * foot of the first column or of the shorter author's first three sentences, at least two where there
+ * are two. Where the columns stack, three each. */
+function fitQuotes(root: HTMLElement): Record<EditionId, number> {
+  const sides = SIDES.map((edition) => root.querySelector<HTMLElement>(`.pt__side[data-essay="${edition}"]`));
+  const quotes = sides.map((side) => [...(side?.querySelectorAll<HTMLElement>(".pt__quotes > li") ?? [])]);
+  const three = { amodei: Math.min(3, quotes[0].length), openai: Math.min(3, quotes[1].length) };
+  const crux = root.querySelector<HTMLElement>(".pt__crux");
+  if (!crux || !sides[0] || !sides[1] || Math.abs(sides[0].getBoundingClientRect().top - sides[1].getBoundingClientRect().top) > 2) return three;
+  const top = root.getBoundingClientRect().top;
+  const bottoms = quotes.map((list) => list.map((li) => li.getBoundingClientRect().bottom - top));
+  const shorter = Math.min(...bottoms.map((list) => (list.length ? list[Math.min(3, list.length) - 1] : 0)));
+  const target = Math.max(crux.getBoundingClientRect().bottom - top, shorter);
+  const pick = (list: number[]) => {
+    let best = Math.min(2, list.length);
+    for (let k = best + 1; k <= list.length; k++) if (Math.abs(list[k - 1] - target) < Math.abs(list[best - 1] - target)) best = k;
+    return best;
+  };
+  return { amodei: pick(bottoms[0]), openai: pick(bottoms[1]) };
+}
+
 function Point({ comparison, pairId, testing, open, onToggle }: { comparison: Comparison; pairId?: string; testing?: boolean; open: boolean; onToggle(): void }) {
   const corpus = useCorpus();
   const pair = open ? comparison.pairs?.find((p) => p.id === pairId) : undefined;
   const headings = pair?.titles ?? comparison.short;
   const sides = pair?.sides ?? comparison.sides;
   const tone = (sid: string) => corpus.editions[corpus.editionOf(sid) ?? "amodei"].marks.get(sid)?.topic_ids[0];
+
+  // Measured once all the sentences are laid out, before the page is painted, and again when the window changes width.
+  const box = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(() => window.innerWidth);
+  useEffect(() => {
+    if (!open) return;
+    const on = () => setWidth(window.innerWidth);
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, [open]);
+  const fitKey = `${pair?.id ?? ""}:${width}`;
+  const [fit, setFit] = useState<{ key: string; shown: Record<EditionId, number> } | null>(null);
+  const shown = fit?.key === fitKey ? fit.shown : null;
+  useLayoutEffect(() => {
+    if (open && !shown && box.current) setFit({ key: fitKey, shown: fitQuotes(box.current) });
+  }, [open, shown, fitKey]);
+  const [all, setAll] = useState<string[]>([]);
+
   return (
     <article id={`cmp-${comparison.id}`} className="pt" data-stance={comparison.stance} data-tone={comparison.topic_id} data-open={open ? "" : undefined}>
       <button type="button" className="pt__row" aria-expanded={open} onClick={onToggle}>
@@ -224,48 +264,63 @@ function Point({ comparison, pairId, testing, open, onToggle }: { comparison: Co
         ))}
       </button>
       {open && (
-        <div className="pt__more">
+        <div className="pt__more" ref={box}>
           <div className="pt__crux">
+            {pair ? <p><strong>{MAP_COMPARE.reading}.</strong> {pair.reading}</p> : <p>{comparison.crux}</p>}
             {!!comparison.pairs?.length && (
-              <label className="pt__choose map-jump comparison-link">
-                <span>{pair?.label ?? MAP_COMPARE.all} ▾</span>
-                <select aria-label={MAP_COMPARE.choosePair} value={pair?.id ?? ""}
-                  onChange={(event) => navigate({ view: "compare", row: comparison.id, pair: event.target.value || undefined })}>
-                  <option value="">{MAP_COMPARE.all}</option>
-                  {comparison.pairs.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
-                </select>
-              </label>
+              <nav className="pt__links" aria-label={COMPARISON.pairs}>
+                <p className="pt__links-head">{COMPARISON.pairs}</p>
+                <ul>
+                  <li>
+                    <a href={href({ view: "compare", row: comparison.id })} aria-current={pair ? undefined : "true"}>{COMPARISON.allPassages}</a>
+                  </li>
+                  {comparison.pairs.map((p) => (
+                    <li key={p.id}>
+                      <a href={href({ view: "compare", row: comparison.id, pair: p.id })} aria-current={p.id === pair?.id ? "true" : undefined}>{p.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             )}
-            {pair ? <p><strong>{MAP_COMPARE.reading}.</strong> {pair.reading}</p> : comparison.crux}
             <ComparisonActions point={comparison} pair={pair?.id}>
               <a className="textlink comparison-link" href={href({ view: "map", row: comparison.id, pair: pair?.id, test: testing })}>{MAP_COMPARE.map}</a>
-              {pair && <a className="textlink comparison-link" href={href({ view: "compare", row: comparison.id })}>{MAP_COMPARE.overview}</a>}
             </ComparisonActions>
             {pair && <PairTest point={comparison} pair={pair} />}
           </div>
-          {SIDES.map((edition) => (
-              <div key={edition} className="pt__side">
-                {!pair && <>
+          {SIDES.map((edition) => {
+            const key = `${pair?.id ?? ""}:${edition}`;
+            const whole = all.includes(key);
+            const count = shown && !whole ? shown[edition] : sides[edition].length;
+            const rest = sides[edition].length - (shown ? shown[edition] : sides[edition].length);
+            return (
+              <div key={edition} className="pt__side" data-essay={edition}>
+                {!pair && (
                   <p className="pt__position">{!comparison.positions[edition].startsWith(corpus.short(edition)) && <span className="pt__who">{corpus.short(edition)}</span>}{comparison.positions[edition]}</p>
-                  <OutsideEvidence point={comparison} side={edition} />
-                </>}
-                <details className="pt__passages" key={pair?.id ?? ""} open={!!pair || sides[edition].length <= 3}>
-                  <summary>{COMPARISON.quotes(corpus.short(edition), sides[edition].length)}</summary>
-                  <ul className="pt__quotes">
-                    {sides[edition].map((sid) => (
-                      <li key={sid}>
-                        <a className="quote" data-tone={tone(sid)} href={href({ view: "read", edition, sentence: sid, pane: "compare", row: comparison.id, pair: pair?.id })}>
-                          <Words edition={corpus.editions[edition]} sentence={sid} />
-                        </a>
-                        <a className="pt__sources textlink" href={href({ view: "read", edition, sentence: sid, pane: "sources", row: comparison.id, pair: pair?.id })}
-                          title={COMPARISON.passages}>{COMPARISON.sources}</a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
+                )}
+                <ul className="pt__quotes" aria-label={COMPARISON.quotes(corpus.short(edition))}>
+                  {sides[edition].slice(0, count).map((sid) => (
+                    <li key={sid}>
+                      <a className="quote" data-tone={tone(sid)} href={href({ view: "read", edition, sentence: sid, pane: "compare", row: comparison.id, pair: pair?.id })}>
+                        <Words edition={corpus.editions[edition]} sentence={sid} />
+                      </a>
+                      <a className="pt__sources" href={href({ view: "read", edition, sentence: sid, pane: "sources", row: comparison.id, pair: pair?.id })}
+                        title={COMPARISON.passages}>{COMPARISON.sources}</a>
+                    </li>
+                  ))}
+                </ul>
+                {rest > 0 && (
+                  <div className="dis pt__rest" data-open={whole ? "" : undefined}>
+                    <button type="button" className="dis__head" aria-expanded={whole}
+                      onClick={() => setAll(whole ? all.filter((each) => each !== key) : [...all, key])}>
+                      <span className="dis__mark" aria-hidden="true" />
+                      <span className="dis__text">{whole ? COMPARISON.fewerQuotes : COMPARISON.moreQuotes(rest)}</span>
+                    </button>
+                  </div>
+                )}
+                <OutsideEvidence point={comparison} side={edition} pair={pair?.id} />
               </div>
-            ))}
-          {pair && <Records point={comparison} pair={pair.id} />}
+            );
+          })}
         </div>
       )}
     </article>

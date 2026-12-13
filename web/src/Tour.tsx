@@ -104,8 +104,8 @@ const STEPS: Step[] = [
     at: reading,
     target: first(".mode-switch"),
     sides: ["below", "left", "above"],
-    title: READING.tour.pin,
-    body: <p>{READING.tour.pinText}</p>,
+    title: READING.tour.mode,
+    body: <p>{READING.tour.modeText}</p>,
     yours: (
       <>
         <span className="tour__keys">

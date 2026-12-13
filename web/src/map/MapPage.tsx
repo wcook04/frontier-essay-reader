@@ -1,12 +1,13 @@
 // The reasoning map: both essays' claims side by side on one canvas that takes the whole width,
-// one quiet row above it (what a card and an arrow are, the four kinds of line, topics, where the
-// essays meet, zoom), and a panel beside or below the diagram that opens only for a selected claim, a
-// comparison, or the list of places where the essays meet. The address holds the selected claim.
+// one quiet row above it (what to do, the four kinds of line, two switches for the links between the
+// essays and for the topic key, zoom), and a panel beside or below the diagram that opens only for a
+// selected claim, a comparison, or the list of points the essays are compared on. The address holds
+// the selected claim.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useCorpus, useGraph } from "../corpus";
 import { navigate, type Route } from "../router";
-import { MAP_COMPARE, RELATION } from "../words";
+import { MAP_COMPARE, READING, RELATION } from "../words";
 import { Panel, type PanelTab } from "./Inspector";
 import { MapCanvas, type CameraApi, type MapFocus } from "./MapCanvas";
 import { buildModel, edgeKey } from "./model";
@@ -19,6 +20,16 @@ const KEY: { rel: "supports" | "qualifies" | "illustrates" | "addresses"; words:
   { rel: "illustrates", words: RELATION.illustrates.name },
   { rel: "addresses", words: RELATION.addresses.name },
 ];
+
+/** A two-state switch drawn in the site's style: a small track and knob, then its words. */
+function Switch({ on, tip, onChange, children }: { on: boolean; tip: string; onChange(on: boolean): void; children: ReactNode }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} className="map-switch" title={tip} onClick={() => onChange(!on)}>
+      <span className="map-switch__track" aria-hidden="true"><span className="map-switch__knob" /></span>
+      {children}
+    </button>
+  );
+}
 
 export function MapPage({ route }: { route: Route }) {
   const corpus = useCorpus();
@@ -43,6 +54,9 @@ export function MapPage({ route }: { route: Route }) {
   const [hoverRow, setHoverRow] = useState<string | null>(null);
   const [hoverTopic, setHoverTopic] = useState<string | null>(null);
   const [topicsOpen, setTopicsOpen] = useState(false);
+  useEffect(() => {
+    if (!topicsOpen) setHoverTopic(null);
+  }, [topicsOpen]);
   // The panel's tab is kept from claim to claim: selecting another claim changes the claim, not the tab.
   const panel = route.view === "map" ? route.panel : undefined;
   const tab: PanelTab = panel === "evidence" ? "others" : panel ?? "essay";
@@ -68,7 +82,7 @@ export function MapPage({ route }: { route: Route }) {
     setHoverRow(null);
     navigate({ view: "map", row: id });
   };
-  /** Close what the panel shows: a comparison or claim first; the list of meeting places last. */
+  /** Close what the panel shows: a comparison or claim first; the list of points last. */
   const close = () => {
     if (link && selected) {
       select(selected);
@@ -86,7 +100,6 @@ export function MapPage({ route }: { route: Route }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || e.defaultPrevented || document.querySelector("dialog[open]")) return;
-      if (topicsOpen) return setTopicsOpen(false);
       close();
     };
     window.addEventListener("keydown", onKey);
@@ -104,19 +117,6 @@ export function MapPage({ route }: { route: Route }) {
     row?.focus({ preventScroll: true });
     row?.closest(".map-conn")?.scrollIntoView({ block: "center", behavior: "instant" });
   }, [link, panel, selected]);
-
-  // The topics popover closes on a click outside it.
-  useEffect(() => {
-    if (!topicsOpen) {
-      setHoverTopic(null);
-      return;
-    }
-    const away = (e: PointerEvent) => {
-      if (!(e.target as HTMLElement).closest(".map-topics")) setTopicsOpen(false);
-    };
-    document.addEventListener("pointerdown", away);
-    return () => document.removeEventListener("pointerdown", away);
-  }, [topicsOpen]);
 
   const focus = useMemo<MapFocus | null>(() => {
     if (!model) return null;
@@ -144,8 +144,9 @@ export function MapPage({ route }: { route: Route }) {
       return { cards, edges };
     }
     if (meet) {
+      // Only the cards: lighting the arrows among them in amber would read as a selection.
       const cards = new Set([...model.claims.values()].filter((c) => c.comparisons.length > 0).map((c) => c.id));
-      return { cards, edges: between(cards) };
+      return { cards, edges: new Set<string>() };
     }
     return null;
   }, [model, hoverTopic, hoverRow, pinned, pair, link, selected, meet]);
@@ -163,66 +164,17 @@ export function MapPage({ route }: { route: Route }) {
               {words}
             </li>
           ))}
-          <li className="map-key__item comparison-link">
-            <span className="rel-line" data-rel="comparison" />{MAP_COMPARE.key}
-          </li>
         </ul>
         <div className="map-head__tools">
-          <label className="control map-head__btn map-jump">
-            {MAP_COMPARE.claims}
-            <select aria-label={MAP_COMPARE.jump} value={selected ?? ""} onChange={(event) => {
-              setTopicsOpen(false);
-              setMeet(false);
-              select(event.target.value);
-            }}>
-              <option disabled value="">{MAP_COMPARE.jump}</option>
-              {(["amodei", "openai"] as const).map((id) => (
-                <optgroup key={id} label={corpus.short(id)}>
-                  {model.byEdition[id].map((claim) => <option key={claim} value={claim}>{model.claims.get(claim)!.title}</option>)}
-                </optgroup>
-              ))}
-            </select>
-          </label>
-          <div className="map-topics">
-            <button type="button" className="control map-head__btn" aria-expanded={topicsOpen} onClick={() => setTopicsOpen((o) => !o)}>
-              Topics
-            </button>
-            {topicsOpen && (
-              <div className="map-topics__pop" role="group" aria-label="Topic colours">
-                {corpus.topicGroups.map((family) => (
-                  <div key={family.id} className="map-topics__family">
-                    <p className="map-topics__name">{family.name}</p>
-                    {family.topics.map((id) => (
-                      <button
-                        key={id}
-                        type="button"
-                        className="topic map-topics__topic"
-                        data-tone={id}
-                        onPointerEnter={() => setHoverTopic(id)}
-                        onPointerLeave={() => setHoverTopic(null)}
-                        onFocus={() => setHoverTopic(id)}
-                        onBlur={() => setHoverTopic(null)}
-                      >
-                        <span className="topic__dot" />
-                        {corpus.topic(id).label}
-                      </button>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-          <button
-            type="button"
-            className="control map-head__btn"
-            aria-pressed={meet}
-            onClick={() => {
-              setMeet(!meet || !!selected || !!pinned);
-              clearSelection();
-            }}
-          >
-            Where the essays meet
-          </button>
+          <Switch on={meet} tip={MAP_COMPARE.betweenTip} onChange={(on) => {
+            setMeet(on);
+            // Turning the links on shows their list; turning them off closes a point opened from it.
+            if (on || pinned) clearSelection();
+          }}>
+            <span className="map-switch__line comparison-link"><span className="rel-line" data-rel="comparison" /></span>
+            {MAP_COMPARE.between}
+          </Switch>
+          <Switch on={topicsOpen} tip={MAP_COMPARE.topicsTip} onChange={setTopicsOpen}>{READING.topics}</Switch>
           <span className="map-head__zoom">
             <button type="button" className="control control--plain map-head__btn map-head__btn--icon" onClick={() => camera.current?.zoomBy(1 / 1.25)} aria-label="Zoom out" title="Zoom out">
               −
@@ -230,11 +182,36 @@ export function MapPage({ route }: { route: Route }) {
             <button type="button" className="control control--plain map-head__btn map-head__btn--icon" onClick={() => camera.current?.zoomBy(1.25)} aria-label="Zoom in" title="Zoom in">
               +
             </button>
-            <button type="button" className="control map-head__btn" onClick={() => camera.current?.fit()} title={focused ? MAP_COMPARE.fitPair : MAP_COMPARE.fit}>
+            <button type="button" className="control control--plain map-head__btn" onClick={() => camera.current?.fit()} title={focused ? MAP_COMPARE.fitPair : MAP_COMPARE.fit}>
               Fit
             </button>
           </span>
         </div>
+        {topicsOpen && (
+          <div className="map-topics" role="group" aria-label="Topic colours">
+            {corpus.topicGroups.map((family) => (
+              <div key={family.id} className="map-topics__family">
+                <span className="map-topics__name">{family.name}</span>
+                {family.topics.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className="topic map-topics__topic"
+                    data-tone={id}
+                    data-on={hoverTopic === id ? "" : undefined}
+                    onPointerEnter={() => setHoverTopic(id)}
+                    onPointerLeave={() => setHoverTopic(null)}
+                    onFocus={() => setHoverTopic(id)}
+                    onBlur={() => setHoverTopic(null)}
+                  >
+                    <span className="topic__dot" />
+                    {corpus.topic(id).label}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
       <div className="map-body">
         <MapCanvas model={model} selected={selected} focus={focus} pinned={pinned} pair={pair} focused={focused && !hoverTopic} peers={meet && !pinned && !selected} camera={camera} hot={hot} onHot={setHot} onSelect={select} onBackground={clearSelection} />

@@ -63,8 +63,7 @@ def check_graph_ports(browser):
         try:
             page.goto(URL + "/#/read/amodei", wait_until="domcontentloaded")
             page.locator(".s[data-s]").nth(6).click()
-            assert not page.locator(".lg").count()
-            page.get_by_role("button", name="Show graph").click()
+            # The graph is on by default on a wide screen.
             graph = page.locator(".lg__world")
             subject = graph.locator(".lg__subject", has_text="Choices can reduce AI risk")
             subject.wait_for()
@@ -131,16 +130,22 @@ def check_reading_space(browser):
         answer = page.locator(".ask[data-open]", has_text="What would show")
         answer.wait_for()
         page.evaluate("document.fonts.ready")
-        assert not page.locator(".lg").count()
+        page.locator(".lg").wait_for()
         page.locator(".esrc__line").first.wait_for()
         sid = "fourteen-day-experiment.s01"
+        # The explanation comes from its own small file; the graph adds this sentence's full record
+        # and nothing else: no shared graph, no other sentence, no catalogue.
         assert data + contexts[sid]["path"] in requests
-        assert not (full | heavy).intersection(requests), "Context must not load a graph, full statements or the catalogue"
-        assert page.locator(".pane__body").evaluate("""body => {
+        assert full.intersection(requests) == {data + statements[sid]["path"]}
+        assert not heavy.intersection(requests), "Context must not load the shared graph or the catalogue"
+        page.wait_for_function("""() => {
+            const body = document.querySelector(".pane__body");
             const bounds = body.getBoundingClientRect();
             const lead = body.querySelector(".context__lead").getBoundingClientRect();
             const question = body.querySelector(".ask[data-open]").getBoundingClientRect();
-            return lead.top >= bounds.top && question.bottom <= bounds.bottom + 1;
+            // The answer is in view; the explanation stays above it when both fit beside the graph.
+            const both = question.bottom - lead.top <= bounds.height + 1;
+            return question.top >= bounds.top - 1 && question.bottom <= bounds.bottom + 1 && (!both || lead.top >= bounds.top - 1);
         }""")
         # Scrolling on past a pinned passage should never cost the reader the answer.
         page.mouse.move(310, 400)
@@ -150,20 +155,45 @@ def check_reading_space(browser):
         page.wait_for_function('document.querySelector(".s[data-pin]").getBoundingClientRect().top > 56')
         assert page.url == link
         answer.wait_for()
-        page.get_by_role("button", name="Show graph").click()
-        page.locator(".lg").wait_for()
-        assert full.intersection(requests) == {data + statements[sid]["path"]}
-        assert not heavy.intersection(requests)
-        page.reload()
-        page.locator(".lg").wait_for()
-        page.get_by_role("tab", name="Timeline").click()
-        page.get_by_role("button", name="Show graph").wait_for()
+        # The Graph switch turns the graph off; the choice is kept over a reload and on every tab.
+        switch = page.get_by_role("switch", name="Graph")
+        assert switch.get_attribute("aria-checked") == "true"
+        switch.click()
         assert not page.locator(".lg").count()
+        page.reload()
+        answer.wait_for()
+        assert switch.get_attribute("aria-checked") == "false" and not page.locator(".lg").count()
+        page.get_by_role("tab", name="Timeline").click()
+        assert not page.locator(".lg").count()
+        switch.click()
+        page.locator(".lg").wait_for()
         page.get_by_role("tab", name="Context").click()
-        page.get_by_role("button", name="Hide graph").click()
-        page.get_by_role("button", name="Follow as I scroll").click()
-        page.get_by_role("button", name="Pin notes").click()
+        page.locator(".lg").wait_for()
+        # Auto select and Manual: one switch, Escape returns to Auto select.
+        auto = page.get_by_role("button", name="Auto select")
+        manual = page.get_by_role("button", name="Manual")
+        assert manual.get_attribute("aria-pressed") == "true"
+        auto.click()
+        page.wait_for_function("document.querySelector('.pane').dataset.state !== 'selected'")
+        assert auto.get_attribute("aria-pressed") == "true"
+        manual.click()
         page.locator(".s[data-pin]").wait_for()
+        page.keyboard.press("Escape")
+        page.wait_for_function("!document.querySelector('.s[data-pin]')")
+        manual.click()
+        page.locator(".s[data-pin]").wait_for()
+        assert not page.locator(".pane select, .contents select").count(), "No dropdown in the reading view"
+        # A sentence that makes two claims names both above the graph; the drawn one is marked.
+        page.goto(URL + "/#/read/amodei/fourteen-day-experiment.s02?q=1")
+        claims = page.locator(".dock__claim")
+        claims.nth(1).wait_for()
+        assert claims.count() == 2 and claims.nth(0).get_attribute("aria-pressed") == "true"
+        claims.nth(1).click()
+        page.wait_for_function("document.querySelectorAll('.dock__claim')[1].getAttribute('aria-pressed') === 'true'")
+        chosen = page.evaluate("new URLSearchParams(location.hash.split('?')[1]).get('c')")
+        assert chosen == "review-time", chosen
+        page.locator(".pane__map").click()
+        page.wait_for_selector('.map-card[data-selected][data-claim="review-time"]')
     finally:
         page.close()
 
@@ -185,6 +215,15 @@ def check_reading_space(browser):
             }""")
         phone.get_by_role("tab", name="Context").click()
         assert phone.locator(".pane__body").evaluate("body => body.scrollTop") == 0
+        assert not phone.locator(".lg").count(), "A phone has no graph"
+        # A sentence that makes two claims lists them as rows that open each on the map.
+        phone.goto(URL + "/#/read/amodei/fourteen-day-experiment.s02?q=1")
+        phone.locator(".ask[data-open]").wait_for()
+        phone.get_by_role("button", name="See this sentence’s claims on the map").click()
+        rows = phone.locator(".ask[data-narrow][data-open] a")
+        assert rows.count() == 2, rows.count()
+        rows.nth(1).click()
+        phone.wait_for_selector('.map-card[data-selected][data-claim="review-time"]')
         print("reading space", "explanation, answer, return, graph preferences and phone selection")
     finally:
         phone.close()
@@ -225,6 +264,15 @@ def check_loading_answer(browser):
         page.close()
 
 
+def open_records(scope):
+    """Open every closed list of outside records in scope. One opener can open its neighbours too."""
+    for _ in range(6):
+        closed = scope.locator(".map-records .dis__head[aria-expanded=false]")
+        if not closed.count():
+            return
+        closed.first.click()
+
+
 def check_passage_retry(browser):
     """Recover from a missing response in place, even after an idle prefetch fails."""
     page = browser.new_page(viewport={"width": 1269, "height": 715}, reduced_motion="reduce")
@@ -236,7 +284,10 @@ def check_passage_retry(browser):
         contexts = page.request.get(data + manifest["context_index"]["path"]).json()
         sid = "fourteen-day-experiment.s01"
         link = URL + "/#/read/amodei/" + sid + "?q=2"
+        statements = page.request.get(data + manifest["statement_index"]["path"]).json()
+        # The explanation and the full record (which the graph asks for) both fail once.
         page.route(data + contexts[sid]["path"], lambda route: route.abort(), times=1)
+        page.route(data + statements[sid]["path"], lambda route: route.abort(), times=1)
         neighbour = data + contexts["fourteen-day-experiment.s02"]["path"]
         page.route(neighbour, lambda route: route.abort(), times=1)
         with page.expect_event("requestfailed", predicate=lambda r: r.url == neighbour):
@@ -310,15 +361,15 @@ def check_linked_views(browser):
         page.locator(".map-word[data-compare]").click()
         # Keep the editorial question separate from the dated accounts. Its
         # notes must lead to the precise passages and back to this same link.
-        page.locator(".pt .pair-test summary").click()
+        page.locator(".pt .pair-test .dis__head").click()
         test_url = page.url
         assert test_url.endswith("&test=1")
         page.get_by_text("Show on the reasoning map", exact=True).click()
-        page.locator(".map-panel .pair-test[open]").wait_for()
+        page.locator(".map-panel .pair-test[data-open]").wait_for()
         page.locator(".map-word[data-compare]").click()
         page.wait_for_url(test_url)
         for i, pdf in enumerate((35, 85)):
-            note = page.locator(".pt .pair-test[open] li").nth(i)
+            note = page.locator(".pt .pair-test[data-open] li").nth(i)
             note.locator(f'a.out[href$="#page={pdf}"]').wait_for()
             note.locator('a[href*="/read/"]').click()
             opened = page.locator(".snote[data-open]")
@@ -326,9 +377,9 @@ def check_linked_views(browser):
             opened.get_by_role("link", name="Back to the comparison").click()
             page.wait_for_url(test_url)
         page.reload()
-        page.locator(".pt .pair-test[open] summary").click()
-        page.locator(".pt .map-records summary").click()
-        page.locator(".pt .map-records li", has_text="21.57%").locator(".elsewhere__lead").click()
+        page.locator(".pt .pair-test[data-open] .dis__head").click()
+        open_records(page.locator(".pt"))
+        page.locator(".pt .map-records li", has_text="21.57%").locator(".outside__date").click()
         passage = page.locator(".ev__cited li[data-chosen]")
         passage.locator('a[href$="#page=85"]').wait_for()
         assert page.locator(".tlp__rows .ev").count() == 2
@@ -340,7 +391,7 @@ def check_linked_views(browser):
         assert "7.46%" in entry.inner_text()
         page.get_by_role("link", name="See citations on PDF page 85").click()
         page.locator(".sdetail--location .source-citations li", has_text="21.57%").wait_for()
-        assert page.locator(".source-locations select").input_value() == "85"
+        assert page.locator(".locs a[aria-current]").inner_text().strip() == "85"
         page.go_back()
         entry.get_by_text("Back to the cited passage", exact=False).click()
         page.wait_for_url(record_url)
@@ -369,32 +420,29 @@ def check_linked_views(browser):
         page.goto(URL + "/#/sources?s=ref-f9e9a266567f4114")
         page.wait_for_selector("#src-s-63d18346c1[data-open]")
         assert page.locator(".srow[data-open]").count() == 1
-        page.goto(URL + "/#/map")
-        page.get_by_label("Find a claim").select_option("oa-monitorability")
+        page.goto(URL + "/#/map?c=oa-monitorability")
         page.wait_for_selector(".map-panel--claim")
-        page.get_by_role("button", name="Where the essays meet").click()
+        page.get_by_role("switch", name="Links between the essays").click()
         page.locator(".map-row", has_text="What work does each company").click()
         page.wait_for_selector(".map-conn[data-compare=company-pauses]")
-        canvas = page.locator(".map-canvas").bounding_box()
-        panel = page.locator(".map-panel").bounding_box()
-        assert canvas["width"] == panel["width"] and canvas["y"] + canvas["height"] <= panel["y"] + 1
         page.get_by_text("Read the comparison", exact=True).click()
         point = page.locator("#cmp-company-pauses[data-open]")
         page.wait_for_function("""() => {
           const top = document.querySelector('#cmp-company-pauses[data-open]')?.getBoundingClientRect().top;
           return top >= document.querySelector('.topbar').offsetHeight && top < innerHeight * 0.6;
         }""")
+        open_records(point)
         assert point.locator('a[href$="#page=24"]').count() == 1
         # Five blue links share this question. Only one singles out the footnote.
-        focus = point.get_by_label("Choose a link between the essays")
-        focus.select_option(label="access and workloads")
-        point.locator(".pair-test summary").click()
+        links = point.locator(".pt__links")
+        links.get_by_role("link", name="access and workloads").click()
+        point.locator(".pair-test .dis__head").click()
         restart = point.get_by_role("link", name="OpenAI reports an October restart", exact=True)
         restart.wait_for()
         assert restart.evaluate("a => a.getClientRects().length === 1")
-        focus.select_option(label="what kept running")
+        links.get_by_role("link", name="what kept running").click()
         page.reload()
-        assert "smaller-research-continues" in focus.input_value()
+        assert "smaller-research-continues" in links.locator("a[aria-current]").get_attribute("href")
         assert point.locator(".pt__quotes .quote").count() == 2
         point.locator('a.quote[href*="oa-reported-pause.s02"]').click()
         page.locator('.compare__row:first-child a.quote[href*="fn-8.s01"]').wait_for()
@@ -404,7 +452,8 @@ def check_linked_views(browser):
         page.locator('.essay-switch__option[data-essay="openai"][href*="pair="]').click()
         page.wait_for_url("**/read/openai/oa-reported-pause.s02?v=sources&r=company-pauses&pair=*")
         page.goto(URL + "/#/compare?r=company-pauses&pair=unknown")
-        assert focus.input_value() == ""
+        assert "pair=" not in point.locator(".pt__links a[aria-current]").get_attribute("href")
+        open_records(point)
         assert point.locator('a[href$="#page=24"]').count() == 1
         page.keyboard.press("/")
         field = page.locator(".search__field")
@@ -475,7 +524,7 @@ def check_linked_views(browser):
 
         # A reading on one passage must not inherit the other links from the same PDF.
         page.goto(URL + "/#/timeline?later=1")
-        page.locator(".tlp__filter input").fill("missing parentheses")
+        page.locator("input.tlp__filter, .tlp__filter input").fill("missing parentheses")
         page.locator(".tlp .ev__head").click()
         later = page.locator(".tlp__year--later .ev[data-open]")
         later.locator('a[href$="#page=98"]').wait_for()
@@ -484,7 +533,7 @@ def check_linked_views(browser):
         page.wait_for_selector('.map-card[data-claim="oa-monitoring-trend"]')
         page.go_back()
         later.locator(".ev__quote a").wait_for()
-        assert page.locator(".tlp__filter input").input_value() == "missing parentheses"
+        assert page.locator("input.tlp__filter, .tlp__filter input").input_value() == "missing parentheses"
         later.locator(".ev__quote a").click()
         page.locator('.stl .ev[data-open] a[href*="later=1"]').click()
         later.locator('.ev__more a[href*="timeline?e="]').click()
@@ -493,7 +542,7 @@ def check_linked_views(browser):
         # This sentence belongs to several comparisons. Follow one specific point
         # through a dated source and across both essays, including a page reload.
         page.goto(URL + "/#/map?r=waiting-versus-capability")
-        page.locator(".map-records summary").click()
+        page.locator(".map-records .dis__head").click()
         assert page.locator('.map-records a[href$="#page=29"]').count() == 1
         page.locator('.map-records a[href*="timeline?e=anthropic-institute"]').click()
         page.locator('.ev[data-open] .ev__more a[href*="recursive-speed-limit.s08"]').first.click()
@@ -519,6 +568,9 @@ def check_linked_views(browser):
 
         page.goto(URL + "/#/read/amodei/risk-is-shaped.s01?v=sources")
         group = page.locator(".srcs--answers .src", has_text="Excessive Agency")
+        # Each source is one row; the questions it answers open on request.
+        assert not group.locator(".src__answer").count()
+        group.get_by_role("button", name="Show the questions it answers").click()
         assert group.locator(".src__answer").first.inner_text()
         assert group.locator(".src__answer").count() == 2
         assert "Complete mediation" in group.inner_text()
@@ -541,8 +593,10 @@ def check_linked_views(browser):
         page.goto(URL + "/#/map?c=speed-pressure&v=evidence&n=case-for-pacing.s01%23slope")
         page.locator('.map-panel .snote[data-open] a[href*="read/amodei/"]').click()
         page.locator('.pane .snote[data-open] a[href$="#page=39"]').wait_for()
-        page.goto(URL + "/#/read/amodei/safety-thresholds.s02")
-        page.locator(".pane__map select").select_option("safety-gate-policy")
+        page.goto(URL + "/#/read/amodei/safety-thresholds.s02?v=notes&q=1")
+        # On a narrow screen a sentence's two claims are rows under Context, each opening on the map.
+        page.get_by_role("button", name="See this sentence’s claims on the map").click()
+        page.locator('.ask[data-narrow][data-open] a[href*="safety-gate-policy"]').click()
         page.wait_for_selector('.map-card[data-selected][data-claim="safety-gate-policy"]')
         page.wait_for_selector('.map-word[data-compare="safe-or-capped"]')
         # The comparison groups three accounts under one event. Following the
@@ -552,16 +606,21 @@ def check_linked_views(browser):
         scope = page.locator(".tlp__scope--comparison")
         scope.wait_for()
         assert page.locator(".tlp .ev").count() == 5
-        field = page.locator(".tlp__filter input")
+        field = page.locator("input.tlp__filter, .tlp__filter input")
         for phrase in ("25 September 2026", "16 November 2026", "paragraph 85"):
             field.fill(phrase)
             assert page.locator(".tlp .ev").count() == 1
         field.fill("")
         scope.locator('a[href="#/compare?r=company-pauses"]').click()
+        point.wait_for()
+        open_records(point)
         point.locator('a[href*="timeline?e=e-2026-09-20-b"][href$="ref=5"]').click()
         selected = page.locator(".ev__cited li[data-chosen]")
         selected.locator('a[href$="#page=24"]').wait_for()
         page.reload()
+        # The event's sources are drawn after the reload: wait for the chosen one before reading it.
+        selected.locator('a[href$="#page=24"]').wait_for()
+        selected.get_by_text("16 November 2026").wait_for()
         assert "16 November 2026" in selected.inner_text()
         assert page.locator(".ev__cited > ul > li").count() == 3
         page.goto(URL + "/#/timeline?e=e-2026-09-20-b&r=benefit-and-control")
@@ -663,7 +722,6 @@ with sync_playwright() as p:
     show("deep link   ")
     page.keyboard.press("e")
     show("key e       ")
-    page.get_by_role("button", name="Show graph").click()
     page.click(".lg .lg__group .claim")
     show("graph card  ")
     page.go_back()
@@ -730,7 +788,7 @@ with sync_playwright() as p:
       const box = (s) => document.querySelector(s).getBoundingClientRect();
       const frame = box('.dock__canvas');
       const cards = [...document.querySelectorAll('.lg .claim')].map(c => c.getBoundingClientRect());
-      return {gap: Math.round(box('.dock').top - box('.pane__body').bottom), bar: document.querySelector('.dock__bar').innerText.replace(/\\s+/g, ' '),
+      return {gap: Math.round(box('.dock').top - box('.pane__bar').bottom), bar: document.querySelector('.pane__bar').innerText.replace(/\\s+/g, ' '),
               cards: cards.length, cut: cards.filter(c => c.top < frame.top || c.bottom > frame.bottom || c.left < frame.left || c.right > frame.right).length,
               foot: Math.round(box('.pane').bottom - box('.dock').bottom), under_list: document.querySelectorAll('.context > .context__other').length};
     })()"""))
@@ -740,14 +798,14 @@ with sync_playwright() as p:
     page.wait_for_selector(".lg .lg__group .claim")
     page.wait_for_timeout(500)
     start = page.evaluate("scrollY")
-    marks = "({point: document.querySelectorAll('.s[data-claim-point]').length, open: document.querySelectorAll('.s[data-claim]').length, back: document.querySelector('.dock__back')?.innerText ?? null, home: document.querySelectorAll('.lg__card[data-home]').length, moved: Math.abs(scrollY - %d) > 400})" % start
+    marks = "({point: document.querySelectorAll('.s[data-claim-point]').length, open: document.querySelectorAll('.s[data-claim]').length, back: document.querySelector('.pane__back')?.innerText ?? null, home: document.querySelectorAll('.lg__card[data-home]').length, moved: Math.abs(scrollY - %d) > 400})" % start
     page.hover(".lg .claim:has-text('Unreleased models')")
     page.wait_for_timeout(250)
     print("card pointed", page.evaluate(marks))
     page.click(".lg .claim:has-text('Safety law needs')")
     page.wait_for_timeout(1200)
     print("card opened ", page.evaluate(marks))
-    page.click(".dock__back")
+    page.click(".pane__back")
     page.wait_for_timeout(1200)
     page.mouse.move(5, 300)
     print("card back   ", page.evaluate(marks))
@@ -843,13 +901,13 @@ with sync_playwright() as p:
     assert len(strokes) == 2, strokes
     bridge.click()
     point = page.locator("#cmp-monitoring-control[data-open]")
-    selected = point.get_by_label("Choose a link between the essays").input_value()
-    assert selected and point.locator(".pt__passages[open]").count() == 2
+    selected = point.locator(".pt__links a[aria-current]").get_attribute("href")
+    assert "pair=" in selected and point.locator(".pt__quotes").count() == 2
     point.locator('a[href^="#/map?r=monitoring-control&pair="]').click()
     page.wait_for_selector('.map-word[data-compare="monitoring-control"]')
     assert page.locator(".map-word").count() == 1
     page.locator(".map-panel a[href*='compare?r=monitoring-control&pair=']").click()
-    assert point.get_by_label("Choose a link between the essays").input_value() == selected
+    assert point.locator(".pt__links a[aria-current]").get_attribute("href") == selected
     point.locator('a[href^="#/map?r=monitoring-control&pair="]').click()
     page.get_by_text("Show all links for this comparison", exact=True).click()
     page.wait_for_function("document.querySelectorAll('.map-word[data-compare=monitoring-control]').length > 1")
@@ -858,9 +916,9 @@ with sync_playwright() as p:
     # A topic in the contents key: pointing at it opens its card, and each click goes to its next
     # sentence, through this essay and then the other.
     page.goto(URL + "/#/read/amodei")
-    assert not page.locator(".ribbon").count()
-    page.get_by_role("button", name="Show topics").click()
+    # Topics are shown by default; the margin prints the other essay's name only where it matters.
     page.wait_for_selector(".topics__row")
+    assert page.get_by_role("switch", name="Topics").get_attribute("aria-checked") == "true"
     row = ".topics__row[data-topic-tip='thresholds']"
     page.wait_for_timeout(900)
     page.hover(row)
@@ -902,7 +960,7 @@ with sync_playwright() as p:
     # The guided tour, from the "?" key. Each step does its own thing once: a sentence is selected,
     # a question opened, a card pointed at, a point and a claim opened. It ends where it began.
     page.goto(URL + "/#/read/amodei/risk-assessments.s04")
-    page.get_by_role("button", name="Hide graph").click()
+    page.get_by_role("switch", name="Graph").click()
     page.keyboard.press("?")
     seen, did = [], {}
     for _ in range(12):
@@ -923,8 +981,9 @@ with sync_playwright() as p:
                            "pages": [did[title]["page"] for title in seen], "back_at": page.evaluate("location.hash"), "open": page.evaluate("!!document.querySelector('.tour')"),
                            "views": page.evaluate("[...document.querySelectorAll('.topbar__views > *')].map(e => e.textContent)")})
     assert did["The graph of claims"]["pointed"] > 0
-    page.get_by_role("button", name="Show graph").wait_for()
-    assert not page.locator(".lg").count(), "The tour must leave the graph closed"
+    assert page.get_by_role("switch", name="Graph").get_attribute("aria-checked") == "false"
+    assert not page.locator(".lg").count(), "The tour must leave the graph as you set it"
+    page.get_by_role("switch", name="Graph").click()
     # After the page settles nothing should keep changing.
     page.goto(URL + "/#/read/amodei/recursive-speed-limit.s07")
     page.wait_for_timeout(1500)

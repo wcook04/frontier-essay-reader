@@ -10,7 +10,8 @@ import { useCorpus } from "./corpus";
 
 const EDGE = 8;
 const GAP = 8;
-const NAMED = "[data-topic-tip], .topic[data-tone], .cmp__topic[data-tone]";
+// The map's topic strip is left out: pointing at a topic there lights its claims, and a card would cover them.
+const NAMED = "[data-topic-tip], .topic[data-tone]:not(.map-topics__topic), .cmp__topic[data-tone]";
 
 export function TopicTip() {
   const corpus = useCorpus();

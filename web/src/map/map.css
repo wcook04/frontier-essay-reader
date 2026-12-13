@@ -98,24 +98,85 @@ html[data-view="map"] .app {
   gap: 2px;
 }
 
-.map-topics {
-  position: relative;
+/* A two-state switch: a small track whose knob moves across, then the words. No border round the
+   words, so the row stays quiet; the track is the only drawn thing. */
+.map-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.85rem;
+  padding: 0 0.3rem;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.map-topics__pop {
+.map-switch:hover {
+  color: var(--ink);
+}
+
+.map-switch:focus-visible {
+  outline: 2px solid var(--lit);
+  outline-offset: 1px;
+}
+
+.map-switch__track {
+  position: relative;
+  flex: none;
+  width: 1.75rem;
+  height: 1rem;
+  border: 1px solid var(--rule-control);
+  border-radius: 999px;
+  transition: background-color var(--t-press) var(--ease-out), border-color var(--t-press) var(--ease-out);
+}
+
+.map-switch__knob {
   position: absolute;
-  z-index: 15;
-  top: calc(100% + 6px);
-  right: 0;
-  display: grid;
-  gap: var(--space-3);
-  width: max-content;
-  max-width: min(30rem, calc(100vw - 2rem));
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-m);
-  background: var(--surface);
-  box-shadow: var(--shadow-sheet);
+  top: 2px;
+  left: 2px;
+  width: calc(1rem - 6px);
+  height: calc(1rem - 6px);
+  border-radius: 50%;
+  background: var(--ink-3);
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-press) var(--ease-out);
+}
+
+.map-switch[aria-checked="true"] {
+  color: var(--ink);
+}
+
+.map-switch[aria-checked="true"] .map-switch__track {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.map-switch[aria-checked="true"] .map-switch__knob {
+  background: var(--ground);
+  transform: translateX(0.75rem);
+}
+
+/* The blue dash-dot sample inside the switch for the links between the essays: it is also the
+   key for the blue line. */
+.map-switch__line {
+  display: inline-flex;
+}
+
+.map-switch__line .rel-line {
+  width: 22px;
+}
+
+/* The topic key, on request: one quiet strip under the row, each family's name in grey before its
+   topics. Pointing at a topic lights its claims. */
+.map-topics {
+  display: flex;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+  gap: 0.15rem 1.75rem;
+  padding: 0.1rem 0 0.15rem;
 }
 
 .map-topics__family {
@@ -126,10 +187,8 @@ html[data-view="map"] .app {
 }
 
 .map-topics__name {
-  flex-basis: 100%;
-  margin: 0;
   color: var(--ink-3);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
 }
 
 .map-topics__topic {
@@ -137,10 +196,16 @@ html[data-view="map"] .app {
   padding: 0.1rem 0;
   border: 0;
   background: none;
-  color: var(--ink);
+  color: var(--ink-2);
   font-size: var(--fs-sm);
   text-align: left;
   cursor: default;
+}
+
+.map-topics__topic:hover,
+.map-topics__topic:focus-visible,
+.map-topics__topic[data-on] {
+  color: var(--ink);
 }
 
 /* ---- Canvas ------------------------------------------------------------------------------ */
@@ -149,10 +214,6 @@ html[data-view="map"] .app {
   display: flex;
   min-height: 0;
   min-width: 0;
-}
-
-.map-body:has(.map-panel--list) {
-  flex-direction: column;
 }
 
 .map-canvas {
@@ -614,7 +675,7 @@ html[data-view="map"] .app {
   color: var(--ink-2);
 }
 
-/* A place where the essays meet, as one row: what the two essays do, and the topic. */
+/* A point the essays are compared on, as one row: its question, then how the essays stand on it. */
 .map-rows {
   display: flex;
   flex-direction: column;
@@ -646,23 +707,16 @@ html[data-view="map"] .app {
   font-weight: 600;
 }
 
-.map-row__topic {
+.map-row__stance {
+  display: inline-flex;
   align-items: center;
-  color: var(--ink-2);
+  gap: 0.35em;
+  color: var(--ink-3);
   font-size: var(--fs-sm);
 }
 
-/* The ten places where the essays meet, as a strip along the foot of the canvas: both trees stay
-   in view above it, and the map is not framed again when it opens. */
-.map-panel--list {
-  width: auto;
-  max-height: 42%;
-  padding: var(--space-2) var(--space-5) var(--space-3);
-  border-top: 1px solid var(--rule-strong);
-  border-left: 0;
-  box-shadow: 0 -8px 18px -14px rgb(0 0 0 / 0.35);
-}
-
+/* The points the essays are compared on sit in the same panel as a claim or a point, so the trees
+   keep the whole height of the window and a point opens in the place its row was. */
 .map-panel:not(.map-panel--claim) .map-panel__top {
   float: right;
 }
@@ -699,14 +753,6 @@ html[data-view="map"] .app {
     margin-top: var(--space-1);
   }
 
-  .map-topics__pop {
-    position: fixed;
-    top: min(12rem, 32dvh);
-    right: 1rem;
-    max-height: 62dvh;
-    overflow-y: auto;
-  }
-
   .map-head__tools {
     gap: 0.3rem;
   }
@@ -722,22 +768,9 @@ html[data-view="map"] .app {
 }
 
 .map-panel--list .map-panel__text {
-  margin: 0 0 var(--space-2);
+  margin-top: var(--space-1);
+  color: var(--ink-2);
   font-size: var(--fs-ui);
-}
-
-.map-panel--list .map-rows {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 0 var(--space-4);
-  margin-top: 0;
-  border-top: 0;
-}
-
-.map-panel--list .map-row {
-  padding: 0.3rem 0.4rem;
-  border-bottom: 0;
-  border-top: 1px solid var(--rule);
 }
 
 /* The link under the pointer, once a claim is selected: the pointer on the words or on the card at
@@ -1002,3 +1035,13 @@ html[data-view="map"] .app {
 .map-panel__body .snote {
   scroll-margin-block-start: 3rem;
 }
+
+/* In a claim's links, the author's name sits quietly above the claim it names. */
+.map-link__who {
+  display: inline-block;
+  width: 100%;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+

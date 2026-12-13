@@ -287,42 +287,55 @@
   text-wrap: pretty;
 }
 
-.pt__choose {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  margin-bottom: var(--space-2);
-  border-bottom: 1px dotted currentColor;
+.pt__crux > p {
+  margin: 0;
+}
+
+/* The links between the essays, as a short list of rows: the chosen one is marked in amber. */
+.pt__links {
+  margin-top: var(--space-4);
   font-size: var(--fs-ui);
-  font-weight: 600;
+  line-height: 1.35;
 }
 
-.pt__choose span {
+.pt__links-head {
+  margin: 0 0 0.3rem;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.pt__links ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt__links a {
   display: block;
+  padding: 0.22rem 0 0.22rem 0.6rem;
+  border-left: 2px solid transparent;
+  color: var(--ink-2);
+  text-decoration: none;
 }
 
-.pt__choose span::first-letter {
+.pt__links a::first-letter {
   text-transform: uppercase;
 }
 
-.pt__side > .pt__passages:first-child {
-  margin-top: 0;
+.pt__links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
 }
 
-@media (min-width: 56.01em) {
-  /* Keep the dated records directly beneath both quotations when the
-     question in the first column takes more room than the excerpts. */
-  .pt__more:has(.pair-test) {
-    grid-template-rows: auto 1fr;
-  }
+.pt__links a[aria-current] {
+  border-left-color: var(--lit-line);
+  color: var(--ink);
+  font-weight: 600;
+}
 
-  .pt__more:has(.pair-test) .pt__crux {
-    grid-row: 1 / span 2;
-  }
-
-  .pt__more > .map-records {
-    grid-column: 2 / -1;
-  }
+.pt__crux .comparison-actions {
+  margin-top: var(--space-4);
 }
 
 .pt__position {
@@ -330,16 +343,6 @@
   font-size: 0.9375rem;
   line-height: 1.5;
   text-wrap: pretty;
-}
-
-.pt__passages {
-  margin-top: var(--space-3);
-}
-
-.pt__passages summary {
-  cursor: pointer;
-  font-size: var(--fs-sm);
-  font-weight: 600;
 }
 
 .pt__side .out {
@@ -350,7 +353,7 @@
 .pt__quotes {
   display: grid;
   gap: var(--space-3);
-  margin: var(--space-3) 0 0;
+  margin: var(--space-4) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -514,11 +517,26 @@
 }
 
 
-.pt__sources {
+.pt__position + .pt__quotes {
+  margin-top: var(--space-4);
+}
+
+.pt__side > .pt__quotes:first-child {
+  margin-top: 0;
+}
+
+/* Under each quotation, quiet until pointed at: the research behind that sentence. */
+a.pt__sources {
   display: inline-block;
-  margin: 0.2rem 0 0 0.9rem;
+  margin: 0.15rem 0 0 0.9rem;
   font: 500 var(--fs-sm)/1.35 var(--font-sans);
-  color: var(--ink-2);
+  color: var(--ink-3);
+  text-decoration: none;
+}
+
+a.pt__sources:hover {
+  color: var(--ink);
+  text-decoration: underline;
 }
 
 .brief__places {
@@ -527,4 +545,8 @@
   gap: 0.1rem 0.55rem;
   font-size: var(--fs-sm);
   line-height: 1.5;
+}
+
+.pt__side > .dis {
+  margin-top: var(--space-2);
 }

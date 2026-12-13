@@ -278,14 +278,36 @@ a.essay-switch__option[data-essay]:hover {
   border-color: var(--lit-line);
 }
 
-/* Will Cook's mark and name at the end of the bar open his home page. */
+/* The bar starts with the family lockup (wcook04.github.io docs/family.md): Will Cook's plait and
+   name, which open his home page, a short upright rule, then this site's mark and name. */
+.fam-lockup {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.topbar__rule {
+  flex: none;
+  width: 1px;
+  height: 1.35rem;
+  background: var(--rule-strong);
+}
+
+@media (forced-colors: active) {
+  .topbar__rule {
+    background: CanvasText;
+  }
+}
+
 .topbar__owner {
   flex: none;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   height: 2.1rem;
-  margin-left: var(--space-2);
+  margin-left: -0.25rem;
   padding: 0 0.35rem 0 0.25rem;
   border-radius: 9px;
   color: var(--ink);
@@ -320,7 +342,8 @@ a.essay-switch__option[data-essay]:hover {
     gap: var(--space-2);
     padding: 0 var(--space-3);
   }
-  .topbar__mark {
+  .topbar__mark,
+  .topbar__rule {
     display: none;
   }
   .topbar__views {

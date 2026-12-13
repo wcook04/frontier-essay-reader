@@ -1,0 +1,170 @@
+/* An opener: a plus that turns to a minus, then its words, in grey until it is open. The model is
+   the question rows of the Read pane (.ask in read/read.css). */
+
+.dis {
+  margin-top: var(--space-3);
+}
+
+.dis__head {
+  display: grid;
+  grid-template-columns: 0.7rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 0.55rem;
+  width: 100%;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dis__mark {
+  position: relative;
+  align-self: center;
+  width: 0.7rem;
+  height: 0.7rem;
+  color: var(--ink-3);
+}
+
+.dis__mark::before,
+.dis__mark::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 0.75px) 0 auto 0;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform var(--t-hover) var(--ease-out);
+}
+
+.dis__mark::after {
+  transform: rotate(90deg);
+}
+
+.dis[data-open] > .dis__head .dis__mark::after {
+  transform: rotate(0deg);
+}
+
+.dis__head:hover,
+.dis[data-open] > .dis__head {
+  color: var(--ink);
+}
+
+.dis__head:hover .dis__mark,
+.dis[data-open] > .dis__head .dis__mark {
+  color: var(--ink);
+}
+
+.dis__head:hover .dis__text {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.dis__head:focus-visible {
+  outline: 2px solid var(--lit-line);
+  outline-offset: 2px;
+}
+
+.dis__body {
+  padding: 0.15rem 0 0.25rem 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Dated sources outside an essay, and the notes under a question ---- */
+
+.outside {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+}
+
+.outside p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* The date, in ordinary type. It opens the dated entry on the timeline. */
+a.outside__date {
+  display: block;
+  width: fit-content;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+a.outside__date:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.outside__src {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+
+.outside__src a {
+  color: var(--ink-2);
+}
+
+.outside__src a:hover {
+  color: var(--ink);
+}
+
+/* A question about a link between the essays: the question is the opener's words. */
+.dis.pair-test {
+  scroll-margin-top: var(--space-2);
+  margin-top: var(--space-3);
+  color: inherit;
+  font-size: inherit;
+}
+
+.dis.pair-test > .dis__head {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.dis.pair-test .dis__body > p {
+  margin: 0 0 var(--space-3);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+}
+
+.dis.pair-test li + li {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.dis.pair-test .outside li > a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  color: var(--ink);
+}
+
+.outside__who {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.dis.map-records {
+  margin-top: var(--space-3);
+  color: inherit;
+  font-size: inherit;
+}

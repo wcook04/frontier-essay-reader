@@ -4,6 +4,7 @@
 import type { ReactNode } from "react";
 import type { DatedEvent, EventPoint, Followup } from "../api";
 import { OutGlyph } from "../read/glyphs";
+import { Disclosure } from "../compare/Disclosure";
 import { useCorpus, useTimeline } from "../corpus";
 import { href } from "../router";
 import { COMPARISON, EVIDENCE, EVENT_KIND, TIMELINE, dayShort, dayWords, host } from "../words";
@@ -46,7 +47,7 @@ export function EventRow({ event, contextual, sentence, followup, point, pair, p
         <button type="button" className="ev__head" aria-expanded={open} onClick={onOpen}>
           <span className="ev__date num">{followup ? dayShort(followup.date, !underYear) : span(event, underYear)}</span>
           <span className="ev__title">
-            {contextual && <span className="ev__whose">{TIMELINE.related} · </span>}{followup?.title ?? event.title}
+            {contextual && <span className="ev__whose">{TIMELINE.related}: </span>}{followup?.title ?? event.title}
           </span>
           <span className="ev__kind">{event.planned ? TIMELINE.planned : EVENT_KIND[event.kind]}</span>
         </button>
@@ -87,7 +88,7 @@ function LaterLink({ event, sentence }: Pick<Props, "event" | "sentence">) {
   return note ? (
     <p className="ev__more">
       <a href={href({ view: "timeline", later: true, event: event.id, sentence })}>
-        {TIMELINE.laterLink(dayWords(note.date))} · {note.title}
+        {TIMELINE.laterLink(dayWords(note.date), note.title)}
       </a>
     </p>
   ) : null;
@@ -103,7 +104,7 @@ function LaterReading({ event, note, sentence, range }: Pick<Props, "event" | "s
       {sid && side && (
         <p className="ev__quote">
           <a href={href({ view: "read", edition: side, sentence: sid, pane: "timeline", event: event.id })}>
-            {corpus.short(side)} · “{corpus.editions[side].text(sid)}”
+            {corpus.short(side)}: “{corpus.editions[side].text(sid)}”
           </a>
         </p>
       )}
@@ -111,7 +112,7 @@ function LaterReading({ event, note, sentence, range }: Pick<Props, "event" | "s
       <SharedPassages event={event} note={note} />
       <p className="ev__more">
         <a href={href({ view: "timeline", event: event.id, sentence })}>
-          {event.planned ? TIMELINE.target : TIMELINE.event} · {range} · {event.title}
+          {TIMELINE.eventOn(event.planned ? TIMELINE.target : TIMELINE.event, range, event.title)}
         </a>
       </p>
     </>
@@ -193,9 +194,12 @@ function EventSources({ event, point, pair, passage, followup }: Pick<Props, "ev
             <li key={edition + index} data-chosen={chosen(index) ? "" : undefined}>
               <p>{text}</p>
               {dated && dated !== event.start && <span>{COMPARISON.dated(dayWords(dated))}</span>}
-              <a className="out" href={source.url} target="_blank" rel="noopener">
-                {source.title || host(source.url)}{source.locator && ` · ${source.locator}`} <OutGlyph />
-              </a>
+              <span className="ev__src">
+                <a className="out" href={source.url} target="_blank" rel="noopener">
+                  {source.title || host(source.url)}<OutGlyph />
+                </a>
+                {source.locator && <>{" "}{source.locator}</>}
+              </span>
               {id && <a href={href({ view: "sources", source: id, event: event.id, ref: index + 1, row: point?.id, pair })}>{EVIDENCE.open}</a>}
               {timeline && pair_ids?.filter((link) => !pair || link === pair).map((link) => (
                 <a className="comparison-link" key={link} href={href({ view: "compare", row: point?.id, pair: link })}>
@@ -207,10 +211,9 @@ function EventSources({ event, point, pair, passage, followup }: Pick<Props, "ev
         })}
       </ul>
       {groups.size > 0 && (
-        <details>
-          <summary>{TIMELINE.other(event.sources.length - positions.size)}</summary>
+        <Disclosure className="ev__others" label={TIMELINE.other(event.sources.length - positions.size)}>
           <SourceGroups groups={groups} />
-        </details>
+        </Disclosure>
       )}
     </section>
   );
