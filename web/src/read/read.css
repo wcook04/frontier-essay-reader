@@ -290,8 +290,15 @@
   min-height: 3px;
   border-radius: 2px;
   background: var(--tone, var(--ink-3));
-  opacity: 0.85;
+  /* The topic bars stay quiet beside the essay, so the sentence in hand and its notes lead. The
+     paragraph under the pointer shows its own at full strength. */
+  opacity: 0.4;
+  transition: opacity var(--t-state) var(--ease-out);
   cursor: pointer;
+}
+
+:where(.blk:hover, .blk:focus-within) .rail i {
+  opacity: 0.85;
 }
 
 /* The topic key reveals the full sentence markings. Keep only the
@@ -414,6 +421,14 @@
   height: calc(100dvh - var(--topbar-h));
   min-width: 0;
   font-size: var(--fs-ui);
+  /* The contents and the topic key step back while you read and return when you reach for them. */
+  opacity: 0.8;
+  transition: opacity var(--t-state) var(--ease-out);
+}
+
+.contents:hover,
+.contents:focus-within {
+  opacity: 1;
 }
 
 /* The column scrolls when it is taller than the window, without a scrollbar drawn beside it. */
