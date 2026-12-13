@@ -510,7 +510,9 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
           {order.map((id) => {
             const claim = model.claims.get(id)!;
             const box = scene.boxes.get(id)!;
-            const on = !!focus?.cards.has(id) || (!!preview && direct && (id === preview || !!linkTo(id)));
+            // Pointing at a card keeps it and the cards its blue lines reach; every other card greys out.
+            const near = !!preview && direct;
+            const on = near ? id === preview || !!linkTo(id) : !!focus?.cards.has(id);
             return (
               <Card
                 key={id}
@@ -520,7 +522,7 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
                 other={otherName(claim)}
                 selected={selected === id}
                 lit={on && selected !== id}
-                dimmed={!!focus && !on}
+                dimmed={(near || !!focus) && !on}
                 comparison={!!linkTo(id)?.comparison || (direct && preview === id)}
                 hot={pointed?.other === id || (!!comparison && (pointed?.from === id || pointed?.to === id))}
                 style={{ left: box.x, top: box.y, width: box.w, height: box.h }}

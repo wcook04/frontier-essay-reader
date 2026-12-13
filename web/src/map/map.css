@@ -308,6 +308,19 @@ html[data-view="map"] .app {
   line-height: 1.22;
 }
 
+/* Only a word of sixteen letters or more ("superintelligence") breaks, at a syllable and with a hyphen. */
+@supports (hyphenate-limit-chars: 16 6 6) {
+  .map-card .claim__title {
+    hyphens: auto;
+    hyphenate-limit-chars: 16 6 6;
+  }
+}
+
+/* Cards grey out and come back smoothly as the pointer moves between cards. */
+.map-world .map-card {
+  transition: opacity var(--t-state) var(--ease-out);
+}
+
 .map-card__author {
   font-size: var(--fs-sm);
   line-height: 1.25rem;
