@@ -13,6 +13,7 @@
 //   #/sources?s=<source>&e=<event>&r=<comparison>&ref=<n>   return to this dated citation
 //   #/timeline?e=<event>&r=<comparison>&ref=<n>  the nth source of that event
 //   #/read/<essay>/<sentence>?q=check  the evidence question, also retained on its source notes
+//   #/questions?s=<recording>&answers=1  follow the questions in the order of the recording
 //   #/questions?checks=1              questions about weighing the evidence
 //   #/questions?for=<kind of reader>&e=<essay>&find=<words>
 //   #/background?p=<piece>            what to know before reading; p opens one piece
@@ -30,7 +31,7 @@ export type QuestionKey = number | "check";
 
 export type Route =
   | { view: "read"; edition: EditionId; sentence?: string; pane: PaneView; claim?: string; ask?: QuestionKey; note?: string; cite?: number; row?: string; pair?: string; event?: string }
-  | { view: "questions"; reader?: ReaderKind; checks?: boolean; edition?: EditionId; find?: string }
+  | { view: "questions"; source?: string; answers?: boolean; reader?: ReaderKind; checks?: boolean; edition?: EditionId; find?: string }
   | { view: "background"; piece?: number }
   | { view: "glossary"; term?: string }
   | { view: "compare"; row?: string; pair?: string; test?: boolean }
@@ -94,7 +95,8 @@ export function parse(hash: string): Route {
     const reader = params.get("for");
     const edition = params.get("e");
     const checks = params.get("checks") === "1";
-    return { view: "questions", ...(checks ? { checks: true } : {}), reader: checks ? undefined : reader === "general" ? "" : reader && Object.hasOwn(READER, reader) ? reader as ReaderKind : undefined,
+    const source = checks ? undefined : params.get("s") || undefined;
+    return { view: "questions", ...(source ? { source, answers: params.get("answers") === "1" } : {}), ...(checks ? { checks: true } : {}), reader: checks || source ? undefined : reader === "general" ? "" : reader && Object.hasOwn(READER, reader) ? reader as ReaderKind : undefined,
       edition: edition === "amodei" || edition === "openai" ? edition : undefined,
       find: params.get("find") || undefined };
   }
@@ -170,6 +172,10 @@ export function href(route: Route): string {
     }
     if (route.view === "background" && route.piece !== undefined) params.set("p", String(route.piece));
     if (route.view === "glossary" && route.term) params.set("t", route.term);
+    if (route.view === "questions" && route.source && !route.checks) {
+      params.set("s", route.source);
+      if (route.answers) params.set("answers", "1");
+    }
     if (route.view === "questions" && route.checks) params.set("checks", "1");
     else if (route.view === "questions" && route.reader !== undefined) params.set("for", route.reader || "general");
     if (route.view === "questions" && route.edition) params.set("e", route.edition);

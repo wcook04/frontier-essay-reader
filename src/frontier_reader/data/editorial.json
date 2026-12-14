@@ -1041,7 +1041,7 @@
       ],
       "questions": [
         {
-          "q": "Which illnesses does he mean?",
+          "q": "Which illnesses shaped Amodei’s reasons for working on AI?",
           "a": "Amodei says his father had both hepatitis C and a circulatory illness that doctors struggled to identify. TIME reports that he died from complications of hepatitis C. In his first pacing essay Amodei also describes his own experience of early-stage cancer.",
           "for": "",
           "source_id": "time-dario-profile-december-2026",
@@ -1236,6 +1236,38 @@
             "start": 1449,
             "end": 1489
           }
+        },
+        {
+          "q": "Who might get a treatment if research cost less but took just as long?",
+          "a": "Amodei imagines a treatment for only a few hundred people. A company might have the skill to develop it and still choose a much larger market to cover the cost. He says his team is investigating whether AI can lower the cost of expertise. For those patients the gain would be that someone starts the project at all.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei describes the economics of a treatment for a few hundred patients",
+          "clip": {
+            "start": 1363,
+            "end": 1449
+          }
+        },
+        {
+          "q": "Could Amodei name a new treatment that patients can already take?",
+          "a": "Amodei gives two examples. One concerns a report written after a trial. The other concerns looking for new uses for drugs that already exist. He mentions a familiar class of drugs to illustrate what repurposing means. He leaves Douthat’s narrower request for an example of a new treatment created by AI unanswered.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks about a treatment patients can take. Amodei describes writing up a trial",
+          "clip": {
+            "start": 1449,
+            "end": 1489
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei describes searching for another use for an existing medicine",
+              "clip": {
+                "start": 1487,
+                "end": 1555
+              }
+            }
+          ]
         }
       ],
       "check": {
@@ -1291,6 +1323,48 @@
             "start": 1048,
             "end": 1110
           }
+        },
+        {
+          "q": "Why does Amodei start his positive vision with medicine?",
+          "a": "Douthat puts Eliezer Yudkowsky’s challenge to him. What future would people actually want? Amodei starts with curing disease because he expects broad agreement about the end. When the discussion turns to government, that agreement disappears. People can want a better decision and still care about having an equal part in making it.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat quotes Yudkowsky’s challenge. Amodei begins with goods he thinks people agree on",
+          "clip": {
+            "start": 1140,
+            "end": 1229
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei contrasts delegating a task with having an equal vote",
+              "clip": {
+                "start": 4195,
+                "end": 4303
+              }
+            }
+          ]
+        },
+        {
+          "q": "Why did the chatbot arrive before the benefits he went into AI for?",
+          "a": "Amodei says his team had been trying to use models in biology while they were already useful for office work. In his account the models only recently became good enough for some of the scientific work. Douthat adds a second delay. A treatment still takes time to test. A risk from an existing system can reach people while the proposed benefit is years away.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei explains why he thinks office work came before biology",
+          "clip": {
+            "start": 1230,
+            "end": 1293
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Douthat contrasts the wait for medical benefits with the speed at which a risk can arrive",
+              "clip": {
+                "start": 1663,
+                "end": 1748
+              }
+            }
+          ]
         }
       ],
       "connects": [
@@ -1309,6 +1383,10 @@
         {
           "sentence_id": "personal-motivation.s05",
           "how": "The choice becomes personal when he asks whether he should work on AI at all."
+        },
+        {
+          "sentence_id": "oa-measurement.s03",
+          "how": "People may agree that a treatment should come sooner and disagree over who gets to decide what risks to take for it."
         }
       ],
       "check": {
@@ -1462,6 +1540,31 @@
             "start": 178,
             "end": 226
           }
+        },
+        {
+          "q": "Did the risks only occur to him after he joined an AI lab?",
+          "a": "Amodei remembers reading Asimov’s stories about robots built to serve people and later reading arguments about machines pursuing the wrong goals. He dates his first job in AI to 2014. The change he describes in this paragraph is the point at which those possibilities became his own professional problem. He had to decide whether to keep doing the work.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei remembers reading Asimov as a boy",
+          "clip": {
+            "start": 75,
+            "end": 112
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei describes reading about both progress and risk before he worked in AI",
+              "clip": {
+                "start": 346,
+                "end": 448
+              }
+            },
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Opening paragraph on entering AI in 2014 and working on safety by 2016"
+            }
+          ]
         }
       ],
       "check": {
@@ -1729,7 +1832,7 @@
       },
       "questions_add": [
         {
-          "q": "Did Amodei put the risk at 1% or 0.1%?",
+          "q": "Did Amodei put the risk of catastrophe at 1% or 0.1%?",
           "a": "Neither figure was his estimate. Douthat quoted Anthropic researcher Evan Hubinger’s personal estimate of more than 10% within a decade. Amodei said his own view was much lower. He used 1% and 0.1% to ask whether hearing a smaller number would reassure Douthat.",
           "for": "",
           "source_id": "amodei-60-minutes-extended",
@@ -1830,6 +1933,27 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "p. 84, §4.1.1.4.6, Figure 26, the two GPT-6.3 Astra bars with and without the Codex developer prompt",
           "pdf_page": 85
+        },
+        {
+          "q": "If the technology was inevitable, why would a few years matter?",
+          "a": "Amodei thinks someone would eventually try the same approach once the ingredients were widely known. He allows a few years either way. Earlier he describes the difference between a treatment arriving in five years and in ten. To a family waiting for it, the very interval he sets aside in his prediction could be decisive. The same interval could give people time to prepare for a danger.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei explains scaling and the choices left to developers",
+          "clip": {
+            "start": 693,
+            "end": 886
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei recalls his father’s illnesses and the wait for new treatments",
+              "clip": {
+                "start": 183,
+                "end": 309
+              }
+            }
+          ]
         }
       ],
       "connects": [
@@ -1848,6 +1972,10 @@
         {
           "sentence_id": "oa-safeguards.s03",
           "how": "A change to the instructions can change what users learn when work goes wrong."
+        },
+        {
+          "sentence_id": "personal-motivation.s01",
+          "how": "A few years barely alter the forecast that someone will build AI. They change which patients live to see a treatment."
         }
       ],
       "notes_first": [
@@ -2079,6 +2207,27 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "p. 93, §4.1.3.1, the distinction between noticing an evaluation and acting on it",
           "pdf_page": 94
+        },
+        {
+          "q": "How can the recipe be simple if the result is hard to understand?",
+          "a": "A lab can specify how to train the model without specifying the rule it will learn for every situation. Amodei compares this with growing a plant. Knowing how much water and light it got would hardly tell you where every branch grew. He says that uncertainty was why Anthropic put a team to work on understanding models while the whole firm was still small.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei explains why Anthropic put researchers to work on interpretability early on",
+          "clip": {
+            "start": 1045,
+            "end": 1118
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei explains scaling and the choices left to developers",
+              "clip": {
+                "start": 693,
+                "end": 886
+              }
+            }
+          ]
         }
       ],
       "check": {
@@ -2182,6 +2331,48 @@
           "source_id": "anthropic-dec10-alignment-update",
           "locator": "PDF pp. 61–62, §5.6.2, the two security pilots and the decision to allow an additional internal use",
           "pdf_page": 61
+        },
+        {
+          "q": "Did Amodei say Anthropic had broken the encryption of the internet?",
+          "a": "Douthat frames the stakes in terms of banking and the internet. Amodei describes a weakness he says was there before the model found it. He stops short of claiming a general break and gives too little detail here for a listener to establish the scope. His further hope that a future system might devise a lasting solution is a prediction.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei distinguishes an earlier weakness from discovering it and stops short of claiming a general break",
+          "clip": {
+            "start": 1795,
+            "end": 1858
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Douthat asks whether the cycle could ever end. Amodei offers a conjecture",
+              "clip": {
+                "start": 2043,
+                "end": 2113
+              }
+            }
+          ]
+        },
+        {
+          "q": "Why look for a security flaw you hope nobody finds?",
+          "a": "Amodei thinks several teams would discover the same weakness independently. If that is right, an early discovery can give others time to respond. If the work would otherwise have taken years, the first team may have brought a danger forward. His answer turns on how long the discovery would have taken without him.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat describes a race. Amodei distinguishes what he says other labs found from what he expects later",
+          "clip": {
+            "start": 1859,
+            "end": 1930
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei describes approaching the NSA and pushing for a public warning. Douthat asks what should be public",
+              "clip": {
+                "start": 1959,
+                "end": 2045
+              }
+            }
+          ]
         }
       ],
       "check": {
@@ -2247,15 +2438,26 @@
       }
     },
     "safety-levers.s06": {
-      "commentary": "A safeguard can cut the chance of failure in half and still leave a serious risk. How often would the system fail without it, and how much harm could one failure cause? Anthropic judged the risk of catastrophe from Model 7 misalignment low in December. It also said the consequences of serious misalignment could be greater with a more capable model. Amodei’s confidence about what good choices can achieve goes beyond a judgement about one model.",
+      "commentary": "Anthropic rated the risk of catastrophic harm from Model 7 misalignment low while saying that a more capable model could do more damage. Douthat asks whether there are gaps in the team’s understanding even when a model passes. Amodei says yes. A gap he accepts today could be grounds to stop next time. What the team is uncertain about matters as much as how often its predictions are right.",
       "cites": [
         {
-          "start": 169,
-          "end": 350,
-          "quote": "Anthropic judged the risk of catastrophe from Model 7 misalignment low in December. It also said the consequences of serious misalignment could be greater with a more capable model.",
+          "start": 0,
+          "end": 136,
+          "quote": "Anthropic rated the risk of catastrophic harm from Model 7 misalignment low while saying that a more capable model could do more damage.",
           "source_id": "anthropic-dec10-alignment-update",
           "locator": "PDF pp. 3–5, §1, comparison with Fable 5.2, expected harm and confidence, and retrospective August rating",
           "pdf_page": 3
+        },
+        {
+          "start": 137,
+          "end": 302,
+          "quote": "Douthat asks whether there are gaps in the team’s understanding even when a model passes. Amodei says yes. A gap he accepts today could be grounds to stop next time.",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei on incomplete understanding and how long a stop could last",
+          "clip": {
+            "start": 3569,
+            "end": 3615
+          }
         }
       ],
       "questions": [
@@ -2331,7 +2533,31 @@
           "safety-levers.s06#1",
           "safety-levers.s06#3"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Does he give a test that would settle when to stop?",
+          "a": "Douthat asks for the point at which the evidence would make him walk away. Amodei lists what he would examine, including behaviour in small tests and broader settings, training data and work on how the model reaches its answers. He gives no result that would automatically settle the decision. Two reviewers could see the same record and disagree about how much uncertainty is acceptable.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks what could make Amodei stop. Amodei lists evidence he would examine",
+          "clip": {
+            "start": 3401,
+            "end": 3460
+          }
+        },
+        {
+          "q": "Does Anthropic understand 99% of its models?",
+          "a": "Amodei uses 99% and 100% to illustrate how his tolerance for uncertainty could change. He gives no unit for measuring a percentage of understanding. The harder question is what the unexplained part could let a future system do. An uncertainty he would live with today could be enough to stop the next run.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei on incomplete understanding and how long a stop could last",
+          "clip": {
+            "start": 3569,
+            "end": 3615
+          }
+        }
+      ]
     },
     "case-for-pacing.s01": {
       "commentary": "How much time does a lab have to check a model before the next one arrives? METR found rapid improvement on a combined test of publicly available models, with no clear change in the rate of progress. In a separate study that included models used only inside Anthropic, METR found that the lab’s own benchmark index was rising about 1.9 times as fast as before October 2025. The internal models helped explain the difference between two estimates for Anthropic. A reviewer who starts work at public release could miss part of the period Amodei worries about.",
@@ -2659,6 +2885,27 @@
             "start": 3569,
             "end": 3615
           }
+        },
+        {
+          "q": "When would waiting longer make no difference?",
+          "a": "If Amodei can see a way to keep people in control but his team needs time to do it, he says they should take that time. If building the next model would take away people’s freedom to choose, he says Anthropic should leave it unbuilt. Douthat then asks who could make that decision stick beyond Anthropic.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei distinguishes needing more time from being unable to preserve human choice",
+          "clip": {
+            "start": 4444,
+            "end": 4498
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Douthat asks about a final limit even for aligned AI. Amodei asks who could enforce it",
+              "clip": {
+                "start": 4520,
+                "end": 4623
+              }
+            }
+          ]
         }
       ],
       "check": {
@@ -3244,32 +3491,29 @@
       }
     },
     "public-updates.s02": {
-      "commentary": "Amodei hopes AI will help researchers make discoveries and give people more power over their lives. In TIME he pointed to clinical trials as one reason a faster discovery may still take years to reach patients. The distribution of gains matters too. AI can make a worker’s contribution more valuable. If an employer uses it to replace that worker, more of the gain can go to the owners of the technology.",
+      "commentary": "Asked for a benefit beyond medicine, Amodei stays with it a little longer. He wants to count how someone experiences an ordinary year of life as well as how many years they live. Earlier he imagines cutting the cost of research enough for someone to take up a disease that affects only a few hundred people. How soon did a treatment arrive? Who would have gone without one? The answers could give quite different accounts of the same advance.",
       "cites": [
         {
           "start": 0,
-          "end": 99,
-          "quote": "Amodei hopes AI will help researchers make discoveries and give people more power over their lives.",
-          "source_id": "amodei-part-2",
-          "locator": "Going Forward, closing paragraph on abundance, empowerment and medical and scientific benefits"
-        },
-        {
-          "start": 100,
-          "end": 210,
-          "quote": "In TIME he pointed to clinical trials as one reason a faster discovery may still take years to reach patients.",
-          "source_id": "time-amodei-interview-dec-2026",
-          "locator": "Amodei contrasts early risks with the time needed for medical benefits",
+          "end": 178,
+          "quote": "Asked for a benefit beyond medicine, Amodei stays with it a little longer. He wants to count how someone experiences an ordinary year of life as well as how many years they live.",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks to leave health. Amodei stays with the experience of everyday life",
           "clip": {
-            "start": 1079,
-            "end": 1109
+            "start": 1570,
+            "end": 1665
           }
         },
         {
-          "start": 250,
-          "end": 404,
-          "quote": "AI can make a worker’s contribution more valuable. If an employer uses it to replace that worker, more of the gain can go to the owners of the technology.",
-          "source_id": "s-c18bb3895c",
-          "locator": "Discussion of augmentation, automation and distribution, paragraph beginning The distributive effects"
+          "start": 179,
+          "end": 307,
+          "quote": "Earlier he imagines cutting the cost of research enough for someone to take up a disease that affects only a few hundred people.",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei describes the economics of a treatment for a few hundred patients",
+          "clip": {
+            "start": 1363,
+            "end": 1449
+          }
         }
       ],
       "questions_add": [
@@ -3301,6 +3545,44 @@
             {
               "source_id": "r10b-developer-productivity",
               "locator": "Methodology and Core Result, random assignment of issues to developers working with or without AI"
+            }
+          ]
+        },
+        {
+          "q": "Why does he stay with health when asked for a different benefit?",
+          "a": "Douthat asks him to move on from cures and longer lives. Amodei stays with mental health. He wants to count what a year feels like to the person living it, including what they can give their attention to. That is one way of reading the phrase about the quality of human life at the start of the essay.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks to leave health. Amodei stays with the experience of everyday life",
+          "clip": {
+            "start": 1570,
+            "end": 1665
+          },
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Opening paragraph on medicine and quality of life"
+            }
+          ]
+        },
+        {
+          "q": "How would the benefits of faster work be shared?",
+          "a": "Amodei hopes AI will help researchers make discoveries and give people more power over their lives. In TIME he pointed to clinical trials as one reason a faster discovery may still take years to reach patients. The distribution of gains matters too. AI can make a worker’s contribution more valuable. If an employer uses it to replace that worker, more of the gain can go to the owners of the technology.",
+          "for": "",
+          "source_id": "amodei-part-2",
+          "locator": "Going Forward, closing paragraph on abundance, empowerment and medical and scientific benefits",
+          "also": [
+            {
+              "source_id": "time-amodei-interview-dec-2026",
+              "locator": "Amodei contrasts early risks with the time needed for medical benefits",
+              "clip": {
+                "start": 1079,
+                "end": 1109
+              }
+            },
+            {
+              "source_id": "s-c18bb3895c",
+              "locator": "Discussion of augmentation, automation and distribution, paragraph beginning The distributive effects"
             }
           ]
         }
@@ -3371,32 +3653,29 @@
       }
     },
     "public-updates.s04": {
-      "commentary": "Amodei wants the public to see why Anthropic made its decisions, what it did and what rules it wants lawmakers to adopt. He told TIME that people should hear when AI helps develop future models so they can weigh the costs and benefits and hold the company to account. An evaluator can inspect sensitive evidence that the developer withholds from the public. METR says it aims to tell readers when limits on access or publication could affect its conclusions, so readers can judge what the evidence supports.",
+      "commentary": "Douthat asks what people should say about Amodei’s decisions in fifty or five hundred years. Amodei expects some to look mistaken. Just before that, he gives three different answers a careful person might have given to the same question about sharing a discovery. For a reader looking back, the most useful part of a public update might be the alternative the company turned down and why it did so.",
       "cites": [
         {
           "start": 0,
-          "end": 120,
-          "quote": "Amodei wants the public to see why Anthropic made its decisions, what it did and what rules it wants lawmakers to adopt.",
-          "source_id": "amodei-part-2",
-          "locator": "Going Forward, closing paragraph"
-        },
-        {
-          "start": 121,
-          "end": 267,
-          "quote": "He told TIME that people should hear when AI helps develop future models so they can weigh the costs and benefits and hold the company to account.",
-          "source_id": "time-amodei-interview-dec-2026",
-          "locator": "Dario Amodei on public scrutiny of AI-assisted AI research",
+          "end": 130,
+          "quote": "Douthat asks what people should say about Amodei’s decisions in fifty or five hundred years. Amodei expects some to look mistaken.",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei rejects a story with one hero. Douthat insists on asking about his own decisions",
           "clip": {
-            "start": 2103,
-            "end": 2131
+            "start": 4751,
+            "end": 4855
           }
         },
         {
-          "start": 268,
-          "end": 457,
-          "quote": "An evaluator can inspect sensitive evidence that the developer withholds from the public. METR says it aims to tell readers when limits on access or publication could affect its conclusions",
-          "source_id": "s-d6d07620e5",
-          "locator": "Our approach, process transparency, confidentiality and evidence; In practice, the discussion of redaction summaries"
+          "start": 131,
+          "end": 263,
+          "quote": "Just before that, he gives three different answers a careful person might have given to the same question about sharing a discovery.",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei returns to the cryptography decision and names three courses he could have taken",
+          "clip": {
+            "start": 4681,
+            "end": 4753
+          }
         }
       ],
       "questions": [
@@ -3477,6 +3756,48 @@
           "for": "",
           "source_id": "r10-apollo-principles",
           "locator": "Public report, publication schedule, outstanding requests and developer responses"
+        },
+        {
+          "q": "What record would let someone judge him fifty years from now?",
+          "a": "Douthat ends by asking how Amodei wants his choices remembered. Take the cryptography example he has just given. Preserve the alternatives the company considered, what it expected others to do, who disagreed and what would have made it choose differently. A later success alone cannot tell us whether the team had good reasons at the time.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei rejects a story with one hero. Douthat insists on asking about his own decisions",
+          "clip": {
+            "start": 4751,
+            "end": 4855
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei returns to the cryptography decision and names three courses he could have taken",
+              "clip": {
+                "start": 4681,
+                "end": 4753
+              }
+            }
+          ]
+        },
+        {
+          "q": "What should an outside evaluator say about missing evidence?",
+          "a": "Amodei wants the public to see why Anthropic made its decisions, what it did and what rules it wants lawmakers to adopt. He told TIME that people should hear when AI helps develop future models so they can weigh the costs and benefits and hold the company to account. An evaluator can inspect sensitive evidence that the developer withholds from the public. METR says it aims to tell readers when limits on access or publication could affect its conclusions, so readers can judge what the evidence supports.",
+          "for": "",
+          "source_id": "amodei-part-2",
+          "locator": "Going Forward, closing paragraph",
+          "also": [
+            {
+              "source_id": "time-amodei-interview-dec-2026",
+              "locator": "Dario Amodei on public scrutiny of AI-assisted AI research",
+              "clip": {
+                "start": 2103,
+                "end": 2131
+              }
+            },
+            {
+              "source_id": "s-d6d07620e5",
+              "locator": "Our approach, process transparency, confidentiality and evidence; In practice, the discussion of redaction summaries"
+            }
+          ]
         }
       ],
       "check": {
@@ -3487,24 +3808,53 @@
           "public-updates.s04#6",
           "public-updates.s04#dec1"
         ]
-      }
-    },
-    "race-to-the-top.s01": {
-      "commentary": "Amodei’s reason for founding a lab depended on what its researchers could help other developers do. In 2023, Anthropic argued that researchers needed access to advanced models to detect some hazards and test ways to reduce them. Anthropic said it could share safer training methods with other labs. If its researchers found that the dangers were beyond their ability to manage, the company could warn the people in a position to stop dangerous development.",
-      "cites": [
+      },
+      "connects": [
         {
-          "start": 100,
-          "end": 228,
-          "quote": "In 2023, Anthropic argued that researchers needed access to advanced models to detect some hazards and test ways to reduce them.",
-          "source_id": "anthropic-safety-views",
-          "locator": "The role of frontier models in empirical safety, first two paragraphs and first bullet"
+          "sentence_id": "risk-assessments.s05",
+          "how": "Amodei proposes confidential disclosure to evaluators or regulators for material that cannot safely be public."
         },
         {
-          "start": 229,
-          "end": 456,
-          "quote": "Anthropic said it could share safer training methods with other labs. If its researchers found that the dangers were beyond their ability to manage, the company could warn the people in a position to stop dangerous development.",
+          "sentence_id": "oa-measurement.s03",
+          "how": "OpenAI also assigns consequential choices to society, raising the question of what evidence people can inspect."
+        },
+        {
+          "sentence_id": "race-to-the-top.s04",
+          "how": "Compare the choice to do the research with the choice of whom to tell once the result was in hand."
+        }
+      ]
+    },
+    "race-to-the-top.s01": {
+      "commentary": "Asked why he left OpenAI, Amodei starts with a problem he met in biology. How could anyone keep track of so many interacting parts? He thought a fairly simple recipe for building more capable AI would spread. He also thought the people who tried it first could influence what happened next. In 2023 Anthropic argued that access to advanced models would let its researchers spot dangers and share precautions with rivals. What could the founders learn by running a lab that they could not learn by advising one?",
+      "cites": [
+        {
+          "start": 0,
+          "end": 131,
+          "quote": "Asked why he left OpenAI, Amodei starts with a problem he met in biology. How could anyone keep track of so many interacting parts?",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks why Amodei left OpenAI. Amodei goes back to his work in biology",
+          "clip": {
+            "start": 517,
+            "end": 693
+          }
+        },
+        {
+          "start": 132,
+          "end": 290,
+          "quote": "He thought a fairly simple recipe for building more capable AI would spread. He also thought the people who tried it first could influence what happened next.",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei explains scaling and the choices left to developers",
+          "clip": {
+            "start": 693,
+            "end": 886
+          }
+        },
+        {
+          "start": 291,
+          "end": 420,
+          "quote": "In 2023 Anthropic argued that access to advanced models would let its researchers spot dangers and share precautions with rivals.",
           "source_id": "anthropic-safety-views",
-          "locator": "Taking a portfolio approach to AI safety, intermediate and pessimistic scenarios"
+          "locator": "The role of frontier models in empirical safety, first two paragraphs and first bullet"
         }
       ],
       "questions": [
@@ -3530,7 +3880,44 @@
           "race-to-the-top.s01#1",
           "race-to-the-top.s01#2"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "What reason does Amodei give for leaving OpenAI?",
+          "a": "Douthat asks about the split. Amodei goes back to his trouble making sense of the complexity of biology, then describes two convictions he shared with his co-founders. More computation and data could improve many skills at once. The people building the systems still had considerable freedom to decide how they would be used. He gives no single incident at OpenAI as the cause of his departure.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks why Amodei left OpenAI. Amodei goes back to his work in biology",
+          "clip": {
+            "start": 517,
+            "end": 693
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei explains scaling and the choices left to developers",
+              "clip": {
+                "start": 693,
+                "end": 886
+              }
+            }
+          ]
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "race-to-the-top.s03",
+          "how": "Amodei explains how lessons from one lab could spread to others."
+        },
+        {
+          "sentence_id": "leadership-tension.s01",
+          "how": "Building the models needed for this strategy also helps advance the technology."
+        },
+        {
+          "sentence_id": "risk-is-shaped.s04",
+          "how": "Amodei thinks the method of building AI would spread more readily than the habits of the people building it."
+        }
+      ]
     },
     "race-to-the-top.s02": {
       "commentary": "Amodei gives the strategy four parts. Training shapes how a model behaves. Safeguards constrain how people can use it. Managers decide whether the evidence is strong enough to proceed. Public rules can extend requirements beyond the company. Anthropic’s original scaling policy put one of those decisions into writing: the company would pause further training if it could no longer meet the required safety standards.",
@@ -3716,14 +4103,25 @@
       }
     },
     "competition-mechanism.s01": {
-      "commentary": "Amodei is talking about competition over precautions. Under Anthropic’s original scaling policy, training a stronger model depended on having the required safeguards ready. If several labs followed a rule like that, each would have an incentive to solve safety problems before going further. Waiting can fit the strategy even when a rival releases a model first.",
+      "commentary": "Douthat describes a good citizen getting to the frontier very quickly. Amodei answers with a discovery he expects other labs to make too. Here Amodei says the race is about getting other firms to copy a precaution. The distinction matters. A lab can get there first and tell nobody. A second lab could organise a response that everyone adopts. Which one won Amodei’s race?",
       "cites": [
         {
-          "start": 54,
-          "end": 172,
-          "quote": "Under Anthropic’s original scaling policy, training a stronger model depended on having the required safeguards ready.",
-          "source_id": "rsp-launch",
-          "locator": "The ASL system, paragraphs on pausing when safeguards lag and solving safety problems to allow further scaling"
+          "start": 0,
+          "end": 137,
+          "quote": "Douthat describes a good citizen getting to the frontier very quickly. Amodei answers with a discovery he expects other labs to make too.",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat describes a race. Amodei distinguishes what he says other labs found from what he expects later",
+          "clip": {
+            "start": 1859,
+            "end": 1930
+          }
+        },
+        {
+          "start": 138,
+          "end": 214,
+          "quote": "Here Amodei says the race is about getting other firms to copy a precaution.",
+          "source_id": "amodei-part-2",
+          "locator": "Introduction, the first two sentences on what the Race to the Top means"
         }
       ],
       "connects": [
@@ -3737,7 +4135,11 @@
         },
         {
           "sentence_id": "leadership-tension.s01",
-          "how": "The interview presses Amodei on both effects of leading: rival labs can copy precautions and can also try to match new capabilities."
+          "how": "Now read his concession that the firm in front may have more influence. Getting there first and using the lead are separate claims."
+        },
+        {
+          "sentence_id": "risk-assessments.s05",
+          "how": "Douthat asks what an early warning could safely tell the public."
         }
       ],
       "check": {
@@ -3746,7 +4148,41 @@
         "note_ids": [
           "competition-mechanism.s01#1"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Does Douthat describe the same race Amodei does?",
+          "a": "Douthat describes a responsible company trying to get to the frontier very quickly. Here Amodei explicitly rules out speed as the meaning of winning. Yet the example he gives Douthat depends on getting there early. A lead buys time. The test of the strategy is what the leader persuades other people to do with it.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat describes a race. Amodei distinguishes what he says other labs found from what he expects later",
+          "clip": {
+            "start": 1859,
+            "end": 1930
+          },
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Introduction, first two sentences of the paragraph distinguishing the Race to the Top from a race for speed"
+            },
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei describes approaching the NSA and pushing for a public warning. Douthat asks what should be public",
+              "clip": {
+                "start": 1959,
+                "end": 2045
+              }
+            }
+          ]
+        },
+        {
+          "q": "How could a company compete over precautions?",
+          "a": "Amodei is talking about competition over precautions. Under Anthropic’s original scaling policy, training a stronger model depended on having the required safeguards ready. If several labs followed a rule like that, each would have an incentive to solve safety problems before going further. Waiting can fit the strategy even when a rival releases a model first.",
+          "for": "",
+          "source_id": "rsp-launch",
+          "locator": "The ASL system, paragraphs on pausing when safeguards lag and solving safety problems to allow further scaling"
+        }
+      ]
     },
     "competition-mechanism.s02": {
       "commentary": "A lab can give other developers a way to try a precaution. Anthropic built Petri to automate some of the work of setting up and running tests on models. Researchers at a rival lab still have to decide what behaviour they want to test and check which precautions work with their own models. If candidates choose employers for their safety practices, a rival also has a reason to spend staff time doing that work.",
@@ -4383,7 +4819,52 @@
           "leadership-tension.s03#7",
           "leadership-tension.s03#2"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Why does Amodei resist being cast as a tragic hero?",
+          "a": "Douthat takes him back to the books he read as a boy. A scientist sets out to cure disease and builds the thing he fears. Amodei objects to giving one person the lead role when the public, governments and many teams will shape the ending. Douthat presses him once more. He can still answer for his own choices. Amodei agrees and allows that some will prove mistaken.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat casts the young scientist as the hero of a tragedy",
+          "clip": {
+            "start": 4622,
+            "end": 4685
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei rejects a story with one hero. Douthat insists on asking about his own decisions",
+              "clip": {
+                "start": 4751,
+                "end": 4855
+              }
+            },
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei remembers reading Asimov as a boy",
+              "clip": {
+                "start": 75,
+                "end": 112
+              }
+            }
+          ]
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "race-to-the-top.s03",
+          "how": "You can check the named examples to see how others adopted particular safety methods."
+        },
+        {
+          "sentence_id": "race-to-the-top.s04",
+          "how": "The overall claim also depends on the alternative history without Anthropic."
+        },
+        {
+          "sentence_id": "public-updates.s04",
+          "how": "What record would let someone judge one of those decisions years later?"
+        }
+      ]
     },
     "leadership-tension.s04": {
       "commentary": "Daniela Amodei says Anthropic’s corporate structure gives it room to test a model longer even when investors want an earlier release. Delaware law requires the board of a public benefit corporation to balance shareholders’ financial interests, the interests of people materially affected by the company and the public purpose in its charter. Anthropic says it postponed a training run for more than a month to protect model weights, the numbers a model learns during training. Estimating any lost sales or competitive ground would require separate evidence.",
@@ -4491,6 +4972,27 @@
           "for": "",
           "source_id": "s-22e0f1e05e",
           "locator": "Prospectus Summary, commitments paragraph, and Management’s Discussion and Analysis, Liquidity and Capital Resources, Contractual Obligations"
+        },
+        {
+          "q": "Would the founders’ gifts make it easier to turn down a sale?",
+          "a": "Amodei describes three arrangements. The founders pledged part of their own holdings. The company set shares aside for public benefit. The board has to weigh competing interests. A gift can change who benefits from a profitable sale while leaving the decision to make that sale untouched. To see whether the board would turn it down, look for a case where a public benefit counted against revenue.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei distinguishes the cost of building models, the founders’ pledges and the company’s shares",
+          "clip": {
+            "start": 943,
+            "end": 1046
+          },
+          "also": [
+            {
+              "source_id": "s-22e0f1e05e",
+              "locator": "Our Commitment to Public Benefit, founders’ pledge and Initial Public Benefit Issuance"
+            },
+            {
+              "source_id": "delaware-pbc-director-duties",
+              "locator": "Delaware Code, Title 8, § 365(a)"
+            }
+          ]
         }
       ],
       "check": {
@@ -4666,7 +5168,7 @@
           "locator": "Tragedy of the commons, Figure 2, urgent merges in the Opus 5.5 conditions"
         },
         {
-          "q": "Does his answer show that the 14-day wait ran its course?",
+          "q": "Did Amodei say Anthropic had already waited the full 14 days?",
           "a": "Amodei points to his essay when Douthat asks whether Anthropic could choose to slow down. The essay announces what the company intends to do. To check a particular wait, compare the date training finished with the first time researchers used that model to improve a successor.",
           "for": "",
           "source_id": "amodei-60-minutes-extended",
@@ -4991,28 +5493,25 @@
       }
     },
     "collective-action.s07": {
-      "commentary": "Aircraft makers must show the US aviation regulator that a design meets safety requirements. Drug manufacturers must give the FDA, the US medicines regulator, evidence that a new drug’s benefits outweigh its risks for the intended patients. Aviation oversight also continues after approval: officials can order fixes to aircraft already in service. Amodei wants comparable public authority to demand evidence and require corrective action. Regulators would still need to decide what counts as adequate evidence for models with many different uses.",
+      "commentary": "Drug manufacturers have to show the FDA that the benefits outweigh the risks for the intended patients. Amodei says he used this analogy at a White House dinner to explain why fixing a particular bug might still leave a developer unsure how the system would behave. The phrase “intended patients” is where the analogy gets difficult. A lab may offer the same model to a school, a hospital and a bank. What exactly would an approval cover?",
       "cites": [
         {
           "start": 0,
-          "end": 92,
-          "quote": "Aircraft makers must show the US aviation regulator that a design meets safety requirements.",
-          "source_id": "s-6e2d2d25ab",
-          "locator": "Seven-phase certification process, Test and Certification, applicant evidence and FAA compliance findings"
-        },
-        {
-          "start": 93,
-          "end": 240,
-          "quote": "Drug manufacturers must give the FDA, the US medicines regulator, evidence that a new drug’s benefits outweigh its risks for the intended patients.",
+          "end": 103,
+          "quote": "Drug manufacturers have to show the FDA that the benefits outweigh the risks for the intended patients.",
           "source_id": "s-78250c0bf5",
           "locator": "Developing New Drugs; FDA Approval: What it means"
         },
         {
-          "start": 291,
-          "end": 347,
-          "quote": "officials can order fixes to aircraft already in service",
-          "source_id": "s-bf67cab7ec",
-          "locator": "Opening definition of legally enforceable airworthiness directives under 14 CFR part 39"
+          "start": 104,
+          "end": 265,
+          "quote": "Amodei says he used this analogy at a White House dinner to explain why fixing a particular bug might still leave a developer unsure how the system would behave.",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei explains why he compared AI with pharmaceuticals at a White House dinner",
+          "clip": {
+            "start": 2953,
+            "end": 3059
+          }
         }
       ],
       "check": {
@@ -5023,31 +5522,69 @@
           "collective-action.s07#r8-1",
           "collective-action.s07#r8-2"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Why can’t the developer just find the bug and fix it?",
+          "a": "At a White House dinner, Amodei says, he tried to explain that developers can face an uncertain pattern of behaviour across many settings. Fixing a known failure can leave that uncertainty in place. He turns to medicines because a decision there depends on evidence about what happens in use. He then gives a reason the analogy might understate the problem. One model can enter many parts of the economy at once.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei explains why he compared AI with pharmaceuticals at a White House dinner",
+          "clip": {
+            "start": 2953,
+            "end": 3059
+          }
+        },
+        {
+          "q": "What does he want to borrow from medicine besides regulation?",
+          "a": "Amodei remembers a professional culture in which people took safety seriously in their everyday decisions. He mentions introducing a system in stages. That habit matters even with a regulator. Someone inside a lab has to recognise when an unexpected result is important enough to take back to the reviewer.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei describes staged release and the habits he wants AI companies to learn from medicine",
+          "clip": {
+            "start": 3050,
+            "end": 3119
+          }
+        },
+        {
+          "q": "What can an official require before and after approval?",
+          "a": "Aircraft makers must show the US aviation regulator that a design meets safety requirements. Drug manufacturers must give the FDA, the US medicines regulator, evidence that a new drug’s benefits outweigh its risks for the intended patients. Aviation oversight also continues after approval: officials can order fixes to aircraft already in service. Amodei wants comparable public authority to demand evidence and require corrective action. Regulators would still need to decide what counts as adequate evidence for models with many different uses.",
+          "for": "",
+          "source_id": "s-6e2d2d25ab",
+          "locator": "Seven-phase certification process, Test and Certification, applicant evidence and FAA compliance findings",
+          "also": [
+            {
+              "source_id": "s-78250c0bf5",
+              "locator": "Developing New Drugs; FDA Approval: What it means"
+            },
+            {
+              "source_id": "s-bf67cab7ec",
+              "locator": "Opening definition of legally enforceable airworthiness directives under 14 CFR part 39"
+            }
+          ]
+        }
+      ]
     },
     "legislative-commitment.s01": {
-      "commentary": "Amodei says he will push to enact as many of his five proposals as lawmakers will support. His preference is a national minimum with room for stronger state protections. Representative Lori Trahan’s November proposal illustrates that division of authority by preserving state laws that give stronger protection. Companies serving several states could still face different additional requirements.",
+      "commentary": "Amodei wants a federal law that usually leaves states free to go further. Douthat asks whether Anthropic’s lobbyists in Washington press for the same things he writes here. Amodei points to two bills in California. He says he welcomed their direction while reserving judgement on the details. Pick one detail, such as who can block a training run. What wording did Anthropic ask the people drafting the federal bill to keep or change?",
       "cites": [
         {
           "start": 0,
-          "end": 169,
-          "quote": "Amodei says he will push to enact as many of his five proposals as lawmakers will support. His preference is a national minimum with room for stronger state protections.",
+          "end": 73,
+          "quote": "Amodei wants a federal law that usually leaves states free to go further.",
           "source_id": "amodei-part-2",
           "locator": "Proposed Principles for AI Legislation, closing paragraph and paragraphs on federal and state protections"
         },
         {
-          "start": 170,
-          "end": 311,
-          "quote": "Representative Lori Trahan’s November proposal illustrates that division of authority by preserving state laws that give stronger protection.",
-          "source_id": "s-46e7612f7e",
-          "locator": "Key changes, Floor preemption, federal floor and preservation of more protective state laws"
-        },
-        {
-          "start": 312,
-          "end": 396,
-          "quote": "Companies serving several states could still face different additional requirements.",
-          "source_id": "s-d137a7d0c9",
-          "locator": "Problems of a Patchwork, state-specific requirements and nationwide compliance costs"
+          "start": 74,
+          "end": 292,
+          "quote": "Douthat asks whether Anthropic’s lobbyists in Washington press for the same things he writes here. Amodei points to two bills in California. He says he welcomed their direction while reserving judgement on the details.",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks about lobbying in Washington. Amodei gives an example from California",
+          "clip": {
+            "start": 2706,
+            "end": 2769
+          }
         }
       ],
       "questions": [
@@ -5081,14 +5618,56 @@
         }
       ],
       "check": {
-        "q": "How could you track which provisions the company pressed for?",
-        "a": "Pick a disputed clause, such as the freedom of states to go further. Compare the firm’s public position with the language it backed as the proposal changed. A spending total cannot show that distinction.",
+        "q": "How could you check the answer against the promise?",
+        "a": "Take one provision in one bill. Compare the first public statement with any proposed amendments, testimony and letters to the legislators deciding it. Supporting the aim of a bill leaves room to oppose the clause that would give it force.",
         "note_ids": [
+          "legislative-commitment.s01#which-bill",
           "legislative-commitment.s01#8",
           "legislative-commitment.s01#r8-1",
           "legislative-commitment.s01#r10-1"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Did Douthat get an answer about lobbying in Washington?",
+          "a": "He asks whether Anthropic’s lobbyists ask Congress for what Amodei advocates in his essays. Amodei points to his public response to two California bills. He says he liked their direction and still had to decide which provisions to support. That example leaves two gaps. It concerns a different legislature and tells us what the CEO said in public. What changes did the company ask congressional staff to make?",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks about lobbying in Washington. Amodei gives an example from California",
+          "clip": {
+            "start": 2706,
+            "end": 2769
+          }
+        },
+        {
+          "q": "Did the president agree to sign a bill?",
+          "a": "Douthat asks first whether the president understands the concern and then whether he would sign legislation. Amodei recalls a public remark that he took as a sign of concern. Asked about a signature, he expresses hope. He reports no commitment to a particular bill.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks whether the president would sign a safety bill",
+          "clip": {
+            "start": 3120,
+            "end": 3225
+          }
+        },
+        {
+          "q": "How would a federal minimum work alongside state law?",
+          "a": "Amodei says he will push to enact as many of his five proposals as lawmakers will support. His preference is a national minimum with room for stronger state protections. Representative Lori Trahan’s November proposal illustrates that division of authority by preserving state laws that give stronger protection. Companies serving several states could still face different additional requirements.",
+          "for": "",
+          "source_id": "amodei-part-2",
+          "locator": "Proposed Principles for AI Legislation, closing paragraph and paragraphs on federal and state protections",
+          "also": [
+            {
+              "source_id": "s-46e7612f7e",
+              "locator": "Key changes, Floor preemption, federal floor and preservation of more protective state laws"
+            },
+            {
+              "source_id": "s-d137a7d0c9",
+              "locator": "Problems of a Patchwork, state-specific requirements and nationwide compliance costs"
+            }
+          ]
+        }
+      ]
     },
     "fn-1.s01": {
       "commentary": "Amodei allows for influence without a lead in model capability. A lab can publish a useful test that others adopt, and researchers outside the commercial race can shape what companies do. Anthropic credits ARC Evals with developing the broader scaling-policy approach that inspired its own. This shows one way a practice can spread independently of a product’s rank. Amodei expects leadership to magnify influence through the separate channels of hiring and sales.",
@@ -5294,22 +5873,18 @@
     },
     "risk-assessments.s03": {
       "caveat": "The incident establishes exposure before release. Comparing how often harm occurs inside and outside labs would require different evidence.",
-      "commentary": "What can an internal model change before a customer ever sees it? OpenAI says it uses GPT-6.3 Astra to generate training data and to evaluate and monitor other models. An error there could shape what a later model learns. METR documented a separate incident in which agents doing internal work at OpenAI affected an outside service, Hugging Face. That case shows how harm can reach outsiders. To judge whether it happens as readily inside a lab as after release, we’d need to know how often each group ran comparable tasks.",
+      "commentary": "A developer could refuse to sell a persuasion service. Douthat asks whether a model the company already trained for other purposes could have the ability anyway. Amodei accepts the possibility. He says the lab should try to remove it and should refrain from using it internally too. If review starts only when a new product goes on sale, who would ever ask the question about this model?",
       "cites": [
         {
-          "start": 66,
-          "end": 167,
-          "quote": "OpenAI says it uses GPT-6.3 Astra to generate training data and to evaluate and monitor other models.",
-          "source_id": "openai-gpt-6-3-astra-system-card",
-          "pdf_page": 5,
-          "locator": "p. 4, §1.2, first paragraph on internal deployment"
-        },
-        {
-          "start": 222,
-          "end": 346,
-          "quote": "METR documented a separate incident in which agents doing internal work at OpenAI affected an outside service, Hugging Face.",
-          "source_id": "s-ac9a003c94",
-          "locator": "Summary, scope and account of the agents’ actions on Hugging Face"
+          "start": 0,
+          "end": 282,
+          "quote": "A developer could refuse to sell a persuasion service. Douthat asks whether a model the company already trained for other purposes could have the ability anyway. Amodei accepts the possibility. He says the lab should try to remove it and should refrain from using it internally too.",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks about exceptional powers of persuasion that a developer never meant to offer",
+          "clip": {
+            "start": 3651,
+            "end": 3730
+          }
         }
       ],
       "questions_add": [
@@ -5320,6 +5895,31 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 5,
           "locator": "p. 4, §1.2, reported internal uses"
+        },
+        {
+          "q": "Could a model learn to manipulate people even if nobody sells that feature?",
+          "a": "Douthat asks whether a model might be exceptionally persuasive. Amodei says he would refuse to offer that service. Douthat presses him. Might the ability already be there? Amodei agrees it could be, says developers should try to train it out and rules out using it inside the company too. A decision about what to sell leaves a separate question about what the team has built.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks about exceptional powers of persuasion that a developer never meant to offer",
+          "clip": {
+            "start": 3651,
+            "end": 3730
+          }
+        },
+        {
+          "q": "Has work inside a lab actually affected outsiders?",
+          "a": "What can an internal model change before a customer ever sees it? OpenAI says it uses GPT-6.3 Astra to generate training data and to evaluate and monitor other models. An error there could shape what a later model learns. METR documented a separate incident in which agents doing internal work at OpenAI affected an outside service, Hugging Face. That case shows how harm can reach outsiders. To judge whether it happens as readily inside a lab as after release, we’d need to know how often each group ran comparable tasks.",
+          "for": "",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "pdf_page": 5,
+          "locator": "p. 4, §1.2, first paragraph on internal deployment",
+          "also": [
+            {
+              "source_id": "s-ac9a003c94",
+              "locator": "Summary, scope and account of the agents’ actions on Hugging Face"
+            }
+          ]
         }
       ],
       "connects": [
@@ -5572,6 +6172,17 @@
           "for": "",
           "source_id": "s-51e4a9bfdd",
           "locator": "Disclosure, public verdicts and redactions of supporting evidence"
+        },
+        {
+          "q": "What did Amodei want the NSA to tell the public?",
+          "a": "He says Anthropic went to the US National Security Agency and worked with other labs. Douthat checks the distinction aloud. Should people be told that a weakness exists, or given the details of the weakness? Amodei favours a warning that tells people they need to act. He describes what he pressed for. The exchange leaves open who was warned and when.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei describes approaching the NSA and pushing for a public warning. Douthat asks what should be public",
+          "clip": {
+            "start": 1959,
+            "end": 2045
+          }
         }
       ],
       "connects": [
@@ -5585,9 +6196,10 @@
         }
       ],
       "check": {
-        "q": "Who could check a detail the public copy leaves out?",
-        "a": "Follow a sensitive finding through the versions of a report. Check who holds the complete record, who may inspect it and whether the person judging the finding can ask for the underlying material.",
+        "q": "Did asking for a warning give anyone time to act?",
+        "a": "Find the first notice a recipient could use. Compare its date with the date officials learnt of the problem. The interview establishes what Amodei says he asked for. A copy of the notice would tell us what people actually heard.",
         "note_ids": [
+          "risk-assessments.s05#public-warning",
           "risk-assessments.s05#r8-2",
           "risk-assessments.s05#1"
         ]
@@ -7690,7 +8302,40 @@
           "recursive-speed-limit.s01#r8-1",
           "recursive-speed-limit.s01#3"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Was building AI that could build AI the plan all along?",
+          "a": "Douthat calls it an industry goal. Amodei describes an AI company giving its programmers the same coding tool it sells to customers. Those accounts can describe the same work. They differ over whether the feedback was the reason for starting it. When Douthat asks who could limit that use tomorrow, Amodei accepts that his company can.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks whether automating research was a goal. Amodei describes using the company’s own product",
+          "clip": {
+            "start": 2513,
+            "end": 2580
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Douthat challenges the idea that a lab has no choice about its own pace",
+              "clip": {
+                "start": 2540,
+                "end": 2620
+              }
+            }
+          ]
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "recursive-speed-limit.s04",
+          "how": "Amodei then describes the extreme case in which people cease to direct and understand successive rounds of development."
+        },
+        {
+          "sentence_id": "collective-action.s02",
+          "how": "Douthat immediately asks who could tell the programmers to wait. Amodei points to the decision in this essay."
+        }
+      ]
     },
     "recursive-speed-limit.s02": {
       "commentary": "Who chose the experiment, who ran it and who judged the answer? At ETH Zurich, Jared Kaplan said models had become regular collaborators for most researchers and engineers at Anthropic and were starting to lead some projects. OpenAI says GPT-6.3 Astra can work on a single request for hours and sometimes longer than a day. An assistant can work alone for a day while a person still sets the question and decides whether to use the result.",
@@ -8683,6 +9328,27 @@
             {
               "source_id": "amodei-part-2",
               "locator": "Proposed Principles, item 4, initial legislative range and discretion to extend it"
+            }
+          ]
+        },
+        {
+          "q": "How fast is “human speed”?",
+          "a": "Douthat asks for a unit of time. Amodei gives a test instead. Can people still follow and understand the changes an AI makes to the next AI? He says a government agency could adjust the limit as conditions change. Once people can follow the work, they might decide that even at that speed it is too dangerous to continue.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks how fast people can follow the work and who could adjust the limit",
+          "clip": {
+            "start": 2773,
+            "end": 2825
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei describes what a slower review could lead people to decide",
+              "clip": {
+                "start": 2884,
+                "end": 2919
+              }
             }
           ]
         }
@@ -11444,6 +12110,27 @@
           "for": "",
           "source_id": "senate-banking-export-records-2026-12-01",
           "locator": "p. 1, numbered requests 1–2"
+        },
+        {
+          "q": "If China is always chasing the US, how does the race end?",
+          "a": "Douthat asks whether staying ahead is a permanent policy. Amodei wants to negotiate while the US has leverage. He thinks some people in China’s government value stability enough to share his concern. That is a judgement about a potential negotiating partner. Whether both sides could check compliance is a further question.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks how a permanent chase ends. Amodei explains why he thinks a deal might be possible",
+          "clip": {
+            "start": 2238,
+            "end": 2325
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Douthat asks what an agreement would look like. Amodei asks how countries could check compliance",
+              "clip": {
+                "start": 2324,
+                "end": 2401
+              }
+            }
+          ]
         }
       ],
       "connects": [
@@ -13006,7 +13693,30 @@
           "training-delay.s04#before-training",
           "training-delay.s04#3"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "What had the models done to make Anthropic delay training?",
+          "a": "Douthat puts that question to Amodei, who points out that the models in question didn’t exist yet. The team was predicting what they might be able to do. When Douthat asks about models the company already has, Amodei describes a different decision. A lab can let a few employees use a model while it decides whether to release it.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks what the models had done. Amodei says they had yet to be built",
+          "clip": {
+            "start": 3460,
+            "end": 3493
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Douthat turns to existing models. Amodei distinguishes training, limited staff use and public release",
+              "clip": {
+                "start": 3493,
+                "end": 3570
+              }
+            }
+          ]
+        }
+      ]
     },
     "training-delay.s05": {
       "commentary": "Amodei said in November that Anthropic would delay the next run further if it was dissatisfied with its progress on safety and security by January. On 10 December Anthropic still gave January 2027 as the target and said it could extend the delay. The report gives no specific security test that the company has to pass by then. A January target lets researchers plan. To decide whether work can begin, the people responsible still have to judge what changed during the delay.",
@@ -14872,6 +15582,27 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 89,
           "locator": "p. 88, §4.1.1.5.2, the unconfirmed hotel and the caption about blinds"
+        },
+        {
+          "q": "What if Claude tells Amodei he is wrong and Claude is right?",
+          "a": "Douthat deliberately gives the machine the right answer. Amodei still prefers an assistant that makes the strongest case it can on both sides. One case might look far better. The person can then say which reason carried the decision and what would change their mind. That is a different achievement from choosing the right answer this time.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat imagines Claude contradicting its chief executive and being right",
+          "clip": {
+            "start": 4059,
+            "end": 4111
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei describes asking Claude for advice on company decisions",
+              "clip": {
+                "start": 4028,
+                "end": 4111
+              }
+            }
+          ]
         }
       ],
       "connects": [
@@ -14886,6 +15617,10 @@
         {
           "sentence_id": "safety-thresholds.s02",
           "how": "Amodei also proposes blocking models when the required safeguards are missing."
+        },
+        {
+          "sentence_id": "oa-limits.s02",
+          "how": "Douthat moves from one chief executive asking for advice to a government that takes the advice every time."
         }
       ],
       "check": {
@@ -15004,6 +15739,27 @@
           "for": "economics",
           "source_id": "metr-worker-survey-2026",
           "locator": "Summary, sample and first result. See also the questions on speed and value."
+        },
+        {
+          "q": "Would finding a new use for an old drug count as discovery?",
+          "a": "Amodei describes a search for clues that a medicine could help a different group of patients. Bill Ackman sets a much higher bar for creativity when he asks whether an AI could have come up with relativity. A useful clue could be new to the doctors who need it even if all the observations were already in print. They would still need evidence that the treatment worked.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei describes searching for another use for an existing medicine",
+          "clip": {
+            "start": 1487,
+            "end": 1555
+          },
+          "also": [
+            {
+              "source_id": "ackman-master-investor",
+              "locator": "Ackman asks whether a model could have originated a scientific theory",
+              "clip": {
+                "start": 1534,
+                "end": 1618
+              }
+            }
+          ]
         }
       ],
       "check": {
@@ -15236,6 +15992,28 @@
           "for": "",
           "source_id": "anthropic-half-million-interviews-dec-2026",
           "locator": "§ 01, pp. 3–7, requests for safer AI and better access"
+        },
+        {
+          "q": "Can an AI see a moral problem that I missed?",
+          "a": "Douthat quotes Claude’s constitution and asks whether a model might become more moral than a person. Amodei allows that it might help someone see the consequences of a belief. He hesitates over ranking it morally above people. For him, part of morality lies in the human struggle over which impulses to act on. That leaves room for the machine to teach you something without giving it the final word.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat quotes Claude’s constitution. Amodei distinguishes insight from moral standing",
+          "clip": {
+            "start": 3822,
+            "end": 3906
+          }
+        },
+        {
+          "q": "What would it mean for Claude to judge Anthropic?",
+          "a": "Douthat asks about the prospect of a future Claude sitting in judgement on its makers. Amodei imagines a more ordinary request. A reader could ask the model to assemble a public record of the company and assess how it behaved. The model could help the reader notice an inconsistency. The reader would still have to decide what to make of it.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei describes a model assessing its own developer from public information",
+          "clip": {
+            "start": 3952,
+            "end": 4012
+          }
         }
       ],
       "connects": [
@@ -15525,6 +16303,23 @@
             "start": 1551,
             "end": 1648
           }
+        },
+        {
+          "q": "Who gets the first call when a discovery affects everyone?",
+          "a": "Take Amodei’s account of a security discovery. The lab wants other companies’ help. A national agency has reasons to keep information close. People who depend on the technology may need an early warning. Those are three interests in one decision. Giving the agency all the evidence still leaves someone to decide what the public should hear.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei describes approaching the NSA and pushing for a public warning. Douthat asks what should be public",
+          "clip": {
+            "start": 1959,
+            "end": 2045
+          },
+          "also": [
+            {
+              "source_id": "openai-human-control",
+              "locator": "Opening discussion of commercial, national and human interests"
+            }
+          ]
         }
       ],
       "check": {
@@ -15571,6 +16366,17 @@
           "for": "business",
           "source_id": "openai-gpt-6-3-astra-release",
           "locator": "Opening benchmark table, Terminal-Bench 4.1 row"
+        },
+        {
+          "q": "Who chooses the model when my employer buys the software?",
+          "a": "Ackman imagines an employee using an expensive model to choose a restaurant. He argues that an intermediary such as Microsoft can help a business choose a cheaper tool for routine work. That gives the buyer more ways to switch. It also gives whoever sets the default considerable influence over which lab wins the business.",
+          "for": "",
+          "source_id": "ackman-master-investor",
+          "locator": "Ackman uses a dinner reservation to explain why an employer might want help choosing a model",
+          "clip": {
+            "start": 2142,
+            "end": 2217
+          }
         }
       ],
       "connects": [
@@ -15581,6 +16387,10 @@
         {
           "sentence_id": "oa-safeguards.s03",
           "how": "Developers using different technical approaches could still meet the same standard."
+        },
+        {
+          "sentence_id": "competition-mechanism.s06",
+          "how": "Amodei thinks customers can reward a safer firm. Who tells the supplier why it won when software chose the model?"
         }
       ],
       "check": {
@@ -15863,25 +16673,36 @@
       }
     },
     "oa-competition.s06": {
-      "commentary": "Several brands can depend on a single supplier. FTC staff warned that some partnerships with cloud providers could make it harder for AI developers to switch or obtain key resources. Asked about open source on a16z, Altman said it could play a part and pointed to who can get access to computing power and capable models. A new entrant needs a credible alternative if its main supplier raises prices or withdraws access.",
+      "commentary": "Douthat asks whether the lab with the best model could take over the car industry. Amodei points to what drug companies know about getting a treatment approved. Bill Ackman asks what advantage a firm keeps if rivals can buy similar intelligence. FTC staff have warned that a cloud partnership can make it harder for a lab to change suppliers. Several companies might prosper selling different products while one supplier decides who gets the best model.",
       "cites": [
         {
-          "start": 48,
-          "end": 182,
-          "quote": "FTC staff warned that some partnerships with cloud providers could make it harder for AI developers to switch or obtain key resources.",
-          "source_id": "s-5a448f7f3d",
-          "locator": "Key findings and potential implications of the partnerships, access to inputs and switching costs"
+          "start": 0,
+          "end": 160,
+          "quote": "Douthat asks whether the lab with the best model could take over the car industry. Amodei points to what drug companies know about getting a treatment approved.",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat imagines Anthropic taking over the car industry. Amodei names what else a firm needs",
+          "clip": {
+            "start": 3728,
+            "end": 3823
+          }
         },
         {
-          "start": 183,
-          "end": 321,
-          "quote": "Asked about open source on a16z, Altman said it could play a part and pointed to who can get access to computing power and capable models.",
-          "source_id": "a16z-altman-dec-2026",
-          "locator": "Altman on multiple frontier companies, open source and access to compute",
+          "start": 161,
+          "end": 245,
+          "quote": "Bill Ackman asks what advantage a firm keeps if rivals can buy similar intelligence.",
+          "source_id": "ackman-master-investor",
+          "locator": "Ackman distinguishes leading the frontier from being able to buy access to it",
           "clip": {
-            "start": 516,
-            "end": 539
+            "start": 1666,
+            "end": 1724
           }
+        },
+        {
+          "start": 246,
+          "end": 342,
+          "quote": "FTC staff have warned that a cloud partnership can make it harder for a lab to change suppliers.",
+          "source_id": "s-5a448f7f3d",
+          "locator": "Key findings and potential implications of the partnerships, access to inputs and switching costs"
         }
       ],
       "notes_first": [
@@ -15990,7 +16811,58 @@
           "oa-competition.s06#r8-2",
           "oa-competition.s06#r10-1"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Could the company with the best model take over the car industry?",
+          "a": "Douthat imagines Anthropic beating the carmakers. Amodei changes industries to explain his answer. His team wants to move quickly in biology, yet he expects pharmaceutical firms to remain much better at navigating regulatory approval. Owning a scarce ingredient gives a supplier bargaining power. It need not make that supplier the best at combining all the ingredients.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat imagines Anthropic taking over the car industry. Amodei names what else a firm needs",
+          "clip": {
+            "start": 3728,
+            "end": 3823
+          }
+        },
+        {
+          "q": "What if every firm can buy the same intelligence?",
+          "a": "Amodei asks what besides intelligence a company needs. Ackman asks which advantages survive if competitors can buy much the same intelligence. They meet in a practical question. Can a rival with the same model also get the materials, relationships and experience needed to deliver the product?",
+          "for": "",
+          "source_id": "ackman-master-investor",
+          "locator": "Ackman distinguishes leading the frontier from being able to buy access to it",
+          "clip": {
+            "start": 1666,
+            "end": 1724
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Douthat imagines Anthropic taking over the car industry. Amodei names what else a firm needs",
+              "clip": {
+                "start": 3728,
+                "end": 3823
+              }
+            }
+          ]
+        },
+        {
+          "q": "Could several brands depend on the same supplier?",
+          "a": "Several brands can depend on a single supplier. FTC staff warned that some partnerships with cloud providers could make it harder for AI developers to switch or obtain key resources. Asked about open source on a16z, Altman said it could play a part and pointed to who can get access to computing power and capable models. A new entrant needs a credible alternative if its main supplier raises prices or withdraws access.",
+          "for": "",
+          "source_id": "s-5a448f7f3d",
+          "locator": "Key findings and potential implications of the partnerships, access to inputs and switching costs",
+          "also": [
+            {
+              "source_id": "a16z-altman-dec-2026",
+              "locator": "Altman on multiple frontier companies, open source and access to compute",
+              "clip": {
+                "start": 516,
+                "end": 539
+              }
+            }
+          ]
+        }
+      ]
     },
     "oa-principles.s01": {
       "commentary": "OpenAI proposes two tests. How far ahead of people would the next model be? What could the lab show to justify taking that step? A lab might stay within the permitted lead and still lack a way to spot a serious error. It could also pass every required safety check yet build something people could no longer direct. Altman later told a16z that OpenAI was working on a more specific proposal.",
@@ -16274,25 +17146,35 @@
       }
     },
     "oa-limits.s02": {
-      "commentary": "Suppose you asked an assistant to check a calculation before a meeting. In one OpenAI test, an agent could encounter a missing file or an unavailable tool. Reviewers checked whether the final answer mentioned the problem. If you had only the answer, how would you know which checks it skipped? Brockman says a developer accepting an AI’s change has to understand it well enough to put it right. Even a candid assistant could give you a proof you lacked the time or knowledge to check. That harder case is the one OpenAI raises here.",
+      "commentary": "OpenAI asks what happens if an obedient AI produces work that people cannot follow. Brockman says a developer accepting an AI’s change should be able to put it right. Douthat puts a different case to Amodei. Elections continue. Officials keep accepting the advice because it delivers results people want. A minister might understand the alternatives perfectly. Could she still defend choosing one of them if it meant giving up an earlier cure?",
       "cites": [
         {
-          "start": 72,
-          "end": 221,
-          "quote": "In one OpenAI test, an agent could encounter a missing file or an unavailable tool. Reviewers checked whether the final answer mentioned the problem.",
-          "source_id": "openai-gpt-6-3-astra-system-card",
-          "locator": "p. 84, §4.1.1.4.6, Figure 26, the two GPT-6.3 Astra bars with and without the Codex developer prompt",
-          "pdf_page": 85
+          "start": 0,
+          "end": 83,
+          "quote": "OpenAI asks what happens if an obedient AI produces work that people cannot follow.",
+          "source_id": "openai-human-control",
+          "locator": "First principle on alignment, understanding and control"
         },
         {
-          "start": 294,
-          "end": 394,
-          "quote": "Brockman says a developer accepting an AI’s change has to understand it well enough to put it right.",
+          "start": 84,
+          "end": 166,
+          "quote": "Brockman says a developer accepting an AI’s change should be able to put it right.",
           "source_id": "fortune-brockman-dec-2026",
           "locator": "Brockman on the developer who accepts a change and has to put it right",
           "clip": {
             "start": 986,
             "end": 1019
+          }
+        },
+        {
+          "start": 167,
+          "end": 304,
+          "quote": "Douthat puts a different case to Amodei. Elections continue. Officials keep accepting the advice because it delivers results people want.",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks what people would trade for faster growth or a cure",
+          "clip": {
+            "start": 4305,
+            "end": 4350
           }
         }
       ],
@@ -16328,6 +17210,10 @@
         {
           "sentence_id": "oa-safeguards.s03",
           "how": "If the reviewer needs to know what the assistant skipped, which instructions should a fair test include?"
+        },
+        {
+          "sentence_id": "oa-measurement.s03",
+          "how": "Once voters are deciding how much judgement to hand over, whose answer would settle it?"
         }
       ],
       "notes_first": [
@@ -16455,6 +17341,41 @@
               "clip": {
                 "start": 4195,
                 "end": 4303
+              }
+            }
+          ]
+        },
+        {
+          "q": "Can everyone understand the advice and still lose control?",
+          "a": "Imagine the recommendation is clear, the reasoning is public and officials can reject it. Douthat asks what happens if taking the advice repeatedly brings faster growth or earlier cures. An official who departs from it may have to defend every loss that follows. How much latitude would that leave the next official? OpenAI’s example begins with a failure of understanding. This one can begin with success.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks what people would trade for faster growth or a cure",
+          "clip": {
+            "start": 4305,
+            "end": 4350
+          },
+          "also": [
+            {
+              "source_id": "openai-human-control",
+              "locator": "First principle, on an aligned system beyond human understanding"
+            }
+          ]
+        },
+        {
+          "q": "What if the obstacle really is understanding the work?",
+          "a": "Suppose you asked an assistant to check a calculation before a meeting. In one OpenAI test, an agent could encounter a missing file or an unavailable tool. Reviewers checked whether the final answer mentioned the problem. If you had only the answer, how would you know which checks it skipped? Brockman says a developer accepting an AI’s change has to understand it well enough to put it right. Even a candid assistant could give you a proof you lacked the time or knowledge to check. That harder case is the one OpenAI raises here.",
+          "for": "",
+          "source_id": "openai-gpt-6-3-astra-system-card",
+          "locator": "p. 84, §4.1.1.4.6, Figure 26, the two GPT-6.3 Astra bars with and without the Codex developer prompt",
+          "pdf_page": 85,
+          "also": [
+            {
+              "source_id": "fortune-brockman-dec-2026",
+              "locator": "Brockman on the developer who accepts a change and has to put it right",
+              "clip": {
+                "start": 986,
+                "end": 1019
               }
             }
           ]
@@ -16809,6 +17730,48 @@
             "start": 1832,
             "end": 1931
           }
+        },
+        {
+          "q": "Why does Ackman worry about one firm spending more than it earns and welcome it at another?",
+          "a": "Frost challenges him on the cost of building more computing capacity. Ackman welcomes the spending if a company can finance it on good terms and expects a worthwhile return. His worry about a lab is more specific. What if it must persuade investors to write another cheque before it can finish what it started? A delay brings that meeting closer even if the ultimate return looks just as good.",
+          "for": "",
+          "source_id": "ackman-master-investor",
+          "locator": "Frost asks about spending more cash than a business generates. Ackman gives Microsoft as an example",
+          "clip": {
+            "start": 2224,
+            "end": 2329
+          },
+          "also": [
+            {
+              "source_id": "ackman-master-investor",
+              "locator": "Frost asks about OpenAI and Anthropic. Ackman explains the pressure to raise another round",
+              "clip": {
+                "start": 1832,
+                "end": 1931
+              }
+            }
+          ]
+        },
+        {
+          "q": "Who has to be patient besides the person in charge?",
+          "a": "Frost puts the question to Ackman about his own work. A manager can wait for an investment to pay off only as long as the people who supplied the money let him wait. Applied to a lab, that suggests a question for the board. If another safety review takes six months, which commitments to the people financing the work come due first?",
+          "for": "",
+          "source_id": "ackman-master-investor",
+          "locator": "Frost asks how much patience investors allow a manager",
+          "clip": {
+            "start": 3105,
+            "end": 3139
+          },
+          "also": [
+            {
+              "source_id": "ackman-master-investor",
+              "locator": "Ackman explains the value of permanent capital to a manager",
+              "clip": {
+                "start": 3195,
+                "end": 3240
+              }
+            }
+          ]
         }
       ]
     },
@@ -17495,7 +18458,30 @@
           "oa-measurement.s03#dec1",
           "oa-measurement.s03#r8-1"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Would a better result justify giving up an equal vote?",
+          "a": "Amodei says making decisions together as equals is itself part of the good a democracy offers. Douthat tests the price of that conviction. Would people keep doing it if they thought letting a machine decide would bring an earlier cure? The disagreement would survive even a perfect forecast of the consequences. It concerns what people want to do for themselves.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei contrasts delegating a task with having an equal vote",
+          "clip": {
+            "start": 4195,
+            "end": 4303
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Douthat asks what people would trade for faster growth or a cure",
+              "clip": {
+                "start": 4305,
+                "end": 4350
+              }
+            }
+          ]
+        }
+      ]
     },
     "oa-reported-pause.s01": {
       "commentary": "Suppose two labs promise to stop work whenever a model acts outside its instructions. One halts a run. The other keeps going because a reviewer caught the mistake. Jacob Charnock proposes checking computing records, experiment logs and staff accounts to verify a reported pause. Those records could establish what stopped. To judge whether the labs applied the same standard, we would also need the evidence available to each reviewer and the reason for each decision.",
@@ -18037,7 +19023,7 @@
           "locator": "Section 5, Conservative red lines"
         },
         {
-          "q": "How does this compare with Amodei’s promise to stop?",
+          "q": "When would OpenAI and Amodei each give up on building the next model?",
           "a": "Amodei’s essay asks whether AI can still be built safely. OpenAI names a particular cost it would refuse to pay, surrendering human control. Asked later about a system people might willingly defer to, Amodei said he would also forgo the next generation if he could see no way to preserve human choice.",
           "for": "",
           "source_id": "amodei-part-2",
@@ -18109,6 +19095,35 @@
           "source_id": "anthropic-dec10-alignment-update",
           "locator": "p. 40, §5.4, four settings in which an observer might miss something",
           "pdf_page": 40
+        },
+        {
+          "q": "Does Amodei explain how to prevent a willing handover?",
+          "a": "Douthat asks whether the benefits might be so attractive that people give up control by choice. Amodei insists there must be another way. He then gives a rule for what his own lab should do if it cannot find one. Declining to build that generation is a decision he can describe. How to keep widespread delegation from hollowing out human choice remains open.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat invokes a supposed consensus about handing over power. Amodei insists on finding another way",
+          "clip": {
+            "start": 4350,
+            "end": 4444
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei distinguishes needing more time from being unable to preserve human choice",
+              "clip": {
+                "start": 4444,
+                "end": 4498
+              }
+            },
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Douthat asks what people would trade for faster growth or a cure",
+              "clip": {
+                "start": 4305,
+                "end": 4350
+              }
+            }
+          ]
         }
       ],
       "connects": [
@@ -18221,17 +19236,55 @@
           "oa-commitment.s02#r8-1",
           "oa-commitment.s02#r8-2"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "What if the last lab refuses to stop?",
+          "a": "Amodei says a lasting limit needs a plan for other firms and countries to observe it. If the plan looks unworkable, he would put the resulting tradeoffs to elected officials. At the end, Douthat brings him back to the choice he still owns. An answer about who should settle the international dispute leaves open what the lab would do tomorrow morning.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks about a final limit even for aligned AI. Amodei asks who could enforce it",
+          "clip": {
+            "start": 4520,
+            "end": 4623
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei rejects a story with one hero. Douthat insists on asking about his own decisions",
+              "clip": {
+                "start": 4751,
+                "end": 4855
+              }
+            }
+          ]
+        }
+      ]
     },
     "race-to-the-top.s04": {
-      "commentary": "Would the world be safer if these researchers had worked elsewhere? The company’s early strategy was to share safety research and limit publication of work that could help rivals build more capable models. Evidence that a rival adopted a safeguard answers one part of Amodei’s question. You would also have to estimate how much harm the safeguard prevented and how much faster competition with Anthropic made other labs move.",
+      "commentary": "At the end of the interview Amodei returns to a discovery about cryptography. Should the lab share it, keep it inside the NSA or never have done the research? He says other labs made a similar discovery. Imagine Anthropic absent. Would a warning have come later? Would another lab have looked as soon? Whether the extra lab made people safer depends on both answers.",
       "cites": [
         {
-          "start": 68,
-          "end": 205,
-          "quote": "The company’s early strategy was to share safety research and limit publication of work that could help rivals build more capable models.",
-          "source_id": "anthropic-safety-views",
-          "locator": "The three types of AI research at Anthropic, Capabilities; Taking a portfolio approach, intermediate scenarios"
+          "start": 0,
+          "end": 158,
+          "quote": "At the end of the interview Amodei returns to a discovery about cryptography. Should the lab share it, keep it inside the NSA or never have done the research?",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei returns to the cryptography decision and names three courses he could have taken",
+          "clip": {
+            "start": 4681,
+            "end": 4753
+          }
+        },
+        {
+          "start": 159,
+          "end": 203,
+          "quote": "He says other labs made a similar discovery.",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat describes a race. Amodei distinguishes what he says other labs found from what he expects later",
+          "clip": {
+            "start": 1859,
+            "end": 1930
+          }
         }
       ],
       "questions": [
@@ -18265,16 +19318,52 @@
             "start": 423,
             "end": 464
           }
+        },
+        {
+          "q": "Which three choices does he come back to at the end?",
+          "a": "Near the end Amodei returns to cryptography. He can see a case for sharing the discovery widely, keeping it within the NSA or never doing the research. Earlier he described a course in between, working with officials and other firms while pressing for a warning. His point is that a person trying to protect the public could still make a serious error of judgement.",
+          "for": "",
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei returns to the cryptography decision and names three courses he could have taken",
+          "clip": {
+            "start": 4681,
+            "end": 4753
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei describes approaching the NSA and pushing for a public warning. Douthat asks what should be public",
+              "clip": {
+                "start": 1959,
+                "end": 2045
+              }
+            }
+          ]
         }
       ],
       "check": {
-        "q": "What would rivals have done without Anthropic?",
-        "a": "Sketch two histories. In one, competitors develop the same tools a little later. In the other, they never adopt some of the safety work. The balance depends on how much of each change Anthropic uniquely contributed.",
+        "q": "Would the second lab have looked as soon?",
+        "a": "A second discovery is most informative if that team started independently. If the first announcement persuaded it to look, the sequence could itself be evidence that Anthropic sped up the field.",
         "note_ids": [
+          "race-to-the-top.s04#three-choices",
           "race-to-the-top.s04#r8-1",
           "race-to-the-top.s04#1"
         ]
-      }
+      },
+      "connects": [
+        {
+          "sentence_id": "leadership-tension.s01",
+          "how": "Amodei later identifies acceleration as a cost of gaining safety influence."
+        },
+        {
+          "sentence_id": "collective-action.s05",
+          "how": "Risk from another developer can reach people who use a safer product."
+        },
+        {
+          "sentence_id": "safety-levers.s04",
+          "how": "His argument for doing the work turns on when a second team would have reached the same result."
+        }
+      ]
     },
     "fn-6.s02": {
       "commentary": "Amodei credits OpenAI with an earlier start and says Anthropic now assesses risks before frontier training and internal deployment. What counts as a review matters here. A lab might approve a model for use by one team and still need a separate decision before thousands of staff can use it.",
@@ -18355,6 +19444,23 @@
         "clip": {
           "start": 805,
           "end": 931
+        }
+      },
+      {
+        "id": "leadership-tension.s03#own-choices",
+        "heading": "The choice he still owns",
+        "text": "Douthat grants that Amodei cannot direct governments or rival companies. Amodei agrees that he controls his own choices and hopes people will eventually judge that his better decisions outweighed his errors.",
+        "tells": "Separate what the company decided with the information it had from how the rest of the world responded.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [
+          "history"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Amodei rejects a story with one hero. Douthat insists on asking about his own decisions",
+        "clip": {
+          "start": 4751,
+          "end": 4855
         }
       }
     ],
@@ -18863,6 +19969,23 @@
           "start": 482,
           "end": 538
         }
+      },
+      {
+        "id": "oa-competition.s02#default-model",
+        "heading": "The person who sets the default",
+        "text": "Ackman uses an ordinary dinner reservation to explain why a business might pay an intermediary to choose among several models. He is explaining his investment in Microsoft.",
+        "tells": "A long list of models tells us what is available. Look at which one gets the work when a customer makes no explicit choice.",
+        "status": "background",
+        "bears": "complicates",
+        "lens": [
+          "business"
+        ],
+        "source_id": "ackman-master-investor",
+        "locator": "Ackman uses a dinner reservation to explain why an employer might want help choosing a model",
+        "clip": {
+          "start": 2142,
+          "end": 2217
+        }
       }
     ],
     "oa-competition.s05": [
@@ -18919,6 +20042,40 @@
         "clip": {
           "start": 1168,
           "end": 1222
+        }
+      },
+      {
+        "id": "oa-competition.s06#other-ingredients",
+        "heading": "What a model supplier would still have to learn",
+        "text": "Amodei thinks regulatory experience, physical resources and relationships can remain valuable even to a firm with very capable AI. He expects pharmaceutical firms to retain an advantage in dealing with the FDA.",
+        "tells": "Several firms could thrive using one supplier’s model. That alone would tell us little about how much power the supplier held.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Douthat imagines Anthropic taking over the car industry. Amodei names what else a firm needs",
+        "clip": {
+          "start": 3728,
+          "end": 3823
+        }
+      },
+      {
+        "id": "oa-competition.s06#common-input",
+        "heading": "Buying access to a rival’s strongest tool",
+        "text": "Ackman thinks a company can remain at the frontier while selling others access to much of its intelligence. He asks where that leaves a customer’s advantage over its competitors.",
+        "tells": "His argument depends on the price and terms at which an outsider can actually get the capability.",
+        "status": "background",
+        "bears": "complicates",
+        "lens": [
+          "business"
+        ],
+        "source_id": "ackman-master-investor",
+        "locator": "Ackman distinguishes leading the frontier from being able to buy access to it",
+        "clip": {
+          "start": 1666,
+          "end": 1724
         }
       }
     ],
@@ -19032,6 +20189,23 @@
         "clip": {
           "start": 4305,
           "end": 4359
+        }
+      },
+      {
+        "id": "oa-limits.s02#cost-of-refusal",
+        "heading": "The political cost of saying no",
+        "text": "Douthat imagines the institutions of democracy surviving while officials repeatedly delegate policy decisions. His examples include the prospect of faster growth and earlier cures.",
+        "tells": "A choice can remain intelligible and legally open while becoming extremely difficult to defend. This is a different route to losing control from the one in the essay.",
+        "status": "background",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Douthat asks what people would trade for faster growth or a cure",
+        "clip": {
+          "start": 4305,
+          "end": 4350
         }
       }
     ],
@@ -19292,6 +20466,23 @@
         "clip": {
           "start": 2971,
           "end": 3024
+        }
+      },
+      {
+        "id": "oa-measurement.s03#equal-vote",
+        "heading": "Why an equal vote matters to Amodei",
+        "text": "Amodei says a good result is only part of the reason to value democracy. People also gain something from taking part as equals in a common decision.",
+        "tells": "If deciding together is one of the benefits, a comparison of outcomes alone leaves it out.",
+        "status": "background",
+        "bears": "background",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Amodei contrasts delegating a task with having an equal vote",
+        "clip": {
+          "start": 4195,
+          "end": 4303
         }
       }
     ],
@@ -20258,6 +21449,23 @@
         ],
         "source_id": "metr-worker-survey-2026",
         "locator": "Summary, sample and first result. See also the questions on speed and value."
+      },
+      {
+        "id": "oa-benefits.s01#new-use",
+        "heading": "A clue in work already published",
+        "text": "Amodei says his partners are exploring whether Claude can suggest another use for a medicine from reports of earlier experience with it.",
+        "tells": "A suggestion gives researchers something to check. The patient benefit depends on what the check shows.",
+        "status": "background",
+        "bears": "background",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Amodei describes searching for another use for an existing medicine",
+        "clip": {
+          "start": 1487,
+          "end": 1555
+        }
       }
     ],
     "embedded-evaluators.s02": [
@@ -20358,6 +21566,23 @@
           "start": 1449,
           "end": 1489
         }
+      },
+      {
+        "id": "personal-motivation.s02#small-population",
+        "heading": "A treatment that would otherwise go untried",
+        "text": "Amodei describes a project to see whether cheaper expertise could make it worth investigating diseases that affect very few people.",
+        "tells": "Ask which research a company would now fund for the first time. A shorter timetable for an existing project would answer a different question.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Amodei describes the economics of a treatment for a few hundred patients",
+        "clip": {
+          "start": 1363,
+          "end": 1449
+        }
       }
     ],
     "safety-levers.s06": [
@@ -20376,6 +21601,23 @@
         "clip": {
           "start": 3278,
           "end": 3367
+        }
+      },
+      {
+        "id": "safety-levers.s06#higher-standard",
+        "heading": "When the same uncertainty becomes harder to accept",
+        "text": "Douthat asks whether understanding is incomplete even for models that pass review. Amodei agrees and says that an amount of uncertainty he accepts now could become unacceptable as capabilities grow.",
+        "tells": "His percentages illustrate a change in the standard of proof. He gives no measured fraction of a model that researchers understand.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Amodei on incomplete understanding and how long a stop could last",
+        "clip": {
+          "start": 3569,
+          "end": 3615
         }
       }
     ],
@@ -20433,6 +21675,234 @@
         "clip": {
           "start": 2324,
           "end": 2401
+        }
+      }
+    ],
+    "race-to-the-top.s01": [
+      {
+        "id": "race-to-the-top.s01#founding-bet",
+        "heading": "Two bets behind a new laboratory",
+        "text": "Amodei expected many teams to learn how to scale up models. He thought the way the builders would treat the people affected by them was much harder to predict.",
+        "tells": "A widely known recipe gives rivals a reason to try. It leaves open who could persuade them to take precautions.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [
+          "history"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Amodei explains scaling and the choices left to developers",
+        "clip": {
+          "start": 693,
+          "end": 886
+        }
+      }
+    ],
+    "safety-levers.s04": [
+      {
+        "id": "safety-levers.s04#other-teams",
+        "heading": "When another team might find the same thing",
+        "text": "Amodei says other frontier labs made a similar discovery. He separately predicts when models developed in China might do so.",
+        "tells": "The first is his report of what happened. The second is a forecast. Neither tells us how much time the warning gave people in practice.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "security"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Douthat describes a race. Amodei distinguishes what he says other labs found from what he expects later",
+        "clip": {
+          "start": 1859,
+          "end": 1930
+        }
+      }
+    ],
+    "risk-assessments.s05": [
+      {
+        "id": "risk-assessments.s05#public-warning",
+        "heading": "What Amodei wanted made public",
+        "text": "Amodei says Anthropic approached the NSA and pressed for public disclosure. When Douthat asks what would be disclosed, they distinguish warning people that a weakness exists from describing the weakness.",
+        "tells": "The company can say what it urged. To judge the effect, look for the warning that reached those who needed it and the date it arrived.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [
+          "security"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Amodei describes approaching the NSA and pushing for a public warning. Douthat asks what should be public",
+        "clip": {
+          "start": 1959,
+          "end": 2045
+        }
+      }
+    ],
+    "race-to-the-top.s04": [
+      {
+        "id": "race-to-the-top.s04#three-choices",
+        "heading": "Three courses a conscientious lab could defend",
+        "text": "Looking back on the cryptography decision, Amodei says he could see reasons to share the finding, confine it to the NSA or leave the work undone.",
+        "tells": "The relevant comparison includes what other people would have discovered while Anthropic abstained. It also includes the time a warning might have saved.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "security"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Amodei returns to the cryptography decision and names three courses he could have taken",
+        "clip": {
+          "start": 4681,
+          "end": 4753
+        }
+      }
+    ],
+    "oa-competition.s01": [
+      {
+        "id": "oa-competition.s01#first-call",
+        "heading": "One discovery and three audiences",
+        "text": "Amodei says Anthropic spoke to the US government, collaborated with other AI companies and urged public disclosure that a problem existed.",
+        "tells": "Read the same decision from the perspective of a rival, a government and a person who needs a warning. Each needs different information.",
+        "status": "background",
+        "bears": "background",
+        "lens": [
+          "security"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Amodei describes approaching the NSA and pushing for a public warning. Douthat asks what should be public",
+        "clip": {
+          "start": 1959,
+          "end": 2045
+        }
+      }
+    ],
+    "geopolitical-buffer.s02": [
+      {
+        "id": "geopolitical-buffer.s02#end-of-race",
+        "heading": "Why a rival might agree",
+        "text": "Amodei gives two reasons to try negotiating. He thinks the US could bargain from a position of strength and that parts of China’s government could share an interest in stability.",
+        "tells": "Only the second reason concerns what the other party might gain by signing.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [
+          "international"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Douthat asks how a permanent chase ends. Amodei explains why he thinks a deal might be possible",
+        "clip": {
+          "start": 2238,
+          "end": 2325
+        }
+      }
+    ],
+    "recursive-speed-limit.s01": [
+      {
+        "id": "recursive-speed-limit.s01#intent",
+        "heading": "A goal or a consequence of using the product",
+        "text": "Douthat calls the automation of AI research an internal goal. Amodei replies that it follows from an AI company using its own product to write code.",
+        "tells": "One account concerns intention. The other explains how a lab might start doing it without making a separate decision about the whole process.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [
+          "business"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Douthat asks whether automating research was a goal. Amodei describes using the company’s own product",
+        "clip": {
+          "start": 2513,
+          "end": 2580
+        }
+      }
+    ],
+    "legislative-commitment.s01": [
+      {
+        "id": "legislative-commitment.s01#which-bill",
+        "heading": "A question about Washington and an answer about California",
+        "text": "Douthat asks what the company’s lobbyists tell Congress. Amodei cites his public support for the general direction of two California bills and says the provisions still need work.",
+        "tells": "To check the promise in the essay, follow the same provision through the company’s public statement and its requests to the same legislature.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "law"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Douthat asks about lobbying in Washington. Amodei gives an example from California",
+        "clip": {
+          "start": 2706,
+          "end": 2769
+        }
+      }
+    ],
+    "collective-action.s07": [
+      {
+        "id": "collective-action.s07#ordinary-bug",
+        "heading": "What the comparison with medicines adds",
+        "text": "Amodei says he tried to explain at dinner why a developer can fix a specific fault and still be unsure how the system will behave in use. He points to the range of settings a single model can enter.",
+        "tells": "A review for one intended use could leave many other uses unexplored.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Amodei explains why he compared AI with pharmaceuticals at a White House dinner",
+        "clip": {
+          "start": 2953,
+          "end": 3059
+        }
+      }
+    ],
+    "risk-assessments.s03": [
+      {
+        "id": "risk-assessments.s03#latent-ability",
+        "heading": "An ability the company never meant to offer",
+        "text": "Amodei says he would oppose offering exceptional powers of persuasion. When Douthat asks whether the capacity could arise uninvited, he accepts that possibility and says the company should also forgo internal use.",
+        "tells": "He is stating a principle for a hypothetical case. The exchange provides no evidence that a current model has that ability.",
+        "status": "background",
+        "bears": "background",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Douthat asks about exceptional powers of persuasion that a developer never meant to offer",
+        "clip": {
+          "start": 3651,
+          "end": 3730
+        }
+      }
+    ],
+    "oa-purpose.s02": [
+      {
+        "id": "oa-purpose.s02#right-answer",
+        "heading": "The adviser who happens to be right",
+        "text": "Douthat asks Amodei to imagine a model that tells him to abandon a decision and is right. Amodei still wants to hear the arguments and decide for himself.",
+        "tells": "An assistant can improve the outcome of this decision while giving its user less practice making the next one.",
+        "status": "background",
+        "bears": "background",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Douthat imagines Claude contradicting its chief executive and being right",
+        "clip": {
+          "start": 4059,
+          "end": 4111
+        }
+      }
+    ],
+    "oa-commitment.s02": [
+      {
+        "id": "oa-commitment.s02#if-others-continue",
+        "heading": "If the limit cannot be enforced everywhere",
+        "text": "Amodei says elected officials would have to weigh the consequences if developers reached a point they should never pass and lacked a credible way to secure wider compliance.",
+        "tells": "A company can promise to stop its own project. That promise gives no answer about how the country should respond to a refusal elsewhere.",
+        "status": "background",
+        "bears": "complicates",
+        "lens": [
+          "international"
+        ],
+        "source_id": "amodei-60-minutes-extended",
+        "locator": "Douthat asks about a final limit even for aligned AI. Amodei asks who could enforce it",
+        "clip": {
+          "start": 4520,
+          "end": 4623
         }
       }
     ]
@@ -23483,8 +24953,8 @@
       "kind": "statement",
       "actor": "Dario Amodei and Ross Douthat",
       "title": "Amodei explains what would make him leave a model unbuilt",
-      "text": "Ross Douthat asked whether the models whose training Anthropic had delayed had done something the team disliked. Amodei said the company had yet to build them. Douthat then asked whether people might willingly hand over decisions to a model that did exactly what they wanted.",
-      "limit": "Amodei leaves open where a final limit might fall and how other developers could be held to it.",
+      "text": "Douthat asks what Amodei can decide even if his competitors keep going. Amodei describes a choice about warning the public, a decision to delay training and a reason to leave the next model unbuilt. At the end he resists telling the story as one man’s tragedy. Douthat asks how he wants people to judge his own choices.",
+      "limit": "Amodei describes his own judgement. He leaves open how others could check a claim of safety and how elected officials should respond if other countries refused to stop.",
       "sources": [
         {
           "source_id": "amodei-60-minutes-extended",
@@ -23601,6 +25071,94 @@
         {
           "source_id": "cbs-amodei-broadcast",
           "locator": "Opening account of the interview at Anthropic the preceding Wednesday and the broadcast on 13 December"
+        },
+        {
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei describes approaching the NSA and pushing for a public warning. Douthat asks what should be public",
+          "clip": {
+            "start": 1959,
+            "end": 2045
+          }
+        },
+        {
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat describes a race. Amodei distinguishes what he says other labs found from what he expects later",
+          "clip": {
+            "start": 1859,
+            "end": 1930
+          }
+        },
+        {
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks how a permanent chase ends. Amodei explains why he thinks a deal might be possible",
+          "clip": {
+            "start": 2238,
+            "end": 2325
+          }
+        },
+        {
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks about lobbying in Washington. Amodei gives an example from California",
+          "clip": {
+            "start": 2706,
+            "end": 2769
+          }
+        },
+        {
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei explains why he compared AI with pharmaceuticals at a White House dinner",
+          "clip": {
+            "start": 2953,
+            "end": 3059
+          }
+        },
+        {
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks what could make Amodei stop. Amodei lists evidence he would examine",
+          "clip": {
+            "start": 3401,
+            "end": 3460
+          }
+        },
+        {
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Amodei on incomplete understanding and how long a stop could last",
+          "clip": {
+            "start": 3569,
+            "end": 3615
+          }
+        },
+        {
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks about exceptional powers of persuasion that a developer never meant to offer",
+          "clip": {
+            "start": 3651,
+            "end": 3730
+          }
+        },
+        {
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat imagines Anthropic taking over the car industry. Amodei names what else a firm needs",
+          "clip": {
+            "start": 3728,
+            "end": 3823
+          }
+        },
+        {
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat imagines Claude contradicting its chief executive and being right",
+          "clip": {
+            "start": 4059,
+            "end": 4111
+          }
+        },
+        {
+          "source_id": "amodei-60-minutes-extended",
+          "locator": "Douthat asks what people would trade for faster growth or a cure",
+          "clip": {
+            "start": 4305,
+            "end": 4350
+          }
         }
       ],
       "sentences": [
@@ -23614,7 +25172,19 @@
         "personal-motivation.s02",
         "risk-is-shaped.s03",
         "oa-limits.s02",
-        "oa-benefits.s04"
+        "oa-benefits.s04",
+        "personal-motivation.s03",
+        "race-to-the-top.s01",
+        "race-to-the-top.s04",
+        "leadership-tension.s03",
+        "safety-levers.s04",
+        "risk-assessments.s05",
+        "risk-assessments.s03",
+        "legislative-commitment.s01",
+        "collective-action.s07",
+        "oa-measurement.s03",
+        "oa-competition.s06",
+        "public-updates.s04"
       ],
       "context": [
         "oa-commitment.s01",
@@ -23631,7 +25201,7 @@
       "kind": "statement",
       "actor": "Bill Ackman and Wilfred Frost",
       "title": "Ackman describes the pressure to show investors progress",
-      "text": "Wilfred Frost asked about OpenAI and Anthropic raising capital. Bill Ackman said a firm that depends on another large round of funding has to keep showing progress. He also questioned how long any one developer can keep the lead.",
+      "text": "Frost asks who can afford to wait for a return on a large investment. Ackman distinguishes firms that have to raise money again soon from those that can pay their way. He also asks which businesses keep an advantage when a competitor can buy access to much the same model.",
       "limit": "Ackman offers an investor’s view of the incentives. He gives no account of either company’s decision to pause.",
       "sources": [
         {
@@ -23653,11 +25223,29 @@
         {
           "source_id": "ackman-master-investor",
           "locator": "The episode description dates the recording to Friday 11 December"
+        },
+        {
+          "source_id": "ackman-master-investor",
+          "locator": "Ackman distinguishes leading the frontier from being able to buy access to it",
+          "clip": {
+            "start": 1666,
+            "end": 1724
+          }
+        },
+        {
+          "source_id": "ackman-master-investor",
+          "locator": "Ackman uses a dinner reservation to explain why an employer might want help choosing a model",
+          "clip": {
+            "start": 2142,
+            "end": 2217
+          }
         }
       ],
       "sentences": [
         "oa-safeguards.s02",
-        "leadership-tension.s01"
+        "leadership-tension.s01",
+        "oa-competition.s02",
+        "oa-competition.s06"
       ],
       "context": [
         "training-delay.s03",
@@ -27870,12 +29458,14 @@
       "race-to-top": [
         "race-to-the-top.s03#7",
         "race-to-the-top.s03#r10-1",
-        "race-to-the-top.s03#5"
+        "race-to-the-top.s03#5",
+        "race-to-the-top.s01#founding-bet"
       ],
       "leadership-tradeoff": [
         "leadership-tension.s01#r8-1",
         "leadership-tension.s01#1",
-        "leadership-tension.s01#3"
+        "leadership-tension.s01#3",
+        "leadership-tension.s03#own-choices"
       ],
       "speed-pressure": [
         "case-for-pacing.s01#old-scores",
@@ -27893,7 +29483,9 @@
       ],
       "common-rules": [
         "voluntary-action-rationale.s01#r8-2",
-        "collective-action.s04#4"
+        "collective-action.s04#4",
+        "legislative-commitment.s01#which-bill",
+        "collective-action.s07#ordinary-bug"
       ],
       "single-company-defection": [
         "collective-action.s05#r8-1"
@@ -27941,7 +29533,8 @@
       ],
       "geopolitical-objection": [
         "geopolitical-buffer.s01#r8-1",
-        "geopolitical-buffer.s01#r8-2"
+        "geopolitical-buffer.s01#r8-2",
+        "geopolitical-buffer.s02#end-of-race"
       ],
       "export-buffer": [
         "geopolitical-buffer.s04#dec1",
@@ -27994,7 +29587,8 @@
         "personal-motivation.s03#5",
         "personal-motivation.s03#1",
         "personal-motivation.s01#medical-time",
-        "personal-motivation.s02#study-report"
+        "personal-motivation.s02#study-report",
+        "personal-motivation.s02#small-population"
       ],
       "bank-precedent": [
         "embedded-evaluators.s04#r8-1",
@@ -28019,7 +29613,8 @@
       ],
       "internal-exposure": [
         "risk-assessments.s03#2",
-        "risk-assessments.s03#10"
+        "risk-assessments.s03#10",
+        "risk-assessments.s03#latent-ability"
       ],
       "prevention-and-redress": [
         "civil-liability.s04#1",
@@ -28045,12 +29640,14 @@
       ],
       "sensitive-review": [
         "risk-assessments.s05#r8-2",
-        "risk-assessments.s05#r8-3"
+        "risk-assessments.s05#r8-3",
+        "risk-assessments.s05#public-warning"
       ],
       "small-residual-risk": [
         "safety-levers.s06#3",
         "safety-levers.s06#1",
-        "safety-levers.s06#next-step"
+        "safety-levers.s06#next-step",
+        "safety-levers.s06#higher-standard"
       ],
       "smaller-research-continues": [
         "fn-8.s01#posttraining",
@@ -28070,13 +29667,15 @@
         "oa-benefits.s04#astra-resume",
         "oa-purpose.s01#r10-1",
         "oa-purpose.s01#physics",
-        "oa-benefits.s04#r10-1"
+        "oa-benefits.s04#r10-1",
+        "oa-purpose.s02#right-answer"
       ],
       "oa-ai-benefits": [
         "oa-benefits.s01#value-of-work",
         "oa-benefits.s02#astra-work",
         "oa-benefits.s01#r8-2",
-        "oa-benefits.s01#r8-4"
+        "oa-benefits.s01#r8-4",
+        "oa-benefits.s01#new-use"
       ],
       "oa-compete-coordinate": [
         "oa-competition.s05#dec1",
@@ -28094,7 +29693,8 @@
         "oa-limits.s02#learning",
         "oa-limits.s02#astra-review",
         "oa-limits.s02#dec1",
-        "oa-limits.s02#delegating-policy"
+        "oa-limits.s02#delegating-policy",
+        "oa-limits.s02#cost-of-refusal"
       ],
       "oa-safeguards-first": [
         "oa-safeguards.s01#astra-loss",
@@ -28131,7 +29731,10 @@
       "oa-competition-disperses-power": [
         "oa-competition.s02#r8-1",
         "oa-competition.s06#r8-2",
-        "oa-competition.s06#r8-3"
+        "oa-competition.s06#r8-3",
+        "oa-competition.s06#other-ingredients",
+        "oa-competition.s06#common-input",
+        "oa-competition.s02#default-model"
       ],
       "oa-conditional-stop": [
         "oa-commitment.s01#altman-control",
@@ -28139,12 +29742,14 @@
       ],
       "oa-society-chooses-limit": [
         "oa-measurement.s03#r8-1",
-        "oa-measurement.s03#dec1"
+        "oa-measurement.s03#dec1",
+        "oa-measurement.s03#equal-vote"
       ],
       "oa-three-interests": [
         "oa-competition.s02#r8-1",
         "oa-competition.s03#r8-1",
-        "oa-competition.s04#r8-1"
+        "oa-competition.s04#r8-1",
+        "oa-competition.s01#first-call"
       ],
       "oa-national-stakes": [
         "oa-competition.s03#r8-1",
@@ -28193,7 +29798,8 @@
       ],
       "oa-shared-pledge": [
         "oa-commitment.s02#r8-1",
-        "oa-commitment.s02#r8-2"
+        "oa-commitment.s02#r8-2",
+        "oa-commitment.s02#if-others-continue"
       ],
       "research-feedback": [
         "recursive-speed-limit.s02#shelved",
@@ -28201,7 +29807,8 @@
         "recursive-speed-limit.s03#astra-nano",
         "recursive-speed-limit.s04#astra-workflow",
         "recursive-speed-limit.s06#rsp-judgement",
-        "recursive-speed-limit.s04#successive-decisions"
+        "recursive-speed-limit.s04#successive-decisions",
+        "recursive-speed-limit.s01#intent"
       ],
       "safety-review-methods": [
         "algorithm-safety-review.s01#earlier-build",
@@ -28220,7 +29827,8 @@
       ],
       "defensive-work": [
         "safety-levers.s04#1",
-        "safety-levers.s04#7"
+        "safety-levers.s04#7",
+        "safety-levers.s04#other-teams"
       ],
       "voluntary-coordination": [
         "collective-action.s03#1",
@@ -28239,7 +29847,8 @@
       ],
       "net-risk": [
         "leadership-tension.s01#r8-1",
-        "race-to-the-top.s03#7"
+        "race-to-the-top.s03#7",
+        "race-to-the-top.s04#three-choices"
       ],
       "internal-rollout": [
         "release-and-use-delays.s05#stage-three",
@@ -28327,11 +29936,11 @@
         }
       },
       "single-company-defection>oa-shared-pledge": {
-        "question": "Would anyone know that a lab had broken its pledge?",
-        "reason": "Give an independent observer the agreed rule and the records a lab promises to share. Could the observer tell that work continued after the condition for stopping was met?",
+        "question": "Would the pledge still hold if one lab refused?",
+        "reason": "Suppose a rival announces it will carry on. What will the first company do in the morning? What will it ask its government to do? The two answers might be different. A pledge about one company’s work settles only the first.",
         "notes": {
           "amodei": "collective-action.s05#r8-1",
-          "openai": "oa-commitment.s02#r8-2"
+          "openai": "oa-commitment.s02#if-others-continue"
         }
       },
       "leadership-tradeoff>oa-competition-disperses-power": {
@@ -28543,11 +30152,11 @@
         }
       },
       "ai-benefits>oa-ai-benefits": {
-        "question": "Whose work went uncounted?",
-        "reason": "Look for projects people declined to enter in a trial, then ask which saved hours workers themselves valued. Both choices affect how far a result on selected tasks can support a claim about wider benefits.",
+        "question": "Which patients would otherwise have gone without?",
+        "reason": "A team can finish the report for an existing trial sooner. A second team can afford to take up a rare condition for the first time. Follow each project until a patient can use the result. Counting hours saved would miss the reason the second project matters.",
         "notes": {
-          "amodei": "public-updates.s02#which-tasks",
-          "openai": "oa-benefits.s01#value-of-work"
+          "amodei": "personal-motivation.s02#small-population",
+          "openai": "oa-benefits.s01#new-use"
         }
       },
       "risk-shapeable>oa-human-control": {
@@ -28591,10 +30200,10 @@
         }
       },
       "internal-exposure>oa-safeguards-first": {
-        "question": "What changed when the model got its first tools?",
-        "reason": "Follow a model that stays inside the company. If a new permission lets it affect people outside the lab, ask whether anyone had to repeat the assessment before granting that permission.",
+        "question": "Would anyone check an ability the lab never meant to sell?",
+        "reason": "Suppose an internal assistant shows an unexpected talent for persuasion. The lab has no plans to put it in a product. What would trigger a review, who would have to show that the precautions worked, and could staff keep using it meanwhile?",
         "notes": {
-          "amodei": "risk-assessments.s03#2",
+          "amodei": "risk-assessments.s03#latent-ability",
           "openai": "oa-safeguards.s01#r8-3"
         }
       },
@@ -28623,11 +30232,11 @@
         }
       },
       "blocking-authority>oa-society-chooses-limit": {
-        "question": "Who could challenge the decision?",
-        "reason": "Imagine a regulator blocks a release on grounds the public never debated. Ask who chose the criterion, who applied it and who can require a second hearing.",
+        "question": "Which decision did the public give the regulator?",
+        "reason": "Suppose voters authorise an agency to check that people can still understand a model’s advice. Can the agency also decide how much of government people ought to hand over to it? An expert could answer the first question while every voter still had a stake in the second.",
         "notes": {
           "amodei": "testing-and-auditing.s03#r8-2",
-          "openai": "oa-measurement.s03#dec1"
+          "openai": "oa-measurement.s03#equal-vote"
         }
       },
       "public-account>oa-publish-loss": {
@@ -28647,10 +30256,10 @@
         }
       },
       "sensitive-review>oa-comparable-practice": {
-        "question": "Would the public know what was withheld?",
-        "reason": "Compare two omissions. A reviewer saw a document but could not quote it. Another never saw it. A short statement about access could distinguish the two without exposing the document.",
+        "question": "Who needed to hear what, and by when?",
+        "reason": "One lab sends full evidence to an official in confidence. A second gives affected customers a warning they can act on. Each can truthfully say it disclosed the problem. Did an independent reviewer get enough to judge it, and did the people at risk get enough time?",
         "notes": {
-          "amodei": "risk-assessments.s05#r8-3",
+          "amodei": "risk-assessments.s05#public-warning",
           "openai": "oa-reported-pause.s01#withheld"
         }
       },
@@ -28762,7 +30371,7 @@
       },
       "oa-understanding-control>oa-human-relative-limit": {
         "label": "beyond our understanding",
-        "commentary": "Grant the strongest assumption in the essay. The system wants exactly what we want. Could we still recognise a mistake in a plan too complicated for anyone to check? That is the concern the first principle addresses.",
+        "commentary": "OpenAI asks whether a person could still check the plan. Douthat asks whether, after seeing the benefits, anyone would still choose to overrule it. An explanation good enough to solve the first problem could make deferring to the model even more attractive.",
         "note_id": "oa-limits.s02#astra-review"
       },
       "oa-monitorability>oa-safeguards-first": {
@@ -28803,8 +30412,8 @@
       },
       "internal-exposure>risk-assessment-policy": {
         "label": "risk before release",
-        "commentary": "A decision made at launch comes too late for anything that has already happened during training or staff use. Amodei moves the first assessment back to the start of each activity.",
-        "note_id": "risk-assessments.s03#2"
+        "commentary": "Douthat asks about an ability the lab never intended to put in a product. A review triggered by a launch might never happen. Starting a review when the company trains or uses a model would give someone a reason to look.",
+        "note_id": "risk-assessments.s03#latent-ability"
       },
       "sensitive-review>risk-assessment-policy": {
         "label": "who sees the report",
@@ -28989,6 +30598,10 @@
         },
         {
           "text": "A legislature could settle who must comply while leaving room to revise the technical test."
+        },
+        {
+          "text": "Douthat asks which rules the company is trying to get enacted. Amodei’s example illustrates how far support for an aim can leave the details open.",
+          "note": "legislative-commitment.s01#which-bill"
         }
       ],
       "single-company-defection": [
@@ -29269,6 +30882,10 @@
         },
         {
           "text": "An early gain saves patients time only to the extent that the step it speeds up was holding the rest of the work back."
+        },
+        {
+          "text": "Amodei also imagines lowering costs enough to start a project for a much smaller group of patients. Here the alternative could be no research at all.",
+          "note": "personal-motivation.s02#small-population"
         }
       ],
       "oa-human-control": [
@@ -29282,6 +30899,10 @@
         },
         {
           "text": "The studies differ in people, tasks and design. Together they suggest a way to test one part of OpenAI’s promise. What can people still do when the help disappears?"
+        },
+        {
+          "text": "Douthat gives the adviser the right answer. Amodei still wants to hear both cases and make his own decision. Accuracy alone cannot tell us whether the user exercised that judgement.",
+          "note": "oa-purpose.s02#right-answer"
         }
       ],
       "oa-ai-benefits": [
@@ -29337,8 +30958,8 @@
           "text": "An expert can verify the result of a calculation and still overlook who chose what to calculate."
         },
         {
-          "text": "Douthat asks what would happen if elected officials got into the habit of leaving policy choices to a system they could still overrule.",
-          "note": "oa-limits.s02#delegating-policy"
+          "text": "Douthat goes further. An official could follow every step and still find it politically impossible to turn down a recommendation that promised an earlier cure.",
+          "note": "oa-limits.s02#cost-of-refusal"
         }
       ],
       "oa-safeguards-first": [
@@ -29490,6 +31111,10 @@
         },
         {
           "text": "The useful boundary for a reviewer is what the system could reach while the test was running. Customer access is only one way to cross it."
+        },
+        {
+          "text": "Douthat asks about a capacity nobody intended to sell. Amodei’s answer would rule out using it inside the lab too.",
+          "note": "risk-assessments.s03#latent-ability"
         }
       ],
       "oa-competition-disperses-power": [
@@ -29504,6 +31129,14 @@
         {
           "text": "The FTC partnership study gives a reason to look behind a list of brands and ask who supplies the computing power.",
           "note": "oa-competition.s06#r8-2"
+        },
+        {
+          "text": "Amodei expects firms with specialist experience to retain an advantage.",
+          "note": "oa-competition.s06#other-ingredients"
+        },
+        {
+          "text": "Ackman asks what a rival could buy. Several carmakers could survive even if they all had to buy from the same lab.",
+          "note": "oa-competition.s06#common-input"
         }
       ],
       "oa-conditional-stop": [
@@ -29530,6 +31163,10 @@
         },
         {
           "text": "A public consultation could inform either arrangement. Who could insist on a tighter limit if a lab heard the objections and chose to proceed?"
+        },
+        {
+          "text": "Amodei values the equal act of deciding together. On that view the process of setting the limit is itself part of what the limit should protect.",
+          "note": "oa-measurement.s03#equal-vote"
         }
       ],
       "prevention-and-redress": [
@@ -29598,6 +31235,10 @@
         {
           "text": "Daylami and colleagues point out the cost of adding another place where confidential information needs protection.",
           "voice": "against:s-f6fb85b1c1"
+        },
+        {
+          "text": "Amodei describes a third audience. Someone who relies on a system may need a warning long before the evidence can safely be made public.",
+          "note": "risk-assessments.s05#public-warning"
         }
       ],
       "small-residual-risk": [
@@ -29615,6 +31256,10 @@
         },
         {
           "text": "As capabilities grow, a safeguard has to carry more of the argument. Which result would still reassure the reviewer if the old limitation disappeared?"
+        },
+        {
+          "text": "Amodei says a gap in understanding he could accept today could be decisive for a more capable model. A past approval gives no fixed tolerance to carry forward.",
+          "note": "safety-levers.s06#higher-standard"
         }
       ],
       "smaller-research-continues": [
@@ -29662,6 +31307,10 @@
         },
         {
           "text": "The same release could expand customer choice and trouble governments for different reasons. OpenAI gives no order of priority for that case."
+        },
+        {
+          "text": "In Amodei’s example the same firm wanted to cooperate with its rivals, consult its government and warn the public. Who should decide how long the last group waits?",
+          "note": "oa-competition.s01#first-call"
         }
       ],
       "oa-national-stakes": [
@@ -29784,6 +31433,10 @@
         },
         {
           "text": "An outsider should be able to tell when the rule first applied and which work the lab then stopped. A signature establishes neither date."
+        },
+        {
+          "text": "Amodei assigns the hardest case to elected officials. What should a country do if a limit looks essential and no agreement looks enforceable?",
+          "note": "oa-commitment.s02#if-others-continue"
         }
       ],
       "research-feedback": [
@@ -29797,6 +31450,10 @@
         },
         {
           "text": "One gain changes which experiments run. The other changes how long one takes. Counting minutes saved on existing work would miss the first effect."
+        },
+        {
+          "text": "Douthat asks whether this was the plan. Amodei says it can begin with programmers using the product their employer sells.",
+          "note": "recursive-speed-limit.s01#intent"
         }
       ],
       "safety-review-methods": [
@@ -29853,6 +31510,10 @@
         },
         {
           "text": "The number fixed tells us how much work reached users. Estimating the extra benefit also requires asking how many fixes would have shipped anyway."
+        },
+        {
+          "text": "Amodei’s cryptography example turns on the gap between independent discoveries. How much of that interval was left when people got a warning?",
+          "note": "safety-levers.s04#other-teams"
         }
       ],
       "voluntary-coordination": [
@@ -29906,6 +31567,10 @@
         },
         {
           "text": "To judge the decision to start another lab, ask which gains and which risks another team would have produced anyway."
+        },
+        {
+          "text": "Amodei’s hardest example is a piece of research he says he could have left undone. Would the next team have found the same thing soon enough to give people a warning?",
+          "note": "race-to-the-top.s04#three-choices"
         }
       ],
       "internal-rollout": [
@@ -30006,6 +31671,15 @@
           "event_id": "amodei-60-minutes-2026-12-09",
           "source_index": 6,
           "text": "Amodei imagines a succession of models helping to design the next generation while people understand less and less of the process.",
+          "pair_ids": [
+            "research-feedback>oa-understanding-control"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-60-minutes-2026-12-09",
+          "source_index": 25,
+          "text": "Douthat asks whether voters might leave more and more decisions to an obedient AI because they like the results. Understanding the advice might be insufficient to preserve control.",
           "pair_ids": [
             "research-feedback>oa-understanding-control"
           ]
@@ -30158,6 +31832,15 @@
           "pair_ids": [
             "hiring-pressure>oa-competitive-pressure"
           ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "ackman-master-investor-2026-12-11",
+          "source_index": 4,
+          "text": "Ackman imagines a company relying on an intermediary to choose among models. Whose preferences would a developer need to satisfy to win those customers?",
+          "pair_ids": [
+            "race-to-top>oa-competition-disperses-power"
+          ]
         }
       ]
     },
@@ -30243,6 +31926,15 @@
           "text": "In OpenAI’s simulation the overall share of turns with confirmed misalignment fell slightly, while the share involving attempts to get around restrictions rose from 0.10% to 0.23%. Which result should govern a rollout?",
           "pair_ids": [
             "risk-assessment-policy>oa-monitorability"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-60-minutes-2026-12-09",
+          "source_index": 21,
+          "text": "Amodei accepts that models can pass review while parts of their behaviour remain unexplained. He says he may demand more understanding as capabilities grow.",
+          "pair_ids": [
+            "risk-shapeable>oa-monitoring-trend"
           ]
         }
       ],
@@ -30555,6 +32247,16 @@
             "sensitive-review>oa-comparable-practice",
             "sensitive-review>oa-safeguards-first"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-60-minutes-2026-12-09",
+          "source_index": 15,
+          "text": "Amodei says he pushed the NSA for a public warning. Douthat asks him to distinguish saying a problem exists from disclosing its details.",
+          "pair_ids": [
+            "sensitive-review>oa-comparable-practice",
+            "sensitive-review>oa-safeguards-first"
+          ]
         }
       ]
     },
@@ -30607,6 +32309,15 @@
           "text": "Amodei agrees that Anthropic can slow its own work and says it needs a plan for bringing competitors along.",
           "pair_ids": [
             "voluntary-coordination>oa-compete-coordinate"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-60-minutes-2026-12-09",
+          "source_index": 18,
+          "text": "Asked how his proposals translate into lobbying in Washington, Amodei describes endorsing the direction of two California bills while reserving judgement on particular provisions.",
+          "pair_ids": [
+            "common-rules>oa-compete-coordinate"
           ]
         }
       ],
@@ -30722,6 +32433,24 @@
           "pair_ids": [
             "safety-gate-policy>oa-monitorability"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-60-minutes-2026-12-09",
+          "source_index": 20,
+          "text": "Pressed for a point at which he would stop, Amodei describes the evidence he would gather. He leaves open how much evidence would suffice.",
+          "pair_ids": [
+            "safety-gate-policy>oa-safeguards-first"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-60-minutes-2026-12-09",
+          "source_index": 22,
+          "text": "Douthat asks about a capacity the lab might have acquired without intending to offer it. Amodei says his objection would extend to using it internally.",
+          "pair_ids": [
+            "internal-exposure>oa-safeguards-first"
+          ]
         }
       ],
       "positions": {
@@ -30760,6 +32489,15 @@
           "event_id": "anthropic-alignment-risk-update-2026-12-10",
           "source_index": 2,
           "text": "Anthropic replied that its analysis included this possibility and that staff made little use of Claude in making safety decisions at the time.",
+          "pair_ids": [
+            "blocking-authority>oa-society-chooses-limit"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-60-minutes-2026-12-09",
+          "source_index": 13,
+          "text": "Amodei says democratic deliberation has value even when another way of deciding could produce a better result. That raises a question about which choices a regulator can properly make on the public’s behalf.",
           "pair_ids": [
             "blocking-authority>oa-society-chooses-limit"
           ]
@@ -30863,6 +32601,15 @@
           "pair_ids": [
             "independent-audit-policy>oa-standard-design"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-60-minutes-2026-12-09",
+          "source_index": 19,
+          "text": "Amodei compares AI with medicines, then points out that a single system could be used across the economy. Which uses would a test cover?",
+          "pair_ids": [
+            "independent-audit-policy>oa-standard-design"
+          ]
         }
       ]
     },
@@ -30921,6 +32668,7 @@
           "case-for-pacing.s04",
           "public-updates.s02",
           "personal-motivation.s01",
+          "personal-motivation.s02",
           "public-updates.s03",
           "risk-is-shaped.s04"
         ],
@@ -31047,6 +32795,15 @@
           "pair_ids": [
             "pace-frontier>oa-human-control"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-60-minutes-2026-12-09",
+          "source_index": 24,
+          "text": "Douthat gives Claude the right answer. Amodei would still want to hear the reasoning on both sides and choose for himself.",
+          "pair_ids": [
+            "risk-shapeable>oa-human-control"
+          ]
         }
       ],
       "crux": "Imagine two tutors built on the same model. One hands over an answer. The other gives a hint and waits. Amodei’s argument gives the developer a reason to ask which design reduces harm. OpenAI’s aim of empowering people raises a further question. What can the pupil do tomorrow without the tutor?"
@@ -31089,6 +32846,15 @@
           "text": "Amodei describes early work on how countries might check compliance with an agreement, down to the size of a new data centre.",
           "pair_ids": [
             "spend-a-lead>oa-three-interests"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-60-minutes-2026-12-09",
+          "source_index": 17,
+          "text": "Amodei thinks concern about stability could give some officials in China reasons of their own to negotiate.",
+          "pair_ids": [
+            "coordinate-with-controls>oa-shared-interest"
           ]
         }
       ],
@@ -31210,6 +32976,33 @@
           "pair_ids": [
             "leadership-tradeoff>oa-competition-disperses-power"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-60-minutes-2026-12-09",
+          "source_index": 16,
+          "text": "Douthat describes a race to get there first. In Amodei’s example a lead matters because he expects other teams to make the discovery soon.",
+          "pair_ids": [
+            "leadership-tradeoff>oa-competition-disperses-power"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-60-minutes-2026-12-09",
+          "source_index": 23,
+          "text": "Amodei doubts model quality alone would let a lab take over every industry. He points to the expertise a medicine still needs on its way to patients.",
+          "pair_ids": [
+            "leadership-tradeoff>oa-competition-disperses-power"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "ackman-master-investor-2026-12-11",
+          "source_index": 3,
+          "text": "Bill Ackman asks what advantage a firm keeps when a competitor can pay for access to much of the same intelligence.",
+          "pair_ids": [
+            "leadership-tradeoff>oa-competition-disperses-power"
+          ]
         }
       ]
     },
@@ -31219,6 +33012,15 @@
           "edition": "openai",
           "text": "On 20 November 2026 OpenAI published its support for the same three chip-control bills.",
           "event_id": "p09-e-openai-bills",
+          "pair_ids": [
+            "export-buffer>oa-national-stakes"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-60-minutes-2026-12-09",
+          "source_index": 17,
+          "text": "Amodei wants a US lead partly to make negotiation possible. Douthat asks why the country behind would ever stop trying to catch up.",
           "pair_ids": [
             "export-buffer>oa-national-stakes"
           ]

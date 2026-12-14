@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { evidenceRoute, href, parse } from "./router";
 import type { CitedRow, DatedEvent, Graph, NoteRef, SearchRow, SourceRow } from "./api";
 import { buildSearchIndex, findMatches, words } from "./SearchPalette";
-import { questionIndex, filterQuestions } from "./questions/QuestionsPage";
+import { questionIndex, filterQuestions, recordingIndex } from "./questions/QuestionsPage";
 import { SEARCH, sourceGroup } from "./words";
 
 const row: SearchRow = {
@@ -27,6 +27,23 @@ describe("finding questions and their evidence", () => {
     { id: "a?2", use: "question" as const, sentence_id: "a", number: 2, heading: "Which part?", locator: "37:49 · survey" },
   ] };
   const entries = questionIndex([row], [interview]);
+  it("orders each answer by its own recording and keeps secondary times searchable", () => {
+    const timed = { ...interview, notes: [
+      ...interview.notes.map((n, i) => ({ ...n, clip: { start: i ? 2269 : 469, end: 2300 }, url: interview.url })),
+      { ...interview.notes[0], id: "a?1", number: 1, clip: { start: 0, end: 100 }, url: interview.url, locator: "0:00" },
+    ] };
+    const other = { ...timed, id: "other", title: "Another speaker" };
+    const index = questionIndex([row], [other, timed]);
+    const recording = recordingIndex(index, timed.id);
+    expect(recording.map((each) => each.refs[0].second)).toEqual([0, 2269]);
+    expect(filterQuestions(recording, words("7:49"))[0].ref?.id).toBe("a?2.2");
+    expect(filterQuestions(recording, words("another speaker"))).toEqual([]);
+    expect(recordingIndex(index, "unknown")).toEqual([]);
+    expect(recordingIndex(entries, interview.id)).toEqual([]);
+    const path = "#/questions?s=2026&answers=1&e=amodei&find=7%3A49";
+    expect(href(parse(path))).toBe(path);
+    expect(href(parse("#/questions?s=2026&answers=1&checks=1"))).toBe("#/questions?checks=1");
+  });
   it("opens a distinct evidence question without changing numbered questions", () => {
     const check = { q: "Who chose the sample?", a: "Follow the selection procedure.", note_ids: ["a#sample"] };
     const checked = { ...row, check };

@@ -57,7 +57,7 @@
 
 .qsp__source {
   margin: 0 0.5rem 0.45rem calc(0.5rem + var(--place-width) + var(--space-3));
-  text-underline-offset: 0.16em;
+  text-decoration: none;
 }
 
 .qsp__essay .page__h2 {
@@ -120,12 +120,6 @@
   background: color-mix(in oklab, var(--ink) 6%, transparent);
 }
 
-.qsp__row:hover .qsp__q {
-  text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
-  text-underline-offset: 0.18em;
-}
-
 .qsp__place {
   display: inline-flex;
   align-items: baseline;
@@ -159,5 +153,88 @@
   }
   .qsp__for {
     display: none;
+  }
+}
+
+/* The recording uses the same section headings and paragraph links as the essay index. */
+.qsp__guides {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-top: var(--space-5);
+  gap: var(--space-2) var(--space-5);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.qsp__guides a,
+.qsp__status a,
+.qsp__clip > a {
+  color: var(--lit);
+  text-decoration: none;
+  font-size: var(--fs-ui);
+}
+
+.qsp__guides a {
+  padding: var(--space-2) 0;
+}
+
+.qsp__guides a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 currentColor;
+}
+
+.qsp__guides a:hover,
+.qsp__status a:hover,
+.qsp__clip > a:hover,
+.qsp__source:hover {
+  background: var(--pin-wash);
+}
+
+.qsp__recording .qsp__part {
+  font-size: var(--fs-card);
+  color: var(--ink);
+}
+
+.qsp__clip {
+  display: grid;
+  grid-template-columns: 4.9rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.qsp__clip > a {
+  gap: 0;
+  width: fit-content;
+  padding: 0.4rem 0;
+}
+
+.qsp__clip .qsp__row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  font-weight: 600;
+}
+
+.qsp__clip .qsp__place {
+  font-weight: 400;
+}
+
+.qsp__clip .qsp__answer {
+  max-width: 70ch;
+  margin: 0 0.5rem var(--space-4);
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+@media (max-width: 42em) {
+  .qsp__clip {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+  .qsp__clip .qsp__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+  .qsp__guides {
+    gap: 0 var(--space-3);
   }
 }

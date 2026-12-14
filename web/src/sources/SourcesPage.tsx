@@ -8,7 +8,7 @@ import type { CitedRow, EditionId, NoteRef, SourceLocation, SourceRow, Synthesis
 import { useCited, useCorpus, useSearchRows, useSources, useSynthesis, useTimeline, type Corpus } from "../corpus";
 import { StatusGlyph, OutGlyph } from "../read/glyphs";
 import { evidenceRoute, href, navigate, useRoute, type Route } from "../router";
-import { EVIDENCE, MAP_EVIDENCE, COPY, PARTY, STATUS, dayWords, host, plain } from "../words";
+import { QUESTIONS, EVIDENCE, MAP_EVIDENCE, COPY, PARTY, STATUS, dayWords, host, plain } from "../words";
 import { excerpt, includesTerm, words } from "../SearchPalette";
 import { Strip } from "./Strip";
 import { Disclosure } from "../compare/Disclosure";
@@ -100,7 +100,7 @@ export function SourcesPage({ route }: { route: Route }) {
     <div className="page srcp">
       <h1 className="page__title">Sources</h1>
       <p className="page__lede">
-        {EVIDENCE.intro(counts.amodei, counts.openai, counts.both, counts.added)}
+        {EVIDENCE.intro(counts.amodei, counts.openai, counts.both, counts.added)} {EVIDENCE.strip}
       </p>
 
       <div className="srcp__tools">
@@ -119,15 +119,13 @@ export function SourcesPage({ route }: { route: Route }) {
 
       <div className="srcp__list">
         <div className="srow srow--head" aria-hidden="true">
-          <span className="srow__main">Source, its site and kind, and who linked it</span>
-          <span className="srow__strip srow__strip--amodei">
-            <span>Amodei</span>
-            <span className="srow__headnote">{EVIDENCE.strip}</span>
-          </span>
-          <span className="srow__strip srow__strip--openai">
-            <span>OpenAI</span>
-            <span className="srow__headnote">{EVIDENCE.stripCount(corpus.editions.openai.order.length)}</span>
-          </span>
+          <span className="srow__main">{EVIDENCE.source}</span>
+          {EDITIONS.map((id) => (
+            <span key={id} className={`srow__strip srow__strip--${id}`}>
+              <span>{corpus.short(id)}</span>
+              <span className="srow__headnote">{EVIDENCE.stripCount(corpus.editions[id].order.length)}</span>
+            </span>
+          ))}
         </div>
         {shown.length === 0 && shownCited.length === 0 && <p className="srcp__empty">No source matches “{query}”.</p>}
         {inGroups(shown).map((group) => (
@@ -159,6 +157,17 @@ export function SourcesPage({ route }: { route: Route }) {
         )}
       </div>
     </div>
+  );
+}
+
+/** Only the time is a playback control. The explanation beside it is ordinary prose. */
+function Passage({ url, locator }: { url: string; locator: string }) {
+  const [label, ...description] = locator.split(" · ");
+  return (
+    <span className="srcnotes__locator">
+      <a className="out" href={url} target="_blank" rel="noopener">{label}<OutGlyph /></a>
+      {description.length > 0 && " " + description.join(" · ")}
+    </span>
   );
 }
 
@@ -209,7 +218,7 @@ function NoteLinks({ notes, corpus, shared }: { notes: NoteRef[]; corpus: Corpus
             <li key={note.id} data-origin={origin === note.id ? "" : undefined}>
               <span className="srcnotes__place">{origin === note.id && `${EVIDENCE.from} · `}{EVIDENCE.kind[note.use]} · {corpus.short(side)} {places[side].get(note.sentence_id)}</span>
               <a href={href(evidenceRoute(side, note))} title={firstWords(corpus.editions[side].text(note.sentence_id))}>
-                {note.heading}
+                {note.heading}<span className="srcnotes__arrow" aria-hidden="true"> →</span>
               </a>{" "}
               {tokens.length > 0 && body(note) && tokens.some((t) => !includesTerm(fields(note), t)) &&
                 <p className="srcnotes__excerpt">{excerpt(body(note)!, tokens)}</p>}
@@ -219,7 +228,7 @@ function NoteLinks({ notes, corpus, shared }: { notes: NoteRef[]; corpus: Corpus
                 </a>
               ))}
               {note.url && note.locator && note.locator !== shared && (
-                <a className="out srcnotes__locator" href={note.url} target="_blank" rel="noopener">{note.locator}{"\u00a0"}<OutGlyph /></a>
+                <Passage url={note.url} locator={note.locator} />
               )}
             </li>
           );
@@ -272,7 +281,7 @@ function PublishedArguments({ row, at }: { row: SourceRow | CitedRow; at?: Sourc
   );
 }
 
-function Events({ ids, source, at }: { ids: string[]; source: string; at?: SourceLocation }) {
+function Events({ ids, source, at, shared }: { ids: string[]; source: string; at?: SourceLocation; shared?: string }) {
   const timeline = useTimeline();
   const route = useRoute();
   if (!timeline) return null;
@@ -290,6 +299,10 @@ function Events({ ids, source, at }: { ids: string[]; source: string; at?: Sourc
         const pair = origin && route.pair && item.pair_ids?.includes(route.pair) ? route.pair : undefined;
         return [{ event, item, point, origin, pair, ref: index + 1, link: event.sources[index] }];
       }))).sort((a, b) => Number(b.origin) - Number(a.origin));
+  // A focused clip already links to its dated passage. Keep separate events and
+  // any other extracts that overlap this time, including those with no comparison.
+  const otherEvents = !at ? events : events.filter((event) => at.events.some((ref) =>
+    ref.event_id === event.id && !citations.some((c) => c.event.id === event.id && c.ref === ref.source_index + 1)));
   return (
     <section className="source-events">
       {citations.length > 0 && (
@@ -299,34 +312,35 @@ function Events({ ids, source, at }: { ids: string[]; source: string; at?: Sourc
               <li key={event.id + ":" + point.id + ":" + ref + ":" + item.edition} data-origin={origin ? "" : undefined}>
                 <span className="srcnotes__place">{origin && `${EVIDENCE.from} · `}{point.title}</span>
                 <p>{item.text}</p>
-                <a className="srcnotes__locator" href={href({ view: "timeline", event: event.id, row: point.id, ref, pair })}>
-                  {origin ? EVIDENCE.returnToRecord : event.title} · {dayWords(event.start)}
-                </a>
-                <a className="out srcnotes__locator" href={link.url} target="_blank" rel="noopener">
-                  {link.locator || link.title || EVIDENCE.linked}{" "}<OutGlyph />
-                </a>
-                {item.pair_ids?.map((id) => (
-                  <a className="comparison-link srcnotes__locator" key={id} href={href({ view: "compare", row: point.id, pair: id })}>
-                    {EVIDENCE.compareLink(timeline.pair_labels[id])}
+                <div className="sdetail__links">
+                  <a title={event.title} href={href({ view: "timeline", event: event.id, row: point.id, ref, pair })}>
+                    {origin ? EVIDENCE.returnToRecord : EVIDENCE.timeline} · {dayWords(event.start)}
                   </a>
-                ))}
+                  {item.pair_ids?.map((id) => (
+                    <a key={id} href={href({ view: "compare", row: point.id, pair: id })}>
+                      {EVIDENCE.compareLink(timeline.pair_labels[id])}
+                    </a>
+                  ))}
+                </div>
+                {(!shared || shared !== link.locator || at?.url !== link.url) && (
+                  <Passage url={link.url} locator={link.locator || link.title || EVIDENCE.linked} />
+                )}
               </li>
             ))}
           </ul>
         </Disclosure>
       )}
-      <h3 className="sdetail__h">{EVIDENCE.timeline} ({events.length})</h3>
+      {otherEvents.length > 0 && <h3 className="sdetail__h">{EVIDENCE.timeline} ({otherEvents.length})</h3>}
       <ul className="srcnotes">
-        {events.map((event) => (
+        {otherEvents.map((event) => (
           <li key={event.id}>
             <span className="srcnotes__place">{event.planned && EVIDENCE.planned}{dayWords(event.start)}</span>
             <a href={href({ view: "timeline", event: event.id })}>{event.title}</a>
             {at?.events.filter((ref) => ref.event_id === event.id &&
               !citations.some((c) => c.event.id === event.id && c.ref === ref.source_index + 1)
             ).map(({ source_index: index }) => (
-              <a key={index} href={event.sources[index].url} className="out srcnotes__locator" target="_blank" rel="noopener">
-                {event.sources[index].locator}<OutGlyph />
-              </a>
+              (!shared || event.sources[index].locator !== shared || event.sources[index].url !== at.url) &&
+                <Passage key={index} url={event.sources[index].url} locator={event.sources[index].locator || EVIDENCE.linked} />
             ))}
           </li>
         ))}
@@ -335,12 +349,13 @@ function Events({ ids, source, at }: { ids: string[]; source: string; at?: Sourc
   );
 }
 
-/** The cited pages or times themselves, as a wrapped row of links; the first dozen until asked for all. */
+/** Keep a dozen nearby pages or times visible, including the selected one. */
 function LocationChoice({ row, places, at, all, video }: { row: string; places: SourceLocation[]; at?: SourceLocation; all: string; video: boolean }) {
   const [whole, setWhole] = useState(false);
   const FIRST = 12;
   const index = at ? places.indexOf(at) : -1;
-  const list = whole || places.length <= FIRST + 2 || index >= FIRST ? places : places.slice(0, FIRST);
+  const start = Math.max(0, Math.min(index - Math.floor(FIRST / 2), places.length - FIRST));
+  const list = whole || places.length <= FIRST + 2 ? places : places.slice(start, start + FIRST);
   return (
     <nav className="locs" aria-label={video ? EVIDENCE.chooseTime : EVIDENCE.choosePage}>
       <a href={href(locationRoute(row))} aria-current={at ? undefined : "true"}>{all}</a>
@@ -378,29 +393,32 @@ function Locations({ row, children }: { row: SourceRow | CitedRow; children: Rea
     : places.find((p) => p.events.some((e) => e.event_id === route.event && e.source_index + 1 === route.ref));
   const notes = at ? row.notes.filter((n) => at.note_ids.includes(n.id)) : [];
   const ids = [...new Set(at?.events.map((e) => e.event_id))];
-  const shared = at && !video && notes.length > 1 && notes.every((n) => n.url === at.url && n.locator === notes[0].locator)
-    ? notes[0].locator : undefined;
+  const samePage = !video && notes.length > 1 && notes.every((n) => n.url === at?.url && n.locator === notes[0].locator);
+  const shared = at && (video || samePage) ? notes.find((n) => n.url === at.url)?.locator : undefined;
   return <>
     <div className="source-locations">
       <LocationChoice row={row.id} places={places} at={at} all={all} video={video} />
       {at ? <>
-        <a className="out" href={at.url} target="_blank" rel="noopener">
+        <a className="out" href={at.url} title={shared} target="_blank" rel="noopener">
           {video ? EVIDENCE.playTime(locationLabel(at)) : EVIDENCE.openPage}<OutGlyph />
         </a>
+        {video && shared && <span className="source-locations__summary">{shared.replace(/^[0-9:]+–[0-9:]+ · /, "")}</span>}
       </> : origin ? <a href={href(locationRoute(row.id, origin))}>
         {"page" in origin ? EVIDENCE.seePage(origin.page) : EVIDENCE.seeTime(locationLabel(origin))}
       </a> : <span>{video ? EVIDENCE.timeHelp : EVIDENCE.pageHelp}</span>}
+      {video && row.notes.some((note) => note.use === "question" && note.clip) &&
+        <a className="source-locations__guide" href={href({ view: "questions", source: row.id })}>{QUESTIONS.recording}<span className="srcnotes__arrow" aria-hidden="true"> →</span></a>}
     </div>
     {at ? (
       <div id={`srcd-${row.id}`} className="sdetail sdetail--location" key={locationNumber(at)}>
         {notes.length > 0 && <section>
           <h3 className="sdetail__h">{EVIDENCE.here} ({notes.length})</h3>
-          {shared && <a className="out srcnotes__locator" href={at.url} target="_blank" rel="noopener">
+          {shared && !video && <a className="out srcnotes__locator" href={at.url} target="_blank" rel="noopener">
             {shared}{"\u00a0"}<OutGlyph />
           </a>}
           <NoteLinks notes={notes} corpus={corpus} shared={shared} />
         </section>}
-        {ids.length > 0 && <Events ids={ids} source={row.id} at={at} />}
+        {ids.length > 0 && <Events ids={ids} source={row.id} at={at} shared={shared} />}
         <PublishedArguments row={row} at={at} />
       </div>
     ) : children}
@@ -437,18 +455,18 @@ function Cited({ row, corpus, open }: { row: CitedRow; corpus: Corpus; open: boo
             </button>
           </span>
         </div>
-        <div className="srow__strip srow__strip--amodei srow__places">
-          {sides.map(({ side, essay, ids }) => (
-            <span key={side} className="srow__side">
-              {side === "openai" && <span className="srow__whose">OpenAI</span>}
+        {sides.map(({ side, essay, ids }) => (
+          <div key={side} className={`srow__strip srow__strip--${side} srow__places`}>
+            <span className="srow__side">
+              <span className="sr-only">{corpus.short(side)}</span>
               {byPlace(essay, ids).map(({ sid, label, count }) => (
                 <a key={sid} href={href({ view: "read", edition: side, sentence: sid, pane: "notes" })} title={`${count > 1 ? `${count} sentences, from: ` : ""}${firstWords(essay.text(sid))}`}>
                   {label}
                 </a>
               ))}
             </span>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
       {open && (
         <Locations row={row}>

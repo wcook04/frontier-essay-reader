@@ -56,17 +56,10 @@
 .srow__line,
 .srow--head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 30rem 8rem;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1.1fr) minmax(0, 1fr);
   grid-template-areas: "main amodei openai";
   gap: var(--space-3) var(--space-5);
   align-items: center;
-}
-
-@media (min-width: 110em) {
-  .srow__line,
-  .srow--head {
-    grid-template-columns: minmax(0, 1fr) 36rem 10rem;
-  }
 }
 
 .srow__main {
@@ -88,6 +81,7 @@
   z-index: 5;
   align-items: end;
   padding: var(--space-3) var(--space-3) var(--space-2);
+  border-left: 3px solid transparent;
   border-bottom: 1px solid var(--ink-3);
   background: var(--ground);
   color: var(--ink-2);
@@ -97,10 +91,12 @@
 
 .srow--head .srow__strip {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
 }
 
+.srow--head .srow__main,
 .srow--head .srow__strip > span:first-child {
   color: var(--ink);
   font-weight: 600;
@@ -127,7 +123,7 @@
 .srow {
   border-top: 1px solid var(--rule);
   /* The document already reserves the navigation bar. */
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: 2.6rem;
 }
 
 .srow__line {
@@ -153,7 +149,7 @@
 }
 
 .srow__title:hover {
-  text-decoration: underline;
+  color: var(--lit);
 }
 
 .srow__meta {
@@ -185,11 +181,9 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--ink-2);
   font-size: var(--fs-sm);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
-  text-underline-offset: 0.18em;
+  color: var(--lit);
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -212,11 +206,15 @@
   cursor: pointer;
 }
 
-.strip a:hover .strip__lit,
-.strip a:focus-visible .strip__lit {
-  stroke: var(--ink);
-  stroke-width: 1.5px;
+.strip__lit {
+  stroke: currentColor;
+  stroke-width: 2px;
   vector-effect: non-scaling-stroke;
+}
+
+.strip a:hover .strip__lit {
+  stroke: var(--ink);
+  stroke-width: 3px;
 }
 
 .strip a:focus-visible {
@@ -249,6 +247,48 @@
   background: var(--surface);
   color: var(--ink-2);
   font-size: var(--fs-sm);
+}
+
+/* Keep locators readable across lines. Colour and weight identify the actions,
+   with the same hover wash and keyboard focus as the time picker. */
+.sdetail a,
+.source-locations > a,
+.srow__places a {
+  color: var(--lit);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.srcnotes li > a:not(.srcnotes__locator) {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.srcnotes__arrow {
+  color: var(--lit);
+}
+
+.sdetail a:hover,
+.source-locations > a:hover,
+.srow__places a:hover,
+.sdetail .dis__head:hover .dis__text {
+  background: var(--pin-wash);
+  text-decoration: none;
+}
+
+.source-locations__summary {
+  flex: 1 1 19rem;
+  max-width: 88ch;
+  text-wrap: pretty;
+  line-height: 1.45;
+}
+
+.source-locations__guide {
+  margin-left: auto;
+}
+
+.source-citations .sdetail__links {
+  margin-top: var(--space-2);
 }
 
 /* The cited pages or times, as plain links in a wrapped row; the chosen one is marked in amber. */
@@ -400,20 +440,23 @@
 @media (max-width: 52em) {
   .srow__line,
   .srow--head {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.38fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     grid-template-areas:
       "main main"
       "amodei openai";
     gap: var(--space-2) var(--space-4);
   }
   .srow {
-    scroll-margin-top: 2.7rem;
+    scroll-margin-top: 3.4rem;
+  }
+  .source-locations__guide {
+    margin-left: 0;
   }
   .srow--head .srow__main {
     display: none;
   }
   .srow__headnote {
-    display: none;
+    font-size: var(--fs-xs);
   }
   .srcp__filter,
   .srcp__filter input {
@@ -565,19 +608,12 @@
   margin-top: var(--space-4);
 }
 
-/* Places in OpenAI's essay, set apart from Amodei's by a word. */
+/* Paragraph links sit under their own essay heading, just like the strips. */
 .srow__side {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 0.4em;
-}
-
-/* The essay's name in its publisher's colour, as in the top bar. */
-.srow__whose {
-  color: var(--essay-openai);
-  font-size: var(--fs-sm);
-  font-weight: 600;
 }
 
 .srcnotes li {

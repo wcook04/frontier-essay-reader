@@ -146,10 +146,10 @@ export const EVIDENCE = {
   onMap: (title: string) => `On the map · ${title}`,
   answers: "Sources for the answers",
   returnToQuestion: (q: string) => `Read the answer to “${q}”`,
-  timeline: "Events this source documents",
+  timeline: "On the timeline",
   inComparisons: (count: number) => count === 1 ? "One passage used in Compare" : `${count} passages used in Compare`,
   returnToRecord: "Back to the cited passage",
-  compareLink: (label: string) => `Compare: ${label}`,
+  compareLink: (label: string) => `Compare · ${label}`,
   planned: "Planned for ",
   uses: "Passages that cite this source",
   locate: "Find a passage that cites this source",
@@ -186,16 +186,46 @@ export const EVIDENCE = {
   more: "Details",
   close: "Close",
   filter: "Title, author, site or passage",
-  strip: "Each coloured mark links to a sentence that draws on this source. Gaps divide the sections.",
-  stripCount: (n: number) => `The same for OpenAI’s ${n} sentences.`,
+  source: "Source",
+  strip: "Coloured marks link to sentences. Gaps separate sections.",
+  stripCount: (n: number) => `${n} sentences`,
   intro: (amodei: number, openai: number, shared: number, extra: number) =>
     `Amodei links to ${amodei} sources. OpenAI links to ${openai === 1 ? "one" : openai}${shared === openai && openai === 1 ? " of them" : ""}. We’ve included both essays and ${extra} other sources. Select a title to read the original or Details to see where it’s cited.`,
 };
 
 export const MAP_SHORT = "Map";
 
+export const INTERVIEWS = {
+  amodei: { source: "amodei-60-minutes-extended", title: "Amodei on 60 Minutes" },
+  openai: { source: "a16z-altman-dec-2026", title: "Altman on a16z" },
+  ackman: { source: "ackman-master-investor", title: "Ackman on Master Investor" },
+};
+
+export const INTERVIEW_PARTS: [number, string][] = [
+  [0, "Why work on AI?"],
+  [1140, "Who benefits first?"],
+  [1795, "Who should hear a warning?"],
+  [2111, "Can a rival become a partner?"],
+  [2428, "Who can slow the work down?"],
+  [2953, "What would count as safe enough?"],
+  [3651, "What could the best model do?"],
+  [3822, "Advice and authority"],
+  [4110, "Giving up control by choice"],
+  [4622, "A story with one hero?"],
+];
+
 export const QUESTIONS = {
   title: "Questions",
+  recording: "Interview guide",
+  allQuestions: "All questions",
+  guide: "Interview guide",
+  together: "Read all answers",
+  prompts: "Questions only",
+  sourceLink: "All citations",
+  play: "Watch the recording",
+  guideIntro: "How much can Dario Amodei decide for himself if other labs keep going? Ross Douthat asks him about decisions he has already faced.",
+  guideHelp: "Select a time to listen or a question to see it beside the essay.",
+  inOrder: "In recording order",
   mode: "Choose a set of questions",
   answers: "Explanations",
   checks: "Weigh the evidence",

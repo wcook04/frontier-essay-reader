@@ -142,7 +142,8 @@ def check_sentence_marks(browser):
         page.get_by_role("switch", name="Topics").click()
         assert selected.evaluate(check), "Manual selection with topics hidden"
         page.set_viewport_size({"width": 390, "height": 844})
-        page.evaluate("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+        # Let the resize observer measure the rewrapped lines before checking geometry.
+        page.wait_for_function(check, arg=selected.element_handle(), timeout=3000)
         assert selected.evaluate(check), "Manual selection after rewrapping on a phone"
         print("sentence marks", "highlight, margin, definition and author’s link")
     finally:
@@ -717,8 +718,50 @@ def check_linked_views(browser):
         page.close()
 
 
+def check_recording(browser):
+    """A clip has one play action, plus distinct links to its readings."""
+    page = browser.new_page(viewport={"width": 1440, "height": 790})
+    try:
+        page.goto(URL + "/#/sources?s=amodei-60-minutes-extended&t=4520")
+        source = page.locator(".srow[data-open]")
+        source.locator(".source-citations li").first.wait_for()
+        assert source.locator('a[href$="t=4520s"]').count() == 1
+        assert source.inner_text().count("Douthat asks about a final limit") == 1
+        for width in [1440, 390]:
+            page.set_viewport_size({"width": width, "height": 820})
+            a, b = source.locator(".strip").evaluate_all("els => els.map(el => el.getBoundingClientRect().width)")
+            assert 1 <= a / b <= 1.15
+            assert source.locator(".sdetail a").evaluate_all(
+                "els => els.every(el => !getComputedStyle(el).textDecorationLine.includes('underline'))")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        source.locator(".source-locations__guide").click()
+        page.locator(".qsp__clip").first.wait_for()
+        page.get_by_role("button", name="Read all answers").click()
+        page.locator(".qsp__clip .qsp__answer").first.wait_for()
+        times = page.locator(".qsp__clip > a").evaluate_all(
+            "els => els.map(el => parseInt(new URL(el.href).searchParams.get('t')))")
+        assert len(times) >= 50 and times == sorted(times)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        query = page.locator(".qsp__filter input")
+        query.fill("lobbying")
+        page.locator('.qsp__clip a[href$="legislative-commitment.s01?q=5"]').click()
+        page.locator('.ask[data-open] a[href$="drOg1MMECHI&t=2706s"]').first.wait_for()
+        page.go_back()
+        page.locator(".qsp__clip .qsp__answer").first.wait_for()
+        assert query.input_value() == "lobbying"
+        page.goto(URL + "/#/read/openai")
+        page.locator('.essay__by a[href*="a16z-altman"]').click()
+        page.locator(".qsp__clip").first.wait_for()
+        page.locator('.qsp__guides a[href*="ackman-master-investor"]').click()
+        page.locator('.qsp__clip a[href*="DDNt5vKpK9Y"]').first.wait_for()
+        print("recordings", "balanced strips, one clip link, reading order, answers, search and return")
+    finally:
+        page.close()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
+    check_recording(browser)
     check_sentence_marks(browser)
     check_reading_space(browser)
     check_loading_answer(browser)

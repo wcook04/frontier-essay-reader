@@ -9,7 +9,7 @@ import { firstWords, placeLabels } from "./where";
 
 const STEP = 3;
 const TICK = 2;
-const GAP = 5;
+const GAP = 0.01; // a section break occupies the same share of either strip
 const H = 20;
 
 interface Layout {
@@ -24,11 +24,12 @@ function layout(edition: Edition): Layout {
   let hit = layouts.get(edition);
   if (hit) return hit;
   const ticks: Layout["ticks"] = [];
+  const gap = Math.max(1, Math.round(edition.order.length * STEP * GAP));
   let x = 0;
   let last: string | null | undefined;
   for (const sid of edition.order) {
     const section = edition.sectionOf(sid)?.id ?? null;
-    if (last !== undefined && section !== last) x += GAP;
+    if (last !== undefined && section !== last) x += gap;
     last = section;
     ticks.push({ sid, x });
     x += STEP;
@@ -66,7 +67,8 @@ export function Strip({ edition, editionId, lit }: { edition: Edition; editionId
         on.has(sid) ? (
           <a key={sid} href={href({ view: "read", edition: editionId, sentence: sid, pane: "notes" })}>
             <title>{`${labels.get(sid) ?? ""}: ${firstWords(edition.text(sid))}`}</title>
-            <rect className="strip__lit" x={x} y={0} width={TICK} height={H} style={{ fill: `var(--tone-${edition.marks.get(sid)?.topic_ids[0]}, var(--ink-2))` }} />
+            <rect x={x} y={0} width={TICK} height={H} fill="transparent" />
+            <path className="strip__lit" d={`M${x + TICK / 2} 0v${H}`} style={{ color: `var(--tone-${edition.marks.get(sid)?.topic_ids[0]}, var(--ink-2))` }} />
           </a>
         ) : null,
       )}

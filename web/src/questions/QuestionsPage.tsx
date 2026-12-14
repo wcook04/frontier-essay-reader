@@ -7,8 +7,9 @@ import type { CitedRow, EditionId, ReaderKind, SearchRow, SourceRow } from "../a
 import { useCited, useCorpus, useSearchRows, useSources } from "../corpus";
 import { href, navigate, type QuestionKey, type Route } from "../router";
 import { excerpt, includesTerm, words } from "../SearchPalette";
-import { placeLabels } from "../sources/where";
-import { EVIDENCE, QUESTIONS, READER, SEARCH } from "../words";
+import { OutGlyph } from "../read/glyphs";
+import { placeLabels, sentenceLabel } from "../sources/where";
+import { EVIDENCE, INTERVIEWS, INTERVIEW_PARTS, QUESTIONS, READER, SEARCH } from "../words";
 import "./questions.css";
 
 const KINDS: ReaderKind[] = ["", ...Object.keys(READER) as ReaderKind[]];
@@ -19,6 +20,8 @@ interface Reference {
   source: string;
   text: string;
   terms: string;
+  second?: number;
+  url?: string;
 }
 
 interface Asked {
@@ -42,7 +45,7 @@ export function questionIndex(rows: SearchRow[], sources: (SourceRow | CitedRow)
       const key = checks ? note.id : `${note.sentence_id}?${note.number}`;
       const text = ["publisher" in source && source.publisher, source.title, checks && note.heading, note.locator].filter(Boolean).join(" · ");
       const list = refs.get(key) ?? [];
-      list.push({ id: note.id, source: source.id, text, terms: words(text).join(" ") });
+      list.push({ id: note.id, source: source.id, second: note.clip?.start, url: note.url, text, terms: words(text).join(" ") });
       refs.set(key, list);
     }
   }
@@ -60,6 +63,18 @@ export function questionIndex(rows: SearchRow[], sources: (SourceRow | CitedRow)
     question: words(item.q).join(" "), answer: words(item.a).join(" "),
     refs: refs.get(`${row.id}?${i + 1}`) ?? [],
   })));
+}
+
+// An answer may cite several times, or two different interviews. Its primary
+// citation sets the order, even when a secondary citation plays earlier.
+export function recordingIndex(index: Asked[], source: string) {
+  return index.flatMap((each) => {
+    const refs = each.refs.filter((r) => r.source === source && r.second !== undefined && r.url);
+    if (!refs.length) return [];
+    const primary = refs.findIndex((r) => r.id === each.sid + "?" + each.n);
+    if (primary > 0) refs.unshift(...refs.splice(primary, 1));
+    return [{ ...each, refs }];
+  }).sort((a, b) => a.refs[0].second! - b.refs[0].second!);
 }
 
 function matches(terms: string, word: string) {
@@ -82,12 +97,20 @@ export function QuestionsPage({ route }: { route: Route }) {
   const rows = useSearchRows(true);
   const sources = useSources();
   const cited = useCited();
+  const source = route.view === "questions" ? route.source : undefined;
+  const answers = route.view === "questions" && !!route.answers;
   const checks = route.view === "questions" && !!route.checks;
   const reader = route.view === "questions" ? route.reader : undefined;
   const only = route.view === "questions" ? route.edition : undefined;
   const query = route.view === "questions" ? route.find ?? "" : "";
   const tokens = useMemo(() => words(query), [query]);
-  const all = useMemo(() => questionIndex(rows ?? [], [...(sources ?? []), ...(cited ?? [])], checks), [rows, sources, cited, checks]);
+  const documents = useMemo(() => [...(sources ?? []), ...(cited ?? [])], [sources, cited]);
+  const recording = documents.find((item) => item.id === source);
+  const guide = Object.values(INTERVIEWS).find((item) => item.source === source);
+  const all = useMemo(() => {
+    const index = questionIndex(rows ?? [], documents, checks);
+    return source ? recordingIndex(index, source) : index;
+  }, [rows, documents, checks, source]);
   const hits = useMemo(() => filterQuestions(all, tokens), [all, tokens]);
   // Counts show how many questions each button would reveal with the
   // other filter and search term left in place.
@@ -96,15 +119,26 @@ export function QuestionsPage({ route }: { route: Route }) {
   const shown = withinKind.filter((each) => !only || each.edition === only);
   const counts = new Map<ReaderKind, number>();
   for (const each of withinEssay) counts.set(each.for, (counts.get(each.for) ?? 0) + 1);
-  const loading = !rows || (tokens.length > 0 && (!sources || !cited));
+  const loading = !rows || ((!!source || tokens.length > 0) && (!sources || !cited));
   const filtered = !!query || reader !== undefined || !!only;
-  const go = (next: { checks?: boolean; reader?: ReaderKind; edition?: EditionId; find?: string }) =>
-    navigate({ view: "questions", checks, reader, edition: only, find: query, ...next }, { replace: true });
+  const go = (next: { answers?: boolean; checks?: boolean; reader?: ReaderKind; edition?: EditionId; find?: string }) =>
+    navigate({ view: "questions", source, answers, checks, reader, edition: only, find: query, ...next }, { replace: true });
 
   return (
     <div className="page qsp">
-      <h1 className="page__title">{QUESTIONS.title}</h1>
-      {rows && <p className="page__lede">{checks ? QUESTIONS.checkIntro(all.length) : QUESTIONS.intro(all.length)}</p>}
+      <h1 className="page__title">{source ? guide?.title ?? recording?.title ?? QUESTIONS.guide : QUESTIONS.title}</h1>
+      {source ? (
+        <p className="page__lede">
+          {guide === INTERVIEWS.amodei && QUESTIONS.guideIntro + " "}{QUESTIONS.guideHelp}
+        </p>
+      ) : rows && <p className="page__lede">{checks ? QUESTIONS.checkIntro(all.length) : QUESTIONS.intro(all.length)}</p>}
+      <nav className="qsp__guides" aria-label={QUESTIONS.guide}>
+        <a aria-current={!source ? "page" : undefined} href={href({ view: "questions" })}>{QUESTIONS.allQuestions}</a>
+        {Object.values(INTERVIEWS).map((item) => (
+          <a key={item.source} aria-current={item === guide ? "page" : undefined}
+            href={href({ view: "questions", source: item.source, answers })}>{item.title}</a>
+        ))}
+      </nav>
 
       <div className="qsp__tools">
         <label className="qsp__filter">
@@ -122,14 +156,23 @@ export function QuestionsPage({ route }: { route: Route }) {
           ))}
         </div>
         <div className="seg" role="group" aria-label={QUESTIONS.mode}>
-          <button type="button" className="seg__side" aria-pressed={!checks} onClick={() => go({ checks: false })}>
-            {QUESTIONS.answers}
-          </button>
-          <button type="button" className="seg__side" aria-pressed={checks} onClick={() => go({ checks: true, reader: undefined })}>
-            {QUESTIONS.checks}
-          </button>
+          {source ? <>
+            <button type="button" className="seg__side" aria-pressed={!answers} onClick={() => go({ answers: false })}>
+              {QUESTIONS.prompts}
+            </button>
+            <button type="button" className="seg__side" aria-pressed={answers} onClick={() => go({ answers: true })}>
+              {QUESTIONS.together}
+            </button>
+          </> : <>
+            <button type="button" className="seg__side" aria-pressed={!checks} onClick={() => go({ checks: false })}>
+              {QUESTIONS.answers}
+            </button>
+            <button type="button" className="seg__side" aria-pressed={checks} onClick={() => go({ checks: true, reader: undefined })}>
+              {QUESTIONS.checks}
+            </button>
+          </>}
         </div>
-        {!checks && <div className="seg" role="group" aria-label={QUESTIONS.reader}>
+        {!source && !checks && <div className="seg" role="group" aria-label={QUESTIONS.reader}>
           <button type="button" className="seg__side" aria-pressed={reader === undefined} onClick={() => go({ reader: undefined })}>
             {QUESTIONS.all} <span className="count">{withinEssay.length}</span>
           </button>
@@ -140,14 +183,19 @@ export function QuestionsPage({ route }: { route: Route }) {
           ))}
         </div>}
       </div>
-      {(filtered || loading) && (
+      {(source || filtered || loading) && (
         <div className="qsp__status">
           <span role="status">{loading ? QUESTIONS.loading : shown.length ? QUESTIONS.found(shown.length) : QUESTIONS.empty}</span>
+          {recording && <>
+            <a href={href({ view: "sources", source: recording.id })}>{QUESTIONS.sourceLink}</a>
+            <a className="out" href={recording.url} target="_blank" rel="noopener">{QUESTIONS.play}<OutGlyph /></a>
+          </>}
           {filtered && <button type="button" className="textlink" onClick={() => go({ reader: undefined, edition: undefined, find: undefined })}>{QUESTIONS.reset}</button>}
         </div>
       )}
 
-      {!loading && SIDES.filter((id) => !only || only === id).map((id) => {
+      {!loading && source && <RecordingQuestions source={source} shown={shown} answers={answers} tokens={tokens} />}
+      {!loading && !source && SIDES.filter((id) => !only || only === id).map((id) => {
         const edition = corpus.editions[id];
         const mine = shown.filter((each) => each.edition === id);
         if (!mine.length) return null;
@@ -197,4 +245,50 @@ export function QuestionsPage({ route }: { route: Route }) {
       })}
     </div>
   );
+}
+
+function RecordingQuestions({ source, shown, answers, tokens }: {
+  source: string; shown: ReturnType<typeof filterQuestions>; answers: boolean; tokens: string[];
+}) {
+  const corpus = useCorpus();
+  const parts = source === INTERVIEWS.amodei.source ? [...INTERVIEW_PARTS].reverse() : [];
+  const groups = new Map<string, typeof shown>();
+  // A timestamp search may pick out a supporting clip. Show its actual time.
+  const clip = (each: typeof shown[number]) => each.ref ?? each.refs[0];
+  for (const each of [...shown].sort((a, b) => clip(a).second! - clip(b).second!)) {
+    const part = parts.find(([start]) => start <= clip(each).second!)?.[1] ?? QUESTIONS.inOrder;
+    if (!groups.has(part)) groups.set(part, []);
+    groups.get(part)!.push(each);
+  }
+  return Array.from(groups, ([part, items]) => (
+    <section key={part} className="qsp__group qsp__recording">
+      <h2 className="qsp__part">{part}</h2>
+      <ul className="qsp__list">
+        {items.map((each) => {
+          const ref = clip(each);
+          const time = EVIDENCE.time(ref.second!);
+          const edition = corpus.editions[each.edition];
+          return (
+            <li key={each.sid + "?" + each.n} className="qsp__clip">
+              <a className="qsp__place num out" href={ref.url} aria-label={EVIDENCE.playTime(time)}
+                title={ref.text} target="_blank" rel="noopener">{time}<OutGlyph /></a>
+              <div>
+                <a className="qsp__row" href={href({ view: "read", edition: each.edition, sentence: each.sid, pane: "notes", ask: each.n })}
+                  title={edition.text(each.sid)}>
+                  <span className="qsp__q">{tokens.length ? excerpt(each.q, tokens, true) : each.q}</span>
+                  <span className="qsp__place">
+                    <span className="topic__dot" data-tone={each.topic} />
+                    {corpus.short(each.edition)} {sentenceLabel(edition, each.sid)}
+                  </span>
+                </a>
+                {(answers || each.showAnswer) && <p className="qsp__answer">
+                  {tokens.length ? excerpt(each.a, tokens, answers) : each.a}
+                </p>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ));
 }

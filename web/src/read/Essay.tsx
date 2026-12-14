@@ -11,7 +11,8 @@
 
 import { useGloss } from "../glossary/gloss";
 import { memo, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { READING, MAP_COMPARE } from "../words";
+import { href } from "../router";
+import { INTERVIEWS, READING, MAP_COMPARE } from "../words";
 import { StanceMark } from "../compare/StanceMark";
 import { tour, useTour } from "../tourState";
 import type { Block, Edition, Marks, Reference } from "../api";
@@ -266,6 +267,7 @@ export const Essay = memo(function Essay({ edition, otherName, onPick, onPoint }
     onPoint(target.closest<HTMLElement>("[data-s]")?.dataset.s ?? target.closest<HTMLElement>(".sign")?.dataset.sign ?? null);
   };
   const info = edition.info;
+  const interview = INTERVIEWS[info.id];
   // Paragraphs and list items are numbered in reading order, the numbers the source lists cite ("¶12").
   const numbers = new Map<string, number>();
   for (const section of edition.sections) for (const block of section.blocks) numbers.set(block.id, numbers.size + 1);
@@ -300,6 +302,8 @@ export const Essay = memo(function Essay({ edition, otherName, onPick, onPoint }
           <a className="out" href={info.url} target="_blank" rel="noopener">
             Read the original
           </a>
+          {" · "}
+          <a href={href({ view: "questions", source: interview.source })}>{interview.title}</a>
         </p>
         <p className="essay__how">
           <span className="essay__credit">{READING.credit}</span>
