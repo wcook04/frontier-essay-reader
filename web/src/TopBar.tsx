@@ -11,6 +11,7 @@ import { place, usePeer } from "./read/place";
 import { SiteMark } from "./SiteMark";
 import { MAP_SHORT } from "./words";
 import { tour, useTour } from "./tourState";
+import { warmTour } from "./tour/preload";
 
 /** Will Cook's home page and his reading library, as every one of his reader sites links them. */
 const HOME = "https://wcook04.github.io/";
@@ -136,6 +137,9 @@ export function TopBar({ route, onSearch, onAbout }: { route: Route; onSearch():
   const scheme = useScheme();
   const matching = usePeer();
   const { done } = useTour();
+  // Pointer on the "?" or focus there: fetch everything the tour shows, so no step waits to load.
+  const { manifest } = useCorpus();
+  const warm = () => warmTour(manifest);
   const reading: EditionId = route.view === "read" ? route.edition : place.edition;
   const to = (view: Route["view"]): string =>
     view === "read" ? href({ view: "read", edition: reading, pane: "notes" }) : href({ view } as Route);
@@ -192,7 +196,7 @@ export function TopBar({ route, onSearch, onAbout }: { route: Route; onSearch():
       </nav>
       <div className="topbar__tools">
         {/* Until this browser has been through the tour its button stands out; afterwards it is one quiet mark. */}
-        <button type="button" className="control control--plain topbar__tour" data-new={done ? undefined : ""} onClick={tour.start} aria-label="How to use this site: a short tour" title="How to use this site: a tour of four steps (?)" aria-keyshortcuts="?">
+        <button type="button" className="control control--plain topbar__tour" data-new={done ? undefined : ""} onClick={tour.start} onPointerEnter={warm} onFocus={warm} aria-label="How to use this site: a short tour" title="How to use this site: a short tour (?)" aria-keyshortcuts="?">
           <svg width="21" height="21" viewBox="0 0 16 16" aria-hidden="true">
             <g fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="8" cy="8" r="6.6" />

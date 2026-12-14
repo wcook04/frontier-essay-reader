@@ -183,6 +183,52 @@ export function focusPair(model: MapModel, pair: ClaimEdge, heights: Map<number,
     fitK: stacked ? column : row };
 }
 
+/** One model for each graph, so the map and whatever prepares it ahead work on the same one. */
+const models = new WeakMap<Graph, MapModel>();
+export function modelFor(graph: Graph, corpus: Corpus): MapModel {
+  let model = models.get(graph);
+  if (!model) models.set(graph, (model = buildModel(graph, corpus)));
+  return model;
+}
+
+// One tree laid out at one card width, hang and wrap. Choosing the map's drawing asks for a few
+// hundred of these (about a second of work), all independent of the canvas. They can be worked out
+// one at a time beforehand (`layoutJobs`); `chooseScene` then finds them here, uses them once and
+// lets them go, so a later choice (a resized window) lays out afresh as it always did.
+type Laid = ReturnType<typeof layoutTree>;
+const laid = new WeakMap<MapModel, Map<string, Laid>>();
+const heightsKey = (hs: Map<string, number>) => [...hs].map(([id, h]) => `${id}:${h}`).join();
+const HANGS = ["beside", "under"] as const;
+const WRAPS = [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+function layAt(model: MapModel, edition: EditionId, hang: (typeof HANGS)[number], wrap: number, cardW: number, hs: Map<string, number>, key: string): Laid {
+  const id = `${edition}|${hang}|${wrap}|${cardW}|${key}`;
+  const kept = laid.get(model);
+  const hit = kept?.get(id);
+  if (hit) return hit;
+  const size = (claim: string) => ({ w: cardW, h: hs.get(claim) ?? 60 });
+  const made = layoutTree({ root: model.roots[edition], nodes: model.byEdition[edition], edges: engineEdges(model, edition, hang), size, metrics: { ...METRICS }, wrap: wrap || undefined });
+  if (kept) kept.set(id, made);
+  return made;
+}
+
+/**
+ * Every layout `chooseScene` will ask for with these card heights, one per step: run a step at a
+ * time while the browser is idle, before the map is opened, and the map then opens without the wait.
+ */
+export function* layoutJobs(model: MapModel, heights: Map<number, Map<string, number>>): Generator<void> {
+  if (!laid.has(model)) laid.set(model, new Map());
+  for (const [cardW, hs] of heights) {
+    const key = heightsKey(hs);
+    for (const edition of EDITIONS)
+      for (const hang of HANGS)
+        for (const wrap of WRAPS) {
+          layAt(model, edition, hang, wrap, cardW, hs, key);
+          yield;
+        }
+  }
+}
+
 interface Candidate {
   layout: Layout;
   plan: Plan;
@@ -207,21 +253,17 @@ export function chooseScene(
 ): Scene {
   const headH = Math.round(2.3 * unit);
   const treeGap = Math.round(3 * unit);
-  const metrics = { ...METRICS };
   type Option = { score: number; bands: number; cross: number; cardW: number; pick: Record<EditionId, Candidate>; k: number };
   const all: Option[] = [];
   for (const [cardW, hs] of heights) {
-    const size = (id: string) => ({ w: cardW, h: hs.get(id) ?? 60 });
+    const key = heightsKey(hs);
     const options = {} as Record<EditionId, Candidate[]>;
     for (const edition of EDITIONS) {
-      const nodes = model.byEdition[edition];
       const list: Candidate[] = [];
       const seen = new Set<string>();
-      for (const hang of ["beside", "under"] as const)
-      for (let wrap = 0; wrap <= 12; wrap++) {
-        const edges = engineEdges(model, edition, hang);
-        if (wrap === 1) continue;
-        const { layout, plan } = layoutTree({ root: model.roots[edition], nodes, edges, size, metrics, wrap: wrap || undefined });
+      for (const hang of HANGS)
+      for (const wrap of WRAPS) {
+        const { layout, plan } = layAt(model, edition, hang, wrap, cardW, hs, key);
         const b = layoutBounds(layout);
         const sig = `${Math.round(b.x1 - b.x0)}x${Math.round(b.y1 - b.y0)}`;
         if (seen.has(sig)) continue;
@@ -240,6 +282,8 @@ export function chooseScene(
         all.push({ score, bands, cross: a.layout.crossings + o.layout.crossings, cardW, pick: { amodei: a, openai: o }, k });
       }
   }
+  // Layouts made ahead are used once: the chosen one is routed below, and routing is not repeated on it.
+  laid.delete(model);
   const top = Math.max(...all.map((x) => x.score));
   const floor = top >= readK ? Math.max(top * 0.92, readK) : top - 1e-3;
   const best = all

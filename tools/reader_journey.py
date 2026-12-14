@@ -957,30 +957,44 @@ with sync_playwright() as p:
     page.click(".page__title")
     print("compare     ", {"all": every, "topic": chosen["topic"], "shown": len(chosen["rows"]), "only_that_topic": set(chosen["rows"]) == {chosen["topic"]},
                            "after_escape": after_escape, "second_topic": one, "after_click_elsewhere": page.evaluate(rows)})
-    # The guided tour, from the "?" key. Each step does its own thing once: a sentence is selected,
-    # a question opened, a card pointed at, a point and a claim opened. It ends where it began.
+    # The guided tour, from the "?" key. It plays by itself, and each step shows what its thing does
+    # by pressing it on the page: a sentence is selected, a question opened, a card of the graph
+    # opened, a point and a claim opened, the More menu opened. It ends where it began.
     page.goto(URL + "/#/read/amodei/risk-assessments.s04")
     page.get_by_role("switch", name="Graph").click()
+    page.wait_for_timeout(600)
+    before = page.evaluate("[location.hash, Math.round(scrollY)]")
     page.keyboard.press("?")
     seen, did = [], {}
-    for _ in range(12):
-        page.wait_for_selector(".tour:not([data-waiting])")
-        page.wait_for_timeout(1500)
-        title = page.evaluate("document.querySelector('.tour__title').textContent")
-        seen.append(title)
-        did[title] = page.evaluate("""({pin: document.querySelector('.s[data-pin]')?.dataset.s ?? null, asked: document.querySelectorAll('.ask[data-open]').length,
-          pointed: document.querySelectorAll('.s[data-claim-point]').length, row: document.querySelectorAll('.pt[data-open]').length,
-          claim: document.querySelectorAll('.map-card[data-selected]').length, page: location.hash.split('/')[1].split('?')[0]})""")
-        last = page.evaluate("document.querySelector('.tour__next').textContent") == "Done"
-        page.click(".tour__next")
-        if last:
+    for _ in range(600):
+        page.wait_for_timeout(120)
+        title = page.evaluate("document.querySelector('.tour:not([data-waiting]) .tour__title')?.textContent ?? null")
+        if not title:
+            continue
+        now = page.evaluate("""({pin: document.querySelector('.s[data-pin]')?.dataset.s ?? null, asked: document.querySelectorAll('.ask[data-open]').length,
+          marked: document.querySelectorAll('.s[data-claim]').length, row: document.querySelectorAll('.pt[data-open]').length,
+          claim: document.querySelectorAll('.map-card[data-selected]').length, menu: document.querySelectorAll('.topbar-menu').length,
+          page: location.hash.split('/')[1].split('?')[0]})""")
+        if title not in did:
+            seen.append(title)
+            did[title] = now
+        for key, value in now.items():
+            did[title][key] = value if key in ("pin", "page") else max(did[title][key], value)
+        if title == "More" and now["menu"]:
             break
-    page.wait_for_timeout(500)
-    print("tour        ", {"steps": seen, "selected": did["Every sentence opens"]["pin"] != "risk-assessments.s04", "question": did["The notes on a sentence"]["asked"],
-                           "pointed": did["The graph of claims"]["pointed"] > 0, "row": did["Compare"]["row"], "claim": did["Reasoning map"]["claim"],
+    page.wait_for_timeout(600)
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(900)
+    print("tour        ", {"steps": seen, "selected": did["Click any sentence"]["pin"] != "risk-assessments.s04", "question": did["Check any sentence"]["asked"],
+                           "marked": did["The graph of claims"]["marked"] > 0, "row": did["Compare the essays"]["row"], "claim": did["Reasoning map"]["claim"],
+                           "menu": did["More"]["menu"], "menu_closed": page.evaluate("!document.querySelector('.topbar-menu')"),
                            "pages": [did[title]["page"] for title in seen], "back_at": page.evaluate("location.hash"), "open": page.evaluate("!!document.querySelector('.tour')"),
                            "views": page.evaluate("[...document.querySelectorAll('.topbar__views > *')].map(e => e.textContent)")})
-    assert did["The graph of claims"]["pointed"] > 0
+    assert len(seen) == 8 and did["The graph of claims"]["marked"] > 0 and did["Compare the essays"]["row"] and did["Reasoning map"]["claim"]
+    page.wait_for_timeout(1200)
+    after = page.evaluate("[location.hash, Math.round(scrollY)]")
+    assert after[0] == before[0] and abs(after[1] - before[1]) < 4, f"The tour must end where it began: {before} then {after}"
+    assert not page.evaluate("!!document.querySelector('.tour')")
     assert page.get_by_role("switch", name="Graph").get_attribute("aria-checked") == "false"
     assert not page.locator(".lg").count(), "The tour must leave the graph as you set it"
     page.get_by_role("switch", name="Graph").click()

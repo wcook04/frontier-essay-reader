@@ -10,7 +10,7 @@ import { navigate, type Route } from "../router";
 import { MAP_COMPARE, READING, RELATION } from "../words";
 import { Panel, type PanelTab } from "./Inspector";
 import { MapCanvas, type CameraApi, type MapFocus } from "./MapCanvas";
-import { buildModel, edgeKey } from "./model";
+import { edgeKey, modelFor } from "./model";
 import "./map.css";
 
 /** The line key: Supports and Motivates share the solid line; the panel names which. */
@@ -34,7 +34,7 @@ function Switch({ on, tip, onChange, children }: { on: boolean; tip: string; onC
 export function MapPage({ route }: { route: Route }) {
   const corpus = useCorpus();
   const graph = useGraph();
-  const model = useMemo(() => (graph ? buildModel(graph, corpus) : null), [graph, corpus]);
+  const model = useMemo(() => (graph ? modelFor(graph, corpus) : null), [graph, corpus]);
   const camera = useRef<CameraApi | null>(null);
   const page = useRef<HTMLDivElement>(null);
   const claimParam = route.view === "map" ? route.claim : undefined;

@@ -104,7 +104,35 @@ function Card({ claim, peer, author, comparison, other, selected, lit, dimmed, h
   );
 }
 
-const rootSize = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+export const rootSize = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+
+/** Every card at every candidate width, out of sight, to be measured once the fonts have arrived. */
+export function Measurer({ model, widths, at }: { model: MapModel; widths: readonly number[]; at: RefObject<HTMLDivElement | null> }) {
+  return (
+    <div ref={at} className="map-measurer" aria-hidden="true">
+      {widths.map((w) => (
+        <div key={w} data-width={w}>
+          {[...model.claims.values()].map((claim) => (
+            <Card key={claim.id} claim={claim} peer={false} other="" style={{ width: w }} />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Each card's height at each width, read from a drawn Measurer. */
+export function readHeights(el: HTMLElement): Map<number, Map<string, number>> {
+  const out = new Map<number, Map<string, number>>();
+  for (const group of el.querySelectorAll<HTMLElement>("[data-width]")) {
+    const hs = new Map<string, number>();
+    for (const card of group.querySelectorAll<HTMLElement>(".claim")) hs.set(card.dataset.claim!, Math.ceil(card.getBoundingClientRect().height));
+    out.set(Number(group.dataset.width), hs);
+  }
+  return out;
+}
+
+export const cardWidths = (unit: number) => WIDTHS_REM.map((r) => Math.round(r * unit));
 
 export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers, camera, hot, onHot, onSelect, onBackground }: Props) {
   const corpus = useCorpus();
@@ -146,20 +174,14 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
     let live = true;
     document.fonts.ready.then(() => {
       if (!live || !measurer.current) return;
-      const out = new Map<number, Map<string, number>>();
-      for (const group of measurer.current.querySelectorAll<HTMLElement>("[data-width]")) {
-        const hs = new Map<string, number>();
-        for (const card of group.querySelectorAll<HTMLElement>(".claim")) hs.set(card.dataset.claim!, Math.ceil(card.getBoundingClientRect().height));
-        out.set(Number(group.dataset.width), hs);
-      }
-      setHeights(out);
+      setHeights(readHeights(measurer.current));
     });
     return () => {
       live = false;
     };
   }, [heights]);
 
-  const widths = useMemo(() => WIDTHS_REM.map((r) => Math.round(r * unit)), [unit]);
+  const widths = useMemo(() => cardWidths(unit), [unit]);
   const bottom = focused ? 0 : Math.round(CAPTION_REM * unit);
   const scene = useMemo(() => {
     if (!focused || !pair || !heights || !size) return overview;
@@ -487,17 +509,7 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
       onClickCapture={onClickCapture}
       onClick={onClick}
     >
-      {!heights && (
-        <div ref={measurer} className="map-measurer" aria-hidden="true">
-          {widths.map((w) => (
-            <div key={w} data-width={w}>
-              {[...model.claims.values()].map((claim) => (
-                <Card key={claim.id} claim={claim} peer={false} other="" style={{ width: w }} />
-              ))}
-            </div>
-          ))}
-        </div>
-      )}
+      {!heights && <Measurer model={model} widths={widths} at={measurer} />}
       {scene && (
         <div ref={world} className="map-world">
           {svg}

@@ -26,13 +26,6 @@ export const READING = {
   hideWords: "Hide the words it backs",
   showQuestions: "Show the questions it answers",
   hideQuestions: "Hide the questions it answers",
-  tour: {
-    sentence: "Select a sentence to see its explanation in Context.",
-    mode: "Auto select and Manual",
-    modeText: "Auto select follows the sentence you are reading. Manual stays on the one you selected.",
-    follow: "returns to Auto select.",
-    graph: "The framed card is this sentence’s claim. The claims that back it are on its left, and the claims it backs are on its right. Blue lines join the other essay.",
-  },
 };
 
 /** "reported_action" → "Reported action". */
@@ -307,8 +300,6 @@ export const MAP_COMPARE = {
   fitPair: "Fit both claims",
   reading: "Our reading",
   guide: "Select a card to see its links.",
-  tour: "Each card is a claim. A line can give a reason, an example or a caution. Blue lines connect the essays.",
-  tryLink: "Choose a card, then a label to read the passages.",
   between: "Links between the essays",
   betweenTip: "Show or hide the claims that link to the other essay and the list of points they are compared on",
   topicsTip: "Show or hide the topic colours; point at a topic to light its claims",
@@ -479,3 +470,25 @@ export const dayKey = (iso: string): string => iso + "-00-00".slice(iso.length -
 export function dateWords(iso: string): string {
   return dayWords(iso);
 }
+
+/**
+ * The guided tour. A title and a caption of a few words for each step: the tour shows what a control
+ * does by pressing it on the page, so the words only name it. `line` is printed on the line drawn
+ * from a thing to what it opens.
+ */
+export const TOUR = {
+  sentence: { title: "Click any sentence", body: "Its notes open beside it.", line: "opens its notes" },
+  mode: { title: "Auto select or Manual", body: "The notes follow your reading, or stay." },
+  notes: { title: "Check any sentence", body: "Explanation, questions, sources." },
+  graph: { title: "The graph of claims", body: "Click a card to see its sentences." },
+  compare: { title: "Compare the essays", body: "A point opens to the authors’ sentences." },
+  map: { title: "Reasoning map", body: "Click a claim to see its links.", line: "opens the claim" },
+  background: { title: "Background", body: "What the essays assume you know." },
+  more: { title: "More", body: "Questions, timeline, glossary, sources, search." },
+  hint: "Click anywhere to go on",
+  next: "Next",
+  back: "Back",
+  done: "Done",
+  close: "Close the tour",
+  count: (step: number, of: number) => `Step ${step} of ${of}`,
+};

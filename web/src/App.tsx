@@ -3,12 +3,13 @@ import { ReadPage } from "./read/ReadPage";
 import { useRoute } from "./router";
 import { SearchPalette } from "./SearchPalette";
 import { TopBar } from "./TopBar";
-import { Tour } from "./Tour";
+import { loadTour } from "./tour/preload";
 import { tour, useTour } from "./tourState";
 import { AboutSheet } from "./AboutSheet";
 import { TermTip } from "./glossary/TermTip";
 import { TopicTip } from "./TopicTip";
 
+const Tour = lazy(() => loadTour().then((m) => ({ default: m.Tour })));
 const ComparePage = lazy(() => import("./compare/ComparePage").then((m) => ({ default: m.ComparePage })));
 const MapPage = lazy(() => import("./map/MapPage").then((m) => ({ default: m.MapPage })));
 const TimelinePage = lazy(() => import("./timeline/TimelinePage").then((m) => ({ default: m.TimelinePage })));
@@ -67,7 +68,11 @@ export function App() {
         </Suspense>
       </main>
       {search && <SearchPalette onClose={() => setSearch(false)} />}
-      {touring && <Tour />}
+      {touring && (
+        <Suspense fallback={null}>
+          <Tour />
+        </Suspense>
+      )}
       {about && <AboutSheet onClose={() => setAbout(false)} />}
       <TermTip />
       <TopicTip />
