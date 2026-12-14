@@ -26,16 +26,63 @@
   animation: tour-fade 260ms var(--ease-out) both;
 }
 
-.tour-dim__shade {
-  fill: light-dark(rgb(36 26 12 / 0.46), rgb(6 4 12 / 0.72));
-  transition: fill 260ms var(--ease-out);
+/* Lightest round the lit thing and deeper away from it (Tour.tsx moves the gradient's middle with the ring). */
+.tour-dim__near {
+  stop-color: light-dark(rgb(36 26 12 / 0.3), rgb(6 4 12 / 0.56));
+}
+.tour-dim__mid {
+  stop-color: light-dark(rgb(36 26 12 / 0.47), rgb(6 4 12 / 0.74));
+}
+.tour-dim__far {
+  stop-color: light-dark(rgb(30 21 9 / 0.6), rgb(4 3 9 / 0.86));
 }
 
-/* Between two pages the dimming closes over the page, so the next one is not seen loading in. */
-.tour-dim[data-curtain] .tour-dim__shade {
-  /* The tone the dimmed page already has, so the screen does not flash lighter or darker. */
-  fill: light-dark(rgb(150 142 130), rgb(10 8 16));
-  transition-duration: 130ms;
+/* Between two pages the holes close and the page's ground colour covers the page under the dimming,
+   so the next page is not seen loading in and the screen does not flash lighter or darker. */
+.tour-dim__veil {
+  fill: var(--ground);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+}
+.tour-dim[data-curtain] .tour-dim__veil {
+  opacity: 1;
+  transition-duration: 120ms;
+}
+
+/* Where the reader clicked to go on. */
+.tour-click {
+  position: fixed;
+  z-index: 63;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.tour-click::before,
+.tour-click::after {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--lit-line);
+  animation: tour-click 460ms var(--ease-out) both;
+}
+.tour-click::after {
+  border: 0;
+  background: color-mix(in oklab, var(--lit-line) 30%, transparent);
+  animation-duration: 300ms;
+}
+@keyframes tour-click {
+  from {
+    opacity: 0.9;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
 }
 
 /* The line between two lit things: right angles, a dot at each end, drawn on as the step arrives. */
@@ -170,7 +217,7 @@
 .tour-dim[data-leaving],
 .tour-ring[data-leaving] {
   opacity: 0;
-  transition: opacity 220ms var(--ease-out);
+  transition: opacity 280ms var(--ease-out);
   animation: none;
 }
 
@@ -472,8 +519,22 @@
 }
 
 .tour__dots span[data-on] {
-  width: 16px;
+  position: relative;
+  width: 26px;
+  overflow: hidden;
   background: var(--lit-line);
+}
+/* While the tour plays by itself the bar starts pale and fills with the time left on the step. */
+.tour__dots span[data-on]:has(i) {
+  background: color-mix(in oklab, var(--lit-line) 30%, transparent);
+}
+.tour__dots span[data-on] i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lit-line);
+  transform-origin: 0 50%;
+  animation: tour-timer linear both;
 }
 
 .tour__close {
@@ -507,19 +568,6 @@
   line-height: 1.2;
   letter-spacing: -0.005em;
   text-wrap: balance;
-}
-
-/* The time left on a step while the tour plays by itself: a line that runs out along the card's foot. */
-.tour__timer {
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: -1px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--lit-line);
-  transform-origin: 0 50%;
-  animation: tour-timer linear both;
 }
 
 @keyframes tour-timer {
@@ -581,7 +629,7 @@
 
 /* How to go on, in place of a button to find. */
 .tour__hint {
-  margin-right: auto;
+  margin: 0.45rem 0 0;
   color: var(--ink-3);
   font-size: var(--fs-sm);
   white-space: nowrap;

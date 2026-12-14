@@ -150,6 +150,8 @@ interface Lit {
   words: string;
   /** Between two pages: no holes, so the page is not seen changing under the dimming. */
   shut: boolean;
+  /** The tour is closing: the hole opens out to the whole window, and the page is back. */
+  wide: boolean;
   /** The rings glide to their things until this time, then keep to them exactly. */
   glideUntil: number;
 }
@@ -160,6 +162,17 @@ const hole = (box: Box) => {
   return `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
 };
 const round = (box: Box): Box => ({ left: Math.round(box.left), top: Math.round(box.top), width: Math.round(box.width), height: Math.round(box.height) });
+
+/** Where the reader clicked to go on: a ring opens there at once, so the click is seen to have landed. */
+function ripple(x: number, y: number) {
+  if (still() || (!x && !y)) return;
+  const mark = document.createElement("div");
+  mark.className = "tour-click";
+  mark.style.left = `${Math.round(x)}px`;
+  mark.style.top = `${Math.round(y)}px`;
+  document.body.append(mark);
+  window.setTimeout(() => mark.remove(), 520);
+}
 
 /** Presses made by a demo: a link among them changes the address without adding to the history. */
 let demoPress = false;
@@ -196,9 +209,11 @@ export function Tour() {
   const card = useRef<HTMLDivElement>(null);
   const step = steps[n];
   const ended = useRef(false);
-  const lit = useRef<Lit>({ el: helpOpener(), none: false, also: [], link: false, words: "", shut: false, glideUntil: 0 });
+  const lit = useRef<Lit>({ el: helpOpener(), none: false, also: [], link: false, words: "", shut: false, wide: false, glideUntil: 0 });
   const edgeLabel = useRef<HTMLDivElement>(null);
   const dim = useRef<SVGPathElement>(null);
+  const veil = useRef<SVGPathElement>(null);
+  const light = useRef<SVGRadialGradientElement>(null);
   const edge = useRef<SVGGElement>(null);
   const mainRing = useRef<HTMLDivElement>(null);
   const alsoRings = useRef<(HTMLDivElement | null)[]>([]);
@@ -218,9 +233,10 @@ export function Tour() {
       restore(began);
     };
     if (still()) return close();
-    // The dimming lifts and the card sinks away, then the reader is back where they began.
+    // The lit hole opens out to the whole window as the dimming lifts, then the reader is back where they began.
+    lit.current = { ...lit.current, wide: true, shut: false };
     setLeaving(true);
-    window.setTimeout(close, 240);
+    window.setTimeout(close, 300);
   };
   const move = (by: 1 | -1) => {
     way.current = by;
@@ -263,7 +279,7 @@ export function Tour() {
       lit.current = { ...lit.current, shut: true };
       setCurtain(true);
       wait = 4;
-      pageTimer = window.setTimeout(() => go(next), 130);
+      pageTimer = window.setTimeout(() => go(next), 150);
     } else go(next);
     const t0 = performance.now();
     const sheetHeight = () => (narrow() ? (card.current?.offsetHeight ?? 0) : 0);
@@ -286,7 +302,7 @@ export function Tour() {
       // With nothing to ring, the ring shrinks to a point in the middle of the window and only the dimming stays.
       setBox(to ?? { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 });
       setCurtain(false);
-      lit.current = { shut: false, el: to ? el : null, none: !to, also: step.also ?? [], link: !!step.link, words: step.linkWords ?? "", glideUntil: still() ? 0 : performance.now() + 760 };
+      lit.current = { shut: false, wide: false, el: to ? el : null, none: !to, also: step.also ?? [], link: !!step.link, words: step.linkWords ?? "", glideUntil: still() ? 0 : performance.now() + 760 };
       setFound(n);
       setTravel(true);
       // The other things the step lights are brought on screen too (a chart for the charts switch),
@@ -311,8 +327,8 @@ export function Tour() {
           later(show, 90);
         }
       };
-      if (others.length) later(show, 90);
-      else later(() => setReady(true), 100);
+      if (others.length) later(show, 60);
+      else later(() => setReady(true), 50);
       later(() => setTravel(false), 780);
       // The page may move itself a moment after it opens (bringing a selected passage to the reading
       // line). If that has carried the thing out of view, bring it back once.
@@ -471,6 +487,15 @@ export function Tour() {
     let soughtAt = 0;
     let others: (HTMLElement | null)[] = [];
     let wrote = "";
+    let wasShut = false;
+    const centre = (box: Box): Box => ({ left: box.left + box.width / 2, top: box.top + box.height / 2, width: 0, height: 0 });
+    // Closing over a page change is quick and has no bounce: the hole must be shut before the page changes.
+    const close = (box: Box | null, dt: number): Box | null => {
+      if (!box) return null;
+      const f = dt > 0 ? 1 - Math.exp(-dt * 30) : 1;
+      const to = centre(box);
+      return { left: box.left + (to.left - box.left) * f, top: box.top + (to.top - box.top) * f, width: box.width * (1 - f), height: box.height * (1 - f) };
+    };
     // Each box is carried to its thing on a spring (a little past, then back), one speed per edge.
     const speeds = new Map<number, [number, number, number, number]>();
     const toward = (slot: number, from: Box | null, to: Box | null, dt: number): Box | null => {
@@ -498,13 +523,22 @@ export function Tour() {
     const draw = (now: number) => {
       frame = requestAnimationFrame(draw);
       const state = lit.current;
-      const k = now < state.glideUntil ? Math.min(0.032, (now - then) / 1000) : 0;
+      const dt = Math.min(0.032, (now - then) / 1000);
+      const k = now < state.glideUntil || state.wide ? dt : 0;
+      // The frame the dimming opens again after a page change: each hole opens out from its own middle.
+      const reopen = wasShut && !state.shut;
+      wasShut = state.shut;
       then = now;
       const width = window.innerWidth;
       const height = window.innerHeight;
       const floor = topEdge() + 2;
-      if (state.none) main = null;
-      else if (state.el?.isConnected && drawn(state.el)) main = toward(0, main, ring(asBox(state.el.getBoundingClientRect())), k);
+      if (state.wide) main = toward(0, main ?? { left: width / 2, top: height / 2, width: 0, height: 0 }, { left: -60, top: -60, width: width + 120, height: height + 120 }, k);
+      else if (state.shut) main = close(main, dt);
+      else if (state.none) main = null;
+      else if (state.el?.isConnected && drawn(state.el)) {
+        const want = ring(asBox(state.el.getBoundingClientRect()));
+        main = toward(0, reopen || !main ? centre(want) : main, want, k);
+      }
       // The other lit things are looked up a few times a second, not every frame, and measured every frame.
       if (state.also !== sought || now - soughtAt > 220 || others.some((each) => each && !each.isConnected)) {
         sought = state.also;
@@ -517,20 +551,31 @@ export function Tour() {
         let want = other ? ring(asBox(other.getBoundingClientRect()), floor) : null;
         // Nothing of it in the window, or it is the step's own thing: no second hole.
         if (want && (want.width < 8 || want.height < 8)) want = null;
-        also[i] = toward(i + 1, also[i] ?? null, want, k);
+        if (state.shut) also[i] = close(also[i] ?? null, dt);
+        else if (state.wide) also[i] = null;
+        else also[i] = toward(i + 1, want && (reopen || !also[i]) ? centre(want) : (also[i] ?? null), want, k);
       }
       also.length = state.also.length;
       alsoBoxes.current = also.flatMap((each) => (each ? [each] : []));
-      const holes = state.shut ? [] : [main, ...also].flatMap((each) => (each && each.width > 0 && each.height > 0 ? [round(each)] : []));
+      const least = state.shut ? 6 : 0;
+      const holes = [main, ...also].flatMap((each) => (each && each.width > least && each.height > least ? [round(each)] : []));
       const d = `M0 0H${width}V${height}H0Z${holes.map(hole).join("")}`;
       // Nothing moved since the last frame: nothing to draw.
       const key = `${d}|${state.link}|${state.words}`;
       if (key === wrote) return;
       wrote = key;
       dim.current?.setAttribute("d", d);
-      put(mainRing.current, !state.shut && main && main.width > 0 ? round(main) : null);
+      veil.current?.setAttribute("d", d);
+      // The dimming is lightest round the lit thing and deepens away from it, like a lamp held to it.
+      const spot = light.current;
+      if (spot && main) {
+        spot.setAttribute("cx", String(Math.round(main.left + main.width / 2)));
+        spot.setAttribute("cy", String(Math.round(main.top + main.height / 2)));
+        spot.setAttribute("r", String(Math.round(Math.max(width, height) * 0.62 + Math.max(main.width, main.height) / 2)));
+      }
+      put(mainRing.current, !state.shut && !state.wide && main && main.width > 0 ? round(main) : null);
       for (let i = 0; i < 2; i += 1) put(alsoRings.current[i], !state.shut && also[i] ? round(also[i] as Box) : null);
-      const line = !state.shut && state.link && main && also[0] ? linkPath(round(also[0]), round(main)) : null;
+      const line = !state.shut && !state.wide && state.link && main && also[0] ? linkPath(round(also[0]), round(main)) : null;
       // The line's words, in a bordered label the line runs into and out of, where the run is long enough.
       const words = edgeLabel.current;
       if (words) {
@@ -614,7 +659,7 @@ export function Tour() {
       timers.push(window.setTimeout(() => mark.remove(), 700));
     };
     const run = async () => {
-      await wait(quiet ? 200 : 380);
+      await wait(quiet ? 200 : 300);
       let out = false;
       for (let time = 0; live && time < (step.times ?? 1); time += 1) {
         for (const act of step.demo ?? []) {
@@ -682,7 +727,7 @@ export function Tour() {
   // How long a step stays when the tour is playing by itself: its demo, then time to see the result.
   const stay = (() => {
     const demo = (step.demo ?? []).reduce((sum, act) => sum + 670 + (act.hold ?? 1000), 0) * (step.times ?? 1);
-    return demo ? 380 + demo + 900 : 2800 + (step.body ? 700 : 0);
+    return demo ? 300 + demo + 750 : 2300 + (step.body ? 500 : 0);
   })();
   const lastStep = stepFrom(steps, n, 1, (each) => skip.has(each.id)) === null;
   const playing = auto && showing && !lastStep && !leaving;
@@ -755,8 +800,23 @@ export function Tour() {
         <MapWarm />
       </Suspense>
       {/* The dimming, with a hole for each lit thing, and the line between two of them. A click anywhere on it goes on. */}
-      <svg className="tour-dim" aria-hidden="true" data-motion={motion} data-curtain={curtain ? "" : undefined} data-leaving={leaving ? "" : undefined} onPointerDown={(event) => event.preventDefault()} onClick={() => move(1)}>
-        <path ref={dim} className="tour-dim__shade" fillRule="evenodd" />
+      <svg className="tour-dim" aria-hidden="true" data-motion={motion} data-curtain={curtain ? "" : undefined} data-leaving={leaving ? "" : undefined} onPointerDown={(event) => event.preventDefault()}
+        onClick={(event) => {
+          ripple(event.clientX, event.clientY);
+          move(1);
+        }}
+      >
+        <defs>
+          <radialGradient ref={light} id="tour-light" gradientUnits="userSpaceOnUse" cx="50%" cy="50%" r="70%">
+            <stop offset="0" className="tour-dim__near" />
+            <stop offset="0.5" className="tour-dim__mid" />
+            <stop offset="1" className="tour-dim__far" />
+          </radialGradient>
+        </defs>
+        {/* Across a page change: the page's own ground colour over the page, with the holes closing in it.
+            It lies under the dimming, so the screen keeps its tone and its light while the page changes. */}
+        <path ref={veil} className="tour-dim__veil" fillRule="evenodd" />
+        <path ref={dim} className="tour-dim__shade" fillRule="evenodd" fill="url(#tour-light)" />
         <g ref={edge} key={found} className="tour-edge" style={{ display: "none" }}>
           <path pathLength={1} />
           {/* A pulse that runs along the line, from the thing chosen to where it opens. */}
@@ -806,12 +866,12 @@ export function Tour() {
         data-motion={motion}
         onClick={(event) => {
           // Anywhere on the card but its buttons goes on, like the rest of the page.
-          if (!(event.target as Element).closest("button")) move(1);
+          if ((event.target as Element).closest("button")) return;
+          ripple(event.clientX, event.clientY);
+          move(1);
         }}
       >
         <span className="tour__caret" aria-hidden="true" />
-        {/* The time left on this step while the tour plays by itself. */}
-        {playing && <span key={n} className="tour__timer" aria-hidden="true" style={{ animationDuration: `${stay}ms` }} />}
         <div className="tour__head">
           <h2 id="tour-title" className="tour__title">
             {step.title}
@@ -827,20 +887,22 @@ export function Tour() {
             {step.body}
           </p>
         )}
+        {/* The first step says how to go on. */}
+        {first && <p className="tour__hint">{TOUR.hint}</p>}
         <div className="tour__foot">
           <p className="tour__count visually-hidden">
             {TOUR.count(place, total)}
           </p>
-          {/* The first step says how to go on; after that the dots show how far through. */}
-          {first ? (
-            <span className="tour__hint">{TOUR.hint}</span>
-          ) : (
-            <p className="tour__dots" aria-hidden="true">
-              {steps.map((each, index) =>
-                skip.has(each.id) ? null : <span key={each.id} data-on={index === n ? "" : undefined} data-done={index < n ? "" : undefined} />,
-              )}
-            </p>
-          )}
+          {/* How far through; the step in hand is a bar that fills with the time left while the tour plays by itself. */}
+          <p className="tour__dots" aria-hidden="true">
+            {steps.map((each, index) =>
+              skip.has(each.id) ? null : (
+                <span key={each.id} data-on={index === n ? "" : undefined} data-done={index < n ? "" : undefined}>
+                  {index === n && playing && <i key={n} style={{ animationDuration: `${stay}ms` }} />}
+                </span>
+              ),
+            )}
+          </p>
           {!first && (
             <button type="button" className="control tour__back" onClick={() => move(-1)}>
               {TOUR.back}
