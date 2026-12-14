@@ -113,6 +113,42 @@ def check_graph_ports(browser):
             page.close()
 
 
+def check_sentence_marks(browser):
+    """The margin follows the highlighted lines. Only terms and links have underlines."""
+    page = browser.new_page(viewport={"width": 1440, "height": 790}, reduced_motion="reduce")
+    try:
+        page.goto(URL + "/#/read/amodei/september-plan.s02")
+        sentence = '.s[data-s="september-plan.s02"]'
+        page.locator(sentence + "[data-follow]").wait_for()
+        page.evaluate("document.fonts.ready")
+        check = """s => {
+            const css = getComputedStyle(s), mark = getComputedStyle(s, "::before");
+            const term = getComputedStyle(s.querySelector(".term")), link = getComputedStyle(s.querySelector(".cite"));
+            const text = s.getBoundingClientRect(), block = s.closest(".blk").getBoundingClientRect();
+            return css.backgroundImage === "none" && css.textDecorationLine === "none" &&
+                css.backgroundColor !== "rgba(0, 0, 0, 0)" &&
+                term.textDecorationLine === "underline" && term.textDecorationStyle === "dotted" &&
+                link.textDecorationLine === "underline" && link.textDecorationStyle === "solid" &&
+                mark.borderLeftStyle === "solid" && mark.visibility === "visible" &&
+                parseFloat(mark.left) + parseFloat(mark.borderLeftWidth) < 0 &&
+                Math.abs(block.top + parseFloat(mark.top) - text.top) < 1 &&
+                Math.abs(parseFloat(mark.height) - text.height) < 1;
+        }"""
+        selected = page.locator(sentence)
+        selected.hover()
+        assert selected.evaluate(check), "Auto select while pointing"
+        page.get_by_role("button", name="Manual", exact=True).click()
+        page.locator(sentence + "[data-pin]").wait_for()
+        page.get_by_role("switch", name="Topics").click()
+        assert selected.evaluate(check), "Manual selection with topics hidden"
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.evaluate("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+        assert selected.evaluate(check), "Manual selection after rewrapping on a phone"
+        print("sentence marks", "highlight, margin, definition and author’s link")
+    finally:
+        page.close()
+
+
 def check_reading_space(browser):
     """A linked answer should share the available space with the explanation."""
     link = URL + "/#/read/amodei/fourteen-day-experiment.s01?q=2"
@@ -605,7 +641,19 @@ def check_linked_views(browser):
         page.locator('.map-panel a[href="#/timeline?r=company-pauses"]').click()
         scope = page.locator(".tlp__scope--comparison")
         scope.wait_for()
-        assert page.locator(".tlp .ev").count() == 5
+        # Each event appears once even if the comparison uses several passages.
+        events = page.locator(".tlp .ev").evaluate_all("rows => rows.map(row => row.id)")
+        assert len(events) == len(set(events)), events
+        assert {"ev-e-2026-09-20-b", "ev-amodei-time-interview-2026-11-30",
+                "ev-e-2026-11-30-e", "ev-e-2027-01-a", "ev-anthropic-alignment-risk-update-2026-12-10",
+                "ev-amodei-60-minutes-2026-12-09"} <= set(events), events
+        interview = page.locator("#ev-amodei-60-minutes-2026-12-09")
+        interview.locator(".ev__head").click()
+        for second, claim in [(3460, "six-week-delay-example"), (3493, "internal-rollout")]:
+            passage = interview.locator(".ev__cited li").filter(
+                has=page.locator(f'a[href$="drOg1MMECHI&t={second}s"]'))
+            passage.locator(f'a[href*="pair={claim}%3Eoa-september-pause"]').wait_for()
+        interview.locator(".ev__head").click()
         field = page.locator("input.tlp__filter, .tlp__filter input")
         for phrase in ("25 September 2026", "16 November 2026", "paragraph 85"):
             field.fill(phrase)
@@ -671,6 +719,7 @@ def check_linked_views(browser):
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
+    check_sentence_marks(browser)
     check_reading_space(browser)
     check_loading_answer(browser)
     check_passage_retry(browser)

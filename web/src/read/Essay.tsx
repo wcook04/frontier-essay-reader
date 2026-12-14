@@ -148,21 +148,32 @@ function BlockView({ block, edition, otherName, number }: { block: Block; editio
   );
 }
 
-/** Put each margin tag on the line where its sentence starts; tags that would touch step down. */
-function placeSigns(root: HTMLElement) {
-  const spans = new Map<string, HTMLElement>();
-  for (const el of root.querySelectorAll<HTMLElement>(".s[data-s]")) spans.set(el.dataset.s!, el);
+/** Measure both margins together on reflow. Changing the selection needs no layout reads. */
+function placeMargins(root: HTMLElement) {
+  const lines: [HTMLElement, number, number][] = [];
+  const starts = new Map<string, DOMRect>();
   const moves: [HTMLElement, number][] = [];
   for (const block of root.querySelectorAll<HTMLElement>(".blk")) {
     const top = block.getBoundingClientRect().top;
+    for (const span of block.querySelectorAll<HTMLElement>(".s[data-s]")) {
+      const rects = span.getClientRects();
+      if (!rects.length) continue;
+      starts.set(span.dataset.s!, rects[0]);
+      lines.push([span, rects[0].top - top, rects[rects.length - 1].bottom - rects[0].top]);
+    }
+    // Comparison tags start on the first line, stepping down if two tags would touch.
     let floor = -Infinity;
     for (const sign of block.querySelectorAll<HTMLElement>(".sign")) {
-      const rect = spans.get(sign.dataset.sign!)?.getClientRects()[0];
+      const rect = starts.get(sign.dataset.sign!);
       if (!rect) continue;
       const y = Math.max(rect.top - top + (rect.height - sign.offsetHeight) / 2, floor);
       floor = y + sign.offsetHeight + 2;
       moves.push([sign, y]);
     }
+  }
+  for (const [span, y, height] of lines) {
+    span.style.setProperty("--mark-top", `${y.toFixed(1)}px`);
+    span.style.setProperty("--mark-height", `${height.toFixed(1)}px`);
   }
   for (const [sign, y] of moves) {
     sign.style.top = `${y.toFixed(1)}px`;
@@ -220,11 +231,11 @@ export const Essay = memo(function Essay({ edition, otherName, onPick, onPoint }
 
   useLayoutEffect(() => {
     const el = root.current!;
-    placeSigns(el);
-    const observer = new ResizeObserver(() => placeSigns(el));
+    placeMargins(el);
+    const observer = new ResizeObserver(() => placeMargins(el));
     observer.observe(el);
     const fonts = document.fonts;
-    const again = () => placeSigns(el);
+    const again = () => placeMargins(el);
     fonts?.ready.then(again);
     fonts?.addEventListener("loadingdone", again);
     return () => {

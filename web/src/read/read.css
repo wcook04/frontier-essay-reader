@@ -119,6 +119,7 @@
 }
 
 .blk {
+  --rail-left: -1.05rem;
   position: relative;
   margin: 0 0 1.05em;
   scroll-margin-top: calc(var(--topbar-h) + 1.25rem);
@@ -183,54 +184,51 @@
   font-size: 1.25rem;
 }
 
-/* A sentence. At rest it is prose over the faintest line of its topic's colour; the pointer
-   tints it; amber marks the one the pane holds. After the Library's reader/phrases.css, where an
-   underline stops short of its phrase's end so two neighbouring sentences read as two. */
+/* Leave the lines under words to definitions and the author's links. */
 .s {
-  --line: transparent;
-  padding-bottom: 2px;
   border-radius: 1px;
-  background-image: linear-gradient(var(--line), var(--line));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: calc(100% - 4px) 1px;
   cursor: pointer;
-  -webkit-box-decoration-break: slice;
-  box-decoration-break: slice;
   transition: background-color var(--t-hover) var(--ease-out);
 }
 
 @media (hover: hover) {
   .s:hover {
-    --line: color-mix(in oklab, var(--tone, var(--ink-3)) 70%, transparent);
     background-color: color-mix(in oklab, var(--tone, var(--ink-3)) 12%, transparent);
-    background-size: calc(100% - 4px) 2px;
   }
 }
 
 .s[data-point] {
-  --line: color-mix(in oklab, var(--tone, var(--ink-3)) 70%, transparent);
   background-color: color-mix(in oklab, var(--tone, var(--ink-3)) 12%, transparent);
-  background-size: calc(100% - 4px) 2px;
 }
 
-.s[data-follow],
-.s[data-pin] {
-  --line: var(--lit-line);
-  background-color: var(--pin-wash);
-  background-size: calc(100% - 4px) 2px;
-}
-
-/* Where the essay makes a claim of the small graph: the claim opened in it, or the card under
-   the pointer. A dashed amber line, so it reads apart from the solid line of the sentence in hand. */
-.s[data-claim]:not([data-pin], [data-follow]),
-.s[data-claim-point]:not([data-pin], [data-follow]) {
-  background-image: repeating-linear-gradient(90deg, var(--lit-line) 0 6px, transparent 6px 11px);
-  background-size: calc(100% - 4px) 2px;
-}
-
-.s[data-claim]:not([data-pin], [data-follow]) {
+.s:is([data-claim], [data-claim-point]) {
   background-color: color-mix(in oklab, var(--lit-line) 9%, transparent);
+}
+
+.s:is([data-follow], [data-pin]) {
+  background-color: var(--pin-wash);
+}
+
+/* A second track beside the topic colours spans the actual lines of the sentence.
+   The graph can mark several passages at once. The selected one stays solid. */
+.s:is([data-follow], [data-pin], [data-claim], [data-claim-point])::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--rail-left) + 6px);
+  top: var(--mark-top);
+  height: var(--mark-height);
+  border-left: 3px dashed var(--lit-line);
+}
+
+.s:is([data-follow], [data-pin])::before {
+  z-index: 1;
+  border-left: 4px solid var(--lit-line);
+  border-radius: 2px;
+}
+
+.blk:has(.s:is([data-follow], [data-pin])) .blk__n {
+  color: var(--lit);
+  font-weight: 600;
 }
 
 .s:focus-visible {
@@ -276,7 +274,7 @@
 /* The rail: one band per sentence in its topic's colour, at the paragraph's left edge. */
 .rail {
   position: absolute;
-  left: -1.05rem;
+  left: var(--rail-left);
   top: 0.42em;
   bottom: 0.42em;
   display: flex;
@@ -301,9 +299,8 @@
   opacity: 0.85;
 }
 
-/* The topic key reveals the full sentence markings. Keep only the
-   active passage and a genuine disagreement marked during ordinary reading. */
-.read:not(:has(.contents[data-topics-open])) .rail i:not([data-follow], [data-pin], [data-point], [data-claim], [data-claim-point]) {
+/* Hiding topics leaves the selection and graph marks in their own track. */
+.read:not(:has(.contents[data-topics-open])) .rail {
   visibility: hidden;
 }
 
@@ -325,19 +322,6 @@
   background: var(--ink-3);
   font-size: 0;
   opacity: 0.6;
-}
-
-.rail i[data-follow],
-.rail i[data-pin] {
-  background: var(--lit-line);
-  opacity: 1;
-  box-shadow: 0 0 0 1px var(--lit-line);
-}
-
-.rail i[data-claim]:not([data-pin], [data-follow]),
-.rail i[data-claim-point]:not([data-pin], [data-follow]) {
-  opacity: 1;
-  box-shadow: 0 0 0 1px var(--lit-line);
 }
 
 /* The other essay's name, on the line where a sentence it also addresses begins. */
@@ -1870,6 +1854,10 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
   cursor: help;
+}
+
+:where(.s[data-pin], .s[data-follow]) .term {
+  text-decoration-color: color-mix(in oklab, currentColor 65%, transparent);
 }
 
 .term:hover,

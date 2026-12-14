@@ -259,6 +259,17 @@ the printed page and section in `locator`. For example, the card’s printed pag
 The source index retains the canonical URL and the individual links for its uses. The
 original editorial input stays replayable after reference resolution.
 
+The 14 December update uses the elapsed times in the [extended 60 Minutes
+interview](https://www.youtube.com/watch?v=drOg1MMECHI) and [Wilfred Frost’s
+conversation with Bill Ackman](https://www.youtube.com/watch?v=DDNt5vKpK9Y).
+The recordings are dated by their YouTube publication timestamps in UTC. The
+[CBS broadcast transcript](https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/)
+dates the Amodei conversation to 9 December and the broadcast to 13 December.
+The full recording appeared on 14 December UTC. Frost’s episode description
+dates the Ackman recording to 11 December. Ackman’s observations about raising
+money supply an investor’s perspective on the cost of a delay. The accounts
+of the pauses themselves still come from the companies and the cited records.
+
 ### Map and comparison links
 
 The overlay can add `argument.nodes_added`, revise existing `nodes` and retire an inherited
