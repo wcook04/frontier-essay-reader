@@ -201,6 +201,23 @@ export const INTERVIEWS = {
   ackman: { source: "ackman-master-investor", title: "Ackman on Master Investor" },
 };
 
+export const AGENT_REPORT = {
+  source: "anthropic-scaling-agents-pdf",
+  article: "anthropic-scaling-agents",
+  title: "Scaling agents at Anthropic",
+  intro: "What can a lab finish sooner by running more copies of the model it already has? The Anthropic Institute’s 15 December report follows teams at work and tests them on the same tasks.",
+};
+
+export const REPORT_PARTS: [number, string][] = [
+  [1, "Who is doing the work?"],
+  [7, "When the team makes more work"],
+  [9, "What counts as a week of work?"],
+  [12, "Two ways to measure speed"],
+  [16, "What can improve during a wait?"],
+  [17, "How much sooner can scientists finish?"],
+  [20, "Who checks the work?"],
+];
+
 export const INTERVIEW_PARTS: [number, string][] = [
   [0, "Why work on AI?"],
   [1140, "Who benefits first?"],
@@ -218,7 +235,13 @@ export const QUESTIONS = {
   title: "Questions",
   recording: "Interview guide",
   allQuestions: "All questions",
-  guide: "Interview guide",
+  guide: "Reading guides",
+  report: "Report guide",
+  reportHelp: "Select a page number to open the PDF or a question to read it beside the essay.",
+  viewReport: "Open the PDF",
+  article: "Read the article",
+  pageOrder: "In page order",
+  page: (n: number) => `p. ${n}`,
   together: "Read all answers",
   prompts: "Questions only",
   sourceLink: "All citations",

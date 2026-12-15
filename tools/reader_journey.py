@@ -754,7 +754,24 @@ def check_recording(browser):
         page.locator(".qsp__clip").first.wait_for()
         page.locator('.qsp__guides a[href*="ackman-master-investor"]').click()
         page.locator('.qsp__clip a[href*="DDNt5vKpK9Y"]').first.wait_for()
-        print("recordings", "balanced strips, one clip link, reading order, answers, search and return")
+        page.locator('.qsp__guides a[href*="anthropic-scaling-agents-pdf"]').click()
+        page.locator('.qsp__clip a[href$=".pdf#page=3"]').first.wait_for()
+        pages = page.locator(".qsp__clip > a").evaluate_all(
+            "els => els.map(el => Number(new URL(el.href).hash.slice(6)))")
+        assert len(pages) >= 25 and pages == sorted(pages) and min(pages) > 0 and max(pages) <= 22
+        assert page.locator('.qsp__status a[href*="anthropic.com/institute/scaling-agents"]').count() == 1
+        page.get_by_role("button", name="Read all answers").click()
+        query.fill("500 times")
+        page.locator('.qsp__clip a[href$="recursive-speed-limit.s05?q=12"]').click()
+        page.locator('.ask[data-open] a[href$=".pdf#page=4"]').first.wait_for()
+        page.go_back()
+        page.locator(".qsp__clip .qsp__answer").first.wait_for()
+        assert query.input_value() == "500 times"
+        page.goto(URL + "/#/sources?s=anthropic-scaling-agents-pdf&page=15")
+        page.get_by_role("link", name="Report guide", exact=True).click()
+        page.locator('.qsp__clip a[href$="oa-measurement.s01?q=14"]').click()
+        page.locator('.ask[data-open] a[href$=".pdf#page=15"]').first.wait_for()
+        print("reading guides", "balanced strips, clip and page order, answers, search and return")
     finally:
         page.close()
 

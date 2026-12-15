@@ -13,7 +13,7 @@
 //   #/sources?s=<source>&e=<event>&r=<comparison>&ref=<n>   return to this dated citation
 //   #/timeline?e=<event>&r=<comparison>&ref=<n>  the nth source of that event
 //   #/read/<essay>/<sentence>?q=check  the evidence question, also retained on its source notes
-//   #/questions?s=<recording>&answers=1  follow the questions in the order of the recording
+//   #/questions?s=<source>&answers=1  follow the questions by page or playback time
 //   #/questions?checks=1              questions about weighing the evidence
 //   #/questions?for=<kind of reader>&e=<essay>&find=<words>
 //   #/background?p=<piece>            what to know before reading; p opens one piece

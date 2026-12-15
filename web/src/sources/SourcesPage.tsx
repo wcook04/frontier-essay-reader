@@ -8,7 +8,7 @@ import type { CitedRow, EditionId, NoteRef, SourceLocation, SourceRow, Synthesis
 import { useCited, useCorpus, useSearchRows, useSources, useSynthesis, useTimeline, type Corpus } from "../corpus";
 import { StatusGlyph, OutGlyph } from "../read/glyphs";
 import { evidenceRoute, href, navigate, useRoute, type Route } from "../router";
-import { QUESTIONS, EVIDENCE, MAP_EVIDENCE, COPY, PARTY, STATUS, dayWords, host, plain } from "../words";
+import { AGENT_REPORT, QUESTIONS, EVIDENCE, MAP_EVIDENCE, COPY, PARTY, STATUS, dayWords, host, plain } from "../words";
 import { excerpt, includesTerm, words } from "../SearchPalette";
 import { Strip } from "./Strip";
 import { Disclosure } from "../compare/Disclosure";
@@ -406,8 +406,10 @@ function Locations({ row, children }: { row: SourceRow | CitedRow; children: Rea
       </> : origin ? <a href={href(locationRoute(row.id, origin))}>
         {"page" in origin ? EVIDENCE.seePage(origin.page) : EVIDENCE.seeTime(locationLabel(origin))}
       </a> : <span>{video ? EVIDENCE.timeHelp : EVIDENCE.pageHelp}</span>}
-      {video && row.notes.some((note) => note.use === "question" && note.clip) &&
-        <a className="source-locations__guide" href={href({ view: "questions", source: row.id })}>{QUESTIONS.recording}<span className="srcnotes__arrow" aria-hidden="true"> →</span></a>}
+      {row.notes.some((note) => note.use === "question" && (note.clip || note.pdf_page)) &&
+        <a className="source-locations__guide" href={href({ view: "questions", source: row.id })}>
+          {video ? QUESTIONS.recording : QUESTIONS.report}<span className="srcnotes__arrow" aria-hidden="true"> →</span>
+        </a>}
     </div>
     {at ? (
       <div id={`srcd-${row.id}`} className="sdetail sdetail--location" key={locationNumber(at)}>
@@ -548,6 +550,11 @@ function Detail({ row, corpus, synthesis }: { row: SourceRow; corpus: Corpus; sy
   return (
     <div id={`srcd-${row.id}`} className="sdetail">
       <div className="sdetail__about">
+        {row.id === AGENT_REPORT.article && (
+          <a href={href({ view: "questions", source: AGENT_REPORT.source, answers: true })}>
+            {QUESTIONS.report}<span className="srcnotes__arrow" aria-hidden="true"> →</span>
+          </a>
+        )}
         <PublishedArguments row={row} />
         {row.event_ids?.length && <Events ids={row.event_ids} source={row.id} />}
         {row.note && <p className="sdetail__note">{row.note}</p>}

@@ -9,10 +9,11 @@ import { href, navigate, type QuestionKey, type Route } from "../router";
 import { excerpt, includesTerm, words } from "../SearchPalette";
 import { OutGlyph } from "../read/glyphs";
 import { placeLabels, sentenceLabel } from "../sources/where";
-import { EVIDENCE, INTERVIEWS, INTERVIEW_PARTS, QUESTIONS, READER, SEARCH } from "../words";
+import { AGENT_REPORT, EVIDENCE, INTERVIEWS, INTERVIEW_PARTS, REPORT_PARTS, QUESTIONS, READER, SEARCH } from "../words";
 import "./questions.css";
 
 const KINDS: ReaderKind[] = ["", ...Object.keys(READER) as ReaderKind[]];
+const GUIDES = [...Object.values(INTERVIEWS), AGENT_REPORT];
 const SIDES: EditionId[] = ["amodei", "openai"];
 
 interface Reference {
@@ -21,6 +22,7 @@ interface Reference {
   text: string;
   terms: string;
   second?: number;
+  page?: number;
   url?: string;
 }
 
@@ -45,7 +47,7 @@ export function questionIndex(rows: SearchRow[], sources: (SourceRow | CitedRow)
       const key = checks ? note.id : `${note.sentence_id}?${note.number}`;
       const text = ["publisher" in source && source.publisher, source.title, checks && note.heading, note.locator].filter(Boolean).join(" · ");
       const list = refs.get(key) ?? [];
-      list.push({ id: note.id, source: source.id, second: note.clip?.start, url: note.url, text, terms: words(text).join(" ") });
+      list.push({ id: note.id, source: source.id, second: note.clip?.start, page: note.pdf_page, url: note.url, text, terms: words(text).join(" ") });
       refs.set(key, list);
     }
   }
@@ -65,16 +67,18 @@ export function questionIndex(rows: SearchRow[], sources: (SourceRow | CitedRow)
   })));
 }
 
-// An answer may cite several times, or two different interviews. Its primary
-// citation sets the order, even when a secondary citation plays earlier.
-export function recordingIndex(index: Asked[], source: string) {
+// Count each answer once per document. Its primary citation sets the order,
+// even when an earlier page or clip supplies supporting evidence.
+const position = (ref: Reference) => ref.page ?? ref.second!;
+
+export function guideIndex(index: Asked[], source: string) {
   return index.flatMap((each) => {
-    const refs = each.refs.filter((r) => r.source === source && r.second !== undefined && r.url);
+    const refs = each.refs.filter((r) => r.source === source && (r.page !== undefined || r.second !== undefined) && r.url);
     if (!refs.length) return [];
     const primary = refs.findIndex((r) => r.id === each.sid + "?" + each.n);
     if (primary > 0) refs.unshift(...refs.splice(primary, 1));
     return [{ ...each, refs }];
-  }).sort((a, b) => a.refs[0].second! - b.refs[0].second!);
+  }).sort((a, b) => position(a.refs[0]) - position(b.refs[0]));
 }
 
 function matches(terms: string, word: string) {
@@ -105,11 +109,13 @@ export function QuestionsPage({ route }: { route: Route }) {
   const query = route.view === "questions" ? route.find ?? "" : "";
   const tokens = useMemo(() => words(query), [query]);
   const documents = useMemo(() => [...(sources ?? []), ...(cited ?? [])], [sources, cited]);
-  const recording = documents.find((item) => item.id === source);
-  const guide = Object.values(INTERVIEWS).find((item) => item.source === source);
+  const document = documents.find((item) => item.id === source);
+  const guide = GUIDES.find((item) => item.source === source);
+  const article = guide === AGENT_REPORT && documents.find((item) => item.id === AGENT_REPORT.article);
+  const report = guide === AGENT_REPORT || document?.locations?.some((location) => "page" in location);
   const all = useMemo(() => {
     const index = questionIndex(rows ?? [], documents, checks);
-    return source ? recordingIndex(index, source) : index;
+    return source ? guideIndex(index, source) : index;
   }, [rows, documents, checks, source]);
   const hits = useMemo(() => filterQuestions(all, tokens), [all, tokens]);
   // Counts show how many questions each button would reveal with the
@@ -126,15 +132,17 @@ export function QuestionsPage({ route }: { route: Route }) {
 
   return (
     <div className="page qsp">
-      <h1 className="page__title">{source ? guide?.title ?? recording?.title ?? QUESTIONS.guide : QUESTIONS.title}</h1>
+      <h1 className="page__title">{source ? guide?.title ?? document?.title ?? QUESTIONS.guide : QUESTIONS.title}</h1>
       {source ? (
         <p className="page__lede">
-          {guide === INTERVIEWS.amodei && QUESTIONS.guideIntro + " "}{QUESTIONS.guideHelp}
+          {guide === INTERVIEWS.amodei && QUESTIONS.guideIntro + " "}
+          {guide === AGENT_REPORT && AGENT_REPORT.intro + " "}
+          {report ? QUESTIONS.reportHelp : QUESTIONS.guideHelp}
         </p>
       ) : rows && <p className="page__lede">{checks ? QUESTIONS.checkIntro(all.length) : QUESTIONS.intro(all.length)}</p>}
       <nav className="qsp__guides" aria-label={QUESTIONS.guide}>
         <a aria-current={!source ? "page" : undefined} href={href({ view: "questions" })}>{QUESTIONS.allQuestions}</a>
-        {Object.values(INTERVIEWS).map((item) => (
+        {GUIDES.map((item) => (
           <a key={item.source} aria-current={item === guide ? "page" : undefined}
             href={href({ view: "questions", source: item.source, answers })}>{item.title}</a>
         ))}
@@ -186,15 +194,16 @@ export function QuestionsPage({ route }: { route: Route }) {
       {(source || filtered || loading) && (
         <div className="qsp__status">
           <span role="status">{loading ? QUESTIONS.loading : shown.length ? QUESTIONS.found(shown.length) : QUESTIONS.empty}</span>
-          {recording && <>
-            <a href={href({ view: "sources", source: recording.id })}>{QUESTIONS.sourceLink}</a>
-            <a className="out" href={recording.url} target="_blank" rel="noopener">{QUESTIONS.play}<OutGlyph /></a>
+          {document && <>
+            <a href={href({ view: "sources", source: document.id })}>{QUESTIONS.sourceLink}</a>
+            {article && <a className="out" href={article.url} target="_blank" rel="noopener">{QUESTIONS.article}<OutGlyph /></a>}
+            <a className="out" href={document.url} target="_blank" rel="noopener">{report ? QUESTIONS.viewReport : QUESTIONS.play}<OutGlyph /></a>
           </>}
           {filtered && <button type="button" className="textlink" onClick={() => go({ reader: undefined, edition: undefined, find: undefined })}>{QUESTIONS.reset}</button>}
         </div>
       )}
 
-      {!loading && source && <RecordingQuestions source={source} shown={shown} answers={answers} tokens={tokens} />}
+      {!loading && source && <GuideQuestions source={source} shown={shown} answers={answers} tokens={tokens} />}
       {!loading && !source && SIDES.filter((id) => !only || only === id).map((id) => {
         const edition = corpus.editions[id];
         const mine = shown.filter((each) => each.edition === id);
@@ -247,16 +256,18 @@ export function QuestionsPage({ route }: { route: Route }) {
   );
 }
 
-function RecordingQuestions({ source, shown, answers, tokens }: {
+function GuideQuestions({ source, shown, answers, tokens }: {
   source: string; shown: ReturnType<typeof filterQuestions>; answers: boolean; tokens: string[];
 }) {
   const corpus = useCorpus();
-  const parts = source === INTERVIEWS.amodei.source ? [...INTERVIEW_PARTS].reverse() : [];
+  const parts = source === INTERVIEWS.amodei.source ? [...INTERVIEW_PARTS].reverse()
+    : source === AGENT_REPORT.source ? [...REPORT_PARTS].reverse() : [];
   const groups = new Map<string, typeof shown>();
-  // A timestamp search may pick out a supporting clip. Show its actual time.
-  const clip = (each: typeof shown[number]) => each.ref ?? each.refs[0];
-  for (const each of [...shown].sort((a, b) => clip(a).second! - clip(b).second!)) {
-    const part = parts.find(([start]) => start <= clip(each).second!)?.[1] ?? QUESTIONS.inOrder;
+  // A search may pick out a supporting passage. Show its actual location.
+  const passage = (each: typeof shown[number]) => each.ref ?? each.refs[0];
+  for (const each of [...shown].sort((a, b) => position(passage(a)) - position(passage(b)))) {
+    const ref = passage(each);
+    const part = parts.find(([start]) => start <= position(ref))?.[1] ?? (ref.page ? QUESTIONS.pageOrder : QUESTIONS.inOrder);
     if (!groups.has(part)) groups.set(part, []);
     groups.get(part)!.push(each);
   }
@@ -265,13 +276,13 @@ function RecordingQuestions({ source, shown, answers, tokens }: {
       <h2 className="qsp__part">{part}</h2>
       <ul className="qsp__list">
         {items.map((each) => {
-          const ref = clip(each);
-          const time = EVIDENCE.time(ref.second!);
+          const ref = passage(each);
+          const label = ref.page ? QUESTIONS.page(ref.page) : EVIDENCE.time(position(ref));
           const edition = corpus.editions[each.edition];
           return (
             <li key={each.sid + "?" + each.n} className="qsp__clip">
-              <a className="qsp__place num out" href={ref.url} aria-label={EVIDENCE.playTime(time)}
-                title={ref.text} target="_blank" rel="noopener">{time}<OutGlyph /></a>
+              <a className="qsp__place num out" href={ref.url} aria-label={ref.page ? EVIDENCE.page(ref.page) : EVIDENCE.playTime(label)}
+                title={ref.text} target="_blank" rel="noopener">{label}<OutGlyph /></a>
               <div>
                 <a className="qsp__row" href={href({ view: "read", edition: each.edition, sentence: each.sid, pane: "notes", ask: each.n })}
                   title={edition.text(each.sid)}>

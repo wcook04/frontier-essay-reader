@@ -4,7 +4,7 @@
     "amodei": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
     "openai": "d896acc60fb20ce56846e67b24486ecdf887c45b090c407fdb4537df0850d5c1"
   },
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-15",
   "sources": {
     "time-amodei-interview-dec-2026": {
       "title": "TIME interviews Dario Amodei for Person of the Year",
@@ -1003,6 +1003,23 @@
       "url": "https://www.youtube.com/watch?v=DDNt5vKpK9Y",
       "kind": "video",
       "party": "press"
+    },
+    "anthropic-scaling-agents": {
+      "title": "Evidence from scaling agents at Anthropic",
+      "publisher": "The Anthropic Institute",
+      "date": "2026-12-15",
+      "kind": "research_report",
+      "party": "company",
+      "url": "https://www.anthropic.com/institute/scaling-agents#agents-at-work-at-anthropic"
+    },
+    "anthropic-scaling-agents-pdf": {
+      "title": "Evidence from scaling agents at Anthropic (PDF)",
+      "publisher": "The Anthropic Institute",
+      "date": "2026-12-15",
+      "kind": "research_report",
+      "party": "company",
+      "url": "https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf",
+      "pdf_pages": 22
     }
   },
   "sentences": {
@@ -1265,6 +1282,24 @@
               "clip": {
                 "start": 1487,
                 "end": 1555
+              }
+            }
+          ]
+        },
+        {
+          "q": "Did the larger team cut the time to a new treatment in half?",
+          "a": "It halved the time to match a smaller team’s predicted score in an early drug research test. Anthropic says laboratory testing can take weeks. The study gives no date when a patient benefited. Amodei’s earlier example of writing up a completed trial concerns a different part of that wait.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 17,
+          "locator": "p. 17, Figure 13, predicted scores and the time still needed for laboratory tests",
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Douthat asks about a treatment patients can take. Amodei describes writing up a trial",
+              "clip": {
+                "start": 1449,
+                "end": 1489
               }
             }
           ]
@@ -2228,6 +2263,14 @@
               }
             }
           ]
+        },
+        {
+          "q": "How did an agent discover that the user had never sent a message?",
+          "a": "The user said they hadn’t sent the messages attributed to them. The agent compared its own record with another log, found that it had generated the messages itself and shut down. The user’s objection started the investigation. What would have brought the mistake to light if the user had never seen the messages?",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 20,
+          "locator": "p. 20, The investigation of messages attributed to a user, below Figure 16"
         }
       ],
       "check": {
@@ -8254,11 +8297,19 @@
       }
     },
     "recursive-speed-limit.s01": {
-      "commentary": "Suppose a model helps researchers find a faster way to train its successor. The successor then helps design the next training run. Each improvement feeds back into the work that produced it. OpenAI tests how much models can help with research because shorter intervals between advances could leave less time to check new risks. To find out how much time a safety team actually has, you need two dates. When did the team get a model it could test? When did the next project start relying on that model?",
+      "commentary": "When a model helps improve the next model, the researchers can use the result to do the same job again. Anthropic describes a second way the work can speed up. Agents can improve the software they use. In one maths project they built a shared list of missing pieces of a proof so that two agents would be less likely to do the same work. That change can help the team today, before anyone trains another model. OpenAI tests how much models can help with research because shorter intervals between advances could leave less time to check new risks.",
       "cites": [
         {
-          "start": 191,
-          "end": 327,
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 16,
+          "locator": "p. 16, Two feedback loops, improvements to models and to the software agents use",
+          "start": 104,
+          "end": 337,
+          "quote": "Anthropic describes a second way the work can speed up. Agents can improve the software they use. In one maths project they built a shared list of missing pieces of a proof so that two agents would be less likely to do the same work."
+        },
+        {
+          "start": 411,
+          "end": 547,
           "quote": "OpenAI tests how much models can help with research because shorter intervals between advances could leave less time to check new risks.",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 30,
@@ -8297,10 +8348,11 @@
       ],
       "check": {
         "q": "How many links of the loop have we seen?",
-        "a": "An assistant might save researchers a month. To see feedback, follow the improved model into the next project and measure how much extra time it saves compared with its predecessor.",
+        "a": "A team can improve its tools and use them immediately. To see how much that helped build a better model, follow one change into a training run. Then ask whether the resulting model accelerated the next project more than its predecessor could.",
         "note_ids": [
           "recursive-speed-limit.s01#r8-1",
-          "recursive-speed-limit.s01#3"
+          "recursive-speed-limit.s01#3",
+          "recursive-speed-limit.s01#two-loops"
         ]
       },
       "questions_add": [
@@ -8324,6 +8376,14 @@
               }
             }
           ]
+        },
+        {
+          "q": "What can improve before anyone trains a new model?",
+          "a": "The way a team organises its work. When an agent needed a missing step in a proof, it could put the request in a shared queue. Others could pick it up without duplicating work. Anthropic distinguishes that change from improving the data or algorithms used to train a successor. A team with better tools might then test more ideas for that successor.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 16,
+          "locator": "p. 16, Two feedback loops, improvements to models and to the software agents use"
         }
       ],
       "connects": [
@@ -8334,15 +8394,19 @@
         {
           "sentence_id": "collective-action.s02",
           "how": "Douthat immediately asks who could tell the programmers to wait. Amodei points to the decision in this essay."
+        },
+        {
+          "sentence_id": "fourteen-day-experiment.s02",
+          "how": "The trial delays one use of a newly trained model. What can a team working with older models still improve?"
         }
       ]
     },
     "recursive-speed-limit.s02": {
-      "commentary": "Who chose the experiment, who ran it and who judged the answer? At ETH Zurich, Jared Kaplan said models had become regular collaborators for most researchers and engineers at Anthropic and were starting to lead some projects. OpenAI says GPT-6.3 Astra can work on a single request for hours and sometimes longer than a day. An assistant can work alone for a day while a person still sets the question and decides whether to use the result.",
+      "commentary": "Who picked the problem, who solved it and who could turn down the answer? At ETH Zurich, Jared Kaplan said models had become regular collaborators for most researchers and engineers at Anthropic and were starting to lead some projects. In one example, agents found a fault that made their own platform use more and more memory. They wrote and tested a fix. A researcher approved it. OpenAI says GPT-6.3 Astra can work on a single request for hours and sometimes longer than a day. How long the agent worked alone tells you little about who had the last word.",
       "cites": [
         {
-          "start": 64,
-          "end": 225,
+          "start": 74,
+          "end": 235,
           "quote": "At ETH Zurich, Jared Kaplan said models had become regular collaborators for most researchers and engineers at Anthropic and were starting to lead some projects.",
           "source_id": "kaplan-klimovic-eth-2026-12-10",
           "locator": "Kaplan on AI moving from assistance to project leads",
@@ -8352,8 +8416,16 @@
           }
         },
         {
-          "start": 226,
-          "end": 323,
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 8,
+          "locator": "p. 8, The memory leak on the platform that runs the agents",
+          "start": 236,
+          "end": 382,
+          "quote": "In one example, agents found a fault that made their own platform use more and more memory. They wrote and tested a fix. A researcher approved it."
+        },
+        {
+          "start": 383,
+          "end": 480,
           "quote": "OpenAI says GPT-6.3 Astra can work on a single request for hours and sometimes longer than a day.",
           "source_id": "openai-gpt-6-3-astra-release",
           "locator": "Persistent mode, time spent on a single request"
@@ -8413,6 +8485,10 @@
         {
           "sentence_id": "personal-motivation.s02",
           "how": "The lab example shows a model finding a lead and a scientist deciding which checks still have to be done."
+        },
+        {
+          "sentence_id": "oa-limits.s02",
+          "how": "How would a person follow a decision made in a conversation among a hundred agents?"
         }
       ],
       "questions_add": [
@@ -8476,6 +8552,58 @@
               "locator": "Opening results and method, timing the human experts and estimating 50% reliability"
             }
           ]
+        },
+        {
+          "q": "How can a researcher work with ten agents while a project has a hundred?",
+          "a": "Anthropic averaged each research employee’s daily peak over October. The median employee’s average was about ten agents at once. The 38% figure counts agents on the main platform that worked in groups of at least 100 on the same project at the same time. The first figure counts from an employee’s point of view. The second counts across a project.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 5,
+          "locator": "p. 5, Figures 2 and 3, daily peaks per employee and the share of agents by team size",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents",
+              "locator": "Agents at work at Anthropic, Figures 2 and 3"
+            }
+          ]
+        },
+        {
+          "q": "What does it mean that agents outnumbered staff?",
+          "a": "In October Anthropic counted about 43,000 agents running at a time on its busiest internal platform and about 5,300 people employed across the company. The first count can rise when one employee starts another task. Neither count tells us how many projects the agents could finish without help.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 3,
+          "locator": "p. 3, Agents at work at Anthropic, change in hours and pace of benchmark gains",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "pdf_page": 5,
+              "locator": "p. 5, Figures 2 and 3, daily peaks per employee and the share of agents by team size"
+            }
+          ]
+        },
+        {
+          "q": "Did 70% of sessions last a week?",
+          "a": "Anthropic counted the pieces of text the agents produced. By October about 70% came from sessions that Claude estimated would take a person at least a working week. A single long answer counts more than a short one. The chart leaves the actual running time and success rate open.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 10,
+          "locator": "p. 10, Figures 6 and 7, estimated task length and open-ended work",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "pdf_page": 9,
+              "locator": "p. 9, Agents are doing harder work, estimating time for a person"
+            }
+          ]
+        },
+        {
+          "q": "Did agents succeed on 41% of open-ended problems?",
+          "a": "The researchers started with sessions that involved a person and that Claude judged successful. In March Claude classified 5% of that set as open-ended. In October it classified 41% that way. To calculate a success rate for open-ended problems we would also need the attempts that failed.",
+          "for": "technical",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 10,
+          "locator": "p. 10, Figures 6 and 7, estimated task length and open-ended work"
         }
       ],
       "check": {
@@ -8534,6 +8662,34 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 34,
           "locator": "p. 33, Figure 11, two hours for development and the baseline used to calculate savings"
+        },
+        {
+          "q": "Which part of the training experiment took half as long?",
+          "a": "The search for an improvement. In three hours five agents made a single training step run about 1.5 times as fast as before. Twenty agents reached that result in about half the time. After three hours, their version ran at about 1.9 times the original speed. To work out the saving on a whole training run, we would need to know how much of the run that step occupied.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 12,
+          "locator": "p. 12, Figure 9, five and twenty agents improving one training step"
+        },
+        {
+          "q": "What does a team scaling factor of 0.5 mean?",
+          "a": "Imagine a team of five reaching a target in three hours. At a factor of 0.5, four times as many agents would reach it in half the time. That is roughly what happened in the training-step test. The factor depends on how much of the job the team can divide up. Across 14 other tests Anthropic’s estimates ranged from 0.38 to 0.91.",
+          "for": "technical",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 13,
+          "locator": "p. 13, Team scaling factor and the cost of reaching two different scores",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "pdf_page": 14,
+              "locator": "p. 14, Figure 10, time to reach 95% of the ten-agent team’s score at hour 18"
+            },
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "pdf_page": 12,
+              "locator": "p. 12, Figure 9, five and twenty agents improving one training step"
+            }
+          ]
         }
       ],
       "notes_first": [
@@ -8559,7 +8715,8 @@
         "a": "Time the operation and the whole run separately. The chip spends only part of the run on that operation. Even a striking improvement there can leave most of the schedule untouched.",
         "note_ids": [
           "recursive-speed-limit.s03#astra-nano",
-          "recursive-speed-limit.s03#4"
+          "recursive-speed-limit.s03#4",
+          "recursive-speed-limit.s03#two-clocks"
         ]
       }
     },
@@ -8685,6 +8842,21 @@
             "start": 2428,
             "end": 2511
           }
+        },
+        {
+          "q": "Did agents that fixed their own platform build a successor?",
+          "a": "They repaired software used to run agents. They could benefit from that repair while continuing to use the same underlying model. Anthropic says a researcher approved the fix. Amodei’s extreme case would require models to build successive generations without people having to direct or understand the process.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 8,
+          "locator": "p. 8, The memory leak on the platform that runs the agents",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "pdf_page": 16,
+              "locator": "p. 16, Two feedback loops, improvements to models and to the software agents use"
+            }
+          ]
         }
       ],
       "check": {
@@ -8849,6 +9021,39 @@
           "source_id": "anthropic-dec10-rd-update",
           "pdf_page": 13,
           "locator": "p. 13, §2.2.2, which decisions can remain with people in an end-to-end contribution"
+        },
+        {
+          "q": "Did 500 times as many agent hours make research 500 times faster?",
+          "a": "No. Anthropic added up the time agents ran, excluding idle time beyond 30 minutes. A hundred agents working together for one hour add a hundred agent-hours to the total. A separate chart tracks how quickly Claude’s benchmark scores improved. That pace more than doubled against the earlier trend. The charts alone cannot say how much of that change the agents caused.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 3,
+          "locator": "p. 3, Agents at work at Anthropic, change in hours and pace of benchmark gains",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "pdf_page": 4,
+              "locator": "p. 4, Figure 1, the benchmark trend, time window and definition of agent hours"
+            },
+            {
+              "source_id": "anthropic-scaling-agents",
+              "locator": "Agents at work at Anthropic, Figure 1, agent hours and Claude’s capability scores"
+            }
+          ]
+        },
+        {
+          "q": "Could the October agents really have finished March’s projects in 3.8 hours?",
+          "a": "Figure 8 asks how long it would take at October’s rate to match the estimated quantity of work done in March. The answer is 3.8 hours. The estimate uses Claude’s judgement of how long the work would take a person. It combines different projects. If one experiment depends on the result of another, putting more agents on unrelated projects leaves that wait intact.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 11,
+          "locator": "p. 11, Figure 8, March’s volume at October’s rate and the time spent waiting",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents",
+              "locator": "Agents are doing harder work, Figure 8, 195 times the March volume"
+            }
+          ]
         }
       ],
       "check": {
@@ -9098,7 +9303,7 @@
       }
     },
     "recursive-speed-limit.s08": {
-      "commentary": "A control rod reduces the rate of a reactor’s chain reaction. Amodei’s wait would push back the earliest date a lab could use each covered frontier model to make future models more capable. Suppose researchers need a new model to find a training method for its successor. The successor could arrive later if that work has to wait. Anna Wang points out that a lab with capable older models might hold the same research pace using older tools. The policy could then shift the use of each new model later while leaving the interval between advances about the same.",
+      "commentary": "A control rod reduces the rate of a reactor’s chain reaction. Amodei’s wait would push back the earliest date a lab could use each covered frontier model to make future models more capable. Anna Wang points out that a lab with capable older models might hold the same research pace using older tools. The policy could then shift the use of each new model later while leaving the interval between advances about the same. In one Anthropic test, a single agent using Opus 5.5 made a training step run faster than four agents using Opus 5 could. Would adding more copies of the older model make up the difference on the task holding up the next run?",
       "cites": [
         {
           "start": 0,
@@ -9115,11 +9320,19 @@
           "locator": "Proposed Principles, item 4, the use delayed by the waiting period"
         },
         {
-          "start": 331,
-          "end": 561,
+          "start": 190,
+          "end": 420,
           "quote": "Anna Wang points out that a lab with capable older models might hold the same research pace using older tools. The policy could then shift the use of each new model later while leaving the interval between advances about the same.",
           "source_id": "s-0c18f9a8e3",
           "locator": "Could this be used as a speed dial?, one-time delay versus a persistent change depending on which models remain available"
+        },
+        {
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 16,
+          "locator": "p. 16, One Opus 5.5 agent compared with one and four Opus 5 agents",
+          "start": 421,
+          "end": 542,
+          "quote": "In one Anthropic test, a single agent using Opus 5.5 made a training step run faster than four agents using Opus 5 could."
         }
       ],
       "questions": [
@@ -9176,6 +9389,21 @@
           "for": "",
           "source_id": "r9-metr-fixed-task-uplift",
           "locator": "Summary and Results, comparison of active human time and script runtime after eight hours"
+        },
+        {
+          "q": "Could a lab make up for a wait by running more copies of the old model?",
+          "a": "On one optimisation task, four agents using Opus 5 made the step about 1.4 times as fast as it had been. A single Opus 5.5 agent managed about 1.9 times. More copies helped, but even four fell short on this task. The effect of a waiting period depends on which task the next model needs and how far the available tools can take it.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 16,
+          "locator": "p. 16, One Opus 5.5 agent compared with one and four Opus 5 agents",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "pdf_page": 15,
+              "locator": "p. 15, Figure 12, four agents using three versions of Opus"
+            }
+          ]
         }
       ],
       "notes_first": [
@@ -9310,7 +9538,8 @@
         "note_ids": [
           "recursive-speed-limit.s09#r8-1",
           "recursive-speed-limit.s09#time-to-react",
-          "recursive-speed-limit.s09#decision-after-review"
+          "recursive-speed-limit.s09#decision-after-review",
+          "recursive-speed-limit.s09#reading-time"
         ]
       },
       "questions_add": [
@@ -9333,7 +9562,7 @@
         },
         {
           "q": "How fast is “human speed”?",
-          "a": "Douthat asks for a unit of time. Amodei gives a test instead. Can people still follow and understand the changes an AI makes to the next AI? He says a government agency could adjust the limit as conditions change. Once people can follow the work, they might decide that even at that speed it is too dangerous to continue.",
+          "a": "Douthat asks for a unit of time. Amodei says people must be able to follow the changes and suggests letting a government agency adjust the limit. A later Anthropic report gives one sense of the problem. In May, an engineer would have needed more than ten workweeks to read one week of output from their agents. Amodei says the point of slowing down is to give people time to decide whether to stop.",
           "for": "",
           "source_id": "amodei-60-minutes-extended",
           "locator": "Douthat asks how fast people can follow the work and who could adjust the limit",
@@ -9349,6 +9578,11 @@
                 "start": 2884,
                 "end": 2919
               }
+            },
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "pdf_page": 20,
+              "locator": "p. 20, Preparing for many more agent teams, reading time, checks and corrections"
             }
           ]
         }
@@ -9498,6 +9732,10 @@
         {
           "sentence_id": "fourteen-day-experiment.s01",
           "how": "Anthropic says the deployments in its December report took place outside the new wait. Those deployments cannot show what the 14 days changed."
+        },
+        {
+          "sentence_id": "recursive-speed-limit.s08",
+          "how": "In a test of one training step, four copies of an older model could only partly close the gap with a newer one."
         }
       ],
       "questions_add": [
@@ -9508,6 +9746,20 @@
           "source_id": "anthropic-dec10-rd-update",
           "locator": "§3.2.5, printed p. 21, scope of the 14-day trial",
           "pdf_page": 21
+        },
+        {
+          "q": "What could keep getting faster during the 14 days?",
+          "a": "A team using an older model might improve the software that lets it divide up experiments. The promise applies to using the newly trained model for work intended to improve future models. To judge its effect, ask which model made each contribution, when the team used it and what work still had to wait. The December study describes how teams improve their tools. It did not audit the trial.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 16,
+          "locator": "p. 16, Two feedback loops, improvements to models and to the software agents use",
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Voluntary Actions, item 4: covered model, timing and covered research"
+            }
+          ]
         }
       ],
       "notes_first": [
@@ -9584,7 +9836,7 @@
       }
     },
     "fourteen-day-experiment.s04": {
-      "commentary": "During the trial, Anthropic would keep a newly trained model that advances the frontier out of research to make future models more capable for 14 days. That rules out an immediate handover. It need not delay the next model by a fortnight if researchers can do the work with older tools. Anthropic says the trial did not apply to the internal deployments in its December report.",
+      "commentary": "During the trial, Anthropic would keep a newly trained model that advances the frontier out of research to make future models more capable for 14 days. Anthropic later described how agents could improve the software they use to organise their work. An older model using better tools could get more done while the new model waits. To measure the delay, ask what work actually had to stop. Anthropic says the trial did not apply to the internal deployments in its December report.",
       "cites": [
         {
           "start": 0,
@@ -9594,8 +9846,16 @@
           "locator": "Voluntary Actions, item 4, restriction on the immediate loop and time to study the model"
         },
         {
-          "start": 287,
-          "end": 377,
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 16,
+          "locator": "p. 16, Two feedback loops, improvements to models and to the software agents use",
+          "start": 152,
+          "end": 248,
+          "quote": "Anthropic later described how agents could improve the software they use to organise their work."
+        },
+        {
+          "start": 388,
+          "end": 478,
           "quote": "Anthropic says the trial did not apply to the internal deployments in its December report.",
           "source_id": "anthropic-dec10-rd-update",
           "locator": "p. 21, §3.2.5, timing of the trial",
@@ -15186,7 +15446,7 @@
       }
     },
     "fn-8.s01": {
-      "commentary": "Anthropic says it continued smaller research projects, pretraining runs that were experimental or below the frontier and post-training of existing base models while it held back its next large pretraining run. Smaller experiments can help researchers choose methods for the eventual large run. Even with the next large run on hold, a lab could improve the models already in its hands. That makes the training calendar an incomplete guide to when users will see a more capable system.",
+      "commentary": "Anthropic says it continued smaller research projects, pretraining runs that were experimental or below the frontier and post-training of existing base models while it held back its next large pretraining run. Smaller experiments can help researchers choose methods for the eventual large run. Anthropic later tested how quickly several teams could speed up one step of training. If a team finds a shortcut while the large run is on hold, it can have it ready for the restart. The test cannot tell us how much time Anthropic recovered during its own delay.",
       "cites": [
         {
           "start": 0,
@@ -15202,6 +15462,14 @@
           "quote": "Smaller experiments can help researchers choose methods for the eventual large run.",
           "source_id": "s-79f50df9bc",
           "locator": "Abstract and §§3–4, experiments across model sizes and Chinchilla validation run"
+        },
+        {
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 12,
+          "locator": "p. 12, Figure 9, five and twenty agents improving one training step",
+          "start": 294,
+          "end": 379,
+          "quote": "Anthropic later tested how quickly several teams could speed up one step of training."
         }
       ],
       "questions": [
@@ -15245,9 +15513,16 @@
         "q": "How much time could a smaller project recover?",
         "a": "Ask which results the larger run can use immediately when it starts. Work that would have finished in parallel anyway saves less time than a result the team would otherwise have waited for.",
         "note_ids": [
-          "fn-8.s01#posttraining"
+          "fn-8.s01#posttraining",
+          "fn-8.s01#restart"
         ]
-      }
+      },
+      "connects": [
+        {
+          "sentence_id": "recursive-speed-limit.s08",
+          "how": "A team might use software it improved during the wait with the model it already had."
+        }
+      ]
     },
     "fn-8.s02": {
       "commentary": "A compute multiplier lets researchers reach the same performance with less computation. Smaller experiments can build up several such gains that a lab could use when a large training run starts. For more capable models that need stronger security, Amodei considers a broader pause to limit that build-up. Imagine a team saving several promising changes for its next large run. To estimate how much ground it could recover, it would need to check which gains still hold at scale and whether the changes work together.",
@@ -15727,6 +16002,10 @@
         {
           "sentence_id": "public-updates.s02",
           "how": "A lab can measure faster work on existing data. The social science trial separately asks whether access to a coding agent changes how much work people finish."
+        },
+        {
+          "sentence_id": "recursive-speed-limit.s03",
+          "how": "Faster observations in a lab and faster steps in training raise the same question. How much sooner could the whole project finish?"
         }
       ],
       "notes_first": [
@@ -15760,6 +16039,22 @@
               }
             }
           ]
+        },
+        {
+          "q": "What happened when the team got a second microscope?",
+          "a": "With one microscope, expanding a team from eight agents to 32 added about 20% more observations. Giving a team of sixteen a second microscope added about two thirds. Those are two comparisons with different starting points. They suggest why the number of agents alone tells us so little about how fast a lab can work.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 18,
+          "locator": "p. 18, Figure 14, observation counts with one and two microscopes"
+        },
+        {
+          "q": "Could a team post twice as many results while each question took just as long?",
+          "a": "Yes. On one project agents averaged three to four hours per result at different team sizes. Across 35 hours with about 40 agents active the team posted about 400 results, twice the count over 35 hours with about 20. The researchers grouped hours from a project whose staffing changed. The chart counts one result per question and leaves the importance of each result open.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 19,
+          "locator": "p. 19, Figure 15, results per question as team size changed during one project"
         }
       ],
       "check": {
@@ -16985,11 +17280,11 @@
       }
     },
     "oa-limits.s01": {
-      "commentary": "A model could beat each member of a team while the team together could still catch its mistakes. Altman says people should be able to follow what is happening and make informed predictions. METR offers one way to put a number on a narrower question. It times skilled people on a set of tasks and asks at what task length an AI agent would succeed half the time. That tells you something about doing the job. How long would the same people need to check it?",
+      "commentary": "Who is on each side of the comparison? Altman says people should be able to follow what is happening and make informed predictions. METR offers one way to put a number on a narrower question. It times skilled people on a set of tasks and asks at what task length an AI agent would succeed half the time. Anthropic also tested teams of 10, 30 and 100 agents running the same model. A person competing with a hundred copies on a deadline faces a different problem from a person checking a single answer. Which task should set the limit?",
       "cites": [
         {
-          "start": 97,
-          "end": 189,
+          "start": 39,
+          "end": 131,
           "quote": "Altman says people should be able to follow what is happening and make informed predictions.",
           "source_id": "a16z-altman-dec-2026",
           "locator": "Altman on preserving human understanding and the ability to predict",
@@ -16999,11 +17294,19 @@
           }
         },
         {
-          "start": 190,
-          "end": 361,
+          "start": 132,
+          "end": 303,
           "quote": "METR offers one way to put a number on a narrower question. It times skilled people on a set of tasks and asks at what task length an AI agent would succeed half the time.",
           "source_id": "metr-long-tasks-2025",
           "locator": "Opening results and method, timing the human experts and estimating 50% reliability"
+        },
+        {
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 15,
+          "locator": "p. 15, Figure 11, elapsed time and output tokens at matched scores across 14 tests",
+          "start": 304,
+          "end": 380,
+          "quote": "Anthropic also tested teams of 10, 30 and 100 agents running the same model."
         }
       ],
       "connects": [
@@ -17134,6 +17437,14 @@
           "for": "",
           "source_id": "metr-long-tasks-2025",
           "locator": "Opening results and method, timing the human experts and estimating 50% reliability"
+        },
+        {
+          "q": "Did a hundred agents beat a human team?",
+          "a": "The fourteen tests compared teams of agents with each other. They give us no time for a human team doing the same tasks. An evaluator would need to decide whether the people could use AI too, how many people could work together and what counted as a finished answer.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 15,
+          "locator": "p. 15, Figure 11, elapsed time and output tokens at matched scores across 14 tests"
         }
       ],
       "check": {
@@ -17379,6 +17690,20 @@
               }
             }
           ]
+        },
+        {
+          "q": "Did people stop talking to each other when agents took over the message traffic?",
+          "a": "Anthropic says the number of public messages between people stayed roughly level from March to October. In October an agent sent or received 99.3% of messages in public channels, including 88% that went from one agent to another. Much of that traffic ran in separate chats. The figures exclude direct messages and private channels.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 6,
+          "locator": "p. 6, Figure 4, public messages by sender and recipient",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents",
+              "locator": "Agents at work at Anthropic, Figure 4, sender and recipient shares"
+            }
+          ]
         }
       ],
       "check": {
@@ -17510,6 +17835,14 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "p. 83, §4.1.1.4.5, which models the cases targeted and how the authors used grader feedback",
           "pdf_page": 84
+        },
+        {
+          "q": "Did the agents catch two thirds of their mistakes?",
+          "a": "Anthropic counted sessions in which an agent corrected itself. One correction puts a session in that group even if ten other mistakes slip through. To find the share of important errors caught, an independent reviewer would need to check some of the work the agents passed, too.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 20,
+          "locator": "p. 20, Preparing for many more agent teams, reading time, checks and corrections"
         }
       ],
       "check": {
@@ -17519,7 +17852,13 @@
           "oa-limits.s03#review-quality",
           "oa-limits.s03#astra-eval"
         ]
-      }
+      },
+      "connects": [
+        {
+          "sentence_id": "recursive-speed-limit.s09",
+          "how": "If reading one week of work takes ten weeks, what should a human reviewer see first?"
+        }
+      ]
     },
     "oa-safeguards.s01": {
       "commentary": "What can this model do? How well do its safeguards protect people when it does? OpenAI tested GPT-6.3 Astra with production safeguards turned off. It rated Astra Critical for cybersecurity and High for AI self-improvement. Those ratings answer the first question. What would another lab need to see to judge the second?",
@@ -17926,11 +18265,18 @@
         },
         {
           "q": "How would you tell whether teamwork helped?",
-          "a": "Give one copy the same total budget as the team. Then compare the quality of their work on the same tasks. Anthropic says it had yet to separate the benefits of cooperation from those of extra computing time. Its estimates for teams drew on only five to seventeen benchmarks.",
+          "a": "In its 10 December report Anthropic could not separate cooperation from extra computation. Five days later it compared teams with 1,800 agent-hours each. Ten agents ran for 180 hours, 30 for 60 and 100 for 18. That lets us compare schedules. To isolate communication itself, give a second team the same resources and let each agent work independently.",
           "for": "technical",
           "source_id": "anthropic-dec10-rd-update",
           "pdf_page": 39,
-          "locator": "p. 39, §6.2.2, shared benchmarks, reasoning budgets and the limits of the team comparison"
+          "locator": "p. 39, §6.2.2, shared benchmarks, reasoning budgets and the limits of the team comparison",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "pdf_page": 15,
+              "locator": "p. 15, Figure 11, elapsed time and output tokens at matched scores across 14 tests"
+            }
+          ]
         },
         {
           "q": "Could two tests of the same principle give different scores for good reasons?",
@@ -17949,6 +18295,20 @@
               "source_id": "openai-gpt-6-3-astra-system-card",
               "pdf_page": 90,
               "locator": "p. 89, Table 26 and Figure 31, mean rubric scores for five principles in Conversation Replay"
+            }
+          ]
+        },
+        {
+          "q": "Who was asking permission 61,435 times in one day?",
+          "a": "One agent team was asking another agent. Even simple requests had acquired a planning memo, a rehearsal and a report. The team enlisted eleven more agents to handle the paperwork. An engineer noticed because routine jobs were taking longer. How would a reviewer find a rule that the agents themselves had added?",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 7,
+          "locator": "p. 7, Agents are working alongside people, the team that added approval steps",
+          "also": [
+            {
+              "source_id": "anthropic-political-economy-of-agents-dec-2026",
+              "locator": "Rule proliferation, Figure 4, an earlier account of how agents extended a rule"
             }
           ]
         }
@@ -18126,6 +18486,55 @@
           "source_id": "anthropic-dec10-rd-update",
           "pdf_page": 40,
           "locator": "p. 40, §6.2.3, Figure 6.2.3.A and the decision to omit 15 early computer-use results"
+        },
+        {
+          "q": "What does “95%” mean in Figures 10 and 11?",
+          "a": "Figure 10 compares tasks. For each task the target is 95% of the score the ten-agent team had after 18 hours, even though it kept working for 180. Figure 11 follows progress towards the final score of the hundred-agent team. A lab trying to repeat either result would need to specify whose score sets the target and when.",
+          "for": "technical",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 14,
+          "locator": "p. 14, Figure 10, time to reach 95% of the ten-agent team’s score at hour 18",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "pdf_page": 15,
+              "locator": "p. 15, Figure 11, elapsed time and output tokens at matched scores across 14 tests"
+            }
+          ]
+        },
+        {
+          "q": "What can OpenAI’s other evaluations pick up that perplexity misses?",
+          "a": "Give two teams the same model and the same deadline. One can try many more approaches at once. In Anthropic’s tests the hundred-agent team reached 95% of its final score about ten times as fast as the ten-agent team reached that score. A test of the underlying model’s word predictions has no setting for team size. OpenAI explicitly proposes using other evaluations alongside it.",
+          "for": "",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 15,
+          "locator": "p. 15, Figure 11, elapsed time and output tokens at matched scores across 14 tests",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "pdf_page": 13,
+              "locator": "p. 13, Team scaling factor and the cost of reaching two different scores"
+            },
+            {
+              "source_id": "openai-human-control",
+              "locator": "First proposed measure of capability, perplexity alongside other evaluations"
+            }
+          ]
+        },
+        {
+          "q": "Did the larger team buy speed with ten times as much computing power?",
+          "a": "To reach half of the hundred-agent team’s final score, the larger team used about 2.5 times as many output tokens as the ten-agent team. At 95% of that score it used about 1.14 times as many. The researchers suggest that getting started takes time even on a large team. Output tokens count the text the agents generated. They leave part of the computing bill out.",
+          "for": "economics",
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 15,
+          "locator": "p. 15, Figure 11, elapsed time and output tokens at matched scores across 14 tests",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "pdf_page": 13,
+              "locator": "p. 13, Team scaling factor and the cost of reaching two different scores"
+            }
+          ]
         }
       ],
       "check": {
@@ -19693,6 +20102,33 @@
         "source_id": "anthropic-dec10-rd-update",
         "locator": "p. 11, §2.2.1 and footnote 7, Model 4 poll and why the estimates may be high",
         "pdf_page": 11
+      },
+      {
+        "id": "recursive-speed-limit.s05#hours-and-progress",
+        "heading": "Five hundred times the hours",
+        "text": "Anthropic reports roughly 500 times as many agent hours as in autumn 2025. Over the same broad period Claude’s score on a set of benchmarks rose more than twice as fast as it had on the earlier trend.",
+        "tells": "Both the models and the teams changed, so the chart cannot tell us how much faster the models improved because of the agents.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-scaling-agents",
+        "locator": "Agents at work at Anthropic, Figure 1, agent hours and Claude’s capability scores"
+      },
+      {
+        "id": "recursive-speed-limit.s05#march-in-an-afternoon",
+        "heading": "March’s work in one October afternoon",
+        "text": "Claude estimated how long a person would take to do the work in sampled sessions. On that measure, Anthropic puts October’s total at 195 times March’s. It includes work on products and science as well as AI research.",
+        "tells": "Many tasks can run at once while a particular project still waits for an experiment to finish or a person to decide.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "anthropic-scaling-agents-pdf",
+        "pdf_page": 11,
+        "locator": "p. 11, Figure 8, March’s volume at October’s rate and the time spent waiting"
       }
     ],
     "fourteen-day-experiment.s01": [
@@ -20630,6 +21066,20 @@
         ],
         "source_id": "openai-criticgpt-2024",
         "locator": "CriticGPT, comparison of assisted and unassisted trainers, and Limitations"
+      },
+      {
+        "id": "oa-limits.s03#checking-effort",
+        "heading": "A third of the output went into checks",
+        "text": "In October, Anthropic says about a third of agents’ output tokens went into checking work. About two sessions in three included a self-correction.",
+        "tells": "Counting sessions with a correction leaves out the mistakes that every checker missed.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-scaling-agents-pdf",
+        "pdf_page": 20,
+        "locator": "p. 20, Preparing for many more agent teams, reading time, checks and corrections"
       }
     ],
     "oa-safeguards.s01": [
@@ -20675,6 +21125,20 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "locator": "p. 32, Figure 10, solid and striped bars for GPT-6.3 Astra on KernelGen 1P",
         "pdf_page": 33
+      },
+      {
+        "id": "oa-measurement.s01#same-model-teams",
+        "heading": "A hundred agents on the same model",
+        "text": "Across 14 tests on Claude Fable 5.2, the hundred-agent team reached 95% of its final score about ten times as fast as the ten-agent team reached that target. By then the larger team had produced about 14% more tokens.",
+        "tells": "A test with a deadline can reveal what running more copies buys even when the underlying model stays the same.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-scaling-agents-pdf",
+        "pdf_page": 15,
+        "locator": "p. 15, Figure 11, elapsed time and output tokens at matched scores across 14 tests"
       }
     ],
     "oa-reported-pause.s01": [
@@ -20860,6 +21324,20 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "pdf_page": 34,
         "locator": "p. 33, §2.1.3.1.3, NanoGPT and Figure 11"
+      },
+      {
+        "id": "recursive-speed-limit.s03#two-clocks",
+        "heading": "Two ways to save time on one training step",
+        "text": "Five agents spent three hours making one repeated step of training run about 1.5 times as fast. Twenty agents reached the same improvement in about half the time. By the end of their three hours the step ran about 1.9 times as fast.",
+        "tells": "The time the team took to find the improvement and the time the improved code saves each time it runs are separate gains.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-scaling-agents-pdf",
+        "pdf_page": 12,
+        "locator": "p. 12, Figure 9, five and twenty agents improving one training step"
       }
     ],
     "recursive-speed-limit.s04": [
@@ -20924,6 +21402,20 @@
           "start": 2428,
           "end": 2511
         }
+      },
+      {
+        "id": "recursive-speed-limit.s04#platform-fix",
+        "heading": "A researcher approved the agents’ repair",
+        "text": "Agents found a memory leak in the software that ran them. They wrote and tested a repair and a researcher approved it.",
+        "tells": "The agents improved their own working conditions while a person still decided whether to accept the change.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-scaling-agents-pdf",
+        "pdf_page": 8,
+        "locator": "p. 8, The memory leak on the platform that runs the agents"
       }
     ],
     "recursive-speed-limit.s08": [
@@ -20954,6 +21446,20 @@
         "source_id": "anthropic-dec10-rsi-economics",
         "pdf_page": 29,
         "locator": "p. 29, Figure 15 and Table 1, three-month waiting period"
+      },
+      {
+        "id": "recursive-speed-limit.s08#more-copies",
+        "heading": "Four older copies versus one newer model",
+        "text": "In one test a single Opus 5 agent made a training step run about 1.2 times as fast. Four reached about 1.4 times the original speed. One Opus 5.5 agent reached about 1.9 times.",
+        "tells": "More copies closed part of the gap on this job, leaving a reason to care which model the lab could use.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-scaling-agents-pdf",
+        "pdf_page": 16,
+        "locator": "p. 16, One Opus 5.5 agent compared with one and four Opus 5 agents"
       }
     ],
     "algorithm-safety-review.s01": [
@@ -21247,6 +21753,20 @@
         "source_id": "anthropic-dec10-rd-update",
         "locator": "p. 20, §3.2.1, post-training and the limits of the delay",
         "pdf_page": 20
+      },
+      {
+        "id": "fn-8.s01#restart",
+        "heading": "A change ready for the next run",
+        "text": "In a controlled experiment, agents spent three hours improving the speed of a single operation that recurs throughout training. They could measure its speed directly.",
+        "tells": "To estimate what a lab gained during a delay, check which changes actually made it into the next run and how much time each saved.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-scaling-agents-pdf",
+        "pdf_page": 12,
+        "locator": "p. 12, Figure 9, five and twenty agents improving one training step"
       }
     ],
     "recursive-speed-limit.s09": [
@@ -21283,6 +21803,20 @@
           "start": 2884,
           "end": 2919
         }
+      },
+      {
+        "id": "recursive-speed-limit.s09#reading-time",
+        "heading": "One week of output, over ten weeks of reading",
+        "text": "Anthropic estimated in May that an engineer would need more than ten working weeks to read what their agents wrote in one. The company describes agents checking their own work and one another’s.",
+        "tells": "An extra fortnight helps a reviewer only if the team can identify the decisions that need a person’s attention in time.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-scaling-agents-pdf",
+        "pdf_page": 20,
+        "locator": "p. 20, Preparing for many more agent teams, reading time, checks and corrections"
       }
     ],
     "capability-measurement.s01": [
@@ -21466,6 +22000,20 @@
           "start": 1487,
           "end": 1555
         }
+      },
+      {
+        "id": "oa-benefits.s01#one-microscope",
+        "heading": "When everyone shares one microscope",
+        "text": "With one microscope, sixteen agents took ten minutes to record as many observations as four agents made in 24 minutes. But increasing the team from eight to 32 agents yielded only about 20% more observations over the test.",
+        "tells": "What a larger team can do depends in part on how much time it spends waiting for the same equipment.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-scaling-agents-pdf",
+        "pdf_page": 18,
+        "locator": "p. 18, Figure 14, observation counts with one and two microscopes"
       }
     ],
     "embedded-evaluators.s02": [
@@ -21583,6 +22131,20 @@
           "start": 1363,
           "end": 1449
         }
+      },
+      {
+        "id": "personal-motivation.s02#predicted-score",
+        "heading": "The design reached a score sooner",
+        "text": "In an early test reported by Anthropic, a hundred agents matched the final predicted score of ten agents in about half the time. The score came from another model. Laboratory tests could still take weeks.",
+        "tells": "This measures time to a prediction, leaving the wait for evidence about a treatment open.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-scaling-agents-pdf",
+        "pdf_page": 17,
+        "locator": "p. 17, Figure 13, predicted scores and the time still needed for laboratory tests"
       }
     ],
     "safety-levers.s06": [
@@ -21809,6 +22371,20 @@
           "start": 2513,
           "end": 2580
         }
+      },
+      {
+        "id": "recursive-speed-limit.s01#two-loops",
+        "heading": "Two ways the next research project can get easier",
+        "text": "Anthropic distinguishes using a model to improve its successor’s training from using agents to improve the tools they work with. In one maths project the agents built a queue of unproved results that others could pick up.",
+        "tells": "The team could divide up the proof more efficiently before anyone trained a new model.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-scaling-agents-pdf",
+        "pdf_page": 16,
+        "locator": "p. 16, Two feedback loops, improvements to models and to the software agents use"
       }
     ],
     "legislative-commitment.s01": [
@@ -25250,6 +25826,78 @@
       "context": [
         "training-delay.s03",
         "oa-reported-pause.s03"
+      ]
+    },
+    {
+      "id": "anthropic-scaling-agents-2026-12-15",
+      "start": "2026-12-15",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Zhengdong Wang and colleagues at the Anthropic Institute",
+      "title": "Anthropic tests how much time larger agent teams save",
+      "text": "Anthropic reports about 500 times as many agent hours as in autumn 2025. In a separate test, five agents spent three hours making one step of model training faster. Twenty agents matched the improvement in about half the time.",
+      "limit": "The test timed a specific job. The lab’s own records cover changing models, software and projects, including work outside AI research. Neither measure tells us when a successor model would otherwise have arrived.",
+      "sources": [
+        {
+          "source_id": "anthropic-scaling-agents",
+          "locator": "Agents at work at Anthropic, Figure 1, agent hours and Claude’s capability scores"
+        },
+        {
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 11,
+          "locator": "p. 11, Figure 8, March’s volume at October’s rate and the time spent waiting"
+        },
+        {
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 12,
+          "locator": "p. 12, Figure 9, five and twenty agents improving one training step"
+        },
+        {
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 15,
+          "locator": "p. 15, Figure 11, elapsed time and output tokens at matched scores across 14 tests"
+        },
+        {
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 16,
+          "locator": "p. 16, Two feedback loops, improvements to models and to the software agents use"
+        },
+        {
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 20,
+          "locator": "p. 20, Preparing for many more agent teams, reading time, checks and corrections"
+        },
+        {
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 16,
+          "locator": "p. 16, One Opus 5.5 agent compared with one and four Opus 5 agents"
+        },
+        {
+          "source_id": "anthropic-scaling-agents-pdf",
+          "pdf_page": 18,
+          "locator": "p. 18, Figure 14, observation counts with one and two microscopes"
+        }
+      ],
+      "sentences": [
+        "recursive-speed-limit.s01",
+        "recursive-speed-limit.s02",
+        "recursive-speed-limit.s03",
+        "recursive-speed-limit.s05",
+        "recursive-speed-limit.s08",
+        "recursive-speed-limit.s09",
+        "oa-measurement.s01",
+        "oa-limits.s03",
+        "oa-benefits.s01"
+      ],
+      "context": [
+        "fourteen-day-experiment.s02",
+        "fourteen-day-experiment.s04",
+        "fn-8.s01",
+        "oa-limits.s01",
+        "oa-safeguards.s03",
+        "recursive-speed-limit.s04"
       ]
     }
   ],
@@ -29474,7 +30122,9 @@
         "case-for-pacing.s01#1",
         "recursive-speed-limit.s05#1",
         "recursive-speed-limit.s05#r8-1",
-        "recursive-speed-limit.s05#rsp-evidence"
+        "recursive-speed-limit.s05#rsp-evidence",
+        "recursive-speed-limit.s05#hours-and-progress",
+        "recursive-speed-limit.s05#march-in-an-afternoon"
       ],
       "pace-frontier": [
         "case-for-pacing.s04#r8-1",
@@ -29508,7 +30158,8 @@
         "recursive-speed-limit.s08#repeated-wait",
         "recursive-speed-limit.s07#r8-2",
         "recursive-speed-limit.s08#r8-2",
-        "fn-3.s01#r8-1"
+        "fn-3.s01#r8-1",
+        "recursive-speed-limit.s08#more-copies"
       ],
       "safety-gate-policy": [
         "safety-thresholds.s04#dec1",
@@ -29588,7 +30239,8 @@
         "personal-motivation.s03#1",
         "personal-motivation.s01#medical-time",
         "personal-motivation.s02#study-report",
-        "personal-motivation.s02#small-population"
+        "personal-motivation.s02#small-population",
+        "personal-motivation.s02#predicted-score"
       ],
       "bank-precedent": [
         "embedded-evaluators.s04#r8-1",
@@ -29631,7 +30283,8 @@
         "recursive-speed-limit.s09#time-to-react",
         "recursive-speed-limit.s09#r8-1",
         "fourteen-day-experiment.s04#r10-1",
-        "recursive-speed-limit.s09#decision-after-review"
+        "recursive-speed-limit.s09#decision-after-review",
+        "recursive-speed-limit.s09#reading-time"
       ],
       "safety-work-exception": [
         "fn-3.s01#r8-1",
@@ -29651,7 +30304,8 @@
       ],
       "smaller-research-continues": [
         "fn-8.s01#posttraining",
-        "fn-8.s02#astra-scale"
+        "fn-8.s02#astra-scale",
+        "fn-8.s01#restart"
       ],
       "spend-a-lead": [
         "geopolitical-buffer.s05#19",
@@ -29675,7 +30329,8 @@
         "oa-benefits.s02#astra-work",
         "oa-benefits.s01#r8-2",
         "oa-benefits.s01#r8-4",
-        "oa-benefits.s01#new-use"
+        "oa-benefits.s01#new-use",
+        "oa-benefits.s01#one-microscope"
       ],
       "oa-compete-coordinate": [
         "oa-competition.s05#dec1",
@@ -29713,7 +30368,8 @@
         "oa-measurement.s01#r8-2",
         "oa-measurement.s01#astra-effort",
         "oa-measurement.s01#r8-5",
-        "oa-measurement.s01#r8-3"
+        "oa-measurement.s01#r8-3",
+        "oa-measurement.s01#same-model-teams"
       ],
       "oa-monitorability": [
         "oa-measurement.s02#counting",
@@ -29768,7 +30424,8 @@
         "oa-limits.s03#review-quality",
         "oa-limits.s03#openworlds",
         "oa-limits.s03#r8-1",
-        "oa-limits.s03#astra-eval"
+        "oa-limits.s03#astra-eval",
+        "oa-limits.s03#checking-effort"
       ],
       "oa-standard-design": [
         "oa-safeguards.s03#case-mix",
@@ -29808,7 +30465,10 @@
         "recursive-speed-limit.s04#astra-workflow",
         "recursive-speed-limit.s06#rsp-judgement",
         "recursive-speed-limit.s04#successive-decisions",
-        "recursive-speed-limit.s01#intent"
+        "recursive-speed-limit.s01#intent",
+        "recursive-speed-limit.s01#two-loops",
+        "recursive-speed-limit.s03#two-clocks",
+        "recursive-speed-limit.s04#platform-fix"
       ],
       "safety-review-methods": [
         "algorithm-safety-review.s01#earlier-build",
@@ -30024,11 +30684,11 @@
         }
       },
       "research-feedback>oa-perplexity-plus": {
-        "question": "Which part of the project got faster?",
-        "reason": "Time one complete experiment, including the search for a faster method and the checks on the result. A shortcut that saves minutes per run might pay for itself on the hundredth run.",
+        "question": "What changes when the lab runs more copies of the same model?",
+        "reason": "Time the search for a better training method. Then measure how much time that method saves each time it runs. A team can finish the search sooner even if it eventually finds the same improvement as a smaller team. Which gain would the proposed evaluations detect?",
         "notes": {
-          "amodei": "recursive-speed-limit.s03#astra-nano",
-          "openai": "oa-measurement.s01#astra-budgets"
+          "amodei": "recursive-speed-limit.s03#two-clocks",
+          "openai": "oa-measurement.s01#same-model-teams"
         }
       },
       "speed-pressure>oa-publish-loss": {
@@ -30083,7 +30743,7 @@
         "question": "Could an older model do the work in the meantime?",
         "reason": "Follow the research team while the new model waits. If yesterday’s system can still do the work, the delay may barely affect the finish date. Does the older system need the same precautions?",
         "notes": {
-          "amodei": "recursive-speed-limit.s08#r8-2",
+          "amodei": "recursive-speed-limit.s08#more-copies",
           "openai": "oa-safeguards.s01#r8-3"
         }
       },
@@ -30091,7 +30751,7 @@
         "question": "How much of the interval can a reviewer use?",
         "reason": "Start the reviewer’s clock when the evidence arrives. Stop it when a decision becomes irreversible. A fortnight on the schedule could leave a person only an afternoon to investigate.",
         "notes": {
-          "amodei": "recursive-speed-limit.s09#time-to-react",
+          "amodei": "recursive-speed-limit.s09#reading-time",
           "openai": "oa-limits.s01#expert-clock"
         }
       },
@@ -30572,6 +31232,10 @@
         },
         {
           "text": "Both can be true. The time available to an outside reviewer depends on when the reviewer first gets access to the faster-moving work."
+        },
+        {
+          "text": "Anthropic’s 500-fold increase counts agent hours. Its benchmark chart shows scores rising a little over twice as fast as the earlier trend.",
+          "note": "recursive-speed-limit.s05#hours-and-progress"
         }
       ],
       "pace-frontier": [
@@ -30668,6 +31332,10 @@
         },
         {
           "text": "The gap between those results is a reason to inspect the assumptions before applying either figure to a real lab."
+        },
+        {
+          "text": "On one training task four copies of an older model still fell short of one copy of a newer one. The harder the new model is to replace on the critical task, the more a wait could matter.",
+          "note": "recursive-speed-limit.s08#more-copies"
         }
       ],
       "safety-gate-policy": [
@@ -30873,6 +31541,10 @@
           "voice": "for:s-3b5fcdffe5"
         },
         {
+          "text": "Anthropic later found that a bigger team could reach a predicted score in half the time. Whether a patient gets help sooner depends on what happens after that prediction.",
+          "note": "personal-motivation.s02#predicted-score"
+        },
+        {
           "text": "Amodei’s example comes much later in the process. He says Claude helped write up trials that had already finished.",
           "note": "personal-motivation.s02#study-report"
         },
@@ -30917,6 +31589,10 @@
         {
           "text": "Altman expects access to such tools to spread the gains. To judge that step, ask which patients received a useful treatment or which users received a fix.",
           "voice": "for:s-4ba2ae8a3f"
+        },
+        {
+          "text": "A larger team could finish a set of observations sooner, but gains dwindled as more agents shared a single microscope. Equipment can set the pace too.",
+          "note": "oa-benefits.s01#one-microscope"
         }
       ],
       "oa-compete-coordinate": [
@@ -31004,6 +31680,10 @@
         },
         {
           "text": "A measure can help track one lab over time and still give a poor ranking of labs that train differently."
+        },
+        {
+          "text": "In Anthropic’s team tests even the same model reached a target much sooner when more copies worked together. OpenAI leaves room for other evaluations. A timed team task would test what those copies can accomplish by a deadline.",
+          "note": "oa-measurement.s01#same-model-teams"
         }
       ],
       "oa-monitorability": [
@@ -31206,6 +31886,10 @@
           "voice": "against:s-0c18f9a8e3"
         },
         {
+          "text": "Anthropic estimates that reading a week of an engineer’s agent output could take over ten weeks. What should a person see first?",
+          "note": "recursive-speed-limit.s09#reading-time"
+        },
+        {
           "text": "Amodei says the extra time might convince the team to stop. Would a reviewer who found a problem on the final day still have time to change the decision?",
           "note": "recursive-speed-limit.s09#decision-after-review"
         }
@@ -31273,6 +31957,10 @@
         },
         {
           "text": "A reader tracking only the dates of large runs could miss a capability gain during the delay itself."
+        },
+        {
+          "text": "Agents found a faster way to run one training step in a short test. A lab could save up such changes, although the test says nothing about which ones Anthropic used after its delay.",
+          "note": "fn-8.s01#restart"
         }
       ],
       "spend-a-lead": [
@@ -31363,6 +32051,10 @@
         },
         {
           "text": "Before expanding the permitted gap, check whether people actually catch more consequential mistakes under comparable conditions."
+        },
+        {
+          "text": "Anthropic counts how often an agent corrects itself. A session with one correction and several missed mistakes still counts as a session with a correction.",
+          "note": "oa-limits.s03#checking-effort"
         }
       ],
       "oa-standard-design": [
@@ -31454,6 +32146,10 @@
         {
           "text": "Douthat asks whether this was the plan. Amodei says it can begin with programmers using the product their employer sells.",
           "note": "recursive-speed-limit.s01#intent"
+        },
+        {
+          "text": "Anthropic describes a second route. Agents that change their own tools can make a team more effective before the underlying model changes.",
+          "note": "recursive-speed-limit.s01#two-loops"
         }
       ],
       "safety-review-methods": [
@@ -31773,6 +32469,24 @@
           "pair_ids": [
             "review-time>oa-human-relative-limit"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-scaling-agents-2026-12-15",
+          "source_index": 6,
+          "text": "In one Anthropic test four agents using Opus 5 made a training step run about 1.4 times as fast. One using Opus 5.5 reached about 1.9 times. The value of waiting depends in part on how well the older model can substitute.",
+          "pair_ids": [
+            "waiting-period-policy>oa-safeguards-first"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-scaling-agents-2026-12-15",
+          "source_index": 5,
+          "text": "Anthropic estimated that an engineer would need over ten weeks to read one week of output from their agents. It describes agents helping check the work.",
+          "pair_ids": [
+            "review-time>oa-human-relative-limit"
+          ]
         }
       ],
       "short": {
@@ -31935,6 +32649,15 @@
           "text": "Amodei accepts that models can pass review while parts of their behaviour remain unexplained. He says he may demand more understanding as capabilities grow.",
           "pair_ids": [
             "risk-shapeable>oa-monitoring-trend"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-scaling-agents-2026-12-15",
+          "source_index": 5,
+          "text": "Anthropic says about a third of October’s agent output went into checks. The fraction of important errors that escaped those checks remains an open question.",
+          "pair_ids": [
+            "safety-review-methods>oa-monitorability"
           ]
         }
       ],
@@ -32186,6 +32909,15 @@
           "pair_ids": [
             "internal-rollout>oa-september-pause",
             "release-delay-example>oa-september-pause"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-scaling-agents-2026-12-15",
+          "source_index": 4,
+          "text": "Anthropic describes agents improving the software that coordinates their work. A team could use such improvements without a new training run. This study gives no estimate of the time recovered during either company’s pause.",
+          "pair_ids": [
+            "smaller-research-continues>oa-september-pause"
           ]
         }
       ]
@@ -32610,6 +33342,15 @@
           "pair_ids": [
             "independent-audit-policy>oa-standard-design"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-scaling-agents-2026-12-15",
+          "source_index": 3,
+          "text": "In a later study Anthropic gave each team the same total agent-hours and measured elapsed time and output tokens separately. To isolate the benefit of cooperation we would still want a group of agents working independently on the same budget.",
+          "pair_ids": [
+            "independent-audit-policy>oa-standard-design"
+          ]
         }
       ]
     },
@@ -32804,6 +33545,15 @@
           "pair_ids": [
             "risk-shapeable>oa-human-control"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-scaling-agents-2026-12-15",
+          "source_index": 7,
+          "text": "In Anthropic’s microscope test, four agents took 24 minutes to make as many observations as sixteen made in ten minutes. With one instrument, gains shrank as the team grew.",
+          "pair_ids": [
+            "ai-benefits>oa-ai-benefits"
+          ]
         }
       ],
       "crux": "Imagine two tutors built on the same model. One hands over an answer. The other gives a hint and waits. Amodei’s argument gives the developer a reason to ask which design reduces harm. OpenAI’s aim of empowering people raises a further question. What can the pupil do tomorrow without the tutor?"
@@ -32948,6 +33698,15 @@
           "text": "METR used the time a skilled person needed for a task to estimate its difficulty. This gives a second measure to compare with prediction scores.",
           "pair_ids": [
             "measurement-open>oa-perplexity-plus"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-scaling-agents-2026-12-15",
+          "source_index": 2,
+          "text": "With the same model, twenty agents matched the five-agent team’s final improvement to a training step in about half the time. The team changed while the model stayed fixed.",
+          "pair_ids": [
+            "research-feedback>oa-perplexity-plus"
           ]
         }
       ],
@@ -34276,6 +35035,23 @@
         }
       ],
       "sentence_id": "oa-safeguards.s02"
+    },
+    "anthropic-scaling-agents-2026-12-15": {
+      "title": "Which part of the work can continue while a model waits?",
+      "text": "An agent team can improve the software it uses to divide up work. That improvement can help the same model on tomorrow’s tasks. Yet on one training problem four copies of an older model still fell short of one newer copy. To estimate the effect of a wait, find the job the next training run depends on. How long would the older team take to finish it?",
+      "citations": [
+        {
+          "source_index": 4,
+          "source_id": "anthropic-scaling-agents-pdf",
+          "locator": "p. 16, Two feedback loops, improvements to models and to the software agents use"
+        },
+        {
+          "source_index": 6,
+          "source_id": "anthropic-scaling-agents-pdf",
+          "locator": "p. 16, One Opus 5.5 agent compared with one and four Opus 5 agents"
+        }
+      ],
+      "sentence_id": "recursive-speed-limit.s08"
     }
   }
 }

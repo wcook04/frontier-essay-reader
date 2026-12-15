@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { evidenceRoute, href, parse } from "./router";
 import type { CitedRow, DatedEvent, Graph, NoteRef, SearchRow, SourceRow } from "./api";
 import { buildSearchIndex, findMatches, words } from "./SearchPalette";
-import { questionIndex, filterQuestions, recordingIndex } from "./questions/QuestionsPage";
+import { questionIndex, filterQuestions, guideIndex } from "./questions/QuestionsPage";
 import { SEARCH, sourceGroup } from "./words";
 
 const row: SearchRow = {
@@ -34,15 +34,26 @@ describe("finding questions and their evidence", () => {
     ] };
     const other = { ...timed, id: "other", title: "Another speaker" };
     const index = questionIndex([row], [other, timed]);
-    const recording = recordingIndex(index, timed.id);
+    const recording = guideIndex(index, timed.id);
     expect(recording.map((each) => each.refs[0].second)).toEqual([0, 2269]);
     expect(filterQuestions(recording, words("7:49"))[0].ref?.id).toBe("a?2.2");
     expect(filterQuestions(recording, words("another speaker"))).toEqual([]);
-    expect(recordingIndex(index, "unknown")).toEqual([]);
-    expect(recordingIndex(entries, interview.id)).toEqual([]);
+    expect(guideIndex(index, "unknown")).toEqual([]);
+    expect(guideIndex(entries, interview.id)).toEqual([]);
     const path = "#/questions?s=2026&answers=1&e=amodei&find=7%3A49";
     expect(href(parse(path))).toBe(path);
     expect(href(parse("#/questions?s=2026&answers=1&checks=1"))).toBe("#/questions?checks=1");
+  });
+  it("keeps a PDF answer on its main page while a searched supporting page opens directly", () => {
+    const report = { ...source("report"), notes: [
+      { ...interview.notes[0], pdf_page: 12, locator: "p. 12, search time", url: "https://example.com/report.pdf#page=12" },
+      { ...interview.notes[1], pdf_page: 15, locator: "p. 15, equal budgets", url: "https://example.com/report.pdf#page=15" },
+    ] };
+    const index = guideIndex(questionIndex([row], [interview, report]), report.id);
+    expect(index).toHaveLength(1);
+    expect(index[0].refs[0].page).toBe(15);
+    expect(filterQuestions(index, words("12"))[0].ref?.url).toBe(report.notes[0].url);
+    expect(filterQuestions(index, words("7:49"))).toEqual([]);
   });
   it("opens a distinct evidence question without changing numbered questions", () => {
     const check = { q: "Who chose the sample?", a: "Follow the selection procedure.", note_ids: ["a#sample"] };

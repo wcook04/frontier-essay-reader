@@ -270,6 +270,14 @@ dates the Ackman recording to 11 December. Ackman’s observations about raising
 money supply an investor’s perspective on the cost of a delay. The accounts
 of the pauses themselves still come from the companies and the cited records.
 
+The 15 December update treats the [article](https://www.anthropic.com/institute/scaling-agents#agents-at-work-at-anthropic)
+and its [22-page PDF](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf)
+as two formats of one Anthropic Institute study. The article supplies the interactive
+chart labels. The PDF supplies stable page references. The publication event is dated
+15 December 2026. The workplace observations cover earlier months. Questions about
+the controlled tests name the teams, the outcome and the time allowed. The estimated
+volume in Figure 8 and the elapsed times in Figures 9–11 answer different questions.
+
 ### Map and comparison links
 
 The overlay can add `argument.nodes_added`, revise existing `nodes` and retire an inherited
