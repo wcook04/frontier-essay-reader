@@ -195,41 +195,66 @@ export const EVIDENCE = {
 
 export const MAP_SHORT = "Map";
 
+export interface ReadingGuide {
+  source: string;
+  title: string;
+  intro?: string;
+  parts?: [number, string][];
+  article?: string;
+}
+
 export const INTERVIEWS = {
-  amodei: { source: "amodei-60-minutes-extended", title: "Amodei on 60 Minutes" },
+  amodei: {
+    source: "amodei-60-minutes-extended",
+    title: "Amodei on 60 Minutes",
+    intro: "How much can Dario Amodei decide for himself if other labs keep going? Ross Douthat asks him about decisions he has already faced.",
+    parts: [
+      [0, "Why work on AI?"],
+      [1140, "Who benefits first?"],
+      [1795, "Who should hear a warning?"],
+      [2111, "Can a rival become a partner?"],
+      [2428, "Who can slow the work down?"],
+      [2953, "What would count as safe enough?"],
+      [3651, "What could the best model do?"],
+      [3822, "Advice and authority"],
+      [4110, "Giving up control by choice"],
+      [4622, "A story with one hero?"],
+    ],
+  },
   openai: { source: "a16z-altman-dec-2026", title: "Altman on a16z" },
   ackman: { source: "ackman-master-investor", title: "Ackman on Master Investor" },
-};
+  clark: {
+    source: "clark-sky-news-2026-12-15",
+    title: "Jack Clark on Sky News",
+    intro: "Who decides when a model can start building its successor? Rowland Manthorpe asks Anthropic co-founder Jack Clark what he expects in 2027 and which decisions he would keep in human hands.",
+    parts: [
+      [0, "Why keep building?"],
+      [208, "Who chooses the next experiment?"],
+      [393, "Does safety depend on being ahead?"],
+      [523, "What could happen in two years?"],
+      [637, "How much power should governments have?"],
+      [881, "What happens to jobs?"],
+      [974, "Who controls access?"],
+      [1216, "What does Claude’s behaviour tell us?"],
+    ],
+  },
+} satisfies Record<string, ReadingGuide>;
 
 export const AGENT_REPORT = {
   source: "anthropic-scaling-agents-pdf",
   article: "anthropic-scaling-agents",
   title: "Scaling agents at Anthropic",
   intro: "What can a lab finish sooner by running more copies of the model it already has? The Anthropic Institute’s 15 December report follows teams at work and tests them on the same tasks.",
-};
-
-export const REPORT_PARTS: [number, string][] = [
-  [1, "Who is doing the work?"],
-  [7, "When the team makes more work"],
-  [9, "What counts as a week of work?"],
-  [12, "Two ways to measure speed"],
-  [16, "What can improve during a wait?"],
-  [17, "How much sooner can scientists finish?"],
-  [20, "Who checks the work?"],
-];
-
-export const INTERVIEW_PARTS: [number, string][] = [
-  [0, "Why work on AI?"],
-  [1140, "Who benefits first?"],
-  [1795, "Who should hear a warning?"],
-  [2111, "Can a rival become a partner?"],
-  [2428, "Who can slow the work down?"],
-  [2953, "What would count as safe enough?"],
-  [3651, "What could the best model do?"],
-  [3822, "Advice and authority"],
-  [4110, "Giving up control by choice"],
-  [4622, "A story with one hero?"],
-];
+  parts: [
+    [1, "Who is doing the work?"],
+    [7, "When the team makes more work"],
+    [9, "What counts as a week of work?"],
+    [12, "Two ways to measure speed"],
+    [16, "What can improve during a wait?"],
+    [17, "How much sooner can scientists finish?"],
+    [20, "Who checks the work?"],
+  ],
+} satisfies ReadingGuide;
 
 export const QUESTIONS = {
   title: "Questions",
@@ -246,7 +271,6 @@ export const QUESTIONS = {
   prompts: "Questions only",
   sourceLink: "All citations",
   play: "Watch the recording",
-  guideIntro: "How much can Dario Amodei decide for himself if other labs keep going? Ross Douthat asks him about decisions he has already faced.",
   guideHelp: "Select a time to listen or a question to see it beside the essay.",
   inOrder: "In recording order",
   mode: "Choose a set of questions",

@@ -771,6 +771,24 @@ def check_recording(browser):
         page.get_by_role("link", name="Report guide", exact=True).click()
         page.locator('.qsp__clip a[href$="oa-measurement.s01?q=14"]').click()
         page.locator('.ask[data-open] a[href$=".pdf#page=15"]').first.wait_for()
+        page.goto(URL + "/#/sources?s=clark-sky-news-2026-12-15&t=523")
+        page.locator(".source-locations__guide").click()
+        page.locator('.qsp__clip a[href$="4JYEDaWYfY0&t=523s"]').wait_for()
+        assert page.locator(".qsp__part").count() == 8
+        starts = page.locator(".qsp__clip > a").evaluate_all(
+            "els => els.map(el => parseInt(new URL(el.href).searchParams.get('t')))")
+        assert len(starts) >= 38 and starts == sorted(starts) and 0 not in starts
+        query.fill("8:43")
+        page.locator('.qsp__clip a[href$="safety-levers.s05?q=4"]').click()
+        answer = page.locator(".ask[data-open]")
+        # The full exchange starts at 8:43. The excerpt at the beginning is a secondary citation.
+        answer.locator('a[href$="4JYEDaWYfY0&t=523s"]').first.wait_for()
+        answer.locator('a[href$="4JYEDaWYfY0&t=0s"]').first.wait_for()
+        page.go_back()
+        assert query.input_value() == "8:43"
+        query.fill("2028")
+        page.locator('.qsp__clip a[href$="recursive-speed-limit.s05?q=14"]').click()
+        answer.locator('a[href*="jack-clark.net/2026/10/12/"]').first.wait_for()
         print("reading guides", "balanced strips, clip and page order, answers, search and return")
     finally:
         page.close()

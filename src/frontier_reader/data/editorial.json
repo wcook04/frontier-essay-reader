@@ -1020,6 +1020,46 @@
       "party": "company",
       "url": "https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf",
       "pdf_pages": 22
+    },
+    "clark-sky-news-2026-12-15": {
+      "title": "'Get some sleep': Anthropic co-founder on what’s coming next in AI",
+      "publisher": "Sky News",
+      "date": "2026-12-15",
+      "url": "https://www.youtube.com/watch?v=4JYEDaWYfY0",
+      "kind": "video",
+      "party": "press"
+    },
+    "clark-import-ai-375": {
+      "title": "Import AI 375: GPT-2 five years later; decentralized training; new ways of thinking about consciousness and AI",
+      "publisher": "Jack Clark, Import AI",
+      "date": "2024-06-03",
+      "url": "https://jack-clark.net/2024/06/03/import-ai-375-gpt-2-five-years-later-decentralized-training-new-ways-of-thinking-about-consciousness-and-ai/",
+      "kind": "article",
+      "party": "author"
+    },
+    "clark-import-ai-476": {
+      "title": "Import AI 476: Creativity and RSI; worse-than-China open weight models; AI goes to space",
+      "publisher": "Jack Clark, Import AI",
+      "date": "2026-10-12",
+      "url": "https://jack-clark.net/2026/10/12/import-ai-476-creativity-and-rsi-worse-than-china-open-weight-models-ai-goes-to-space/",
+      "kind": "article",
+      "party": "author"
+    },
+    "guardian-clark-oxford-2026-05-21": {
+      "title": "AI will help make a Nobel prize-winning discovery within a year, says Anthropic co-founder",
+      "publisher": "The Guardian",
+      "date": "2026-05-21",
+      "url": "https://www.theguardian.com/technology/2026/may/21/ai-nobel-prize-winning-discovery-robots-jack-clark-anthropic",
+      "kind": "article",
+      "party": "press"
+    },
+    "microsoft-humanist-ai-code": {
+      "title": "Humanist AI Code of Conduct",
+      "publisher": "Microsoft AI",
+      "date": "2026-09-14",
+      "url": "https://microsoft.ai/code-of-conduct/",
+      "kind": "company_policy",
+      "party": "company"
     }
   },
   "sentences": {
@@ -1127,6 +1167,27 @@
           "for": "",
           "source_id": "amodei-hertz-foundation",
           "locator": "Education and postdoctoral research"
+        },
+        {
+          "q": "Why does waiting feel costly to both Clark and Amodei?",
+          "a": "Both start with relatives they lost. Clark remembers conditions for which better treatments came too late. Amodei recalls reading about clinical trials his father could not join. Their stories explain why a delay can feel costly. To put a cost on a particular delay we would need to know which treatment depended on that model.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe asks why anyone would want to carry on",
+          "clip": {
+            "start": 112,
+            "end": 145
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei recalls his father’s illnesses and the wait for treatments",
+              "clip": {
+                "start": 183,
+                "end": 309
+              }
+            }
+          ]
         }
       ]
     },
@@ -1800,7 +1861,30 @@
         "note_ids": [
           "risk-is-shaped.s02#r8-1"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Do Clark and Amodei give different odds of extinction?",
+          "a": "The interviews never put the same bet to both men. Manthorpe sets a two-year horizon. Douthat puts a colleague’s estimate to Amodei, who asks whether the question covers a decade or the next step in development. To compare their answers, hold the period and the precautions labs take fixed.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "The time horizon Manthorpe specifies before asking about extinction",
+          "clip": {
+            "start": 525,
+            "end": 563
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei distinguishes a decade of development from a single step",
+              "clip": {
+                "start": 3278,
+                "end": 3367
+              }
+            }
+          ]
+        }
+      ]
     },
     "risk-is-shaped.s03": {
       "connects": [
@@ -1989,6 +2073,27 @@
               }
             }
           ]
+        },
+        {
+          "q": "What evidence would change how Anthropic trains Claude?",
+          "a": "Manthorpe asks whether Clark would tell Claude to treat itself as subordinate if that proved safer. Clark says yes, provided he trusted the evidence and the change was best for people. To test the claim, give both versions the same difficult requests and check when each follows a mistaken instruction or refuses a reasonable one.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe asks what evidence would make Clark change Claude’s instructions",
+          "clip": {
+            "start": 1441,
+            "end": 1488
+          },
+          "also": [
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "Clark says he would have to read the proposed code in detail",
+              "clip": {
+                "start": 1387,
+                "end": 1422
+              }
+            }
+          ]
         }
       ],
       "connects": [
@@ -2128,7 +2233,20 @@
         "note_ids": [
           "safety-levers.s02#r10-2"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Who brought up thousands of deaths?",
+          "a": "Manthorpe supplies that scale when he asks about a less extreme outcome. Clark says severe harm is possible if developers neglect precautions. He singles out biological risks. The exchange gives neither an expected death toll nor a probability.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe changes the scale of harm and Clark gives a conditional answer",
+          "clip": {
+            "start": 563,
+            "end": 595
+          }
+        }
+      ]
     },
     "safety-levers.s03": {
       "commentary": "Interpretability means investigating the computations that produce its answers, while monitoring means watching its actions and messages as it works. OpenAI says its external monitor for GPT-6.3 Astra can pause some conversations. The agent may already have acted by the time the warning arrives. That distinction matters for Amodei’s proposal. A developer could use yesterday’s warning to hold back a wider release even if it came too late to prevent the original action.",
@@ -2271,6 +2389,17 @@
           "source_id": "anthropic-scaling-agents-pdf",
           "pdf_page": 20,
           "locator": "p. 20, The investigation of messages attributed to a user, below Figure 16"
+        },
+        {
+          "q": "What could looking inside Claude tell us?",
+          "a": "Clark wants to connect patterns of activity inside the model with what it does. Suppose a pattern appears before Claude refuses a request. Would it also appear when Claude ought to refuse but goes ahead? That is a question researchers could test even if they disagreed about consciousness.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark describes studying the link between internal activity and behaviour",
+          "clip": {
+            "start": 1216,
+            "end": 1296
+          }
         }
       ],
       "check": {
@@ -2478,7 +2607,34 @@
         "note_ids": [
           "safety-levers.s05#r8-1"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "What did the opening clip leave out of Clark’s answer about extinction?",
+          "a": "Manthorpe sets a two-year horizon. Asked whether AI could make humans extinct, Clark says no. He calls his earlier remark about everyone dying too flippant. He says extinction feels unrealistic to him and still sees severe risks. He gives no numerical odds for either the next two years or the longer term.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe sets a two-year horizon before asking about extinction",
+          "clip": {
+            "start": 523,
+            "end": 563
+          },
+          "also": [
+            {
+              "source_id": "guardian-clark-oxford-2026-05-21",
+              "locator": "Report of Clark’s Oxford lecture, passages on successor models and extinction"
+            },
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "The opening edit begins with the extinction question",
+              "clip": {
+                "start": 0,
+                "end": 6
+              }
+            }
+          ]
+        }
+      ]
     },
     "safety-levers.s06": {
       "commentary": "Anthropic rated the risk of catastrophic harm from Model 7 misalignment low while saying that a more capable model could do more damage. Douthat asks whether there are gaps in the team’s understanding even when a model passes. Amodei says yes. A gap he accepts today could be grounds to stop next time. What the team is uncertain about matters as much as how often its predictions are right.",
@@ -2714,6 +2870,17 @@
           "source_id": "anthropic-dec10-rd-update",
           "pdf_page": 40,
           "locator": "p. 40, §6.2.3, Figure 6.2.3.A and the decision to omit 15 early computer-use results"
+        },
+        {
+          "q": "Does Clark predict ten times as much progress in 2027?",
+          "a": "He is describing how 2027 might feel. The concrete prediction is that AI will change science and robotics much as it has changed programming. To judge that forecast, pick a result a lab could check in both years. How long does it take to go from a question to an observation another lab can reproduce?",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark compares science and robotics with coding",
+          "clip": {
+            "start": 73,
+            "end": 112
+          }
         }
       ],
       "notes_first": [
@@ -3047,6 +3214,17 @@
           "source_id": "anthropic-dec10-rd-update",
           "locator": "PDF pp. 15–16, end of §2.3, distinction between observed progress under pacing and faster possible progress",
           "pdf_page": 15
+        },
+        {
+          "q": "Would Clark want a slower pace even if the models worked as intended?",
+          "a": "Yes. He expects valuable discoveries and also thinks people will struggle to absorb so much change at once. He wants governments to set rules that bind developers and give society time to adapt. He leaves the length of a slowdown open.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark wants governments to bind developers and slow the pace",
+          "clip": {
+            "start": 151,
+            "end": 208
+          }
         }
       ],
       "check": {
@@ -3433,6 +3611,27 @@
           "for": "",
           "source_id": "gates-letter-to-congress-dec-2026",
           "locator": "The 100-day agenda, frontier safety evaluations and endorsement of both essays"
+        },
+        {
+          "q": "Would a quiet year for employment tell us that workers have time to adapt?",
+          "a": "Clark says changes can take a long time to show up in national employment figures. Imagine two sectors of equal size. One adds a thousand jobs and the other loses a thousand. The total stays flat, but the people who lost their jobs may need new skills or a move to another town.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Why a change in hiring can take time to show up across a country",
+          "clip": {
+            "start": 950,
+            "end": 974
+          },
+          "also": [
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "Clark describes three ways employment could respond to higher productivity",
+              "clip": {
+                "start": 881,
+                "end": 950
+              }
+            }
+          ]
         }
       ],
       "check": {
@@ -3841,6 +4040,23 @@
               "locator": "Our approach, process transparency, confidentiality and evidence; In practice, the discussion of redaction summaries"
             }
           ]
+        },
+        {
+          "q": "Why was Clark wary of giving regulators more power?",
+          "a": "In 2024 Clark worried that powers would be easy to grant and hard to take back. Publishing evidence lets outsiders challenge a company while leaving the decision where it was. In this interview he says events in 2026 may justify giving other institutions more authority. He leaves open how they would give it back.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe returns to Clark’s warning about giving regulators power",
+          "clip": {
+            "start": 660,
+            "end": 730
+          },
+          "also": [
+            {
+              "source_id": "clark-import-ai-375",
+              "locator": "Does this change Jack’s thinking about AI policy in 2024? The difficulty of taking powers back"
+            }
+          ]
         }
       ],
       "check": {
@@ -3849,7 +4065,8 @@
         "note_ids": [
           "public-updates.s04#1",
           "public-updates.s04#6",
-          "public-updates.s04#dec1"
+          "public-updates.s04#dec1",
+          "public-updates.s04#disclosure"
         ]
       },
       "connects": [
@@ -3865,6 +4082,9 @@
           "sentence_id": "race-to-the-top.s04",
           "how": "Compare the choice to do the research with the choice of whom to tell once the result was in hand."
         }
+      ],
+      "notes_first": [
+        "public-updates.s04#disclosure"
       ]
     },
     "race-to-the-top.s01": {
@@ -4143,7 +4363,30 @@
           "race-to-the-top.s03#7",
           "race-to-the-top.s03#r10-1"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Did rivals copy Anthropic’s tests or just face questions about them?",
+          "a": "Clark says some companies have followed Anthropic. In an earlier recording he recalls a specific effect of public testimony. People started asking other labs whether they did the same tests. Trace the next step. Did a rival change its tests, or did it change what it was willing to release?",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Which practices does Clark hope others will copy?",
+          "clip": {
+            "start": 497,
+            "end": 523
+          },
+          "also": [
+            {
+              "source_id": "inside-anthropic-welcome-2026-12-11",
+              "locator": "Clark recalls the questions other labs faced after public testimony",
+              "clip": {
+                "start": 289,
+                "end": 369
+              }
+            }
+          ]
+        }
+      ]
     },
     "competition-mechanism.s01": {
       "commentary": "Douthat describes a good citizen getting to the frontier very quickly. Amodei answers with a discovery he expects other labs to make too. Here Amodei says the race is about getting other firms to copy a precaution. The distinction matters. A lab can get there first and tell nobody. A second lab could organise a response that everyone adopts. Which one won Amodei’s race?",
@@ -4673,6 +4916,17 @@
               "locator": "Opening discussion of the Race to the Top, publication of safety techniques and footnote 1"
             }
           ]
+        },
+        {
+          "q": "Who pays for the example a leading lab sets?",
+          "a": "Clark says some users found Anthropic’s early restrictions frustrating. He accepts that cost while the company learns how to serve them better. The inconvenience falls first on the people trying to use the product. How many customers left, and how much did it cost the lab to address their complaints?",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark explains the tradeoff between caution and usefulness for early customers",
+          "clip": {
+            "start": 393,
+            "end": 450
+          }
         }
       ]
     },
@@ -5443,6 +5697,27 @@
             "start": 676,
             "end": 737
           }
+        },
+        {
+          "q": "Why take a warning seriously if the chain of events seems unlikely?",
+          "a": "Manthorpe describes a warning about a government being overthrown within six to twelve months. Clark thinks each extra condition makes the whole story less likely. He still takes it as a reason to ask how much power companies could acquire and who could bind them to rules.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark questions a sequence of assumptions behind a warning",
+          "clip": {
+            "start": 595,
+            "end": 637
+          },
+          "also": [
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "Clark calls for binding law alongside voluntary action",
+              "clip": {
+                "start": 637,
+                "end": 660
+              }
+            }
+          ]
         }
       ],
       "connects": [
@@ -5524,6 +5799,35 @@
           "for": "",
           "source_id": "gates-letter-to-congress-dec-2026",
           "locator": "The 100-day agenda, cross-agency authority and independent standards"
+        },
+        {
+          "q": "What if one lab refuses to let inspectors in?",
+          "a": "A company can invite outside reviewers in today and a rival can decline tomorrow. Clark wants rules that apply to both. The practical test is what happens when the lab with the least to gain from scrutiny refuses it.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark calls for binding law alongside voluntary action",
+          "clip": {
+            "start": 637,
+            "end": 660
+          },
+          "also": [
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "Clark names two choices Anthropic made on its own",
+              "clip": {
+                "start": 471,
+                "end": 495
+              }
+            },
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "Clark wants governments to bind developers and slow the pace",
+              "clip": {
+                "start": 151,
+                "end": 208
+              }
+            }
+          ]
         }
       ],
       "check": {
@@ -5713,28 +6017,32 @@
       ]
     },
     "fn-1.s01": {
-      "commentary": "Amodei allows for influence without a lead in model capability. A lab can publish a useful test that others adopt, and researchers outside the commercial race can shape what companies do. Anthropic credits ARC Evals with developing the broader scaling-policy approach that inspired its own. This shows one way a practice can spread independently of a product’s rank. Amodei expects leadership to magnify influence through the separate channels of hiring and sales.",
+      "commentary": "On Sky News, Rowland Manthorpe puts a stronger claim to Jack Clark. Can a lab do safety work from second place? Clark says a leader can show others how it handles new problems. Amodei allows for influence without a lead in model capability. Anthropic credits ARC Evals with developing the broader scaling-policy approach that inspired its own. A useful test can spread even if the team behind it never sells a model.",
       "cites": [
         {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe quotes an executive on second place. Clark explains the value of an example",
+          "clip": {
+            "start": 450,
+            "end": 471
+          },
           "start": 0,
-          "end": 63,
-          "quote": "Amodei allows for influence without a lead in model capability.",
-          "source_id": "amodei-part-2",
-          "locator": "Footnote 1"
+          "end": 176,
+          "quote": "On Sky News, Rowland Manthorpe puts a stronger claim to Jack Clark. Can a lab do safety work from second place? Clark says a leader can show others how it handles new problems."
         },
         {
-          "start": 188,
-          "end": 290,
-          "quote": "Anthropic credits ARC Evals with developing the broader scaling-policy approach that inspired its own.",
+          "source_id": "amodei-part-2",
+          "locator": "Footnote 1",
+          "start": 177,
+          "end": 240,
+          "quote": "Amodei allows for influence without a lead in model capability."
+        },
+        {
           "source_id": "rsp-launch",
-          "locator": "Final acknowledgement to ARC Evals"
-        },
-        {
-          "start": 367,
-          "end": 464,
-          "quote": "Amodei expects leadership to magnify influence through the separate channels of hiring and sales.",
-          "source_id": "amodei-part-2",
-          "locator": "Race to the Top discussion and footnote 1, recruiting and customers as channels of influence"
+          "locator": "Final acknowledgement to ARC Evals",
+          "start": 241,
+          "end": 343,
+          "quote": "Anthropic credits ARC Evals with developing the broader scaling-policy approach that inspired its own."
         }
       ],
       "questions": [
@@ -5751,9 +6059,40 @@
         "a": "Trace a testing tool from its original authors to the labs using it. A shared tool can influence which questions labs ask even when its authors never compete to sell a model.",
         "note_ids": [
           "fn-1.s01#r8-1",
-          "fn-1.s01#r10-1"
+          "fn-1.s01#r10-1",
+          "fn-1.s01#second-place"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Can a company do safety work from second place?",
+          "a": "Manthorpe quotes an executive who says it can’t. Clark makes a narrower claim. A lab at the front can show rivals how it handles problems they are about to face. Amodei’s footnote explicitly allows influence from behind. A test that other labs adopt can outlast a lead in model quality.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe quotes an executive on second place. Clark explains the value of an example",
+          "clip": {
+            "start": 450,
+            "end": 471
+          },
+          "also": [
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "Clark says a lead helps a lab demonstrate a practice that others could adopt",
+              "clip": {
+                "start": 495,
+                "end": 523
+              }
+            },
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Footnote 1, influence from second place"
+            }
+          ]
+        }
+      ],
+      "notes_first": [
+        "fn-1.s01#second-place"
+      ]
     },
     "risk-assessments.s01": {
       "commentary": "In 2025 Anthropic proposed that the largest developers publish a safety framework and a system card for each new covered release. A test supplies one piece of evidence about a model’s ability. In an assessment, the developer also asks who could use that ability, what the model could access, and how safeguards might fail. The public report gives outsiders a way to examine the reasoning behind a release decision.",
@@ -7833,28 +8172,39 @@
       }
     },
     "embedded-evaluators.s03": {
-      "commentary": "California has enacted laws for recognising outside verifiers and setting standards for auditor independence. Amodei would give governments a choice between sending their own inspectors and licensing specialists to work inside AI labs. Those specialists could examine the evidence for a company’s safety claims. Government would decide whether the danger justified ordering the company to stop.",
+      "commentary": "California has enacted laws for recognising outside verifiers and setting standards for auditor independence. Amodei would give governments a choice between sending their own inspectors and licensing specialists to work inside AI labs. On Sky News, Clark wants government officials to help test models and decide where to set the release threshold. Suppose an inspector concludes that a model has failed. Can the inspector stop its release? Government would decide whether the danger justified ordering the company to stop.",
       "cites": [
         {
+          "source_id": "s-d3b12b7773",
+          "locator": "Governor’s September announcement of SB 813 and AB 1405",
           "start": 0,
           "end": 109,
-          "quote": "California has enacted laws for recognising outside verifiers and setting standards for auditor independence.",
-          "source_id": "s-d3b12b7773",
-          "locator": "Governor’s September announcement of SB 813 and AB 1405"
+          "quote": "California has enacted laws for recognising outside verifiers and setting standards for auditor independence."
         },
         {
+          "source_id": "amodei-part-2",
+          "locator": "Proposed Principles, point 3, government or private licensed evaluators",
           "start": 110,
           "end": 235,
-          "quote": "Amodei would give governments a choice between sending their own inspectors and licensing specialists to work inside AI labs.",
-          "source_id": "amodei-part-2",
-          "locator": "Proposed Principles, point 3, government or private licensed evaluators"
+          "quote": "Amodei would give governments a choice between sending their own inspectors and licensing specialists to work inside AI labs."
         },
         {
-          "start": 312,
-          "end": 394,
-          "quote": "Government would decide whether the danger justified ordering the company to stop.",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark distinguishes pre-release testing from helping to set release thresholds",
+          "clip": {
+            "start": 778,
+            "end": 813
+          },
+          "start": 236,
+          "end": 348,
+          "quote": "On Sky News, Clark wants government officials to help test models and decide where to set the release threshold."
+        },
+        {
           "source_id": "amodei-part-2",
-          "locator": "Proposed Principles, point 2, government blocking power"
+          "locator": "Proposed Principles, point 2, government blocking power",
+          "start": 441,
+          "end": 523,
+          "quote": "Government would decide whether the danger justified ordering the company to stop."
         }
       ],
       "questions": [
@@ -7894,7 +8244,52 @@
           "embedded-evaluators.s03#4",
           "embedded-evaluators.s03#10"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Did Clark confirm talks about federal approval before release?",
+          "a": "Manthorpe attributes that account to Axios. Clark declines to address it. He describes US and UK officials testing models before release and says officials should help set the thresholds. An official can help write a test and still have no power to stop a launch. Amodei separately proposes giving government that power.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark declines to confirm the account of private talks and describes government testing",
+          "clip": {
+            "start": 730,
+            "end": 783
+          },
+          "also": [
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "Clark distinguishes pre-release testing from helping to set release thresholds",
+              "clip": {
+                "start": 778,
+                "end": 813
+              }
+            },
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Testing and Auditing, power to block releases and internal work"
+            }
+          ]
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "testing-and-auditing.s03",
+          "how": "Under Amodei’s proposal, government could act on evaluators’ findings by blocking unsafe work."
+        },
+        {
+          "sentence_id": "embedded-evaluators.s04",
+          "how": "Amodei turns to banking for an example of how public authorities organise continuing inspection."
+        },
+        {
+          "sentence_id": "oa-safeguards.s03",
+          "how": "OpenAI expects people to exercise judgement when applying shared standards, so who makes those decisions matters."
+        },
+        {
+          "sentence_id": "oa-measurement.s03",
+          "how": "Who decides the limits that an inspector is supposed to apply?"
+        }
+      ]
     },
     "embedded-evaluators.s04": {
       "commentary": "Supervisors follow major banks’ risks throughout the year. After an examination identifies a weakness, supervisors can review management’s response and check that the fix works. An AI evaluator with continuing access could follow a faulty safety monitor through repair and retesting. The Federal Reserve’s review of Silicon Valley Bank also shows how supervisors can identify problems without securing a timely correction. The analogy is about following up on findings as well as finding them.",
@@ -8089,6 +8484,27 @@
               "source_id": "metr-acceleration-report-pdf-2026",
               "locator": "p. 50, Update log, 6 November correction to item 1.1",
               "pdf_page": 50
+            }
+          ]
+        },
+        {
+          "q": "Did Clark say Anthropic would wait for all its rivals?",
+          "a": "Asked if the company would slow down only by agreement, Clark gives two examples of acting alone. Anthropic invited outside evaluators in and moved staff to safety work. Neither example tells us when it would delay training. Amodei discusses a decision to postpone training separately.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark names two choices Anthropic made on its own",
+          "clip": {
+            "start": 471,
+            "end": 495
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Douthat asks about the models whose training Anthropic postponed",
+              "clip": {
+                "start": 3460,
+                "end": 3493
+              }
             }
           ]
         }
@@ -8721,22 +9137,33 @@
       }
     },
     "recursive-speed-limit.s04": {
-      "commentary": "Anthropic says a model can sometimes propose a change, put it into practice and check that it works. A person may still have chosen the research area and may decide whether to use the result. Imagine the change is a faster training method. Someone still has to decide whether the evidence warrants a new run and whether its successor should start another. In Amodei’s extreme case, models make those decisions repeatedly without human direction or understanding.",
+      "commentary": "Jack Clark describes scientists setting up experiments and then having to study results they did not expect. Anthropic says a model can sometimes propose a change, put it into practice and check that it works. A person may still have chosen the research area and may decide whether to use the result. Now ask who would decide to start another generation of training. In Amodei’s extreme case, models make those decisions repeatedly without human direction or understanding.",
       "cites": [
         {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Who sets up the research and who has to understand the results?",
+          "clip": {
+            "start": 226,
+            "end": 280
+          },
           "start": 0,
-          "end": 191,
-          "quote": "Anthropic says a model can sometimes propose a change, put it into practice and check that it works. A person may still have chosen the research area and may decide whether to use the result.",
-          "source_id": "anthropic-dec10-rd-update",
-          "locator": "§2.2.2, pp. 12–13, autonomy on individual improvements with possible human direction and production approval",
-          "pdf_page": 12
+          "end": 108,
+          "quote": "Jack Clark describes scientists setting up experiments and then having to study results they did not expect."
         },
         {
-          "start": 356,
-          "end": 462,
-          "quote": "In Amodei’s extreme case, models make those decisions repeatedly without human direction or understanding.",
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "§2.2.2, pp. 12–13, autonomy on individual improvements with possible human direction and production approval",
+          "pdf_page": 12,
+          "start": 109,
+          "end": 300,
+          "quote": "Anthropic says a model can sometimes propose a change, put it into practice and check that it works. A person may still have chosen the research area and may decide whether to use the result."
+        },
+        {
           "source_id": "amodei-part-2",
-          "locator": "The waiting period proposal, description of the far end of the spectrum"
+          "locator": "The waiting period proposal, description of the far end of the spectrum",
+          "start": 367,
+          "end": 473,
+          "quote": "In Amodei’s extreme case, models make those decisions repeatedly without human direction or understanding."
         }
       ],
       "questions": [
@@ -8809,6 +9236,10 @@
         {
           "sentence_id": "testing-and-auditing.s02",
           "how": "A bottleneck could be getting several capable agents to work together without duplicating a task or dropping it."
+        },
+        {
+          "sentence_id": "oa-benefits.s01",
+          "how": "Can scientific work speed up while people still choose the questions and judge the results?"
         }
       ],
       "notes_first": [
@@ -8855,6 +9286,23 @@
               "source_id": "anthropic-scaling-agents-pdf",
               "pdf_page": 16,
               "locator": "p. 16, Two feedback loops, improvements to models and to the software agents use"
+            }
+          ]
+        },
+        {
+          "q": "If a machine surprises the scientist, has it taken over the research?",
+          "a": "A scientist can set the question and still learn something unexpected from the answer. That is the change Clark describes. Amodei imagines a further step. A model builds its successor, that successor builds another, and the sequence continues without people directing or understanding it.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "The student who can set out alone and the people who still set up the work",
+          "clip": {
+            "start": 208,
+            "end": 249
+          },
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "A Speed Limit to Prevent Full RSI, successive models building their own successors"
             }
           ]
         }
@@ -9054,6 +9502,23 @@
               "locator": "Agents are doing harder work, Figure 8, 195 times the March volume"
             }
           ]
+        },
+        {
+          "q": "Why did Jack Clark move his forecast from 2028 to 2027?",
+          "a": "In October Clark pointed to progress in mathematics and to a test of how well models design experiments and interpret results. The test gave them the research problem. On Sky News he says he has grown more confident that full recursive self-improvement could become possible in 2027. He gives no probability.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe reads back the October forecast. Clark separates ability from permission",
+          "clip": {
+            "start": 288,
+            "end": 322
+          },
+          "also": [
+            {
+              "source_id": "clark-import-ai-476",
+              "locator": "Research taste, the fixed problem in TasteVal and Clark’s revised forecast"
+            }
+          ]
         }
       ],
       "check": {
@@ -9066,30 +9531,25 @@
       }
     },
     "recursive-speed-limit.s06": {
-      "commentary": "The proposed legal wait covers using a significantly stronger frontier model to improve future frontier models, even if a researcher directs the work. Anthropic says it judged its own research acceleration threshold crossed before Model 7 finished training, partly because of what it expected the model to do. By December it said its observations were enough to support that judgement. A rule for when a lab can start using a model needs a date even when the evidence about its effect takes months to arrive.",
+      "commentary": "At one lab a programmer accepts a suggestion from an assistant. At another, the model chooses its successor’s design and starts training it. Where would the rule apply? Clark opposes handing over the whole sequence. The proposed legal wait covers using a significantly stronger frontier model to improve future frontier models, even if a researcher directs the work. That means the clock could start well before the lab was ready to hand over control.",
       "cites": [
         {
-          "start": 0,
-          "end": 150,
-          "quote": "The proposed legal wait covers using a significantly stronger frontier model to improve future frontier models, even if a researcher directs the work.",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark says people should stay in control even if full self-improvement becomes possible",
+          "clip": {
+            "start": 302,
+            "end": 337
+          },
+          "start": 169,
+          "end": 215,
+          "quote": "Clark opposes handing over the whole sequence."
+        },
+        {
           "source_id": "amodei-part-2",
-          "locator": "Proposed Principles, item 4, proposed model use restriction"
-        },
-        {
-          "start": 151,
-          "end": 309,
-          "quote": "Anthropic says it judged its own research acceleration threshold crossed before Model 7 finished training, partly because of what it expected the model to do.",
-          "source_id": "anthropic-dec10-rd-update",
-          "locator": "§2, pp. 5–6, the two routes to the threshold and the initial judgement about acceleration; §6.1, p. 33, update to that judgement",
-          "pdf_page": 5
-        },
-        {
-          "start": 310,
-          "end": 385,
-          "quote": "By December it said its observations were enough to support that judgement.",
-          "source_id": "anthropic-dec10-rd-update",
-          "locator": "p. 33, §6.1, expectations and subsequent evidence",
-          "pdf_page": 33
+          "locator": "Proposed Principles, item 4, proposed model use restriction",
+          "start": 216,
+          "end": 366,
+          "quote": "The proposed legal wait covers using a significantly stronger frontier model to improve future frontier models, even if a researcher directs the work."
         }
       ],
       "questions": [
@@ -9154,6 +9614,10 @@
         {
           "sentence_id": "fourteen-day-experiment.s02",
           "how": "Anthropic judges that company-wide research had reached an automation threshold. It counts the separate research wait for each covered model after it trains that model."
+        },
+        {
+          "sentence_id": "oa-limits.s01",
+          "how": "A person could direct every generation while the gap between the model and its human reviewers kept growing."
         }
       ],
       "questions_add": [
@@ -9181,6 +9645,42 @@
               "locator": "Proposed Principles, item 4, examples of coding work and the proposed waiting period"
             }
           ]
+        },
+        {
+          "q": "Would Clark let models build their own successors?",
+          "a": "Clark says Anthropic wants people to stay in control and opposes letting models build successive generations on their own. Amodei tells Douthat why the word “full” matters. A broad ban could reach a programmer using AI to help write code. The difficult case is a person signing off on a change they cannot explain.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark says people should stay in control even if full self-improvement becomes possible",
+          "clip": {
+            "start": 302,
+            "end": 337
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Amodei on how broadly a ban on recursive self-improvement could reach",
+              "clip": {
+                "start": 2825,
+                "end": 2885
+              }
+            }
+          ]
+        },
+        {
+          "q": "How early would a lab need to know it had crossed the line?",
+          "a": "Anthropic says it first judged that Model 7 met its research acceleration threshold before training ended. It relied partly on a forecast. By December it said the observations alone supported that judgement. A rule governing the first day of use has to work while much of that evidence is still missing.",
+          "source_id": "anthropic-dec10-rd-update",
+          "locator": "§2, pp. 5–6, the two routes to the threshold and the initial judgement about acceleration; §6.1, p. 33, update to that judgement",
+          "pdf_page": 5,
+          "also": [
+            {
+              "source_id": "anthropic-dec10-rd-update",
+              "locator": "p. 33, §6.1, expectations and subsequent evidence",
+              "pdf_page": 33
+            }
+          ],
+          "for": ""
         }
       ],
       "notes_first": [
@@ -9583,6 +10083,24 @@
               "source_id": "anthropic-scaling-agents-pdf",
               "pdf_page": 20,
               "locator": "p. 20, Preparing for many more agent teams, reading time, checks and corrections"
+            }
+          ]
+        },
+        {
+          "q": "Which part of the work would a person still have to check?",
+          "a": "Clark compares AI research with manufacturing, where people decide which steps require inspection. He leaves the list open. Anthropic estimates that an engineer would need over ten working weeks to read a week of output from their agents. If the engineer has one afternoon, which decision could they still change?",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe challenges the race to build. Clark asks which steps people must check",
+          "clip": {
+            "start": 337,
+            "end": 393
+          },
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "locator": "p. 20, Preparing for many more agent teams, reading time and automated checks",
+              "pdf_page": 20
             }
           ]
         }
@@ -12123,7 +12641,26 @@
           "september-plan.s01#1",
           "september-plan.s01#r8-2"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "What could a G20 agreement settle?",
+          "a": "Clark thinks countries could secure wider commitments, drawing on voluntary agreements among companies. Amodei names one possible subject for cooperation, frontier safety standards. Countries could agree on a test and still disagree on what result should stop a release or who could check compliance.",
+          "for": "international",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe asks about a G20 agreement on safety",
+          "clip": {
+            "start": 850,
+            "end": 881
+          },
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Three steps in the September proposal, including international cooperation"
+            }
+          ]
+        }
+      ]
     },
     "september-plan.s02": {
       "commentary": "Anthropic and OpenAI voluntarily signed the White House accord. They pledged to have outside evaluators check whether safety controls work and independent board committees see that the companies fix problems. Anthropic’s arrangement with METR shows how access can affect that assessment. Anthropic says the embedded team can use internal tools and talk to staff much as its own risk teams do. Access and freedom to publish are separate terms. For the earlier research study METR published in November, it had to negotiate what it could see, and Anthropic removed much of the evidence METR found most informative.",
@@ -14097,29 +14634,33 @@
       }
     },
     "staffing-shift.s01": {
-      "commentary": "In November, Amodei said Anthropic had moved dozens of technical staff, mainly from the reinforcement learning, pretraining and inference teams, to alignment, security, monitoring and other safeguards work with no set end date. He said Anthropic was moving more than 100 others. In December, the company said most of the staff moves were full-time transfers and described assigning staff to specific projects. People who designed a training task can help check whether it rewards the behaviour they meant to teach. The other work those people could have done is part of the cost.",
+      "commentary": "In November, Amodei said Anthropic had moved dozens of technical staff, mainly from the reinforcement learning, pretraining and inference teams, to alignment, security, monitoring and other safeguards work with no set end date. He said Anthropic was moving more than 100 others. In December, the company said most of the staff moves were full-time transfers and described assigning staff to specific projects. On Sky News, Jack Clark describes about a hundred people assigned to safety and security. Some of the same people may appear in both accounts. To see what changed, follow one project they left and one they joined.",
       "cites": [
         {
+          "source_id": "amodei-part-2",
+          "locator": "Voluntary Actions, point 5, first staffing bullet",
           "start": 0,
           "end": 278,
-          "quote": "In November, Amodei said Anthropic had moved dozens of technical staff, mainly from the reinforcement learning, pretraining and inference teams, to alignment, security, monitoring and other safeguards work with no set end date. He said Anthropic was moving more than 100 others.",
-          "source_id": "amodei-part-2",
-          "locator": "Voluntary Actions, point 5, first staffing bullet"
+          "quote": "In November, Amodei said Anthropic had moved dozens of technical staff, mainly from the reinforcement learning, pretraining and inference teams, to alignment, security, monitoring and other safeguards work with no set end date. He said Anthropic was moving more than 100 others."
         },
         {
-          "start": 279,
-          "end": 409,
-          "quote": "In December, the company said most of the staff moves were full-time transfers and described assigning staff to specific projects.",
           "source_id": "anthropic-dec10-rd-update",
           "locator": "§3.2.2, Allocating additional staff to risk mitigation work, printed p. 20",
-          "pdf_page": 20
+          "pdf_page": 20,
+          "start": 279,
+          "end": 409,
+          "quote": "In December, the company said most of the staff moves were full-time transfers and described assigning staff to specific projects."
         },
         {
-          "start": 515,
-          "end": 579,
-          "quote": "The other work those people could have done is part of the cost.",
-          "source_id": "r10-vc-opportunity-cost",
-          "locator": "Money and Opportunity Cost, the best forgone alternative use of scarce time and resources"
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark puts the number reassigned at about a hundred",
+          "clip": {
+            "start": 484,
+            "end": 495
+          },
+          "start": 410,
+          "end": 499,
+          "quote": "On Sky News, Jack Clark describes about a hundred people assigned to safety and security."
         }
       ],
       "questions": [
@@ -14153,6 +14694,7 @@
         }
       ],
       "notes_first": [
+        "staffing-shift.s01#rounded-count",
         "staffing-shift.s01#moves",
         "staffing-shift.s01#3",
         "staffing-shift.s01#r8-2"
@@ -14162,9 +14704,48 @@
         "a": "Count when each person started, how much of their time moved and when they returned. A short rotation and an indefinite transfer count as one person each on the day they begin.",
         "note_ids": [
           "staffing-shift.s01#moves",
-          "staffing-shift.s01#3"
+          "staffing-shift.s01#3",
+          "staffing-shift.s01#rounded-count"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Do Clark’s hundred people come on top of Amodei’s figures?",
+          "a": "The accounts may overlap. In November Amodei distinguished dozens of people who had already moved from more than a hundred whose moves were under way. In December Clark gives a rounded figure for people allocated to safety and security. He gives no roster or start dates that would let us add the numbers.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark puts the number reassigned at about a hundred",
+          "clip": {
+            "start": 484,
+            "end": 495
+          },
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Voluntary Actions, point 5, first staffing bullet"
+            },
+            {
+              "source_id": "anthropic-dec10-rd-update",
+              "locator": "§3.2.2, Allocating additional staff to risk mitigation work, printed p. 20",
+              "pdf_page": 20
+            }
+          ]
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "training-data-review.s01",
+          "how": "Researchers who build training tasks can help repair incentives that teach a model to cheat."
+        },
+        {
+          "sentence_id": "algorithm-safety-review.s01",
+          "how": "People who develop new training methods can use that expertise to review them."
+        },
+        {
+          "sentence_id": "oa-safeguards.s02",
+          "how": "What would the same transfer cost a company trying to catch up?"
+        }
+      ]
     },
     "staffing-shift.s02": {
       "commentary": "Amodei says the transfers affect a substantial share of the reinforcement learning, pretraining and inference teams and include several senior leads. He gives no team sizes, so readers cannot calculate that share from his account. Several colleagues may rely on one specialist when an experiment fails, so moving that person can change how the group works. Which specialists move and what they take on can matter as much as the headcount.",
@@ -15743,6 +16324,27 @@
               "locator": "p. 10, Figure 6, task time and quiz scores of the 52 participants"
             }
           ]
+        },
+        {
+          "q": "When should an assistant argue back and when should it refuse?",
+          "a": "Amodei wants to hear the strongest case against his own decision and then decide for himself. Clark says Anthropic investigates departures from its instructions. The distinction matters when the user and developer disagree. Which instruction was Claude following, and could the user still act on their own judgement?",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "What Anthropic does when Claude departs from instructions",
+          "clip": {
+            "start": 1365,
+            "end": 1387
+          },
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "Douthat imagines Claude disagreeing with Amodei and being right",
+              "clip": {
+                "start": 4059,
+                "end": 4111
+              }
+            }
+          ]
         }
       ],
       "connects": [
@@ -15875,6 +16477,27 @@
               "clip": {
                 "start": 4028,
                 "end": 4111
+              }
+            }
+          ]
+        },
+        {
+          "q": "Does Clark think Claude is conscious?",
+          "a": "Clark says he struggles to define consciousness and wants ways to test for it. He uses the language of a mental life cautiously when describing the complexity researchers see inside a model. He gives no result that would settle whether Claude experiences anything.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark on defining and testing for consciousness",
+          "clip": {
+            "start": 1296,
+            "end": 1315
+          },
+          "also": [
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "Clark describes studying the link between internal activity and behaviour",
+              "clip": {
+                "start": 1216,
+                "end": 1296
               }
             }
           ]
@@ -16055,6 +16678,24 @@
           "source_id": "anthropic-scaling-agents-pdf",
           "pdf_page": 19,
           "locator": "p. 19, Figure 15, results per question as team size changed during one project"
+        },
+        {
+          "q": "What would it mean to scale up science?",
+          "a": "Clark imagines people setting up a line of research and then having to study the results the machines produce. Anthropic’s microscope study gives a small example of the limits. Adding agents helped at first. Once they all needed the same instrument, giving them a second microscope could help more.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Who sets up the research and who has to understand the results?",
+          "clip": {
+            "start": 226,
+            "end": 280
+          },
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "locator": "p. 18, Figure 14, agents sharing one or two microscopes",
+              "pdf_page": 18
+            }
+          ]
         }
       ],
       "check": {
@@ -16309,6 +16950,38 @@
             "start": 3952,
             "end": 4012
           }
+        },
+        {
+          "q": "If each worker can do more, what happens to jobs?",
+          "a": "Clark gives three possibilities. A firm might hire more people to meet new demand, keep the same staff and produce more, or need fewer employees. Asked about Britain in 2030, he declines to name particular sectors. He wants governments to track where productivity and employment start moving in different directions.",
+          "for": "economics",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark describes three ways employment could respond to higher productivity",
+          "clip": {
+            "start": 881,
+            "end": 950
+          }
+        },
+        {
+          "q": "Why give Claude a character?",
+          "a": "Manthorpe suggests that a model taught to think of itself as a person might make better choices. Clark says a consistent character makes a complex system easier for people to work with. Those claims could come apart. An assistant could be easy to talk to and still give bad advice.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark explains what a character is for",
+          "clip": {
+            "start": 1422,
+            "end": 1441
+          },
+          "also": [
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "Manthorpe asks why Claude can end a conversation. Clark explains social conventions",
+              "clip": {
+                "start": 1315,
+                "end": 1365
+              }
+            }
+          ]
         }
       ],
       "connects": [
@@ -16509,6 +17182,23 @@
               }
             }
           ]
+        },
+        {
+          "q": "If Claude can end a conversation, who gave it that choice?",
+          "a": "Manthorpe offers this as evidence that Claude is treated like a person. Anthropic’s constitution says it gave some models that option in abusive conversations. Clark compares the training to explaining local customs to a visitor. A rule for ending an exchange tells us what the designers allow. It leaves Claude’s experience an open question.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe asks why Claude can end a conversation. Clark explains social conventions",
+          "clip": {
+            "start": 1315,
+            "end": 1365
+          },
+          "also": [
+            {
+              "source_id": "r10p03-claude-constitution",
+              "locator": "Claude’s wellbeing, uncertainty about moral status and the option to end some conversations"
+            }
+          ]
         }
       ],
       "check": {
@@ -16615,6 +17305,17 @@
               "locator": "Opening discussion of commercial, national and human interests"
             }
           ]
+        },
+        {
+          "q": "Whose interests does Clark say readers should keep in mind?",
+          "a": "Anthropic sells access to proprietary models. Asked whether governments might limit how capable downloadable models can be, Clark acknowledges his company’s stake in the answer. He thinks a limit is possible and wants a wider public debate. He offers no preferred ceiling.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "The proposed ceiling on open models and Anthropic’s commercial interest",
+          "clip": {
+            "start": 1110,
+            "end": 1146
+          }
         }
       ],
       "check": {
@@ -16626,24 +17327,29 @@
       }
     },
     "oa-competition.s02": {
-      "commentary": "A customer with a credible alternative can leave when a supplier raises prices or imposes unwanted conditions. When customers can leave, rival developers have a reason to improve their products and each supplier has less control. Suppose switching means rebuilding every application that calls the model. Even a cheaper rival might win few customers. Rival developers can gain by launching early, so they may be tempted to shorten testing. The argument for competition turns on how easily people can switch and which shortcuts the rules allow.",
+      "commentary": "A customer with a credible alternative can leave when a supplier raises prices or imposes unwanted conditions. When customers can leave, rival developers have a reason to improve their products and each supplier has less control. Suppose three firms compete to run an AI tutor for a school. The school can switch suppliers. Can it still use the tutor if all three stop serving its country? Jack Clark expects people to run some models privately on their own devices. He leaves open which capabilities will be available that way. A school that can run its own copy has another option when a contract ends.",
       "cites": [
         {
+          "source_id": "r10-cma-fm-technical-update",
+          "locator": "Choice, paragraphs 3.47–3.51, printed pages 54–55",
           "start": 0,
           "end": 229,
-          "quote": "A customer with a credible alternative can leave when a supplier raises prices or imposes unwanted conditions. When customers can leave, rival developers have a reason to improve their products and each supplier has less control.",
-          "source_id": "r10-cma-fm-technical-update",
-          "locator": "Choice, paragraphs 3.47–3.51, printed pages 54–55"
+          "quote": "A customer with a credible alternative can leave when a supplier raises prices or imposes unwanted conditions. When customers can leave, rival developers have a reason to improve their products and each supplier has less control."
         },
         {
-          "start": 351,
-          "end": 439,
-          "quote": "Rival developers can gain by launching early, so they may be tempted to shorten testing.",
-          "source_id": "r10-cepr-safety-competition",
-          "locator": "Public abstract, first-mover advantages and premature deployment"
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark expects people to run some AI privately on their own devices",
+          "clip": {
+            "start": 1146,
+            "end": 1172
+          },
+          "start": 390,
+          "end": 528,
+          "quote": "Jack Clark expects people to run some models privately on their own devices. He leaves open which capabilities will be available that way."
         }
       ],
       "notes_first": [
+        "oa-competition.s02#local-copy",
         "oa-competition.s02#dec1",
         "oa-competition.s02#r8-1"
       ],
@@ -16672,6 +17378,17 @@
             "start": 2142,
             "end": 2217
           }
+        },
+        {
+          "q": "At what point can people run the model themselves?",
+          "a": "Clark describes a pattern. First a developer chooses a few users. Then it lets people connect to the model over the internet. Later, a version may become available to download. He asks whether some capabilities could cause trouble even at the middle stage, when the developer still runs the model.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark distinguishes limited access, hosted services and downloadable models",
+          "clip": {
+            "start": 1052,
+            "end": 1110
+          }
         }
       ],
       "connects": [
@@ -16686,6 +17403,10 @@
         {
           "sentence_id": "competition-mechanism.s06",
           "how": "Amodei thinks customers can reward a safer firm. Who tells the supplier why it won when software chose the model?"
+        },
+        {
+          "sentence_id": "fn-1.s01",
+          "how": "A lab without a leading model can still produce a safety test the leader uses."
         }
       ],
       "check": {
@@ -16697,14 +17418,25 @@
       }
     },
     "oa-competition.s03": {
-      "commentary": "A government might have plenty of suppliers today and still worry about who could supply its hospitals or power network in a crisis. For example, the 2025 US AI Action Plan calls for priority access in a national emergency and for exporting American models, hardware and standards to allies. That explains why a country might care where a system is developed even if its citizens can buy it abroad.",
+      "commentary": "A country might have plenty of suppliers today and still worry about who would supply its hospitals in a crisis. For example, the 2025 US AI Action Plan calls for priority access in a national emergency and for exporting American models, hardware and standards to allies. Asked what Britain should seek in a safety agreement, Clark says there is value in being able to run models independently. He is unsure what terms to recommend. A deal could secure access to a service or the ability to carry on without it.",
       "cites": [
         {
-          "start": 133,
-          "end": 291,
-          "quote": "For example, the 2025 US AI Action Plan calls for priority access in a national emergency and for exporting American models, hardware and standards to allies.",
           "source_id": "r10-us-ai-action-plan",
-          "locator": "Drive Adoption of AI within the Department of Defense, printed p. 12, and Export American AI to Allies and Partners, printed p. 20"
+          "locator": "Drive Adoption of AI within the Department of Defense, printed p. 12, and Export American AI to Allies and Partners, printed p. 20",
+          "start": 113,
+          "end": 271,
+          "quote": "For example, the 2025 US AI Action Plan calls for priority access in a national emergency and for exporting American models, hardware and standards to allies."
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe asks what terms Britain should seek in a safety agreement",
+          "clip": {
+            "start": 974,
+            "end": 1052
+          },
+          "start": 272,
+          "end": 432,
+          "quote": "Asked what Britain should seek in a safety agreement, Clark says there is value in being able to run models independently. He is unsure what terms to recommend."
         }
       ],
       "connects": [
@@ -16723,6 +17455,10 @@
         {
           "sentence_id": "geopolitical-buffer.s04",
           "how": "Amodei turns national competition into a more specific claim: domestic safeguards need to be paired with controls on access abroad."
+        },
+        {
+          "sentence_id": "oa-competition.s02",
+          "how": "If every supplier faces the same restriction, how much protection does a choice of suppliers offer?"
         }
       ],
       "questions": [
@@ -16772,7 +17508,23 @@
         "note_ids": [
           "oa-competition.s03#r8-1"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Could Britain sign a safety agreement and still run the models it needs?",
+          "a": "Manthorpe asks what Britain should insist on if access to a foreign service could be withdrawn. Clark sees value in open weights, the files that let someone with suitable hardware run a model themselves. He says too little is known about the risks to recommend terms for a British deal.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe asks what terms Britain should seek in a safety agreement",
+          "clip": {
+            "start": 974,
+            "end": 1052
+          }
+        }
+      ],
+      "notes_first": [
+        "oa-competition.s03#sovereignty"
+      ]
     },
     "oa-competition.s04": {
       "commentary": "A government can want its own companies to lead and still want their rivals to run good safety tests. Harm can cross borders, so another country’s safeguards can protect people at home. Governments that signed the Bletchley Declaration recognised this shared interest while retaining different national approaches. The harder question is which tests each country can trust the others to carry out.",
@@ -16825,6 +17577,27 @@
           "for": "",
           "source_id": "gatesnotes-ai-transition-2026-08-26",
           "locator": "Build a new system for managing the transition, convening nations and early shared norms"
+        },
+        {
+          "q": "Does Clark say Anthropic is trying to block open models?",
+          "a": "He denies lobbying against open weights and describes the company’s conversations with policymakers as efforts to address risks in both hosted and downloadable models. To check that account, compare the specific rules Anthropic has sought for each kind of release and ask which suppliers could meet them.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe asks about lobbying against open weights",
+          "clip": {
+            "start": 1172,
+            "end": 1216
+          },
+          "also": [
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "The proposed ceiling on open models and Anthropic’s commercial interest",
+              "clip": {
+                "start": 1110,
+                "end": 1146
+              }
+            }
+          ]
         }
       ],
       "check": {
@@ -17156,6 +17929,27 @@
               }
             }
           ]
+        },
+        {
+          "q": "What can a private copy give me that a choice of suppliers cannot?",
+          "a": "Suppose three companies offer a service and each can withdraw it. A local copy that runs on your computer can keep working even if all three leave. Clark expects people to have that option for some AI. Altman also stresses access to computing power. A copy you cannot afford to run is a poor substitute.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark expects people to run some AI privately on their own devices",
+          "clip": {
+            "start": 1146,
+            "end": 1172
+          },
+          "also": [
+            {
+              "source_id": "a16z-altman-dec-2026",
+              "locator": "Altman on open source, access to computing power and multiple providers",
+              "clip": {
+                "start": 476,
+                "end": 538
+              }
+            }
+          ]
         }
       ]
     },
@@ -17445,6 +18239,23 @@
           "source_id": "anthropic-scaling-agents-pdf",
           "pdf_page": 15,
           "locator": "p. 15, Figure 11, elapsed time and output tokens at matched scores across 14 tests"
+        },
+        {
+          "q": "Could a lab respect Clark’s boundary and still cross OpenAI’s?",
+          "a": "Imagine people designing each new model themselves. That rules out the fully automated process Clark opposes. The next model could still be so far ahead of people that it exceeded a limit of the kind OpenAI proposes. One question is who builds the successor. The other is how capable it becomes.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe asks about full self-improvement. Clark says people should retain control",
+          "clip": {
+            "start": 280,
+            "end": 337
+          },
+          "also": [
+            {
+              "source_id": "openai-human-control",
+              "locator": "First principle, limits relative to people"
+            }
+          ]
         }
       ],
       "check": {
@@ -18109,6 +18920,31 @@
                 "start": 3195,
                 "end": 3240
               }
+            }
+          ]
+        },
+        {
+          "q": "Does a company need a lead to afford caution?",
+          "a": "Clark says being ahead makes it easier to spare people for safety work and show rivals what is possible. OpenAI describes paying a competitive price when it paused. Both could be true. Would a company just behind the leader make the same choice if waiting cost it its best chance to catch up?",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark says a lead helps a lab demonstrate a practice that others could adopt",
+          "clip": {
+            "start": 495,
+            "end": 523
+          },
+          "also": [
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "Clark names two choices Anthropic made on its own",
+              "clip": {
+                "start": 471,
+                "end": 495
+              }
+            },
+            {
+              "source_id": "openai-human-control",
+              "locator": "Paragraph on the September pause and its competitive cost"
             }
           ]
         }
@@ -18889,6 +19725,27 @@
               }
             }
           ]
+        },
+        {
+          "q": "Did Clark say nationalisation was inevitable?",
+          "a": "He rephrases the question. Does he expect governments to exercise more control over AI than they do now? Yes. That leaves ownership and approval powers open. OpenAI asks society to set the ultimate limit. Who would have authority to turn that decision into a rule for a particular model?",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark restates the question about nationalisation before answering it",
+          "clip": {
+            "start": 813,
+            "end": 850
+          },
+          "also": [
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "Clark declines to confirm the account of private talks and describes government testing",
+              "clip": {
+                "start": 730,
+                "end": 783
+              }
+            }
+          ]
         }
       ]
     },
@@ -19531,6 +20388,23 @@
                 "start": 4305,
                 "end": 4350
               }
+            }
+          ]
+        },
+        {
+          "q": "Would Clark sign Microsoft’s Humanist AI Code of Conduct?",
+          "a": "Clark says he would need to read it closely. The draft describes AI as subordinate to people and specifies an order of authority for instructions. Clark agrees with keeping people in control. That answer leaves the individual provisions of the code open.",
+          "for": "",
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark says he would have to read the proposed code in detail",
+          "clip": {
+            "start": 1387,
+            "end": 1422
+          },
+          "also": [
+            {
+              "source_id": "microsoft-humanist-ai-code",
+              "locator": "September draft, human control and the chain of command"
             }
           ]
         }
@@ -20422,6 +21296,23 @@
           "start": 2142,
           "end": 2217
         }
+      },
+      {
+        "id": "oa-competition.s02#local-copy",
+        "heading": "Keeping a copy when access ends",
+        "text": "Clark expects people to run some models privately on their own computers. He leaves open which capabilities should be widely available in that form.",
+        "tells": "The option to change providers matters less when the same decision could cut off every provider.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "business"
+        ],
+        "source_id": "clark-sky-news-2026-12-15",
+        "locator": "Clark expects people to run some AI privately on their own devices",
+        "clip": {
+          "start": 1146,
+          "end": 1172
+        }
       }
     ],
     "oa-competition.s05": [
@@ -20933,6 +21824,36 @@
         "status": "on_record",
         "bears": "background",
         "lens": []
+      },
+      {
+        "id": "public-updates.s04#powers",
+        "heading": "Why Clark was wary of new regulators",
+        "text": "Writing in 2024, Clark argued that governments would find it easier to acquire powers over developers than to give them up. He worried in particular about licensing and barriers to entry.",
+        "tells": "Ask what would cause a new inspection power to expire and who could make that decision.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "law"
+        ],
+        "source_id": "clark-import-ai-375",
+        "locator": "Does this change Jack’s thinking about AI policy in 2024? The difficulty of taking powers back"
+      },
+      {
+        "id": "public-updates.s04#disclosure",
+        "heading": "When disclosure may fall short",
+        "text": "Clark says public information helps people design rules without immediately concentrating power. In December 2026 he says a transfer of authority may now be necessary.",
+        "tells": "Knowing a company failed a test leaves a further question about who can require it to act.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "law"
+        ],
+        "source_id": "clark-sky-news-2026-12-15",
+        "locator": "Manthorpe returns to Clark’s warning about giving regulators power",
+        "clip": {
+          "start": 660,
+          "end": 730
+        }
       }
     ],
     "race-to-the-top.s02": [
@@ -21416,6 +22337,19 @@
         "source_id": "anthropic-scaling-agents-pdf",
         "pdf_page": 8,
         "locator": "p. 8, The memory leak on the platform that runs the agents"
+      },
+      {
+        "id": "recursive-speed-limit.s04#problem-given",
+        "heading": "The experiment began with a question chosen by people",
+        "text": "In October Jack Clark cited a test in which models designed experiments and interpreted results. The researchers supplied the question. Clark also cited mathematical progress when he moved his forecast for full self-improvement forward.",
+        "tells": "The test leaves open whether the model could choose the next research question and keep doing so across generations.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "clark-import-ai-476",
+        "locator": "Research taste, the fixed problem in TasteVal and Clark’s revised forecast"
       }
     ],
     "recursive-speed-limit.s08": [
@@ -21615,6 +22549,23 @@
         "source_id": "anthropic-dec10-rd-update",
         "locator": "p. 6, §2, observations and expectations",
         "pdf_page": 6
+      },
+      {
+        "id": "recursive-speed-limit.s06#permission",
+        "heading": "How far Clark would let automation go",
+        "text": "Clark thinks it could become technically possible in 2027 for models to build successive generations without people. He says Anthropic opposes allowing full recursive self-improvement.",
+        "tells": "A lab could accept that boundary and still disagree over how soon a person should be allowed to use the new model for research.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "clark-sky-news-2026-12-15",
+        "locator": "Manthorpe reads back the October forecast. Clark separates ability from permission",
+        "clip": {
+          "start": 288,
+          "end": 322
+        }
       }
     ],
     "public-updates.s01": [
@@ -21661,6 +22612,23 @@
         "source_id": "anthropic-dec10-rd-update",
         "locator": "p. 20, §3.2.2, allocation of staff",
         "pdf_page": 20
+      },
+      {
+        "id": "staffing-shift.s01#rounded-count",
+        "heading": "The scope of Clark’s headcount",
+        "text": "Clark says Anthropic recently allocated about a hundred technical staff to safety and security work. The interview gives no start dates for individual transfers.",
+        "tells": "An allocation and a completed transfer can describe the same person at different stages.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "business"
+        ],
+        "source_id": "clark-sky-news-2026-12-15",
+        "locator": "Clark puts the number reassigned at about a hundred",
+        "clip": {
+          "start": 484,
+          "end": 495
+        }
       }
     ],
     "restricted-computing.s01": [
@@ -21817,6 +22785,23 @@
         "source_id": "anthropic-scaling-agents-pdf",
         "pdf_page": 20,
         "locator": "p. 20, Preparing for many more agent teams, reading time, checks and corrections"
+      },
+      {
+        "id": "recursive-speed-limit.s09#inspect",
+        "heading": "Deciding which steps need human inspection",
+        "text": "Clark compares automation in AI research with manufacturing. He asks which steps people need to check and how the industry could establish that the result was safe.",
+        "tells": "A trial could name one decision a person must take and check that the reviewer had time and evidence to change it.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "clark-sky-news-2026-12-15",
+        "locator": "Manthorpe challenges the race to build. Clark asks which steps people must check",
+        "clip": {
+          "start": 337,
+          "end": 393
+        }
       }
     ],
     "capability-measurement.s01": [
@@ -21953,6 +22938,23 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "locator": "p. 76, §§4.1.1.2–3, held-out tasks and AgentReplay. See also pp. 80–81 on how OpenAI scored inaction.",
         "pdf_page": 77
+      },
+      {
+        "id": "risk-is-shaped.s04#instruction",
+        "heading": "Evidence that would change Claude’s instructions",
+        "text": "Clark says he would accept the interviewer’s proposed change to Claude’s role if he were confident that the evidence showed it was safest and most beneficial to people.",
+        "tells": "A useful comparison would count harmful compliance as well as refusals of reasonable requests.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "clark-sky-news-2026-12-15",
+        "locator": "Manthorpe asks what evidence would make Clark change Claude’s instructions",
+        "clip": {
+          "start": 1441,
+          "end": 1488
+        }
       }
     ],
     "public-updates.s02": [
@@ -22333,6 +23335,23 @@
           "start": 1959,
           "end": 2045
         }
+      },
+      {
+        "id": "oa-competition.s01#interested",
+        "heading": "Anthropic’s interest in a limit",
+        "text": "Clark acknowledges that Anthropic sells proprietary models when asked whether downloadable systems might face a capability ceiling.",
+        "tells": "A proposed restriction can affect both public safety and the competitive position of the company supplying the evidence.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "business"
+        ],
+        "source_id": "clark-sky-news-2026-12-15",
+        "locator": "The proposed ceiling on open models and Anthropic’s commercial interest",
+        "clip": {
+          "start": 1110,
+          "end": 1146
+        }
       }
     ],
     "geopolitical-buffer.s02": [
@@ -22461,6 +23480,23 @@
           "start": 4059,
           "end": 4111
         }
+      },
+      {
+        "id": "oa-purpose.s02#awareness",
+        "heading": "What a test of Claude could tell us",
+        "text": "Asked whether Claude is conscious, Clark says he finds consciousness difficult to define and that Anthropic is trying to develop tests.",
+        "tells": "A model’s ability to solve a problem and its capacity to have an experience are different questions.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "clark-sky-news-2026-12-15",
+        "locator": "Clark on defining and testing for consciousness",
+        "clip": {
+          "start": 1296,
+          "end": 1315
+        }
       }
     ],
     "oa-commitment.s02": [
@@ -22479,6 +23515,120 @@
         "clip": {
           "start": 4520,
           "end": 4623
+        }
+      }
+    ],
+    "fn-1.s01": [
+      {
+        "id": "fn-1.s01#second-place",
+        "heading": "What a leading company can demonstrate",
+        "text": "Manthorpe quotes the view that safety work requires first place. Clark says leading companies can demonstrate how they deal with new capabilities as they appear.",
+        "tells": "A lab can set a useful example while a rival or an independent organisation supplies the test it uses.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "clark-sky-news-2026-12-15",
+        "locator": "Manthorpe quotes an executive on second place. Clark explains the value of an example",
+        "clip": {
+          "start": 450,
+          "end": 471
+        }
+      }
+    ],
+    "leadership-tension.s01": [
+      {
+        "id": "leadership-tension.s01#showing-others",
+        "heading": "What a lead buys, in Clark’s account",
+        "text": "Clark says Anthropic’s position made it easier to take steps other labs could copy and to produce evidence for policymakers. He says some firms have followed its example.",
+        "tells": "To measure that influence, identify a rival that changed its practice and what it did differently as a result.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "clark-sky-news-2026-12-15",
+        "locator": "Clark says a lead helps a lab demonstrate a practice that others could adopt",
+        "clip": {
+          "start": 495,
+          "end": 523
+        }
+      }
+    ],
+    "safety-levers.s05": [
+      {
+        "id": "safety-levers.s05#horizon",
+        "heading": "The question before the opening clip",
+        "text": "Manthorpe asks Clark to think about the next two years before asking about extinction. Clark says people are resilient and calls his earlier remark too flippant.",
+        "tells": "A comparison with a longer forecast needs the same time horizon and the same definition of harm.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "clark-sky-news-2026-12-15",
+        "locator": "Manthorpe sets a two-year horizon before asking about extinction",
+        "clip": {
+          "start": 523,
+          "end": 563
+        }
+      }
+    ],
+    "embedded-evaluators.s03": [
+      {
+        "id": "embedded-evaluators.s03#thresholds",
+        "heading": "Helping to set the threshold",
+        "text": "Clark wants independent testing and a role for government officials in deciding how strong the evidence must be before release.",
+        "tells": "An examiner can help design a test without having the final say when the company disputes the result.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "law"
+        ],
+        "source_id": "clark-sky-news-2026-12-15",
+        "locator": "Clark distinguishes pre-release testing from helping to set release thresholds",
+        "clip": {
+          "start": 778,
+          "end": 813
+        }
+      }
+    ],
+    "oa-benefits.s03": [
+      {
+        "id": "oa-benefits.s03#sector",
+        "heading": "The same gain can mean different things for workers",
+        "text": "Clark says productivity could rise in sectors where employment grows, stays flat or falls. He wants governments to follow how exposed different sectors are to AI.",
+        "tells": "The national employment total can conceal which workers have to change jobs.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "clark-sky-news-2026-12-15",
+        "locator": "Clark describes three ways employment could respond to higher productivity",
+        "clip": {
+          "start": 881,
+          "end": 950
+        }
+      }
+    ],
+    "oa-competition.s03": [
+      {
+        "id": "oa-competition.s03#sovereignty",
+        "heading": "When a country relies on a foreign provider",
+        "text": "Asked about a British safety agreement, Clark says models people can run for themselves have economic value for a country. He leaves the terms he would seek unresolved.",
+        "tells": "The ability to use a foreign service today and the ability to continue using it in a dispute can have different values.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "international"
+        ],
+        "source_id": "clark-sky-news-2026-12-15",
+        "locator": "Manthorpe asks what terms Britain should seek in a safety agreement",
+        "clip": {
+          "start": 974,
+          "end": 1052
         }
       }
     ]
@@ -25898,6 +27048,227 @@
         "oa-limits.s01",
         "oa-safeguards.s03",
         "recursive-speed-limit.s04"
+      ]
+    },
+    {
+      "id": "clark-regulatory-power-2024-06-03",
+      "start": "2024-06-03",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Jack Clark",
+      "title": "Clark asks how a regulator would give up power",
+      "text": "In his newsletter, Jack Clark warns that governments could keep powers long after the problem that justified them had changed. He questions the costs of licensing developers and restricting access to open models.",
+      "limit": "Clark identifies risks in the proposed rules. He also recognises the problems their advocates are trying to solve.",
+      "sources": [
+        {
+          "source_id": "clark-import-ai-375",
+          "locator": "Does this change Jack’s thinking about AI policy in 2024? The difficulty of taking powers back"
+        }
+      ],
+      "sentences": [
+        "public-updates.s04",
+        "collective-action.s06",
+        "oa-competition.s02"
+      ],
+      "context": []
+    },
+    {
+      "id": "clark-rsi-forecast-2026-10-12",
+      "start": "2026-10-12",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Jack Clark",
+      "title": "Clark moves his forecast for full self-improvement forward",
+      "text": "Clark now thinks it more likely that full recursive self-improvement will become possible in 2027 than in 2028. He points to progress in mathematics and to models designing experiments and interpreting results.",
+      "limit": "In the test Clark describes, people supplied the research problem. His forecast goes beyond the experiment.",
+      "sources": [
+        {
+          "source_id": "clark-import-ai-476",
+          "locator": "Research taste, the fixed problem in TasteVal and Clark’s revised forecast"
+        }
+      ],
+      "sentences": [
+        "recursive-speed-limit.s04",
+        "recursive-speed-limit.s05"
+      ],
+      "context": []
+    },
+    {
+      "id": "sky-news-clark-interview-2026-12-15",
+      "start": "2026-12-15",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Jack Clark and Rowland Manthorpe on Sky News",
+      "title": "Clark draws a line between what labs could do and what they should allow",
+      "text": "Anthropic co-founder Jack Clark tells Sky News he is more confident that full recursive self-improvement could become possible in 2027. He says developers should keep people in control and calls for binding rules.",
+      "limit": "Sky News published the interview on this date. Clark gives no probability for his forecast. He declines to confirm a report about federal approval before release.",
+      "sources": [
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe reads back the October forecast. Clark separates ability from permission",
+          "clip": {
+            "start": 288,
+            "end": 322
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark says people should stay in control even if full self-improvement becomes possible",
+          "clip": {
+            "start": 302,
+            "end": 337
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe returns to Clark’s warning about giving regulators power",
+          "clip": {
+            "start": 660,
+            "end": 730
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark distinguishes pre-release testing from helping to set release thresholds",
+          "clip": {
+            "start": 778,
+            "end": 813
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe quotes an executive on second place. Clark explains the value of an example",
+          "clip": {
+            "start": 450,
+            "end": 471
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark says a lead helps a lab demonstrate a practice that others could adopt",
+          "clip": {
+            "start": 495,
+            "end": 523
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark wants governments to bind developers and slow the pace",
+          "clip": {
+            "start": 151,
+            "end": 208
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe asks what terms Britain should seek in a safety agreement",
+          "clip": {
+            "start": 974,
+            "end": 1052
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark expects people to run some AI privately on their own devices",
+          "clip": {
+            "start": 1146,
+            "end": 1172
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe sets a two-year horizon before asking about extinction",
+          "clip": {
+            "start": 523,
+            "end": 563
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe asks what evidence would make Clark change Claude’s instructions",
+          "clip": {
+            "start": 1441,
+            "end": 1488
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark names two choices Anthropic made on its own",
+          "clip": {
+            "start": 471,
+            "end": 495
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "The proposed ceiling on open models and Anthropic’s commercial interest",
+          "clip": {
+            "start": 1110,
+            "end": 1146
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe asks about a G20 agreement on safety",
+          "clip": {
+            "start": 850,
+            "end": 881
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark restates the question about nationalisation before answering it",
+          "clip": {
+            "start": 813,
+            "end": 850
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Manthorpe challenges the race to build. Clark asks which steps people must check",
+          "clip": {
+            "start": 337,
+            "end": 393
+          }
+        },
+        {
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "Clark calls for binding law alongside voluntary action",
+          "clip": {
+            "start": 637,
+            "end": 660
+          }
+        }
+      ],
+      "sentences": [
+        "recursive-speed-limit.s05",
+        "recursive-speed-limit.s06",
+        "public-updates.s04",
+        "embedded-evaluators.s03",
+        "fn-1.s01",
+        "leadership-tension.s01",
+        "collective-action.s06",
+        "oa-competition.s03",
+        "oa-competition.s02",
+        "safety-levers.s05",
+        "risk-is-shaped.s04",
+        "evaluator-access.s01",
+        "oa-competition.s01",
+        "september-plan.s01",
+        "oa-measurement.s03",
+        "recursive-speed-limit.s09"
+      ],
+      "context": [
+        "oa-limits.s01",
+        "oa-safeguards.s02",
+        "oa-competition.s06",
+        "staffing-shift.s01"
       ]
     }
   ],
@@ -30101,7 +31472,8 @@
         "risk-is-shaped.s01#astra-scope",
         "safety-levers.s03#look-back",
         "risk-is-shaped.s04#replay",
-        "safety-levers.s03#astra-context"
+        "safety-levers.s03#astra-context",
+        "risk-is-shaped.s04#instruction"
       ],
       "race-to-top": [
         "race-to-the-top.s03#7",
@@ -30113,7 +31485,9 @@
         "leadership-tension.s01#r8-1",
         "leadership-tension.s01#1",
         "leadership-tension.s01#3",
-        "leadership-tension.s03#own-choices"
+        "leadership-tension.s03#own-choices",
+        "fn-1.s01#second-place",
+        "leadership-tension.s01#showing-others"
       ],
       "speed-pressure": [
         "case-for-pacing.s01#old-scores",
@@ -30152,7 +31526,8 @@
       ],
       "evaluator-policy": [
         "embedded-evaluators.s01#r8-1",
-        "embedded-evaluators.s01#3"
+        "embedded-evaluators.s01#3",
+        "embedded-evaluators.s03#thresholds"
       ],
       "waiting-period-policy": [
         "recursive-speed-limit.s08#repeated-wait",
@@ -30284,7 +31659,8 @@
         "recursive-speed-limit.s09#r8-1",
         "fourteen-day-experiment.s04#r10-1",
         "recursive-speed-limit.s09#decision-after-review",
-        "recursive-speed-limit.s09#reading-time"
+        "recursive-speed-limit.s09#reading-time",
+        "recursive-speed-limit.s09#inspect"
       ],
       "safety-work-exception": [
         "fn-3.s01#r8-1",
@@ -30300,7 +31676,8 @@
         "safety-levers.s06#3",
         "safety-levers.s06#1",
         "safety-levers.s06#next-step",
-        "safety-levers.s06#higher-standard"
+        "safety-levers.s06#higher-standard",
+        "safety-levers.s05#horizon"
       ],
       "smaller-research-continues": [
         "fn-8.s01#posttraining",
@@ -30322,7 +31699,8 @@
         "oa-purpose.s01#r10-1",
         "oa-purpose.s01#physics",
         "oa-benefits.s04#r10-1",
-        "oa-purpose.s02#right-answer"
+        "oa-purpose.s02#right-answer",
+        "oa-purpose.s02#awareness"
       ],
       "oa-ai-benefits": [
         "oa-benefits.s01#value-of-work",
@@ -30390,7 +31768,8 @@
         "oa-competition.s06#r8-3",
         "oa-competition.s06#other-ingredients",
         "oa-competition.s06#common-input",
-        "oa-competition.s02#default-model"
+        "oa-competition.s02#default-model",
+        "oa-competition.s02#local-copy"
       ],
       "oa-conditional-stop": [
         "oa-commitment.s01#altman-control",
@@ -30399,17 +31778,20 @@
       "oa-society-chooses-limit": [
         "oa-measurement.s03#r8-1",
         "oa-measurement.s03#dec1",
-        "oa-measurement.s03#equal-vote"
+        "oa-measurement.s03#equal-vote",
+        "oa-benefits.s03#sector"
       ],
       "oa-three-interests": [
         "oa-competition.s02#r8-1",
         "oa-competition.s03#r8-1",
         "oa-competition.s04#r8-1",
-        "oa-competition.s01#first-call"
+        "oa-competition.s01#first-call",
+        "oa-competition.s01#interested"
       ],
       "oa-national-stakes": [
         "oa-competition.s03#r8-1",
-        "oa-competition.s03#r8-2"
+        "oa-competition.s03#r8-2",
+        "oa-competition.s03#sovereignty"
       ],
       "oa-shared-interest": [
         "oa-competition.s04#r8-1",
@@ -30468,7 +31850,9 @@
         "recursive-speed-limit.s01#intent",
         "recursive-speed-limit.s01#two-loops",
         "recursive-speed-limit.s03#two-clocks",
-        "recursive-speed-limit.s04#platform-fix"
+        "recursive-speed-limit.s04#platform-fix",
+        "recursive-speed-limit.s04#problem-given",
+        "recursive-speed-limit.s06#permission"
       ],
       "safety-review-methods": [
         "algorithm-safety-review.s01#earlier-build",
@@ -30483,7 +31867,8 @@
       ],
       "redirect-research": [
         "staffing-shift.s01#moves",
-        "staffing-shift.s01#3"
+        "staffing-shift.s01#3",
+        "staffing-shift.s01#rounded-count"
       ],
       "defensive-work": [
         "safety-levers.s04#1",
@@ -30499,7 +31884,9 @@
       "public-account": [
         "public-updates.s01#risk-alignment",
         "public-updates.s01#risk-rd",
-        "public-updates.s01#r8-1"
+        "public-updates.s01#r8-1",
+        "public-updates.s04#powers",
+        "public-updates.s04#disclosure"
       ],
       "hiring-pressure": [
         "competition-mechanism.s03#1",
@@ -30532,10 +31919,10 @@
         }
       },
       "research-feedback>oa-understanding-control": {
-        "question": "Who could find a mistake in the second generation?",
-        "reason": "Suppose a researcher understands the first improvement and delegates the next ten. Ask them to reconstruct one of the later decisions and spot a planted mistake without the model’s help.",
+        "question": "Who chose the second experiment?",
+        "reason": "A team gives a model a problem and checks the result. Next time the model picks the problem, chooses the test and decides what counts as success. Can a person still explain why this question came first and spot a promising line of work the model ignored?",
         "notes": {
-          "amodei": "recursive-speed-limit.s04#successive-decisions",
+          "amodei": "recursive-speed-limit.s04#problem-given",
           "openai": "oa-limits.s02#learning"
         }
       },
@@ -30604,11 +31991,11 @@
         }
       },
       "leadership-tradeoff>oa-competition-disperses-power": {
-        "question": "Could a rival afford to reject the leader’s test?",
-        "reason": "Suppose three companies sell models but all depend on one supplier. Ask what happens to the firm that disputes the supplier’s safety standard. Whether it can switch suppliers matters as much as the number of brands.",
+        "question": "If the leader left, could its customers and its rivals carry on?",
+        "reason": "Suppose a leading lab demonstrates a safety test, then withdraws its service from a country. Could another lab reproduce the test? Could a school keep running its tutor? The answer could be yes for the rival and no for the school. A safety practice can spread even as customers grow more dependent on one supplier.",
         "notes": {
-          "amodei": "leadership-tension.s01#3",
-          "openai": "oa-competition.s06#r8-2"
+          "amodei": "leadership-tension.s01#showing-others",
+          "openai": "oa-competition.s02#local-copy"
         }
       },
       "hiring-pressure>oa-competitive-pressure": {
@@ -30700,11 +32087,11 @@
         }
       },
       "export-buffer>oa-national-stakes": {
-        "question": "What would count as buying time?",
-        "reason": "Name the safety work a lead is meant to protect and give it a completion date. Even a policy that preserves a lead can fail that test if the work never gets done.",
+        "question": "Which capabilities could an ally still use on its own?",
+        "reason": "Take a country that depends on a foreign firm for a public service. If the supplier withdraws, can the country switch providers? If it has a copy of the model, does it have the equipment to run it? A lead for a group of allies can coexist with dependence inside that group.",
         "notes": {
           "amodei": "geopolitical-buffer.s04#dec1",
-          "openai": "oa-competition.s03#r8-2"
+          "openai": "oa-competition.s03#sovereignty"
         }
       },
       "evaluator-policy>oa-monitorability": {
@@ -30900,10 +32287,10 @@
         }
       },
       "public-account>oa-publish-loss": {
-        "question": "Could a reader reconstruct the decision from the chart?",
-        "reason": "Pick a date on the published series. What did staff know then, which decision followed and did the company revise its judgement later? A score alone supplies none of that history.",
+        "question": "What could an outsider do with a warning in a public chart?",
+        "reason": "Pick a change in the published scores and reconstruct what the lab knew when it decided to carry on. If an independent reviewer thinks the change warrants another test, can anyone require one? Disclosure gives the reviewer evidence. The power to reopen a decision has to come from somewhere else.",
         "notes": {
-          "amodei": "public-updates.s01#risk-alignment",
+          "amodei": "public-updates.s04#disclosure",
           "openai": "oa-reported-pause.s04#r8-1"
         }
       },
@@ -31191,6 +32578,10 @@
         {
           "text": "Yudkowsky’s objection concerns the distance still to go. A check can help and still leave far too much risk.",
           "voice": "against:s-d154fa7ff2"
+        },
+        {
+          "text": "Clark would change the role Claude is taught if evidence favoured it. Fewer refusals could mean more help or more harmful compliance.",
+          "note": "risk-is-shaped.s04#instruction"
         }
       ],
       "race-to-top": [
@@ -31219,6 +32610,10 @@
         {
           "text": "Even a good estimate of how much faster research went inside Anthropic measures only one side of that bargain.",
           "note": "leadership-tension.s01#1"
+        },
+        {
+          "text": "Clark says a lead makes experiments in safety easier. His argument depends on a rival seeing enough of the experiment to learn from it.",
+          "note": "leadership-tension.s01#showing-others"
         }
       ],
       "speed-pressure": [
@@ -31319,6 +32714,10 @@
         },
         {
           "text": "Ask an evaluator what they could establish with the additional records that they could never have learnt from the model’s answers."
+        },
+        {
+          "text": "Clark wants officials to help set the release threshold. The authority to settle a disputed result is a separate choice.",
+          "note": "embedded-evaluators.s03#thresholds"
         }
       ],
       "waiting-period-policy": [
@@ -31817,6 +33216,10 @@
         {
           "text": "Ackman asks what a rival could buy. Several carmakers could survive even if they all had to buy from the same lab.",
           "note": "oa-competition.s06#common-input"
+        },
+        {
+          "text": "Clark adds the option of using a model without a supplier. Would customers have the equipment and the right to keep using their copy?",
+          "note": "oa-competition.s02#local-copy"
         }
       ],
       "oa-conditional-stop": [
@@ -31944,6 +33347,10 @@
         {
           "text": "Amodei says a gap in understanding he could accept today could be decisive for a more capable model. A past approval gives no fixed tolerance to carry forward.",
           "note": "safety-levers.s06#higher-standard"
+        },
+        {
+          "text": "Manthorpe asks about the next two years. Clark says extinction feels unrealistic to him. He gives no probability over a longer period.",
+          "note": "safety-levers.s05#horizon"
         }
       ],
       "smaller-research-continues": [
@@ -31999,6 +33406,10 @@
         {
           "text": "In Amodei’s example the same firm wanted to cooperate with its rivals, consult its government and warn the public. Who should decide how long the last group waits?",
           "note": "oa-competition.s01#first-call"
+        },
+        {
+          "text": "Clark acknowledges that a seller of proprietary models has a stake in the rules for downloadable rivals.",
+          "note": "oa-competition.s01#interested"
         }
       ],
       "oa-national-stakes": [
@@ -32012,6 +33423,10 @@
         },
         {
           "text": "The size of the national advantage depends in part on how quickly an agency can put the system to useful work."
+        },
+        {
+          "text": "For a country buying AI abroad, Clark raises another question. What could its institutions still run if access to the service ended?",
+          "note": "oa-competition.s03#sovereignty"
         }
       ],
       "oa-shared-interest": [
@@ -32150,6 +33565,10 @@
         {
           "text": "Anthropic describes a second route. Agents that change their own tools can make a team more effective before the underlying model changes.",
           "note": "recursive-speed-limit.s01#two-loops"
+        },
+        {
+          "text": "Clark moved his forecast forward partly because of a test in which researchers still chose the problem. Who would choose it next time?",
+          "note": "recursive-speed-limit.s04#problem-given"
         }
       ],
       "safety-review-methods": [
@@ -32193,6 +33612,10 @@
         },
         {
           "text": "Comparing staff counts alone misses the duration. How many months of work did each move add to the safety effort?"
+        },
+        {
+          "text": "Clark gives a rounded headcount. The number of people available for safety work on a given day depends on when they actually changed jobs.",
+          "note": "staffing-shift.s01#rounded-count"
         }
       ],
       "defensive-work": [
@@ -32237,6 +33660,10 @@
         },
         {
           "text": "A reader following only changes of label would catch the second development and miss the first."
+        },
+        {
+          "text": "Clark values disclosure partly because it gives outsiders evidence without transferring power. By December he thinks that transfer may be necessary too.",
+          "note": "public-updates.s04#disclosure"
         }
       ],
       "hiring-pressure": [
@@ -32376,6 +33803,15 @@
           "event_id": "amodei-60-minutes-2026-12-09",
           "source_index": 25,
           "text": "Douthat asks whether voters might leave more and more decisions to an obedient AI because they like the results. Understanding the advice might be insufficient to preserve control.",
+          "pair_ids": [
+            "research-feedback>oa-understanding-control"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "sky-news-clark-interview-2026-12-15",
+          "source_index": 1,
+          "text": "Clark opposes letting models build successive generations on their own. People could still direct the work and build something beyond their ability to understand.",
           "pair_ids": [
             "research-feedback>oa-understanding-control"
           ]
@@ -32779,6 +34215,15 @@
           "pair_ids": [
             "public-trust>oa-comparable-practice"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "sky-news-clark-interview-2026-12-15",
+          "source_index": 11,
+          "text": "Clark cites the decision to invite outside evaluators as one Anthropic could take on its own. Does each lab let its visitors see the same things?",
+          "pair_ids": [
+            "embedded-access-example>oa-comparable-practice"
+          ]
         }
       ],
       "crux": "A lab lets an outside team see its records. Can that team choose whom to interview, publish a disagreement or hold up the next run? Amodei proposes a right of access. OpenAI leaves the choice of reviewer open.",
@@ -32989,6 +34434,15 @@
             "sensitive-review>oa-comparable-practice",
             "sensitive-review>oa-safeguards-first"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "sky-news-clark-interview-2026-12-15",
+          "source_index": 2,
+          "text": "Clark values disclosure because people can use the evidence without giving a new institution power. He now thinks some transfer of power may be necessary.",
+          "pair_ids": [
+            "public-account>oa-publish-loss"
+          ]
         }
       ]
     },
@@ -33048,6 +34502,15 @@
           "event_id": "amodei-60-minutes-2026-12-09",
           "source_index": 18,
           "text": "Asked how his proposals translate into lobbying in Washington, Amodei describes endorsing the direction of two California bills while reserving judgement on particular provisions.",
+          "pair_ids": [
+            "common-rules>oa-compete-coordinate"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "sky-news-clark-interview-2026-12-15",
+          "source_index": 16,
+          "text": "Clark wants binding law alongside the measures a company takes voluntarily. A shared test alone cannot require a developer to act on its result.",
           "pair_ids": [
             "common-rules>oa-compete-coordinate"
           ]
@@ -33233,6 +34696,15 @@
           "pair_ids": [
             "blocking-authority>oa-society-chooses-limit"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "sky-news-clark-interview-2026-12-15",
+          "source_index": 14,
+          "text": "Asked about nationalisation, Clark predicts greater government control. He leaves the exact powers open.",
+          "pair_ids": [
+            "blocking-authority>oa-society-chooses-limit"
+          ]
         }
       ],
       "sides": {
@@ -33348,6 +34820,15 @@
           "event_id": "anthropic-scaling-agents-2026-12-15",
           "source_index": 3,
           "text": "In a later study Anthropic gave each team the same total agent-hours and measured elapsed time and output tokens separately. To isolate the benefit of cooperation we would still want a group of agents working independently on the same budget.",
+          "pair_ids": [
+            "independent-audit-policy>oa-standard-design"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "sky-news-clark-interview-2026-12-15",
+          "source_index": 3,
+          "text": "Clark wants officials to help test models and set release thresholds. Amodei’s proposal goes further by giving government power to stop a release.",
           "pair_ids": [
             "independent-audit-policy>oa-standard-design"
           ]
@@ -33606,6 +35087,15 @@
           "pair_ids": [
             "coordinate-with-controls>oa-shared-interest"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "sky-news-clark-interview-2026-12-15",
+          "source_index": 13,
+          "text": "Clark sees voluntary commitments as a possible start for a wider agreement among countries. He gives no test for knowing whether a government has kept its word.",
+          "pair_ids": [
+            "coordinate-with-controls>oa-shared-interest"
+          ]
         }
       ],
       "sides": {
@@ -33762,6 +35252,15 @@
           "pair_ids": [
             "leadership-tradeoff>oa-competition-disperses-power"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "sky-news-clark-interview-2026-12-15",
+          "source_index": 5,
+          "text": "Clark says a lead makes it easier for a company to try practices that others can copy. The test is what a rival can still do after the leader withdraws.",
+          "pair_ids": [
+            "leadership-tradeoff>oa-competition-disperses-power"
+          ]
         }
       ]
     },
@@ -33780,6 +35279,15 @@
           "event_id": "amodei-60-minutes-2026-12-09",
           "source_index": 17,
           "text": "Amodei wants a US lead partly to make negotiation possible. Douthat asks why the country behind would ever stop trying to catch up.",
+          "pair_ids": [
+            "export-buffer>oa-national-stakes"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "sky-news-clark-interview-2026-12-15",
+          "source_index": 7,
+          "text": "Asked about Britain, Clark gives weight to the ability to run a model independently of a foreign supplier. He leaves open what Britain should ask for in a deal.",
           "pair_ids": [
             "export-buffer>oa-national-stakes"
           ]
@@ -35052,6 +36560,28 @@
         }
       ],
       "sentence_id": "recursive-speed-limit.s08"
+    },
+    "sky-news-clark-interview-2026-12-15": {
+      "title": "Which decision should stay with a person?",
+      "text": "Clark thinks a lab may soon be able to hand over the work of building successive models. He wants people to decide which steps need checking. He also wants government officials to help set release thresholds. The choice to start another training run can come long before there is a product to release.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "5:02–5:37 · Clark says people should stay in control even if full self-improvement becomes possible"
+        },
+        {
+          "source_index": 15,
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "5:37–6:33 · Manthorpe challenges the race to build. Clark asks which steps people must check"
+        },
+        {
+          "source_index": 3,
+          "source_id": "clark-sky-news-2026-12-15",
+          "locator": "12:58–13:33 · Clark distinguishes pre-release testing from helping to set release thresholds"
+        }
+      ],
+      "sentence_id": "recursive-speed-limit.s06"
     }
   }
 }

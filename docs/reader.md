@@ -93,6 +93,8 @@ On **Questions**, open **Scaling agents at Anthropic** for the 15 December repor
 
 To read along with a recording, open **Interview guide** from a timed source or choose an interview on **Questions**. **Read all answers** shows the commentary in place. A time opens the recording. A question opens the relevant sentence and its answer. A question with several clips appears once, at its main citation in that interview. Search a supporting timestamp to bring that clip up instead. The address keeps the interview, essay filter, search and answer display, as in `#/questions?s=amodei-60-minutes-extended&answers=1`.
 
+On **Questions**, choose **Jack Clark on Sky News**. Search for `8:43` to hear the time frame Rowland Manthorpe sets before asking about extinction. The answer beside Amodei’s sentence also links to the opening edit. Search for `2028` to find Clark’s earlier prediction and open his October newsletter beside the essay.
+
 On **Questions**, search for words in a question, an answer or the supporting reference. A matched answer shows the relevant words below the question. A matched reference links to its entry in Sources. Try a score such as `82.89` or an interview time such as `7:49`. **General** shows questions with no specialist audience. Each filter counts the results you would see with the other filters still applied. Copy the address to share that list.
 
 When you open an answer, a research note or a numbered citation, you can copy the address and return to that spot. Pressing `e` twice in a comparison takes you back to your original sentence, even if several passages speak to the same point.

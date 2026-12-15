@@ -278,6 +278,16 @@ chart labels. The PDF supplies stable page references. The publication event is 
 the controlled tests name the teams, the outcome and the time allowed. The estimated
 volume in Figure 8 and the elapsed times in Figures 9–11 answer different questions.
 
+[Sky News’s full interview with Jack Clark](https://www.youtube.com/watch?v=4JYEDaWYfY0)
+uses the 15 December 2026 publication date. The supplied transcript matches
+the English captions of this edition at whole-second precision. The guide
+uses the question at 8:43 as the primary reference for the exchange about
+extinction. The same answer cites the six-second opening edit separately.
+[Clark’s June 2024 discussion of regulation](https://jack-clark.net/2024/06/03/import-ai-375-gpt-2-five-years-later-decentralized-training-new-ways-of-thinking-about-consciousness-and-ai/)
+and [his October 2026 forecast](https://jack-clark.net/2026/10/12/import-ai-476-creativity-and-rsi-worse-than-china-open-weight-models-ai-goes-to-space/)
+have their own dates on the timeline. The earlier pieces and the interview
+give three accounts from the same speaker.
+
 ### Map and comparison links
 
 The overlay can add `argument.nodes_added`, revise existing `nodes` and retire an inherited

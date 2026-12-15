@@ -9,11 +9,11 @@ import { href, navigate, type QuestionKey, type Route } from "../router";
 import { excerpt, includesTerm, words } from "../SearchPalette";
 import { OutGlyph } from "../read/glyphs";
 import { placeLabels, sentenceLabel } from "../sources/where";
-import { AGENT_REPORT, EVIDENCE, INTERVIEWS, INTERVIEW_PARTS, REPORT_PARTS, QUESTIONS, READER, SEARCH } from "../words";
+import { AGENT_REPORT, EVIDENCE, INTERVIEWS, type ReadingGuide, QUESTIONS, READER, SEARCH } from "../words";
 import "./questions.css";
 
 const KINDS: ReaderKind[] = ["", ...Object.keys(READER) as ReaderKind[]];
-const GUIDES = [...Object.values(INTERVIEWS), AGENT_REPORT];
+const GUIDES: ReadingGuide[] = [...Object.values(INTERVIEWS), AGENT_REPORT];
 const SIDES: EditionId[] = ["amodei", "openai"];
 
 interface Reference {
@@ -111,7 +111,7 @@ export function QuestionsPage({ route }: { route: Route }) {
   const documents = useMemo(() => [...(sources ?? []), ...(cited ?? [])], [sources, cited]);
   const document = documents.find((item) => item.id === source);
   const guide = GUIDES.find((item) => item.source === source);
-  const article = guide === AGENT_REPORT && documents.find((item) => item.id === AGENT_REPORT.article);
+  const article = guide?.article && documents.find((item) => item.id === guide.article);
   const report = guide === AGENT_REPORT || document?.locations?.some((location) => "page" in location);
   const all = useMemo(() => {
     const index = questionIndex(rows ?? [], documents, checks);
@@ -135,8 +135,7 @@ export function QuestionsPage({ route }: { route: Route }) {
       <h1 className="page__title">{source ? guide?.title ?? document?.title ?? QUESTIONS.guide : QUESTIONS.title}</h1>
       {source ? (
         <p className="page__lede">
-          {guide === INTERVIEWS.amodei && QUESTIONS.guideIntro + " "}
-          {guide === AGENT_REPORT && AGENT_REPORT.intro + " "}
+          {guide?.intro && guide.intro + " "}
           {report ? QUESTIONS.reportHelp : QUESTIONS.guideHelp}
         </p>
       ) : rows && <p className="page__lede">{checks ? QUESTIONS.checkIntro(all.length) : QUESTIONS.intro(all.length)}</p>}
@@ -203,7 +202,7 @@ export function QuestionsPage({ route }: { route: Route }) {
         </div>
       )}
 
-      {!loading && source && <GuideQuestions source={source} shown={shown} answers={answers} tokens={tokens} />}
+      {!loading && source && <GuideQuestions guide={guide} shown={shown} answers={answers} tokens={tokens} />}
       {!loading && !source && SIDES.filter((id) => !only || only === id).map((id) => {
         const edition = corpus.editions[id];
         const mine = shown.filter((each) => each.edition === id);
@@ -256,12 +255,11 @@ export function QuestionsPage({ route }: { route: Route }) {
   );
 }
 
-function GuideQuestions({ source, shown, answers, tokens }: {
-  source: string; shown: ReturnType<typeof filterQuestions>; answers: boolean; tokens: string[];
+function GuideQuestions({ guide, shown, answers, tokens }: {
+  guide?: ReadingGuide; shown: ReturnType<typeof filterQuestions>; answers: boolean; tokens: string[];
 }) {
   const corpus = useCorpus();
-  const parts = source === INTERVIEWS.amodei.source ? [...INTERVIEW_PARTS].reverse()
-    : source === AGENT_REPORT.source ? [...REPORT_PARTS].reverse() : [];
+  const parts = guide?.parts ? [...guide.parts].reverse() : [];
   const groups = new Map<string, typeof shown>();
   // A search may pick out a supporting passage. Show its actual location.
   const passage = (each: typeof shown[number]) => each.ref ?? each.refs[0];
