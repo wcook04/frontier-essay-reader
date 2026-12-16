@@ -586,3 +586,16 @@ export const TOUR = {
   close: "Close the tour",
   count: (step: number, of: number) => `Step ${step} of ${of}`,
 };
+
+/** Each page's name, as it follows "Back to". */
+export const PLACE: Record<"amodei" | "openai" | "questions" | "background" | "glossary" | "compare" | "map" | "sources" | "timeline", string> = {
+  amodei: "Amodei’s essay",
+  openai: "OpenAI’s essay",
+  questions: "Questions",
+  background: "Background",
+  glossary: "the Glossary",
+  compare: "Compare",
+  map: "the Reasoning map",
+  sources: "Sources",
+  timeline: "the Timeline",
+};

@@ -21,6 +21,7 @@
 //   #/glossary?t=<term>               every defined term; t opens one
 
 import { useSyncExternalStore } from "react";
+import { wayState } from "./way/way";
 import type { EditionId, EventKind, NoteRef, ReaderKind } from "./api";
 import { EVENT_KIND, READER } from "./words";
 
@@ -197,7 +198,7 @@ export function href(route: Route): string {
 export function navigate(route: Route, options: { replace?: boolean; fromQuestion?: boolean } = {}): void {
   const next = href(route);
   if (next === window.location.hash) return;
-  if (options.replace) window.history.replaceState(null, "", next);
+  if (options.replace) window.history.replaceState(wayState(), "", next);
   else window.history.pushState(options.fromQuestion ? { questionOrigin: window.location.hash } : null, "", next);
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }

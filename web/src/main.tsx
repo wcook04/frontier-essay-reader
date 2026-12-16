@@ -12,6 +12,20 @@ import "./styles/app.css";
 import { App } from "./App";
 import { CorpusProvider } from "./corpus";
 import { watchLongLines } from "./longLines";
+import { parse } from "./router";
+import { installWay } from "./way/way";
+import { PLACE } from "./words";
+
+installWay({
+  page: (hash) => {
+    const route = parse(hash);
+    return route.view === "read" ? `read:${route.edition}` : route.view;
+  },
+  label: (hash) => {
+    const route = parse(hash);
+    return route.view === "read" ? PLACE[route.edition] : PLACE[route.view];
+  },
+});
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

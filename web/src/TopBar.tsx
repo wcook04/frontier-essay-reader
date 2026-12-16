@@ -12,6 +12,7 @@ import { SiteMark } from "./SiteMark";
 import { MAP_SHORT } from "./words";
 import { tour, useTour } from "./tourState";
 import { warmTour } from "./tour/preload";
+import { WayBack } from "./way/WayBack";
 
 /** Will Cook's home page and his reading library, as every one of his reader sites links them. */
 const HOME = "https://wcook04.github.io/";
@@ -136,7 +137,7 @@ export function TopBar({ route, onSearch, onAbout }: { route: Route; onSearch():
   const corpus = useCorpus();
   const scheme = useScheme();
   const matching = usePeer();
-  const { done } = useTour();
+  const { done, running: touring } = useTour();
   // Pointer on the "?" or focus there: fetch everything the tour shows, so no step waits to load.
   const { manifest } = useCorpus();
   const warm = () => warmTour(manifest);
@@ -194,6 +195,8 @@ export function TopBar({ route, onSearch, onAbout }: { route: Route; onSearch():
         ))}
         <More route={route} to={to} onSearch={onSearch} onAbout={onAbout} />
       </nav>
+      {/* After the views, so a press on one never moves the others. */}
+      {!touring && <WayBack />}
       <div className="topbar__tools">
         {/* Until this browser has been through the tour its button stands out; afterwards it is one quiet mark. */}
         <button type="button" className="control control--plain topbar__tour" data-new={done ? undefined : ""} onClick={tour.start} onPointerEnter={warm} onFocus={warm} aria-label="How to use this site: a short tour" title="How to use this site: a short tour (?)" aria-keyshortcuts="?">
