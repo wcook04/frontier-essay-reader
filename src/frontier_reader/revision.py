@@ -20,13 +20,13 @@ EDITORIAL_SCHEMA = "frontier-reader.editorial.v1"
 NOTE_FIELDS = ("heading", "text", "locator", "bears", "tells", "source_id", "url", "source_title", "publisher", "party", "date")
 EDITORIAL_FIELDS = {
     "schema", "snapshots", "as_of", "sources", "sentences", "notes", "notes_revised", "events", "events_revised", "argument",
-    "comparisons", "primer_text", "followups",
+    "comparisons", "primer_text", "followups", "in_short",
 }
-READING_FIELDS = {"commentary", "cites", "questions", "questions_add", "connects", "caveat", "other_essay", "notes_first", "check"}
+READING_FIELDS = {"commentary", "cites", "questions", "questions_add", "connects", "caveat", "other_essay", "notes_first", "check", "bullets"}
 CITE_FIELDS = {"start", "end", "quote", "source_id", "locator", "clip", "pdf_page"}
 QUESTION_FIELDS = {"q", "a", "for", "also", "source_id", "locator", "clip", "pdf_page"}
 READING_LISTS = {"cites": CITE_FIELDS, "questions": QUESTION_FIELDS, "questions_add": QUESTION_FIELDS,
-                 "connects": {"sentence_id", "how"}}
+                 "connects": {"sentence_id", "how"}, "bullets": {"point", "text", "cites"}}
 SOURCE_FIELDS = {"url", "title", "publisher", "date", "kind", "party"}
 
 # The points the essays are compared on, most important first inside each group: where they differ,
@@ -143,6 +143,14 @@ def apply_editorial(payload: dict, notes: dict, events: dict, research: dict, co
 
     if "as_of" in editorial:
         payload["as_of"] = editorial["as_of"]
+
+    # The few points of each essay, in this site's words, that stand under its title.
+    for key, rows in editorial.get("in_short", {}).items():
+        if key not in payload["editions"] or not isinstance(rows, list):
+            raise ValueError(f"editorial.in_short.{key}: expected an array for a known essay")
+        for index, row in enumerate(rows):
+            _fields(row, {"point", "text", "sentence_id"}, f"editorial.in_short.{key}[{index}]")
+        payload["editions"][key]["in_short"] = rows
 
     sources = commentary.setdefault("sources", {})
     for key, row in editorial.get("sources", {}).items():

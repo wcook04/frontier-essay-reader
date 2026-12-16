@@ -5,7 +5,7 @@
 // in its topic's colour on the left, and on the right the other essay's name beside a sentence
 // that has a comparison.
 //
-// Selection, following and pointing are written onto the spans as attributes by ReadPage, outside
+// Selection and following are written onto the spans as attributes by ReadPage, outside
 // React, after the Library reader's reader/page/statements.ts: scrolling must not re-render 30,000
 // characters of prose.
 
@@ -15,6 +15,7 @@ import { href } from "../router";
 import { INTERVIEWS, READING, MAP_COMPARE } from "../words";
 import { StanceMark } from "../compare/StanceMark";
 import { tour, useTour } from "../tourState";
+import { useCorpus } from "../corpus";
 import type { Block, Edition, Marks, Reference } from "../api";
 
 export interface Pick {
@@ -31,7 +32,6 @@ interface Props {
   edition: Edition;
   otherName: string;
   onPick(pick: Pick): void;
-  onPoint(sentence: string | null): void;
 }
 
 interface Piece {
@@ -210,7 +210,7 @@ function HowTo() {
             <Key>Esc</Key> return to Auto select
           </li>
           <li>
-            <Key>1</Key>–<Key>4</Key> change the panel’s tab
+            <Key>1</Key>–<Key>5</Key> change the panel’s tab
           </li>
           <li>
             <Key>e</Key> the other essay
@@ -227,7 +227,33 @@ function HowTo() {
   );
 }
 
-export const Essay = memo(function Essay({ edition, otherName, onPick, onPoint }: Props) {
+/**
+ * Under the title: the essay's main points in this site's words, so a first look says what it argues.
+ * Each point opens the sentence it comes from.
+ */
+function InShort({ edition }: { edition: Edition }) {
+  const corpus = useCorpus();
+  const points = edition.info.in_short ?? [];
+  if (!points.length) return null;
+  return (
+    <section className="inshort" aria-labelledby="inshort-head">
+      <p className="inshort__head" id="inshort-head">
+        In short <span className="inshort__by">This site’s summary, not {corpus.short(edition.info.id)}’s words.</span>
+      </p>
+      <ul className="bullets inshort__list">
+        {points.map((each) => (
+          <li key={each.sentence_id}>
+            <a href={href({ view: "read", edition: edition.info.id, sentence: each.sentence_id, pane: "notes" })}>
+              <b>{each.point}</b> {each.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export const Essay = memo(function Essay({ edition, otherName, onPick }: Props) {
   const root = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -258,14 +284,6 @@ export const Essay = memo(function Essay({ edition, otherName, onPick, onPoint }
     if (!window.getSelection()?.isCollapsed) return;
     onPick({ sentence, compare: !!target.closest("[data-compare]"), reference: link?.dataset.ref, source: !!link?.dataset.source });
   };
-  // A preview follows the pointer when the pointer moves. Text that scrolls under a resting pointer
-  // is not pointed at, so scrolling leaves the pane on the reading line.
-  const moved = useRef(false);
-  const over = (event: MouseEvent) => {
-    if (!moved.current) return;
-    const target = event.target as HTMLElement;
-    onPoint(target.closest<HTMLElement>("[data-s]")?.dataset.s ?? target.closest<HTMLElement>(".sign")?.dataset.sign ?? null);
-  };
   const info = edition.info;
   const interview = INTERVIEWS[info.id];
   // Paragraphs and list items are numbered in reading order, the numbers the source lists cite ("¶12").
@@ -276,17 +294,6 @@ export const Essay = memo(function Essay({ edition, otherName, onPick, onPoint }
       className="essay"
       ref={root}
       onClick={pick}
-      onMouseOver={over}
-      onMouseMove={(event) => {
-        if (moved.current) return;
-        moved.current = true;
-        over(event);
-      }}
-      onWheel={() => {
-        moved.current = false;
-        onPoint(null);
-      }}
-      onMouseLeave={() => onPoint(null)}
       onKeyDown={(event) => {
         const sentence = (event.target as HTMLElement).dataset?.s;
         if (sentence && (event.key === "Enter" || event.key === " ")) {
@@ -309,6 +316,7 @@ export const Essay = memo(function Essay({ edition, otherName, onPick, onPoint }
           <span className="essay__credit">{READING.credit}</span>
           <span className="essay__prompt">{READING.mobileStart}</span>
         </p>
+        <InShort edition={edition} />
         <HowTo />
       </header>
       {edition.sections.map((section) => (

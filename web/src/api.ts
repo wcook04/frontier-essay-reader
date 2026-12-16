@@ -35,6 +35,8 @@ export interface EditionInfo {
   display_date: string;
   url: string;
   snapshot_sha256: string;
+  /** The essay's main points in this site's words, each from one sentence, shown under the title. */
+  in_short?: { point: string; text: string; sentence_id: string }[];
   sections: { id: string; title: string; title_by: "author" | "reader"; source_url: string }[];
 }
 
@@ -193,6 +195,8 @@ export interface Reading {
   caveat?: string;
   /** The phrases of the commentary that a source backs, in the order they end. Offsets are UTF-16 units. */
   cites?: Cite[];
+  /** The commentary as a few points to take in at a glance, each led by its point and carrying the source marks (indices into cites) of what it states. */
+  bullets?: { point: string; text: string; cites: number[] }[];
   /** Pieces of background that matter at this sentence. */
   background?: { index: number; title: string; text: string; for: PrimerReader }[];
   /** The earlier explanation, shown only where there is no commentary. */
@@ -201,7 +205,13 @@ export interface Reading {
   open: string[];
   /** What was looked for and not found. */
   searched: string[];
-  other_essay: { relation: "addresses" | "does_not_mention"; sentence_ids: string[]; text: string };
+  other_essay: {
+    relation: "addresses" | "does_not_mention";
+    sentence_ids: string[];
+    text: string;
+    /** The same as two short bullets, the other essay first, each named by its essay. */
+    bullets?: { point: string; text: string }[];
+  };
 }
 
 /** A phrase of the paragraph beside a sentence, and the place in a source that backs it. */

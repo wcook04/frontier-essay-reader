@@ -69,6 +69,8 @@ const FITS = [1.4, 1.34, 1.28, 1.22, 1.16, 1.1, 1.04, 0.98, 0.92, 0.86, 0.8, 0.7
 /** A group with more claims than this may lay them in two columns when the drawing is too tall for its frame. */
 const PAIRED = 2;
 const MARGIN = 6;
+/** A title broken into more lines than this is a column of single words: the fit lays the drawing out wider instead. */
+const MOST_LINES = 4;
 /** The world's side padding in local-graph.css. */
 const PAD = 14;
 /** The most claims one group shows. No sentence's own graph has a larger group; a claim opened from the graph can. */
@@ -145,6 +147,15 @@ export function LocalGraph({ nodes, edges, subject, otherEssay, home, moreHref, 
     // wide / k across, so that scaled it spans the frame. The same pass finds the least height the
     // frame needs: the drawing's height at the smallest scale that keeps a title easy to read.
     // That height depends on the frame's width alone, so the frame and the fit cannot chase each other.
+    // The most lines any title is broken into at the width being tried.
+    const narrowest = () => {
+      let most = 0;
+      for (const each of w.querySelectorAll<HTMLElement>(".claim__title")) {
+        const line = parseFloat(getComputedStyle(each).lineHeight) || 18;
+        most = Math.max(most, Math.round(each.offsetHeight / line));
+      }
+      return most;
+    };
     const title = w.querySelector<HTMLElement>(".lg__group .claim__title") ?? w.querySelector<HTMLElement>(".claim__title");
     const size = title ? parseFloat(getComputedStyle(title).fontSize) : 14;
     // The steps end at the scale that puts a title at exactly the smallest size, so a tight frame
@@ -163,8 +174,9 @@ export function LocalGraph({ nodes, edges, subject, otherEssay, home, moreHref, 
         if (each !== steps[0] && each * size < SMALLEST_TITLE - 0.01 && !easy) break;
         w.style.width = `${Math.round(wide / each)}px`;
         const { left, right } = span();
-        // The columns are inside the world's own side padding unless their least widths overflow it.
-        const across = right - left <= w.clientWidth - 2 * PAD + 1;
+        // The columns are inside the world's own side padding unless their least widths overflow it,
+        // and no title is squeezed into a column of single words.
+        const across = right - left <= w.clientWidth - 2 * PAD + 1 && narrowest() <= MOST_LINES;
         const tall = Math.ceil(w.offsetHeight * each);
         last = each;
         if (across && (easy || each === 1)) need = need ? Math.min(need, tall) : tall;
@@ -181,7 +193,7 @@ export function LocalGraph({ nodes, edges, subject, otherEssay, home, moreHref, 
         const mid = (k + over) / 2;
         w.style.width = `${Math.round(wide / mid)}px`;
         const { left, right } = span();
-        if (right - left <= w.clientWidth - 2 * PAD + 1 && Math.ceil(w.offsetHeight * mid) <= room) k = mid;
+        if (right - left <= w.clientWidth - 2 * PAD + 1 && narrowest() <= MOST_LINES && Math.ceil(w.offsetHeight * mid) <= room) k = mid;
         else over = mid;
       }
       return { k, need };

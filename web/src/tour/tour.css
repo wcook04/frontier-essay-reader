@@ -667,6 +667,12 @@
     display: none !important;
   }
 
+  /* Lifted clear of a lit thing at the foot: a card with all its edges. */
+  .tour[data-side="sheet-up"] {
+    border-width: 1px 0;
+    border-radius: var(--radius-3);
+  }
+
   .tour__foot .control {
     min-height: 2.5rem;
     padding: 0 var(--space-4);

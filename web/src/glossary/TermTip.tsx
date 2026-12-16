@@ -22,6 +22,8 @@ export function TermTip() {
   const [more, setMore] = useState(false);
   const card = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
+  const held = useRef(0);
+  const [place, setPlace] = useState(0);
 
   useEffect(() => {
     const term = (target: EventTarget | null) => (target instanceof Element ? target.closest<HTMLElement>("[data-term]") : null);
@@ -38,12 +40,20 @@ export function TermTip() {
     };
     const over = (event: PointerEvent) => {
       const el = term(event.target);
+      // A finger on a word in the essay also selects its sentence, and the page then moves to seat it:
+      // for a moment that movement carries the card along instead of closing it.
+      if (el && event.pointerType === "touch") held.current = performance.now() + 900;
       // Long enough that a pointer crossing the line opens nothing; with a card already open, the next term answers at once.
       if (el) show(el, card.current ? 0 : 40);
       else if (card.current?.contains(event.target as Node)) window.clearTimeout(timer.current);
     };
     const out = (event: PointerEvent) => {
+      // A finger lifting leaves the term at once: a tapped card stays until the next tap elsewhere.
+      if (event.pointerType === "touch") return;
       if (term(event.target) || card.current?.contains(event.target as Node)) hide(180);
+    };
+    const tap = (event: PointerEvent) => {
+      if (event.pointerType === "touch" && !term(event.target) && !card.current?.contains(event.target as Node)) hide(0);
     };
     const focus = (event: FocusEvent) => {
       const el = term(event.target);
@@ -53,10 +63,12 @@ export function TermTip() {
     const key = (event: KeyboardEvent) => event.key === "Escape" && hide(0);
     // A scroll of the page closes an open card. It does not cancel one about to open: the pointer may have just arrived.
     const away = (event: Event) => {
+      if (performance.now() < held.current) return setPlace((n) => n + 1);
       if (!(event.target instanceof Node) || !card.current?.contains(event.target)) setAt(null);
     };
     document.addEventListener("pointerover", over);
     document.addEventListener("pointerout", out);
+    document.addEventListener("pointerdown", tap);
     document.addEventListener("focusin", focus);
     document.addEventListener("focusout", blur);
     document.addEventListener("keydown", key);
@@ -67,6 +79,7 @@ export function TermTip() {
       window.clearTimeout(timer.current);
       document.removeEventListener("pointerover", over);
       document.removeEventListener("pointerout", out);
+      document.removeEventListener("pointerdown", tap);
       document.removeEventListener("focusin", focus);
       document.removeEventListener("focusout", blur);
       document.removeEventListener("keydown", key);
@@ -87,7 +100,7 @@ export function TermTip() {
     node.style.left = `${Math.round(x)}px`;
     node.style.top = `${Math.round(Math.max(top + EDGE, y))}px`;
     node.dataset.placement = above >= top + EDGE ? "above" : "below";
-  }, [at, more]);
+  }, [at, more, place]);
 
   const entry = at && doc ? doc[at.id] : null;
   if (!entry || !at) return null;

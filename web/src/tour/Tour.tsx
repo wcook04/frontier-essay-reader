@@ -2,7 +2,7 @@
 // in amber and the rest of the page dimmed. Between steps the card fades out where it is, the page
 // is opened and scrolled so the next thing is in view, then the ring glides and resizes from the
 // last thing to the next and the card comes back beside it. A step whose thing is not on this
-// screen (a phone has no graph) is passed over.
+// screen is passed over.
 //
 // It plays by itself and a click anywhere goes on. It is modal: focus stays in the card, the arrow
 // keys and Enter move through it, Escape closes it. Closing returns to the address, the history
@@ -34,6 +34,22 @@ const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matche
 const narrow = () => window.matchMedia(NARROW).matches;
 
 /** Change the address without adding to the history: a tour should not fill the Back button. */
+/**
+ * The address `was` with the pane's tab of `wanted`: the tab a step asks for, without moving the
+ * essay to another sentence. A claim is kept only with the graph, where it belongs.
+ */
+function withTab(was: string, wanted: string): string {
+  const [path, query = ""] = was.split("?");
+  const params = new URLSearchParams(query);
+  const tab = new URLSearchParams(wanted.split("?")[1] ?? "").get("v");
+  if (tab === params.get("v")) return was;
+  if (tab) params.set("v", tab);
+  else params.delete("v");
+  if (tab !== "graph") params.delete("c");
+  const rest = params.toString();
+  return path + (rest ? `?${rest}` : "");
+}
+
 function go(hash: string) {
   if (hash === window.location.hash) return;
   window.history.replaceState(null, "", hash);
@@ -104,18 +120,22 @@ function restore(began: Began) {
     const opener = helpOpener();
     if (!stop && opener && event.target !== opener) focus();
   };
-  document.addEventListener("focusin", keep);
-  window.setTimeout(() => document.removeEventListener("focusin", keep), 3200);
   const opts = { capture: true, passive: true } as const;
+  // The reader's own scroll, key or press also ends the hold on focus, for as long as it lasts: a
+  // tour started again at once must not have its card's focus pulled back to the Help button.
+  document.addEventListener("focusin", keep);
   window.addEventListener("wheel", mine, opts);
   window.addEventListener("touchstart", mine, opts);
   window.addEventListener("keydown", mine, opts);
   window.addEventListener("pointerdown", mine, opts);
-  const done = () => {
+  window.setTimeout(() => {
+    document.removeEventListener("focusin", keep);
     window.removeEventListener("wheel", mine, opts);
     window.removeEventListener("touchstart", mine, opts);
     window.removeEventListener("keydown", mine, opts);
     window.removeEventListener("pointerdown", mine, opts);
+  }, 3200);
+  const done = () => {
     if (!stop) focus();
   };
   const hold = () => {
@@ -261,7 +281,6 @@ export function Tour() {
   useEffect(() => {
     setReady(false);
     lit.current = { ...lit.current, also: [], link: false, words: "" };
-    tour.previewGraph(!!step.graph);
     // After a change of page, give the new page a moment to replace the old one before looking, so the
     // old page's copy of a thing (both Summary and More detail have a pane) is never the one ringed.
     const was = window.location.hash;
@@ -269,7 +288,8 @@ export function Tour() {
     // Already at that passage or page, with only the notes' own state different (a tab a demo opened):
     // stay as it is. Changing the address would make the page bring its passage back to the reading
     // line, against the scroll this step is about to make.
-    const next = wanted.split("?")[0] === was.split("?")[0] ? was : wanted;
+    // A step can ask for one of the pane's tabs (the graph): only the tab changes then.
+    const next = wanted.split("?")[0] === was.split("?")[0] ? withTab(was, wanted) : wanted;
     const page = (hash: string) => hash.replace(/^#\/?/, "").split(/[/?]/)[0];
     // Another page: close the dimming first, change the page under it, and scroll there at once.
     const paging = next !== was && page(next) !== page(was || "#/") && !still();
@@ -405,8 +425,7 @@ export function Tour() {
         return;
       }
       // A second and a half without it: this page does not have it now. Pass over it in the direction of travel.
-      // A phone has no graph of claims: that step is passed over at once.
-      if (performance.now() - t0 > (step.graph && narrow() ? 350 : 1600)) {
+      if (performance.now() - t0 > 1600) {
         window.clearInterval(timer);
         skip.add(step.id);
         const next = stepFrom(steps, n, way.current, (each) => skip.has(each.id)) ?? stepFrom(steps, n, 1, (each) => skip.has(each.id));
@@ -441,10 +460,28 @@ export function Tour() {
       const seen = window.visualViewport;
       node.style.width = seen ? `${Math.round(seen.width)}px` : "";
       node.style.left = seen ? `${Math.round(seen.offsetLeft)}px` : "";
-      node.style.top = seen ? `${Math.round(seen.offsetTop + seen.height - node.offsetHeight)}px` : "";
       node.style.bottom = seen ? "auto" : "";
-      node.dataset.side = "sheet";
-      return;
+      // The sheet never covers what it names. Where a lit thing sits at the foot (the Auto select
+      // switch), the card stands just above it instead, or failing that at the top of the window. The
+      // lit things can still be moving into place, so this is looked at again until the step changes.
+      const place = () => {
+        const lit = [...(missing || !box ? [] : [ring(box)]), ...(step.also ?? []).flatMap((selectors) => {
+          const other = find(selectors);
+          return other ? [ring(asBox(other.getBoundingClientRect()))] : [];
+        })].filter((each) => each.height > 0);
+        const top0 = seen ? seen.offsetTop : 0;
+        const foot = top0 + (seen ? seen.height : window.innerHeight);
+        const height = node.offsetHeight;
+        const clear = (y: number) => y >= top0 && y + height <= foot + 1 && lit.every((each) => y >= each.top + each.height + 8 || y + height <= each.top - 8);
+        const highest = Math.min(...lit.map((each) => each.top), foot);
+        const y = [foot - height, highest - height - 12, topEdge() + 4, top0].find(clear) ?? foot - height;
+        if (Math.abs(parseFloat(node.style.top) - y) < 2 && node.dataset.side?.startsWith("sheet")) return;
+        node.style.top = `${Math.round(y)}px`;
+        node.dataset.side = y === foot - height ? "sheet" : "sheet-up";
+      };
+      place();
+      const again = window.setInterval(place, 250);
+      return () => window.clearInterval(again);
     }
     node.style.width = "";
     node.style.bottom = "";

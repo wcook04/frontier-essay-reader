@@ -7,8 +7,9 @@ export const READING = {
   credit: "Notes written for this site with AI assistance.",
   mobileStart: "Select a sentence for this site’s notes, written with AI assistance.",
   keys: "Shortcuts",
+  contents: "Contents",
   topics: "Topics",
-  topicsTip: "Show or hide the topic colours beside the essay and the list of topics",
+  whereTip: "Show the contents and the topics",
   mode: "What the notes follow",
   auto: "Auto select",
   manual: "Manual",
@@ -16,12 +17,10 @@ export const READING = {
   manualTip: "Manual: the notes stay on the sentence you selected. Esc returns to Auto select",
   returnTo: (place: string) => `Return to the highlighted sentence in ${place}`,
   graph: "Graph",
-  graphTip: "Show or hide the graph of the claims around this sentence",
   wholeMap: "Whole map",
   claims: "The claims this sentence makes",
   back: "Back to the sentence",
   backTip: "Back to the sentence you were reading and its claim (Esc)",
-  claimsOnMap: "See this sentence’s claims on the map",
   showWords: "Show the words it backs",
   hideWords: "Hide the words it backs",
   showQuestions: "Show the questions it answers",
@@ -302,7 +301,6 @@ export const QUESTIONS = {
   answers: "Explanations",
   checks: "Weigh the evidence",
   checkIntro: (n: number) => `Explore ${n} questions about what the evidence shows. Each opens beside the sentence it concerns, with links to the research and timeline.`,
-  checkLabel: "Evidence",
   readNote: (title: string) => `Read the note · ${title}`,
   returnCheck: (q: string) => `Back to the question · ${q}`,
   checkTimeline: "See the timeline for this sentence",
@@ -352,12 +350,8 @@ export const SEARCH = {
 export const COMPARISON = {
   noteOn: (name: string, place: string) => `Note on ${name} ${place}`,
   returnTest: (question: string) => `Back to the comparison · ${question}`,
-  tab: (other: string, stance?: Stance | null) => {
-    if (stance === "disagree") return `${other} disagrees`;
-    if (stance === "differently") return `${other} differs`;
-    if (stance === "amodei_only" || stance === "openai_only") return "Compare";
-    return `${other} on this`;
-  },
+  // One name for the tab on every sentence; how the essays stand is said inside it.
+  tab: (_other: string, _stance?: Stance | null) => "Compare",
   intro: (agree: string, differ: string, single: string, oppose: string | null) =>
     `The essays agree on ${agree} points and take different approaches on ${differ}. Only one essay raises each of ${single} further proposals. ${oppose ? `They contradict each other on ${oppose} points. ` : ""}Each group starts with its most important point. Select a point to compare the authors’ words and check the evidence.`,
   quotes: (name: string) => `${name}’s words`,

@@ -14,7 +14,7 @@ html {
 
 :root {
   --measure: 37rem;
-  --col-contents: 14rem;
+  --col-contents: 13.5rem;
   /* Wide enough for a paragraph number on the essay's left and the other essay's name on its right. */
   --col-gap: 3.9rem;
   --topbar-h: 3.5rem;
@@ -339,6 +339,7 @@ a.essay-switch__option[data-essay]:hover {
 
 @media (max-width: 60em) {
   .topbar {
+    --bar-pad: var(--space-3);
     gap: var(--space-2);
     padding: 0 var(--space-3);
   }
@@ -399,6 +400,28 @@ a.essay-switch__option[data-essay]:hover {
 }
 
 /* ---- Shared parts --------------------------------------------------------------------- */
+
+/* A line under words belongs to a word or a short phrase (longLines.ts marks longer link text
+   data-long). A long link is known by its colour, weight or the out-arrow after it, and pointing at
+   it gives it a light background: never a line the length of a sentence, in any state. Forced
+   colours keep the system's own link colour. */
+[data-long] {
+  text-decoration-line: none !important;
+}
+
+:is(a, .textlink, .link__place)[data-long]:is(:hover, :focus-visible) {
+  border-radius: 2px;
+  background-color: color-mix(in oklab, currentColor 8%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, currentColor 8%, transparent);
+}
+
+/* An author's own link in the essay that runs past a short phrase carries no mark at rest: a ground
+   under part of a sentence would read as a second lit passage. Pointing at it gives the light ground. */
+.essay .cite[data-long]:is(:hover, :focus-visible) {
+  border-radius: 2px;
+  background-color: color-mix(in oklab, currentColor 8%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, currentColor 8%, transparent);
+}
 
 /* A topic: its colour as a small square, always beside its name. */
 .topic {
@@ -1145,4 +1168,36 @@ a.textlink.comparison-link, .comparison-link {
 
 .map-jump:focus-within {
   outline: 2px solid var(--lit-line);
+}
+
+/* A link, row or control that stands by itself carries no line at rest; it gets one on hover and
+   focus. Only a word or short phrase inside a running sentence is underlined at rest. */
+html .comparison-link,
+html .pane__map,
+html .tlp__mode a,
+html .tlp__scope a,
+html .ev__more a,
+html .tlp__point a,
+html .link__place,
+html .context__side,
+html .howto .textlink,
+html .context__whole .textlink,
+html .context__other-foot .textlink,
+html .essay__by a {
+  text-decoration-line: none;
+}
+
+html .comparison-link:is(:hover, :focus-visible),
+html .pane__map:is(:hover, :focus-visible),
+html .tlp__mode a:is(:hover, :focus-visible),
+html .tlp__scope a:is(:hover, :focus-visible),
+html .ev__more a:is(:hover, :focus-visible),
+html .tlp__point a:is(:hover, :focus-visible),
+html .link__place:is(:hover, :focus-visible),
+html .context__side:is(:hover, :focus-visible),
+html .howto .textlink:is(:hover, :focus-visible),
+html .context__whole .textlink:is(:hover, :focus-visible),
+html .context__other-foot .textlink:is(:hover, :focus-visible),
+html .essay__by a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
 }

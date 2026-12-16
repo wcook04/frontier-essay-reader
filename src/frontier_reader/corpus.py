@@ -23,6 +23,8 @@ LIST_MARKER = re.compile(r"^\s*(?:\d+\. |[-] )")
 WORD = re.compile(r"[^\W_]+(?:[.:]\d+)*", re.UNICODE)
 YOUTUBE_VIDEO = re.compile(r"https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}\Z")
 STATUSES = {"documented", "attributed", "qualified", "open"}
+# How the interface names each essay: by its author, or by the company that wrote it.
+ESSAY_NAMES = {"amodei": "Amodei", "openai": "OpenAI"}
 NOTE_STATUSES = {"on_record", "stated", "caveat", "open", "background"}
 NOTE_DATE = re.compile(r"(\d{4}(-\d{2}(-\d{2})?)?)?\Z")
 EVENT_KINDS = {"law", "policy", "publication", "statement", "test", "release", "agreement", "action"}
@@ -84,6 +86,18 @@ def span(text: str, start: int, end: int) -> dict:
 
 def _nonempty_text(value: object, field: str) -> None:
     require(isinstance(value, str) and bool(value.strip()), f"{field}: expected text")
+
+
+def _bullets(rows: object, field: str, *, most: int = 5, point_words: int = 5) -> None:
+    """A short version is a few bullets, each led by its point in bold and short enough to take in at a glance."""
+    require(isinstance(rows, list) and 1 <= len(rows) <= most, f"{field}: expected one to {most} bullets")
+    for index, row in enumerate(rows):
+        label = f"{field}[{index}]"
+        _nonempty_text(row.get("point"), f"{label}.point")
+        _nonempty_text(row.get("text"), f"{label}.text")
+        require(len(row["point"].split()) <= point_words, f"{label}: the bold part runs past {point_words} words")
+        require(len(f"{row['point']} {row['text']}".split()) <= 18, f"{label}: more than 18 words")
+        require("—" not in row["point"] + row["text"], f"{label}: em dash")
 
 
 def _https(url: str, field: str) -> None:
@@ -377,6 +391,7 @@ class Corpus:
         self._validate_events()
         self._validate_research()
         self._validate_commentary()
+        self._validate_in_short()
         self._validate_revision()
         self.sentence_ids = tuple(key for values in self._edition_sentences.values() for key in values)
         self._prepare_cases((editorial or {}).get("argument", {}).get("assessments", {}))
@@ -959,6 +974,12 @@ class Corpus:
                     and (other["relation"] == "addresses") == bool(other["sentence_ids"])
                     and all(self._blocks[self._sentences[peer]["anchor"]]["edition"] != edition for peer in other["sentence_ids"]),
                     f"{sid}: invalid link to the other essay")
+            if "bullets" in other:
+                # One bullet for each essay, the other essay first, each named in bold.
+                _bullets(other["bullets"], f"{sid}.other_essay.bullets", most=2, point_words=1)
+                there = next(key for key in self._editions if key != edition)
+                require([row["point"] for row in other["bullets"]] == [ESSAY_NAMES[there], ESSAY_NAMES[edition]],
+                        f"{sid}.other_essay.bullets: expected one bullet for each essay, the other essay first")
         require(self._reference.keys() == REFERENCE.keys(), "reference lists differ")
         for field, (name, body) in REFERENCE.items():
             for row in self._reference[field]:
@@ -974,6 +995,17 @@ class Corpus:
             _nonempty_text(source["title"], key)
             require(source["party"] in PARTIES, f"{key}: unknown party")
 
+    def _validate_in_short(self) -> None:
+        """Each essay's main points in this site's words, each pointing at the sentence it comes from."""
+        for key, edition in self._editions.items():
+            if "in_short" not in edition:
+                continue
+            _bullets(edition["in_short"], f"{key}.in_short")
+            for index, row in enumerate(edition["in_short"]):
+                sid = row.get("sentence_id")
+                require(sid in self._sentences and self._blocks[self._sentences[sid]["anchor"]]["edition"] == key,
+                        f"{key}.in_short[{index}]: expected a sentence of this essay")
+
     def _validate_commentary(self) -> None:
         """Each sentence has the paragraph a reader sees first, questions with answers, and links to other sentences."""
         if not self._commentary:
@@ -984,6 +1016,11 @@ class Corpus:
         for sid, row in self._commentary.items():
             _nonempty_text(row["commentary"], f"{sid}.commentary")
             require("—" not in row["commentary"] + row["caveat"], f"{sid}: em dash")
+            if "bullets" in row:
+                _bullets(row["bullets"], f"{sid}.bullets", most=4)
+                marks = [index for bullet in row["bullets"] for index in bullet.get("cites", [])]
+                require(all(isinstance(index, int) and 0 <= index < len(row.get("cites", [])) for index in marks),
+                        f"{sid}.bullets: a source mark names no source of the paragraph")
             questions = [item["q"].casefold().strip() for item in row["questions"]]
             require(len(set(questions)) == len(questions), f"{sid}: duplicate question")
             for index, item in enumerate(row["questions"]):
@@ -1130,7 +1167,7 @@ class Corpus:
                 "id": key, "title": value["title"], "authors": value["authors"],
                 "display_date": value["display_date"], "published": value["published"],
                 "public_by": value["public_by"], "url": self._sources[value["source_id"]]["url"],
-                "snapshot_sha256": value["snapshot"]["sha256"],
+                "snapshot_sha256": value["snapshot"]["sha256"], "in_short": value.get("in_short", []),
                 "sections": [{k: s[k] for k in ("id", "title", "title_by", "source_url")}
                              for s in value["sections"]],
             })
@@ -1631,7 +1668,8 @@ class Corpus:
                       for index in self._primer_by_sentence.get(key, [])]
         return {**{field: row[field] for field in ("kind", "open", "searched", "other_essay")},
                 "commentary": lead["commentary"], "cites": cites, "questions": questions, "connects": links, "caveat": lead["caveat"],
-                "background": background, **({"check": lead["check"]} if "check" in lead else {})}
+                "background": background, **({"check": lead["check"]} if "check" in lead else {}),
+                **({"bullets": lead["bullets"]} if "bullets" in lead else {})}
 
     def _comparison(self, key: str, *, details: bool = False) -> dict:
         row = self._comparisons[key]

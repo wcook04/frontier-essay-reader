@@ -347,3 +347,15 @@ describe("following an argument", () => {
     expect(first("staff access")).toHaveProperty("event.id", "rollout");
   });
 });
+
+describe("the Graph tab beside the essay", () => {
+  it("opens for a claim named in the address and keeps old claim addresses as they were", () => {
+    expect(parse("#/read/amodei/b?c=safeguards")).toMatchObject({ pane: "graph", claim: "safeguards" });
+    expect(href(parse("#/read/amodei/b?c=safeguards"))).toBe("#/read/amodei/b?c=safeguards");
+    expect(href(parse("#/read/amodei/b?v=graph"))).toBe("#/read/amodei/b?v=graph");
+    expect(parse("#/read/amodei/b")).toMatchObject({ pane: "notes" });
+  });
+  it("drops a claim under another tab", () => {
+    expect(href(parse("#/read/amodei/b?v=sources&c=safeguards"))).toBe("#/read/amodei/b?v=sources");
+  });
+});

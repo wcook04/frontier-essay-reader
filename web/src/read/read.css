@@ -18,9 +18,9 @@
   padding: var(--space-7) 0 30vh;
 }
 
-.read__contents {
+/* The block that opens the contents, where they are a drawer. Hidden where the column stands beside the essay. */
+.read__where {
   display: none;
-  margin-bottom: var(--space-5);
 }
 
 /* ---- The essay -------------------------------------------------------------------------- */
@@ -197,16 +197,15 @@
   }
 }
 
-.s[data-point] {
-  background-color: color-mix(in oklab, var(--tone, var(--ink-3)) 12%, transparent);
-}
-
 .s:is([data-claim], [data-claim-point]) {
   background-color: color-mix(in oklab, var(--lit-line) 9%, transparent);
 }
 
 .s:is([data-follow], [data-pin]) {
-  background-color: var(--pin-wash);
+  background-color: color-mix(in oklab, var(--lit-line) 27%, transparent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  border-radius: 3px;
 }
 
 /* A second track beside the topic colours spans the actual lines of the sentence.
@@ -222,7 +221,7 @@
 
 .s:is([data-follow], [data-pin])::before {
   z-index: 1;
-  border-left: 4px solid var(--lit-line);
+  border-left: 3px solid var(--lit-line);
   border-radius: 2px;
 }
 
@@ -283,35 +282,40 @@
   width: 3px;
 }
 
+/* The topic bars come and go with the contents list. At rest the margin holds one bar, the amber
+   one of the sentence in hand: its topic is named in its colour in the contents block. */
 .rail i {
   flex: 1 1 0;
   min-height: 3px;
   border-radius: 2px;
   background: var(--tone, var(--ink-3));
-  /* The topic bars stay quiet beside the essay, so the sentence in hand and its notes lead. The
-     paragraph under the pointer shows its own at full strength. */
-  opacity: 0.4;
-  transition: opacity var(--t-state) var(--ease-out);
+  opacity: 0;
+  transition: opacity var(--t-panel) var(--ease-out);
   cursor: pointer;
 }
 
-:where(.blk:hover, .blk:focus-within) .rail i {
+.read:has(.contents[data-passing]) .rail i {
+  opacity: 0.4;
+}
+
+.read:has(.contents[data-passing]) :where(.blk:hover, .blk:focus-within) .rail i,
+.read:has(.contents[data-passing]) .rail i:is([data-follow], [data-pin]) {
   opacity: 0.85;
 }
 
-/* Hiding topics leaves the selection and graph marks in their own track. */
-.read:not(:has(.contents[data-topics-open])) .rail {
+/* The other essay's marks on the right: the sentence in hand shows its tag, the paragraph under
+   the pointer (and every paragraph while the contents list is out) its small grey dots. A
+   disagreement keeps its filled tag at all times. */
+.sign:not([data-stance="disagree"], [data-pin], [data-follow]) {
   visibility: hidden;
 }
 
-.read:not(:has(.contents[data-topics-open])) .blk:not(:hover, :focus-within) .sign:not([data-stance="disagree"], [data-pin], [data-point], [data-follow]) {
-  visibility: hidden;
+.blk:is(:hover, :focus-within) .sign,
+.read:has(.contents[data-passing]) .sign {
+  visibility: visible;
 }
 
-/* With topics on, a sentence the other essay also takes up gets a small mark in the margin. The
-   name is printed only for the sentence in hand, the one under the pointer and a disagreement, so
-   the margin does not repeat one word beside every paragraph. */
-.read:has(.contents[data-topics-open]) .sign:not([data-stance="disagree"], [data-pin], [data-point], [data-follow]) {
+.sign:not([data-stance="disagree"], [data-pin], [data-follow]) {
   width: 0.4rem;
   height: 0.4rem;
   min-height: 0;
@@ -365,8 +369,7 @@
   color: var(--ground);
 }
 
-.sign[data-stance="disagree"]:hover,
-.sign[data-stance="disagree"][data-point] {
+.sign[data-stance="disagree"]:hover {
   border-color: var(--ink);
   color: var(--ground);
 }
@@ -384,8 +387,7 @@
   margin-right: 0.2em;
 }
 
-.sign:hover,
-.sign[data-point] {
+.sign:hover {
   border-color: var(--ink-3);
   color: var(--ink);
 }
@@ -405,14 +407,88 @@
   height: calc(100dvh - var(--topbar-h));
   min-width: 0;
   font-size: var(--fs-ui);
-  /* The contents and the topic key step back while you read and return when you reach for them. */
-  opacity: 0.8;
-  transition: opacity var(--t-state) var(--ease-out);
 }
 
-.contents:hover,
-.contents:focus-within {
+/* Where you are: the part of the essay and the topic of the sentence in hand. It keeps one height,
+   so the list under it never moves when the part or the topic changes. */
+.where {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.15rem 0.5rem 0.2rem 0.85rem;
+  border: 0;
+  border-left: 3px solid var(--here, var(--rule-strong));
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.where:hover,
+.where[aria-expanded="true"] {
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+}
+
+.where:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+
+/* The section's name is shown whole, never cut. */
+.where__name {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* The topic in its own colour, darkened toward the ink so a pale topic still reads as text. */
+.where__topic {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  margin-top: 0.25rem;
+  color: color-mix(in oklab, var(--here, var(--ink-2)) 72%, var(--ink));
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Beside the essay the bar is the swatch; in the slim block of a drawer the square returns. */
+.where__topic .topic__dot {
+  display: none;
+  width: 0.7em;
+  height: 0.7em;
+}
+
+/* The block's room is kept the same from section to section, so the list under it never moves; the
+   bar itself is only as tall as the words. */
+.contents__hold {
+  min-height: 5.6rem;
+}
+
+/* The contents and the topics, under the block. They fade in when you reach for them and fade out
+   once you are reading again; only their opacity changes, so nothing beside them moves. */
+.contents__list {
+  margin-top: var(--space-4);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-panel) var(--ease-out),
+    visibility 0s linear var(--t-panel);
+}
+
+.contents[data-reveal] .contents__list {
   opacity: 1;
+  visibility: visible;
+  transition: opacity var(--t-panel) var(--ease-out);
 }
 
 /* The column scrolls when it is taller than the window, without a scrollbar drawn beside it. */
@@ -433,26 +509,11 @@
 }
 
 .contents__h {
-  margin: 0 0 var(--space-3);
+  margin: var(--space-6) 0 var(--space-3);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--fs-sm);
   font-weight: 600;
-}
-
-.contents__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.contents__topics {
-  align-self: center;
-}
-
-.contents__scroll > .contents__h {
-  margin-top: var(--space-6);
 }
 
 .contents__note {
@@ -562,6 +623,8 @@
 /* ---- The pane ----------------------------------------------------------------------------- */
 
 .pane {
+  /* The tabs, the notes and the foot share one left edge; the notes keep a reading measure. */
+  --pane-inset: 1.75rem;
   container-type: inline-size;
   position: sticky;
   top: var(--topbar-h);
@@ -573,32 +636,62 @@
   background: var(--surface);
 }
 
-/* One quiet bar between the notes and the graph: what the notes follow, the way back to the
-   highlighted sentence, then the whole map and the graph switch at the far end. The paragraph link
-   returns to the selected line without closing a question, note or comparison. */
+/* One quiet bar at the foot of every tab: what the notes follow, the way back to the highlighted
+   sentence, and on the Graph tab the whole map at the far end. The paragraph link returns to the
+   selected line without closing a question, note or comparison. */
 .pane__bar {
   display: flex;
   align-items: center;
   flex: none;
-  gap: var(--space-3);
-  min-height: 2.35rem;
-  padding: 0.2rem var(--space-3) 0.2rem var(--space-4);
+  gap: var(--space-4);
+  min-height: 2.9rem;
+  padding: 0.3rem var(--pane-inset);
   border-top: 1px solid var(--rule);
+  background: var(--surface);
   color: var(--ink-2);
   font-size: var(--fs-sm);
 }
 
+/* The passage's place comes first, an amber tick before it like the one beside the sentence. */
 .pane__place,
 .pane__back {
-  color: inherit;
-  font-size: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ink);
+  font-size: var(--fs-ui);
   font-variant-numeric: tabular-nums;
+  line-height: 1.3;
   white-space: nowrap;
 }
 
+.pane__place::before,
+.pane__back::before {
+  content: "";
+  flex: none;
+  width: 3px;
+  height: 1.15em;
+  border-radius: 2px;
+  background: var(--lit-line);
+}
+
+.pane__bar .pane__place,
+.pane__bar .pane__back {
+  text-decoration-line: none;
+}
+
+.pane__bar .pane__place:hover,
+.pane__bar .pane__back:hover {
+  text-decoration-line: underline;
+}
+
 .pane__map {
-  margin-left: auto;
   white-space: nowrap;
+}
+
+.pane__bar .mode-switch {
+  margin-left: auto;
+  border-color: var(--rule-strong);
 }
 
 .pane__map:hover,
@@ -651,8 +744,8 @@
   cursor: default;
 }
 
-/* An on/off switch with its name: Graph under the notes, Topics in the contents. The same frame as
-   Auto select and Manual; the knob sits right and the track is ink when it is on. */
+/* An on/off switch with its name (the map's switches use it). The same frame as Auto select and
+   Manual; the knob sits right and the track is ink when it is on. */
 .pane-switch {
   flex: none;
   display: inline-flex;
@@ -709,8 +802,19 @@
   transform: translate(0.75rem, -50%);
 }
 
-.pane[data-state="selected"] {
-  box-shadow: inset 3px 0 0 var(--lit);
+/* The amber mark on the pane's edge at the height of the sentence in hand (Pane.tsx Level). */
+.pane__level {
+  position: absolute;
+  left: -1px;
+  z-index: 3;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--lit-line);
+  pointer-events: none;
+}
+
+.pane__level[hidden] {
+  display: none;
 }
 
 /* The four views, as tabs: the open one carries the ink rule; one with nothing to show is greyed. */
@@ -718,7 +822,7 @@
   flex: none;
   display: flex;
   gap: var(--space-1);
-  padding: 0 var(--space-3) 0 var(--space-4);
+  padding: 0 var(--pane-inset);
   border-bottom: 1px solid var(--rule-strong);
 }
 
@@ -727,24 +831,22 @@
   align-items: baseline;
   gap: 0.4em;
   margin-bottom: -1px;
-  padding: 0.55rem 0.7rem 0.6rem;
+  padding: 0.75rem 0.8rem 0.7rem;
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
   transition: color var(--t-hover) var(--ease-out);
 }
 
-@container (max-width: 24rem) {
+@container (max-width: 30rem) {
   .tabs {
     padding-inline: var(--space-2);
-    justify-content: space-between;
     gap: 0;
-    overflow-x: auto;
   }
   .tabs .tabs__tab, .tabs .tabs__tab:first-child {
     padding-inline: 0.35rem;
@@ -758,7 +860,7 @@
 }
 
 .tabs__tab:first-child {
-  margin-left: -0.7rem;
+  margin-left: -0.8rem;
 }
 
 .tabs__tab:hover:not(:disabled) {
@@ -786,7 +888,7 @@
 /* Where the notes run on past an edge, a soft shade lies along that edge. The first two layers
    move with the notes and cover the shade once the notes' own end is reached. */
 .pane__body {
-  --shade: color-mix(in oklab, var(--ink) 13%, transparent);
+  --shade: color-mix(in oklab, var(--ink) 16%, transparent);
   flex: 1 1 0;
   min-height: 0;
   overflow-y: auto;
@@ -794,27 +896,64 @@
   background:
     linear-gradient(var(--surface) 40%, transparent) top / 100% 22px no-repeat local,
     linear-gradient(transparent, var(--surface) 60%) bottom / 100% 22px no-repeat local,
-    linear-gradient(var(--shade), transparent) top / 100% 7px no-repeat scroll,
-    linear-gradient(transparent, var(--shade)) bottom / 100% 7px no-repeat scroll;
+    linear-gradient(var(--shade), transparent) top / 100% 12px no-repeat scroll,
+    linear-gradient(transparent, var(--shade)) bottom / 100% 12px no-repeat scroll;
 }
 
-/* While the graph is open, the notes take the height they need and the graph takes most of the rest. With many notes the graph keeps its least height (set on
-   .dock__canvas) and the notes scroll. */
-.pane:has(.dock) .pane__body {
-  flex: 1 1 auto;
-  min-height: min(9rem, 20dvh);
+/* The Graph tab: the drawing takes the pane's whole height, and the body itself does not scroll. */
+.pane[data-view="graph"] .pane__body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: none;
 }
 
-/* The rows of Context that only a phone needs (it has no graph). */
-.ask[data-narrow] {
-  display: none;
-}
-
-/* A view: this site's words in the sans face. The authors' words are always serif. */
+/* A view: this site's words in the sans face. The authors' words are always serif. A view keeps a
+   reading measure from the pane's left edge. */
 .view {
-  padding: var(--space-4) var(--space-5) var(--space-5) var(--space-4);
+  max-width: 44rem;
+  padding: var(--space-4) var(--pane-inset) var(--space-5);
   font-size: 1rem;
   line-height: 1.5;
+}
+
+/* Context has the pane to itself: on a wider pane its type is larger, the explanation first. */
+@container (min-width: 30rem) {
+  .context {
+    padding-top: 1.4rem;
+  }
+
+  .context .context__lead {
+    font-size: 1.1875rem;
+    line-height: 1.55;
+  }
+
+  .context .ask__q {
+    font-size: 1.0625rem;
+    padding-block: 0.62rem;
+  }
+
+  .context .ask__a {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+}
+
+/* The pane on a very wide window. */
+@container (min-width: 54rem) {
+  .view {
+    max-width: 52rem;
+  }
+
+  .context .context__lead {
+    font-size: 1.3125rem;
+  }
+
+  .context .ask__q,
+  .context .ask__a,
+  .xdiff {
+    font-size: 1.125rem;
+  }
 }
 
 .view--empty {
@@ -1382,11 +1521,10 @@
   gap: 0.6rem;
 }
 
-/* The graph, docked under the notes. Open, it grows into whatever height the notes leave. */
-/* On a tall window with short notes, the height left over is shared about evenly between three
-   bands: under the notes, above the drawing and below it. No one band is left blank. */
+/* The Graph tab: the claims the sentence makes, the drawing in the pane's full height, and one
+   line under it. */
 .dock {
-  flex: 2.5 0 auto;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -1399,8 +1537,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.15rem var(--space-4);
-  padding: 0.35rem var(--space-4) 0.4rem;
-  border-top: 1px solid var(--rule);
+  padding: 0.45rem var(--pane-inset) 0.4rem;
+  border-bottom: 1px solid var(--rule);
 }
 
 .dock__claim {
@@ -1429,12 +1567,8 @@
    and is fitted again whenever its height changes (LocalGraph's fit). */
 .dock__canvas {
   position: relative;
-  flex: 1 0 auto;
-  border-top: 1px solid var(--rule);
-}
-
-.dock__claims + .dock__canvas {
-  border-top: 0;
+  flex: 1 1 auto;
+  min-height: 8rem;
 }
 
 .dock__canvas > .lg {
@@ -1447,9 +1581,10 @@
 .dock__explain {
   display: grid;
   flex: none;
-  max-height: 4.6rem;
+  /* Whole lines only: four, or three on a short window; the rest scrolls. */
+  max-height: calc(4 * 1.45em + 1.2rem);
   margin: 0;
-  padding: 0.45rem var(--space-4) 0.55rem;
+  padding: 0.55rem var(--pane-inset) 0.65rem;
   overflow-y: auto;
   overscroll-behavior: contain;
   border-top: 1px solid var(--rule);
@@ -1459,10 +1594,10 @@
   text-wrap: pretty;
 }
 
-/* On a short window the line under the drawing keeps to two lines and scrolls inside itself. */
+/* On a short window the line under the drawing keeps to three lines and scrolls inside itself. */
 @media (max-height: 56em) {
   .dock__explain {
-    max-height: 3.5rem;
+    max-height: calc(3 * 1.45em + 1.2rem);
   }
 }
 
@@ -1552,8 +1687,67 @@
     padding-left: calc(var(--space-5) + 2.4rem);
   }
 
-  .read__contents {
-    display: inline-flex;
+  /* The block is the top bar's last row (ReadPage.tsx) and opens the drawer. The bar grows to hold
+     it; a spacer keeps the bar's own row at its usual height. */
+  .topbar:has(> .read__where) {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    row-gap: 0;
+    height: auto;
+    min-height: 0;
+  }
+
+  .topbar:has(> .read__where)::before {
+    content: "";
+    order: -1;
+    width: 0;
+    height: 3.5rem;
+    margin-right: calc(-1 * var(--space-4));
+  }
+
+  .topbar > .read__where {
+    display: block;
+    flex: 1 0 100%;
+    order: 10;
+    margin-inline: calc(-1 * var(--bar-pad, var(--space-5)));
+    padding: 0.3rem var(--bar-pad, var(--space-5)) 0.4rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .read__where .where {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.9rem;
+    padding: 0.15rem 0;
+    border-left: 0;
+  }
+
+  .read__where .where__topic {
+    margin-top: 0;
+  }
+
+  .read__where .where__topic .topic__dot {
+    display: inline-block;
+    align-self: center;
+  }
+
+
+
+  /* In the drawer the list is always out; the block would repeat what the essay shows above it. */
+  .contents__hold {
+    display: none;
+  }
+
+  .contents__list {
+    margin-top: 0;
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+  }
+
+  .contents__list > .toc {
+    margin-top: 0;
   }
 
   .contents {
@@ -1596,14 +1790,25 @@
   }
 
   .read__column {
-    padding-top: var(--space-3);
+    padding-top: 0;
     padding-bottom: 75dvh;
   }
 
   /* The opening sentence and its notes need to share the first screen.
      The tour is always available from the question mark in the top bar. */
-  .read__contents {
-    margin-bottom: var(--space-3);
+  .read__where .where {
+    display: grid;
+    gap: 0.05rem;
+    padding: 0;
+  }
+
+  .read__where .where__name {
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+  }
+
+  .read__where .where__topic {
+    font-size: var(--fs-sm);
   }
 
   .essay__head {
@@ -1649,19 +1854,6 @@
   .tabs {
     overflow-x: auto;
   }
-
-  .dock {
-    display: none;
-  }
-
-  .ask[data-narrow] {
-    display: block;
-  }
-
-  .pane:has(.dock) .pane__body {
-    flex: 1 1 0;
-    min-height: 0;
-  }
 }
 
 /* One limit on the explanation, when there is one. */
@@ -1670,7 +1862,7 @@
   padding-left: 0.8rem;
   border-left: 2px solid var(--rule-strong);
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.45;
   text-wrap: pretty;
 }
@@ -1787,7 +1979,7 @@
 .ask__a {
   padding: 0 0.1rem 0.75rem 1.45rem;
   color: var(--ink);
-  font-size: 0.9688rem;
+  font-size: 1rem;
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -1850,7 +2042,7 @@
 .context__other {
   margin: 0.6rem 0 0;
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -1883,8 +2075,29 @@
   cursor: help;
 }
 
-:where(.s[data-pin], .s[data-follow]) .term {
+/* In the essay a term's dotted rule is drawn only in the sentence in hand and in the paragraph
+   under the pointer or the keyboard. Elsewhere the word is plain, and still opens its definition on
+   the pointer, the keyboard and a tap. */
+.essay .term {
+  text-decoration-color: transparent;
+}
+
+.essay :is(.blk:hover, .blk:focus-within) .term {
+  text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
+}
+
+.essay .s:is([data-pin], [data-follow]) .term {
   text-decoration-color: color-mix(in oklab, currentColor 65%, transparent);
+}
+
+.essay .term:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+@media (forced-colors: active) {
+  .essay .term {
+    text-decoration-color: CanvasText;
+  }
 }
 
 .term:hover,
@@ -1928,6 +2141,11 @@
   font-size: 0.64em;
   line-height: 0;
   vertical-align: 0.6em;
+}
+
+/* A footnote number stays on the line of the word before it. */
+.cite-keep {
+  white-space: nowrap;
 }
 
 .cite-n + .cite-n::before {
@@ -2069,4 +2287,334 @@
 .sources .view__label {
   color: var(--ink-2);
   font-size: var(--fs-sm);
+}
+
+/* The other essay takes a different position on this sentence: its view sits under the
+   explanation, marked with how they stand, before the questions. */
+.context__against {
+  margin: 1.15rem 0 0.4rem;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 2px solid var(--rule-strong);
+}
+
+
+.context__against .context__other {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+
+/* Where the essays differ on this sentence: the comparison's question and each side's one-line
+   position, under the explanation. The stance opens the comparison tab. */
+.xdiff {
+  margin: 1.15rem 0 0.4rem;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 2px solid var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.xdiff[data-stance="disagree"] {
+  border-left-width: 3px;
+  border-left-color: var(--ink);
+}
+
+.xdiff__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  margin: 0 0 0.35rem;
+}
+
+.xdiff__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.xdiff__kind:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.xdiff__kind svg {
+  width: 0.85em;
+  height: 0.85em;
+}
+
+.xdiff__title {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.xdiff__pair {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.2rem 0.8rem;
+  margin: 0;
+}
+
+.xdiff__pair > div {
+  display: contents;
+}
+
+.xdiff__pair dt {
+  font-weight: 600;
+}
+
+.xdiff__pair [data-essay="openai"] dt {
+  color: var(--essay-openai);
+}
+
+.xdiff__pair [data-essay="amodei"] dt {
+  color: var(--essay-amodei);
+}
+
+.xdiff__pair dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* A phone's top bar already runs to two rows of its own. */
+@media (max-width: 34em) {
+  .topbar:has(> .read__where)::before {
+    content: none;
+  }
+}
+
+/* Running text in the pane keeps to a comfortable line, whatever the pane's width. */
+.pane .view p:not(.context__lead),
+.pane .view dd,
+.pane .ask__a {
+  max-inline-size: 70ch;
+}
+
+/* From 1800px wide no running text in the Context pane is under 17px. */
+@media (min-width: 1800px) {
+  .pane .context .context__caveat,
+  .pane .context .context__other,
+  .pane .context .ask__a,
+  .pane .context .xdiff {
+    font-size: 1.0625rem;
+  }
+}
+
+@container (min-width: 54rem) {
+  .pane .context .ask__a,
+  .pane .context .xdiff {
+    font-size: 1.125rem;
+  }
+}
+
+/* A short version is a list: small plain markers, the point first in bold, clear space between items. */
+.bullets {
+  margin: 0;
+  padding-left: 1.15em;
+  list-style: disc;
+}
+
+.bullets > li + li {
+  margin-top: 0.45em;
+}
+
+.bullets > li::marker {
+  color: var(--ink-3);
+  font-size: 0.8em;
+}
+
+.bullets b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* In short: under the byline, in the interface's face, so it reads as this site's and not the author's. */
+.inshort {
+  margin-top: var(--space-4);
+  font-family: var(--font-sans);
+}
+
+.inshort__head {
+  margin: 0 0 var(--space-2);
+  color: var(--ink);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+
+.inshort__by {
+  margin-left: 0.4em;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+.inshort__list {
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+html .inshort__list a {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+html .inshort__list a:is(:hover, :focus-visible) {
+  background-color: color-mix(in oklab, currentColor 8%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, currentColor 8%, transparent);
+}
+
+/* The switch between the points and the full paragraph, quiet under the list. */
+.context__whole {
+  margin: 0.45rem 0 0;
+  color: var(--ink-3);
+  font: var(--fs-sm)/1.4 var(--font-sans);
+}
+
+.context__other--points .context__sides {
+  color: var(--ink-2);
+}
+
+.context__other-foot {
+  margin: 0.4rem 0 0;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+
+/* Rule 16: the type in Context grows with the pane, so a wide pane gets large type across its whole
+   width instead of a narrow column beside a blank strip. The size follows the pane's width only, so
+   it does not change from one sentence to the next. Main text runs from 18px on a phone to about
+   26px in a 900px pane and 29px at 1070px; questions, the other essay's strip and labels keep their
+   proportion, and no label is under 16px in a pane wider than 800px. */
+html .pane .view.context {
+  /* In pixels: the root size itself grows on wide windows, and the pane's width already carries that. */
+  --fs-main: clamp(18px, 10px + 1.83cqi, 30px);
+  --fs-row: max(18px, calc(var(--fs-main) * 0.86));
+  /* Past about 1090px the main size stops at 30px; the side text then keeps growing with the pane
+     (2.35cqi) so its lines stay under about 88 characters instead of running to 94 at 2455. */
+  --fs-side: max(18px, calc(var(--fs-main) * 0.8), 2.35cqi);
+  --fs-label: max(16px, calc(var(--fs-main) * 0.64));
+  max-width: none;
+}
+
+html .pane .context .context__lead {
+  font-size: var(--fs-main);
+  line-height: 1.5;
+  max-inline-size: none;
+}
+
+html .pane .context .ask__q,
+html .pane .context .ask__a,
+html .pane .context .ask[data-quiet] .ask__q {
+  font-size: var(--fs-row);
+  max-inline-size: none;
+}
+
+html .pane .context :is(.xdiff, .context__other, .context__caveat, .context__against) {
+  font-size: var(--fs-side);
+  max-inline-size: none;
+}
+
+html .pane .context :is(.context__other p, .context__caveat, .ask__a p, .ask__a dd) {
+  max-inline-size: none;
+}
+
+html .pane .context :is(.ask__for, .context__whole, .context__other-foot, .xdiff__kind, .ask__a .snote__from, .ask__a .src__meta, .ask__a .snote__whose) {
+  font-size: var(--fs-label);
+}
+
+/* In a pane wider than 800px no label is under 16px: the foot's place and switch grow with it. */
+@container (min-width: 800px) {
+  html .pane :is(.pane__place, .mode-switch__side, .pane__map) {
+    font-size: 16px;
+  }
+}
+
+/* Beside the block: keep the contents open, or keep them shut (Contents.tsx, after the Library
+   reader's QuietColumn). The block gives it room, so a long section name wraps before it. */
+.contents__hold {
+  position: relative;
+}
+
+.contents__hold > .contents__where {
+  width: calc(100% - 30px);
+}
+
+.column-keep {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.column-keep:hover {
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+
+.column-keep:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.column-keep[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.column-keep[aria-pressed="true"] .column-keep__bar {
+  stroke-width: 3;
+}
+
+.column-keep,
+.column-keep__bar {
+  transition: color 200ms ease, background-color 200ms ease, stroke-width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The list slides in from the edge as it fades, and settles; it leaves the same way, a little
+   quicker. It moves by transform alone, so the essay beside it stays where it is. */
+@media (min-width: 87.41em) {
+  .contents__list {
+    transform: translateX(-14px);
+    transition:
+      opacity 200ms ease-in,
+      transform 240ms cubic-bezier(0.5, 0, 0.75, 0.4),
+      visibility 0s linear 240ms;
+  }
+
+  .contents[data-reveal] .contents__list {
+    transform: none;
+    transition:
+      opacity 280ms ease-out,
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contents__list,
+  .contents[data-reveal] .contents__list {
+    transform: none;
+    transition: none;
+  }
+
+  .column-keep,
+  .column-keep__bar {
+    transition: none;
+  }
 }

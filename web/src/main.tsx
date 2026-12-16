@@ -11,6 +11,7 @@ import "./styles/base.css";
 import "./styles/app.css";
 import { App } from "./App";
 import { CorpusProvider } from "./corpus";
+import { watchLongLines } from "./longLines";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -19,3 +20,5 @@ createRoot(document.getElementById("root")!).render(
     </CorpusProvider>
   </StrictMode>,
 );
+
+watchLongLines();

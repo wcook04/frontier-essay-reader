@@ -2,7 +2,7 @@
 // selectors, tried in order. Its words are in words.ts (TOUR), a title and a caption of a few words:
 // what a control does is shown on the page by the step's `demo`, never described at length.
 
-import { href, type Route } from "../router";
+import { href, type PaneView, type Route } from "../router";
 import { place } from "../read/place";
 import { TOUR } from "../words";
 
@@ -20,8 +20,6 @@ export interface TourStep {
   body: string;
   /** The address the step is shown at, given the address in hand. */
   at(route: Route): string;
-  /** Show the graph of claims for this step even where the reader has turned it off. */
-  graph?: boolean;
   /** Selectors tried in order; the first match on screen wins, else the first match. */
   target: string[];
   /** The step's thing can change while the step shows (a demo selects another): keep to the newest. */
@@ -42,9 +40,9 @@ export interface TourStep {
   leave?: string[];
 }
 
-/** The essay being read with its notes open, at the sentence in hand when there is one. */
-const reading = (route: Route): string =>
-  route.view === "read" ? href({ view: "read", edition: route.edition, sentence: route.sentence, pane: "notes" }) : href({ view: "read", edition: place.edition, pane: "notes" });
+/** The essay being read with one of the pane's tabs open (Context unless named), at the sentence in hand when there is one. */
+const reading = (route: Route, pane: PaneView = "notes"): string =>
+  route.view === "read" ? href({ view: "read", edition: route.edition, sentence: route.sentence, pane }) : href({ view: "read", edition: place.edition, pane });
 
 const SENTENCE = [".essay .s[data-pin]", ".essay .s[data-follow]", ".essay .s[data-s]"];
 
@@ -80,16 +78,15 @@ export const STEPS: TourStep[] = [
     link: true,
     demo: [
       { press: ['.asks .ask:not([data-quiet]) .ask__q[aria-expanded="false"]'], hold: 1500 },
-      { press: ['.pane .tabs__tab:nth-child(3)[aria-selected="false"]'], hold: 1200 },
-      { press: ['.pane .tabs__tab:nth-child(1)[aria-selected="false"]'], hold: 500 },
+      { press: ['.pane .tabs__tab[data-tab="sources"][aria-selected="false"]'], hold: 1200 },
+      { press: ['.pane .tabs__tab[data-tab="notes"][aria-selected="false"]'], hold: 500 },
     ],
   },
   {
     id: "graph",
     ...TOUR.graph,
-    at: reading,
-    graph: true,
-    target: [".dock"],
+    at: (route) => reading(route, "graph"),
+    target: [".pane .dock"],
     sides: ["left", "above"],
     also: [[".essay .s[data-claim]", ".essay .s[data-claim-point]", ".essay .s[data-pin]"]],
     link: true,

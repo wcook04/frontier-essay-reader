@@ -63,7 +63,8 @@ def check_graph_ports(browser):
         try:
             page.goto(URL + "/#/read/amodei", wait_until="domcontentloaded")
             page.locator(".s[data-s]").nth(6).click()
-            # The graph is on by default on a wide screen.
+            # The graph is its own tab beside Context.
+            page.get_by_role("tab", name="Graph").click()
             graph = page.locator(".lg__world")
             subject = graph.locator(".lg__subject", has_text="Choices can reduce AI risk")
             subject.wait_for()
@@ -139,8 +140,7 @@ def check_sentence_marks(browser):
         assert selected.evaluate(check), "Auto select while pointing"
         page.get_by_role("button", name="Manual", exact=True).click()
         page.locator(sentence + "[data-pin]").wait_for()
-        page.get_by_role("switch", name="Topics").click()
-        assert selected.evaluate(check), "Manual selection with topics hidden"
+        assert selected.evaluate(check), "Manual selection"
         page.set_viewport_size({"width": 390, "height": 844})
         # Let the resize observer measure the rewrapped lines before checking geometry.
         page.wait_for_function(check, arg=selected.element_handle(), timeout=3000)
@@ -167,20 +167,20 @@ def check_reading_space(browser):
         answer = page.locator(".ask[data-open]", has_text="What would show")
         answer.wait_for()
         page.evaluate("document.fonts.ready")
-        page.locator(".lg").wait_for()
         page.locator(".esrc__line").first.wait_for()
         sid = "fourteen-day-experiment.s01"
-        # The explanation comes from its own small file; the graph adds this sentence's full record
-        # and nothing else: no shared graph, no other sentence, no catalogue.
+        # The explanation comes from its own small file. The graph is its own tab, so Context loads
+        # no full record, no shared graph, no other sentence and no catalogue.
+        assert not page.locator(".lg").count(), "Context has the whole pane; the graph is a tab"
         assert data + contexts[sid]["path"] in requests
-        assert full.intersection(requests) == {data + statements[sid]["path"]}
+        assert not full.intersection(requests), full.intersection(requests)
         assert not heavy.intersection(requests), "Context must not load the shared graph or the catalogue"
         page.wait_for_function("""() => {
             const body = document.querySelector(".pane__body");
             const bounds = body.getBoundingClientRect();
             const lead = body.querySelector(".context__lead").getBoundingClientRect();
             const question = body.querySelector(".ask[data-open]").getBoundingClientRect();
-            // The answer is in view; the explanation stays above it when both fit beside the graph.
+            // The answer is in view; the explanation stays above it when both fit in the pane.
             const both = question.bottom - lead.top <= bounds.height + 1;
             return question.top >= bounds.top - 1 && question.bottom <= bounds.bottom + 1 && (!both || lead.top >= bounds.top - 1);
         }""")
@@ -192,20 +192,24 @@ def check_reading_space(browser):
         page.wait_for_function('document.querySelector(".s[data-pin]").getBoundingClientRect().top > 56')
         assert page.url == link
         answer.wait_for()
-        # The Graph switch turns the graph off; the choice is kept over a reload and on every tab.
-        switch = page.get_by_role("switch", name="Graph")
-        assert switch.get_attribute("aria-checked") == "true"
-        switch.click()
-        assert not page.locator(".lg").count()
+        # There is no Graph switch. The Graph tab fills the pane and is kept in the address over a
+        # reload; Context, Timeline and Sources have no graph under them.
+        assert not page.get_by_role("switch", name="Graph").count()
+        page.get_by_role("tab", name="Graph").click()
+        page.locator(".lg").wait_for()
+        assert "v=graph" in page.url, page.url
+        page.wait_for_function("""() => {
+            const pane = document.querySelector(".pane").getBoundingClientRect();
+            const dock = document.querySelector(".dock").getBoundingClientRect();
+            return dock.height > pane.height * 0.7;
+        }""")
         page.reload()
-        answer.wait_for()
-        assert switch.get_attribute("aria-checked") == "false" and not page.locator(".lg").count()
+        page.locator(".lg").wait_for()
         page.get_by_role("tab", name="Timeline").click()
         assert not page.locator(".lg").count()
-        switch.click()
-        page.locator(".lg").wait_for()
         page.get_by_role("tab", name="Context").click()
-        page.locator(".lg").wait_for()
+        page.locator(".context__lead").wait_for()
+        assert not page.locator(".lg").count()
         # Auto select and Manual: one switch, Escape returns to Auto select.
         auto = page.get_by_role("button", name="Auto select")
         manual = page.get_by_role("button", name="Manual")
@@ -221,7 +225,7 @@ def check_reading_space(browser):
         page.locator(".s[data-pin]").wait_for()
         assert not page.locator(".pane select, .contents select").count(), "No dropdown in the reading view"
         # A sentence that makes two claims names both above the graph; the drawn one is marked.
-        page.goto(URL + "/#/read/amodei/fourteen-day-experiment.s02?q=1")
+        page.goto(URL + "/#/read/amodei/fourteen-day-experiment.s02?v=graph")
         claims = page.locator(".dock__claim")
         claims.nth(1).wait_for()
         assert claims.count() == 2 and claims.nth(0).get_attribute("aria-pressed") == "true"
@@ -252,16 +256,18 @@ def check_reading_space(browser):
             }""")
         phone.get_by_role("tab", name="Context").click()
         assert phone.locator(".pane__body").evaluate("body => body.scrollTop") == 0
-        assert not phone.locator(".lg").count(), "A phone has no graph"
-        # A sentence that makes two claims lists them as rows that open each on the map.
-        phone.goto(URL + "/#/read/amodei/fourteen-day-experiment.s02?q=1")
-        phone.locator(".ask[data-open]").wait_for()
-        phone.get_by_role("button", name="See this sentence’s claims on the map").click()
-        rows = phone.locator(".ask[data-narrow][data-open] a")
-        assert rows.count() == 2, rows.count()
-        rows.nth(1).click()
+        assert not phone.locator(".lg").count(), "Context has no graph under it"
+        # A phone has the Graph tab too. A sentence that makes two claims names both above it, and
+        # the Whole map link opens the chosen one on the map.
+        phone.goto(URL + "/#/read/amodei/fourteen-day-experiment.s02?v=graph")
+        claims = phone.locator(".dock__claim")
+        claims.nth(1).wait_for()
+        assert claims.count() == 2, claims.count()
+        claims.nth(1).tap()
+        phone.wait_for_function("document.querySelectorAll('.dock__claim')[1].getAttribute('aria-pressed') === 'true'")
+        phone.locator(".pane__map").tap()
         phone.wait_for_selector('.map-card[data-selected][data-claim="review-time"]')
-        print("reading space", "explanation, answer, return, graph preferences and phone selection")
+        print("reading space", "explanation, answer, return, Graph tab and phone selection")
     finally:
         phone.close()
 
@@ -630,10 +636,17 @@ def check_linked_views(browser):
         page.goto(URL + "/#/map?c=speed-pressure&v=evidence&n=case-for-pacing.s01%23slope")
         page.locator('.map-panel .snote[data-open] a[href*="read/amodei/"]').click()
         page.locator('.pane .snote[data-open] a[href$="#page=39"]').wait_for()
-        page.goto(URL + "/#/read/amodei/safety-thresholds.s02?v=notes&q=1")
-        # On a narrow screen a sentence's two claims are rows under Context, each opening on the map.
-        page.get_by_role("button", name="See this sentence’s claims on the map").click()
-        page.locator('.ask[data-narrow][data-open] a[href*="safety-gate-policy"]').click()
+        page.goto(URL + "/#/read/amodei/safety-thresholds.s02?v=graph")
+        # On a narrow screen too, a sentence's claims are named above the Graph tab; the chosen one
+        # opens on the map from Whole map.
+        chips = page.locator(".dock__claim")
+        chips.first.wait_for()
+        for index in range(chips.count()):
+            chips.nth(index).click()
+            page.wait_for_function("i => document.querySelectorAll('.dock__claim')[i].getAttribute('aria-pressed') === 'true'", arg=index)
+            if "safety-gate-policy" in (page.locator(".pane__map").get_attribute("href") or ""):
+                break
+        page.locator('.pane__map[href*="safety-gate-policy"]').click()
         page.wait_for_selector('.map-card[data-selected][data-claim="safety-gate-policy"]')
         page.wait_for_selector('.map-word[data-compare="safe-or-capped"]')
         # The comparison groups three accounts under one event. Following the
@@ -861,23 +874,25 @@ with sync_playwright() as p:
     show("arrow right ")
     page.click(".ask__q")
     show("question    ")
-    page.keyboard.press("2")
-    show("key 2       ")
+    page.keyboard.press("3")
+    show("key 3       ")
     # Three events or fewer start open; with more, the first is opened here.
     if page.query_selector(".stl .ev__head") and not page.query_selector(".stl .ev[data-open]"):
         page.click(".stl .ev__head")
     print("event opened", page.evaluate("document.querySelector('.stl .ev[data-open] .ev__sources a')?.textContent"))
-    page.keyboard.press("3")
-    show("key 3       ")
-    print("facts shown ", page.evaluate("document.querySelectorAll('.sources .snote').length"))
     page.keyboard.press("4")
     show("key 4       ")
+    print("facts shown ", page.evaluate("document.querySelectorAll('.sources .snote').length"))
+    page.keyboard.press("5")
+    show("key 5       ")
     page.keyboard.press("Escape")
     show("escape      ")
     page.goto(URL + "/#/read/amodei/recursive-speed-limit.s07")
     show("deep link   ")
     page.keyboard.press("e")
     show("key e       ")
+    page.keyboard.press("2")
+    show("key 2       ")
     page.click(".lg .lg__group .claim")
     show("graph card  ")
     page.go_back()
@@ -922,7 +937,7 @@ with sync_playwright() as p:
                            "source": page.evaluate("document.querySelector('.sources .src[data-flash] .src__title')?.textContent"),
                            "tells": page.evaluate("document.querySelectorAll('.sources .snote__tells').length")})
     # Pointing at a card in the graph changes the line under it. The drawing must not move when it does.
-    page.goto(URL + "/#/read/amodei/competition-mechanism.s08")
+    page.goto(URL + "/#/read/amodei/competition-mechanism.s08?v=graph")
     page.wait_for_selector(".lg .lg__group .claim")
     page.wait_for_timeout(500)
     tops = [page.evaluate("document.querySelector('.dock__canvas').getBoundingClientRect().top")]
@@ -934,23 +949,23 @@ with sync_playwright() as p:
         said.add(page.evaluate("document.querySelector('.dock__explain p[data-on]')?.textContent.slice(0, 30)"))
     page.mouse.move(5, 300)
     print("graph steady", {"cards": len(tops) - 1, "captions": len(said), "moved": max(tops) - min(tops)})
-    # The graph starts directly under the notes and takes the height they leave. On a desktop
-    # monitor every card of the largest small graph is whole inside the frame.
+    # The Graph tab fills the pane from the tabs to the foot bar. On a desktop monitor every card
+    # of the largest small graph is whole inside the frame.
     page.set_viewport_size({"width": 1920, "height": 953})
-    page.goto(URL + "/#/read/amodei/collective-action.s01")
+    page.goto(URL + "/#/read/amodei/collective-action.s01?v=graph")
     page.wait_for_selector(".lg .lg__group .claim")
     page.wait_for_timeout(600)
     print("graph fits  ", page.evaluate("""(() => {
       const box = (s) => document.querySelector(s).getBoundingClientRect();
       const frame = box('.dock__canvas');
       const cards = [...document.querySelectorAll('.lg .claim')].map(c => c.getBoundingClientRect());
-      return {gap: Math.round(box('.dock').top - box('.pane__bar').bottom), bar: document.querySelector('.pane__bar').innerText.replace(/\\s+/g, ' '),
+      return {top: Math.round(box('.dock').top - box('.tabs').bottom), bar: document.querySelector('.pane__bar').innerText.replace(/\\s+/g, ' '),
               cards: cards.length, cut: cards.filter(c => c.top < frame.top || c.bottom > frame.bottom || c.left < frame.left || c.right > frame.right).length,
-              foot: Math.round(box('.pane').bottom - box('.dock').bottom), under_list: document.querySelectorAll('.context > .context__other').length};
+              foot: Math.round(box('.pane__bar').top - box('.dock').bottom), share: +(box('.dock').height / box('.pane').height).toFixed(2)};
     })()"""))
     # A card is a way into the essay: the pointer marks where its claim is made, selecting it opens
     # the claim with a Back button and brings a marked sentence into view, and Back returns.
-    page.goto(URL + "/#/read/amodei/risk-assessments.s04")
+    page.goto(URL + "/#/read/amodei/risk-assessments.s04?v=graph")
     page.wait_for_selector(".lg .lg__group .claim")
     page.wait_for_timeout(500)
     start = page.evaluate("scrollY")
@@ -985,21 +1000,23 @@ with sync_playwright() as p:
     page.click(".topbar-menu [role=menuitem]:has-text('About this site')")
     print("about       ", page.evaluate("document.querySelector('dialog.about[open] .sheet__title')?.textContent"))
     page.keyboard.press("Escape")
-    # The pane shows the sentence under the pointer. What it shows can be reached: the preview is
-    # kept while the pointer crosses to the pane, so a dotted word there still opens its definition.
+    # Pointing at another sentence changes nothing in the pane: the notes stay on the sentence in
+    # hand while the pointer crosses the essay to the pane, so a dotted word there opens its definition.
     page.goto("about:blank")
     page.goto(URL + "/#/read/amodei")
     page.wait_for_selector(".essay .s")
     page.wait_for_timeout(900)
+    shown = page.evaluate("document.querySelector('.context__lead')?.textContent.slice(0, 30)")
     spot = page.locator(".essay .s[data-s='personal-motivation.s04']").first.bounding_box()
     page.mouse.move(spot["x"] - 80, spot["y"] - 60)
     page.mouse.move(spot["x"] + 40, spot["y"] + 8, steps=4)
     page.wait_for_timeout(500)
-    previewed = page.evaluate("document.querySelector('.context__lead')?.textContent.slice(0, 30)")
+    pointed = page.evaluate("document.querySelector('.context__lead')?.textContent.slice(0, 30)")
     word = page.locator(".pane .context__lead .term[data-term]").first.bounding_box()
     page.mouse.move(word["x"] + word["width"] / 2, word["y"] + word["height"] / 2, steps=25)
     page.wait_for_timeout(700)
-    print("preview kept", {"same_notes": page.evaluate("document.querySelector('.context__lead')?.textContent.slice(0, 30)") == previewed,
+    print("no preview  ", {"pointing_kept_notes": pointed == shown,
+                           "same_notes": page.evaluate("document.querySelector('.context__lead')?.textContent.slice(0, 30)") == shown,
                            "definition": page.evaluate("document.querySelector('.term-tip .term-tip__label')?.textContent ?? null"),
                            "author_links": page.evaluate("getComputedStyle(document.querySelector('.essay .cite')).textDecorationStyle")})
     page.mouse.move(5, 300)
@@ -1019,10 +1036,18 @@ with sync_playwright() as p:
           const below = box('.map-card[data-claim="fourteen-days-example"]'), above = box('.map-card[data-claim="prototypes-provisional"]');
           let overlaps = 0; for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) if (all[i].left < all[j].right - 1 && all[j].left < all[i].right - 1 && all[i].top < all[j].bottom - 1 && all[j].top < all[i].bottom - 1) overlaps++;
           return {lines: document.querySelectorAll('.map-links g').length, words: all.length, overlaps, between: !!word && word.top >= above.bottom - 1 && word.bottom <= below.top + 1}; }""")
+        # A chosen card opens at reading size with the linked cards that fit beside it, so the far end
+        # can be off screen; a reader then presses Fit to see the whole map before pointing at it.
+        if not page.evaluate(f"""(() => {{ const r = document.querySelector(".map-card[data-claim='{other}']").getBoundingClientRect();
+          return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; }})()"""):
+            page.get_by_role("button", name="Fit", exact=True).click()
+            page.wait_for_timeout(900)
+            places[end]["fit"] = True
         page.hover(f".map-card[data-claim='{other}']")
         page.wait_for_timeout(300)
         places[end]["pointed"] = page.evaluate("document.querySelector('.map-word[data-hot]')?.textContent ?? null")
     print("map links   ", places)
+    assert all(place["pointed"] == "a trial for lawmakers" for place in places.values()), places
     covered = page.evaluate("""async () => {
       const over = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
       const back = location.hash; const bad = []; let words = 0;
@@ -1072,11 +1097,13 @@ with sync_playwright() as p:
     # A topic in the contents key: pointing at it opens its card, and each click goes to its next
     # sentence, through this essay and then the other.
     page.goto(URL + "/#/read/amodei")
-    # Topics are shown by default; the margin prints the other essay's name only where it matters.
-    page.wait_for_selector(".topics__row")
-    assert page.get_by_role("switch", name="Topics").get_attribute("aria-checked") == "true"
+    # There is no Topics switch. The key is in the contents column, which shows while the pointer is on it.
+    page.wait_for_selector(".topics__row", state="attached")
+    assert not page.get_by_role("switch", name="Topics").count()
     row = ".topics__row[data-topic-tip='thresholds']"
     page.wait_for_timeout(900)
+    page.hover(".contents .where")
+    page.wait_for_selector(".contents[data-reveal]")
     page.hover(row)
     page.wait_for_timeout(600)
     card = page.evaluate("document.querySelector('.topic-tip')?.innerText.replace(/\\n+/g, ' | ').slice(0, 90)")
@@ -1089,7 +1116,8 @@ with sync_playwright() as p:
     page.click(".topics__clear")
     page.mouse.move(5, 300)
     # A link to a sentence, opened fresh, opens the essay on it in Auto select: the pane is on that
-    # sentence, the address drops it, and the pane follows once the essay is scrolled.
+    # sentence, the address keeps naming it (so a reload or Back returns there) until the reading
+    # moves on, and then the pane follows and the address drops it.
     page.goto("about:blank")
     page.goto(URL + "/#/read/amodei/fourteen-day-experiment.s01")
     page.wait_for_selector(".essay .s")
@@ -1098,7 +1126,10 @@ with sync_playwright() as p:
     page.mouse.move(600, 400)
     page.mouse.wheel(0, 600)
     page.wait_for_timeout(700)
-    print("link opens  ", {**linked, "after_scroll": page.evaluate("document.querySelector('.s[data-follow]')?.dataset.s ?? null")})
+    after = page.evaluate("({on: document.querySelector('.s[data-follow]')?.dataset.s ?? null, hash: location.hash})")
+    assert linked == {"mode": "following", "on": "fourteen-day-experiment.s01", "hash": "#/read/amodei/fourteen-day-experiment.s01"}, linked
+    assert after["on"] != "fourteen-day-experiment.s01" and after["hash"] == "#/read/amodei", after
+    print("link opens  ", {**linked, "after_scroll": after})
     # Compare: a chosen topic shows only its points, and Escape or a click elsewhere brings the rest back.
     page.goto(URL + "/#/compare")
     page.wait_for_selector(".pt")
@@ -1117,7 +1148,6 @@ with sync_playwright() as p:
     # by pressing it on the page: a sentence is selected, a question opened, a card of the graph
     # opened, a point and a claim opened, the More menu opened. It ends where it began.
     page.goto(URL + "/#/read/amodei/risk-assessments.s04")
-    page.get_by_role("switch", name="Graph").click()
     page.wait_for_timeout(600)
     before = page.evaluate("[location.hash, Math.round(scrollY)]")
     page.keyboard.press("?")
@@ -1151,9 +1181,8 @@ with sync_playwright() as p:
     after = page.evaluate("[location.hash, Math.round(scrollY)]")
     assert after[0] == before[0] and abs(after[1] - before[1]) < 4, f"The tour must end where it began: {before} then {after}"
     assert not page.evaluate("!!document.querySelector('.tour')")
-    assert page.get_by_role("switch", name="Graph").get_attribute("aria-checked") == "false"
-    assert not page.locator(".lg").count(), "The tour must leave the graph as you set it"
-    page.get_by_role("switch", name="Graph").click()
+    assert page.evaluate("document.querySelector('.pane').dataset.view") == "notes", "The tour must leave the tab as it found it"
+    assert not page.locator(".lg").count()
     # After the page settles nothing should keep changing.
     page.goto(URL + "/#/read/amodei/recursive-speed-limit.s07")
     page.wait_for_timeout(1500)

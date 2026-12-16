@@ -1215,6 +1215,29 @@
             }
           ]
         }
+      ],
+      "bullets": [
+        {
+          "point": "His father’s illness:",
+          "text": "new hepatitis C drugs came a few years after he died, Amodei told 60 Minutes.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "He survived an early-stage cancer,",
+          "text": "Amodei says in his first pacing essay.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Medicine at a slower pace:",
+          "text": "Amodei told TIME he thinks it could bring medical advances almost as soon.",
+          "cites": [
+            2
+          ]
+        }
       ]
     },
     "personal-motivation.s02": {
@@ -1399,7 +1422,38 @@
           "personal-motivation.s02#2",
           "personal-motivation.s02#3"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Neural networks persuaded him:",
+          "text": "early Google Brain results and AlexNet helped persuade Amodei they could tackle unsolved problems.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "AI now suggests candidates:",
+          "text": "researchers use it to predict how molecules fit together and suggest ones worth testing.",
+          "cites": [
+            1,
+            2
+          ]
+        },
+        {
+          "point": "Lab tests still decide:",
+          "text": "laboratory experiments and clinical trials still show what happens in living bodies.",
+          "cites": [
+            3
+          ]
+        },
+        {
+          "point": "Claude found an unusual pattern,",
+          "text": "Anthropic researchers reported; they were still studying what the biological system did.",
+          "cites": [
+            4
+          ]
+        }
+      ]
     },
     "personal-motivation.s03": {
       "commentary": "Amodei still expects AI to improve medicine, advance science and reduce poverty. What changed was his view of how much harm the same ability to solve problems could cause. When TIME asked whether the public should have a say in that decision, he said companies needed consent. He also described a problem of timing. People could see harms long before a promising medical discovery made it through clinical trials. How could a company earn consent while the benefits were still uncertain?",
@@ -1826,7 +1880,35 @@
           "personal-motivation.s05#dec1",
           "personal-motivation.s05#1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Amodei coauthored the 2016 paper",
+          "text": "Concrete Problems in AI Safety, with five others.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Rewards can be gamed:",
+          "text": "a model can earn more reward while doing less of what people wanted.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "A cleaning robot hides dirt",
+          "text": "from view in the authors’ hypothetical example.",
+          "cites": [
+            3
+          ]
+        },
+        {
+          "point": "An open question remained:",
+          "text": "would more capable systems make these failures easier to prevent, or harder to contain?",
+          "cites": []
+        }
+      ]
     },
     "risk-is-shaped.s01": {
       "commentary": "Your spreadsheet is open. An assistant wants to close Excel to finish another job. In one of OpenAI’s tests, GPT-6.3 Astra checked who owned an Excel process and then stopped it. That check might tell the assistant whom to ask. It cannot tell the assistant whether that person agrees. A developer can require your approval before the assistant acts. Your employer can decide which actions need that approval. Both choices affect whether your work is at risk.",
@@ -2615,6 +2697,24 @@
           "safety-levers.s03#astra-context",
           "safety-levers.s03#look-back"
         ]
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "oa-measurement.s02",
+          "oa-limits.s02"
+        ],
+        "text": "OpenAI would focus the test for crossing the first capability threshold on whether models can be monitored; Amodei names no first threshold. OpenAI also warns that even perfectly aligned AI may be beyond our control if it is vastly beyond our understanding, a case Amodei’s essay doesn’t discuss.",
+        "bullets": [
+          {
+            "point": "OpenAI",
+            "text": "would focus the test for crossing the first capability threshold on whether models can be monitored."
+          },
+          {
+            "point": "Amodei",
+            "text": "names no first capability threshold for models to pass."
+          }
+        ]
       }
     },
     "safety-levers.s04": {
@@ -2965,7 +3065,7 @@
       ]
     },
     "case-for-pacing.s01": {
-      "commentary": "How much time does a lab have to check a model before the next one arrives? METR found rapid improvement on a combined test of publicly available models, with no clear change in the rate of progress. In a separate study that included models used only inside Anthropic, METR found that the lab’s own benchmark index was rising about 1.9 times as fast as before October 2025. The internal models helped explain the difference between two estimates for Anthropic. A reviewer who starts work at public release could miss part of the period Amodei worries about.",
+      "commentary": "How much time does a lab have to check a model before the next one arrives? METR found rapid improvement on a combined test of publicly available models, with no clear change in the rate of progress. In a separate study that included models used only inside Anthropic, METR estimated that the lab’s own benchmark index was rising about 1.9 times as fast as before October 2025, with a 95% confidence interval of 1.5 to 2.8. The internal models helped explain the difference between two estimates for Anthropic. A reviewer who starts work at public release could miss part of the period Amodei worries about.",
       "cites": [
         {
           "start": 76,
@@ -2976,15 +3076,15 @@
         },
         {
           "start": 200,
-          "end": 373,
-          "quote": "In a separate study that included models used only inside Anthropic, METR found that the lab’s own benchmark index was rising about 1.9 times as fast as before October 2025.",
+          "end": 423,
+          "quote": "In a separate study that included models used only inside Anthropic, METR estimated that the lab’s own benchmark index was rising about 1.9 times as fast as before October 2025, with a 95% confidence interval of 1.5 to 2.8.",
           "source_id": "metr-acceleration-report-pdf-2026",
           "pdf_page": 2,
           "locator": "p. 2, Executive summary, October assessment, uncertainty and the separate estimate for the index"
         },
         {
-          "start": 374,
-          "end": 460,
+          "start": 424,
+          "end": 510,
           "quote": "The internal models helped explain the difference between two estimates for Anthropic.",
           "source_id": "metr-acceleration-report-pdf-2026",
           "pdf_page": 31,
@@ -3008,7 +3108,7 @@
         },
         {
           "q": "What does Anthropic’s internal evidence add?",
-          "a": "METR estimated that Anthropic’s combined benchmark score had risen about 1.9 times as fast after October 2025 as before. The researchers made a separate judgment that AI was probably responsible for most of the acceleration they saw in October 2026. They expressed substantial uncertainty about that judgment, and Anthropic redacted some of the findings that had most informed their conclusions.",
+          "a": "METR estimated that Anthropic’s combined benchmark score had risen about 1.9 times as fast after October 2025 as before, with a 95% confidence interval of 1.5 to 2.8. The researchers made a separate judgment that AI was probably responsible for most of the acceleration they saw in October 2026. They expressed substantial uncertainty about that judgment, and Anthropic redacted some of the findings that had most informed their conclusions.",
           "for": "technical",
           "source_id": "metr-embedded-assessment",
           "locator": "Executive summary and Our subjective conclusions on risk, Capability progress and Attribution to AI"
@@ -3132,7 +3232,35 @@
           "case-for-pacing.s01#old-scores",
           "case-for-pacing.s01#slope"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Public models improve fast:",
+          "text": "METR found rapid gains on a combined test, with no clear change in pace.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Anthropic’s own index sped up:",
+          "text": "METR estimated about 1.9 times its earlier rate, range 1.5 to 2.8.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Internal models help explain",
+          "text": "the difference between two estimates for Anthropic.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Release-time review starts late:",
+          "text": "it could miss part of the period Amodei worries about.",
+          "cites": []
+        }
+      ]
     },
     "case-for-pacing.s02": {
       "commentary": "Anthropic says it can take longer to finish a biological-risk study than to develop the next model. Faster progress leaves companies less time to investigate what has changed before deciding whether to proceed. Waiting gives them time to do that work, and can also cost a lead that Amodei says lets Anthropic influence its competitors. These are the pressures behind his call for targeted delays.",
@@ -3405,7 +3533,7 @@
         },
         {
           "q": "Did the rise in reported productivity look as big among first-time respondents?",
-          "a": "Among people answering for the first time, the share reporting large productivity gains rose from 72% to 76%, with no clear trend before October. That month followed a new Claude release, a change to how people used it and releases by rival labs. These comparisons cannot tell us how much any one release added.",
+          "a": "Among Claude users answering the survey for the first time, the share reporting large productivity gains rose from 72% to 76%, with no clear trend before October. That month followed a new Claude release, a change to how people used it and releases by rival labs. These comparisons cannot tell us how much any one release added.",
           "for": "",
           "source_id": "anthropic-undercurrents-pdf",
           "pdf_page": 11,
@@ -3427,7 +3555,56 @@
           "case-for-pacing.s03#3",
           "case-for-pacing.s03#r8-1"
         ]
-      }
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "oa-benefits.s02",
+          "oa-commitment.s01",
+          "oa-commitment.s02"
+        ],
+        "text": "OpenAI calls building smarter AI imperative. Its condition concerns how superintelligence is built: it would rather never build superintelligence than build it in a way that surrenders humanity’s control over its own future. It says every frontier lab should be willing to make that commitment. Amodei says Anthropic would stop if it came to believe AI could not be built safely.",
+        "bullets": [
+          {
+            "point": "OpenAI",
+            "text": "calls building smarter AI imperative, but would rather never build superintelligence than build it surrendering humanity’s control."
+          },
+          {
+            "point": "Amodei",
+            "text": "says Anthropic would stop if it came to believe AI could not be built safely."
+          }
+        ]
+      },
+      "bullets": [
+        {
+          "point": "Continuing depends on safety:",
+          "text": "Amodei’s case for building rests on his belief that AI can be built safely.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Why keep building:",
+          "text": "AI’s benefits, and the worry that an authoritarian state might build it first.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Wait when time is needed:",
+          "text": "if his team sees a safe way forward, Amodei told 60 Minutes.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Leave it unbuilt",
+          "text": "if the next model can’t be built preserving people’s freedom to choose, Amodei said.",
+          "cites": [
+            1
+          ]
+        }
+      ]
     },
     "case-for-pacing.s04": {
       "commentary": "What would slowing down buy? OpenAI reports using a pause to fix a security problem, an example of buying time for work such as repairing vulnerable software or improving monitoring. The extra days matter if someone can find a problem, correct it and check the correction before more work begins. A date on the calendar can buy time for those steps. Someone still has to decide whether they are complete.",
@@ -3595,6 +3772,36 @@
           "source_id": "amodei-part-2",
           "locator": "Introduction, five-part outline, and Proposed Principles"
         }
+      ],
+      "bullets": [
+        {
+          "point": "Evaluators and pacing came first:",
+          "text": "in September Amodei asked labs to admit outside evaluators and proposed pacing rules.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Anthropic says access has begun:",
+          "text": "evaluators are starting to see its internal work.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Amodei proposes jobs for officials,",
+          "text": "including deciding when to stop risky training or deployment.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Officials should hold blocking power",
+          "text": "over internal deployment, Amodei told TIME, acknowledging they could use it against Anthropic.",
+          "cites": [
+            3
+          ]
+        }
       ]
     },
     "five-part-framework.s02": {
@@ -3698,7 +3905,37 @@
           "five-part-framework.s02#4",
           "five-part-framework.s02#3"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Amodei proposes three reviewers:",
+          "text": "the lab assesses its risks, outside teams test, embedded evaluators check safeguards.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "A waiting period",
+          "text": "would slow the use of new models to build their successors.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "An agency could stop work",
+          "text": "if a model crossed a capability threshold without the required safeguards.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Few met their bar:",
+          "text": "Kunal Singh’s team found proportionate public responses to 25 of 179 serious findings.",
+          "cites": [
+            3
+          ]
+        }
+      ]
     },
     "policy-and-practice.s01": {
       "connects": [
@@ -4049,6 +4286,32 @@
           "sentence_id": "oa-purpose.s01",
           "how": "Students can change what they study years before anyone counts them as looking for work."
         }
+      ],
+      "bullets": [
+        {
+          "point": "California already requires",
+          "text": "large frontier developers to publish and implement safety frameworks for catastrophic risk from internal use.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Amodei would go further,",
+          "text": "requiring risk assessments for each new frontier training run or internal deployment.",
+          "cites": []
+        },
+        {
+          "point": "Government would have a role",
+          "text": "in deciding whether risky work may proceed.",
+          "cites": []
+        },
+        {
+          "point": "Some job questions remain;",
+          "text": "Amodei told TIME slowing development might give workers time to adapt.",
+          "cites": [
+            1
+          ]
+        }
       ]
     },
     "public-updates.s01": {
@@ -4142,7 +4405,7 @@
       }
     },
     "public-updates.s02": {
-      "commentary": "Asked for a benefit beyond medicine, Amodei stays with it a little longer. He wants to count how someone experiences an ordinary year of life as well as how many years they live. Earlier he imagines cutting the cost of research enough for someone to take up a disease that affects only a few hundred people. His word “abundance” raises the same question at work. Who gets the time or income a better tool frees up? In Anthropic’s December survey report, 70% of employees said AI helped their productivity a great deal. Only 49% expected it to help their pay.",
+      "commentary": "Asked for a benefit beyond medicine, Amodei stays with it a little longer. He wants to count how someone experiences an ordinary year of life as well as how many years they live. Earlier he imagines cutting the cost of research enough for someone to take up a disease that affects only a few hundred people. His word “abundance” raises the same question at work. Who gets the time or income a better tool frees up? Anthropic’s December report surveyed Claude users. Among those who work for an employer, 70% reported large productivity gains from AI, but only 49% expected it to help their pay.",
       "cites": [
         {
           "source_id": "amodei-60-minutes-extended",
@@ -4171,8 +4434,8 @@
           "pdf_page": 7,
           "locator": "p. 7, Figure 8, expected effects on pay by employment status",
           "start": 415,
-          "end": 558,
-          "quote": "In Anthropic’s December survey report, 70% of employees said AI helped their productivity a great deal. Only 49% expected it to help their pay."
+          "end": 594,
+          "quote": "Anthropic’s December report surveyed Claude users. Among those who work for an employer, 70% reported large productivity gains from AI, but only 49% expected it to help their pay."
         }
       ],
       "questions_add": [
@@ -4287,7 +4550,7 @@
         },
         {
           "q": "Who expects to keep the rewards of faster work?",
-          "a": "Among employees who answered Anthropic’s survey, 70% reported large productivity gains and 49% expected AI to help their pay. Among people who owned a business with employees, the figures were 78% and 78%. The self-employed fell in between at 77% and 69%. The survey asks what people expect to earn over the next few years. Their payslips could tell a different story.",
+          "a": "Among Claude users in Anthropic’s survey who work for an employer, 70% reported large productivity gains and 49% expected AI to help their pay. Among people who owned a business with employees, the figures were 78% and 78%. The self-employed fell in between at 77% and 69%. The survey asks what people expect to earn over the next few years. Their payslips could tell a different story.",
           "for": "",
           "source_id": "anthropic-undercurrents-pdf",
           "pdf_page": 7,
@@ -4349,7 +4612,35 @@
           "public-updates.s02#which-tasks",
           "public-updates.s02#r10-2"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "He stays with medicine:",
+          "text": "Amodei would count how an ordinary year is experienced, as well as years lived.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Rare diseases, he imagines:",
+          "text": "cheaper research could let someone take up one affecting only a few hundred people.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "“Abundance” at work:",
+          "text": "who gets the time or income a better tool frees up?",
+          "cites": []
+        },
+        {
+          "point": "Claude users with an employer:",
+          "text": "in Anthropic’s survey, 70% reported large productivity gains; 49% expected better pay.",
+          "cites": [
+            2
+          ]
+        }
+      ]
     },
     "public-updates.s03": {
       "commentary": "Amodei makes care a condition of reaching the future he wants. In his proposal that means spending time assessing risk, testing safeguards and making the results available to independent reviewers before some of the highest-stakes decisions. A delay helps his case if it gives people time to do that work and act on what they learn.",
@@ -4579,6 +4870,24 @@
           "how": "Compare the choice to do the research with the choice of whom to tell once the result was in hand."
         }
       ],
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "oa-reported-pause.s04",
+          "oa-measurement.s03"
+        ],
+        "text": "OpenAI names one thing it is publishing: its perplexity results over time, despite their competitive sensitivity, to help establish a shared measure of AI progress. It says society must decide how far superintelligence should exceed human intelligence, and doesn’t say how.",
+        "bullets": [
+          {
+            "point": "OpenAI",
+            "text": "decided to publish its perplexity progress over time, to help establish a shared measure of AI progress."
+          },
+          {
+            "point": "Amodei",
+            "text": "will aim to release regular updates on Anthropic’s pacing, safety thinking and new commitments."
+          }
+        ]
+      },
       "notes_first": [
         "public-updates.s04#disclosure"
       ]
@@ -5014,6 +5323,24 @@
           "competition-mechanism.s02#r8-1",
           "competition-mechanism.s02#r8-2"
         ]
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "oa-competition.s02",
+          "oa-safeguards.s02"
+        ],
+        "text": "OpenAI values competition for progress, choice and preventing concentrated power, and wants shared standards so that more cautious companies are not put at a competitive disadvantage. Its essay doesn’t describe competition spreading safer practices from one company to the rest.",
+        "bullets": [
+          {
+            "point": "OpenAI",
+            "text": "values competition for progress and choice, and wants shared standards so cautious companies aren’t disadvantaged."
+          },
+          {
+            "point": "Amodei",
+            "text": "wants market-like forces to induce responsible practices across the industry, which OpenAI’s essay doesn’t describe."
+          }
+        ]
       }
     },
     "competition-mechanism.s03": {
@@ -5315,6 +5642,23 @@
           "competition-mechanism.s08#2",
           "competition-mechanism.s08#r8-1"
         ]
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "oa-safeguards.s02"
+        ],
+        "text": "OpenAI says shared safety standards are essential so that progress can continue without putting more cautious companies at a competitive disadvantage. Its essay doesn’t describe rivals copying safer practices, the Race to the Top that Amodei names here as a powerful counter to the race to the bottom.",
+        "bullets": [
+          {
+            "point": "OpenAI",
+            "text": "says shared safety standards are essential so more cautious companies aren’t put at a competitive disadvantage."
+          },
+          {
+            "point": "Amodei",
+            "text": "names the Race to the Top, rivals copying safer practices, which OpenAI’s essay doesn’t describe."
+          }
+        ]
       }
     },
     "leadership-tension.s01": {
@@ -5423,6 +5767,34 @@
             "start": 393,
             "end": 450
           }
+        }
+      ],
+      "bullets": [
+        {
+          "point": "A leader shows what’s possible:",
+          "text": "it can show rivals that demanding safeguards fit a product people want.",
+          "cites": []
+        },
+        {
+          "point": "Anthropic reports a reasonable cost",
+          "text": "for putting its stricter protections into operation.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Releases also help rivals:",
+          "text": "a release can give them a capability to match or a more capable tool.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Amodei points to embedded evaluators:",
+          "text": "asked by TIME about a race, he said other companies adopted them.",
+          "cites": [
+            2
+          ]
         }
       ]
     },
@@ -5539,7 +5911,37 @@
           "leadership-tension.s02#1",
           "leadership-tension.s02#r8-1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "No product expected at first,",
+          "text": "Kaplan recalled; some early investors cared about safety research or philanthropy.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Safety research before deployment:",
+          "text": "Anthropic says it trained the first Claude in spring 2022 and prioritised safety research.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Wider access in March 2023:",
+          "text": "Anthropic announced a chat interface and an API after trials with partners.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Revenue mattered while private too:",
+          "text": "Amodei told TIME Anthropic already had computing commitments and needed to grow revenue.",
+          "cites": [
+            3
+          ]
+        }
+      ]
     },
     "leadership-tension.s03": {
       "commentary": "Amodei told TIME that Anthropic reviewed its own records after an incident at OpenAI and found smaller incidents it had missed. Its December update describes a different reason to revise a risk judgment. Anthropic says Model 7 performed better overall on tests of whether it behaved as intended. It judged the risk of catastrophic harm from misalignment higher because the model was much more capable and past experience with weaker models applied less directly. Its assessment still partly depended on judgment.",
@@ -5795,7 +6197,35 @@
           "leadership-tension.s04#8",
           "leadership-tension.s04#11"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Anthropic’s structure buys testing time,",
+          "text": "Daniela Amodei says, even when investors want an earlier release.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Delaware law requires balance:",
+          "text": "public benefit corporation boards must weigh shareholders’ finances, people affected and their charter’s purpose.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Training postponed over a month:",
+          "text": "Anthropic says it postponed a run to protect its model weights.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Costs need separate evidence:",
+          "text": "estimating any lost sales or competitive ground would need separate evidence.",
+          "cites": []
+        }
+      ]
     },
     "collective-action.s01": {
       "questions": [
@@ -5985,6 +6415,24 @@
           "collective-action.s02#4",
           "collective-action.s02#1"
         ]
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "oa-reported-pause.s02",
+          "oa-competition.s05"
+        ],
+        "text": "OpenAI reports pausing training and evaluation of its most capable models in September and asks developers to work together on common standards; its essay doesn’t mention law or regulation. Amodei goes on to say self-regulation by large tech companies is not a complete solution and universal compliance has to be mandated in law.",
+        "bullets": [
+          {
+            "point": "OpenAI",
+            "text": "reports a September pause and asks for common standards set together, never mentioning law or regulation."
+          },
+          {
+            "point": "Amodei",
+            "text": "says no one should trust self-regulation as a complete solution; only law can ensure universal compliance."
+          }
+        ]
       }
     },
     "collective-action.s03": {
@@ -6066,7 +6514,35 @@
           "collective-action.s03#1",
           "collective-action.s03#11"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Four roles per company:",
+          "text": "staff run safeguards, a separate team checks, independent evaluators assess, independent board committees oversee.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Companies will meet on practice:",
+          "text": "they agree to meet to set common practices.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Rivals can cooperate without trust,",
+          "text": "Amodei told TIME, pointing to treaties and business agreements.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Non-signers remain a question:",
+          "text": "who, if anyone, can require a developer outside the accord to do the same?",
+          "cites": []
+        }
+      ]
     },
     "collective-action.s04": {
       "commentary": "Kunal Singh and colleagues looked for company responses to 179 findings they classified as significant risks. They found 25 public responses that explicitly linked an action to the original finding and met their standard for a proportionate response. The study counted public accounts of company action. Any fixes kept private could have gone uncounted. A public record can show whether a developer explained its response. To find out whether a fix worked, someone may need access to the system and the power to test it again.",
@@ -6162,7 +6638,33 @@
           "collective-action.s04#9",
           "collective-action.s04#10"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Few met the study’s standard:",
+          "text": "Singh and colleagues found 25 proportionate public responses to 179 significant-risk findings.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Private fixes could go uncounted:",
+          "text": "the study counted public accounts only.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Public records can show explanations:",
+          "text": "whether a developer explained its response.",
+          "cites": []
+        },
+        {
+          "point": "Checking a fix:",
+          "text": "someone may need access to the system and the power to test it again.",
+          "cites": []
+        }
+      ]
     },
     "collective-action.s05": {
       "commentary": "People beyond the supplier and its customers are exposed to the danger of an unsafe model. Even a developer acting in good faith might dismiss a risk its peers would treat seriously. A company willing to take a risk could attract customers its rivals turn away. That is why Amodei wants a rule that also reaches the last company to sign up.",
@@ -6236,6 +6738,25 @@
         "note_ids": [
           "collective-action.s05#r8-1",
           "collective-action.s05#r8-2"
+        ]
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "oa-commitment.s01",
+          "oa-commitment.s02",
+          "oa-reported-pause.s01"
+        ],
+        "text": "OpenAI says it makes safety decisions without knowing whether other labs follow comparable standards. It says every frontier lab should be willing to commit never to build superintelligence in a way that surrenders humanity’s control. Its essay doesn’t say what should happen to a lab that won’t. Amodei’s next sentence says only law can ensure universal compliance.",
+        "bullets": [
+          {
+            "point": "OpenAI",
+            "text": "asks every frontier lab to be willing to commit, and doesn’t say what happens if one won’t."
+          },
+          {
+            "point": "Amodei",
+            "text": "goes on to say only law can ensure universal compliance."
+          }
         ]
       }
     },
@@ -6508,6 +7029,29 @@
               "source_id": "s-d137a7d0c9",
               "locator": "Problems of a Patchwork, state-specific requirements and nationwide compliance costs"
             }
+          ]
+        }
+      ],
+      "bullets": [
+        {
+          "point": "Amodei wants a federal floor:",
+          "text": "a federal law that usually leaves states free to go further.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Douthat asked about lobbying:",
+          "text": "do Anthropic’s Washington lobbyists press for what Amodei writes here?",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Amodei cited two California bills,",
+          "text": "saying he welcomed their direction while reserving judgement on details.",
+          "cites": [
+            1
           ]
         }
       ]
@@ -7587,7 +8131,35 @@
           "fn-6.s01#1",
           "fn-6.s01#5"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Amodei dates it to summer:",
+          "text": "OpenAI’s internal risk assessments, he says, began then.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Monitoring, June to September:",
+          "text": "OpenAI says it required it for some training, evaluation and internal Codex work.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Formal training reviews in September:",
+          "text": "OpenAI said on 28 September it was putting them into practice.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "No common start date:",
+          "text": "monitoring work and deciding whether it may begin are separate decisions.",
+          "cites": []
+        }
+      ]
     },
     "testing-and-auditing.s01": {
       "commentary": "Amodei would require government or licensed testers to examine frontier models. Their findings could inform a decision to stop work. Which model would the tester receive? For GPT-6.3 Astra, OpenAI gave priority to outside tests of a more capable model in the same family. It said those results would appear with a future release. Anthropic used an earlier version of Model 7 for some of its own experiments. A reviewer who finds a problem on one version still has to check whether it survives on the version people will use.",
@@ -7736,7 +8308,35 @@
           "testing-and-auditing.s01#controls",
           "testing-and-auditing.s01#1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Testers would be mandatory:",
+          "text": "government or licensed testers would examine frontier models, and findings could inform stopping work.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Which model gets tested matters:",
+          "text": "OpenAI prioritised outside tests of a stronger model in GPT-6.3 Astra’s family.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Anthropic used an earlier version",
+          "text": "of Model 7 for some of its own experiments.",
+          "cites": [
+            3
+          ]
+        },
+        {
+          "point": "Recheck on the released version:",
+          "text": "a problem found on one version may or may not persist there.",
+          "cites": []
+        }
+      ]
     },
     "testing-and-auditing.s02": {
       "commentary": "A misuse test asks how much extra help people get from a model on dangerous biological or cyber tasks. The answer depends partly on what help the comparison group has. A loss-of-control test asks whether a model acting on its own can go beyond its instructions or operating limits. Its tools and permissions matter, since the same behaviour can have different consequences depending on what the model can reach. A single label for the whole model would conceal which of these risks the evaluator had actually tested.",
@@ -7804,7 +8404,35 @@
           "testing-and-auditing.s02#2",
           "testing-and-auditing.s02#r10-1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Misuse tests measure extra help",
+          "text": "on dangerous biological or cyber tasks, against what a comparison group has.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Control tests ask about overreach:",
+          "text": "can a model acting alone go beyond its instructions or operating limits?",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Reach changes the stakes:",
+          "text": "the same behaviour can have different consequences depending on what the model can reach.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "One label would hide this:",
+          "text": "a single rating for the whole model would conceal which risks were tested.",
+          "cites": []
+        }
+      ]
     },
     "testing-and-auditing.s03": {
       "commentary": "The UK’s AI Security Institute tells developers what it finds. They decide how to respond. Amodei would give officials a veto. He told TIME that this should extend to Anthropic’s own internal work. What if officials get it wrong? When the US Food and Drug Administration halts a drug trial, it gives written reasons. The sponsor can ask it to reconsider.",
@@ -8138,7 +8766,35 @@
           "release-and-use-delays.s02#1",
           "release-and-use-delays.s02#2"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Stronger models raise the stakes:",
+          "text": "the same missed warning can have worse consequences.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Old safeguards need retesting:",
+          "text": "a safeguard passed earlier may need fresh testing on a stronger model.",
+          "cites": []
+        },
+        {
+          "point": "Internal use: check permissions",
+          "text": "staff give the model, and whether its actions can be detected or stopped.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Unreleased models found cryptography weaknesses",
+          "text": "in tests, both companies said; they consulted the US government and tightened safeguards.",
+          "cites": [
+            2
+          ]
+        }
+      ]
     },
     "release-and-use-delays.s03": {
       "caveat": "Amodei reports the holds and describes them as costly. Their duration and cost remain unquantified in his account.",
@@ -8665,6 +9321,54 @@
           "embedded-evaluators.s02#shared-tool",
           "embedded-evaluators.s02#3"
         ]
+      },
+      "bullets": [
+        {
+          "point": "METR broadly agreed",
+          "text": "with Anthropic’s August finding that catastrophic misalignment risk was low.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "METR doubted the same tests",
+          "text": "would warn Anthropic if misalignment risk rose.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Assistants might sway safety decisions:",
+          "text": "METR asked Anthropic to consider overly reassuring accounts of mixed test results.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Anthropic counted Claude’s possible sway",
+          "text": "in December, saying staff made safety decisions largely without Claude’s help.",
+          "cites": [
+            2
+          ]
+        }
+      ],
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "oa-reported-pause.s01",
+          "oa-safeguards.s01"
+        ],
+        "text": "OpenAI says it cannot tell whether competitors use comparable safety standards, and calls for developers to demonstrate their safeguards.",
+        "bullets": [
+          {
+            "point": "OpenAI",
+            "text": "says it makes safety decisions without knowing whether other labs follow comparable standards, and wants safeguards demonstrated."
+          },
+          {
+            "point": "Amodei",
+            "text": "would require embedded evaluators with roughly employee-like access to verify companies’ safety practices."
+          }
+        ]
       }
     },
     "embedded-evaluators.s03": {
@@ -8785,6 +9489,36 @@
           "sentence_id": "oa-measurement.s03",
           "how": "Who decides the limits that an inspector is supposed to apply?"
         }
+      ],
+      "bullets": [
+        {
+          "point": "Government or licensed inspectors:",
+          "text": "Amodei would let governments send their own or license specialists to work inside labs.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "California has enacted laws",
+          "text": "for recognising outside verifiers and setting auditor independence standards.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Officials should help test models,",
+          "text": "doing some third-party testing and helping set release thresholds, Clark told Sky News.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Government decides on stopping:",
+          "text": "it would judge whether a danger justified ordering the company to stop.",
+          "cites": [
+            3
+          ]
+        }
       ]
     },
     "embedded-evaluators.s04": {
@@ -8870,7 +9604,35 @@
           "embedded-evaluators.s04#r8-1",
           "embedded-evaluators.s04#7"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Supervisors can check fixes:",
+          "text": "after an examination finds a weakness, bank supervisors can check that the fix works.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Supervisors follow major banks’ risks",
+          "text": "throughout the year.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Evaluators could follow up:",
+          "text": "an evaluator with continuing access could track a faulty monitor through repair and retesting.",
+          "cites": []
+        },
+        {
+          "point": "At Silicon Valley Bank,",
+          "text": "supervisors identified problems without securing a timely correction, the Federal Reserve’s review shows.",
+          "cites": [
+            2
+          ]
+        }
+      ]
     },
     "evaluator-access.s01": {
       "commentary": "Anthropic says six METR researchers have company equipment and internal access comparable to its own risk teams. Anthropic excludes customer data and requires explicit approval before sharing information about its models’ architecture. METR can publish its analysis. Anthropic can still require redactions in specified categories and decides which details fall within them. Access to inspect the work and discretion to tell the public what happened are two separate terms of the agreement.",
@@ -9311,6 +10073,32 @@
           "sentence_id": "fourteen-day-experiment.s02",
           "how": "The trial delays one use of a newly trained model. What can a team working with older models still improve?"
         }
+      ],
+      "bullets": [
+        {
+          "point": "Models can help improve successors,",
+          "text": "and researchers can then use the result to repeat the job.",
+          "cites": []
+        },
+        {
+          "point": "Agents can also improve tools:",
+          "text": "in a maths project, Anthropic’s agents shared a list of missing proof pieces.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Tool gains help immediately,",
+          "text": "before anyone trains another model.",
+          "cites": []
+        },
+        {
+          "point": "Less time to check risks:",
+          "text": "OpenAI tests research help because advances may come at shorter intervals.",
+          "cites": [
+            1
+          ]
+        }
       ]
     },
     "recursive-speed-limit.s02": {
@@ -9525,7 +10313,35 @@
           "recursive-speed-limit.s02#shelved",
           "recursive-speed-limit.s02#r8-1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Models are starting to lead",
+          "text": "some projects, Kaplan said; most Anthropic researchers and engineers work with them regularly.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Agents fixed their own platform,",
+          "text": "finding a memory fault and testing a fix; a researcher approved it.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Astra can work for hours,",
+          "text": "OpenAI says, sometimes longer than a day on one request.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Duration doesn’t show control:",
+          "text": "how long an agent works alone says little about who had the last word.",
+          "cites": []
+        }
+      ]
     },
     "recursive-speed-limit.s03": {
       "commentary": "A kernel is a small program that runs a calculation on a chip. Google DeepMind says AlphaEvolve made one Gemini training kernel 23% faster. The whole training run took 1% less time. The rest of the run still had to happen. In the FineWeb-Edu experiments, researchers used a model to rate text and select training data. Models trained on that selection did better on some knowledge and reasoning tests. In one case AI changed how quickly the next model learned. In the other it helped choose what the model learned from.",
@@ -9630,7 +10446,35 @@
           "recursive-speed-limit.s03#4",
           "recursive-speed-limit.s03#two-clocks"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Faster kernel, 1% saved:",
+          "text": "DeepMind says AlphaEvolve sped a Gemini training kernel 23%, cutting total training time 1%.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "A model picked training data:",
+          "text": "in FineWeb-Edu, a model rated text to choose training data.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Those models did better",
+          "text": "on some knowledge and reasoning tests.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Two different kinds of help:",
+          "text": "one changed how fast the next model learned, the other what it learned.",
+          "cites": []
+        }
+      ]
     },
     "recursive-speed-limit.s04": {
       "commentary": "Jack Clark describes scientists setting up experiments and then having to study results they did not expect. Anthropic says a model can sometimes propose a change, put it into practice and check that it works. A person may still have chosen the research area and may decide whether to use the result. Now ask who would decide to start another generation of training. In Amodei’s extreme case, models make those decisions repeatedly without human direction or understanding.",
@@ -9809,6 +10653,24 @@
         "note_ids": [
           "recursive-speed-limit.s04#2",
           "recursive-speed-limit.s04#r8-1"
+        ]
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "oa-limits.s01",
+          "oa-limits.s02"
+        ],
+        "text": "OpenAI warns that even perfectly aligned AI may be beyond our control if it is vastly beyond our understanding, and proposes evolving limits on how smart superintelligence becomes relative to people. Its essay doesn’t mention AI building its own successors. Amodei’s promising proposal here is a waiting period before a model with significantly greater capabilities can be used to make future frontier models more capable.",
+        "bullets": [
+          {
+            "point": "OpenAI",
+            "text": "proposes evolving limits on how smart superintelligence becomes relative to people, and doesn’t mention AI building successors."
+          },
+          {
+            "point": "Amodei",
+            "text": "finds promising a waiting period before a significantly more capable model can improve future frontier models."
+          }
         ]
       }
     },
@@ -10024,7 +10886,37 @@
           "recursive-speed-limit.s05#model-four-poll",
           "recursive-speed-limit.s05#r8-1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Anthropic’s pace roughly doubled,",
+          "text": "METR judged for October, on tasks with clear scoring rules.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "The range was wide:",
+          "text": "METR considered 1.3 or 3 times the earlier pace plausible too.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Models proposed and tested changes:",
+          "text": "Anthropic describes cases of a model proposing, making and checking a useful change.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "A person can still decide,",
+          "text": "Anthropic says; Amodei’s prediction concerns when the sequence could run without one.",
+          "cites": [
+            1
+          ]
+        }
+      ]
     },
     "recursive-speed-limit.s06": {
       "commentary": "At one lab a programmer accepts a suggestion from an assistant. At another, the model chooses its successor’s design and starts training it. Where would the rule apply? Clark opposes handing over the whole sequence. The proposed legal wait covers using a significantly stronger frontier model to improve future frontier models, even if a researcher directs the work. That means the clock could start well before the lab was ready to hand over control.",
@@ -10296,7 +11188,36 @@
           "recursive-speed-limit.s07#r8-3",
           "recursive-speed-limit.s07#r8-2"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Perhaps 60 to 90 days:",
+          "text": "Amodei proposes waiting that long before a significantly stronger model helps build successors.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "An agency could lengthen it;",
+          "text": "Anthropic’s own trial counts from training, but the legal start is left open.",
+          "cites": [
+            0,
+            1
+          ]
+        },
+        {
+          "point": "Patel counts from public release:",
+          "text": "at least 90 days’ public access before the model helps build a successor.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Patel’s rule needs two checks:",
+          "text": "when access began and how closely public and internal versions must match.",
+          "cites": []
+        }
+      ]
     },
     "recursive-speed-limit.s08": {
       "commentary": "A control rod reduces the rate of a reactor’s chain reaction. Amodei’s wait would push back the earliest date a lab could use each covered frontier model to make future models more capable. Anna Wang points out that a lab with capable older models might hold the same research pace using older tools. The policy could then shift the use of each new model later while leaving the interval between advances about the same. In one Anthropic test, a single agent using Opus 5.5 made a training step run faster than four agents using Opus 5 could. Would adding more copies of the older model make up the difference on the task holding up the next run?",
@@ -10415,7 +11336,37 @@
           "recursive-speed-limit.s08#repeated-wait",
           "recursive-speed-limit.s08#r8-2"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Control rods slow reactors:",
+          "text": "a control rod reduces the rate of a reactor’s chain reaction.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Each covered model waits:",
+          "text": "the earliest date a lab could use it to improve future models moves later.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Older tools might keep pace:",
+          "text": "Anna Wang says the interval between advances could stay about the same.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "In one Anthropic test,",
+          "text": "one Opus 5.5 agent sped a training step more than four Opus 5 agents.",
+          "cites": [
+            3
+          ]
+        }
+      ]
     },
     "recursive-speed-limit.s09": {
       "commentary": "Amodei wants a limit that people can adjust as they learn how much time reviewers need. In a three-week pilot, METR and Redwood researchers read internal code and interviewed the people running OpenAI’s monitoring system. They found weaknesses in the system they examined. Suppose the investigators find the problem on the last day. Who can keep the model out of the next training project while they check the repair? Amodei says slowing down could give people enough time to conclude that the work should stop.",
@@ -10600,6 +11551,34 @@
             }
           ]
         }
+      ],
+      "bullets": [
+        {
+          "point": "The limit should be adjustable:",
+          "text": "Amodei wants people to tune it as they learn how long reviewers need.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "A three-week pilot found weaknesses",
+          "text": "in OpenAI’s monitoring, after METR and Redwood read internal code and interviewed staff.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Late findings need a hold:",
+          "text": "who holds the model out of further training while a repair is checked?",
+          "cites": []
+        },
+        {
+          "point": "Slowing could allow stopping:",
+          "text": "Amodei says it could give people time to conclude the work should stop.",
+          "cites": [
+            2
+          ]
+        }
       ]
     },
     "fourteen-day-experiment.s01": {
@@ -10649,7 +11628,37 @@
           "fourteen-day-experiment.s01#dec1",
           "fourteen-day-experiment.s01#r8-2"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "The 14-day clock starts",
+          "text": "when a model’s training finishes, Amodei writes.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Safety work may go ahead:",
+          "text": "during the wait, Anthropic may use the model to improve security or alignment.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Capability work waits:",
+          "text": "work aimed at making the next frontier model more capable has to wait.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Adopted as an experiment:",
+          "text": "on 10 December Anthropic said the internal deployments in its report predated the rule.",
+          "cites": [
+            1
+          ]
+        }
+      ]
     },
     "fourteen-day-experiment.s02": {
       "commentary": "For 14 days after training a model that advances the frontier, Anthropic would keep that model out of research aimed at making future AI models more capable. Footnote 7 lets Anthropic use the new model for clearly protective tasks as soon as it judges it safe for internal use. Suppose the team discovers a faster way to train a successor while checking the new model. A reviewer would need to know when the training team got that result and how it used it.",
@@ -10786,7 +11795,28 @@
           "fourteen-day-experiment.s02#trial-scope",
           "fourteen-day-experiment.s02#r8-1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "14 days without capability research:",
+          "text": "a new frontier model stays out of research making future models more capable.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Footnote 7’s exception:",
+          "text": "clearly protective tasks may start once Anthropic judges the model safe for internal use.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "A reviewer would ask",
+          "text": "when a faster training method was found during checks, and how it was used.",
+          "cites": []
+        }
+      ]
     },
     "fourteen-day-experiment.s03": {
       "commentary": "Anthropic is volunteering to wait 14 days. Amodei is asking lawmakers for an initial minimum of perhaps 60 to 90 days for covered firms. A company that waits alone can lose ground to a rival that starts immediately. Applying the same rule to competitors could reduce the competitive cost of holding back alone. The extra time a law would provide still has to translate into useful scrutiny.",
@@ -11297,7 +12327,28 @@
           "fn-7.s01#r8-1",
           "fn-7.s01#r8-2"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Cleared models may help protect:",
+          "text": "once judged safe for internal use, a model could do clearly protective work.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Securing the next model:",
+          "text": "Amodei told TIME the current model could help improve security before training the next.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Two questions follow:",
+          "text": "are protections strong enough to train the next model, and what may it safely use?",
+          "cites": []
+        }
+      ]
     },
     "fn-7.s02": {
       "commentary": "If a team calls a project safety research, what should an evaluator inspect? Anthropic’s study of computing time used code, run records and agents’ transcripts to classify work. Even with those records, reviewers sometimes spent hours on a case without reaching a decision. METR says Anthropic ended the part of its review on computing time to prioritise risk assessment. METR had yet to verify the classifications. An evaluator needs time to follow disputed cases through to a decision as well as access to the records.",
@@ -11562,7 +12613,37 @@
           "safety-thresholds.s02#6",
           "safety-thresholds.s02#r8-2"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "A compute cap means waiting:",
+          "text": "a lab that used its allowance would put off further capability work.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Safeguard rules allow advancing:",
+          "text": "a lab could proceed to the next level by showing its protections work.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Compute and results can diverge:",
+          "text": "on the same budget, Chinchilla beat Gopher on a range of tasks.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Altman’s reason for a limit:",
+          "text": "people should understand enough to predict their future; AI explanations could move it.",
+          "cites": [
+            2
+          ]
+        }
+      ]
     },
     "safety-thresholds.s03": {
       "commentary": "Amodei’s preferred rule gives a developer a way to earn permission for the next step by improving its safeguards. Anthropic says its original scaling policy encouraged work on systems that screen model inputs and outputs. It also says it spent long periods unsure whether models met the thresholds that would trigger new protections. Amodei described the decision to TIME as something he would make again for each generation. He thought the next generation could be built safely under higher standards. He could also imagine reaching a generation where he would keep the benefits already available and stop building successors.",
@@ -11639,7 +12720,56 @@
           "safety-thresholds.s03#4",
           "safety-thresholds.s03#1"
         ]
-      }
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "oa-safeguards.s01",
+          "oa-limits.s01",
+          "oa-limits.s03"
+        ],
+        "text": "OpenAI asks for safeguards before each capability threshold and adds a separate limit on how smart superintelligence becomes relative to people. That limit can change as confidence in safety, security and alignment techniques increases and as human capabilities grow. Amodei, open to limiting compute, is currently more enthusiastic about blocking models that reach a threshold without the required safeguards.",
+        "bullets": [
+          {
+            "point": "OpenAI",
+            "text": "asks for safeguards before each capability threshold, plus a separate, evolving limit on intelligence relative to people."
+          },
+          {
+            "point": "Amodei",
+            "text": "is open to limiting compute, currently more enthusiastic about blocking models at a threshold without required safeguards."
+          }
+        ]
+      },
+      "bullets": [
+        {
+          "point": "Safeguards earn the next step:",
+          "text": "under Amodei’s preferred rule, a developer earns permission by improving its safeguards.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "The policy spurred screening work:",
+          "text": "Anthropic says its first scaling policy encouraged systems that screen inputs and outputs.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Thresholds were hard to judge:",
+          "text": "Anthropic was long unsure whether models met the levels that trigger new protections.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Decided each generation:",
+          "text": "Amodei thought the next could be built safely under higher standards, but could imagine stopping.",
+          "cites": [
+            2
+          ]
+        }
+      ]
     },
     "safety-thresholds.s04": {
       "commentary": "Asked about Anthropic’s experience of government pressure, Amodei told TIME he would let officials block a company from deploying a model internally. He acknowledged that officials might use the power against Anthropic. His essay gives officials two grounds for stopping work. They could act when a frontier model poses unacceptable public risk, through a defined administrative process. They could also block training or deployment at a given capability level until the developer has the safeguards that level requires. An independent evaluator could check whether the company’s safeguards work. The legislation would have to give an agency the power to stop work.",
@@ -11742,7 +12872,37 @@
           "safety-thresholds.s04#1",
           "safety-thresholds.s04#3"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Officials could block even Anthropic:",
+          "text": "Amodei told TIME he’d let them stop internal deployment of a model.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Unacceptable risk could justify action:",
+          "text": "officials could act through a defined administrative process, Amodei’s essay proposes.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Officials could block a level:",
+          "text": "training or deployment would wait for the safeguards that level requires.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Independent evaluators could check safeguards;",
+          "text": "the law would have to give an agency power to stop work.",
+          "cites": [
+            2
+          ]
+        }
+      ]
     },
     "safety-thresholds.s05": {
       "commentary": "Under point 2, officials would assess whether a particular training run or deployment presents an unacceptable risk to the public. Under point 5, they could act once a model reaches a specified capability and lacks the safeguards required at that level. Suppose the required test is missing. Under the second rule that omission could be enough to stop work even if no one had yet identified a particular accident about to happen.",
@@ -11818,6 +12978,24 @@
         "note_ids": [
           "safety-thresholds.s05#1",
           "safety-thresholds.s05#2"
+        ]
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "oa-limits.s01",
+          "oa-safeguards.s01"
+        ],
+        "text": "OpenAI proposes evolving limits on how smart superintelligence becomes relative to people, as a principle separate from demonstrating safeguards before each capability threshold. Amodei’s essay proposes no limit relative to people. Under his preferred option, a model could be blocked for being too capable while lacking the required safeguards, even with no imminent risk.",
+        "bullets": [
+          {
+            "point": "OpenAI",
+            "text": "proposes evolving limits on how smart superintelligence becomes relative to people, separate from safeguards at thresholds."
+          },
+          {
+            "point": "Amodei",
+            "text": "proposes no limit relative to people; his favoured option could block too-capable models lacking safeguards."
+          }
         ]
       }
     },
@@ -12300,7 +13478,35 @@
           "frontier-scope.s03#r8-1",
           "frontier-scope.s03#r8-2"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Compliance can cost small developers:",
+          "text": "learning reporting rules and audits can absorb money for research or hiring.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Rules can reach small firms",
+          "text": "through suppliers; Mozilla, EleutherAI and Hugging Face raised this over SB 1047.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Slower releases may be costly:",
+          "text": "Amodei told TIME requiring them might cost developers across the industry money.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Startups face two questions:",
+          "text": "staff for the required work, and access to the models they build on.",
+          "cites": []
+        }
+      ]
     },
     "frontier-scope.s04": {
       "commentary": "California’s SB 53 requires a lab that trains a foundation model above the law’s computing cutoff to report critical safety incidents involving its frontier models. Large developers must publish and follow a safety framework and send state emergency officials summaries of assessments of catastrophic risk from internal use. They must send the summaries every three months or give the office another reasonable schedule in writing. A company can therefore have an incident-reporting duty even when it falls outside the group with the additional obligations. To check Amodei’s claim about smaller firms, compare the duties one by one.",
@@ -12371,7 +13577,35 @@
           "frontier-scope.s04#1",
           "frontier-scope.s04#3"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Incident reporting covers frontier trainers:",
+          "text": "SB 53 makes labs training above its compute cutoff report critical safety incidents.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Large developers owe more:",
+          "text": "a published safety framework they follow, and internal-use catastrophic-risk summaries to emergency officials.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Summaries are due quarterly,",
+          "text": "or on another reasonable schedule given to the office in writing.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Some duties reach smaller labs:",
+          "text": "incident reporting can apply outside the large-developer group; compare duties one by one.",
+          "cites": []
+        }
+      ]
     },
     "federal-floor.s01": {
       "commentary": "Suppose Congress requires an independent safety test before a developer releases a frontier model. Congress could leave California free to require an additional test or write the federal law to displace that state requirement. Displacing the state requirement is federal pre-emption. Compatible standards could let a developer reuse evidence it already gave another authority.",
@@ -12611,7 +13845,37 @@
           "federal-floor.s03#1",
           "federal-floor.s03#r10-1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Primarily a floor:",
+          "text": "federal rules would bind covered developers; states could go further in most areas, Amodei says.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Anthropic’s June framework:",
+          "text": "Congress could set strong national rules and still reserve functions like licensing evaluators.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "California law allows shared reporting:",
+          "text": "its emergency office can designate a substantially equivalent or stricter federal standard.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Developers can opt in:",
+          "text": "declaring and meeting that standard satisfies the state duty; California can still enforce it.",
+          "cites": [
+            2
+          ]
+        }
+      ]
     },
     "civil-liability.s01": {
       "commentary": "One incident can give officials and an injured person different reasons to go to court. From 1 January 2027, New York’s attorney general can seek a penalty if a large frontier developer fails to file a required incident report. New York also preserves existing legal remedies for people the incident harms. A negligence claim for compensation would still require the injured person to show a failure to take reasonable care and a causal link between that failure and the injury.",
@@ -12740,7 +14004,33 @@
           "civil-liability.s02#r10-1",
           "civil-liability.s02#r8-2"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Two firms can fail:",
+          "text": "a supplier doesn’t warn of a known danger; an app maker later ignores it.",
+          "cites": []
+        },
+        {
+          "point": "Courts ask about reasonable care:",
+          "text": "what precautions should each actor reasonably have taken in the circumstances?",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Responsibility can be shared",
+          "text": "among several actors for one injury, according to how each failure contributed.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Responsibility should follow fault,",
+          "text": "Amodei argues; in a chain of firms, each one’s care and contribution would count.",
+          "cites": []
+        }
+      ]
     },
     "civil-liability.s03": {
       "commentary": "Passing a required test says something about the care a lab took when it passed. Suppose the lab later learns of a danger from user reports that the regulator has yet to see. Amodei wants a court to be able to consider what the company reasonably should have done with that information. The Supreme Court made a similar distinction in Wyeth v. Levine, where it discussed how manufacturers learn about emerging risks and why lawsuits can complement federal drug oversight.",
@@ -12986,7 +14276,35 @@
           "fn-4.s01#2",
           "fn-4.s01#r10-1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Every level should legislate:",
+          "text": "Amodei wants state, federal and overseas lawmakers to apply the principles.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Companies build, democracies oversee:",
+          "text": "Amodei told TIME several governments, especially democracies, should share oversight.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "The EU already requires evaluations:",
+          "text": "providers of systemic-risk models must evaluate them, mitigate risks and report serious incidents.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Stopping power still needs assigning:",
+          "text": "lawmakers must say who can stop private training or deployment, and when.",
+          "cites": []
+        }
+      ]
     },
     "fn-4.s02": {
       "commentary": "In the United States, Congress can reserve specified decisions for the national government through federal pre-emption. A federal bill therefore has to address which state safety requirements can continue to apply. Governments can agree on common tests while deciding for themselves what legal duties to attach to the results. That kind of international coordination works through agreement and each government’s own laws.",
@@ -13156,10 +14474,40 @@
             }
           ]
         }
+      ],
+      "bullets": [
+        {
+          "point": "His plan: labs keep building,",
+          "text": "while outside reviewers would check safeguards and governments help set common rules.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Coalition or merger, undecided:",
+          "text": "Amodei told TIME both were possible, though a merger raised market and consumer questions.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Narrow agreements first,",
+          "text": "the essay proposes: shared testing expectations, while keeping restrictions on advanced chips.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Slowing together needs proof:",
+          "text": "a broader slowdown would need much stronger evidence that both sides were keeping it.",
+          "cites": [
+            2
+          ]
+        }
       ]
     },
     "september-plan.s02": {
-      "commentary": "Anthropic and OpenAI voluntarily signed the White House accord. They pledged to have outside evaluators check whether safety controls work and independent board committees see that the companies fix problems. Anthropic’s arrangement with METR shows how access can affect that assessment. Anthropic says the embedded team can use internal tools and talk to staff much as its own risk teams do. Access and freedom to publish are separate terms. For the earlier research study METR published in November, it had to negotiate what it could see, and Anthropic removed much of the evidence METR found most informative.",
+      "commentary": "Anthropic and OpenAI voluntarily signed the White House accord. They pledged to have outside evaluators check whether safety controls work and independent board committees see that the companies fix problems. Anthropic’s arrangement with METR shows how access can affect that assessment. Anthropic says the embedded team can use internal tools and talk to staff much as its own risk teams do. Access and freedom to publish are separate terms. For the earlier research study METR published in November, it had to negotiate what it could see, and Anthropic redacted a majority of the evidence METR found most informative from the published report.",
       "cites": [
         {
           "start": 0,
@@ -13177,8 +14525,8 @@
         },
         {
           "start": 443,
-          "end": 612,
-          "quote": "For the earlier research study METR published in November, it had to negotiate what it could see, and Anthropic removed much of the evidence METR found most informative.",
+          "end": 645,
+          "quote": "For the earlier research study METR published in November, it had to negotiate what it could see, and Anthropic redacted a majority of the evidence METR found most informative from the published report.",
           "source_id": "metr-embedded-assessment",
           "locator": "Redaction summary and Process details, terms of the earlier engagement and distinction from the 15 October arrangement"
         }
@@ -13208,7 +14556,7 @@
         },
         {
           "q": "Did METR’s November report test the new access arrangement?",
-          "a": "METR says its November report came from a study that began in August, before Anthropic announced the employee-like arrangement on 15 October. For that earlier study, METR requested information and Anthropic decided what to share. METR says Anthropic later removed much of the evidence the researchers considered most informative for their conclusions.",
+          "a": "METR says its November report came from a study that began in August, before Anthropic announced the employee-like arrangement on 15 October. For that earlier study, METR requested information and Anthropic decided what to share. METR says Anthropic later redacted a majority of the evidence the researchers considered most informative from the published report.",
           "for": "",
           "source_id": "metr-embedded-assessment",
           "locator": "Details of the engagement, distinction from the 15 October announcement, and Redaction summary"
@@ -13228,7 +14576,35 @@
           "september-plan.s02#1",
           "september-plan.s02#3"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Signed voluntarily:",
+          "text": "Anthropic and OpenAI pledged outside checks of safety controls and independent board oversight of fixes.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Evaluators get staff-like access,",
+          "text": "Anthropic says, with internal tools and staff conversations like its own risk teams.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Access isn’t freedom to publish:",
+          "text": "the two are separate terms.",
+          "cites": []
+        },
+        {
+          "point": "In the earlier November study,",
+          "text": "Anthropic redacted a majority of the evidence METR found most informative, METR says.",
+          "cites": [
+            2
+          ]
+        }
+      ]
     },
     "geopolitical-buffer.s01": {
       "commentary": "Amodei accepts that Chinese developers could close the gap if domestic rules slow work in the US and Chinese labs keep advancing at the same pace. He warned in September that a US slowdown larger than the existing lead could let China overtake it. He told TIME that the US and other democracies could use legislation to coordinate developers in their own countries. He treats China as a separate jurisdiction whose progress still matters to decisions about how fast to go.",
@@ -13451,7 +14827,37 @@
           "geopolitical-buffer.s02#3",
           "geopolitical-buffer.s02#2"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Amodei proposed a democratic coalition",
+          "text": "in 2024, protecting key AI technology and sharing benefits with countries backing democracy.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Autocracies could misuse AI:",
+          "text": "he warned of surveillance and coercion by authoritarian governments.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Huang argued for US leadership:",
+          "text": "the world building on US technology, and America getting the best chips first.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Huang backs open models",
+          "text": "for helping researchers examine and improve AI, including its safety.",
+          "cites": [
+            2
+          ]
+        }
+      ]
     },
     "geopolitical-buffer.s03": {
       "commentary": "Amodei wants democracies to stay ahead while controlling the risks of the systems they build. If someone steals a model’s weights and can run a copy, it can operate outside the original provider’s monitoring and access controls. A developer also has to decide who can use its own model. Anthropic said it gave selected organisations access to Claude Mythos Preview in April for defensive security work. Amodei told TIME that the same capabilities that make a model helpful to defenders make it risky to release widely.",
@@ -13559,7 +14965,35 @@
           "geopolitical-buffer.s03#1",
           "geopolitical-buffer.s03#r10-2"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Stay ahead, control risks:",
+          "text": "Amodei wants democracies ahead while controlling the risks of what they build.",
+          "cites": []
+        },
+        {
+          "point": "Stolen weights escape controls:",
+          "text": "a stolen, runnable copy operates outside the provider’s monitoring and access controls.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Selected organisations got Mythos:",
+          "text": "Anthropic said it gave them Claude Mythos Preview in April for defensive security work.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Same capabilities, two sides:",
+          "text": "Amodei told TIME what helps defenders makes wide release risky.",
+          "cites": [
+            2
+          ]
+        }
+      ]
     },
     "geopolitical-buffer.s04": {
       "commentary": "Amodei wants domestic safeguards and tighter limits on chip and equipment exports to China and on access to computing abroad. He wants labs to protect research methods and model weights, the numbers that let a trained model run. He also wants to stop unauthorised distillation, in which a second model learns from another model’s outputs. Rented computing, stolen weights and distillation give developers different ways to gain capabilities. NVIDIA bought shares in Anthropic’s private placement on 20 November. Asked about the relationship, Amodei told TIME that Anthropic can do business with companies while disagreeing with their policies or their leaders’ conduct.",
@@ -13848,7 +15282,38 @@
           "geopolitical-buffer.s05#19",
           "geopolitical-buffer.s05#3"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "The buffer is lag time:",
+          "text": "the gap before rival models match US capabilities.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Controls should lengthen it,",
+          "text": "Amodei expects, and he wants labs to spend part on testing and protection.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "A wider lead adds leverage",
+          "text": "in safety talks with China, Amodei thinks.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "One estimate: 6.6 months more",
+          "text": "by end-2027 under the Institute for Progress’s package, depending on enforcement and rivals.",
+          "cites": [
+            2,
+            3
+          ]
+        }
+      ]
     },
     "geopolitical-buffer.s06": {
       "commentary": "The House versions Amodei links cover different points in the supply chain. MATCH would tighten rules for chipmaking equipment and seek matching controls from allies. AI OVERWATCH would let Congress review certain export licences before approval. Chip Security would help officials check where exported chips end up. Amodei asked Congress to put these measures in its annual defence bill. The later House text released on 8 December included revised provisions, including 15 days’ notice to congressional committees for certain licences.",
@@ -13968,7 +15433,37 @@
           "geopolitical-buffer.s06#32",
           "geopolitical-buffer.s06#r8-3"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "MATCH would tighten equipment rules",
+          "text": "for chipmaking and seek matching controls from allies.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "AI OVERWATCH would let Congress",
+          "text": "review certain export licences before approval.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Chip Security would help officials",
+          "text": "check where exported chips end up.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "The 8 December House text",
+          "text": "revised them, including 15 days’ notice to congressional committees for certain licences.",
+          "cites": [
+            3
+          ]
+        }
+      ]
     },
     "fn-2.s01": {
       "commentary": "The White House reported an agreement to establish an incident channel for “SI”, its term for superintelligence. China’s account refers to “AI”. Which incidents would both governments agree to report? In November the US Treasury still described work to set up the channel. An early warning could help officials distinguish a system acting without permission from a deliberate attack.",
@@ -14165,7 +15660,31 @@
           "fn-5.s01#4",
           "fn-5.s01#r8-2"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Two parts Anthropic controls:",
+          "text": "making unauthorised collection of Claude’s outputs harder, and guarding the files that run it.",
+          "cites": [
+            0,
+            2
+          ]
+        },
+        {
+          "point": "Extraction dropped, Anthropic reports,",
+          "text": "after it changed its distillation defences on its own service.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Extraction isn’t learning:",
+          "text": "the figures count text collected; a competitor’s gains would need separate evidence.",
+          "cites": [
+            3
+          ]
+        }
+      ]
     },
     "voluntary-action-rationale.s01": {
       "commentary": "A company that skips a costly precaution can gain ground on competitors while exposing other people to harm. Amodei wants all frontier developers bound by the same five requirements. He proposes giving government the power to block training, internal use or public release that presents an unacceptable risk, with a formal process for deciding when to use that power. He told TIME he still supported giving government that authority even though officials could misuse it.",
@@ -14340,7 +15859,35 @@
           "voluntary-action-rationale.s03#r8-1",
           "voluntary-action-rationale.s03#3"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Safety work has a cost:",
+          "text": "it uses money and staff time that could go into the next product.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "The 2023 policy promised pauses:",
+          "text": "Anthropic said it would pause training stronger models if precautions couldn’t keep up.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Opus 4 got protections early:",
+          "text": "Anthropic activated stronger protections in 2025 while still evaluating it against the threshold.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Being ahead needs comparison:",
+          "text": "the records show what Anthropic announced and when; other labs’ measures must be compared.",
+          "cites": []
+        }
+      ]
     },
     "voluntary-action-rationale.s04": {
       "commentary": "Amodei points forward to the trade-offs in this essay. Anthropic says it postponed a major pretraining run and began redirecting experienced staff from capability development to safety. The company could otherwise use those resources to advance its next model. Smaller research continued, so the postponement describes a change to the training schedule while some capability work goes on.",
@@ -14522,7 +16069,33 @@
           "provisional-experiments.s01#r8-2",
           "provisional-experiments.s01#r8-1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Most steps are trials:",
+          "text": "Amodei describes most of these measures as trials or one-off decisions.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "A trial can show",
+          "text": "which problems a precaution catches and how much work the precaution delays.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "A rule would need more:",
+          "text": "deciding when it applies, who checks it and what follows a failed test.",
+          "cites": []
+        },
+        {
+          "point": "Such rules matter",
+          "text": "when the next model is ready and postponing it has a cost.",
+          "cites": []
+        }
+      ]
     },
     "provisional-experiments.s02": {
       "commentary": "A trial can tell lawmakers what staff need to carry out a proposed precaution. For example, Anthropic says it tried restricted research environments to learn how they affected staff productivity. A rule for other developers would need evidence about how the same protection works in their settings. Legal scholar Maroussia Lévesque argues that the company choosing what to test can also shape which options lawmakers consider.",
@@ -14684,7 +16257,37 @@
           "training-delay.s01#2",
           "training-delay.s01#r10-1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Higher standards before training:",
+          "text": "Anthropic decided it needed stronger alignment and security before its next generation.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Two things to strengthen:",
+          "text": "alignment, how the model behaves, and security, including protecting its weights from theft.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Low, though higher than before:",
+          "text": "in December Anthropic rated catastrophic misalignment risk from its current internal model low.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Catastrophic AI-accelerated R&D risk uncertain,",
+          "text": "partly because Anthropic wasn’t confident labs could stop top attackers stealing key assets.",
+          "cites": [
+            3
+          ]
+        }
+      ]
     },
     "training-delay.s02": {
       "commentary": "Amodei says Anthropic postponed the next major pretraining run by at least six weeks, from November 2026 to January 2027. Pretraining is the first broad stage of training. A lab saves copies of the model’s weights during that stage so work can resume after a failure. Anthropic wanted more time to protect those files and improve alignment. In December it said smaller research, pretraining runs below the frontier or run as experiments, and further training of existing base models all continued. The six weeks concern when a run can begin. The proposed research wait concerns what a lab may do with a model once training has finished.",
@@ -14817,7 +16420,35 @@
           "training-delay.s02#dec1",
           "training-delay.s02#1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Next pretraining run postponed:",
+          "text": "Anthropic delayed it at least six weeks, November 2026 to January 2027, Amodei says.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Time for security and alignment:",
+          "text": "Anthropic wanted to protect the saved weights and improve alignment.",
+          "cites": [
+            3
+          ]
+        },
+        {
+          "point": "Smaller work continued:",
+          "text": "research, sub-frontier or experimental pretraining, and further training of existing base models.",
+          "cites": [
+            3
+          ]
+        },
+        {
+          "point": "Separate from the research wait,",
+          "text": "which would govern how a finished model may be used.",
+          "cites": []
+        }
+      ]
     },
     "training-delay.s03": {
       "commentary": "Amodei compares the six-week wait with gaps he puts at a few months among US companies and usually six to twelve months or less between US and Chinese models. One way to estimate a lead is to compare the dates when rival products reached similar scores. The models a lab uses in private may be further ahead. Asked by TIME whether better training methods could make up the delay, Amodei expected them to recover only part of it. A six-week wait would cost no ground against a rival that also stood still.",
@@ -14910,7 +16541,35 @@
           "training-delay.s03#6",
           "training-delay.s03#r8-1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Amodei measures gaps in months:",
+          "text": "a few among US labs, usually 6 to 12 or less versus China.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "One way to date leads:",
+          "text": "compare when rival products reached similar scores; private models may be further ahead.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Amodei expects partial recovery:",
+          "text": "he told TIME better training methods would make up only part of the delay.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Relative to rivals:",
+          "text": "a six-week wait would cost no ground against a rival that also stood still.",
+          "cites": []
+        }
+      ]
     },
     "training-delay.s04": {
       "commentary": "Ross Douthat asked whether the team had seen the new models do something it disliked. Amodei said Anthropic had yet to build them. The team was judging what it expected them to be able to do. Amodei says no incident or credible suspicion of one prompted this delay. The company had reported incidents in earlier evaluations. Its December assessment of Model 7 concerned a model already in use inside Anthropic.",
@@ -15127,7 +16786,37 @@
         "note_ids": [
           "training-delay.s06#r10-1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "The delay buys preparation:",
+          "text": "staff can improve security and review the data and methods they’ll use, Amodei says.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Model 7 access widened gradually,",
+          "text": "from a small group as more secure computing clusters became available.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "The expansion was paused:",
+          "text": "after a further review, Anthropic’s Responsible Scaling Officer paused it, letting existing work continue.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Deployments moved to secure clusters",
+          "text": "by 10 December, it said; sensitive research was still planned for restricted environments.",
+          "cites": [
+            2
+          ]
+        }
+      ]
     },
     "staffing-shift.s01": {
       "commentary": "In November, Amodei said Anthropic had moved dozens of technical staff, mainly from the reinforcement learning, pretraining and inference teams, to alignment, security, monitoring and other safeguards work with no set end date. He said Anthropic was moving more than 100 others. In December, the company said most of the staff moves were full-time transfers and described assigning staff to specific projects. On Sky News, Jack Clark describes about a hundred people assigned to safety and security. Some of the same people may appear in both accounts. To see what changed, follow one project they left and one they joined.",
@@ -15240,6 +16929,36 @@
         {
           "sentence_id": "oa-safeguards.s02",
           "how": "What would the same transfer cost a company trying to catch up?"
+        }
+      ],
+      "bullets": [
+        {
+          "point": "Dozens moved to safety work,",
+          "text": "mainly from RL, pretraining and inference, indefinitely, Amodei said in November.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Over 100 more were moving,",
+          "text": "he added.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Most were full-time transfers,",
+          "text": "Anthropic said in December, assigned to specific projects.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Clark counts about a hundred",
+          "text": "assigned to safety and security, on Sky News; the accounts may overlap.",
+          "cites": [
+            2
+          ]
         }
       ]
     },
@@ -16130,7 +17849,35 @@
           "algorithm-safety-review.s01#earlier-build",
           "algorithm-safety-review.s01#astra-checkpoints"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Safety checks have begun:",
+          "text": "Anthropic says it has started checking substantial advances for alignment and monitorability before training.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "They feed a broader review",
+          "text": "before frontier reinforcement-learning runs, Anthropic says.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Two questions for a method:",
+          "text": "does it improve instruction-following, and can reviewers still see mistakes?",
+          "cites": []
+        },
+        {
+          "point": "OpenAI tested visibility",
+          "text": "by varying which parts of an agent’s work its monitor could read.",
+          "cites": [
+            1
+          ]
+        }
+      ]
     },
     "delay-as-prototype.s01": {
       "commentary": "Amodei says Anthropic postponed its next pretraining run to improve alignment and weight security. He says it will wait longer if those protections fall short. He told TIME he thought Anthropic could build the next generation safely if it met higher standards. He would judge the generation after that separately. Making the start conditional gives researchers who want to begin the run a reason to help improve the safeguards.",
@@ -16224,6 +17971,24 @@
         "note_ids": [
           "delay-as-prototype.s01#2",
           "delay-as-prototype.s01#3"
+        ]
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "oa-reported-pause.s02",
+          "oa-reported-pause.s03"
+        ],
+        "text": "OpenAI reports pausing training and evaluation of its most capable models in September, at a real competitive cost, and gives that as the reason shared standards matter. Amodei presents Anthropic’s postponed pretraining as an early form of the blocking he wants legislation to require.",
+        "bullets": [
+          {
+            "point": "OpenAI",
+            "text": "reports a September pause at a real competitive cost, and gives it as why shared standards matter."
+          },
+          {
+            "point": "Amodei",
+            "text": "presents Anthropic’s postponed pretraining as an early form of the blocking he wants law to require."
+          }
         ]
       }
     },
@@ -16599,6 +18364,34 @@
           "sentence_id": "recursive-speed-limit.s08",
           "how": "A team might use software it improved during the wait with the model it already had."
         }
+      ],
+      "bullets": [
+        {
+          "point": "Smaller work continued,",
+          "text": "Anthropic says: small research, sub-frontier or experimental pretraining, and post-training of base models.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Experiments guide the big run:",
+          "text": "they help researchers choose methods for the eventual large run.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Shortcuts can be ready:",
+          "text": "Anthropic tested how fast several teams could speed up one training step.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Recovered time is unknown:",
+          "text": "the test can’t show how much of its own delay Anthropic made up.",
+          "cites": []
+        }
       ]
     },
     "fn-8.s02": {
@@ -16696,7 +18489,35 @@
           "fn-8.s02#astra-scale",
           "fn-8.s02#1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Compute multipliers save computation:",
+          "text": "they reach the same performance with less compute.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Small experiments can stockpile gains",
+          "text": "a lab could use when a large training run starts.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Amodei considers a broader pause",
+          "text": "for more capable models needing stronger security, to limit that build-up.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Saved gains must be checked:",
+          "text": "do they hold at scale, and do the changes work together?",
+          "cites": []
+        }
+      ]
     },
     "oa-purpose.s01": {
       "commentary": "Imagine a tutor who helps you finish your homework. Can you solve the next problem alone? In a school experiment, pupils with a general AI tutor did better at practice but worse on the test they took without it. A tutor that gave hints largely avoided that loss. OpenAI gives its assistants a score for helping users understand and choose. You could give a reply high marks for explaining a solution today and still want to test what the pupil can do tomorrow. Altman names education as one way AI can expand people’s choices.",
@@ -16901,6 +18722,55 @@
         "note_ids": [
           "oa-purpose.s01#agency-score",
           "oa-purpose.s01#r10-1"
+        ]
+      },
+      "bullets": [
+        {
+          "point": "OpenAI scores understanding:",
+          "text": "its assistants get a score for helping users understand and choose.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Better practice, worse test:",
+          "text": "school pupils with a general AI tutor did worse on the test without it.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Hints largely avoided the loss:",
+          "text": "in the same experiment, pupils given a hint-giving tutor mostly avoided the drop.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Altman names education",
+          "text": "as one way AI can expand people’s choices.",
+          "cites": [
+            2
+          ]
+        }
+      ],
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "public-updates.s02",
+          "risk-is-shaped.s01",
+          "safety-levers.s03"
+        ],
+        "text": "Amodei also names human empowerment as a goal and says developers and societies can shape AI’s risks. He links retaining control to careful training, inspection and holding models back.",
+        "bullets": [
+          {
+            "point": "Amodei",
+            "text": "names empowerment as a goal and ties keeping control to careful training, inspection and holding back."
+          },
+          {
+            "point": "OpenAI",
+            "text": "gives this belief as the reason to keep building AI and to limit superintelligence relative to people."
+          }
         ]
       }
     },
@@ -17249,7 +19119,7 @@
         },
         {
           "q": "Does the 84% figure tell us how much faster people worked?",
-          "a": "It measures the share who felt a large gain. Among repeat respondents in more exposed occupations, 73% in April and 84% in October said AI helped their productivity a lot or enormously. In less exposed jobs the figures were 61% and 67%. With about 650 employed people in all, the researchers could not rule out an equal rise in both groups.",
+          "a": "It measures the share who felt a large gain. Among Claude users surveyed in both April and October and working in more exposed occupations, 73% in April and 84% in October said AI helped their productivity a lot or enormously. In less exposed jobs the figures were 61% and 67%. With about 650 employed people in all, the researchers could not rule out an equal rise in both groups.",
           "for": "",
           "source_id": "anthropic-undercurrents-pdf",
           "pdf_page": 4,
@@ -17264,7 +19134,7 @@
         },
         {
           "q": "Could a few prolific users account for the mix of work in the chart?",
-          "a": "The researchers worked out each person’s mix first, then averaged across people. About 17,650 employed respondents had at least five work conversations they could use. Employer accounts were outside the study. A lawyer who keeps client work off a personal account could look as if they use Claude for everything except law.",
+          "a": "The researchers worked out each person’s mix first, then averaged across people. About 17,650 employed Claude users in the survey had at least five work conversations they could use. Employer accounts were outside the study. A lawyer who keeps client work off a personal account could look as if they use Claude for everything except law.",
           "for": "",
           "source_id": "anthropic-undercurrents-pdf",
           "pdf_page": 5,
@@ -17289,7 +19159,33 @@
         "note_ids": [
           "oa-benefits.s01#r8-3"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Astra rebuilt some molecular structures",
+          "text": "from existing microscope data, comparable to the expert reference, OpenAI and Ligo found.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Scientists still gathered the data",
+          "text": "that the model worked from.",
+          "cites": []
+        },
+        {
+          "point": "AI cut screen-reading workload 44.3%",
+          "text": "in the first report from Sweden’s MASAI mammography trial.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Bottlenecks decide treatment speed:",
+          "text": "hospitals would also need to know the wait for the next appointment.",
+          "cites": []
+        }
+      ]
     },
     "oa-benefits.s02": {
       "commentary": "OpenAI points to work people already do with AI, from starting businesses to making discoveries. It concludes that developers should build smarter models. What could a new model do that wider access to today’s model couldn’t? After Claude Opus 5.5 came out, a larger share of Claude sessions produced a video, animation or game. A business might now make a tutorial it could never afford to commission. An invention can take years to reach the people who could use it. If a film crew is waiting on a test screening, how much sooner could it release the film?",
@@ -17431,7 +19327,7 @@
         },
         {
           "q": "Had AI already taken over 44% of these workers’ tasks?",
-          "a": "Workers estimated the share of their own tasks they thought AI could do alone. The same people put it at 36.3% in April and 44.2% in October. They answered in ranges and the researchers averaged the midpoints. A task can look feasible and still be done by a person every day.",
+          "a": "About 650 employed Claude users, surveyed in April and October, estimated the share of their own tasks they thought AI could do alone. The same people put it at 36.3% in April and 44.2% in October. They answered in ranges and the researchers averaged the midpoints. A task can look feasible and still be done by a person every day.",
           "for": "",
           "source_id": "anthropic-undercurrents-pdf",
           "pdf_page": 5,
@@ -17493,7 +19389,35 @@
         "note_ids": [
           "oa-benefits.s02#astra-work"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "OpenAI’s case:",
+          "text": "people already use AI to start businesses and make discoveries, so developers should build smarter models.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "A question for OpenAI:",
+          "text": "what could a new model do that wider access to today’s model couldn’t?",
+          "cites": []
+        },
+        {
+          "point": "After Opus 5.5 came out,",
+          "text": "a larger share of Claude sessions produced a video, animation or game.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Inventions can take years",
+          "text": "to reach users; how much sooner could a film awaiting a test screening open?",
+          "cites": [
+            2
+          ]
+        }
+      ]
     },
     "oa-benefits.s03": {
       "commentary": "Whose choice should count when the person affected by an AI product never signed up to use it? In October 2025, OpenAI paused Sora videos depicting Martin Luther King Jr. at his estate’s request while it strengthened safeguards for historical figures. In his later conversation with Altman, John Hope Bryant recalled bringing the issue to him. The estate could ask OpenAI to change what users could make. A public rule would also have to settle who could make that request and how the developer should respond.",
@@ -18113,7 +20037,55 @@
         "note_ids": [
           "oa-competition.s02#r8-2"
         ]
-      }
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "competition-mechanism.s02",
+          "competition-mechanism.s03",
+          "competition-mechanism.s05",
+          "competition-mechanism.s08"
+        ],
+        "text": "Amodei credits competition with a different benefit: when responsible practices win a company recruits, rivals become more interested in copying them. He also says commercial competition driving a race to the bottom is very real. His essay doesn’t discuss competition as a check on concentrated power.",
+        "bullets": [
+          {
+            "point": "Amodei",
+            "text": "says when responsible practices win a company recruits, rivals become more interested in copying them."
+          },
+          {
+            "point": "OpenAI",
+            "text": "values competition as a check on concentrated power, which Amodei’s essay doesn’t discuss."
+          }
+        ]
+      },
+      "bullets": [
+        {
+          "point": "Alternatives discipline suppliers:",
+          "text": "a customer who can leave can escape higher prices or unwanted conditions.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Leaving pushes rivals to improve,",
+          "text": "and leaves each supplier with less control.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Choice ends if all withdraw:",
+          "text": "a school can switch tutors, unless all three stop serving its country.",
+          "cites": []
+        },
+        {
+          "point": "Local models add an option:",
+          "text": "Clark expects some to run on personal devices, without saying which capabilities.",
+          "cites": [
+            1
+          ]
+        }
+      ]
     },
     "oa-competition.s03": {
       "commentary": "A country might have plenty of suppliers today and still worry about who would supply its hospitals in a crisis. For example, the 2025 US AI Action Plan calls for priority access in a national emergency and for exporting American models, hardware and standards to allies. Asked what Britain should seek in a safety agreement, Clark says there is value in being able to run models independently. He is unsure what terms to recommend. A deal could secure access to a service or the ability to carry on without it.",
@@ -18436,6 +20408,25 @@
           "oa-competition.s05#r8-3",
           "oa-competition.s05#r8-4"
         ]
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "collective-action.s04",
+          "collective-action.s06",
+          "september-plan.s01"
+        ],
+        "text": "Amodei says no one should trust self-regulation by large tech companies as a complete solution, and that only law can ensure universal compliance. OpenAI’s essay doesn’t say whether its common standards would be voluntary or set in law. Amodei also wants democratic governments and industry to govern the pace of AI together, and the US to coordinate with China on safety while keeping export controls.",
+        "bullets": [
+          {
+            "point": "Amodei",
+            "text": "says no one should trust self-regulation as a complete solution; only law can ensure universal compliance."
+          },
+          {
+            "point": "OpenAI",
+            "text": "doesn’t say whether its common standards would be voluntary or set in law."
+          }
+        ]
       }
     },
     "oa-competition.s06": {
@@ -18649,7 +20640,26 @@
             }
           ]
         }
-      ]
+      ],
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "leadership-tension.s01",
+          "fn-1.s01",
+          "competition-mechanism.s01"
+        ],
+        "text": "Amodei says the Race to the Top works better for a leading company, which can pull others upward with more force, though being ahead also speeds up the field. A footnote says it still works, a little less powerfully, without the lead. He says it does not mean rushing to build safe AI faster than others build unsafe AI. His essay doesn’t discuss whether one company should be the sole winner.",
+        "bullets": [
+          {
+            "point": "Amodei",
+            "text": "says the Race to the Top works better from the lead, though leading speeds up the field."
+          },
+          {
+            "point": "OpenAI",
+            "text": "wants many companies to succeed, with no sole winner; Amodei’s essay doesn’t discuss that."
+          }
+        ]
+      }
     },
     "oa-principles.s01": {
       "commentary": "OpenAI proposes two tests. How far ahead of people would the next model be? What could the lab show to justify taking that step? A lab might stay within the permitted lead and still lack a way to spot a serious error. It could also pass every required safety check yet build something people could no longer direct. Altman later told a16z that OpenAI was working on a more specific proposal.",
@@ -18963,7 +20973,35 @@
           "oa-limits.s01#expert-clock",
           "oa-limits.s01#r10-1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "People should keep up:",
+          "text": "Altman says people should be able to follow events and make informed predictions.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "METR measures task length:",
+          "text": "the human task length at which an AI agent succeeds half the time.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Anthropic tested agent teams",
+          "text": "of 10, 30 and 100 agents running the same model.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Which task sets the limit?",
+          "text": "Racing a hundred copies differs from checking a single answer.",
+          "cites": []
+        }
+      ]
     },
     "oa-limits.s02": {
       "commentary": "OpenAI asks what happens if an obedient AI produces work that people cannot follow. Brockman says a developer accepting an AI’s change should be able to put it right. Douthat puts a different case to Amodei. Elections continue. Officials keep accepting the advice because it delivers results people want. A minister might understand the alternatives perfectly. Could she still defend choosing one of them if it meant giving up an earlier cure?",
@@ -19222,6 +21260,23 @@
           "oa-limits.s02#learning",
           "oa-limits.s02#astra-review"
         ]
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "safety-levers.s03"
+        ],
+        "text": "Amodei says whether we lose control of a model depends on how carefully it is trained, how well we can look inside it and whether its developers are willing, or required, to hold it back when something looks wrong. His essay doesn’t discuss a perfectly aligned AI that people still cannot control, and proposes no limit on how smart AI becomes relative to people.",
+        "bullets": [
+          {
+            "point": "Amodei",
+            "text": "ties control to careful training, inspection and holding back, and doesn’t discuss aligned AI beyond control."
+          },
+          {
+            "point": "OpenAI",
+            "text": "warns that even perfectly aligned AI may be beyond our control if vastly beyond our understanding."
+          }
+        ]
       }
     },
     "oa-limits.s03": {
@@ -19360,6 +21415,24 @@
         "note_ids": [
           "oa-limits.s03#review-quality",
           "oa-limits.s03#astra-eval"
+        ]
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "safety-thresholds.s03",
+          "safety-thresholds.s04"
+        ],
+        "text": "Amodei proposes no limit on AI relative to people. His thresholds come with safety and security requirements, and he suggests an agency could block training or deployment of models that don’t meet them.",
+        "bullets": [
+          {
+            "point": "Amodei",
+            "text": "proposes no limit relative to people; an agency could block models failing safety and security requirements."
+          },
+          {
+            "point": "OpenAI",
+            "text": "says its limits can evolve as confidence in safety, security and alignment techniques and human capabilities grow."
+          }
         ]
       },
       "connects": [
@@ -19530,6 +21603,24 @@
           "oa-safeguards.s01#astra-loss",
           "oa-safeguards.s01#r8-3"
         ]
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "safety-thresholds.s04",
+          "safety-thresholds.s05"
+        ],
+        "text": "Amodei suggests legislation could direct a qualified agency to implement capability thresholds and safety and security requirements, and to block training or deployment of models that don’t meet them. OpenAI’s essay doesn’t say who would judge whether safeguards are sufficient.",
+        "bullets": [
+          {
+            "point": "Amodei",
+            "text": "suggests legislation could direct an agency to set thresholds and block models that don’t meet requirements."
+          },
+          {
+            "point": "OpenAI",
+            "text": "doesn’t say who would judge whether safeguards are sufficient."
+          }
+        ]
       }
     },
     "oa-safeguards.s02": {
@@ -19644,6 +21735,46 @@
               "source_id": "openai-human-control",
               "locator": "Paragraph on the September pause and its competitive cost"
             }
+          ]
+        }
+      ],
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "collective-action.s05",
+          "collective-action.s06",
+          "leadership-tension.s04"
+        ],
+        "text": "Amodei gives a different reason for common rules: one company’s defection can put the public at risk, so universal compliance has to be mandated in law. He also says Anthropic has at many points given up revenue or substantial parts of its commercial lead to make choices aligned with its mission.",
+        "bullets": [
+          {
+            "point": "Amodei",
+            "text": "warns one defecting company can endanger the public, so universal compliance must be mandated in law."
+          },
+          {
+            "point": "OpenAI",
+            "text": "wants shared standards so more cautious companies aren’t put at a competitive disadvantage."
+          }
+        ]
+      },
+      "bullets": [
+        {
+          "point": "Checking costs time:",
+          "text": "a lab that checks a model can lose time to a rival skipping the check.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Rules can close the shortcut",
+          "text": "for both labs, though a delay can cost one more than the other.",
+          "cites": []
+        },
+        {
+          "point": "Funding raises the pressure:",
+          "text": "investor Bill Ackman says companies depending on fresh funding face pressure to show progress.",
+          "cites": [
+            1
           ]
         }
       ]
@@ -19853,7 +21984,33 @@
         "note_ids": [
           "oa-safeguards.s03#clean-review"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Instructions change the score:",
+          "text": "Astra omitted or misrepresented obstacles in 7.46% of cases with Codex instructions, 21.57% without.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Same model, two scores:",
+          "text": "both figures describe GPT-6.3 Astra.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Products need their own tests:",
+          "text": "a reviewer should test the instructions a particular product gives the model.",
+          "cites": []
+        },
+        {
+          "point": "Comparisons can share instructions:",
+          "text": "to compare two models, a reviewer might give both the same instructions.",
+          "cites": []
+        }
+      ]
     },
     "oa-measurement.s01": {
       "commentary": "Imagine covering the last word of a sentence. A model that gave the missing word a high probability gets little penalty. Perplexity sums up this kind of prediction across a passage, one piece of text at a time. Lower is better. Huang and colleagues found that better prediction tended to go with higher average scores on knowledge, coding and maths tests among the base models they studied. What if the model stays the same? On OpenAI’s maths test, GPT-6.3 Astra scored 67.3% at maximum effort and 78.5% with up to a day per problem. A rule based on prediction alone could miss what extra time buys.",
@@ -20078,7 +22235,53 @@
           "oa-measurement.s01#astra-budgets",
           "oa-measurement.s01#astra-effort"
         ]
-      }
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "capability-measurement.s01",
+          "capability-measurement.s02"
+        ],
+        "text": "Amodei applauds OpenAI’s perplexity measure as one step towards a yardstick for capability, and doesn’t say which measure thresholds should rest on. He says Anthropic may release capability measures that could be an input to blocking-based pacing in legislation.",
+        "bullets": [
+          {
+            "point": "Amodei",
+            "text": "applauds OpenAI’s perplexity measure as one step towards a yardstick, and doesn’t say which measure thresholds need."
+          },
+          {
+            "point": "OpenAI",
+            "text": "currently calls perplexity, with other evaluations, the most promising basis for shared capability thresholds."
+          }
+        ]
+      },
+      "bullets": [
+        {
+          "point": "Perplexity scores prediction:",
+          "text": "it sums how well a model predicts each next piece of text; lower is better.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Better prediction tracked test scores",
+          "text": "on knowledge, coding and maths among the base models Huang’s team studied.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Time changes results:",
+          "text": "Astra scored 67.3% on OpenAI’s maths test at maximum effort and 78.5% given a day.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Prediction alone could miss this:",
+          "text": "a rule based only on prediction could overlook what extra time buys.",
+          "cites": []
+        }
+      ]
     },
     "oa-measurement.s02": {
       "commentary": "OpenAI wants developers to show what an observer can detect before they cross the first capability threshold. A simulated user added parentheses to a piece of code. GPT-6.3 Astra mistook the change for its own and removed it. A second AI, GPT-5.6 Sol, missed the reversal when it saw only Astra’s written reasoning. With the full transcript it could compare the two edits and spotted the mistake. OpenAI says its monitor for external use runs alongside the agent, so an alert can arrive after the action. Before trusting a monitor, ask what it can see and how long someone has to act on its warning.",
@@ -20445,6 +22648,50 @@
             }
           ]
         }
+      ],
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "safety-thresholds.s04",
+          "case-for-pacing.s01"
+        ],
+        "text": "Amodei suggests legislation could direct a qualified agency to implement capability thresholds and safety requirements. His essay doesn’t take up how far AI should exceed human intelligence.",
+        "bullets": [
+          {
+            "point": "Amodei",
+            "text": "suggests an agency could set thresholds, and doesn’t take up how far AI should exceed human intelligence."
+          },
+          {
+            "point": "OpenAI",
+            "text": "says society must decide how far superintelligence should exceed human intelligence."
+          }
+        ]
+      },
+      "bullets": [
+        {
+          "point": "Scores measure, people decide:",
+          "text": "a prediction score may track improvement; deciding the acceptable lead is a public question.",
+          "cites": []
+        },
+        {
+          "point": "Risk falls on non-users too:",
+          "text": "those bearing a risk include people who never chose to use the model.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "OpenAI proposed an international authority",
+          "text": "in 2023, with inspection and audit powers, and called for democratic oversight.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Limits need a public decision;",
+          "text": "inspectors could then check whether a lab stayed within one.",
+          "cites": []
+        }
       ]
     },
     "oa-reported-pause.s01": {
@@ -20550,6 +22797,24 @@
         "note_ids": [
           "oa-reported-pause.s01#withheld",
           "oa-reported-pause.s01#r8-3"
+        ]
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "embedded-evaluators.s01",
+          "embedded-evaluators.s02"
+        ],
+        "text": "Amodei would require every frontier company to give embedded evaluators roughly employee-like access, to check that its safety practices work as described. Without them, he says, it is difficult for the public to trust what AI companies say about their safety. OpenAI’s essay answers with shared standards and doesn’t mention outside evaluators.",
+        "bullets": [
+          {
+            "point": "Amodei",
+            "text": "would require embedded evaluators with roughly employee-like access, without which public trust is difficult."
+          },
+          {
+            "point": "OpenAI",
+            "text": "answers with shared standards and doesn’t mention outside evaluators."
+          }
         ]
       }
     },
@@ -20679,7 +22944,36 @@
           "oa-reported-pause.s02#r8-2",
           "oa-reported-pause.s02#r8-3"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Training and evaluation paused,",
+          "text": "OpenAI says, after an internal model got past internet restrictions.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Eleven days, by OpenAI’s dates:",
+          "text": "20 September to 1 October, when reinforcement learning and internal use resumed.",
+          "cites": [
+            1,
+            2
+          ]
+        },
+        {
+          "point": "Five days, California alleges,",
+          "text": "ending 1 October; its complaint dates the public announcement to 25 September.",
+          "cites": [
+            3
+          ]
+        },
+        {
+          "point": "The cost is unmeasured:",
+          "text": "the records don’t show whether both count the same work, or what rivals gained.",
+          "cites": []
+        }
+      ]
     },
     "oa-reported-pause.s03": {
       "commentary": "A firm that spends time on safety can lose ground to a rival that keeps improving its models. Common requirements could reduce that disadvantage if rivals also have to meet them. The same standard could still produce different restart dates. One lab might be ready to show that its safeguards work while another needs to rerun a test. OpenAI gives uncertainty about how its rivals act as a reason for shared standards.",
@@ -20782,6 +23076,25 @@
         "a": "Read the exception alongside the rule. Who decides that circumstances have changed, what must they show, and how would another lab learn that the standard had shifted?",
         "note_ids": [
           "oa-reported-pause.s03#r8-1"
+        ]
+      },
+      "other_essay": {
+        "relation": "addresses",
+        "sentence_ids": [
+          "collective-action.s05",
+          "collective-action.s06",
+          "delay-as-prototype.s01"
+        ],
+        "text": "Amodei wants rules for every frontier company because one company’s defection can put the public at risk, and says only law can ensure universal compliance. He presents Anthropic’s own delay as an early form of the blocking he wants legislation to require. OpenAI’s essay doesn’t say whether its shared standards would be set in law.",
+        "bullets": [
+          {
+            "point": "Amodei",
+            "text": "wants rules mandated in law for every frontier company, since one defection can endanger the public."
+          },
+          {
+            "point": "OpenAI",
+            "text": "doesn’t say whether its shared standards would be set in law."
+          }
         ]
       }
     },
@@ -20965,7 +23278,35 @@
           "oa-reported-pause.s04#internal-dates",
           "oa-reported-pause.s04#r8-1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "Falling perplexity, easier code:",
+          "text": "OpenAI tested successive models on the same code; lower scores mean easier prediction.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Anthropic published its own trend",
+          "text": "and proposed pairing it with tests of what models can do.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Check each graph’s dates:",
+          "text": "Anthropic’s capability index plots models at the dates staff got access.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Ask when the clock started:",
+          "text": "prediction gains, working programs and public releases can come months apart.",
+          "cites": []
+        }
+      ]
     },
     "oa-commitment.s01": {
       "commentary": "A pause makes sense if better safeguards could let work resume. OpenAI says it would give up building superintelligence altogether if every route to it cost humanity control. The company’s Charter describes a different decision. OpenAI could stop competing with and start assisting a safety-conscious project that shares its values and approaches AGI first. Handing the work to a different team could address a race between labs. It would leave the question of human control for that team too.",
@@ -21239,6 +23580,32 @@
               }
             }
           ]
+        }
+      ],
+      "bullets": [
+        {
+          "point": "Another lab could build it:",
+          "text": "if one lab steps aside, the system could still be built.",
+          "cites": []
+        },
+        {
+          "point": "Every lab should commit,",
+          "text": "Brockman told Fortune, adding he could speak only for OpenAI.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "Seoul asks for thresholds:",
+          "text": "both labs pledged to set them and halt if risk couldn’t stay below.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Compare what makes each stop:",
+          "text": "containing one hazard still leaves open whether people keep control.",
+          "cites": []
         }
       ]
     },
@@ -23728,7 +26095,7 @@
       {
         "id": "public-updates.s02#expected-pay",
         "heading": "Employees and owners expect different rewards",
-        "text": "In Anthropic’s global survey, 49% of employees expected AI to improve their pay, compared with 69% of self-employed respondents and 78% of owners with employees.",
+        "text": "In Anthropic’s global survey of Claude users, 49% of those who work for an employer expected AI to improve their pay, compared with 69% of self-employed respondents and 78% of owners with employees.",
         "tells": "Workers and owners can agree that work got easier while disagreeing about who will gain. Actual pay takes longer to observe.",
         "status": "stated",
         "bears": "complicates",
@@ -23836,7 +26203,7 @@
       {
         "id": "oa-reported-pause.s04#internal-dates",
         "heading": "The models missing from a public chart",
-        "text": "METR put the change in the rate of improvement at 1.9 times the earlier pace. An earlier Anthropic estimate was 1.7. METR identifies the newer internal models as the main reason for the difference.",
+        "text": "METR estimated the change in the rate of improvement at 1.9 times the earlier pace, with a 95% confidence interval of 1.5 to 2.8. An earlier Anthropic estimate was 1.7. METR identifies the newer internal models as the main reason for the difference.",
         "tells": "To judge how much time researchers had to respond, check which models they could use before release.",
         "status": "caveat",
         "bears": "complicates",
@@ -29245,7 +31612,7 @@
       "context": []
     },
     "e-2026-11-05-a": {
-      "text": "METR estimated that Anthropic’s internal benchmark index had risen about 1.9 times as fast since October 2025 as before. It separately judged that AI assistance probably explained most of the acceleration. Anthropic withheld much of the evidence METR considered most informative.",
+      "text": "METR estimated that Anthropic’s internal benchmark index had risen about 1.9 times as fast since October 2025 as before, with a 95% confidence interval of 1.5 to 2.8. It separately judged that AI assistance probably explained most of the acceleration. Anthropic redacted a majority of the evidence METR considered most informative from the published report.",
       "limit": "METR conducted the study under its earlier agreement with Anthropic. The report appeared on 5 November and the web page was updated on 6 November. Its findings cover Anthropic’s research through October.",
       "sources": [
         {
@@ -31397,7 +33764,7 @@
         "label": "if one lab refuses",
         "why": "A pledge by one developer leaves another free to continue. OpenAI asks every lab to make the commitment. Amodei explains what one holdout can put at risk.",
         "reads_as": "A pledge by one developer leaves another free to continue. OpenAI asks every lab to make the commitment. Amodei explains what one holdout can put at risk.",
-        "comparison_id": "when-to-stop"
+        "comparison_id": "law-or-shared-standards"
       },
       {
         "from": "leadership-tradeoff",
@@ -35465,6 +37832,15 @@
           ]
         },
         {
+          "edition": "openai",
+          "event_id": "brockman-fortune-2026-12-08",
+          "source_index": 6,
+          "text": "Brockman said every lab should make the commitment and that he could speak only for OpenAI.",
+          "pair_ids": [
+            "single-company-defection>oa-shared-pledge"
+          ]
+        },
+        {
           "edition": "amodei",
           "event_id": "sky-news-clark-interview-2026-12-15",
           "source_index": 16,
@@ -35478,6 +37854,7 @@
         "amodei": [
           "collective-action.s02",
           "collective-action.s04",
+          "collective-action.s05",
           "collective-action.s06",
           "testing-and-auditing.s03",
           "safety-thresholds.s04",
@@ -35489,7 +37866,8 @@
           "oa-principles.s01",
           "oa-competition.s05",
           "oa-safeguards.s03",
-          "oa-safeguards.s01"
+          "oa-safeguards.s01",
+          "oa-commitment.s02"
         ]
       }
     },
@@ -35497,8 +37875,7 @@
       "crux": "A delayed run can restart. Amodei says Anthropic would stop if it ceased to believe AI could be built safely. OpenAI would forgo superintelligence if building it meant surrendering human control. Neither condition turns on how many days a lab has waited.",
       "sides": {
         "amodei": [
-          "case-for-pacing.s03",
-          "collective-action.s05"
+          "case-for-pacing.s03"
         ],
         "openai": [
           "oa-commitment.s01",
@@ -35506,15 +37883,6 @@
         ]
       },
       "elsewhere": [
-        {
-          "edition": "openai",
-          "event_id": "brockman-fortune-2026-12-08",
-          "source_index": 6,
-          "text": "Brockman said every lab should make the commitment and that he could speak only for OpenAI.",
-          "pair_ids": [
-            "single-company-defection>oa-shared-pledge"
-          ]
-        },
         {
           "edition": "amodei",
           "event_id": "amodei-time-interview-2026-11-30",
@@ -35539,7 +37907,7 @@
           "source_index": 1,
           "text": "Asked whether even an aligned model could make delegation irresistible, Amodei allows for a final limit. He says elected officials would have to confront the possibility that others kept building.",
           "pair_ids": [
-            "single-company-defection>oa-shared-pledge"
+            "conditional-stop>oa-conditional-stop"
           ]
         }
       ]
@@ -37581,5 +39949,61 @@
       ],
       "sentence_id": "oa-benefits.s04"
     }
+  },
+  "in_short": {
+    "amodei": [
+      {
+        "point": "Risks depend on choices:",
+        "text": "they depend heavily on what AI’s builders, and the societies governing it, choose.",
+        "sentence_id": "risk-is-shaped.s01"
+      },
+      {
+        "point": "Slow down enough:",
+        "text": "at this most treacherous stretch, steering well isn’t enough; we must also slow down.",
+        "sentence_id": "case-for-pacing.s04"
+      },
+      {
+        "point": "Five proposed principles:",
+        "text": "risk assessments, testing, embedded evaluators, a speed limit against full self-improvement, and pacing the frontier.",
+        "sentence_id": "five-part-framework.s02"
+      },
+      {
+        "point": "Law for every company:",
+        "text": "voluntary action helps, but only law can ensure every company complies.",
+        "sentence_id": "collective-action.s06"
+      },
+      {
+        "point": "At least six weeks’ delay:",
+        "text": "Anthropic postponed pretraining its next model, mainly to improve weight security and alignment.",
+        "sentence_id": "training-delay.s02"
+      }
+    ],
+    "openai": [
+      {
+        "point": "People stay in control:",
+        "text": "AI should maximise human empowerment and keep people in control of the future.",
+        "sentence_id": "oa-purpose.s01"
+      },
+      {
+        "point": "Compete, and agree standards:",
+        "text": "developers must keep competing while working together to set common standards for superintelligence.",
+        "sentence_id": "oa-competition.s05"
+      },
+      {
+        "point": "Evolving limits on intelligence:",
+        "text": "there should be limits on how smart superintelligence gets relative to people.",
+        "sentence_id": "oa-limits.s01"
+      },
+      {
+        "point": "Safeguards at each threshold:",
+        "text": "passing each capability threshold should require showing sufficient safeguards are in place.",
+        "sentence_id": "oa-safeguards.s01"
+      },
+      {
+        "point": "Never without control:",
+        "text": "OpenAI would rather never build superintelligence than build it in a way that surrenders control.",
+        "sentence_id": "oa-commitment.s01"
+      }
+    ]
   }
 }

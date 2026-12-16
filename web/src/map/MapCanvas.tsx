@@ -16,7 +16,7 @@ import { navigate, useRoute } from "../router";
 import { MAP_COMPARE } from "../words";
 import { PeerGlyph } from "../read/glyphs";
 import { reducedMotion } from "../theme";
-import { clampView, fitBounds, revealBox, zoomPath, travelMs, type Bounds, type View, type Viewport } from "./engine/camera";
+import { boxInView, clampView, fitBounds, revealBox, zoomPath, travelMs, type Bounds, type View, type Viewport } from "./engine/camera";
 import { graphWheel } from "./graphWheel";
 import { drawLinks, type Link } from "./links";
 import { chooseScene, focusPair, edgeKey, FIT_MAX, type MapClaim, type MapModel, type Scene } from "./model";
@@ -137,6 +137,7 @@ export const cardWidths = (unit: number) => WIDTHS_REM.map((r) => Math.round(r *
 export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers, camera, hot, onHot, onSelect, onBackground }: Props) {
   const corpus = useCorpus();
   const route = useRoute();
+  const linksOpen = route.view === "map" && route.panel === "links";
   const canvas = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const measurer = useRef<HTMLDivElement>(null);
@@ -304,6 +305,38 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
       return;
     }
     if (first) apply(fitBounds(scene.bounds, viewport(), { min: K_MIN, max: FIT_MAX }));
+    // A card chosen by an address or a click is brought up to reading size: it and the cards it
+    // links to, nearest first, as many as fit whole at titles of 14px or more. With the Links tab
+    // open the links are the subject, so the camera frames every link of the card instead, as before.
+    if (selected && !pair && !pinned && !linksOpen) {
+      const chosen = scene.boxes.get(selected);
+      if (chosen) {
+        const vp = viewport();
+        const readable = 14 / (0.9375 * unit);
+        const room = { w: vp.width - vp.insets.left - vp.insets.right, h: vp.height - vp.insets.top - vp.insets.bottom };
+        const pad = 24;
+        const around = (cards: { x: number; y: number; w: number; h: number }[]): Bounds => ({
+          x0: Math.min(...cards.map((c) => c.x)) - pad, x1: Math.max(...cards.map((c) => c.x + c.w)) + pad,
+          y0: Math.min(...cards.map((c) => c.y)) - pad, y1: Math.max(...cards.map((c) => c.y + c.h)) + pad,
+        });
+        const centre = (c: { x: number; y: number; w: number; h: number }) => [c.x + c.w / 2, c.y + c.h / 2];
+        const [cx, cy] = centre(chosen);
+        const linked = model.edges
+          .filter((edge) => edge.from === selected || edge.to === selected)
+          .map((edge) => scene.boxes.get(edge.from === selected ? edge.to : edge.from))
+          .filter((c): c is NonNullable<typeof c> => !!c)
+          .sort((a, b) => Math.hypot(centre(a)[0] - cx, centre(a)[1] - cy) - Math.hypot(centre(b)[0] - cx, centre(b)[1] - cy));
+        let shown = [chosen];
+        for (const card of linked) {
+          const b = around([...shown, card]);
+          if ((b.x1 - b.x0) * readable <= room.w && (b.y1 - b.y0) * readable <= room.h) shown = [...shown, card];
+        }
+        const bounds = around(shown);
+        if (view.current.k >= readable - 0.001 && boxInView(bounds, vp, view.current)) return;
+        moveTo(fitBounds(bounds, vp, { min: readable, max: Math.max(1, view.current.k) }), !first);
+        return;
+      }
+    }
     const edges = pair ? [pair] : pinned ? model.pairs.get(pinned) ?? []
       : selected ? model.edges.filter((edge) => edge.from === selected || edge.to === selected) : [];
     if (!edges.length) {
@@ -320,7 +353,7 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
       ? fitBounds(bounds, viewport(), { min: K_MIN, max: 1 })
       : revealBox(bounds, viewport(), view.current, K_MIN);
     if (next) moveTo(next, !first);
-  }, [scene, focused, pinned, pair, selected, model, size, viewport, moveTo, reveal, fit, apply]);
+  }, [scene, focused, pinned, pair, selected, model, size, viewport, moveTo, reveal, fit, apply, unit, linksOpen]);
 
   useEffect(() => stop, []);
 

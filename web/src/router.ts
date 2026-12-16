@@ -1,6 +1,7 @@
 // The address names the view and what is selected in it, so every state can be linked and Back works.
 //   #/read/amodei                     an essay, following the reading position
-//   #/read/amodei/<sentence>          a selected sentence (?v=timeline|sources|compare, ?c=<claim in the graph>)
+//   #/read/amodei/<sentence>          a selected sentence (?v=graph|timeline|sources|compare)
+//                                     (?v=graph&c=<claim> opens a claim in the graph; a c= with no v opens the graph too)
 //                                     (?q=<n> for an answer, ?v=sources&n=<id> for a note or &cite=<n> for a phrase)
 //                                     (?v=compare&r=<point> or ?v=timeline&e=<event> to keep a specific result open)
 //   #/compare   #/map?c=<claim>   #/map?r=<comparison>   #/sources?s=<source>   #/timeline?e=<event>&s=<sentence>
@@ -23,9 +24,9 @@ import { useSyncExternalStore } from "react";
 import type { EditionId, EventKind, NoteRef, ReaderKind } from "./api";
 import { EVENT_KIND, READER } from "./words";
 
-/** The pane's views of a sentence. "notes" is the context, the one every sentence has. */
-export type PaneView = "notes" | "timeline" | "sources" | "compare";
-export const PANES: readonly PaneView[] = ["notes", "timeline", "sources", "compare"];
+/** The pane's views of a sentence, in the order of its tabs. "notes" is the context, the one every sentence has. */
+export type PaneView = "notes" | "graph" | "timeline" | "sources" | "compare";
+export const PANES: readonly PaneView[] = ["notes", "graph", "timeline", "sources", "compare"];
 
 export type QuestionKey = number | "check";
 
@@ -115,8 +116,9 @@ export function parse(hash: string): Route {
     view: "read",
     edition: parts[1] === "openai" ? "openai" : "amodei",
     sentence: parts[2],
-    // An older link to the research notes opens Sources, which now holds them.
-    pane: PANES.find((pane) => pane === params.get("v")) ?? (params.get("v") === "evidence" ? "sources" : "notes"),
+    // An older link to the research notes opens Sources, which now holds them. The graph was once
+    // under every tab, so a link to a claim with no tab named opens the Graph tab, which shows it.
+    pane: PANES.find((pane) => pane === params.get("v")) ?? (params.get("v") === "evidence" ? "sources" : params.get("c") ? "graph" : "notes"),
     claim: params.get("c") ?? undefined,
     ask: params.get("q") === "check" ? "check" : ordinal(params.get("q")),
     note: params.get("n") || undefined,
@@ -132,8 +134,11 @@ export function href(route: Route): string {
   let path: string;
   if (route.view === "read") {
     path = `read/${route.edition}${route.sentence ? `/${encodeURIComponent(route.sentence)}` : ""}`;
-    if (route.pane !== "notes") params.set("v", route.pane);
-    if (route.claim) params.set("c", route.claim);
+    // A claim belongs to the graph, and a claim with no tab named opens the graph: so an opened claim
+    // keeps the address it always had, and under another tab the claim is left out.
+    const claim = route.pane === "graph" ? route.claim : undefined;
+    if (route.pane !== "notes" && !claim) params.set("v", route.pane);
+    if (claim) params.set("c", claim);
     if (route.ask) params.set("q", String(route.ask));
     if (route.note) params.set("n", route.note);
     if (route.cite) params.set("cite", String(route.cite));

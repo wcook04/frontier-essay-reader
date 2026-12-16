@@ -19,7 +19,7 @@ python3 -m http.server 8770 --bind 127.0.0.1 --directory build/site
 
 Open [the local site](http://127.0.0.1:8770/). Select any sentence to read its explanation in **Context**. Try [what would show that the 14-day wait changed anything](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s01?q=2). You can scroll on and return to the sentence using its paragraph number, or choose **Auto select** to follow the essay again.
 
-The **Topics** switch in Contents shows or hides the colour key. The graph below the notes shows the claims connected to this sentence; its **Graph** switch hides it. On a phone, a row under the notes lists the sentence’s claims and opens each on the full map.
+The contents column rests as one block naming the part and topic of the sentence in hand; the full list and the colour key appear while you scroll, point at it or press it. The **Graph** tab shows the claims connected to this sentence across the whole pane, and **Whole map** opens the chosen one on the full map.
 
 While changing the interface, run `npm run dev` in [`web/`](web/package.json) after `frontier-reader build web/public/data`.
 
@@ -74,7 +74,7 @@ npm --prefix web test
 
 ## Weigh the evidence
 
-[Browse the questions about evidence](https://wcook04.github.io/frontier-essay-reader/#/questions?checks=1) or open the row marked **Evidence** beside a sentence. Each question suggests a way to judge the argument. Follow a note to its source, return to the question or put the events for that sentence on a timeline.
+[Browse the questions about evidence](https://wcook04.github.io/frontier-essay-reader/#/questions?checks=1) or open the first question beside a sentence. Each question suggests a way to judge the argument. Follow a note to its source, return to the question or put the events for that sentence on a timeline.
 
 Try [which models had to wait](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s02?q=check) or [why the two KernelGen comparisons point different ways](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s01?q=check). Search for [five days](https://wcook04.github.io/frontier-essay-reader/#/questions?checks=1&find=five+days) to compare three accounts of OpenAI’s September pause.
 

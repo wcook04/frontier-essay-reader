@@ -1,16 +1,19 @@
-// One essay beside its notes. Three things decide what the pane holds, in this order: a sentence
-// the reader selected (Manual), the sentence under the pointer (a preview), and the sentence on
-// the reading line as the essay scrolls (Auto select). The address holds only a selection.
+// One essay beside its notes. Exactly one sentence is lit, and the pane is about that sentence: the
+// one the reader selected (Manual), else the one on the reading line as the essay scrolls (Auto
+// select). Pointing at a sentence washes it and changes nothing else. The address holds only a
+// selection.
 //
 // A link to a sentence opens the essay at that sentence in Auto select: the pane is on the
-// sentence and the address then drops it, so the pane follows as soon as you scroll.
+// sentence and the address then drops it, so the pane follows as soon as you scroll. The place
+// being read is kept with the history entry, so a reload or Back returns to the same sentence.
 // Links to a specific question, comparison, claim, event or source keep the selection.
 
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { prefetch, useComparisons, useCorpus } from "../corpus";
 import { navigate, PANES, type PaneView, type QuestionKey, type Route } from "../router";
 import { reducedMotion } from "../theme";
-import { Contents } from "./Contents";
+import { Contents, Where } from "./Contents";
 import { Essay, sentenceAt, type Pick } from "./Essay";
 import { Pane, type PaneState } from "./Pane";
 import { place, setPeer } from "./place";
@@ -22,9 +25,34 @@ type ReadRoute = Extract<Route, { view: "read" }>;
 type PickEvidence = { ask?: QuestionKey; note?: string; cite?: number };
 
 const editable = (target: EventTarget | null) => target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-const POINT_DWELL = 160;
-/** How long a preview outlasts the pointer leaving its sentence: long enough to reach the pane that shows it. */
-const LEAVE_DWELL = 450;
+
+/** Keep the sentence being followed with the current history entry, beside whatever else it holds. */
+function keep(edition: string, sentence: string) {
+  const state = (window.history.state ?? {}) as Record<string, unknown>;
+  const was = state.reading as { edition: string; sentence: string } | undefined;
+  if (was?.edition === edition && was.sentence === sentence) return;
+  window.history.replaceState({ ...state, reading: { edition, sentence } }, "", window.location.href);
+}
+
+/** The sentence a reader was following in this essay, kept with the current history entry. */
+function keptPlace(edition: string): string | undefined {
+  const kept = (window.history.state as { reading?: { edition: string; sentence: string } } | null)?.reading;
+  return kept?.edition === edition ? kept.sentence : undefined;
+}
+
+/** Where the lit sentence's first line stood in the window, kept with the history entry, so Back puts
+ *  it at the same height. */
+function keepLine(sentence: string, top: number) {
+  const state = (window.history.state ?? {}) as Record<string, unknown>;
+  const was = state.line as { sentence: string; top: number } | undefined;
+  if (was?.sentence === sentence && was.top === top) return;
+  window.history.replaceState({ ...state, line: { sentence, top } }, "", window.location.href);
+}
+
+function keptLine(sentence: string): number | undefined {
+  const line = (window.history.state as { line?: { sentence: string; top: number } } | null)?.line;
+  return line?.sentence === sentence ? line.top : undefined;
+}
 
 function essayBottom() {
   const pane = document.querySelector<HTMLElement>(".read .pane");
@@ -36,23 +64,23 @@ export function ReadPage({ route }: { route: ReadRoute }) {
   const edition = corpus.editions[route.edition];
   const other = corpus.other(route.edition);
   const column = useRef<HTMLDivElement>(null);
-  const pin = route.sentence && edition.marks.has(route.sentence) ? route.sentence : null;
+  // A plain link to a sentence (no question, note or claim) opens in Auto select on that sentence.
+  // The address goes on naming it, so a reload or Back returns there, until the reader moves on.
+  const [loose, setLoose] = useState<string | null>(null);
+  const pin = route.sentence && edition.marks.has(route.sentence) && route.sentence !== loose ? route.sentence : null;
   const [follow, setFollow] = useState<string | null>(null);
-  const [point, setPoint] = useState<string | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
   const [spot, setSpot] = useState<string | null>(null);
   const [contents, setContents] = useState(false);
-  // The sentence a link opened on. While it is on the reading line the pane stays on it, though a
-  // neighbour may share that line. Links to specific evidence stay pinned. A pointer that was
-  // resting where the essay appeared previews nothing until it is moved.
+  // The sentence a link (or a reload) opened on. While it is on the reading line the pane stays on
+  // it, though a neighbour may share that line. Links to specific evidence stay pinned.
   const held = useRef<{ sentence: string; settled: number } | null>(null);
-  const pointer = useRef({ x: -1, y: -1, free: true });
-  const subject = pin ?? point ?? follow;
+  const subject = pin ?? follow;
   const comparison = route.row && pin && edition.marks.get(pin)?.comparison_ids.includes(route.row) ? route.row : undefined;
   const rows = useComparisons(!!comparison && !!route.pair);
   const pair = rows?.find((r) => r.id === comparison)?.pairs?.find((p) =>
     p.id === route.pair && pin && p.sides[route.edition].includes(pin));
-  const state: PaneState = pin ? "selected" : point ? "preview" : "following";
+  const state: PaneState = pin ? "selected" : "following";
 
   const span = useCallback((sentence: string) => column.current?.querySelector<HTMLElement>(`.s[data-s="${CSS.escape(sentence)}"]`) ?? null, []);
   const readingLine = () => {
@@ -62,50 +90,132 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     return top + (bottom - top) * 0.3;
   };
 
+  /** How far the window should scroll to seat a sentence on the reading line, raised when that keeps
+   *  the whole sentence clear of the bar and (on a phone) the pane. */
+  const seat = (el: HTMLElement, lift = 8) => {
+    const rect = el.getBoundingClientRect();
+    const bar = document.querySelector<HTMLElement>(".topbar")?.offsetHeight ?? 56;
+    const bottom = essayBottom();
+    const floor = bottom - 12;
+    let at = readingLine() - lift;
+    if (at + rect.height > floor) at = floor - rect.height >= bar + 12 ? floor - rect.height : bar + (rect.height > bottom - bar ? 12 : (bottom - bar - rect.height) / 2);
+    return Math.max(0, window.scrollY + rect.top - at);
+  };
+
   /** Put a sentence on the reading line, at once. */
   const placeOn = useCallback(
     (sentence: string) => {
       const el = span(sentence);
       if (!el) return;
-      const top = Math.max(0, window.scrollY + el.getBoundingClientRect().top - readingLine() + 8);
+      const top = seat(el);
       if (Math.abs(top - window.scrollY) > 2) window.scrollTo({ top });
     },
     [span],
   );
 
-  // Arriving in an essay: at the selected sentence, else where this essay was last read, else its top.
+  // The essay puts the reader back itself (on the sentence the address names, or the one kept with
+  // the history entry), so the browser's own scroll restoration is off for reading entries. It is
+  // restored for whatever page comes next.
+  useEffect(() => {
+    window.history.scrollRestoration = "manual";
+  });
+  useEffect(() => () => {
+    window.history.scrollRestoration = "auto";
+  }, []);
+
+  // Arriving in an essay: at the selected sentence, else where this essay was last read (in this
+  // visit, or in this history entry before a reload), else its top.
   useLayoutEffect(() => {
     place.edition = route.edition;
-    const target = pin ?? place.last[route.edition];
+    const kept = pin ? undefined : (place.last[route.edition] ?? keptPlace(route.edition));
+    const target = pin ?? kept;
     const el = target ? span(target) : null;
-    if (el) window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - readingLine() + 8) });
+    // Back to an entry the reader left: the sentence goes back to the height it stood at, if all of it
+    // fits there; it stays the sentence in hand, as it was.
+    const was = pin && el ? keptLine(pin) : undefined;
+    const bar = document.querySelector<HTMLElement>(".topbar")?.offsetHeight ?? 56;
+    const back = el && was !== undefined && was >= bar + 4 && was + el.getBoundingClientRect().height <= essayBottom() - 4 ? was : undefined;
+    if (el) window.scrollTo({ top: back !== undefined ? Math.max(0, window.scrollY + el.getBoundingClientRect().top - back) : seat(el) });
     else window.scrollTo({ top: 0 });
-    setPoint(null);
-    if (pin && !route.claim && !route.note && !route.cite && !route.ask && !comparison && !route.event) {
-      // For half a second the page is still settling (its typeface arrives, a scroll begun on the
-      // page before may still be running): the sentence is put back on the line if it is moved.
-      held.current = { sentence: pin, settled: performance.now() + 500 };
-      pointer.current = { x: -1, y: -1, free: false };
+    const plain = pin && !route.claim && !route.note && !route.cite && !route.ask && !comparison && !route.event;
+    if (pin && back !== undefined) {
+      held.current = null;
+      setLoose(null);
       setFollow(pin);
-      navigate({ view: "read", edition: route.edition, pane: route.pane }, { replace: true });
-      const sentence = pin;
+      keep(route.edition, pin);
+    } else if (plain || (!pin && kept && el)) {
+      // For half a second the page is still settling (its typeface arrives, the browser may restore
+      // an old scroll position, a scroll begun on the page before may still be running): the
+      // sentence is put back on the line if it is moved.
+      const sentence = (pin ?? kept)!;
+      held.current = { sentence, settled: performance.now() + 500 };
+      setFollow(sentence);
+      setLoose(plain ? sentence : null);
+      keep(route.edition, sentence);
       void document.fonts?.ready.then(() => held.current?.sentence === sentence && placeOn(sentence));
     } else {
       held.current = null;
+      setLoose(null);
       setFollow(window.scrollY < 24 ? edition.order[0] : sentenceAt(column.current!, readingLine()));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route.edition]);
+
+  // Where the sentence in hand stands is kept with this history entry once the page is still.
   useEffect(() => {
-    const moved = (event: PointerEvent) => {
-      const was = pointer.current;
-      if (was.free) return;
-      if (was.x < 0) pointer.current = { x: event.clientX, y: event.clientY, free: false };
-      else if (Math.hypot(event.clientX - was.x, event.clientY - was.y) > 6) was.free = true;
+    if (!subject) return;
+    let timer = 0;
+    const note = () => {
+      const rect = span(subject)?.getClientRects()[0];
+      if (rect) keepLine(subject, Math.round(rect.top));
     };
-    window.addEventListener("pointermove", moved, { passive: true });
-    return () => window.removeEventListener("pointermove", moved);
+    const later = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(note, 300);
+    };
+    later();
+    window.addEventListener("scroll", later, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", later);
+    };
+  }, [subject, span, route.edition]);
+
+  // The sentence being followed is kept with this history entry, after the reading settles, so a
+  // reload of an address that names no sentence returns to it. The address itself is unchanged.
+  useEffect(() => {
+    if (pin || !follow) return;
+    const timer = window.setTimeout(() => keep(route.edition, follow), 400);
+    return () => window.clearTimeout(timer);
+  }, [pin, follow, route.edition]);
+
+  // Once the reader moves on from the sentence a plain link named, the address stops naming it. Only
+  // the reader's own scrolling counts (wheel, touch, keys, the scroll bar), not a scroll the page or
+  // the browser makes by itself.
+  const touched = useRef(0);
+  useEffect(() => {
+    const mark = () => (touched.current = performance.now());
+    const events = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
+    for (const name of events) window.addEventListener(name, mark, { passive: true, capture: true });
+    return () => {
+      for (const name of events) window.removeEventListener(name, mark, { capture: true });
+    };
   }, []);
+  useEffect(() => {
+    if (!loose || !follow || follow === loose) return;
+    const drop = () => {
+      if (performance.now() - touched.current > 1500) return false;
+      setLoose(null);
+      // Only while this essay's address is still the one showing (a click away has not replaced it).
+      const showing = window.location.hash.split("?")[0] === `#/read/${route.edition}/${loose}`;
+      if (route.sentence === loose && showing) navigate({ view: "read", edition: route.edition, pane: route.pane }, { replace: true });
+      return true;
+    };
+    if (drop()) return;
+    const later = () => drop() && window.removeEventListener("scroll", later);
+    window.addEventListener("scroll", later, { passive: true });
+    return () => window.removeEventListener("scroll", later);
+  }, [loose, follow, route.sentence, route.edition, route.pane]);
 
   // Auto select: the sentence on the reading line.
   useEffect(() => {
@@ -126,9 +236,6 @@ export function ReadPage({ route }: { route: ReadRoute }) {
       setFollow((was) => (was === next ? was : next));
     };
     const onScroll = () => {
-      // Scrolling ends a preview: the pane goes back to the reading line.
-      window.clearTimeout(dwell.current);
-      setPoint(null);
       if (!frame) frame = requestAnimationFrame(read);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -151,7 +258,6 @@ export function ReadPage({ route }: { route: ReadRoute }) {
   }, []);
   useEffect(() => light("data-pin", pin), [light, pin, edition]);
   useEffect(() => light("data-follow", pin ? null : follow), [light, follow, pin, edition]);
-  useEffect(() => light("data-point", pin ? null : point), [light, point, pin, edition]);
 
   // A selection made off screen (a step, a search result, a link) is brought to the reading line.
   const inView = useCallback((el: HTMLElement) => {
@@ -162,7 +268,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
   const bring = useCallback(
     (el: HTMLElement | null) => {
       if (!el || inView(el)) return;
-      window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - readingLine()), behavior: reducedMotion() ? "auto" : "smooth" });
+      window.scrollTo({ top: seat(el, 0), behavior: reducedMotion() ? "auto" : "smooth" });
     },
     [inView],
   );
@@ -227,9 +333,9 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     return () => (window.cancelIdleCallback ?? window.clearTimeout)(handle as number);
   }, [subject, edition]);
 
-  const dwell = useRef(0);
   const select = useCallback(
     (sentence: string, view: PaneView = route.pane, replace = false, question = comparison) => {
+      setLoose(null);
       const row = question && edition.marks.get(sentence)?.comparison_ids.includes(question) ? question : undefined;
       navigate({ view: "read", edition: route.edition, sentence, pane: view, row,
         pair: row === comparison && pair?.sides[route.edition].includes(sentence) ? pair.id : undefined }, { replace });
@@ -244,22 +350,8 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     },
     [select, route.pane],
   );
-  const onPoint = useCallback((sentence: string | null) => {
-    if (sentence && !pointer.current.free) return;
-    window.clearTimeout(dwell.current);
-    dwell.current = window.setTimeout(() => setPoint(sentence), sentence ? POINT_DWELL : LEAVE_DWELL);
-  }, []);
-  // The pane shows the sentence under the pointer. So that what it shows can be reached (a dotted
-  // word, a question), the preview is kept while the pointer crosses to the pane and while it is
-  // there. It ends a moment after the pointer leaves the pane for anywhere but another sentence.
-  const overPane = useCallback((inside: boolean) => {
-    window.clearTimeout(dwell.current);
-    if (!inside) dwell.current = window.setTimeout(() => setPoint(null), 200);
-  }, []);
-  useEffect(() => () => window.clearTimeout(dwell.current), []);
-
   const release = useCallback(() => {
-    setPoint(null);
+    setLoose(null);
     navigate({ view: "read", edition: route.edition, pane: route.pane });
   }, [route.edition, route.pane]);
   const step = useCallback(
@@ -272,19 +364,22 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     [pin, follow, edition, select, route.pane],
   );
   const setView = useCallback(
-    (view: PaneView, target?: PickEvidence) => {
-      // The URL of an opened note, answer or citation is also its share link.
+    (view: PaneView, target?: PickEvidence, push = false) => {
+      // The URL of an opened note, answer or citation is also its share link. Changing tab replaces
+      // the entry; a link pressed inside the pane adds one, so Back returns to the line it was on.
+      setLoose(null);
       navigate({ view: "read", edition: route.edition, sentence: subject ?? undefined, pane: view,
-        claim: route.claim, row: comparison, pair: pair?.id, ...target }, { replace: !!pin });
+        claim: route.claim, row: comparison, pair: pair?.id, ...target }, { replace: !!pin && !push });
     },
     [pin, subject, route.edition, route.claim, comparison, pair],
   );
   const setClaim = useCallback(
     (claim: string | null) => {
-      const sentence = pin ?? point ?? follow;
-      navigate({ ...route, sentence: sentence ?? undefined, claim: claim ?? undefined });
+      const sentence = pin ?? follow;
+      setLoose(null);
+      navigate({ ...route, pane: "graph", sentence: sentence ?? undefined, claim: claim ?? undefined });
     },
-    [pin, point, follow, route],
+    [pin, follow, route],
   );
 
   // A topic in the contents column is a way through the essays: selecting it fades the other
@@ -312,12 +407,13 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || editable(event.target) || document.querySelector("dialog[open]")) return;
       // Inside the graph the arrows and number keys belong to it. Escape still leaves an opened claim.
-      if ((event.target as HTMLElement).closest?.(".lg") && !(event.key === "Escape" && route.claim)) return;
+      const away = route.pane === "graph" && !!route.claim;
+      if ((event.target as HTMLElement).closest?.(".lg") && !(event.key === "Escape" && away)) return;
       const onSentence = !!(event.target as HTMLElement).dataset?.s;
       if (event.key === "ArrowRight" || event.key === "j" || (onSentence && event.key === "ArrowDown")) step(1);
       else if (event.key === "ArrowLeft" || event.key === "k" || (onSentence && event.key === "ArrowUp")) step(-1);
       else if (event.key === "Escape") {
-        if (route.claim) setClaim(null);
+        if (away) setClaim(null);
         else if (pin) release();
         else if (spot) setSpot(null);
         else return;
@@ -325,7 +421,7 @@ export function ReadPage({ route }: { route: ReadRoute }) {
         const sentence = pin ?? follow;
         if (sentence && edition.marks.get(sentence)!.comparison_ids.length) setView(route.pane === "compare" ? "notes" : "compare");
         else return;
-      } else if (event.key >= "1" && event.key <= "4") {
+      } else if (event.key >= "1" && event.key <= String(PANES.length)) {
         setView(PANES[Number(event.key) - 1]);
       } else if (event.key === "e") {
         navigate({ view: "read", edition: other, sentence: place.peer ?? undefined, pane: place.peer ? route.pane : "notes", row: comparison, pair: pair?.id });
@@ -336,15 +432,44 @@ export function ReadPage({ route }: { route: ReadRoute }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [step, release, setView, setClaim, pin, follow, edition, other, route.pane, route.claim, spot, comparison, pair]);
 
+  // The top bar takes the block as its last row where the contents are a drawer. The bar's height,
+  // which the pane, the drawer and the reading line work from, is then measured, not assumed.
+  const [bar, setBar] = useState<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const header = document.querySelector<HTMLElement>(".topbar");
+    setBar(header);
+    if (!header) return;
+    const root = document.documentElement;
+    const fit = () => {
+      const row = header.querySelector<HTMLElement>(".read__where");
+      if (row && getComputedStyle(row).display !== "none") root.style.setProperty("--topbar-h", `${header.offsetHeight}px`);
+      else root.style.removeProperty("--topbar-h");
+    };
+    const sizes = new ResizeObserver(fit);
+    sizes.observe(header);
+    window.addEventListener("resize", fit);
+    fit();
+    return () => {
+      sizes.disconnect();
+      window.removeEventListener("resize", fit);
+      root.style.removeProperty("--topbar-h");
+    };
+  }, []);
+
   return (
     <div className="read" data-contents={contents ? "open" : undefined}>
       {spot && <style>{`.essay .s:not([data-topics~="${spot}"], [data-pin], [data-follow]) { color: var(--ink-3); background: none; } .essay .rail i:not([data-tone="${spot}"]), .ribbon i:not([data-tone="${spot}"]) { opacity: 0.22; }`}</style>}
-      <Contents edition={edition} subject={subject} lit={point ?? pin ?? follow} spot={spot} onSpot={setSpot} onTopic={stepTopic} open={contents} onClose={() => setContents(false)} />
+      <Contents edition={edition} subject={subject} spot={spot} onSpot={setSpot} onTopic={stepTopic} open={contents} onOpen={() => setContents(true)} onClose={() => setContents(false)} />
       <div className="read__column" ref={column}>
-        <button type="button" className="control read__contents" onClick={() => setContents(true)}>
-          Contents and topics
-        </button>
-        <Essay edition={edition} otherName={corpus.short(other)} onPick={onPick} onPoint={onPoint} />
+        {/* Where the contents are a drawer: the part and topic of the sentence in hand, which opens it.
+            It is a row of the site's top bar, so the essay scrolls beneath the bar alone. */}
+        {bar && createPortal(
+          <div className="read__where">
+            <Where edition={edition} subject={subject} spot={spot} expanded={contents} controls="contents-list" onPress={() => setContents(true)} />
+          </div>,
+          bar,
+        )}
+        <Essay edition={edition} otherName={corpus.short(other)} onPick={onPick} />
         <Suspense fallback={null}>
           <EssaySources edition={route.edition} />
         </Suspense>
@@ -369,8 +494,6 @@ export function ReadPage({ route }: { route: ReadRoute }) {
         onSentence={(id, view, row) => select(id, view, false, row)}
         onClaim={setClaim}
         onPlaces={onPlaces}
-        onInside={overPane}
-        onEngage={() => point && !pin && select(point)}
       />
     </div>
   );

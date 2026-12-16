@@ -1066,3 +1066,31 @@ class ReadingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BulletTests(unittest.TestCase):
+    """A short version is a few bullets, each led by a bold point and short enough to take in at a glance."""
+
+    def test_short_versions_keep_their_limits(self) -> None:
+        corpus = Corpus.load()
+        catalog = corpus.catalog()
+        for edition in catalog["editions"]:
+            self.assertTrue(1 <= len(edition["in_short"]) <= 5, edition["id"])
+        sentences = [sid for sid, row in corpus._commentary.items() if "bullets" in row]
+        self.assertGreaterEqual(len(sentences), 10)
+        for sid in sentences:
+            reading = corpus._reading(sid)
+            for bullet in reading["bullets"]:
+                self.assertLessEqual(len(f"{bullet['point']} {bullet['text']}".split()), 18, sid)
+                for index in bullet["cites"]:
+                    self.assertLess(index, len(reading["cites"]), sid)
+
+    def test_the_validator_refuses_a_long_or_headless_bullet(self) -> None:
+        from frontier_reader.corpus import _bullets
+        _bullets([{"point": "A point:", "text": "short enough."}], "ok")
+        with self.assertRaises(CorpusError):
+            _bullets([{"point": "Long:", "text": " ".join(["word"] * 18)}], "long")
+        with self.assertRaises(CorpusError):
+            _bullets([{"point": "", "text": "no bold part"}], "headless")
+        with self.assertRaises(CorpusError):
+            _bullets([{"point": "One", "text": "x"}] * 6, "too many")
