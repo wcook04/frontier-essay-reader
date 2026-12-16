@@ -143,6 +143,8 @@ export const EVIDENCE = {
   failed: "The notes for this sentence didn’t load.",
   retry: "Try again",
   open: "Where this source is used",
+  inSources: "In Sources →",
+  passageInSources: (passage: string) => `In Sources · ${passage}`,
   onMap: (title: string) => `On the map · ${title}`,
   answers: "Sources for the answers",
   returnToQuestion: (q: string) => `Read the answer to “${q}”`,
@@ -201,6 +203,7 @@ export interface ReadingGuide {
   intro?: string;
   parts?: [number, string][];
   article?: string;
+  appendix?: string;
 }
 
 export const INTERVIEWS = {
@@ -240,7 +243,7 @@ export const INTERVIEWS = {
   },
 } satisfies Record<string, ReadingGuide>;
 
-export const AGENT_REPORT = {
+const AGENT_REPORT = {
   source: "anthropic-scaling-agents-pdf",
   article: "anthropic-scaling-agents",
   title: "Scaling agents at Anthropic",
@@ -256,6 +259,27 @@ export const AGENT_REPORT = {
   ],
 } satisfies ReadingGuide;
 
+export const REPORTS: ReadingGuide[] = [
+  AGENT_REPORT,
+  {
+    source: "anthropic-undercurrents-pdf",
+    article: "anthropic-undercurrents",
+    appendix: "anthropic-undercurrents-appendix",
+    title: "Undercurrents",
+    intro: "Who gains when an hour of work produces more? Anthropic’s economists compare US industries, ask Claude users about their jobs and look at what students are choosing to study.",
+    parts: [
+      [1, "Who benefits from faster work?"],
+      [2, "How much can we credit to AI?"],
+      [5, "What can a worker hand over?"],
+      [6, "Who gets hired and who gets paid?"],
+      [8, "What do workers expect?"],
+      [9, "Choosing a degree"],
+      [10, "A new tool or a lost commission?"],
+      [11, "What the footnotes change"],
+    ],
+  },
+];
+
 export const QUESTIONS = {
   title: "Questions",
   recording: "Interview guide",
@@ -265,6 +289,7 @@ export const QUESTIONS = {
   reportHelp: "Select a page number to open the PDF or a question to read it beside the essay.",
   viewReport: "Open the PDF",
   article: "Read the article",
+  appendixPage: (n: number) => `Appendix p. ${n}`,
   pageOrder: "In page order",
   page: (n: number) => `p. ${n}`,
   together: "Read all answers",

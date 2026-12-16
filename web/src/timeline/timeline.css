@@ -1,6 +1,5 @@
 /* Dated events, in the pane's Timeline tab and on the Timeline page. A row is a date, a title and
-   a kind; it opens to its text, caveat and sources. Site words are sans; nothing here is amber
-   except the open row's edge, and hue is used only for topic dots. */
+   a kind. It opens to its text, caveat and sources. */
 
 .ev {
   border-top: 1px solid var(--rule);
@@ -103,10 +102,19 @@
   gap: 0 0.8rem;
 }
 
-.ev__sources a {
+.ev__sources a,
+.ev__more a {
   text-wrap: balance;
-  color: var(--ink);
-  font-weight: 600;
+  color: color-mix(in oklab, var(--lit) 70%, var(--ink));
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.ev__sources a:hover,
+.ev__more a:hover,
+.ev__quote a:hover {
+  background: color-mix(in oklab, var(--ink) 7%, transparent);
+  text-decoration: none;
 }
 
 /* The pane's tab: a year at the left, then a line down the rows with a dot at each event. */
@@ -293,7 +301,7 @@
 
 .ev__quote a {
   color: var(--ink);
-  text-decoration-color: var(--rule-control);
+  text-decoration: none;
 }
 
 .tlp__scope {

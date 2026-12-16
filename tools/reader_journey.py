@@ -789,6 +789,35 @@ def check_recording(browser):
         query.fill("2028")
         page.locator('.qsp__clip a[href$="recursive-speed-limit.s05?q=14"]').click()
         answer.locator('a[href*="jack-clark.net/2026/10/12/"]').first.wait_for()
+        page.goto(URL + "/#/sources?s=anthropic-undercurrents")
+        page.get_by_role("link", name="Report guide", exact=True).click()
+        page.locator(".qsp__answer").first.wait_for()
+        pages = page.locator(".qsp__clip > a").evaluate_all(
+            "els => els.map(el => Number(new URL(el.href).hash.slice(6)))")
+        assert len(pages) >= 37 and pages == sorted(pages) and 1 <= min(pages) <= max(pages) <= 17
+        assert page.locator('.qsp__status a[href*="anthropic.com/research/economic-index-december-2026-report"]').count() == 1
+        query.fill("2.5 percentage points")
+        item = page.locator(".qsp__clip").filter(has_text="Where did workers’ share")
+        # Note 28 is on page 19 of the appendix. The main PDF has only 17 pages.
+        main = item.locator('a[href$=".pdf#page=7"]').get_attribute("href")
+        appendix = item.get_by_role("link", name="Appendix p. 19").get_attribute("href")
+        assert main.split("#")[0] != appendix.split("#")[0] and appendix.endswith("#page=19")
+        item.locator(".qsp__row").click()
+        for url in (main, appendix):
+            answer.locator(f'a[href="{url}"]').first.wait_for()
+        group = answer.locator(".ask__document")
+        assert group.locator("strong").count() == 1
+        assert group.locator('a[href*="sources?s=anthropic-undercurrents-appendix"]').count() == 3
+        assert answer.locator(".snote__source a").evaluate_all(
+            "els => els.every(a => !getComputedStyle(a).textDecorationLine.includes('underline'))")
+        page.go_back()
+        item.wait_for()
+        assert query.input_value() == "2.5 percentage points"
+        page.goto(URL + "/#/timeline?later=1&e=anthropic-undercurrents-2026-12-15")
+        later = page.locator(".ev[data-open]")
+        later.locator('.ev__quote a[href*="oa-benefits.s04"]').wait_for()
+        assert later.locator(".ev__sources a, .ev__quote a, .ev__more a").evaluate_all(
+            "els => els.every(a => !getComputedStyle(a).textDecorationLine.includes('underline'))")
         print("reading guides", "balanced strips, clip and page order, answers, search and return")
     finally:
         page.close()

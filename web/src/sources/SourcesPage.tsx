@@ -8,7 +8,7 @@ import type { CitedRow, EditionId, NoteRef, SourceLocation, SourceRow, Synthesis
 import { useCited, useCorpus, useSearchRows, useSources, useSynthesis, useTimeline, type Corpus } from "../corpus";
 import { StatusGlyph, OutGlyph } from "../read/glyphs";
 import { evidenceRoute, href, navigate, useRoute, type Route } from "../router";
-import { AGENT_REPORT, QUESTIONS, EVIDENCE, MAP_EVIDENCE, COPY, PARTY, STATUS, dayWords, host, plain } from "../words";
+import { REPORTS, QUESTIONS, EVIDENCE, MAP_EVIDENCE, COPY, PARTY, STATUS, dayWords, host, plain } from "../words";
 import { excerpt, includesTerm, words } from "../SearchPalette";
 import { Strip } from "./Strip";
 import { Disclosure } from "../compare/Disclosure";
@@ -529,6 +529,7 @@ function Row({ row, open, corpus, synthesis }: { row: SourceRow; open: boolean; 
 }
 
 function Detail({ row, corpus, synthesis }: { row: SourceRow; corpus: Corpus; synthesis: Synthesis }) {
+  const report = REPORTS.find((guide) => guide.article === row.id);
   const findings = row.finding_ids.map((id) => synthesis.findings[id]).filter(Boolean);
   const copy = row.status ? COPY[row.status] : undefined;
   // One link per paragraph or note, Amodei's first, each to the first sentence it covers there.
@@ -550,8 +551,8 @@ function Detail({ row, corpus, synthesis }: { row: SourceRow; corpus: Corpus; sy
   return (
     <div id={`srcd-${row.id}`} className="sdetail">
       <div className="sdetail__about">
-        {row.id === AGENT_REPORT.article && (
-          <a href={href({ view: "questions", source: AGENT_REPORT.source, answers: true })}>
+        {report && (
+          <a href={href({ view: "questions", source: report.source, answers: true })}>
             {QUESTIONS.report}<span className="srcnotes__arrow" aria-hidden="true"> →</span>
           </a>
         )}

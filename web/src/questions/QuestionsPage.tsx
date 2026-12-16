@@ -9,11 +9,11 @@ import { href, navigate, type QuestionKey, type Route } from "../router";
 import { excerpt, includesTerm, words } from "../SearchPalette";
 import { OutGlyph } from "../read/glyphs";
 import { placeLabels, sentenceLabel } from "../sources/where";
-import { AGENT_REPORT, EVIDENCE, INTERVIEWS, type ReadingGuide, QUESTIONS, READER, SEARCH } from "../words";
+import { EVIDENCE, INTERVIEWS, type ReadingGuide, QUESTIONS, READER, REPORTS, SEARCH } from "../words";
 import "./questions.css";
 
 const KINDS: ReaderKind[] = ["", ...Object.keys(READER) as ReaderKind[]];
-const GUIDES: ReadingGuide[] = [...Object.values(INTERVIEWS), AGENT_REPORT];
+const GUIDES: ReadingGuide[] = [...Object.values(INTERVIEWS), ...REPORTS];
 const SIDES: EditionId[] = ["amodei", "openai"];
 
 interface Reference {
@@ -37,6 +37,7 @@ interface Asked {
   question: string;
   answer: string;
   refs: Reference[];
+  appendix?: Reference;
 }
 
 export function questionIndex(rows: SearchRow[], sources: (SourceRow | CitedRow)[], checks = false): Asked[] {
@@ -71,13 +72,15 @@ export function questionIndex(rows: SearchRow[], sources: (SourceRow | CitedRow)
 // even when an earlier page or clip supplies supporting evidence.
 const position = (ref: Reference) => ref.page ?? ref.second!;
 
-export function guideIndex(index: Asked[], source: string) {
+export function guideIndex(index: Asked[], source: string, appendixId?: string) {
   return index.flatMap((each) => {
     const refs = each.refs.filter((r) => r.source === source && (r.page !== undefined || r.second !== undefined) && r.url);
     if (!refs.length) return [];
     const primary = refs.findIndex((r) => r.id === each.sid + "?" + each.n);
     if (primary > 0) refs.unshift(...refs.splice(primary, 1));
-    return [{ ...each, refs }];
+    // The appendix is a separate PDF. Its page numbers must never reorder the report.
+    const appendix = appendixId ? each.refs.find((r) => r.source === appendixId && r.page && r.url) : undefined;
+    return [{ ...each, refs, appendix }];
   }).sort((a, b) => position(a.refs[0]) - position(b.refs[0]));
 }
 
@@ -112,11 +115,11 @@ export function QuestionsPage({ route }: { route: Route }) {
   const document = documents.find((item) => item.id === source);
   const guide = GUIDES.find((item) => item.source === source);
   const article = guide?.article && documents.find((item) => item.id === guide.article);
-  const report = guide === AGENT_REPORT || document?.locations?.some((location) => "page" in location);
+  const report = !!guide?.article || document?.locations?.some((location) => "page" in location);
   const all = useMemo(() => {
     const index = questionIndex(rows ?? [], documents, checks);
-    return source ? guideIndex(index, source) : index;
-  }, [rows, documents, checks, source]);
+    return source ? guideIndex(index, source, guide?.appendix) : index;
+  }, [rows, documents, checks, source, guide]);
   const hits = useMemo(() => filterQuestions(all, tokens), [all, tokens]);
   // Counts show how many questions each button would reveal with the
   // other filter and search term left in place.
@@ -292,6 +295,11 @@ function GuideQuestions({ guide, shown, answers, tokens }: {
                 </a>
                 {(answers || each.showAnswer) && <p className="qsp__answer">
                   {tokens.length ? excerpt(each.a, tokens, answers) : each.a}
+                  {each.appendix?.page && <>{" "}
+                    <a className="qsp__place out" href={each.appendix.url} title={each.appendix.text} target="_blank" rel="noopener">
+                      {QUESTIONS.appendixPage(each.appendix.page)}<OutGlyph />
+                    </a>
+                  </>}
                 </p>}
               </div>
             </li>

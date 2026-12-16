@@ -1111,8 +1111,35 @@
 }
 
 .snote__source a {
+  color: var(--lit);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.snote__source a:hover {
+  background: var(--pin-wash);
+  text-decoration: none;
+}
+
+.ask__document {
+  margin-top: var(--space-3);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.ask__document strong {
+  display: block;
   color: var(--ink);
-  font-weight: 600;
+}
+
+.ask__document .snote__source {
+  margin-top: var(--space-1);
+}
+
+.ask__document .snote__source .out {
+  flex: 1 1 13rem;
+  color: var(--ink);
+  font-weight: 400;
 }
 
 .snote__status {

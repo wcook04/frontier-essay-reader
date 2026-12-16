@@ -104,7 +104,7 @@ function LaterReading({ event, note, sentence, range }: Pick<Props, "event" | "s
       {sid && side && (
         <p className="ev__quote">
           <a href={href({ view: "read", edition: side, sentence: sid, pane: "timeline", event: event.id })}>
-            {corpus.short(side)}: “{corpus.editions[side].text(sid)}”
+            {corpus.short(side)}: “{corpus.editions[side].text(sid)}”<span aria-hidden="true"> →</span>
           </a>
         </p>
       )}

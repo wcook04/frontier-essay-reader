@@ -130,7 +130,7 @@ function Places({ edition, sentences, onSentence }: { edition: Edition; sentence
   );
 }
 
-function CitationLink({ occurrence, showClaims }: { occurrence: string; showClaims?: boolean }) {
+function CitationLink({ occurrence, showClaims, passage }: { occurrence: string; showClaims?: boolean; passage?: string }) {
   const use = useCitationSource(occurrence);
   if (!use) return null;
   return <>
@@ -139,7 +139,10 @@ function CitationLink({ occurrence, showClaims }: { occurrence: string; showClai
         {EVIDENCE.onMap(claim.title)}
       </a>
     ))}
-    <a href={href({ view: "sources", source: use.source, from: occurrence })}>{EVIDENCE.open}</a>
+    <a href={href({ view: "sources", source: use.source, from: occurrence })}
+      aria-label={passage ? EVIDENCE.passageInSources(passage) : undefined}>
+      {passage ? EVIDENCE.inSources : EVIDENCE.open}
+    </a>
   </>;
 }
 
@@ -149,6 +152,41 @@ function answerCitations(sid: string, item: Question, index: number) {
   return [{ source: item.source, locator: item.locator }, ...(item.also ?? [])].map((ref, offset) => ({
     ...ref, question: item.q, number: index + 1, id: `${sid}?${index + 1}${offset ? "." + (offset + 1) : ""}`,
   }));
+}
+
+/** As on the timeline, name each document once and keep every page or clip addressable. */
+function AnswerSources({ refs }: { refs: ReturnType<typeof answerCitations> }) {
+  const groups = new Map<string, typeof refs>();
+  for (const ref of refs) {
+    const group = groups.get(ref.source.id) ?? [];
+    group.push(ref);
+    groups.set(ref.source.id, group);
+  }
+  return [...groups.values()].map((group) => {
+    const { source, locator, id } = group[0];
+    const credit = [source.publisher, source.date && dateWords(source.date)].filter(Boolean).join(", ");
+    if (group.length === 1) return (
+      <p className="snote__source" key={id}>
+        <a className="out" href={source.url} target="_blank" rel="noopener">{source.title}<OutGlyph /></a>
+        <span>{locator}</span>
+        <CitationLink occurrence={id} />
+        <span>{credit}</span>
+      </p>
+    );
+    return (
+      <div key={id} className="ask__document">
+        <strong>{source.title}</strong> {credit}
+        {group.map((ref) => (
+          <p key={ref.id} className="snote__source">
+            <a className="out" href={ref.source.url} target="_blank" rel="noopener">
+              {ref.locator || ref.source.title}<OutGlyph />
+            </a>
+            <CitationLink occurrence={ref.id} passage={ref.locator} />
+          </p>
+        ))}
+      </div>
+    );
+  });
 }
 
 function plainClick(event: MouseEvent<HTMLAnchorElement>) {
@@ -408,16 +446,7 @@ function Context({ edition, statement, focus, ask, onAsk, onSentence, onOther, o
             <p>
               <Glossed text={item.a} where={`${statement.id}/a${index + 1}`} />
             </p>
-            {answerCitations(statement.id, item, index).map(({ source, locator, id }) => (
-              <p className="snote__source" key={id}>
-                <a className="out" href={source.url} target="_blank" rel="noopener">
-                  {source.title}<OutGlyph />
-                </a>
-                <span>{locator}</span>
-                <CitationLink occurrence={id} />
-                <span>{[source.publisher, source.date && dateWords(source.date)].filter(Boolean).join(", ")}</span>
-              </p>
-            ))}
+            <AnswerSources refs={answerCitations(statement.id, item, index)} />
           </Fold>
         ))}
         {(reading?.background ?? []).map((piece) => (

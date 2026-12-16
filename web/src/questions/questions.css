@@ -168,6 +168,7 @@
 
 .qsp__guides a,
 .qsp__status a,
+.qsp__answer a,
 .qsp__clip > a {
   color: var(--lit);
   text-decoration: none;
@@ -186,6 +187,7 @@
 
 .qsp__guides a:hover,
 .qsp__status a:hover,
+.qsp__answer a:hover,
 .qsp__clip > a:hover,
 .qsp__source:hover {
   background: var(--pin-wash);

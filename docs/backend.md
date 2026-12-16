@@ -288,6 +288,17 @@ and [his October 2026 forecast](https://jack-clark.net/2026/10/12/import-ai-476-
 have their own dates on the timeline. The earlier pieces and the interview
 give three accounts from the same speaker.
 
+Anthropic’s [*Undercurrents*](https://www.anthropic.com/research/economic-index-december-2026-report)
+has one publication event on 15 December 2026. The web article, the
+[17-page report](https://assets.claude.com/8fd2c6a27826969f646f77ade2bb3626822efa61.pdf)
+and its [19-page appendix](https://assets.claude.com/e2e59821845f01d00eb3c2a61278139570bf6b60.pdf)
+are three records for the same study. The two PDFs have independent page numbers.
+For example, the report discusses pay on page 7. Appendix note 28 on page 19
+gives the figures behind the change in employees’ share of income. Each answer
+uses a report page as its primary citation and can cite the appendix, a related
+study or an interview through `also`. The US industry and occupation comparisons
+cover different populations from the worldwide survey of personal Claude users.
+
 ### Map and comparison links
 
 The overlay can add `argument.nodes_added`, revise existing `nodes` and retire an inherited

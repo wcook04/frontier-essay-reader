@@ -1060,6 +1060,32 @@
       "url": "https://microsoft.ai/code-of-conduct/",
       "kind": "company_policy",
       "party": "company"
+    },
+    "anthropic-undercurrents": {
+      "title": "Anthropic Economic Index report: Undercurrents",
+      "publisher": "Anthropic",
+      "date": "2026-12-15",
+      "kind": "research_report",
+      "party": "company",
+      "url": "https://www.anthropic.com/research/economic-index-december-2026-report"
+    },
+    "anthropic-undercurrents-pdf": {
+      "title": "Anthropic Economic Index report: Undercurrents (PDF)",
+      "publisher": "Anthropic",
+      "date": "2026-12-15",
+      "kind": "research_report",
+      "party": "company",
+      "url": "https://assets.claude.com/8fd2c6a27826969f646f77ade2bb3626822efa61.pdf",
+      "pdf_pages": 17
+    },
+    "anthropic-undercurrents-appendix": {
+      "title": "Anthropic Economic Index report: Undercurrents (appendix)",
+      "publisher": "Anthropic",
+      "date": "2026-12-15",
+      "kind": "research_report",
+      "party": "company",
+      "url": "https://assets.claude.com/e2e59821845f01d00eb3c2a61278139570bf6b60.pdf",
+      "pdf_pages": 19
     }
   },
   "sentences": {
@@ -1461,6 +1487,119 @@
               }
             }
           ]
+        },
+        {
+          "q": "Can output per hour rise without workers seeing a pay rise?",
+          "a": "Yes. An hour of work can produce more while the worker earns the same. Customers might pay less, owners might keep the extra income, or both. In the US data Anthropic studied, output per hour pulled further ahead in industries with more AI use. Workers in more exposed occupations saw no comparable improvement in relative hourly pay. To test Amodei’s hope about poverty, follow what lower-income households can buy.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 1,
+          "locator": "p. 1, Key findings and introduction, US labour market and global Claude survey",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 2,
+              "locator": "p. 2, Figure 1, real value added per hour in 63 US industries through June 2026"
+            },
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 7,
+              "locator": "p. 7, Figure 7, growth in real hourly pay by occupational exposure"
+            }
+          ]
+        },
+        {
+          "q": "What makes an industry ‘exposed’ to AI?",
+          "a": "Start with the tasks people bring to Claude. How common are those tasks in each occupation? For the productivity comparison, the researchers give each occupation more weight where it accounts for more of the industry’s wage bill. A bank can score highly even if the particular bank you work for has never used Claude.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 2,
+          "locator": "p. 2, Figure 1, real value added per hour in 63 US industries through June 2026",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 2,
+              "locator": "p. 2, A.1, how occupational exposure becomes an industry measure"
+            }
+          ]
+        },
+        {
+          "q": "Why can’t we credit AI with the whole productivity gap since ChatGPT?",
+          "a": "Output per hour rose by over 20% in the more exposed group and about 3% in the other group from late 2022 to mid-2026. Technology and finance had been pulling ahead for years. Carry the 2020–24 trend forward and the gap would have widened by about five percentage points from the start of 2025. It widened by about thirteen. The puzzle is what accounts for the extra eight.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 2,
+          "locator": "p. 2, Figure 1, the gap since 2025 against its 2020–24 trend",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 3,
+              "locator": "p. 3, Continuation of Figure 1 discussion, thirteen points of additional growth"
+            },
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 5,
+              "locator": "p. 5, Figure 1, four estimates of what would have happened without AI"
+            }
+          ]
+        },
+        {
+          "q": "Why are only eight of the 63 industries in the top quarter?",
+          "a": "The researchers count up to a quarter of business output, so the biggest industries take up more room. Those eight include banking, data processing and publishing, which includes software. Since 2025 their annual productivity growth accelerated about six percentage points more than it did in the remaining industries. That is a difference between two changes in growth rates.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 4,
+          "locator": "p. 4, The most exposed industries and the six percentage point difference",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 11,
+              "locator": "p. 11, Note 6, eight industries accounting for a quarter of business output"
+            },
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 3,
+              "locator": "p. 3, Figure 2, changes in annual productivity growth relative to 2020–24"
+            },
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 9,
+              "locator": "p. 9, A.3, top quarter relative to other industries and to its own past growth"
+            }
+          ]
+        },
+        {
+          "q": "How do the authors get from 4.4 percentage points a year to a range of 0.3 to 1?",
+          "a": "Extending the pattern across industries to the whole US economy gives 4.4 points of extra annual growth. The authors doubt AI explains that much. For the upper end they count only how far the eight most exposed industries beat their own past growth. About four extra points on a quarter of output gives one point nationally. Worker surveys and an OECD estimate inform the lower end. The range expresses the authors’ judgement.",
+          "for": "economics",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 4,
+          "locator": "p. 4, The authors’ estimate of AI’s contribution to US productivity growth",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 10,
+              "locator": "p. 10, A.3, how the authors chose the two ends of the range"
+            },
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 9,
+              "locator": "p. 9, A.3, 4.1 points above the top group’s own trend"
+            },
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 3,
+              "locator": "p. 3, Figure 2, changes in annual productivity growth relative to 2020–24"
+            }
+          ]
+        },
+        {
+          "q": "How can the same time savings imply 0.39 or 0.84 points of extra growth each year?",
+          "a": "One survey suggests a total gain of 1.47% by August 2026 if people spend all the time saved producing more with the equipment they have. Spread the gain from late 2022 and it adds 0.39 percentage points a year. Start in late 2024 and the same gain adds 0.84. The dates are assumptions about when the gains began.",
+          "for": "economics",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 11,
+          "locator": "p. 11, Note 8, two starting dates for the same estimate of time saved"
         }
       ],
       "connects": [
@@ -1529,7 +1668,24 @@
         "note_ids": [
           "personal-motivation.s04#r8-1"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Could the same tool help one small business and cost another a customer?",
+          "a": "A firm that once hired a contractor to animate a tutorial might now make it in-house. The firm can afford to explain more of its product. The animator could lose the commission. The authors offer this as a possibility. Their chart tracks what people made with Claude, so we still need evidence about what they would have bought.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 10,
+          "locator": "p. 10, One-off commissions and the other work involved in making a film",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 10,
+              "locator": "p. 10, Figure 12, videos, animations and games around the release of Opus 5.5"
+            }
+          ]
+        }
+      ]
     },
     "personal-motivation.s05": {
       "commentary": "The 2016 work is Concrete Problems in AI Safety, a paper Amodei wrote with five coauthors. In one type of training they studied, a reward is a numerical score used to encourage particular actions. A model can become better at earning a reward while doing less of what people wanted. The authors describe a hypothetical cleaning robot that hides dirt from view. Amodei now had a concrete problem to work on. He still had to decide whether building more capable systems would make failures like this easier to prevent or harder to contain.",
@@ -1881,6 +2037,56 @@
                 "start": 3278,
                 "end": 3367
               }
+            }
+          ]
+        },
+        {
+          "q": "How can people feel secure in their job and still worry about the labour market?",
+          "a": "The New York Fed asks two different questions. In November, people put their own chance of losing work in the next year at 15% on average. If they did lose it, they put their chance of finding another job within three months at 47%, down about ten points since 2023. Someone expecting a longer search might change plans today.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 8,
+          "locator": "p. 8, Figure 9, US households’ expectations and the Boston Fed supplement",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 12,
+              "locator": "p. 12, Notes 19–20, survey population and decisions before job loss"
+            }
+          ]
+        },
+        {
+          "q": "Did more people fear losing work specifically because of AI?",
+          "a": "In a Boston Fed survey the share concerned about losing a job to AI doubled from 5% to 10% between December 2024 and December 2025. Anthropic’s own monthly figure also hovered near 10% in 2026. That question never mentioned AI. It counted the people who put the chance of losing a job they wanted to keep above 60%.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 8,
+          "locator": "p. 8, Figure 10, perceived job loss and reports of slower hiring",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 8,
+              "locator": "p. 8, Figure 9, US households’ expectations and the Boston Fed supplement"
+            },
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 12,
+              "locator": "p. 12, Note 21, who could observe hiring and the uncertainty around changes"
+            }
+          ]
+        },
+        {
+          "q": "Was the fall in computing enrolment steeper among students just starting out?",
+          "a": "In the University of North Carolina system, computing enrolment fell 26% among first- and second-year students from 2024 to 2026, compared with 11% across all years there. That is a useful local comparison. The national autumn chart combines all years and cannot tell us whether other states saw the same split.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 12,
+          "locator": "p. 12, Notes 22–25, preliminary counts, age groups and exposure by degree",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 9,
+              "locator": "p. 9, Figure 11, fall computing enrolment and spring changes by major"
             }
           ]
         }
@@ -2881,6 +3087,22 @@
             "start": 73,
             "end": 112
           }
+        },
+        {
+          "q": "How much work did Claude users expect AI to handle by April 2027?",
+          "a": "In April they guessed that AI could handle 50.8% of their tasks unaided by April 2027. Six months later their assessment was close to halfway from 36.3% to that forecast. Both readings come from people judging their own work. To check whether AI had overtaken them, give people and models the same tasks and judge the results.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 5,
+          "locator": "p. 5, Figure 5, April and October estimates and the April 2027 prediction"
+        },
+        {
+          "q": "What changed after Claude Opus 5.5 came out?",
+          "a": "By October, video, animation or a game was the main output in about 2.7% of Claude Code sessions, up from roughly 1.2% in September. The share also rose on Claude.ai and the direct API. This is evidence that people tried making more of these things. A comparison with human animators would need a common brief and a way to judge the result.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 10,
+          "locator": "p. 10, Figure 12, videos, animations and games around the release of Opus 5.5"
         }
       ],
       "notes_first": [
@@ -3060,6 +3282,10 @@
         {
           "sentence_id": "oa-limits.s02",
           "how": "Amodei told TIME that very capable systems could be built to serve people’s aims. OpenAI’s essay asks whether people could still understand and direct such a system even if it served their goals."
+        },
+        {
+          "sentence_id": "oa-benefits.s02",
+          "how": "How much of the benefit depends on making the next model smarter?"
         }
       ],
       "questions_add": [
@@ -3114,6 +3340,81 @@
                 "start": 4520,
                 "end": 4623
               }
+            }
+          ]
+        },
+        {
+          "q": "Would the productivity jump stand out if we started the clock in 2022?",
+          "a": "Much less clearly. Counting from ChatGPT’s release gives an estimate that only turns positive in 2026 and remains imprecise. The authors partly chose 2025 after looking at the data. Their result survives a statistical check for trying several dates. That still leaves open when firms began to benefit.",
+          "for": "economics",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 3,
+          "locator": "p. 3, Choice of the 2025 starting date below Figure 2",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 5,
+              "locator": "p. 5, Figure 1, four estimates of what would have happened without AI"
+            },
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 6,
+              "locator": "p. 6, A.2, adjustment for testing different start dates"
+            }
+          ]
+        },
+        {
+          "q": "Does the link to AI survive a comparison with working from home?",
+          "a": "The eight industries with the highest exposure still stand out. Across all 63 industries, ten percentage points more exposure goes with 2.36 points of faster annual productivity growth. That estimate stays the same after all the adjustments, yet its standard error rises from 0.61 to 2.64. AI use, remote work and education overlap so much that the data now fit a zero effect too.",
+          "for": "economics",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 3,
+          "locator": "p. 3, Figure 2, changes in annual productivity growth relative to 2020–24",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 7,
+              "locator": "p. 7, Table 1, columns 1 and 8 for both measures of exposure"
+            },
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 8,
+              "locator": "p. 8, A.3, remote work, education and precision"
+            },
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 9,
+              "locator": "p. 9, A.3, results for the top quarter"
+            }
+          ]
+        },
+        {
+          "q": "What changes if firms also have more equipment per worker?",
+          "a": "Someone using a faster computer can produce more in an hour. To ask whether firms are getting more from the same inputs, economists also look at total factor productivity, which allows for changes in equipment and the mix of workers. That measure shows no clear acceleration from 2025. Investing in computers could itself be one way AI affects output.",
+          "for": "economics",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 4,
+          "locator": "p. 4, The check against total factor productivity",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 11,
+              "locator": "p. 11, Figure 2, equipment per worker, workforce composition and productivity"
+            }
+          ]
+        },
+        {
+          "q": "Did the rise in reported productivity look as big among first-time respondents?",
+          "a": "Among people answering for the first time, the share reporting large productivity gains rose from 72% to 76%, with no clear trend before October. That month followed a new Claude release, a change to how people used it and releases by rival labs. These comparisons cannot tell us how much any one release added.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 11,
+          "locator": "p. 11, Note 11, new respondents and overlapping changes in October",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 4,
+              "locator": "p. 4, Figure 3, employed Claude users interviewed in April and October"
             }
           ]
         }
@@ -3586,7 +3887,7 @@
           "locator": "Proposed Principles for AI Legislation, third general point on maintaining existing tort liability while adding regulation"
         }
       ],
-      "commentary": "“At least” makes this a minimum list for the law Amodei wants. California already requires large frontier developers to publish and implement safety frameworks that address catastrophic risk from internal use. Amodei would go further by requiring risk assessments for each new frontier training run or internal deployment and giving government a role in deciding whether risky work may proceed.",
+      "commentary": "“At least” makes this a minimum list for the law Amodei wants. California already requires large frontier developers to publish and implement safety frameworks that address catastrophic risk from internal use. Amodei would go further by requiring risk assessments for each new frontier training run or internal deployment and giving government a role in deciding whether risky work may proceed. These rules would also leave some questions about jobs to a separate debate. Amodei told TIME that slowing development might give workers time to adapt.",
       "cites": [
         {
           "start": 63,
@@ -3594,6 +3895,17 @@
           "quote": "California already requires large frontier developers to publish and implement safety frameworks that address catastrophic risk from internal use",
           "source_id": "s-c4ac041fca",
           "locator": "California Attorney General’s summary of the Transparency in Frontier Artificial Intelligence Act, framework publication and internal use"
+        },
+        {
+          "source_id": "time-amodei-interview-dec-2026",
+          "locator": "Dario Amodei on giving workers and employers time to adapt",
+          "clip": {
+            "start": 1397,
+            "end": 1451
+          },
+          "quote": "Amodei told TIME that slowing development might give workers time to adapt.",
+          "start": 472,
+          "end": 547
         }
       ],
       "questions_add": [
@@ -3632,6 +3944,89 @@
               }
             }
           ]
+        },
+        {
+          "q": "How could an industry shed jobs without unemployment rising?",
+          "a": "Someone who moves straight from a software firm to a hospital leaves one industry’s payroll and never counts as unemployed. Payrolls in more exposed US industries have shrunk since about 2023. Their relative growth was already slower before the pandemic, and the decline shows no clear break when productivity picked up in 2025.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 6,
+          "locator": "p. 6, Use across business functions, new work and changes in headcount",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 14,
+              "locator": "p. 14, Figure 4, relative payroll employment through September 2026"
+            },
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 13,
+              "locator": "p. 13, Appendix B, people changing jobs across industries"
+            },
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 6,
+              "locator": "p. 6, Figure 6, unemployment by current or previous occupation"
+            }
+          ]
+        },
+        {
+          "q": "Whose first job is missing from the unemployment chart?",
+          "a": "Think of a graduate applying for a first job. The researchers need a current or previous occupation to assign AI exposure. They cannot place that graduate in either group. And graduates aged 22 to 24 make up only about 2% of the US labour force. Even a steep fall in their chances of finding work could barely move the national rate.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 7,
+          "locator": "p. 7, What might be ahead for jobs, first-time workers and recent graduates",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 6,
+              "locator": "p. 6, Figure 6, unemployment by current or previous occupation"
+            }
+          ]
+        },
+        {
+          "q": "How far had computing enrolment fallen by autumn 2026?",
+          "a": "At four-year US colleges it had fallen just under 20% from its 2024 peak. Start with 100 students in 2017. The chart takes you to about 154 in 2024 and 124 in 2026. It counts all undergraduate years. The 2026 estimate uses early reports from colleges and could change.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 9,
+          "locator": "p. 9, Figure 11, fall computing enrolment and spring changes by major",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 12,
+              "locator": "p. 12, Notes 22–25, preliminary counts, age groups and exposure by degree"
+            }
+          ]
+        },
+        {
+          "q": "What would tell us whether a slower rollout bought graduates time?",
+          "a": "Compare the time it takes similar graduates to get a first job at employers that adopt at different dates. Check whether hiring was already slowing before adoption. The report cites payroll evidence of weaker junior employment, but remote work and a reversal of pandemic hiring could also matter. Amodei’s proposal to give people time to adapt still needs that test.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 12,
+          "locator": "p. 12, Note 18, competing explanations for junior employment trends",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 11,
+              "locator": "p. 11, Note 18, remote work and hiring after the pandemic"
+            },
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 7,
+              "locator": "p. 7, What might be ahead for jobs, first-time workers and recent graduates"
+            },
+            {
+              "source_id": "time-amodei-interview-dec-2026",
+              "locator": "Dario Amodei on giving workers and employers time to adapt",
+              "clip": {
+                "start": 1397,
+                "end": 1451
+              }
+            }
+          ]
         }
       ],
       "check": {
@@ -3640,7 +4035,21 @@
         "note_ids": [
           "legislation-intro.s01#2"
         ]
-      }
+      },
+      "connects": [
+        {
+          "sentence_id": "risk-assessments.s03",
+          "how": "Amodei explains why a model kept inside a laboratory can still create risks for other people."
+        },
+        {
+          "sentence_id": "testing-and-auditing.s03",
+          "how": "He proposes an administrative process for government decisions to block dangerous work."
+        },
+        {
+          "sentence_id": "oa-purpose.s01",
+          "how": "Students can change what they study years before anyone counts them as looking for work."
+        }
+      ]
     },
     "public-updates.s01": {
       "commentary": "Anthropic published a “low” rating for catastrophic misalignment risk in August. Looking back in December, it said “very low” would have been justified then. For Model 7, it judged that only “low” was justified. For the separate risk from automating AI research, Anthropic changed its rating from “low” to “uncertain”. A reader following the labels alone would see only one change. The reasons behind both ratings shifted.",
@@ -3733,29 +4142,37 @@
       }
     },
     "public-updates.s02": {
-      "commentary": "Asked for a benefit beyond medicine, Amodei stays with it a little longer. He wants to count how someone experiences an ordinary year of life as well as how many years they live. Earlier he imagines cutting the cost of research enough for someone to take up a disease that affects only a few hundred people. How soon did a treatment arrive? Who would have gone without one? The answers could give quite different accounts of the same advance.",
+      "commentary": "Asked for a benefit beyond medicine, Amodei stays with it a little longer. He wants to count how someone experiences an ordinary year of life as well as how many years they live. Earlier he imagines cutting the cost of research enough for someone to take up a disease that affects only a few hundred people. His word “abundance” raises the same question at work. Who gets the time or income a better tool frees up? In Anthropic’s December survey report, 70% of employees said AI helped their productivity a great deal. Only 49% expected it to help their pay.",
       "cites": [
         {
-          "start": 0,
-          "end": 178,
-          "quote": "Asked for a benefit beyond medicine, Amodei stays with it a little longer. He wants to count how someone experiences an ordinary year of life as well as how many years they live.",
           "source_id": "amodei-60-minutes-extended",
           "locator": "Douthat asks to leave health. Amodei stays with the experience of everyday life",
           "clip": {
             "start": 1570,
             "end": 1665
-          }
+          },
+          "start": 0,
+          "end": 178,
+          "quote": "Asked for a benefit beyond medicine, Amodei stays with it a little longer. He wants to count how someone experiences an ordinary year of life as well as how many years they live."
         },
         {
-          "start": 179,
-          "end": 307,
-          "quote": "Earlier he imagines cutting the cost of research enough for someone to take up a disease that affects only a few hundred people.",
           "source_id": "amodei-60-minutes-extended",
           "locator": "Amodei describes the economics of a treatment for a few hundred patients",
           "clip": {
             "start": 1363,
             "end": 1449
-          }
+          },
+          "start": 179,
+          "end": 307,
+          "quote": "Earlier he imagines cutting the cost of research enough for someone to take up a disease that affects only a few hundred people."
+        },
+        {
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 7,
+          "locator": "p. 7, Figure 8, expected effects on pay by employment status",
+          "start": 415,
+          "end": 558,
+          "quote": "In Anthropic’s December survey report, 70% of employees said AI helped their productivity a great deal. Only 49% expected it to help their pay."
         }
       ],
       "questions_add": [
@@ -3827,6 +4244,81 @@
               "locator": "Discussion of augmentation, automation and distribution, paragraph beginning The distributive effects"
             }
           ]
+        },
+        {
+          "q": "Did workers in more exposed occupations get bigger pay rises?",
+          "a": "Real hourly pay in the two groups followed much the same path from 2012. Growth stalled in both from 2025. This compares pay after inflation for wage and salary workers aged 16 to 64. A change in who gets hired or how many hours they can get could still affect take-home income.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 7,
+          "locator": "p. 7, Figure 7, growth in real hourly pay by occupational exposure",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 11,
+              "locator": "p. 11, Note 12, hourly pay, inflation and coverage"
+            }
+          ]
+        },
+        {
+          "q": "Where did workers’ share of the income fall?",
+          "a": "Across the industries studied, employee compensation as a share of value added fell by 2.5 percentage points from early 2022 to mid-2026. Changes within the most exposed group accounted for about 2.2 points of that fall. The slide began before ChatGPT came out. It would be a mistake to assign that 2.2 to AI.",
+          "for": "economics",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 7,
+          "locator": "p. 7, Labour’s share of output and its decline after 2024",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 19,
+              "locator": "p. 19, Note 28, the fall in the labour share from early 2022 to mid-2026"
+            },
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 15,
+              "locator": "p. 15, Figure 5, employee compensation as a share of industry value added"
+            },
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 16,
+              "locator": "p. 16, Appendix B, difficulties attributing the fall to AI"
+            }
+          ]
+        },
+        {
+          "q": "Who expects to keep the rewards of faster work?",
+          "a": "Among employees who answered Anthropic’s survey, 70% reported large productivity gains and 49% expected AI to help their pay. Among people who owned a business with employees, the figures were 78% and 78%. The self-employed fell in between at 77% and 69%. The survey asks what people expect to earn over the next few years. Their payslips could tell a different story.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 7,
+          "locator": "p. 7, Figure 8, expected effects on pay by employment status",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 11,
+              "locator": "p. 11, Note 17, comparisons at the same reported productivity gain"
+            }
+          ]
+        },
+        {
+          "q": "How do 500 times as many agent hours fit with a small rise in national productivity?",
+          "a": "An hour spent by each of a hundred agents counts as a hundred hours in Anthropic’s internal study. The Economic Index asks how much more the US economy produces per hour of human work. A lab could run many more agents on the same problem, and even a large saving there would count only in proportion to the lab’s share of output.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 4,
+          "locator": "p. 4, The authors’ estimate of AI’s contribution to US productivity growth",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "pdf_page": 4,
+              "locator": "p. 4, Figure 1, agent hours at Anthropic"
+            },
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 2,
+              "locator": "p. 2, Figure 1, real value added per hour in 63 US industries through June 2026"
+            }
+          ]
         }
       ],
       "notes_first": [
@@ -3844,6 +4336,10 @@
         {
           "sentence_id": "recursive-speed-limit.s05",
           "how": "A report of faster work can mean several different things."
+        },
+        {
+          "sentence_id": "oa-benefits.s03",
+          "how": "Workers may expect a smaller share of the gains. Who decides whether a team expands, cuts hours or lets people go?"
         }
       ],
       "check": {
@@ -16345,6 +16841,21 @@
               }
             }
           ]
+        },
+        {
+          "q": "How do you measure a degree’s exposure to AI before a student has a job?",
+          "a": "Look at the jobs held by 22- to 27-year-olds with that degree in 2021–22. Average the exposure of those occupations. Applied to spring enrolment at two- and four-year colleges, ten percentage points more exposure went with roughly 3.1% weaker enrolment growth from 2025 to 2026. Students entering now could end up in quite different jobs.",
+          "for": "economics",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 9,
+          "locator": "p. 9, Figure 11, fall computing enrolment and spring changes by major",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 12,
+              "locator": "p. 12, Notes 22–25, preliminary counts, age groups and exposure by degree"
+            }
+          ]
         }
       ],
       "connects": [
@@ -16371,6 +16882,10 @@
         {
           "sentence_id": "risk-is-shaped.s01",
           "how": "Amodei puts the design choice in the developer’s hands. A pupil taking the next test alone can tell us something about its consequences."
+        },
+        {
+          "sentence_id": "risk-is-shaped.s02",
+          "how": "A warning can change someone’s plans even if the event they fear never happens."
         }
       ],
       "notes_first": [
@@ -16501,6 +17016,22 @@
               }
             }
           ]
+        },
+        {
+          "q": "Why would a salesperson’s work show up as programming?",
+          "a": "Suppose she builds a bot to answer new enquiries. Claude is writing code. She is trying to make a sale. Computing accounted for 34% of the average sales worker’s work conversations with Claude in the sample, and sales for 6%. The label describes what Claude did. It tells us little about who decided what customers should hear.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 5,
+          "locator": "p. 5, Figure 4, work conversations by occupation and the example of a sales bot"
+        },
+        {
+          "q": "What would show whether call centres were replacing people?",
+          "a": "Anthropic saw customer service work in requests to Claude around the time Revelio Labs recorded the first global decline in call-centre employment in over a decade. To connect the two, compare centres handling similar volumes of calls. Which adopted AI, when did they change staffing and how many callers still needed a person?",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 10,
+          "locator": "p. 10, Customer service requests and global call-centre employment"
         }
       ],
       "connects": [
@@ -16519,6 +17050,10 @@
         {
           "sentence_id": "oa-limits.s02",
           "how": "Douthat moves from one chief executive asking for advice to a government that takes the advice every time."
+        },
+        {
+          "sentence_id": "public-updates.s02",
+          "how": "When one person can now do the work of a team, who gets the extra income?"
         }
       ],
       "check": {
@@ -16696,6 +17231,56 @@
               "pdf_page": 18
             }
           ]
+        },
+        {
+          "q": "Could AI change a factory’s output even if its workers hardly use it?",
+          "a": "Consider a factory making equipment for data centres. Orders can rise because other people use AI. The index looks for Claude use on tasks the factory’s own workers do. The report finds fast productivity growth in computer manufacturing despite modest measured exposure. The extra orders are one possible explanation.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 3,
+          "locator": "p. 3, Figure 2, changes in annual productivity growth relative to 2020–24",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 11,
+              "locator": "p. 11, Note 7, demand for physical goods"
+            }
+          ]
+        },
+        {
+          "q": "Does the 84% figure tell us how much faster people worked?",
+          "a": "It measures the share who felt a large gain. Among repeat respondents in more exposed occupations, 73% in April and 84% in October said AI helped their productivity a lot or enormously. In less exposed jobs the figures were 61% and 67%. With about 650 employed people in all, the researchers could not rule out an equal rise in both groups.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 4,
+          "locator": "p. 4, Figure 3, employed Claude users interviewed in April and October",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 11,
+              "locator": "p. 11, Note 11, the smaller increase among new respondents"
+            }
+          ]
+        },
+        {
+          "q": "Could a few prolific users account for the mix of work in the chart?",
+          "a": "The researchers worked out each person’s mix first, then averaged across people. About 17,650 employed respondents had at least five work conversations they could use. Employer accounts were outside the study. A lawyer who keeps client work off a personal account could look as if they use Claude for everything except law.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 5,
+          "locator": "p. 5, Figure 4, work conversations by occupation and the example of a sales bot",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 16,
+              "locator": "p. 16, Appendix C, which conversations qualified"
+            },
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 17,
+              "locator": "p. 17, Appendix C, equal weight per person"
+            }
+          ]
         }
       ],
       "check": {
@@ -16707,7 +17292,7 @@
       }
     },
     "oa-benefits.s02": {
-      "commentary": "OpenAI points to work people already do with AI, from starting businesses to making discoveries. It concludes that developers should build smarter models. What would the next model let someone do for the first time? An invention can take years to reach the people who could use it. If a researcher already has a tool that solves the problem, giving more researchers access might help sooner. If the tool keeps failing on the hard cases, a more capable model could make the difference.",
+      "commentary": "OpenAI points to work people already do with AI, from starting businesses to making discoveries. It concludes that developers should build smarter models. What could a new model do that wider access to today’s model couldn’t? After Claude Opus 5.5 came out, a larger share of Claude sessions produced a video, animation or game. A business might now make a tutorial it could never afford to commission. An invention can take years to reach the people who could use it. If a film crew is waiting on a test screening, how much sooner could it release the film?",
       "cites": [
         {
           "source_id": "openai-human-control",
@@ -16717,11 +17302,19 @@
           "quote": "OpenAI points to work people already do with AI, from starting businesses to making discoveries. It concludes that developers should build smarter models."
         },
         {
-          "start": 216,
-          "end": 281,
-          "quote": "An invention can take years to reach the people who could use it.",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 10,
+          "locator": "p. 10, Figure 12, videos, animations and games around the release of Opus 5.5",
+          "start": 226,
+          "end": 328,
+          "quote": "After Claude Opus 5.5 came out, a larger share of Claude sessions produced a video, animation or game."
+        },
+        {
           "source_id": "s-9a8c1b5f59",
-          "locator": "Part I: The Speed of Progress: distinction between invention, innovation, adoption and diffusion"
+          "locator": "Part I: The Speed of Progress: distinction between invention, innovation, adoption and diffusion",
+          "start": 403,
+          "end": 468,
+          "quote": "An invention can take years to reach the people who could use it."
         }
       ],
       "questions": [
@@ -16815,6 +17408,57 @@
               "locator": "p. 9, §5.2.2, difference in marks on the 27-point quiz"
             }
           ]
+        },
+        {
+          "q": "Did the productivity survey cover only US workers?",
+          "a": "Anthropic invited people with personal Claude accounts around the world. US users made up 16% of roughly 34,000 respondents across seven months. The smaller group interviewed twice included too few US workers to repeat the comparison by exposure within the US. The national statistics and the user survey tell us about different people.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 4,
+          "locator": "p. 4, Figure 3, employed Claude users interviewed in April and October",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 17,
+              "locator": "p. 17, Appendix C, global respondents and the US subsample"
+            },
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 16,
+              "locator": "p. 16, Appendix C, invitations and repeat interviews"
+            }
+          ]
+        },
+        {
+          "q": "Had AI already taken over 44% of these workers’ tasks?",
+          "a": "Workers estimated the share of their own tasks they thought AI could do alone. The same people put it at 36.3% in April and 44.2% in October. They answered in ranges and the researchers averaged the midpoints. A task can look feasible and still be done by a person every day.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 5,
+          "locator": "p. 5, Figure 5, April and October estimates and the April 2027 prediction"
+        },
+        {
+          "q": "Does adopting AI mean a firm uses it throughout the business?",
+          "a": "In a US survey covering the second half of 2025, 28% of firms said they used AI in at least one business function. Of those adopters, 57% used it in three or fewer. A better model might speed up customer service while a shortage of installers still limits how many orders the business can take.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 6,
+          "locator": "p. 6, Use across business functions, new work and changes in headcount",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 11,
+              "locator": "p. 11, Note 13, Business Trends and Outlook Survey"
+            }
+          ]
+        },
+        {
+          "q": "Why might a faster animator make little difference to a film’s release date?",
+          "a": "A tutorial may need just one animation. A film can still be waiting for financing, audience tests or a decision to change the story. To see what a smarter model adds, compare how soon the same team could deliver work a customer accepts with the old model and with the new one.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 10,
+          "locator": "p. 10, One-off commissions and the other work involved in making a film"
         }
       ],
       "connects": [
@@ -16837,6 +17481,10 @@
         {
           "sentence_id": "recursive-speed-limit.s08",
           "how": "A wait can leave older models available to researchers."
+        },
+        {
+          "sentence_id": "personal-motivation.s04",
+          "how": "If a firm can make an animation itself, who might lose the commission?"
         }
       ],
       "check": {
@@ -16982,6 +17630,44 @@
               }
             }
           ]
+        },
+        {
+          "q": "Which of Jack Clark’s three possibilities fits the US figures?",
+          "a": "Clark says a more productive firm could hire, keep its team or cut staff. The US data can accommodate all three at once. The unemployment gap between more and less exposed occupations stayed roughly steady, even while payrolls fell in more exposed industries. To tell which firms expanded, follow hiring and departures at the firms where output per hour rose.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 6,
+          "locator": "p. 6, Figure 6, unemployment by current or previous occupation",
+          "also": [
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "Clark describes three ways employment could respond to higher productivity",
+              "clip": {
+                "start": 881,
+                "end": 950
+              }
+            },
+            {
+              "source_id": "anthropic-undercurrents-appendix",
+              "pdf_page": 14,
+              "locator": "p. 14, Figure 4, relative payroll employment through September 2026"
+            }
+          ]
+        },
+        {
+          "q": "Did people actually see hiring slow down?",
+          "a": "In more exposed occupations 34% of surveyed Claude users reported slower hiring, against 25% elsewhere. People unable to observe hiring counted as reporting no slowdown. The gap may have widened from April to October, but the estimates also allow for a small narrowing. Hiring records could tell us which vacancies went unfilled or disappeared.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 8,
+          "locator": "p. 8, Figure 10, perceived job loss and reports of slower hiring",
+          "also": [
+            {
+              "source_id": "anthropic-undercurrents-pdf",
+              "pdf_page": 12,
+              "locator": "p. 12, Note 21, who could observe hiring and the uncertainty around changes"
+            }
+          ]
         }
       ],
       "connects": [
@@ -16992,6 +17678,10 @@
         {
           "sentence_id": "risk-is-shaped.s01",
           "how": "Amodei also gives society a role in choosing how AI is developed and governed."
+        },
+        {
+          "sentence_id": "legislation-intro.s01",
+          "how": "If few people ever get a first job in an occupation, where would that show up in the figures?"
         }
       ],
       "check": {
@@ -17199,6 +17889,14 @@
               "locator": "Claude’s wellbeing, uncertainty about moral status and the option to end some conversations"
             }
           ]
+        },
+        {
+          "q": "Do we know why students changed what they studied?",
+          "a": "The counts show how many people enrolled in each field. They cannot tell us whether an individual switched courses because of AI. Health and engineering grew as computing fell. An ageing population could increase demand for health workers, and the pandemic boom in demand for digital skills could have faded anyway.",
+          "for": "",
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 9,
+          "locator": "p. 9, Figure 11, fall computing enrolment and spring changes by major"
         }
       ],
       "check": {
@@ -21929,6 +22627,20 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "pdf_page": 90,
         "locator": "p. 89, Table 26 and Figure 31, mean rubric scores for five principles in Conversation Replay"
+      },
+      {
+        "id": "oa-purpose.s01#degree-choice",
+        "heading": "Students choosing what to study",
+        "text": "US computing enrolment at four-year colleges fell almost a fifth from its 2024 peak to autumn 2026. The 2026 figure is preliminary. Enrolment in health and engineering grew.",
+        "tells": "A student may change plans years before applying for work. Counts by subject cannot establish what options students felt they had.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "anthropic-undercurrents-pdf",
+        "pdf_page": 9,
+        "locator": "p. 9, Figure 11, fall computing enrolment and spring changes by major"
       }
     ],
     "oa-benefits.s02": [
@@ -21944,6 +22656,34 @@
         ],
         "source_id": "openai-gpt-6-3-astra-release",
         "locator": "Visual and audio intelligence, Reconstructing a tennis rally"
+      },
+      {
+        "id": "oa-benefits.s02#animation",
+        "heading": "A tutorial and a feature film",
+        "text": "The share of Claude sessions producing videos, games or animations rose after Opus 5.5. Anthropic contrasts a single commission with a production that also depends on budgeting and audience tests.",
+        "tells": "The same improvement could put a tutorial within reach of a small business and leave the date of a film’s release unchanged.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "anthropic-undercurrents-pdf",
+        "pdf_page": 10,
+        "locator": "p. 10, Figure 12, videos, animations and games around the release of Opus 5.5"
+      },
+      {
+        "id": "oa-benefits.s02#task-share",
+        "heading": "What people think AI can do on its own",
+        "text": "Roughly 650 employed Claude users estimated in April that AI could handle 36.3% of their tasks unaided. The same group estimated 44.2% in October. They had predicted 50.8% for April 2027.",
+        "tells": "Compare those beliefs with the share actually handed over and completed successfully before inferring how much work has changed hands.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "anthropic-undercurrents-pdf",
+        "pdf_page": 5,
+        "locator": "p. 5, Figure 5, April and October estimates and the April 2027 prediction"
       }
     ],
     "oa-limits.s03": [
@@ -22970,6 +23710,34 @@
         ],
         "source_id": "metr-developer-selection-2026",
         "locator": "Study design, points 1 and 2 on who took part and which tasks they submitted"
+      },
+      {
+        "id": "public-updates.s02#labour-share",
+        "heading": "Where the share going to employees fell",
+        "text": "Employee compensation fell from early 2022 to mid-2026 as a share of what US industries produced. Of the 2.5 percentage point decline, about 2.2 points came from changes within the most AI-exposed quarter of the economy by industry output.",
+        "tells": "The figures locate the fall. Its timing leaves open how much AI contributed.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "anthropic-undercurrents-appendix",
+        "pdf_page": 19,
+        "locator": "p. 19, Note 28, the fall in the labour share from early 2022 to mid-2026"
+      },
+      {
+        "id": "public-updates.s02#expected-pay",
+        "heading": "Employees and owners expect different rewards",
+        "text": "In Anthropic’s global survey, 49% of employees expected AI to improve their pay, compared with 69% of self-employed respondents and 78% of owners with employees.",
+        "tells": "Workers and owners can agree that work got easier while disagreeing about who will gain. Actual pay takes longer to observe.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "anthropic-undercurrents-pdf",
+        "pdf_page": 7,
+        "locator": "p. 7, Figure 8, expected effects on pay by employment status"
       }
     ],
     "oa-benefits.s01": [
@@ -23202,6 +23970,20 @@
           "start": 4444,
           "end": 4498
         }
+      },
+      {
+        "id": "case-for-pacing.s03#remote-work",
+        "heading": "The result depends on how industries are grouped",
+        "text": "With all the controls in Table 1, including remote work and education, the most exposed group still stands out. Across all industries, the estimated effect per ten points of exposure is too imprecise to rule out zero.",
+        "tells": "The evidence for gains in a few industries gives less guidance about how much the next model would add across the economy.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "anthropic-undercurrents-appendix",
+        "pdf_page": 7,
+        "locator": "p. 7, Table 1, columns 1 and 8 for both measures of exposure"
       }
     ],
     "training-delay.s04": [
@@ -23497,6 +24279,20 @@
           "start": 1296,
           "end": 1315
         }
+      },
+      {
+        "id": "oa-purpose.s02#sales-bot",
+        "heading": "A sales representative writes software",
+        "text": "Computing accounted for 34% of the average sales worker’s work conversations with Claude in a personal-account sample. A bot that replies to sales enquiries could count as programming.",
+        "tells": "A wider range of tasks can give a worker more scope. The conversation label cannot tell us who sets the terms the bot offers.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "anthropic-undercurrents-pdf",
+        "pdf_page": 5,
+        "locator": "p. 5, Figure 4, work conversations by occupation and the example of a sales bot"
       }
     ],
     "oa-commitment.s02": [
@@ -23611,6 +24407,20 @@
           "start": 881,
           "end": 950
         }
+      },
+      {
+        "id": "oa-benefits.s03#payroll",
+        "heading": "Changing jobs can leave unemployment unchanged",
+        "text": "Payroll employment in more exposed US industries fell after a pandemic hiring boom. Relative to other industries it had grown more slowly even before the pandemic. The researchers found no clear break in 2025.",
+        "tells": "An employee who moves straight to another industry disappears from the first payroll without becoming unemployed.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "anthropic-undercurrents-appendix",
+        "pdf_page": 14,
+        "locator": "p. 14, Figure 4, relative payroll employment through September 2026"
       }
     ],
     "oa-competition.s03": [
@@ -23630,6 +24440,38 @@
           "start": 974,
           "end": 1052
         }
+      }
+    ],
+    "personal-motivation.s03": [
+      {
+        "id": "personal-motivation.s03#output-hour",
+        "heading": "An old gap in output per hour widens",
+        "text": "From the start of 2025 to June 2026, productivity in more exposed US industries grew about thirteen percentage points more than elsewhere. Extending the 2020–24 trend would have given five points.",
+        "tells": "The comparison leaves a change to explain even after allowing for the earlier lead in technology and finance.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "anthropic-undercurrents-pdf",
+        "pdf_page": 3,
+        "locator": "p. 3, Continuation of the discussion of Figure 1, actual growth versus trend"
+      }
+    ],
+    "legislation-intro.s01": [
+      {
+        "id": "legislation-intro.s01#first-job",
+        "heading": "A graduate without a previous occupation",
+        "text": "Anthropic uses a person’s current or last occupation to assign AI exposure. Its unemployment comparison cannot measure the effect on first-time jobseekers.",
+        "tells": "If a rule that slows AI development is meant to give workers time to adjust, one test is how long a newcomer waits for a first job.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "economics"
+        ],
+        "source_id": "anthropic-undercurrents-pdf",
+        "pdf_page": 7,
+        "locator": "p. 7, What might be ahead for jobs, first-time workers and recent graduates"
       }
     ]
   },
@@ -27269,6 +28111,96 @@
         "oa-safeguards.s02",
         "oa-competition.s06",
         "staffing-shift.s01"
+      ]
+    },
+    {
+      "id": "anthropic-undercurrents-2026-12-15",
+      "start": "2026-12-15",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Russell Legate-Yang and colleagues at Anthropic",
+      "title": "Anthropic finds productivity pulling ahead of pay",
+      "text": "In US industries where more tasks overlap with Claude use, output per hour rose over 20% from late 2022 to mid-2026, against 3% elsewhere. Workers in more exposed occupations saw little change in their pay or unemployment relative to other workers.",
+      "limit": "Technology and finance had been pulling ahead for years. The industry comparison cannot tell us how much AI added. The separate unemployment comparison misses people looking for their first job.",
+      "sources": [
+        {
+          "source_id": "anthropic-undercurrents",
+          "locator": "Key findings and introduction"
+        },
+        {
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 2,
+          "locator": "p. 2, Figure 1, real value added per hour in 63 US industries through June 2026"
+        },
+        {
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 4,
+          "locator": "p. 4, The authors’ estimate of AI’s contribution to US productivity growth"
+        },
+        {
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 6,
+          "locator": "p. 6, Figure 6, unemployment by current or previous occupation"
+        },
+        {
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 7,
+          "locator": "p. 7, Figure 7, growth in real hourly pay by occupational exposure"
+        },
+        {
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 7,
+          "locator": "p. 7, What might be ahead for jobs, first-time workers and recent graduates"
+        },
+        {
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 9,
+          "locator": "p. 9, Figure 11, fall computing enrolment and spring changes by major"
+        },
+        {
+          "source_id": "anthropic-undercurrents-appendix",
+          "pdf_page": 19,
+          "locator": "p. 19, Note 28, the fall in the labour share from early 2022 to mid-2026"
+        },
+        {
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 5,
+          "locator": "p. 5, Figure 4, work conversations by occupation and the example of a sales bot"
+        },
+        {
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 10,
+          "locator": "p. 10, Figure 12, videos, animations and games around the release of Opus 5.5"
+        },
+        {
+          "source_id": "anthropic-undercurrents-appendix",
+          "pdf_page": 14,
+          "locator": "p. 14, Figure 4, relative payroll employment through September 2026"
+        },
+        {
+          "source_id": "anthropic-undercurrents-pdf",
+          "pdf_page": 7,
+          "locator": "p. 7, Figure 8, expected effects on pay by employment status"
+        }
+      ],
+      "sentences": [
+        "personal-motivation.s03",
+        "public-updates.s02",
+        "legislation-intro.s01",
+        "oa-benefits.s03",
+        "oa-benefits.s02",
+        "oa-purpose.s02",
+        "oa-purpose.s01",
+        "oa-benefits.s04"
+      ],
+      "context": [
+        "risk-is-shaped.s02",
+        "case-for-pacing.s03",
+        "case-for-pacing.s01",
+        "personal-motivation.s04",
+        "oa-benefits.s01"
       ]
     }
   ],
@@ -31615,7 +32547,11 @@
         "personal-motivation.s01#medical-time",
         "personal-motivation.s02#study-report",
         "personal-motivation.s02#small-population",
-        "personal-motivation.s02#predicted-score"
+        "personal-motivation.s02#predicted-score",
+        "personal-motivation.s03#output-hour",
+        "public-updates.s02#labour-share",
+        "case-for-pacing.s03#remote-work",
+        "public-updates.s02#expected-pay"
       ],
       "bank-precedent": [
         "embedded-evaluators.s04#r8-1",
@@ -31700,7 +32636,9 @@
         "oa-purpose.s01#physics",
         "oa-benefits.s04#r10-1",
         "oa-purpose.s02#right-answer",
-        "oa-purpose.s02#awareness"
+        "oa-purpose.s02#awareness",
+        "oa-purpose.s02#sales-bot",
+        "oa-purpose.s01#degree-choice"
       ],
       "oa-ai-benefits": [
         "oa-benefits.s01#value-of-work",
@@ -31708,7 +32646,9 @@
         "oa-benefits.s01#r8-2",
         "oa-benefits.s01#r8-4",
         "oa-benefits.s01#new-use",
-        "oa-benefits.s01#one-microscope"
+        "oa-benefits.s01#one-microscope",
+        "oa-benefits.s02#animation",
+        "oa-benefits.s02#task-share"
       ],
       "oa-compete-coordinate": [
         "oa-competition.s05#dec1",
@@ -31779,7 +32719,8 @@
         "oa-measurement.s03#r8-1",
         "oa-measurement.s03#dec1",
         "oa-measurement.s03#equal-vote",
-        "oa-benefits.s03#sector"
+        "oa-benefits.s03#sector",
+        "oa-benefits.s03#payroll"
       ],
       "oa-three-interests": [
         "oa-competition.s02#r8-1",
@@ -31906,7 +32847,8 @@
       "five-principles": [
         "five-part-framework.s02#4",
         "five-part-framework.s02#3",
-        "legislation-intro.s01#2"
+        "legislation-intro.s01#2",
+        "legislation-intro.s01#first-job"
       ]
     },
     "tests": {
@@ -32957,6 +33899,14 @@
         {
           "text": "Amodei also imagines lowering costs enough to start a project for a much smaller group of patients. Here the alternative could be no research at all.",
           "note": "personal-motivation.s02#small-population"
+        },
+        {
+          "text": "Amodei’s hope of reducing poverty requires another step. Output per hour pulled further ahead in US industries where workers’ tasks overlap most with Claude use.",
+          "note": "personal-motivation.s03#output-hour"
+        },
+        {
+          "text": "Much of the fall in employees’ share of income was also concentrated in highly exposed industries. To see whether poorer households gained, follow their earnings and the prices they pay.",
+          "note": "public-updates.s02#labour-share"
         }
       ],
       "oa-human-control": [
@@ -32974,6 +33924,10 @@
         {
           "text": "Douthat gives the adviser the right answer. Amodei still wants to hear both cases and make his own decision. Accuracy alone cannot tell us whether the user exercised that judgement.",
           "note": "oa-purpose.s02#right-answer"
+        },
+        {
+          "text": "A sales worker can now build a bot to answer customers. Who decides what it can promise, and who can change those instructions?",
+          "note": "oa-purpose.s02#sales-bot"
         }
       ],
       "oa-ai-benefits": [
@@ -32992,6 +33946,10 @@
         {
           "text": "A larger team could finish a set of observations sooner, but gains dwindled as more agents shared a single microscope. Equipment can set the pace too.",
           "note": "oa-benefits.s01#one-microscope"
+        },
+        {
+          "text": "For a small business, making its own tutorial could replace a commission or make a first tutorial affordable. A count of new videos would look the same in both cases.",
+          "note": "oa-benefits.s02#animation"
         }
       ],
       "oa-compete-coordinate": [
@@ -35035,6 +35993,24 @@
           "pair_ids": [
             "ai-benefits>oa-ai-benefits"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-undercurrents-2026-12-15",
+          "source_index": 7,
+          "text": "Anthropic’s economists trace about 2.2 of the 2.5 percentage point fall in employees’ share of output since early 2022 to the most exposed industries. To judge who benefited from faster work, look at pay and prices as well as output per hour.",
+          "pair_ids": [
+            "ai-benefits>oa-ai-benefits"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-undercurrents-2026-12-15",
+          "source_index": 8,
+          "text": "When a sales representative builds a bot to answer customers, Anthropic may count the work as programming. The worker can do something new. Whether they can set or change the terms the bot offers is a separate question.",
+          "pair_ids": [
+            "risk-shapeable>oa-human-control"
+          ]
         }
       ],
       "crux": "Imagine two tutors built on the same model. One hands over an answer. The other gives a hint and waits. Amodei’s argument gives the developer a reason to ask which design reduces harm. OpenAI’s aim of empowering people raises a further question. What can the pupil do tomorrow without the tutor?"
@@ -36582,6 +37558,28 @@
         }
       ],
       "sentence_id": "recursive-speed-limit.s06"
+    },
+    "anthropic-undercurrents-2026-12-15": {
+      "title": "What happens to someone trying to get a first job?",
+      "text": "For someone leaving college, the freedom to choose a career depends on who will hire a beginner. A firm could fill fewer junior vacancies without dismissing anyone. Graduates who have never held a job have no previous occupation, so the report cannot assign them to either side of its unemployment comparison. Follow a graduating class instead. How long do people wait for a first offer, what does it pay and is it in the field they trained for?",
+      "citations": [
+        {
+          "source_index": 5,
+          "source_id": "anthropic-undercurrents-pdf",
+          "locator": "p. 7, What might be ahead for jobs, first-time workers and recent graduates"
+        },
+        {
+          "source_index": 3,
+          "source_id": "anthropic-undercurrents-pdf",
+          "locator": "p. 6, Figure 6, unemployment by current or previous occupation"
+        },
+        {
+          "source_index": 6,
+          "source_id": "anthropic-undercurrents-pdf",
+          "locator": "p. 9, Figure 11, fall computing enrolment and spring changes by major"
+        }
+      ],
+      "sentence_id": "oa-benefits.s04"
     }
   }
 }

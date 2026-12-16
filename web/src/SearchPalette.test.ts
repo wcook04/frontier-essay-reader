@@ -55,6 +55,22 @@ describe("finding questions and their evidence", () => {
     expect(filterQuestions(index, words("12"))[0].ref?.url).toBe(report.notes[0].url);
     expect(filterQuestions(index, words("7:49"))).toEqual([]);
   });
+  it("links a separate appendix without borrowing its page order or its questions", () => {
+    const report = { ...source("report"), notes: [
+      { ...interview.notes[1], pdf_page: 7, locator: "p. 7, wages", url: "https://example.com/report.pdf#page=7" },
+    ] };
+    const appendix = { ...source("methods"), notes: [
+      { ...interview.notes[0], pdf_page: 3, locator: "p. 3, controls", url: "https://example.com/methods.pdf#page=3" },
+      { ...interview.notes[0], id: "a?1", number: 1, pdf_page: 2, url: "https://example.com/methods.pdf#page=2" },
+    ] };
+    const all = questionIndex([row], [appendix, report]);
+    const guide = guideIndex(all, report.id, appendix.id);
+    expect(guide).toHaveLength(1);
+    expect(guide[0].refs[0].page).toBe(7);
+    expect(guide[0].appendix?.url).toBe(appendix.notes[0].url);
+    expect(guideIndex(all, appendix.id).map((entry) => entry.refs[0].page)).toEqual([2, 3]);
+    expect(guideIndex(all, report.id)[0].appendix).toBeUndefined();
+  });
   it("opens a distinct evidence question without changing numbered questions", () => {
     const check = { q: "Who chose the sample?", a: "Follow the selection procedure.", note_ids: ["a#sample"] };
     const checked = { ...row, check };
