@@ -70,7 +70,7 @@ const FITS = [1.4, 1.34, 1.28, 1.22, 1.16, 1.1, 1.04, 0.98, 0.92, 0.86, 0.8, 0.7
 const PAIRED = 2;
 const MARGIN = 6;
 /** A title broken into more lines than this is a column of single words: the fit lays the drawing out wider instead. */
-const MOST_LINES = 4;
+const MOST_LINES = 3;
 /** The world's side padding in local-graph.css. */
 const PAD = 14;
 /** The most claims one group shows. No sentence's own graph has a larger group; a claim opened from the graph can. */

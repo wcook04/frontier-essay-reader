@@ -755,6 +755,7 @@ html[data-view="map"] .app {
     max-height: none;
     padding: var(--space-2) var(--space-4) var(--space-5);
     border-top: 1px solid var(--rule-strong);
+    --map-tabs-pad: var(--space-4);
     border-left: 0;
     box-shadow: 0 -8px 18px -14px rgb(0 0 0 / 0.35);
   }
@@ -829,8 +830,8 @@ html[data-view="map"] .app {
 .map-tabs {
   display: flex;
   gap: var(--space-1);
-  margin: var(--space-4) calc(var(--space-5) * -1) 0;
-  padding: 0 var(--space-5);
+  margin: var(--space-4) calc(var(--map-tabs-pad, var(--space-5)) * -1) 0;
+  padding: 0 var(--map-tabs-pad, var(--space-5));
   border-bottom: 1px solid var(--rule-strong);
   background: var(--surface);
 }

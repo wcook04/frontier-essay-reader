@@ -286,9 +286,12 @@ export function chooseScene(
   laid.delete(model);
   const top = Math.max(...all.map((x) => x.score));
   const floor = top >= readK ? Math.max(top * 0.92, readK) : top - 1e-3;
+  // A card narrower than this on screen breaks its title into a column of one or two words: on a
+  // wide canvas, a drawing whose cards keep a readable width wins over fewer rows.
+  const roomy = (x: Option) => x.cardW * x.k >= 9.5 * unit;
   const best = all
     .filter((x) => x.score >= floor)
-    .sort((x, y) => x.bands - y.bands || x.cross - y.cross || y.score - x.score)[0];
+    .sort((x, y) => Number(roomy(y)) - Number(roomy(x)) || x.bands - y.bands || x.cross - y.cross || y.score - x.score)[0];
   const pick = best.pick;
   const boxes = new Map<string, Rect>();
   const wires: Wire[] = [];

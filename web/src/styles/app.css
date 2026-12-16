@@ -358,8 +358,9 @@ a.essay-switch__option[data-essay]:hover {
   }
 }
 
-/* A phone: the essays and the views share the bar's width, and the views scroll sideways inside it. */
-@media (max-width: 34em) {
+/* A phone or a narrow window: the essays and the views share the bar's width, and the views scroll
+   sideways inside it. Up to 43em the one-row bar does not fit (its tools ran off the right edge). */
+@media (max-width: 43em) {
   :root {
     /* Essay switch, its padding and borders, navigation row and outer padding. */
     --topbar-h: calc(2rem + 6px + 2.4rem + 7px);
@@ -542,7 +543,7 @@ a.quote:hover {
 
 /* A page that is not the reading view: one centred column. */
 .page {
-  max-width: 78rem;
+  max-width: min(110rem, 100%);
   margin: 0 auto;
   padding: var(--space-7) var(--space-5) var(--space-8);
 }

@@ -6,9 +6,9 @@
   grid-template-columns: var(--col-contents) minmax(24rem, var(--measure)) minmax(22rem, 1fr);
   column-gap: var(--col-gap);
   align-items: start;
-  /* The essay keeps its measure; the pane takes what is left, up to 58rem, so a large monitor gives
+  /* The essay keeps its measure; the pane takes what is left, up to 72rem, so a large monitor gives
      the notes and the graph the room; a still wider window centres all three. */
-  max-width: calc(var(--col-contents) + var(--measure) + 58rem + 2 * var(--col-gap) + var(--space-5));
+  max-width: calc(var(--col-contents) + var(--measure) + 72rem + 2 * var(--col-gap) + var(--space-5));
   margin: 0 auto;
   padding: 0 0 0 var(--space-5);
 }
@@ -2384,7 +2384,7 @@
 }
 
 /* A phone's top bar already runs to two rows of its own. */
-@media (max-width: 34em) {
+@media (max-width: 43em) {
   .topbar:has(> .read__where)::before {
     content: none;
   }
