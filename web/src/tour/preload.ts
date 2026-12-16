@@ -28,8 +28,7 @@ export function warmTour(manifest: Manifest): void {
   // The pages the tour visits, in its order.
   quiet(import("../compare/ComparePage"));
   quiet(import("../map/MapPage"));
-  quiet(import("../background/BackgroundPage"));
   quiet(import("../map/Warm"));
   // The files those pages and the graph of claims read.
-  for (const each of [manifest.graph, manifest.comparison, manifest.synthesis, manifest.primer, manifest.glossary]) prefetch(each);
+  for (const each of [manifest.graph, manifest.comparison, manifest.synthesis, manifest.glossary]) prefetch(each);
 }

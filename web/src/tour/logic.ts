@@ -86,9 +86,21 @@ export function placeCard(
     left: box.left - GAP - w >= EDGE && { left: box.left - GAP - w, top: y },
     right: right + GAP + w <= view.width - EDGE && { left: right + GAP, top: y },
   };
+  const unlit = (where: { left: number; top: number }) => !avoid.some((other) => overlap({ ...where, width: w, height: h }, other));
+  // Beside its thing the card may slide up or down, to keep off another lit thing at that level.
+  for (const each of ["left", "right"] as const) {
+    const where = at[each];
+    if (!where || unlit(where)) continue;
+    const tries = avoid
+      .flatMap((other) => [other.top + other.height + GAP, other.top - GAP - h])
+      .filter((to) => to >= Math.max(top, box.top - h / 2) && to <= Math.min(view.height - h - EDGE, bottom - h / 2))
+      .sort((a, b) => Math.abs(a - y) - Math.abs(b - y));
+    const slid = tries.map((to) => ({ left: where.left, top: to })).find(unlit);
+    if (slid) at[each] = slid;
+  }
   const clear = (each: Side) => {
     const where = at[each];
-    return !!where && !avoid.some((other) => overlap({ ...where, width: w, height: h }, other));
+    return !!where && unlit(where);
   };
   const free = sides.find(clear);
   const side = free ?? sides.find((each) => at[each]);

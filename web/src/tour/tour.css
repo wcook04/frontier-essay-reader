@@ -307,6 +307,8 @@
   position: absolute;
   left: -2px;
   top: -2px;
+  width: clamp(1.75rem, 1.4rem + 0.6vw, 2.35rem);
+  height: auto;
   overflow: visible;
   filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.5));
   transform-origin: 2px 2px;
@@ -326,10 +328,10 @@
 
 .tour-cursor__press {
   position: absolute;
-  left: -18px;
-  top: -18px;
-  width: 36px;
-  height: 36px;
+  left: -26px;
+  top: -26px;
+  width: 52px;
+  height: 52px;
   border: 2px solid var(--lit-line);
   border-radius: 50%;
   background: color-mix(in oklab, var(--lit-line) 25%, transparent);
@@ -377,11 +379,15 @@
   position: fixed;
   inset: auto;
   z-index: 62;
+  /* Read in a glance: a title of a few words, large, and a handful of words at most under it. */
+  --tour-title: clamp(1.625rem, 1.15rem + 1vw, 2.25rem);
+  --tour-body: clamp(1.1875rem, 0.95rem + 0.45vw, 1.5rem);
+  --tour-button: clamp(1.0625rem, 0.95rem + 0.25vw, 1.25rem);
   width: max-content;
-  min-width: 15rem;
-  max-width: min(20rem, calc(100vw - 24px));
+  min-width: 18rem;
+  max-width: min(30rem, calc(100vw - 24px));
   margin: 0;
-  padding: 0.8rem 1rem 0.85rem;
+  padding: 1.1rem 1.35rem 1.2rem;
   border: 1px solid var(--lit-line);
   border-radius: var(--radius-card);
   background: var(--surface);
@@ -391,6 +397,8 @@
   cursor: pointer;
   transform-origin: var(--caret, 50%) 0;
   transition:
+    left 420ms var(--ease-move),
+    top 420ms var(--ease-move),
     opacity 200ms var(--ease-out),
     filter 260ms var(--ease-out),
     transform 380ms cubic-bezier(0.2, 1.35, 0.35, 1);
@@ -480,8 +488,13 @@
   filter: blur(5px);
   transform: scale(0.86);
   pointer-events: none;
+  transition-property: opacity, filter, transform;
   transition-duration: 110ms;
   transition-timing-function: var(--ease-out);
+}
+
+.tour[data-jump] {
+  transition-property: opacity, filter, transform;
 }
 
 .tour__head {
@@ -500,14 +513,15 @@
 /* The steps as dots: done, the one in hand, and to come. */
 .tour__dots {
   display: flex;
-  gap: 4px;
+  gap: 5px;
   margin: 0 auto 0 0;
+  padding-right: 0.75rem;
 }
 
 .tour__dots span {
-  width: 5px;
-  height: 5px;
-  border-radius: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
   background: color-mix(in oklab, var(--ink-3) 45%, transparent);
   transition:
     width 260ms var(--ease-move),
@@ -520,7 +534,7 @@
 
 .tour__dots span[data-on] {
   position: relative;
-  width: 26px;
+  width: 34px;
   overflow: hidden;
   background: var(--lit-line);
 }
@@ -540,8 +554,8 @@
 .tour__close {
   display: inline-grid;
   place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
   flex: none;
   margin: -0.2rem -0.4rem -0.25rem auto;
   padding: 0;
@@ -563,9 +577,9 @@
 .tour__title {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: var(--fs-h3);
-  font-weight: 680;
-  line-height: 1.2;
+  font-size: var(--tour-title);
+  font-weight: 700;
+  line-height: 1.12;
   letter-spacing: -0.005em;
   text-wrap: balance;
 }
@@ -589,8 +603,8 @@
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  font-weight: 600;
+  font-size: clamp(1rem, 0.85rem + 0.35vw, 1.25rem);
+  font-weight: 650;
   white-space: nowrap;
   pointer-events: none;
   transform: translate(-50%, -50%);
@@ -613,10 +627,10 @@
 }
 
 .tour__body {
-  margin: 0.2rem 0 0;
+  margin: 0.35rem 0 0;
   color: var(--ink-2);
-  font-size: var(--fs-ui);
-  line-height: 1.4;
+  font-size: var(--tour-body);
+  line-height: 1.3;
   text-wrap: pretty;
 }
 
@@ -624,15 +638,17 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  margin: 0.7rem 0 0;
+  margin: 1.1rem 0 0;
 }
 
-/* How to go on, in place of a button to find. */
-.tour__hint {
-  margin: 0.45rem 0 0;
-  color: var(--ink-3);
-  font-size: var(--fs-sm);
-  white-space: nowrap;
+.tour__foot .control {
+  min-height: 2.75rem;
+  padding: 0 1.15rem;
+  font-size: var(--tour-button);
+}
+
+.tour__foot .tour__back:not(:hover) {
+  border-color: transparent;
 }
 
 .tour__next {
@@ -673,10 +689,6 @@
     border-radius: var(--radius-3);
   }
 
-  .tour__foot .control {
-    min-height: 2.5rem;
-    padding: 0 var(--space-4);
-  }
 }
 
 /* Reduced motion: every change cuts. */

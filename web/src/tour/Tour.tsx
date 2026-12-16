@@ -42,7 +42,7 @@ function withTab(was: string, wanted: string): string {
   const [path, query = ""] = was.split("?");
   const params = new URLSearchParams(query);
   const tab = new URLSearchParams(wanted.split("?")[1] ?? "").get("v");
-  if (tab === params.get("v")) return was;
+  if (tab === params.get("v") && (tab === "graph" || !params.has("c"))) return was;
   if (tab) params.set("v", tab);
   else params.delete("v");
   if (tab !== "graph") params.delete("c");
@@ -227,6 +227,7 @@ export function Tour() {
   useEffect(() => warmTour(manifest), [manifest]);
   const [sheet, setSheet] = useState(narrow);
   const card = useRef<HTMLDivElement>(null);
+  const placedFor = useRef(-1);
   const step = steps[n];
   const ended = useRef(false);
   const lit = useRef<Lit>({ el: helpOpener(), none: false, also: [], link: false, words: "", shut: false, wide: false, glideUntil: 0 });
@@ -299,7 +300,11 @@ export function Tour() {
       lit.current = { ...lit.current, shut: true };
       setCurtain(true);
       wait = 4;
-      pageTimer = window.setTimeout(() => go(next), 150);
+      pageTimer = window.setTimeout(() => {
+        go(next);
+        // The new page starts at its top, not where the last one was scrolled to.
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      }, 150);
     } else go(next);
     const t0 = performance.now();
     const sheetHeight = () => (narrow() ? (card.current?.offsetHeight ?? 0) : 0);
@@ -495,13 +500,21 @@ export function Tour() {
     let placed = placeCard(subject, { width: node.offsetWidth, height: node.offsetHeight }, view, step.sides, others);
     if (!placed.clear) {
       // It would cover another lit thing: a narrower card may fit beside it (the contents column is narrow).
-      node.style.width = "16.5rem";
+      node.style.width = "19rem";
       const slim = placeCard(subject, { width: node.offsetWidth, height: node.offsetHeight }, view, step.sides, others);
       if (slim.clear) placed = slim;
       else node.style.width = "";
     }
+    // A new step's card opens in its place; only within a step does it glide to a better one.
+    const fresh = placedFor.current !== n;
+    placedFor.current = n;
+    if (fresh) node.dataset.jump = "";
     node.style.left = `${placed.left}px`;
     node.style.top = `${placed.top}px`;
+    if (fresh) {
+      void node.offsetWidth;
+      delete node.dataset.jump;
+    }
     node.style.setProperty("--caret", `${placed.caret}px`);
     node.dataset.side = placed.side;
   }, [box, n, ready, sheet, missing, step.sides, step.also, tick]);
@@ -585,7 +598,7 @@ export function Tour() {
       const count = Math.max(also.length, state.also.length);
       for (let i = 0; i < count; i += 1) {
         const other = state.also[i] ? others[i] : null;
-        let want = other ? ring(asBox(other.getBoundingClientRect()), floor) : null;
+        let want = other ? ring(asBox(other.getBoundingClientRect()), other.closest(".topbar") ? 2 : floor) : null;
         // Nothing of it in the window, or it is the step's own thing: no second hole.
         if (want && (want.width < 8 || want.height < 8)) want = null;
         if (state.shut) also[i] = close(also[i] ?? null, dt);
@@ -596,7 +609,10 @@ export function Tour() {
       alsoBoxes.current = also.flatMap((each) => (each ? [each] : []));
       const least = state.shut ? 6 : 0;
       const holes = [main, ...also].flatMap((each) => (each && each.width > least && each.height > least ? [round(each)] : []));
-      const d = `M0 0H${width}V${height}H0Z${holes.map(hole).join("")}`;
+      // One lit thing inside another is already lit: a second hole there would darken it again.
+      const inside = (a: Box, b: Box) => a !== b && a.left >= b.left - 12 && a.top >= b.top - 12 && a.left + a.width <= b.left + b.width + 12 && a.top + a.height <= b.top + b.height + 12;
+      const open = holes.filter((each) => !holes.some((other) => inside(each, other) && !(inside(other, each) && holes.indexOf(other) > holes.indexOf(each))));
+      const d = `M0 0H${width}V${height}H0Z${open.map(hole).join("")}`;
       // Nothing moved since the last frame: nothing to draw.
       const key = `${d}|${state.link}|${state.words}`;
       if (key === wrote) return;
@@ -703,7 +719,15 @@ export function Tour() {
           if (!live) return;
           const el = find(act.press);
           if (!el) continue;
-          if (!onScreen(el)) bringIntoView(el, 0);
+          // Never press a thing out of sight or under the card: bring it clear first, and let the page settle.
+          const over = card.current?.getBoundingClientRect();
+          const its = el.getBoundingClientRect();
+          const hidden = !!over && its.left < over.right && over.left < its.right && its.top < over.bottom && over.top < its.bottom;
+          if (!onScreen(el) || hidden) {
+            bringIntoView(el, narrow() ? (over?.height ?? 0) : 0);
+            await wait(quiet ? 60 : 420);
+            if (!live) return;
+          }
           if (pointer && !quiet) {
             const to = at(el);
             if (!out) {
@@ -737,6 +761,8 @@ export function Tour() {
             }
           }
           timers.push(window.setTimeout(() => pointer && delete pointer.dataset.press, 260));
+          // What the press lit may sit where the card is: place the card again once the page has moved.
+          for (const ms of [450, 900]) timers.push(window.setTimeout(() => live && setTick((was) => was + 1), ms));
           // After its last press the pointer goes, so only the result is left to look at.
           const lastPress = time === (step.times ?? 1) - 1 && act === step.demo?.[step.demo.length - 1];
           if (lastPress) timers.push(window.setTimeout(() => pointer && delete pointer.dataset.on, 520));
@@ -924,8 +950,6 @@ export function Tour() {
             {step.body}
           </p>
         )}
-        {/* The first step says how to go on. */}
-        {first && <p className="tour__hint">{TOUR.hint}</p>}
         <div className="tour__foot">
           <p className="tour__count visually-hidden">
             {TOUR.count(place, total)}

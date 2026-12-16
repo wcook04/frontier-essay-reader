@@ -130,3 +130,13 @@ describe("the line between two lit things", () => {
     expect(linkPath({ left: 100, top: 100, width: 400, height: 100 }, { left: 300, top: 150, width: 400, height: 300 })).toBeNull();
   });
 });
+
+describe("the words on the card", () => {
+  it("are read in a glance: a title of four words at most, and five at most under it", () => {
+    const count = (text: string) => text.split(/\s+/).filter(Boolean).length;
+    for (const step of STEPS) {
+      expect(count(step.title), step.title).toBeLessThanOrEqual(4);
+      expect(count(step.body), step.body).toBeLessThanOrEqual(5);
+    }
+  });
+});

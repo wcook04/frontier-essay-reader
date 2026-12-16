@@ -573,15 +573,13 @@ export function dateWords(iso: string): string {
  * from a thing to what it opens.
  */
 export const TOUR = {
-  sentence: { title: "Click any sentence", body: "Its notes open beside it.", line: "opens its notes" },
-  mode: { title: "Auto select or Manual", body: "The notes follow your reading, or stay." },
-  notes: { title: "Check any sentence", body: "Explanation, questions, sources." },
-  graph: { title: "The graph of claims", body: "Click a card to see its sentences." },
-  compare: { title: "Compare the essays", body: "A point opens to the authors’ sentences." },
-  map: { title: "Reasoning map", body: "Click a claim to see its links.", line: "opens the claim" },
-  background: { title: "Background", body: "What the essays assume you know." },
-  more: { title: "More", body: "Questions, timeline, glossary, sources, search." },
-  hint: "Click anywhere to go on",
+  sentence: { title: "Click any sentence", body: "Its notes open.", line: "opens its notes" },
+  notes: { title: "Open its sources", body: "" },
+  graph: { title: "Follow the argument", body: "Click any card." },
+  mode: { title: "Auto select or Manual", body: "Follows you, or stays." },
+  compare: { title: "Compare the essays", body: "Click a question." },
+  map: { title: "See the whole map", body: "Click any claim.", line: "opens the claim" },
+  more: { title: "New to this?", body: "Start with Background." },
   next: "Next",
   back: "Back",
   done: "Done",
