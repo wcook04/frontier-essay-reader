@@ -3,6 +3,8 @@
 import type { Bears, Party, PrimerReader, ReaderKind, Relation, SentenceKind, Stance, Status, TermKind } from "./api";
 
 export const READING = {
+  inShort: "In short",
+  summaryOf: (name: string) => `This site’s summary of ${name}’s essay.`,
   start: "Select a sentence to read its explanation.",
   credit: "Notes written for this site with AI assistance.",
   mobileStart: "Select a sentence for this site’s notes, written with AI assistance.",
@@ -203,6 +205,7 @@ export interface ReadingGuide {
   parts?: [number, string][];
   article?: string;
   appendix?: string;
+  supplement?: { source: string; title: string; label: string };
 }
 
 export const INTERVIEWS = {
@@ -259,6 +262,28 @@ const AGENT_REPORT = {
 } satisfies ReadingGuide;
 
 export const REPORTS: ReadingGuide[] = [
+  {
+    source: "anthropic-conjectures-pdf",
+    article: "anthropic-conjectures",
+    supplement: {
+      source: "anthropic-conjectures-terms",
+      title: "Who pays, who decides and what becomes public?",
+      label: "Terms",
+    },
+    title: "Claude Conjectures",
+    intro: "Anthropic’s scientists chose 270 ideas and reported experimental support for four early examples. What did the agents discover, and what remains for scientists to check?",
+    parts: [
+      [1, "Which ideas made it into the paper?"],
+      [6, "How much faster was the search?"],
+      [8, "What happened when scientists tested four ideas?"],
+      [12, "What could the agents do on their own?"],
+      [15, "What can a shark’s nose tell us?"],
+      [19, "What still takes time?"],
+      [32, "Who picked the shortlist?"],
+      [38, "How long did one agent really work?"],
+      [49, "What changes when you check the scores?"],
+    ],
+  },
   AGENT_REPORT,
   {
     source: "anthropic-undercurrents-pdf",

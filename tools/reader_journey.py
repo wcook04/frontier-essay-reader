@@ -243,6 +243,12 @@ def check_reading_space(browser):
         phone.goto(URL + "/#/read/amodei")
         phone.locator(".context__lead").wait_for()
         phone.evaluate("document.fonts.ready")
+        summary = phone.get_by_role("button", name="In short", exact=False)
+        assert summary.get_attribute("aria-expanded") == "false"
+        summary.tap()
+        phone.locator(".inshort__list a").first.wait_for()
+        summary.tap()
+        assert not phone.locator(".inshort__list").count()
         for url in (None, link):
             if url:
                 phone.goto(url)
@@ -831,7 +837,26 @@ def check_recording(browser):
         later.locator('.ev__quote a[href*="oa-benefits.s04"]').wait_for()
         assert later.locator(".ev__sources a, .ev__quote a, .ev__more a").evaluate_all(
             "els => els.every(a => !getComputedStyle(a).textDecorationLine.includes('underline'))")
-        print("reading guides", "balanced strips, clip and page order, answers, search and return")
+        page.goto(URL + "/#/sources?s=anthropic-conjectures-terms")
+        page.get_by_role("link", name="Report guide", exact=True).click()
+        page.locator(".qsp__answer").first.wait_for()
+        places = page.locator(".qsp__clip > a").evaluate_all("els => els.map(el => el.href)")
+        terms = "https://conjectures.claude.com/grant-terms"
+        pages = [int(url.split("#page=")[1]) for url in places if ".pdf#page=" in url]
+        assert len(pages) >= 27 and pages == sorted(pages) and 1 <= min(pages) <= max(pages) <= 53
+        assert places.count(terms) >= 8 and all(url == terms for url in places[len(pages):])
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        query.fill("grantee publishing")
+        page.locator('.qsp__clip a[href$="oa-benefits.s04?q=15"]').click()
+        answer.locator(f'a[href="{terms}"]').first.wait_for()
+        page.go_back()
+        page.locator(".qsp__answer").first.wait_for()
+        assert query.input_value() == "grantee publishing"
+        query.fill("four out of 270")
+        page.locator('.qsp__clip a[href$="personal-motivation.s02?q=14"]').click()
+        for end in (".pdf#page=8", ".pdf#page=19", "anthropic.com/conjectures"):
+            answer.locator(f'a[href$="{end}"]').first.wait_for()
+        print("reading guides", "balanced strips, clip and page order, grants, answers, search and return")
     finally:
         page.close()
 
@@ -1145,7 +1170,7 @@ with sync_playwright() as p:
     print("compare     ", {"all": every, "topic": chosen["topic"], "shown": len(chosen["rows"]), "only_that_topic": set(chosen["rows"]) == {chosen["topic"]},
                            "after_escape": after_escape, "second_topic": one, "after_click_elsewhere": page.evaluate(rows)})
     # The guided tour, from the "?" key. It plays by itself, and each step shows what its thing does
-    # by pressing it on the page: a sentence is selected, a question opened, a card of the graph
+    # by pressing it on the page: a sentence is selected, its sources opened, a card of the graph
     # opened, a point and a claim opened, the More menu opened. It ends where it began.
     page.goto(URL + "/#/read/amodei/risk-assessments.s04")
     page.wait_for_timeout(600)
@@ -1157,7 +1182,7 @@ with sync_playwright() as p:
         title = page.evaluate("document.querySelector('.tour:not([data-waiting]) .tour__title')?.textContent ?? null")
         if not title:
             continue
-        now = page.evaluate("""({pin: document.querySelector('.s[data-pin]')?.dataset.s ?? null, asked: document.querySelectorAll('.ask[data-open]').length,
+        now = page.evaluate("""({pin: document.querySelector('.s[data-pin]')?.dataset.s ?? null, sources: document.querySelectorAll('.pane[data-view="sources"]').length,
           marked: document.querySelectorAll('.s[data-claim]').length, row: document.querySelectorAll('.pt[data-open]').length,
           claim: document.querySelectorAll('.map-card[data-selected]').length, menu: document.querySelectorAll('.topbar-menu').length,
           page: location.hash.split('/')[1].split('?')[0]})""")
@@ -1166,17 +1191,20 @@ with sync_playwright() as p:
             did[title] = now
         for key, value in now.items():
             did[title][key] = value if key in ("pin", "page") else max(did[title][key], value)
-        if title == "More" and now["menu"]:
+        if title == "New to this?" and now["menu"]:
             break
     page.wait_for_timeout(600)
     page.keyboard.press("Escape")
     page.wait_for_timeout(900)
-    print("tour        ", {"steps": seen, "selected": did["Click any sentence"]["pin"] != "risk-assessments.s04", "question": did["Check any sentence"]["asked"],
-                           "marked": did["The graph of claims"]["marked"] > 0, "row": did["Compare the essays"]["row"], "claim": did["Reasoning map"]["claim"],
-                           "menu": did["More"]["menu"], "menu_closed": page.evaluate("!document.querySelector('.topbar-menu')"),
+    assert seen == ["Click any sentence", "Open its sources", "Follow the argument", "Auto select or Manual",
+                    "Compare the essays", "See the whole map", "New to this?"], seen
+    print("tour        ", {"steps": seen, "selected": did["Click any sentence"]["pin"] != "risk-assessments.s04", "sources": did["Open its sources"]["sources"],
+                           "marked": did["Follow the argument"]["marked"] > 0, "row": did["Compare the essays"]["row"], "claim": did["See the whole map"]["claim"],
+                           "menu": did["New to this?"]["menu"], "menu_closed": page.evaluate("!document.querySelector('.topbar-menu')"),
                            "pages": [did[title]["page"] for title in seen], "back_at": page.evaluate("location.hash"), "open": page.evaluate("!!document.querySelector('.tour')"),
                            "views": page.evaluate("[...document.querySelectorAll('.topbar__views > *')].map(e => e.textContent)")})
-    assert len(seen) == 8 and did["The graph of claims"]["marked"] > 0 and did["Compare the essays"]["row"] and did["Reasoning map"]["claim"]
+    assert did["Open its sources"]["sources"] and did["Follow the argument"]["marked"] > 0
+    assert did["Compare the essays"]["row"] and did["See the whole map"]["claim"] and did["New to this?"]["menu"]
     page.wait_for_timeout(1200)
     after = page.evaluate("[location.hash, Math.round(scrollY)]")
     assert after[0] == before[0] and abs(after[1] - before[1]) < 4, f"The tour must end where it began: {before} then {after}"

@@ -55,6 +55,20 @@ describe("finding questions and their evidence", () => {
     expect(filterQuestions(index, words("12"))[0].ref?.url).toBe(report.notes[0].url);
     expect(filterQuestions(index, words("7:49"))).toEqual([]);
   });
+  it("keeps unnumbered terms after the paper and can find them on a shared answer", () => {
+    const report = { ...source("paper"), notes: [
+      { ...interview.notes[1], pdf_page: 20, locator: "p. 20", url: "https://example.com/paper.pdf#page=20" },
+    ] };
+    const terms = { ...source("terms"), notes: [
+      { ...interview.notes[0], id: "a?1", number: 1, locator: "Eligibility", url: "https://example.com/terms" },
+      { ...interview.notes[0], locator: "Ownership", url: "https://example.com/terms" },
+    ] };
+    const all = questionIndex([row], [terms, report]);
+    const guide = guideIndex(all, report.id, undefined, terms.id);
+    expect(guide.map((q) => q.refs[0].source)).toEqual([report.id, terms.id]);
+    expect(filterQuestions(guide, words("ownership"))[0].ref?.source).toBe(terms.id);
+    expect(guideIndex(all, report.id)).toHaveLength(1);
+  });
   it("links a separate appendix without borrowing its page order or its questions", () => {
     const report = { ...source("report"), notes: [
       { ...interview.notes[1], pdf_page: 7, locator: "p. 7, wages", url: "https://example.com/report.pdf#page=7" },

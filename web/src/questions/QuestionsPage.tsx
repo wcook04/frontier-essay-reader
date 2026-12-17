@@ -70,11 +70,14 @@ export function questionIndex(rows: SearchRow[], sources: (SourceRow | CitedRow)
 
 // Count each answer once per document. Its primary citation sets the order,
 // even when an earlier page or clip supplies supporting evidence.
-const position = (ref: Reference) => ref.page ?? ref.second!;
+// A linked document without pages or timestamps follows the numbered passages.
+const position = (ref: Reference) => ref.page ?? ref.second ?? Number.MAX_SAFE_INTEGER;
 
-export function guideIndex(index: Asked[], source: string, appendixId?: string) {
+export function guideIndex(index: Asked[], source: string, appendixId?: string, supplementId?: string) {
   return index.flatMap((each) => {
-    const refs = each.refs.filter((r) => r.source === source && (r.page !== undefined || r.second !== undefined) && r.url);
+    const refs = each.refs.filter((r) => r.url && (
+      (r.source === source && (r.page !== undefined || r.second !== undefined)) || r.source === supplementId
+    ));
     if (!refs.length) return [];
     const primary = refs.findIndex((r) => r.id === each.sid + "?" + each.n);
     if (primary > 0) refs.unshift(...refs.splice(primary, 1));
@@ -118,7 +121,7 @@ export function QuestionsPage({ route }: { route: Route }) {
   const report = !!guide?.article || document?.locations?.some((location) => "page" in location);
   const all = useMemo(() => {
     const index = questionIndex(rows ?? [], documents, checks);
-    return source ? guideIndex(index, source, guide?.appendix) : index;
+    return source ? guideIndex(index, source, guide?.appendix, guide?.supplement?.source) : index;
   }, [rows, documents, checks, source, guide]);
   const hits = useMemo(() => filterQuestions(all, tokens), [all, tokens]);
   // Counts show how many questions each button would reveal with the
@@ -268,7 +271,8 @@ function GuideQuestions({ guide, shown, answers, tokens }: {
   const passage = (each: typeof shown[number]) => each.ref ?? each.refs[0];
   for (const each of [...shown].sort((a, b) => position(passage(a)) - position(passage(b)))) {
     const ref = passage(each);
-    const part = parts.find(([start]) => start <= position(ref))?.[1] ?? (ref.page ? QUESTIONS.pageOrder : QUESTIONS.inOrder);
+    const part = ref.source === guide?.supplement?.source ? guide.supplement.title
+      : parts.find(([start]) => start <= position(ref))?.[1] ?? (ref.page ? QUESTIONS.pageOrder : QUESTIONS.inOrder);
     if (!groups.has(part)) groups.set(part, []);
     groups.get(part)!.push(each);
   }
@@ -278,11 +282,13 @@ function GuideQuestions({ guide, shown, answers, tokens }: {
       <ul className="qsp__list">
         {items.map((each) => {
           const ref = passage(each);
-          const label = ref.page ? QUESTIONS.page(ref.page) : EVIDENCE.time(position(ref));
+          const supplement = ref.source === guide?.supplement?.source ? guide.supplement : undefined;
+          const label = supplement ? supplement.label : ref.page ? QUESTIONS.page(ref.page) : EVIDENCE.time(position(ref));
+          const accessible = supplement ? ref.text : ref.page ? EVIDENCE.page(ref.page) : EVIDENCE.playTime(label);
           const edition = corpus.editions[each.edition];
           return (
             <li key={each.sid + "?" + each.n} className="qsp__clip">
-              <a className="qsp__place num out" href={ref.url} aria-label={ref.page ? EVIDENCE.page(ref.page) : EVIDENCE.playTime(label)}
+              <a className="qsp__place num out" href={ref.url} aria-label={accessible}
                 title={ref.text} target="_blank" rel="noopener">{label}<OutGlyph /></a>
               <div>
                 <a className="qsp__row" href={href({ view: "read", edition: each.edition, sentence: each.sid, pane: "notes", ask: each.n })}

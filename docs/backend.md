@@ -299,6 +299,16 @@ uses a report page as its primary citation and can cite the appendix, a related
 study or an interview through `also`. The US industry and occupation comparisons
 cover different populations from the worldwide survey of personal Claude users.
 
+The 17 December 2026 entry for [Claude Conjectures](https://www.anthropic.com/conjectures)
+links the announcement, the [research paper](https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf)
+and the [grant terms](https://conjectures.claude.com/grant-terms).
+Pages 3 and 32 of the PDF distinguish the leads agents found from the ones
+people reviewed. Pages 8 and 19 identify the four early examples the authors
+tested. They give no basis for estimating a success rate across the 270 selected
+conjectures. For the estimate of two months on page 13, page 38 gives the
+actual running times. Exhibit A of the grant terms explains who controls
+publication and what a grantee can report privately after six months.
+
 ### Map and comparison links
 
 The overlay can add `argument.nodes_added`, revise existing `nodes` and retire an inherited

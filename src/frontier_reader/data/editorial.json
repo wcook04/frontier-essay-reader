@@ -4,7 +4,7 @@
     "amodei": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
     "openai": "d896acc60fb20ce56846e67b24486ecdf887c45b090c407fdb4537df0850d5c1"
   },
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-17",
   "sources": {
     "time-amodei-interview-dec-2026": {
       "title": "TIME interviews Dario Amodei for Person of the Year",
@@ -1086,6 +1086,31 @@
       "party": "company",
       "url": "https://assets.claude.com/e2e59821845f01d00eb3c2a61278139570bf6b60.pdf",
       "pdf_pages": 19
+    },
+    "anthropic-conjectures": {
+      "publisher": "Anthropic",
+      "date": "2026-12-17",
+      "party": "company",
+      "title": "Introducing Claude Conjectures",
+      "kind": "announcement",
+      "url": "https://www.anthropic.com/conjectures"
+    },
+    "anthropic-conjectures-pdf": {
+      "publisher": "Anthropic",
+      "date": "2026-12-17",
+      "party": "company",
+      "title": "Scaling agentic discovery reveals anomalous biological phenomena",
+      "kind": "research_paper",
+      "url": "https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf",
+      "pdf_pages": 53
+    },
+    "anthropic-conjectures-terms": {
+      "publisher": "Anthropic",
+      "date": "2026-12-17",
+      "party": "company",
+      "title": "Claude Conjectures exploration grant program terms",
+      "kind": "company_policy",
+      "url": "https://conjectures.claude.com/grant-terms"
     }
   },
   "sentences": {
@@ -1214,6 +1239,70 @@
               }
             }
           ]
+        },
+        {
+          "q": "Was this the sort of discovery Amodei described on 60 Minutes?",
+          "a": "When Ross Douthat asked for a treatment patients could take, Amodei described speeding up the report on a completed trial. Claude Conjectures starts much earlier. Its catalogue gives scientists questions to investigate, many in basic biology. A lab could answer the question about a shark’s sense of smell without ever making a drug.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 20,
+          "locator": "p. 20, Discussion, how much remains to be tested and the public catalogue",
+          "also": [
+            {
+              "source_id": "amodei-60-minutes-extended",
+              "locator": "24:09–24:49 · Douthat asks about a treatment patients can take. Amodei describes writing up a trial",
+              "clip": {
+                "end": 1489,
+                "start": 1449
+              }
+            },
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 16,
+              "locator": "p. 16, Candidate receptors in sharks, earlier reports and the proposed link to smell"
+            }
+          ]
+        },
+        {
+          "q": "Could a promising idea already be sitting in somebody else’s lab?",
+          "a": "Yes. Agents checked published work they could read. A group with results still in a drawer could recognise its own idea in the catalogue. Anthropic invites those groups to apply. The grant terms distinguish that case from one where a published result already settles the question.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 32,
+          "locator": "p. 32, Lead ranking and conjecture selection, review by 17 scientists",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures",
+              "locator": "Making conjectures with Claude, chance findings, criticism and review"
+            },
+            {
+              "source_id": "anthropic-conjectures-terms",
+              "locator": "§§3.2 and 3.7, prior findings and when applications close"
+            },
+            {
+              "source_id": "anthropic-conjectures",
+              "locator": "How to apply, awards and publication of results"
+            }
+          ]
+        },
+        {
+          "q": "When does Anthropic call an idea a conjecture?",
+          "a": "Other agents challenge a lead, check the literature and try to reproduce the analysis. Scientists can ask for more evidence or narrow the claim. Anthropic wants at least one of its scientists to judge the idea well supported and worth testing. Repeating the analysis can catch a mistake even when the explanation is still up for debate.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 3,
+          "locator": "p. 3, Lead generation, from distinct leads to 270 conjectures",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures",
+              "locator": "Making conjectures with Claude, chance findings, criticism and review"
+            },
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 32,
+              "locator": "p. 32, Lead ranking and conjecture selection, review by 17 scientists"
+            }
+          ]
         }
       ],
       "bullets": [
@@ -1241,42 +1330,57 @@
       ]
     },
     "personal-motivation.s02": {
-      "commentary": "Amodei later recalled that early results from Google Brain and work such as AlexNet helped persuade him that neural networks could take on problems people could not yet solve. He wanted to put that ability to work in medicine. Today, researchers use AI to predict how molecules fit together and suggest candidates worth testing. They still need laboratory experiments and clinical trials to see what happens in living bodies. In a separate study of basic biology, Anthropic’s researchers reported that Claude found an unusual pattern in the data. They were still investigating what the biological system did. Better predictions save time if the search for candidates is what holds the work up.",
+      "commentary": "Amodei later recalled that early results from Google Brain and work such as AlexNet helped persuade him that neural networks could take on problems people could not yet solve. He wanted better treatments. Today, researchers use AI to predict how molecules fit together and suggest candidates worth testing. They still need laboratory experiments and clinical trials to see what happens in living bodies. In a separate study of basic biology, Anthropic’s researchers reported that Claude found an unusual pattern in the data. They were still investigating what the biological system did. In December, Anthropic’s team selected 270 conjectures for a paper. The team reported preliminary experimental support for four early examples. How much sooner a patient benefits depends on which step was taking longest.",
       "cites": [
         {
+          "source_id": "fli-amodei-interview-2022",
+          "locator": "Inspiration around creating Anthropic, Dario Amodei on seeing early results in 2012 or 2013",
           "start": 0,
           "end": 175,
-          "quote": "Amodei later recalled that early results from Google Brain and work such as AlexNet helped persuade him that neural networks could take on problems people could not yet solve.",
-          "source_id": "fli-amodei-interview-2022",
-          "locator": "Inspiration around creating Anthropic, Dario Amodei on seeing early results in 2012 or 2013"
+          "quote": "Amodei later recalled that early results from Google Brain and work such as AlexNet helped persuade him that neural networks could take on problems people could not yet solve."
         },
         {
-          "start": 234,
-          "end": 290,
-          "quote": "researchers use AI to predict how molecules fit together",
           "source_id": "s-3b5fcdffe5",
-          "locator": "Abstract and Main, predicted structures of complexes containing proteins, nucleic acids and small molecules"
+          "locator": "Abstract and Main, predicted structures of complexes containing proteins, nucleic acids and small molecules",
+          "start": 212,
+          "end": 268,
+          "quote": "researchers use AI to predict how molecules fit together"
         },
         {
-          "start": 295,
-          "end": 327,
-          "quote": "suggest candidates worth testing",
           "source_id": "s-fc9aa174fd",
-          "locator": "Abstract, AI-discovered target and AI-generated molecule tested in the rentosertib trial"
+          "locator": "Abstract, AI-discovered target and AI-generated molecule tested in the rentosertib trial",
+          "start": 273,
+          "end": 305,
+          "quote": "suggest candidates worth testing"
         },
         {
-          "start": 329,
-          "end": 425,
-          "quote": "They still need laboratory experiments and clinical trials to see what happens in living bodies.",
           "source_id": "r10-04-mot-fda-drug-development",
-          "locator": "Steps 2 and 3, Preclinical Research and Clinical Research"
+          "locator": "Steps 2 and 3, Preclinical Research and Clinical Research",
+          "start": 307,
+          "end": 403,
+          "quote": "They still need laboratory experiments and clinical trials to see what happens in living bodies."
         },
         {
-          "start": 426,
-          "end": 608,
-          "quote": "In a separate study of basic biology, Anthropic’s researchers reported that Claude found an unusual pattern in the data. They were still investigating what the biological system did.",
           "source_id": "anthropic-molecular-biology-2026-09-23",
-          "locator": "Introduction and Claude finds ART, what the research had established"
+          "locator": "Introduction and Claude finds ART, what the research had established",
+          "start": 404,
+          "end": 586,
+          "quote": "In a separate study of basic biology, Anthropic’s researchers reported that Claude found an unusual pattern in the data. They were still investigating what the biological system did."
+        },
+        {
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 3,
+          "locator": "p. 3, Lead generation, from distinct leads to 270 conjectures",
+          "start": 587,
+          "end": 654,
+          "quote": "In December, Anthropic’s team selected 270 conjectures for a paper."
+        },
+        {
+          "source_id": "anthropic-conjectures",
+          "locator": "Introduction, the public catalogue, preliminary evidence and grant programme",
+          "start": 655,
+          "end": 730,
+          "quote": "The team reported preliminary experimental support for four early examples."
         }
       ],
       "questions": [
@@ -1343,6 +1447,10 @@
         {
           "sentence_id": "recursive-speed-limit.s03",
           "how": "A discovery can involve a model bringing a lead to researchers. Anthropic separately describes scientists reporting the model’s mistakes back to its training team."
+        },
+        {
+          "sentence_id": "oa-purpose.s02",
+          "how": "When the search turns up thousands of leads, who picks the ones scientists get to see?"
         }
       ],
       "questions_add": [
@@ -1413,6 +1521,77 @@
               }
             }
           ]
+        },
+        {
+          "q": "What would count as a discovery in Claude Conjectures?",
+          "a": "Imagine finding a group of genes active in a shark’s nose. Some relatives of those genes already appeared in the literature. The interesting new idea was that the family could help sharks smell. Seeing where the genes are active gives a reason to take that idea seriously. What they do is still a question.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 16,
+          "locator": "p. 16, Candidate receptors in sharks, earlier reports and the proposed link to smell",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures",
+              "locator": "Making conjectures with Claude, chance findings, criticism and review"
+            }
+          ]
+        },
+        {
+          "q": "How did 2.3 million leads become 270 conjectures?",
+          "a": "Agents flagged about 331,000 leads for more work and posted an estimated 60,000 to a forum. The researchers estimate that people engaged with about 2,000. A group of 17 scientists reviewed roughly 690 highly ranked leads. People made the final selection of 270 for the paper. A lead left out at any of those stages might still be right.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 3,
+          "locator": "p. 3, Lead generation, from distinct leads to 270 conjectures",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 32,
+              "locator": "p. 32, Lead ranking and conjecture selection, review by 17 scientists"
+            }
+          ]
+        },
+        {
+          "q": "Did four out of 270 pass an experimental test?",
+          "a": "The team reports testing four early examples and finding preliminary support for all four. The 270 are the conjectures the team chose to describe. Dividing four by 270 would count untested ideas as failures. Treating four out of four as the odds for the next idea would assume the early choices were typical.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 8,
+          "locator": "p. 8, Conjecture verification by experimentation, choice of four early examples",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 19,
+              "locator": "p. 19, Discussion, which models produced the tested and untested examples"
+            },
+            {
+              "source_id": "anthropic-conjectures",
+              "locator": "Introduction, the public catalogue, preliminary evidence and grant programme"
+            }
+          ]
+        },
+        {
+          "q": "Did Claude get better at finding the same clue twice?",
+          "a": "In an earlier account, a repeat of a broad search missed the original clue. A narrower question helped. Here the researchers gave models the evidence behind each of 270 selected ideas. Getting the same answer from those clues tests a different skill from spotting them in an enormous collection of data.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 38,
+          "locator": "p. 38, Rederivation test, evidence supplied and withheld for each conjecture",
+          "also": [
+            {
+              "source_id": "inside-anthropic-discovery-2026-12-11",
+              "locator": "22:27–23:16 · Durrant and Albert distinguish the original broad search from replaying a narrower question",
+              "clip": {
+                "end": 1396,
+                "start": 1347
+              }
+            },
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 12,
+              "locator": "p. 12, Rederivation, recovering the central claim and the supporting claims"
+            }
+          ]
         }
       ],
       "check": {
@@ -1425,32 +1604,33 @@
       },
       "bullets": [
         {
-          "point": "Neural networks persuaded him:",
-          "text": "early Google Brain results and AlexNet helped persuade Amodei they could tackle unsolved problems.",
+          "point": "Early results persuaded Amodei",
+          "text": "to put neural networks to work on unsolved problems in medicine.",
           "cites": [
             0
           ]
         },
         {
-          "point": "AI now suggests candidates:",
-          "text": "researchers use it to predict how molecules fit together and suggest ones worth testing.",
+          "point": "A promising molecule",
+          "text": "still has to pass lab tests and clinical trials before patients can rely on it.",
           "cites": [
             1,
-            2
-          ]
-        },
-        {
-          "point": "Lab tests still decide:",
-          "text": "laboratory experiments and clinical trials still show what happens in living bodies.",
-          "cites": [
+            2,
             3
           ]
         },
         {
-          "point": "Claude found an unusual pattern,",
-          "text": "Anthropic researchers reported; they were still studying what the biological system did.",
+          "point": "Anthropic selected 270 conjectures",
+          "text": "for its December paper on basic biology.",
           "cites": [
-            4
+            5
+          ]
+        },
+        {
+          "point": "Four early examples",
+          "text": "had preliminary experimental support. How much sooner might a patient benefit?",
+          "cites": [
+            6
           ]
         }
       ]
@@ -1654,6 +1834,14 @@
           "source_id": "anthropic-undercurrents-pdf",
           "pdf_page": 11,
           "locator": "p. 11, Note 8, two starting dates for the same estimate of time saved"
+        },
+        {
+          "q": "Why might a better prediction save time even if the experiment takes just as long?",
+          "a": "An uncertain idea can take several rounds of work to turn into a question with a clear answer. The authors describe one case where the first experiment supported a precise prediction. The time saved could lie in the earlier rounds a lab could skip. We still need a comparison with how that lab would otherwise have worked.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 19,
+          "locator": "p. 19, Discussion, which models produced the tested and untested examples"
         }
       ],
       "connects": [
@@ -3203,6 +3391,35 @@
           "source_id": "anthropic-undercurrents-pdf",
           "pdf_page": 10,
           "locator": "p. 10, Figure 12, videos, animations and games around the release of Opus 5.5"
+        },
+        {
+          "q": "Did the team really do a year’s science in two months?",
+          "a": "Anthropic says its scientists would usually be pleased to have a handful of ideas that strong in a year. That is their recollection. The paper describes seven weeks mainly with one model and another four with its successor. Neither account times a comparable group of scientists working without agents through to confirmation.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 6,
+          "locator": "p. 6, Three months of agentic discovery, before and after the model change",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures",
+              "locator": "Introduction, the public catalogue, preliminary evidence and grant programme"
+            }
+          ]
+        },
+        {
+          "q": "Which date counts as the day of discovery in Figure 2?",
+          "a": "The line dates an idea to its first appearance in the records. A dot marks when it reached the form the authors describe. If a clue turns up on Monday and it takes until Friday to say exactly what it means, the chart can give Monday credit for an idea nobody could yet explain.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 7,
+          "locator": "p. 7, Figure 2c–e and i, lead ratings and the dates of first findings",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 32,
+              "locator": "p. 32, Time course of leads and conjectures, changes between periods and sampling"
+            }
+          ]
         }
       ],
       "notes_first": [
@@ -4643,14 +4860,33 @@
       ]
     },
     "public-updates.s03": {
-      "commentary": "Amodei makes care a condition of reaching the future he wants. In his proposal that means spending time assessing risk, testing safeguards and making the results available to independent reviewers before some of the highest-stakes decisions. A delay helps his case if it gives people time to do that work and act on what they learn.",
+      "commentary": "Amodei makes care a condition of reaching the future he wants. In his proposal that means spending time assessing risk, testing safeguards and making the results available to independent reviewers before some of the highest-stakes decisions. Asked about medicine, Amodei told TIME he thought a safer pace would deliver advances nearly as soon. Three of the four examples Anthropic later reported testing came from older models. If scientists are still testing last month’s ideas, what would they lose by waiting for the next model?",
       "cites": [
         {
+          "source_id": "amodei-part-2",
+          "locator": "Proposed Principles for AI Legislation, items 1–3 and item 5 on blocking unsafe AI",
           "start": 63,
           "end": 241,
-          "quote": "In his proposal that means spending time assessing risk, testing safeguards and making the results available to independent reviewers before some of the highest-stakes decisions.",
-          "source_id": "amodei-part-2",
-          "locator": "Proposed Principles for AI Legislation, items 1–3 and item 5 on blocking unsafe AI"
+          "quote": "In his proposal that means spending time assessing risk, testing safeguards and making the results available to independent reviewers before some of the highest-stakes decisions."
+        },
+        {
+          "source_id": "time-amodei-interview-dec-2026",
+          "locator": "2:22–3:32 · TIME challenges the medical rationale for speed and Amodei explains his priorities",
+          "clip": {
+            "end": 212,
+            "start": 142
+          },
+          "start": 242,
+          "end": 343,
+          "quote": "Asked about medicine, Amodei told TIME he thought a safer pace would deliver advances nearly as soon."
+        },
+        {
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 19,
+          "locator": "p. 19, Discussion, which models produced the tested and untested examples",
+          "start": 344,
+          "end": 427,
+          "quote": "Three of the four examples Anthropic later reported testing came from older models."
         }
       ],
       "questions": [
@@ -4679,7 +4915,78 @@
         "note_ids": [
           "public-updates.s03#r8-1"
         ]
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Would waiting for a safer model have delayed the four results?",
+          "a": "Amodei told TIME he expected medical gains nearly as soon at a safer pace. Here three of the four examples with experimental support came from older models. All six untested examples the paper highlights came after the switch to Model 7. The lab was still checking earlier work. The open question is which promising ideas would have had to wait for the newer model.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 19,
+          "locator": "p. 19, Discussion, which models produced the tested and untested examples",
+          "also": [
+            {
+              "source_id": "time-amodei-interview-dec-2026",
+              "locator": "2:22–3:32 · TIME challenges the medical rationale for speed and Amodei explains his priorities",
+              "clip": {
+                "end": 212,
+                "start": 142
+              }
+            }
+          ]
+        },
+        {
+          "q": "What could an extra month buy if the scientists already have more ideas than they can test?",
+          "a": "A second lab could take up an idea the first group would otherwise leave untouched. That changes which questions get answered, even if each takes just as long. A useful comparison would count how many projects got started because of the grants and how many other projects those labs put aside.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 20,
+          "locator": "p. 20, Discussion, how much remains to be tested and the public catalogue",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures",
+              "locator": "How to apply, awards and publication of results"
+            }
+          ]
+        }
+      ],
+      "bullets": [
+        {
+          "point": "Amodei wants time",
+          "text": "for testing and independent review before important decisions.",
+          "cites": [
+            0
+          ]
+        },
+        {
+          "point": "He expects medical advances",
+          "text": "nearly as soon at a safer pace.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "point": "Older models supplied",
+          "text": "three of the four ideas Anthropic reported testing in its December paper.",
+          "cites": [
+            2
+          ]
+        }
+      ],
+      "connects": [
+        {
+          "sentence_id": "training-delay.s06",
+          "how": "Amodei lists the practical work he expects Anthropic to undertake with the extra time."
+        },
+        {
+          "sentence_id": "oa-commitment.s01",
+          "how": "OpenAI likewise makes continued development conditional on retaining human control."
+        },
+        {
+          "sentence_id": "oa-benefits.s02",
+          "how": "How much did a newer model add when researchers held team size fixed?"
+        }
+      ]
     },
     "public-updates.s04": {
       "commentary": "Douthat asks what people should say about Amodei’s decisions in fifty or five hundred years. Amodei expects some to look mistaken. Just before that, he gives three different answers a careful person might have given to the same question about sharing a discovery. For a reader looking back, the most useful part of a public update might be the alternative the company turned down and why it did so.",
@@ -4844,6 +5151,32 @@
               "locator": "Does this change Jack’s thinking about AI policy in 2024? The difficulty of taking powers back"
             }
           ]
+        },
+        {
+          "q": "If another lab finds nothing, will we hear about it?",
+          "a": "Anthropic asks grantees to share results even when they find no effect. The agreement calls for reasonable efforts within six months to share publicly or send Anthropic a short progress report. The recipient can withhold information it considers unsafe to share. An empty space in the public record could mean several things.",
+          "for": "",
+          "source_id": "anthropic-conjectures-terms",
+          "locator": "Exhibit A §6, public results, the six-month progress report and safety exception",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures",
+              "locator": "How to apply, awards and publication of results"
+            }
+          ]
+        },
+        {
+          "q": "What would a fair tally of the grants show?",
+          "a": "Start with each award and its date. Keep a place for it even if nothing appears in public. Separate an inconclusive result from evidence against the idea, work still in progress and a missing report. Otherwise the most visible successes can stand in for the whole programme.",
+          "for": "",
+          "source_id": "anthropic-conjectures-terms",
+          "locator": "Exhibit A §6, public results, the six-month progress report and safety exception",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-terms",
+              "locator": "§§4.1–4.2, selection criteria and safety review"
+            }
+          ]
         }
       ],
       "check": {
@@ -4868,6 +5201,10 @@
         {
           "sentence_id": "race-to-the-top.s04",
           "how": "Compare the choice to do the research with the choice of whom to tell once the result was in hand."
+        },
+        {
+          "sentence_id": "oa-benefits.s04",
+          "how": "What can the funder decide about a scientist’s right to publish?"
         }
       ],
       "other_essay": {
@@ -10304,6 +10641,29 @@
           "source_id": "anthropic-scaling-agents-pdf",
           "pdf_page": 10,
           "locator": "p. 10, Figures 6 and 7, estimated task length and open-ended work"
+        },
+        {
+          "q": "Where did the estimate of two months for one agent come from?",
+          "a": "The paper estimates that one agent would need about two months to match a day’s haul of highly rated leads from 100 agents. The longer runs behind that estimate lasted 54 to 124 hours. The authors extended the curves at three possible rates. The two months are the middle estimate.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 38,
+          "locator": "p. 38, Controlled campaigns, extrapolating from runs lasting 54 to 124 hours",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 13,
+              "locator": "p. 13, Figure 4g–h, highly rated leads per token and estimated time by team size"
+            }
+          ]
+        },
+        {
+          "q": "Did a hundred agents find everything a smaller team found?",
+          "a": "No. In a separate run, a hundred agents recovered most of the highly rated leads that smaller teams found. Figure 7f in the supplement shows what they missed too. Sending more agents can raise the total while leaving something valuable undiscovered.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 49,
+          "locator": "p. 49, Supplementary Figure 7c–f, time, output tokens and overlap between teams"
         }
       ],
       "check": {
@@ -10643,6 +11003,47 @@
             {
               "source_id": "amodei-part-2",
               "locator": "A Speed Limit to Prevent Full RSI, successive models building their own successors"
+            }
+          ]
+        },
+        {
+          "q": "Who decided to look into a shark’s sense of smell?",
+          "a": "An agent finishing a search about salt glands noticed something odd about genes active in the nose. The detour came from the agent. People had given it room to follow surprises and later chose which claims to publish. That is one way a machine can surprise its supervisor, as Jack Clark describes, while people still decide what work to pursue.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 16,
+          "locator": "p. 16, Candidate receptors in sharks, earlier reports and the proposed link to smell",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures",
+              "locator": "Making conjectures with Claude, chance findings, criticism and review"
+            },
+            {
+              "source_id": "clark-sky-news-2026-12-15",
+              "locator": "3:28–4:09 · The student who can set out alone and the people who still set up the work",
+              "clip": {
+                "end": 249,
+                "start": 208
+              }
+            }
+          ]
+        },
+        {
+          "q": "What did agents manage in a day without a person steering them?",
+          "a": "They found leads that scored highly even when nobody advised them during the search. People had chosen the data and told the agents what made a lead interesting. In Amodei’s example a model would also have to build its successor and pass that responsibility on. These searches ended with proposed findings.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 12,
+          "locator": "p. 12, Controlled searches, model capability and team size",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 37,
+              "locator": "p. 37, Controlled campaigns, repeated runs, checks and weighting"
+            },
+            {
+              "source_id": "amodei-part-2",
+              "locator": "The waiting period proposal, description of the far end of the spectrum"
             }
           ]
         }
@@ -11006,6 +11407,10 @@
         {
           "sentence_id": "oa-limits.s01",
           "how": "A person could direct every generation while the gap between the model and its human reviewers kept growing."
+        },
+        {
+          "sentence_id": "oa-measurement.s01",
+          "how": "Would the same model get a different score if a lab ran a hundred copies?"
         }
       ],
       "questions_add": [
@@ -11069,6 +11474,14 @@
             }
           ],
           "for": ""
+        },
+        {
+          "q": "What changes if every team has the same writing budget?",
+          "a": "Compare the same teams twice. In panel c, stop them after the same number of hours. In panels d and e, stop them after they have written the same amount of text. The hundred-agent team gets ahead early by the clock but trails smaller teams at some equal text budgets. The graphs give no price for a confirmed finding.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 49,
+          "locator": "p. 49, Supplementary Figure 7c–f, time, output tokens and overlap between teams"
         }
       ],
       "notes_first": [
@@ -11548,6 +11961,36 @@
               "source_id": "anthropic-scaling-agents-pdf",
               "locator": "p. 20, Preparing for many more agent teams, reading time and automated checks",
               "pdf_page": 20
+            }
+          ]
+        },
+        {
+          "q": "Did the winning model also judge the competition?",
+          "a": "Yes. Model 7 graded the one-day searches. The researchers removed clues about the author and asked other Claude models to grade a sample again. All six graders put Model 7 ahead of Mythos 5.2 on highly rated leads per token. That checks whether the ranking depends on one grader. The models could still share a blind spot.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 49,
+          "locator": "p. 49, Supplementary Figure 7g–i, comparing six grading models",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 37,
+              "locator": "p. 37, Controlled campaigns, repeated runs, checks and weighting"
+            }
+          ]
+        },
+        {
+          "q": "How could someone check what the reviewers missed?",
+          "a": "Pick some leads at random from those that never reached the forum. Ask scientists who do not know which leads the agents preferred to compare them with the ones that got through. The paper describes how reviewers chose the final list. This extra comparison would tell us more about the cost of filtering.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 32,
+          "locator": "p. 32, Lead ranking and conjecture selection, review by 17 scientists",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 3,
+              "locator": "p. 3, Lead generation, from distinct leads to 270 conjectures"
             }
           ]
         }
@@ -18775,21 +19218,37 @@
       }
     },
     "oa-purpose.s02": {
-      "commentary": "Superintelligence means AI that exceeds people across a broad range of intellectual tasks. Suppose an engineer can now design a bridge that used to take a team. That gives her more scope to act. If nobody can judge the next design before it is built, the same advance could cost people control. OpenAI gives that concern as a reason to limit how far ahead of people AI may get.",
+      "commentary": "Superintelligence means AI that exceeds people across a broad range of intellectual tasks. OpenAI wants AI to give people more power over their own lives. It also wants a limit on how far ahead of people AI may get. Consider a scientist who can now follow a clue she would never have had time to notice. In a later study at Anthropic, agents posted about 60,000 leads for people to consider. Seventeen scientists reviewed roughly 690 highly ranked leads. If she has to rely on a model to pick which leads to read, who sets her research agenda?",
       "cites": [
         {
+          "source_id": "r10-newcomer-openai-levels-agi",
+          "locator": "Sections 3 and 4: generality, performance and artificial superintelligence",
           "start": 0,
           "end": 90,
-          "quote": "Superintelligence means AI that exceeds people across a broad range of intellectual tasks.",
-          "source_id": "r10-newcomer-openai-levels-agi",
-          "locator": "Sections 3 and 4: generality, performance and artificial superintelligence"
+          "quote": "Superintelligence means AI that exceeds people across a broad range of intellectual tasks."
         },
         {
-          "start": 295,
-          "end": 377,
-          "quote": "OpenAI gives that concern as a reason to limit how far ahead of people AI may get.",
           "source_id": "openai-human-control",
-          "locator": "Opening paragraph and first principle, the limit relative to people"
+          "locator": "Opening paragraph and first principle, the limit relative to people",
+          "start": 91,
+          "end": 215,
+          "quote": "OpenAI wants AI to give people more power over their own lives. It also wants a limit on how far ahead of people AI may get."
+        },
+        {
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 3,
+          "locator": "p. 3, Lead generation, from distinct leads to 270 conjectures",
+          "start": 304,
+          "end": 391,
+          "quote": "In a later study at Anthropic, agents posted about 60,000 leads for people to consider."
+        },
+        {
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 32,
+          "locator": "p. 32, Lead ranking and conjecture selection, review by 17 scientists",
+          "start": 392,
+          "end": 454,
+          "quote": "Seventeen scientists reviewed roughly 690 highly ranked leads."
         }
       ],
       "questions": [
@@ -18902,6 +19361,63 @@
           "source_id": "anthropic-undercurrents-pdf",
           "pdf_page": 10,
           "locator": "p. 10, Customer service requests and global call-centre employment"
+        },
+        {
+          "q": "If a model recovered the main claim 99.7% of the time, why bother testing it?",
+          "a": "Anthropic gave Model 7 the data behind each selected conjecture, with names removed. An AI judge checked whether the answer included the central claim. A person who hands you the evidence about a shark’s nose can see whether you reach the same explanation. You can both reach it and both be wrong.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 12,
+          "locator": "p. 12, Rederivation, recovering the central claim and the supporting claims",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 38,
+              "locator": "p. 38, Rederivation test, evidence supplied and withheld for each conjecture"
+            },
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 16,
+              "locator": "p. 16, Candidate receptors in sharks, earlier reports and the proposed link to smell"
+            }
+          ]
+        },
+        {
+          "q": "Did the model just remember the answer?",
+          "a": "With the data and tools withheld, Model 7 gave the central claim for only one conjecture. That matters because a model that could recite the answers from memory would need little help. In the main test the researchers had already picked out the relevant evidence. Finding it in the first place was a different task.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 50,
+          "locator": "p. 50, Supplementary Figure 8b–f, what models recovered with and without the data",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 12,
+              "locator": "p. 12, Rederivation, recovering the central claim and the supporting claims"
+            },
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 38,
+              "locator": "p. 38, Rederivation test, evidence supplied and withheld for each conjecture"
+            }
+          ]
+        },
+        {
+          "q": "Who makes the safety decision once a lab has funding?",
+          "a": "Anthropic reviews applications for safety and can decline to fund them. The institution remains responsible for the approvals its work needs. It also decides what information would be unsafe to make public. Those decisions belong to different people at different points in the project.",
+          "for": "",
+          "source_id": "anthropic-conjectures-terms",
+          "locator": "§§4.1–4.2, selection criteria and safety review",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-terms",
+              "locator": "§6.2 and Exhibit A §3, ownership, research decisions and publication"
+            },
+            {
+              "source_id": "anthropic-conjectures-terms",
+              "locator": "Exhibit A §6, public results, the six-month progress report and safety exception"
+            }
+          ]
         }
       ],
       "connects": [
@@ -18924,6 +19440,10 @@
         {
           "sentence_id": "public-updates.s02",
           "how": "When one person can now do the work of a team, who gets the extra income?"
+        },
+        {
+          "sentence_id": "personal-motivation.s02",
+          "how": "Follow one idea from an unexpected observation about a shark to a proposed explanation."
         }
       ],
       "check": {
@@ -18932,7 +19452,36 @@
         "note_ids": [
           "oa-purpose.s02#r8-1"
         ]
-      }
+      },
+      "bullets": [
+        {
+          "point": "OpenAI wants people",
+          "text": "to stay in control even as AI surpasses them at many tasks.",
+          "cites": [
+            0,
+            1
+          ]
+        },
+        {
+          "point": "Anthropic’s agents posted",
+          "text": "about 60,000 research leads to a forum.",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "point": "Seventeen scientists reviewed",
+          "text": "roughly 690 highly ranked leads.",
+          "cites": [
+            3
+          ]
+        },
+        {
+          "point": "Who chose",
+          "text": "which ideas the scientists would see?",
+          "cites": []
+        }
+      ]
     },
     "oa-benefits.s01": {
       "commentary": "OpenAI and Ligo Biosciences later found that GPT-6.2 Astra could reconstruct some molecular structures from existing microscope data at a level comparable to the expert reference. Scientists still had to collect the data. In the first report from Sweden’s MASAI trial, AI-supported mammogram reading reduced the screen-reading workload by 44.3%. A hospital deciding whether patients will get treatment sooner would also need to know how long they wait for the next appointment. The benefit depends on which step was slowing the work down.",
@@ -19355,6 +19904,61 @@
           "source_id": "anthropic-undercurrents-pdf",
           "pdf_page": 10,
           "locator": "p. 10, One-off commissions and the other work involved in making a film"
+        },
+        {
+          "q": "Did the newer model find ten times as many discoveries?",
+          "a": "After Anthropic switched models, the team counted about ten times as many highly rated leads per billion units of text the models wrote. The data, instructions and number of agents changed too. The team could date the text use for only part of the work. For a cleaner comparison, turn to the separate one-day searches.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 6,
+          "locator": "p. 6, Three months of agentic discovery, before and after the model change",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 32,
+              "locator": "p. 32, Time course of leads and conjectures, changes between periods and sampling"
+            },
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 12,
+              "locator": "p. 12, Controlled searches, model capability and team size"
+            }
+          ]
+        },
+        {
+          "q": "How could the team tell whether a smarter model helped at the same team size?",
+          "a": "Anthropic gave six models the same time on each of three collections of data. With 30 agents, Model 7 produced the most highly rated leads in all three. The authors also counted leads per token, a unit of text. That helps separate the model’s performance from how much it wrote. A lab still has to find out which ideas hold up.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 12,
+          "locator": "p. 12, Controlled searches, model capability and team size",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 37,
+              "locator": "p. 37, Controlled campaigns, repeated runs, checks and weighting"
+            },
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 32,
+              "locator": "p. 32, Rubric rating of leads, significance on the assumption that a claim holds"
+            }
+          ]
+        },
+        {
+          "q": "Does twice the output mean results arrive twice as fast?",
+          "a": "In Anthropic’s earlier study, a larger team posted twice as many results over the same number of hours on one project. Each question still took about three to four hours. Claude Conjectures measures time to a given number of highly rated leads. Neither measure tells a scientist how long she will wait for an answer to her particular question.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 13,
+          "locator": "p. 13, Figure 4g–h, highly rated leads per token and estimated time by team size",
+          "also": [
+            {
+              "source_id": "anthropic-scaling-agents-pdf",
+              "locator": "p. 19, Figure 15, results per question as team size changed during one project",
+              "pdf_page": 19
+            }
+          ]
         }
       ],
       "connects": [
@@ -19592,6 +20196,36 @@
               "locator": "p. 12, Note 21, who could observe hiring and the uncertainty around changes"
             }
           ]
+        },
+        {
+          "q": "Has Anthropic spent $100 million on these experiments?",
+          "a": "That figure is the announced ceiling. Anthropic commits to no minimum number of awards. An initial grant offers an institution $120,000 in cash, including up to $20,000 for indirect costs. The separate $100,000 in Claude credits has no cash value and the recipient can decline it.",
+          "for": "",
+          "source_id": "anthropic-conjectures-terms",
+          "locator": "§§1.2 and 5.1–5.3, selection, cash and Claude credits",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures",
+              "locator": "Introduction, the public catalogue, preliminary evidence and grant programme"
+            },
+            {
+              "source_id": "anthropic-conjectures",
+              "locator": "How to apply, awards and publication of results"
+            }
+          ]
+        },
+        {
+          "q": "Does a lab have to confirm the idea to get more funding?",
+          "a": "The terms let a recipient request more money after sharing progress publicly. They promise no further award. When selecting projects, Anthropic says it values a clear answer either way and a record of sharing negative or inconclusive findings. An experiment that rules an idea out can meet that aim.",
+          "for": "",
+          "source_id": "anthropic-conjectures-terms",
+          "locator": "§5.4, public progress and requests for additional funding",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-terms",
+              "locator": "§§4.1–4.2, selection criteria and safety review"
+            }
+          ]
         }
       ],
       "connects": [
@@ -19821,6 +20455,19 @@
           "source_id": "anthropic-undercurrents-pdf",
           "pdf_page": 9,
           "locator": "p. 9, Figure 11, fall computing enrolment and spring changes by major"
+        },
+        {
+          "q": "Can Anthropic stop a grantee publishing a result it dislikes?",
+          "a": "The grant agreement gives the recipient responsibility for the research. Anthropic has no right under that agreement to approve or delay publication. The recipient institution owns the results. Anthropic still chooses which proposals to fund in the first place.",
+          "for": "",
+          "source_id": "anthropic-conjectures-terms",
+          "locator": "§6.2 and Exhibit A §3, ownership, research decisions and publication",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-terms",
+              "locator": "§§4.1–4.2, selection criteria and safety review"
+            }
+          ]
         }
       ],
       "check": {
@@ -20011,6 +20658,32 @@
             "start": 1052,
             "end": 1110
           }
+        },
+        {
+          "q": "Does a researcher need a Claude account to test a public conjecture?",
+          "a": "Anyone can test one outside the grant programme. To apply for funding, a researcher needs an eligible institution’s approval and access to an eligible Claude Team or Enterprise plan through it. The terms say the account is for administration and carries no weight in selection.",
+          "for": "",
+          "source_id": "anthropic-conjectures-terms",
+          "locator": "§§1.1–1.3 and 2.2–2.6, open testing and grant eligibility",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures",
+              "locator": "How to apply, awards and publication of results"
+            }
+          ]
+        },
+        {
+          "q": "Can a second lab still check the same idea?",
+          "a": "Yes. Once Anthropic selects an application or begins testing the idea itself, it closes that conjecture to new applications. A second group can still work on it independently. A count of funded groups would miss those checks.",
+          "for": "",
+          "source_id": "anthropic-conjectures-terms",
+          "locator": "§§3.2 and 3.7, prior findings and when applications close",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-terms",
+              "locator": "§§1.1–1.3 and 2.2–2.6, open testing and grant eligibility"
+            }
+          ]
         }
       ],
       "connects": [
@@ -20029,6 +20702,10 @@
         {
           "sentence_id": "fn-1.s01",
           "how": "A lab without a leading model can still produce a safety test the leader uses."
+        },
+        {
+          "sentence_id": "public-updates.s04",
+          "how": "Which results will an outsider be able to check?"
         }
       ],
       "check": {
@@ -21407,6 +22084,36 @@
           "source_id": "anthropic-scaling-agents-pdf",
           "pdf_page": 20,
           "locator": "p. 20, Preparing for many more agent teams, reading time, checks and corrections"
+        },
+        {
+          "q": "How much of the search did people actually review?",
+          "a": "An estimated 2,000 leads attracted some human attention on the forum. A link or a reaction counted. The authors separately describe 17 scientists reviewing roughly 690 highly ranked leads. Even a careful review of the shortlist could miss an important lead that the agents never passed on.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 32,
+          "locator": "p. 32, Lead ranking and conjecture selection, review by 17 scientists",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 3,
+              "locator": "p. 3, Lead generation, from distinct leads to 270 conjectures"
+            }
+          ]
+        },
+        {
+          "q": "What did a top score mean?",
+          "a": "The grader assumed the broadest claim the observations could support was true and asked how much it would matter. A four or five on that scale meant a potentially important finding. Scientists also considered how likely a claim was to hold when they chose what to publish.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 32,
+          "locator": "p. 32, Rubric rating of leads, significance on the assumption that a claim holds",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 32,
+              "locator": "p. 32, Lead ranking and conjecture selection, review by 17 scientists"
+            }
+          ]
         }
       ],
       "check": {
@@ -22224,6 +22931,25 @@
               "source_id": "anthropic-scaling-agents-pdf",
               "pdf_page": 13,
               "locator": "p. 13, Team scaling factor and the cost of reaching two different scores"
+            }
+          ]
+        },
+        {
+          "q": "Would a hundred copies of one model look different on a test of scientific work?",
+          "a": "Each copy can have the same score for predicting the next piece of text. In Anthropic’s one-day searches the larger teams found more highly rated leads. A rule based on the model’s score alone could give the same answer for a single copy and for the whole team. OpenAI explicitly proposes using other tests alongside perplexity.",
+          "for": "",
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 13,
+          "locator": "p. 13, Figure 4g–h, highly rated leads per token and estimated time by team size",
+          "also": [
+            {
+              "source_id": "anthropic-conjectures-pdf",
+              "pdf_page": 12,
+              "locator": "p. 12, Controlled searches, model capability and team size"
+            },
+            {
+              "source_id": "s-1902045a74",
+              "locator": "Perplexity of fixed-length models, definition and equation"
             }
           ]
         }
@@ -23961,6 +24687,20 @@
         "source_id": "anthropic-dec10-rd-update",
         "pdf_page": 12,
         "locator": "p. 12, §2.2.1, the idea first considered in 2025 and the limits of the researcher interviews"
+      },
+      {
+        "id": "recursive-speed-limit.s02#one-agent",
+        "heading": "The estimate for one agent",
+        "text": "To estimate how long one agent would take to match a larger team, the researchers extended curves from runs lasting 54 to 124 hours using three possible growth rates.",
+        "tells": "The study illustrates how parallel work could speed up a search. The lone agent’s finishing time depends on how fast new ideas keep coming.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-conjectures-pdf",
+        "pdf_page": 38,
+        "locator": "p. 38, Controlled campaigns, extrapolating from runs lasting 54 to 124 hours"
       }
     ],
     "recursive-speed-limit.s05": [
@@ -24325,6 +25065,19 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "locator": "p. 85, §4.1.1.4.7, the simulated message board and what counts as a commitment",
         "pdf_page": 86
+      },
+      {
+        "id": "oa-benefits.s04#publication",
+        "heading": "The funder cannot delay publication",
+        "text": "Anthropic’s grant agreement gives the recipient responsibility for the research and gives the funder no right to approve or delay publication.",
+        "tells": "The scientist’s freedom to report an unwelcome result is one concrete test of who controls the work.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "anthropic-conjectures-terms",
+        "locator": "§6.2 and Exhibit A §3, ownership, research decisions and publication"
       }
     ],
     "oa-competition.s02": [
@@ -24919,6 +25672,19 @@
           "start": 660,
           "end": 730
         }
+      },
+      {
+        "id": "public-updates.s04#six-months",
+        "heading": "What the public might see after six months",
+        "text": "A recipient can meet the agreement’s reporting provision by sending a progress report to Anthropic. It can withhold information it considers unsafe to share publicly.",
+        "tells": "A catalogue of public findings can miss projects that stalled, reported privately or never reached a firm conclusion.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "anthropic-conjectures-terms",
+        "locator": "Exhibit A §6, public results, the six-month progress report and safety exception"
       }
     ],
     "race-to-the-top.s02": [
@@ -25051,6 +25817,20 @@
         "source_id": "anthropic-undercurrents-pdf",
         "pdf_page": 5,
         "locator": "p. 5, Figure 5, April and October estimates and the April 2027 prediction"
+      },
+      {
+        "id": "oa-benefits.s02#same-size",
+        "heading": "A different model with the same number of agents",
+        "text": "With 30 agents working for a day, Model 7 produced the most highly rated leads on each of three collections of data. Anthropic compared six models.",
+        "tells": "This gives OpenAI’s case for smarter models a concrete test. The next comparison is how many of those leads other scientists can confirm.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-conjectures-pdf",
+        "pdf_page": 12,
+        "locator": "p. 12, Controlled searches, model capability and team size"
       }
     ],
     "oa-limits.s03": [
@@ -25108,6 +25888,20 @@
         "source_id": "anthropic-scaling-agents-pdf",
         "pdf_page": 20,
         "locator": "p. 20, Preparing for many more agent teams, reading time, checks and corrections"
+      },
+      {
+        "id": "oa-limits.s03#significance",
+        "heading": "How the team rated the significance of an idea",
+        "text": "The model grading each lead took the broadest claim the evidence could support as true for the purpose of rating its significance.",
+        "tells": "If a reviewer reads a high score as confidence in the claim, the score answers a different question from the one the reviewer has in mind.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-conjectures-pdf",
+        "pdf_page": 32,
+        "locator": "p. 32, Rubric rating of leads, significance on the assumption that a claim holds"
       }
     ],
     "oa-safeguards.s01": [
@@ -25167,6 +25961,20 @@
         "source_id": "anthropic-scaling-agents-pdf",
         "pdf_page": 15,
         "locator": "p. 15, Figure 11, elapsed time and output tokens at matched scores across 14 tests"
+      },
+      {
+        "id": "oa-measurement.s01#one-hundred",
+        "heading": "A day with a hundred agents",
+        "text": "Anthropic estimates that matching a day’s output of highly rated leads from 100 agents could take one agent about two months. Both use Model 7.",
+        "tells": "A test of how well one model predicts text leaves open what many copies can accomplish together.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-conjectures-pdf",
+        "pdf_page": 13,
+        "locator": "p. 13, Figure 4g–h, highly rated leads per token and estimated time by team size"
       }
     ],
     "oa-reported-pause.s01": [
@@ -25457,6 +26265,19 @@
         ],
         "source_id": "clark-import-ai-476",
         "locator": "Research taste, the fixed problem in TasteVal and Clark’s revised forecast"
+      },
+      {
+        "id": "recursive-speed-limit.s04#detour",
+        "heading": "An agent changes the question",
+        "text": "An agent investigating salt glands noticed a group of genes active in a shark’s nose. Another agent investigating a claim about sloths happened on a clue about hippos.",
+        "tells": "Following a surprise shows discretion over what to investigate next. Amodei’s example also requires a model to build a successor that can do the same.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-conjectures",
+        "locator": "Making conjectures with Claude, chance findings, criticism and review"
       }
     ],
     "recursive-speed-limit.s08": [
@@ -26232,6 +27053,20 @@
           "start": 183,
           "end": 309
         }
+      },
+      {
+        "id": "personal-motivation.s01#shark",
+        "heading": "A clue in a shark’s nose",
+        "text": "Earlier studies had listed some of the genes or their relatives. The authors suggest the family may help sharks smell because they found evidence of activity in the nose.",
+        "tells": "An unfamiliar connection can be valuable even if someone else has already described both pieces. The proposed function still needs testing.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-conjectures-pdf",
+        "pdf_page": 16,
+        "locator": "p. 16, Candidate receptors in sharks, earlier reports and the proposed link to smell"
       }
     ],
     "personal-motivation.s02": [
@@ -26282,6 +27117,20 @@
         "source_id": "anthropic-scaling-agents-pdf",
         "pdf_page": 17,
         "locator": "p. 17, Figure 13, predicted scores and the time still needed for laboratory tests"
+      },
+      {
+        "id": "personal-motivation.s02#conjectures",
+        "heading": "What reached the scientists",
+        "text": "From about 2.3 million distinct leads, agents posted an estimated 60,000 for people to consider. Anthropic’s team selected 270 conjectures for the paper.",
+        "tells": "The numbers describe how far ideas travelled through a review process. To measure time saved, follow one question through to an answer.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-conjectures-pdf",
+        "pdf_page": 3,
+        "locator": "p. 3, Lead generation, from distinct leads to 270 conjectures"
       }
     ],
     "safety-levers.s06": [
@@ -26660,6 +27509,20 @@
         "source_id": "anthropic-undercurrents-pdf",
         "pdf_page": 5,
         "locator": "p. 5, Figure 4, work conversations by occupation and the example of a sales bot"
+      },
+      {
+        "id": "oa-purpose.s02#shortlist",
+        "heading": "The choice of questions for scientists",
+        "text": "Agents flagged promising leads. Seventeen scientists reviewed about 690 highly ranked ones. People and Claude both scored the ideas, and people chose the final list.",
+        "tells": "A scientist can have the final say and still depend on a model to decide what merits a look.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-conjectures-pdf",
+        "pdf_page": 32,
+        "locator": "p. 32, Lead ranking and conjecture selection, review by 17 scientists"
       }
     ],
     "oa-commitment.s02": [
@@ -26839,6 +27702,22 @@
         "source_id": "anthropic-undercurrents-pdf",
         "pdf_page": 7,
         "locator": "p. 7, What might be ahead for jobs, first-time workers and recent graduates"
+      }
+    ],
+    "public-updates.s03": [
+      {
+        "id": "public-updates.s03#early-tests",
+        "heading": "The wait for a first experiment",
+        "text": "Three of the four examples with experimental support came from older models. All six untested examples highlighted in the paper came after the team switched to Model 7.",
+        "tells": "The gap between finding a lead and testing it matters when estimating how much a slower release would delay benefits.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-conjectures-pdf",
+        "pdf_page": 19,
+        "locator": "p. 19, Discussion, which models produced the tested and untested examples"
       }
     ]
   },
@@ -30568,6 +31447,106 @@
         "case-for-pacing.s01",
         "personal-motivation.s04",
         "oa-benefits.s01"
+      ]
+    },
+    {
+      "id": "anthropic-conjectures-2026-12-17",
+      "start": "2026-12-17",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Anthropic",
+      "title": "Anthropic opens Claude Conjectures to outside scientists",
+      "text": "Anthropic publishes a catalogue of ideas from searches by Claude agents. The paper describes 270 conjectures that scientists selected and reports experimental support for four early examples. Anthropic offers up to $100 million for researchers to pursue the ideas.",
+      "limit": "The four early tests tell us little about the odds for a conjecture chosen at random. The funding figure is a ceiling. A lab can report progress privately at six months.",
+      "sources": [
+        {
+          "source_id": "anthropic-conjectures",
+          "locator": "Introduction, the public catalogue, preliminary evidence and grant programme"
+        },
+        {
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 3,
+          "locator": "p. 3, Lead generation, from distinct leads to 270 conjectures"
+        },
+        {
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 32,
+          "locator": "p. 32, Lead ranking and conjecture selection, review by 17 scientists"
+        },
+        {
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 8,
+          "locator": "p. 8, Conjecture verification by experimentation, choice of four early examples"
+        },
+        {
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 19,
+          "locator": "p. 19, Discussion, which models produced the tested and untested examples"
+        },
+        {
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 12,
+          "locator": "p. 12, Controlled searches, model capability and team size"
+        },
+        {
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 13,
+          "locator": "p. 13, Figure 4g–h, highly rated leads per token and estimated time by team size"
+        },
+        {
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 38,
+          "locator": "p. 38, Controlled campaigns, extrapolating from runs lasting 54 to 124 hours"
+        },
+        {
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 16,
+          "locator": "p. 16, Candidate receptors in sharks, earlier reports and the proposed link to smell"
+        },
+        {
+          "source_id": "anthropic-conjectures-pdf",
+          "pdf_page": 20,
+          "locator": "p. 20, Discussion, how much remains to be tested and the public catalogue"
+        },
+        {
+          "source_id": "anthropic-conjectures-terms",
+          "locator": "§6.2 and Exhibit A §3, ownership, research decisions and publication"
+        },
+        {
+          "source_id": "anthropic-conjectures-terms",
+          "locator": "Exhibit A §6, public results, the six-month progress report and safety exception"
+        },
+        {
+          "source_id": "anthropic-conjectures-terms",
+          "locator": "§§1.2 and 5.1–5.3, selection, cash and Claude credits"
+        },
+        {
+          "source_id": "anthropic-conjectures",
+          "locator": "How to apply, awards and publication of results"
+        },
+        {
+          "source_id": "anthropic-conjectures",
+          "locator": "Making conjectures with Claude, chance findings, criticism and review"
+        }
+      ],
+      "sentences": [
+        "personal-motivation.s02",
+        "public-updates.s03",
+        "recursive-speed-limit.s04",
+        "public-updates.s04",
+        "oa-benefits.s02",
+        "oa-purpose.s02",
+        "oa-benefits.s04"
+      ],
+      "context": [
+        "personal-motivation.s01",
+        "case-for-pacing.s01",
+        "recursive-speed-limit.s02",
+        "oa-measurement.s01",
+        "oa-limits.s03",
+        "oa-competition.s02"
       ]
     }
   ],
@@ -34918,7 +35897,10 @@
         "personal-motivation.s03#output-hour",
         "public-updates.s02#labour-share",
         "case-for-pacing.s03#remote-work",
-        "public-updates.s02#expected-pay"
+        "public-updates.s02#expected-pay",
+        "personal-motivation.s02#conjectures",
+        "personal-motivation.s01#shark",
+        "public-updates.s03#early-tests"
       ],
       "bank-precedent": [
         "embedded-evaluators.s04#r8-1",
@@ -35005,7 +35987,9 @@
         "oa-purpose.s02#right-answer",
         "oa-purpose.s02#awareness",
         "oa-purpose.s02#sales-bot",
-        "oa-purpose.s01#degree-choice"
+        "oa-purpose.s01#degree-choice",
+        "oa-purpose.s02#shortlist",
+        "oa-benefits.s04#publication"
       ],
       "oa-ai-benefits": [
         "oa-benefits.s01#value-of-work",
@@ -35015,7 +35999,8 @@
         "oa-benefits.s01#new-use",
         "oa-benefits.s01#one-microscope",
         "oa-benefits.s02#animation",
-        "oa-benefits.s02#task-share"
+        "oa-benefits.s02#task-share",
+        "oa-benefits.s02#same-size"
       ],
       "oa-compete-coordinate": [
         "oa-competition.s05#dec1",
@@ -35054,7 +36039,8 @@
         "oa-measurement.s01#astra-effort",
         "oa-measurement.s01#r8-5",
         "oa-measurement.s01#r8-3",
-        "oa-measurement.s01#same-model-teams"
+        "oa-measurement.s01#same-model-teams",
+        "oa-measurement.s01#one-hundred"
       ],
       "oa-monitorability": [
         "oa-measurement.s02#counting",
@@ -35115,7 +36101,8 @@
         "oa-limits.s03#openworlds",
         "oa-limits.s03#r8-1",
         "oa-limits.s03#astra-eval",
-        "oa-limits.s03#checking-effort"
+        "oa-limits.s03#checking-effort",
+        "oa-limits.s03#significance"
       ],
       "oa-standard-design": [
         "oa-safeguards.s03#case-mix",
@@ -35160,7 +36147,9 @@
         "recursive-speed-limit.s03#two-clocks",
         "recursive-speed-limit.s04#platform-fix",
         "recursive-speed-limit.s04#problem-given",
-        "recursive-speed-limit.s06#permission"
+        "recursive-speed-limit.s06#permission",
+        "recursive-speed-limit.s04#detour",
+        "recursive-speed-limit.s02#one-agent"
       ],
       "safety-review-methods": [
         "algorithm-safety-review.s01#earlier-build",
@@ -35194,7 +36183,8 @@
         "public-updates.s01#risk-rd",
         "public-updates.s01#r8-1",
         "public-updates.s04#powers",
-        "public-updates.s04#disclosure"
+        "public-updates.s04#disclosure",
+        "public-updates.s04#six-months"
       ],
       "hiring-pressure": [
         "competition-mechanism.s03#1",
@@ -36274,6 +37264,14 @@
         {
           "text": "Much of the fall in employees’ share of income was also concentrated in highly exposed industries. To see whether poorer households gained, follow their earnings and the prices they pay.",
           "note": "public-updates.s02#labour-share"
+        },
+        {
+          "text": "What part of discovery gets faster? In Claude Conjectures, scientists could choose among thousands of leads. They still had to decide which ones deserved time in a lab.",
+          "note": "personal-motivation.s02#conjectures"
+        },
+        {
+          "text": "The four early examples with experimental support came mostly from older models. To judge the cost of waiting for a new model, ask which experiments would have had to wait too.",
+          "note": "public-updates.s03#early-tests"
         }
       ],
       "oa-human-control": [
@@ -36295,6 +37293,14 @@
         {
           "text": "A sales worker can now build a bot to answer customers. Who decides what it can promise, and who can change those instructions?",
           "note": "oa-purpose.s02#sales-bot"
+        },
+        {
+          "text": "Who picks the shortlist? Anthropic’s scientists chose the final 270 conjectures, after agents had filtered a much larger set of ideas.",
+          "note": "oa-purpose.s02#shortlist"
+        },
+        {
+          "text": "One power is explicit in Anthropic’s grant agreement. The funder cannot delay publication of a result it dislikes.",
+          "note": "oa-benefits.s04#publication"
         }
       ],
       "oa-ai-benefits": [
@@ -36317,6 +37323,10 @@
         {
           "text": "For a small business, making its own tutorial could replace a commission or make a first tutorial affordable. A count of new videos would look the same in both cases.",
           "note": "oa-benefits.s02#animation"
+        },
+        {
+          "text": "Holding the size of the team fixed, Anthropic’s strongest model found more ideas that scored highly. How many would change what scientists know once tested?",
+          "note": "oa-benefits.s02#same-size"
         }
       ],
       "oa-compete-coordinate": [
@@ -36408,6 +37418,10 @@
         {
           "text": "In Anthropic’s team tests even the same model reached a target much sooner when more copies worked together. OpenAI leaves room for other evaluations. A timed team task would test what those copies can accomplish by a deadline.",
           "note": "oa-measurement.s01#same-model-teams"
+        },
+        {
+          "text": "A hundred copies can search at once without changing the underlying model’s perplexity. Which team size should an evaluation allow?",
+          "note": "oa-measurement.s01#one-hundred"
         }
       ],
       "oa-monitorability": [
@@ -36795,6 +37809,10 @@
         {
           "text": "Anthropic counts how often an agent corrects itself. A session with one correction and several missed mistakes still counts as a session with a correction.",
           "note": "oa-limits.s03#checking-effort"
+        },
+        {
+          "text": "A score for how important an idea would be if true helps a busy scientist choose what to read. The scientist still has to ask how likely it is to be true.",
+          "note": "oa-limits.s03#significance"
         }
       ],
       "oa-standard-design": [
@@ -36894,6 +37912,10 @@
         {
           "text": "Clark moved his forecast forward partly because of a test in which researchers still chose the problem. Who would choose it next time?",
           "note": "recursive-speed-limit.s04#problem-given"
+        },
+        {
+          "text": "An agent working on salt glands spotted a clue about smell. It could change the question while people retained the choice of which ideas to publish.",
+          "note": "recursive-speed-limit.s04#detour"
         }
       ],
       "safety-review-methods": [
@@ -36989,6 +38011,10 @@
         {
           "text": "Clark values disclosure partly because it gives outsiders evidence without transferring power. By December he thinks that transfer may be necessary too.",
           "note": "public-updates.s04#disclosure"
+        },
+        {
+          "text": "A grantee can report progress privately at six months. Readers trying to judge the whole programme need to know how many results they cannot see.",
+          "note": "public-updates.s04#six-months"
         }
       ],
       "hiring-pressure": [
@@ -37137,6 +38163,15 @@
           "event_id": "sky-news-clark-interview-2026-12-15",
           "source_index": 1,
           "text": "Clark opposes letting models build successive generations on their own. People could still direct the work and build something beyond their ability to understand.",
+          "pair_ids": [
+            "research-feedback>oa-understanding-control"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-conjectures-2026-12-17",
+          "source_index": 14,
+          "text": "An agent looking into salt glands turned to a puzzle about a shark’s nose. It chose a detour. Anthropic’s scientists chose which explanations merited publication. Who could tell whether the agent had overlooked a better one?",
           "pair_ids": [
             "research-feedback>oa-understanding-control"
           ]
@@ -37768,6 +38803,15 @@
           "pair_ids": [
             "public-account>oa-publish-loss"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-conjectures-2026-12-17",
+          "source_index": 11,
+          "text": "Anthropic asks grantees to share even disappointing results. At six months the agreement also allows a private report. The public can read the initial conjecture and still have no way to know how it fared.",
+          "pair_ids": [
+            "public-account>oa-publish-loss"
+          ]
         }
       ]
     },
@@ -38379,6 +39423,24 @@
           "pair_ids": [
             "risk-shapeable>oa-human-control"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-conjectures-2026-12-17",
+          "source_index": 4,
+          "text": "Three of the four ideas with experimental support came from older models. All six untested examples Anthropic highlights came later. Which question would a lab have answered sooner if the newer model had arrived earlier?",
+          "pair_ids": [
+            "ai-benefits>oa-ai-benefits"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-conjectures-2026-12-17",
+          "source_index": 10,
+          "text": "Anthropic funds the work, but its grant agreement leaves the recipient in charge of the research. If a lab finds evidence against the very idea Anthropic backed, the funder cannot delay publication.",
+          "pair_ids": [
+            "risk-shapeable>oa-human-control"
+          ]
         }
       ],
       "crux": "Imagine two tutors built on the same model. One hands over an answer. The other gives a hint and waits. Amodei’s argument gives the developer a reason to ask which design reduces harm. OpenAI’s aim of empowering people raises a further question. What can the pupil do tomorrow without the tutor?"
@@ -38539,6 +39601,15 @@
           "event_id": "anthropic-scaling-agents-2026-12-15",
           "source_index": 2,
           "text": "With the same model, twenty agents matched the five-agent team’s final improvement to a training step in about half the time. The team changed while the model stayed fixed.",
+          "pair_ids": [
+            "research-feedback>oa-perplexity-plus"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-conjectures-2026-12-17",
+          "source_index": 6,
+          "text": "With the same model, a hundred agents produced highly rated leads in a day that the authors estimate would take one agent about two months to match. A test of the model alone would miss the difference.",
           "pair_ids": [
             "research-feedback>oa-perplexity-plus"
           ]
@@ -39948,6 +41019,28 @@
         }
       ],
       "sentence_id": "oa-benefits.s04"
+    },
+    "anthropic-conjectures-2026-12-17": {
+      "title": "What happened to the conjectures nobody wrote up?",
+      "text": "Suppose ten labs receive grants. Six months later you can find two papers, both reporting good news. How many ideas survived? A lab could still be working, could have reported privately to Anthropic or could have decided that some information was unsafe to share. Start with the awards and follow each one. A result that persuades other scientists to abandon a bad idea could save them months.",
+      "citations": [
+        {
+          "source_index": 11,
+          "source_id": "anthropic-conjectures-terms",
+          "locator": "Exhibit A §6, public results, the six-month progress report and safety exception"
+        },
+        {
+          "source_index": 13,
+          "source_id": "anthropic-conjectures",
+          "locator": "How to apply, awards and publication of results"
+        },
+        {
+          "source_index": 9,
+          "source_id": "anthropic-conjectures-pdf",
+          "locator": "p. 20, Discussion, how much remains to be tested and the public catalogue"
+        }
+      ],
+      "sentence_id": "public-updates.s04"
     }
   },
   "in_short": {

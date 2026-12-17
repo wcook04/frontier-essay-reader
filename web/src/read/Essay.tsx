@@ -10,10 +10,11 @@
 // characters of prose.
 
 import { useGloss } from "../glossary/gloss";
-import { memo, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { memo, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { href } from "../router";
 import { INTERVIEWS, READING, MAP_COMPARE } from "../words";
 import { StanceMark } from "../compare/StanceMark";
+import { Disclosure } from "../compare/Disclosure";
 import { tour, useTour } from "../tourState";
 import { useCorpus } from "../corpus";
 import type { Block, Edition, Marks, Reference } from "../api";
@@ -233,22 +234,34 @@ function HowTo() {
  */
 function InShort({ edition }: { edition: Edition }) {
   const corpus = useCorpus();
+  // When Context is below the essay, leave the opening sentence visible above it.
+  const [layout] = useState(() => window.matchMedia("(max-width: 56em)"));
+  const stacked = useSyncExternalStore(
+    (change) => {
+      layout.addEventListener("change", change);
+      return () => layout.removeEventListener("change", change);
+    },
+    () => layout.matches,
+  );
   const points = edition.info.in_short ?? [];
   if (!points.length) return null;
+  const title = <>{READING.inShort} <span className="inshort__by">{READING.summaryOf(corpus.short(edition.info.id))}</span></>;
+  const list = (
+    <ul className="bullets inshort__list">
+      {points.map((each) => (
+        <li key={each.sentence_id}>
+          <a href={href({ view: "read", edition: edition.info.id, sentence: each.sentence_id, pane: "notes" })}>
+            <b>{each.point}</b> {each.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+  if (stacked) return <Disclosure key={edition.info.id} className="inshort" label={title}>{list}</Disclosure>;
   return (
     <section className="inshort" aria-labelledby="inshort-head">
-      <p className="inshort__head" id="inshort-head">
-        In short <span className="inshort__by">This site’s summary, not {corpus.short(edition.info.id)}’s words.</span>
-      </p>
-      <ul className="bullets inshort__list">
-        {points.map((each) => (
-          <li key={each.sentence_id}>
-            <a href={href({ view: "read", edition: edition.info.id, sentence: each.sentence_id, pane: "notes" })}>
-              <b>{each.point}</b> {each.text}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <p className="inshort__head" id="inshort-head">{title}</p>
+      {list}
     </section>
   );
 }
