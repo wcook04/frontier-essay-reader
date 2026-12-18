@@ -29,6 +29,8 @@ export interface Link {
   /** False for two claims that go with each other: that link has no direction. */
   arrow: boolean;
   comparison?: string;
+  /** For a link within an essay: whether the author makes it or it is this site's reading, as a sentence. */
+  basis?: string;
 }
 
 export interface DrawnLink extends Link {

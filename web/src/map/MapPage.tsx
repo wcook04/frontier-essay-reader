@@ -10,7 +10,8 @@ import { navigate, type Route } from "../router";
 import { MAP_COMPARE, READING, RELATION } from "../words";
 import { Panel, type PanelTab } from "./Inspector";
 import { MapCanvas, type CameraApi, type MapFocus } from "./MapCanvas";
-import { edgeKey, modelFor } from "./model";
+import { allOpen, chainTo, claimsUnder, edgeKey, foldModel, modelFor, shownFor, underOf } from "./model";
+import type { EditionId } from "../api";
 import "./map.css";
 
 /** The line key: Supports and Motivates share the solid line; the panel names which. */
@@ -67,6 +68,8 @@ export function MapPage({ route }: { route: Route }) {
   };
   // The link under the pointer, on the map or in the panel's list: each shows it in the other.
   const [hot, setHot] = useState<string | null>(null);
+  // Cards the reader folded while they were selected: selecting does not open them again until chosen anew.
+  const shutRef = useRef(new Set<string>());
   useEffect(() => {
     setHot(null);
     setHoverRow(null);
@@ -74,8 +77,71 @@ export function MapPage({ route }: { route: Route }) {
 
   const open = !!(selected || pinned || meet);
 
+  // ---- Folding: the map opens on each essay's main claim and the claims directly under it.
+  const [unfolded, setUnfolded] = useState<ReadonlySet<string> | null>(null);
+  const opened = useMemo(() => {
+    if (!model) return new Set<string>();
+    const set = new Set<string>(unfolded ?? Object.values(model.roots));
+    // What the address names is always on show: a selected claim with the claims under it and
+    // every claim of an open comparison.
+    const need = [selected, neighbour, ...(pinned ? [...(model.members.get(pinned) ?? []), ...(model.pairs.get(pinned) ?? []).flatMap((e) => [e.from, e.to])] : [])];
+    // Every claim the selected one links to, in either essay, so each of its links has a line to follow.
+    if (selected) for (const e of model.edges) if (e.from === selected || e.to === selected) need.push(e.from === selected ? e.to : e.from);
+    for (const id of need) if (id && model.claims.has(id)) for (const up of chainTo(model, id)) set.add(up);
+    if (selected && underOf(model).kids.has(selected) && !shutRef.current.has(selected)) set.add(selected);
+    // The links between the essays run across both whole arguments.
+    if (meet && !pinned && !selected) for (const id of allOpen(model)) set.add(id);
+    return set;
+  }, [model, unfolded, selected, neighbour, pinned, meet]);
+  // A card opened by selecting it stays open when the selection moves on.
+  useEffect(() => {
+    if (!model || meet) return;
+    setUnfolded((was) => {
+      const base = was ?? new Set(Object.values(model.roots));
+      return [...opened].every((id) => base.has(id)) ? was : new Set([...base, ...opened]);
+    });
+  }, [model, opened, meet]);
+  const layout = useMemo(() => (model ? foldModel(model, shownFor(model, opened)) : null), [model, opened]);
+  const fold = (id: string) => {
+    if (!model) return;
+    const next = new Set(opened);
+    if (next.has(id)) {
+      next.delete(id);
+      shutRef.current.add(id);
+      // Folding away the selected claim, or a claim above it, lets the selection go.
+      if (selected && (selected === id || claimsUnder(model, id).has(selected)) && !Object.values(model.roots).includes(selected)) {
+        if (selected !== id) navigate({ view: "map" });
+      }
+      if (pinned) navigate({ view: "map" });
+    } else {
+      next.add(id);
+      shutRef.current.delete(id);
+    }
+    if (meet) setMeet(false);
+    setUnfolded(next);
+  };
+  const everything = !!model && !!layout && layout === model;
+  const pending = useRef<Set<string> | null>(null);
+  const foldAll = (edition: EditionId, on: boolean, both = false) => {
+    if (!model) return;
+    const mine = (id: string) => model.claims.get(id)?.edition === edition;
+    // The switch folds or opens both essays in one go: the second call builds on the first.
+    const next = new Set([...(both && pending.current ? pending.current : opened)].filter((id) => !mine(id)));
+    pending.current = both ? next : null;
+    queueMicrotask(() => (pending.current = null));
+    if (on) for (const id of allOpen(model)) mine(id) && next.add(id);
+    else {
+      next.add(model.roots[edition]);
+      if ((selected && mine(selected) && selected !== model.roots[edition]) || pinned) navigate({ view: "map" });
+    }
+    shutRef.current.clear();
+    if (meet) setMeet(false);
+    setUnfolded(next);
+  };
+
   const select = (id: string) => {
     setHoverRow(null);
+    shutRef.current.delete(id);
     navigate({ view: "map", claim: id, panel });
   };
   const pin = (id: string) => {
@@ -151,7 +217,7 @@ export function MapPage({ route }: { route: Route }) {
     return null;
   }, [model, hoverTopic, hoverRow, pinned, pair, link, selected, meet]);
 
-  if (!model) return <p className="app-state">Loading the map</p>;
+  if (!model || !layout) return <p className="app-state">Loading the map</p>;
 
   return (
     <div className="map" ref={page}>
@@ -174,6 +240,9 @@ export function MapPage({ route }: { route: Route }) {
             <span className="map-switch__line comparison-link"><span className="rel-line" data-rel="comparison" /></span>
             {MAP_COMPARE.between}
           </Switch>
+          <Switch on={everything} tip={MAP_COMPARE.allTip} onChange={(on) => {
+            for (const edition of ["amodei", "openai"] as EditionId[]) foldAll(edition, on, true);
+          }}>{MAP_COMPARE.allClaims}</Switch>
           <Switch on={topicsOpen} tip={MAP_COMPARE.topicsTip} onChange={setTopicsOpen}>{READING.topics}</Switch>
           <span className="map-head__zoom">
             <button type="button" className="control control--plain map-head__btn map-head__btn--icon" onClick={() => camera.current?.zoomBy(1 / 1.25)} aria-label="Zoom out" title="Zoom out">
@@ -214,7 +283,7 @@ export function MapPage({ route }: { route: Route }) {
         )}
       </div>
       <div className="map-body">
-        <MapCanvas model={model} selected={selected} focus={focus} pinned={pinned} pair={pair} focused={focused && !hoverTopic} peers={meet && !pinned && !selected} camera={camera} hot={hot} onHot={setHot} onSelect={select} onBackground={clearSelection} />
+        <MapCanvas model={model} layout={layout} open={opened} onFold={fold} onFoldAll={foldAll} selected={selected} focus={focus} pinned={pinned} pair={pair} focused={focused && !hoverTopic} peers={meet && !pinned && !selected} camera={camera} hot={hot} onHot={setHot} onSelect={select} onBackground={clearSelection} />
         {open && (
           <Panel
             key={pair ? edgeKey(pair) : pinned ?? selected ?? "meet"}

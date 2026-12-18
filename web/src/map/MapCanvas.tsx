@@ -10,7 +10,7 @@
 // (quantum-proof-reader web/src/map/FocusGraph.tsx), written here without d3.
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
-import type { ClaimEdge } from "../api";
+import type { ClaimEdge, EditionId } from "../api";
 import { useCorpus } from "../corpus";
 import { navigate, useRoute } from "../router";
 import { MAP_COMPARE } from "../words";
@@ -19,7 +19,7 @@ import { reducedMotion } from "../theme";
 import { boxInView, clampView, fitBounds, revealBox, zoomPath, travelMs, type Bounds, type View, type Viewport } from "./engine/camera";
 import { graphWheel } from "./graphWheel";
 import { drawLinks, type Link } from "./links";
-import { chooseScene, focusPair, edgeKey, FIT_MAX, type MapClaim, type MapModel, type Scene } from "./model";
+import { chooseScene, focusPair, edgeKey, underOf, claimsUnder, FIT_MAX, FOLD_MAX, type MapClaim, type MapModel, type Scene } from "./model";
 
 export interface CameraApi {
   zoomBy(factor: number): void;
@@ -34,6 +34,12 @@ export interface MapFocus {
 
 interface Props {
   model: MapModel;
+  /** The same map with only the claims on show: what is laid out and drawn. */
+  layout: MapModel;
+  /** The cards whose claims underneath are on show. */
+  open: ReadonlySet<string>;
+  onFold(id: string): void;
+  onFoldAll(edition: EditionId, open: boolean): void;
   selected: string | null;
   pinned: string | null;
   pair?: ClaimEdge;
@@ -70,12 +76,15 @@ interface CardProps {
   dimmed?: boolean;
   /** The claim at the other end of the link under the pointer: it is ringed, with its line and its words. */
   hot?: boolean;
+  /** For a claim with claims under it: how many are not on show, and whether its own are. */
+  fold?: { hidden: number; open: boolean };
   style?: React.CSSProperties;
   onClick?(): void;
+  onFold?(): void;
   onHover?(on: boolean): void;
 }
 
-function Card({ claim, peer, author, comparison, other, selected, lit, dimmed, hot, style, onClick, onHover }: CardProps) {
+function Card({ claim, peer, author, comparison, other, selected, lit, dimmed, hot, fold, style, onClick, onFold, onHover }: CardProps) {
   return (
     <button
       type="button"
@@ -87,13 +96,20 @@ function Card({ claim, peer, author, comparison, other, selected, lit, dimmed, h
       data-lit={lit ? "" : undefined}
       data-dimmed={dimmed ? "" : undefined}
       data-hot={hot ? "" : undefined}
+      data-fold={fold ? (fold.open ? "open" : "closed") : undefined}
+      aria-expanded={fold ? fold.open : undefined}
       style={style}
-      onClick={onClick}
+      onClick={(e) => ((e.target as HTMLElement).closest(".map-card__fold") && onFold ? onFold() : onClick?.())}
       onPointerEnter={onHover && (() => onHover(true))}
       onPointerLeave={onHover && (() => onHover(false))}
     >
       {author && <span className="map-card__author" data-essay={claim.edition}>{author}</span>}
       <span className="claim__title">{claim.title}</span>
+      {fold && (
+        <span className="map-card__fold" title={fold.open ? MAP_COMPARE.foldTip : MAP_COMPARE.unfoldTip(fold.hidden)}>
+          {fold.open ? "−" : `+${fold.hidden}`}
+        </span>
+      )}
       {peer && (
         <span className="map-card__peer" title={MAP_COMPARE.peer(other)}>
           <PeerGlyph size={11} />
@@ -134,7 +150,7 @@ export function readHeights(el: HTMLElement): Map<number, Map<string, number>> {
 
 export const cardWidths = (unit: number) => WIDTHS_REM.map((r) => Math.round(r * unit));
 
-export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers, camera, hot, onHot, onSelect, onBackground }: Props) {
+export function MapCanvas({ model, layout, open, onFold, onFoldAll, selected, focus, pinned, pair, focused, peers, camera, hot, onHot, onSelect, onBackground }: Props) {
   const corpus = useCorpus();
   const route = useRoute();
   const linksOpen = route.view === "map" && route.panel === "links";
@@ -142,7 +158,10 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
   const world = useRef<HTMLDivElement>(null);
   const measurer = useRef<HTMLDivElement>(null);
   const [heights, setHeights] = useState<Map<number, Map<string, number>> | null>(null);
-  const [overview, setOverview] = useState<Scene | null>(null);
+  const [laidOut, setOverview] = useState<{ of: MapModel; scene: Scene } | null>(null);
+  // The drawing in hand stays up until the claims now on show have been laid out.
+  const overview = laidOut?.scene ?? null;
+  const scenes = useRef(new WeakMap<MapModel, Map<string, Scene>>());
   const [hover, setHover] = useState<string | null>(null);
   const view = useRef<View>({ x: 0, y: 0, k: 1 });
   const anim = useRef<number | null>(null);
@@ -158,6 +177,7 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
       const next = rootSize();
       if (next !== unit) {
         setHeights(null);
+        scenes.current = new WeakMap();
         setOverview(null);
         setUnit(next);
       }
@@ -236,7 +256,7 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
   const fit = useCallback(
     (animate: boolean) => {
       const s = sceneRef.current;
-      if (s) moveTo(fitBounds(s.bounds, viewport(), { min: K_MIN, max: FIT_MAX }), animate);
+      if (s) moveTo(fitBounds(s.bounds, viewport(), { min: K_MIN, max: (sceneRef.current ?? scene)?.cap ?? FIT_MAX }), animate);
     },
     [moveTo, viewport],
   );
@@ -285,12 +305,18 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
 
   // 2. Lay out once the cards are measured, for the canvas as it is now (the panel closed).
   useLayoutEffect(() => {
-    if (!heights || overview || focused || !canvas.current) return;
+    if (!heights || laidOut?.of === layout || focused || !canvas.current) return;
     const vp = viewport();
     const avail = { w: vp.width - vp.insets.left - vp.insets.right, h: vp.height - vp.insets.top - vp.insets.bottom };
+    // A set of claims shown before, on a canvas this size, keeps the drawing it had.
+    let kept = scenes.current.get(layout);
+    if (!kept) scenes.current.set(layout, (kept = new Map()));
+    const key = `${avail.w}x${avail.h}@${unit}`;
+    let made = kept.get(key);
     // Titles are 0.9375rem; 12.5px on screen is the smallest a title may be.
-    setOverview(chooseScene(model, heights, avail, unit, 12.5 / (0.9375 * unit)));
-  }, [heights, overview, focused, model, unit, viewport]);
+    if (!made) kept.set(key, (made = chooseScene(layout, heights, avail, unit, 12.5 / (0.9375 * unit), layout === model ? FIT_MAX : FOLD_MAX)));
+    setOverview({ of: layout, scene: made });
+  }, [heights, laidOut, focused, layout, unit, viewport]);
 
   // Keep both ends of a comparison in view. When a claim is selected, frame
   // all its neighbours together so the panel cannot cover the other essay.
@@ -301,10 +327,10 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
     const first = fitted.current !== scene;
     fitted.current = scene;
     if (focused) {
-      moveTo(fitBounds(scene.bounds, viewport(), { min: K_MIN, max: FIT_MAX }), false);
+      moveTo(fitBounds(scene.bounds, viewport(), { min: K_MIN, max: (sceneRef.current ?? scene)?.cap ?? FIT_MAX }), false);
       return;
     }
-    if (first) apply(fitBounds(scene.bounds, viewport(), { min: K_MIN, max: FIT_MAX }));
+    if (first) apply(fitBounds(scene.bounds, viewport(), { min: K_MIN, max: (sceneRef.current ?? scene)?.cap ?? FIT_MAX }));
     // A card chosen by an address or a click is brought up to reading size: it and the cards it
     // links to, nearest first, as many as fit whole at titles of 14px or more. With the Links tab
     // open the links are the subject, so the camera frames every link of the card instead, as before.
@@ -344,7 +370,8 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
       else if (!first) fit(true);
       return;
     }
-    const cards = edges.flatMap((e) => [scene.boxes.get(e.from)!, scene.boxes.get(e.to)!]);
+    const cards = edges.flatMap((e) => [scene.boxes.get(e.from), scene.boxes.get(e.to)]).filter((c): c is NonNullable<typeof c> => !!c);
+    if (!cards.length) return;
     const bounds = {
       x0: Math.min(...cards.map((c) => c.x)) - 30, x1: Math.max(...cards.map((c) => c.x + c.w)) + 30,
       y0: Math.min(...cards.map((c) => c.y)) - 60, y1: Math.max(...cards.map((c) => c.y + c.h)) + 60,
@@ -480,16 +507,19 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
   const subject = selected ?? preview;
   const links = useMemo(() => {
     if (!scene || (!comparison && !subject)) return [];
-    const touching = pair && (!pair.comparison_id || comparison === pinned) ? [pair]
+    const found = pair && (!pair.comparison_id || comparison === pinned) ? [pair]
       : comparison ? model.pairs.get(comparison) ?? []
       : model.edges.filter((edge) => (edge.from === subject || edge.to === subject) && (!preview || edge.comparison_id));
+    // A link is drawn when both its claims are on show; a folded card's count says there are more.
+    const touching = found.filter((edge) => scene.boxes.has(edge.from) && scene.boxes.has(edge.to));
     if (!touching.length) return [];
     const list: Link[] = touching.map((edge) => {
       const arrow = edge.relation !== "complements";
       const point = edge.comparison_id ? model.comparisons.find((row) => row.id === edge.comparison_id) : undefined;
       const text = point ? MAP_COMPARE.lineWords(MAP_COMPARE.stance[point.stance], edge.label) : edge.label || MAP_COMPARE.together;
       return { key: edgeKey(edge), from: edge.from, to: edge.to, rel: edge.comparison_id ? "comparison" : edge.relation,
-        text, reads: edge.reads_as ?? edge.why, arrow, comparison: edge.comparison_id };
+        text, reads: edge.reads_as ?? edge.why, arrow, comparison: edge.comparison_id,
+        basis: edge.comparison_id ? undefined : MAP_COMPARE.basis[edge.basis](corpus.short(model.claims.get(edge.from)!.edition)) };
     });
     const size = 0.8125 * unit;
     const pen = document.createElement("canvas").getContext("2d");
@@ -497,7 +527,7 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
     const wide = (text: string, arrow: boolean) => Math.ceil((pen ? pen.measureText(text).width : text.length * size * 0.55) + size * (arrow ? 2.2 : 1.1));
     const shared = [list[0].from, list[0].to].find((id) => list.every((link) => link.from === id || link.to === id));
     return drawLinks(comparison ? shared ?? list[0].from : subject!, list, scene.boxes, wide, Math.round(focused ? 2 * unit : size * 1.5));
-  }, [subject, preview, comparison, pair, pinned, scene, model, unit, focused]);
+  }, [subject, preview, comparison, pair, pinned, scene, model, unit, focused, corpus]);
   const direct = links.length > 0 && (!!preview || (!!focus && links.every((link) => focus.cards.has(link.from) && focus.cards.has(link.to))));
   // The link under the pointer: its words here, the card at its other end, or its row in the panel.
   const pointed = direct ? links.find((link) => link.key === hot) : undefined;
@@ -549,12 +579,22 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
           {scene.trees.map((t) => (
             <h2 key={t.edition} className="map-tree-head" style={{ left: t.frame.x, width: t.frame.w, height: scene.headH }}>
               {corpus.short(t.edition)}’s essay
-              <span className="map-tree-head__count">{t.count} claims</span>
+              <span className="map-tree-head__count">{MAP_COMPARE.shown(t.count, model.byEdition[t.edition].length)}</span>
+              {(() => {
+                const all = t.count >= model.byEdition[t.edition].length;
+                return (
+                  <button type="button" className="map-tree-head__fold" onClick={() => onFoldAll(t.edition, !all)}>
+                    {all ? MAP_COMPARE.foldAll : MAP_COMPARE.showAll}
+                  </button>
+                );
+              })()}
             </h2>
           ))}
           {order.map((id) => {
             const claim = model.claims.get(id)!;
             const box = scene.boxes.get(id)!;
+            const under = !focused && underOf(model).kids.has(id);
+            const hidden = under ? [...claimsUnder(model, id)].filter((c) => !scene.boxes.has(c)).length : 0;
             // Pointing at a card keeps it and the cards its blue lines reach; every other card greys out.
             const near = !!preview && direct;
             const on = near ? id === preview || !!linkTo(id) : !!focus?.cards.has(id);
@@ -570,8 +610,10 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
                 dimmed={(near || !!focus) && !on}
                 comparison={!!linkTo(id)?.comparison || (direct && preview === id)}
                 hot={pointed?.other === id || (!!comparison && (pointed?.from === id || pointed?.to === id))}
+                fold={under && (hidden > 0 || open.has(id)) ? { hidden, open: open.has(id) } : undefined}
                 style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
                 onClick={() => onSelect(id)}
+                onFold={() => onFold(id)}
                 onHover={(on) => {
                   setHover((h) => (on ? id : h === id ? null : h));
                   const link = linkTo(id);
@@ -627,6 +669,7 @@ export function MapCanvas({ model, selected, focus, pinned, pair, focused, peers
       )}
       {!focused && <p className="map-caption" aria-live="polite" style={{ right: INSET }}>
         {caption}
+        {pointed?.basis && <span className="map-caption__basis"> {pointed.basis}</span>}
       </p>}
     </div>
   );

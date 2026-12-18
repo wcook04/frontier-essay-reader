@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useCorpus, useGraph } from "../corpus";
 import { cardWidths, Measurer, readHeights, rootSize } from "./MapCanvas";
-import { layoutJobs, modelFor } from "./model";
+import { layoutJobs, modelFor, openingModel } from "./model";
 import "./map.css";
 
 type Deadline = { timeRemaining(): number };
@@ -34,7 +34,7 @@ export function MapWarm() {
     let cancel = () => {};
     void document.fonts.ready.then(() => {
       if (!live || !node.current) return;
-      const jobs = layoutJobs(model, readHeights(node.current));
+      const jobs = layoutJobs(openingModel(model), readHeights(node.current));
       setMeasured(true);
       const run = (deadline: Deadline) => {
         if (!live) return;

@@ -353,6 +353,43 @@ def check_passage_retry(browser):
         page.close()
 
 
+def check_folded_map(browser):
+    """The map opens folded, a card and the switch unfold it, and a link to a deep claim shows it."""
+    page = browser.new_page(viewport={"width": 1600, "height": 900}, reduced_motion="reduce")
+    try:
+        cards = page.locator(".map-world .map-card")
+        page.goto(URL + "/#/map")
+        page.locator(".map-tree-head").first.wait_for()
+        opening = cards.count()
+        assert opening < 25, opening
+        cut = page.evaluate("""() => [...document.querySelectorAll('.map-world .map-card .claim__title')]
+          .filter(t => t.scrollWidth > t.clientWidth + 1).length""")
+        assert cut == 0, cut
+        # A marker unfolds the claims under its card without selecting it, and folds them again.
+        marker = page.locator(".map-world .map-card[data-fold=closed] .map-card__fold").first
+        claim = marker.locator("xpath=..").get_attribute("data-claim")
+        marker.click()
+        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length > n", arg=opening)
+        assert page.url.endswith("#/map") and not page.locator(".map-panel").count()
+        page.locator(f'.map-card[data-claim="{claim}"] .map-card__fold').click()
+        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length === n", arg=opening)
+        # The switch shows every claim of both essays, and folds the map back.
+        switch = page.get_by_role("switch", name="All claims")
+        switch.click()
+        page.wait_for_function("document.querySelectorAll('.map-world .map-card').length === 74")
+        assert switch.get_attribute("aria-checked") == "true"
+        switch.click()
+        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length === n", arg=opening)
+        # A link to a claim far down the argument opens on it, with every claim it links to on show.
+        page.goto(URL + "/#/map?c=oa-monitorability&v=links")
+        page.locator('.map-card[data-selected][data-claim="oa-monitorability"]').wait_for()
+        rows = page.locator(".map-conn").count()
+        assert rows and page.locator(".map-word").count() == rows, (rows, page.locator(".map-word").count())
+        print("folded map  opens on", opening, "of 74 claims; marker, switch and a deep link unfold it")
+    finally:
+        page.close()
+
+
 def check_linked_views(browser):
     """Open a pair on a narrow screen, change views and find evidence by its words."""
     page = browser.new_page(viewport={"width": 531, "height": 717}, reduced_motion="reduce")
@@ -868,6 +905,7 @@ with sync_playwright() as p:
     check_reading_space(browser)
     check_loading_answer(browser)
     check_passage_retry(browser)
+    check_folded_map(browser)
     check_linked_views(browser)
     check_graph_ports(browser)
     if "--graph-only" in sys.argv:
@@ -1197,14 +1235,14 @@ with sync_playwright() as p:
     page.keyboard.press("Escape")
     page.wait_for_timeout(900)
     assert seen == ["Click any sentence", "Open its sources", "Follow the argument", "Auto select or Manual",
-                    "Compare the essays", "See the whole map", "New to this?"], seen
+                    "Compare the essays", "See each essay’s argument", "New to this?"], seen
     print("tour        ", {"steps": seen, "selected": did["Click any sentence"]["pin"] != "risk-assessments.s04", "sources": did["Open its sources"]["sources"],
-                           "marked": did["Follow the argument"]["marked"] > 0, "row": did["Compare the essays"]["row"], "claim": did["See the whole map"]["claim"],
+                           "marked": did["Follow the argument"]["marked"] > 0, "row": did["Compare the essays"]["row"], "claim": did["See each essay’s argument"]["claim"],
                            "menu": did["New to this?"]["menu"], "menu_closed": page.evaluate("!document.querySelector('.topbar-menu')"),
                            "pages": [did[title]["page"] for title in seen], "back_at": page.evaluate("location.hash"), "open": page.evaluate("!!document.querySelector('.tour')"),
                            "views": page.evaluate("[...document.querySelectorAll('.topbar__views > *')].map(e => e.textContent)")})
     assert did["Open its sources"]["sources"] and did["Follow the argument"]["marked"] > 0
-    assert did["Compare the essays"]["row"] and did["See the whole map"]["claim"] and did["New to this?"]["menu"]
+    assert did["Compare the essays"]["row"] and did["See each essay’s argument"]["claim"] and did["New to this?"]["menu"]
     page.wait_for_timeout(1200)
     after = page.evaluate("[location.hash, Math.round(scrollY)]")
     assert after[0] == before[0] and abs(after[1] - before[1]) < 4, f"The tour must end where it began: {before} then {after}"

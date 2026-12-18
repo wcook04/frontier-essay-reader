@@ -153,6 +153,8 @@ export interface Scene {
   bounds: { x0: number; y0: number; x1: number; y1: number };
   /** The scale at which the scene fits the canvas it was chosen for. */
   fitK: number;
+  /** The largest scale this drawing opens at, when it is not the whole map's. */
+  cap?: number;
 }
 
 /** Use the overview's measured cards and router to show one connection.
@@ -250,10 +252,11 @@ export function chooseScene(
   canvas: { w: number; h: number },
   unit: number,
   readK = 0,
+  cap = FIT_MAX,
 ): Scene {
   const headH = Math.round(2.3 * unit);
   const treeGap = Math.round(3 * unit);
-  type Option = { score: number; bands: number; cross: number; cardW: number; pick: Record<EditionId, Candidate>; k: number };
+  type Option = { fill: number; score: number; bands: number; cross: number; cardW: number; pick: Record<EditionId, Candidate>; k: number };
   const all: Option[] = [];
   for (const [cardW, hs] of heights) {
     const key = heightsKey(hs);
@@ -277,9 +280,9 @@ export function chooseScene(
         const W = a.w + treeGap + o.w;
         const H = headH + Math.max(a.h, o.h);
         const k = Math.min(canvas.w / W, canvas.h / H);
-        const score = Math.min(k, FIT_MAX);
+        const score = Math.min(k, cap);
         const bands = Math.max(a.layout.layers.length, o.layout.layers.length);
-        all.push({ score, bands, cross: a.layout.crossings + o.layout.crossings, cardW, pick: { amodei: a, openai: o }, k });
+        all.push({ fill: Math.round((20 * W * H * score * score) / (canvas.w * canvas.h)), score, bands, cross: a.layout.crossings + o.layout.crossings, cardW, pick: { amodei: a, openai: o }, k });
       }
   }
   // Layouts made ahead are used once: the chosen one is routed below, and routing is not repeated on it.
@@ -289,9 +292,14 @@ export function chooseScene(
   // A card narrower than this on screen breaks its title into a column of one or two words: on a
   // wide canvas, a drawing whose cards keep a readable width wins over fewer rows.
   const roomy = (x: Option) => x.cardW * x.k >= 9.5 * unit;
-  const best = all
-    .filter((x) => x.score >= floor)
-    .sort((x, y) => Number(roomy(y)) - Number(roomy(x)) || x.bands - y.bands || x.cross - y.cross || y.score - x.score)[0];
+  // With room to spare (a folded map), a drawing that opens at full size or larger on cards
+  // of ten rem or more comes first: the one that covers most of the canvas (in twentieths), then
+  // the fewest rows, then the widest card: a title on two lines reads better than the same title on four.
+  const spare = top >= 1;
+  const full = all.filter((x) => x.score >= 1);
+  const broad = full.filter((x) => x.cardW >= 10 * unit);
+  const best = (spare ? (broad.length ? broad : full) : all.filter((x) => x.score >= floor))
+    .sort((x, y) => Number(roomy(y)) - Number(roomy(x)) || (spare ? y.fill - x.fill || x.bands - y.bands || y.cardW - x.cardW : 0) || x.bands - y.bands || x.cross - y.cross || y.score - x.score)[0];
   const pick = best.pick;
   const boxes = new Map<string, Rect>();
   const wires: Wire[] = [];
@@ -342,8 +350,108 @@ export function chooseScene(
     treeGap,
     bounds: { x0: 0, y0: 0, x1: W, y1: headH + H },
     fitK: best.k,
+    cap,
   };
 }
 
 /** The largest scale a fitted map opens at: past this a map with room to spare stays near reading size. */
 export const FIT_MAX = 1.35;
+/** A folded map has few cards: on a large monitor it may open larger, so the canvas is not left empty. */
+export const FOLD_MAX = 1.8;
+
+// ---- Folding ---------------------------------------------------------------------------------
+// The map opens on each essay's main claim and the claims directly under it. A claim's card
+// unfolds the claims under it; the drawing is laid out again for the claims on show, so what is
+// shown always fits the canvas at a readable size.
+
+interface Under {
+  /** Claim → the claims directly under it, as the layout hangs them. */
+  kids: Map<string, string[]>;
+  /** Claim → the claim it hangs from first. */
+  above: Map<string, string>;
+  /** Claim → how many claims are under it at any depth. */
+  total: Map<string, number>;
+}
+
+const unders = new WeakMap<MapModel, Under>();
+export function underOf(model: MapModel): Under {
+  let u = unders.get(model);
+  if (u) return u;
+  const kids = new Map<string, string[]>();
+  const above = new Map<string, string>();
+  for (const edition of EDITIONS)
+    for (const e of engineEdges(model, edition)) {
+      const row = kids.get(e.from) ?? [];
+      if (!row.includes(e.to)) row.push(e.to);
+      kids.set(e.from, row);
+      if (!above.has(e.to)) above.set(e.to, e.from);
+    }
+  const total = new Map<string, number>();
+  for (const id of kids.keys()) total.set(id, below(kids, id).size);
+  unders.set(model, (u = { kids, above, total }));
+  return u;
+}
+
+function below(kids: Map<string, string[]>, id: string): Set<string> {
+  const seen = new Set<string>();
+  const stack = [...(kids.get(id) ?? [])];
+  while (stack.length) {
+    const next = stack.pop()!;
+    if (seen.has(next) || next === id) continue;
+    seen.add(next);
+    stack.push(...(kids.get(next) ?? []));
+  }
+  return seen;
+}
+
+/** Every claim under this one, at any depth. */
+export const claimsUnder = (model: MapModel, id: string) => below(underOf(model).kids, id);
+
+/** The claims a card must have open above it to be on show: the chain it hangs from, main claim first. */
+export function chainTo(model: MapModel, id: string): string[] {
+  const { above } = underOf(model);
+  const roots = new Set(Object.values(model.roots));
+  const out: string[] = [];
+  for (let at = above.get(id), guard = 0; at && guard < model.claims.size; at = above.get(at), guard++) {
+    out.unshift(at);
+    if (roots.has(at)) break;
+  }
+  return out;
+}
+
+/** Every claim with claims under it: opening them all shows the whole map. */
+export const allOpen = (model: MapModel) => new Set(underOf(model).kids.keys());
+
+/** The claims on show when these cards are open: the main claims, and the claims under each open card on show. */
+export function shownFor(model: MapModel, open: ReadonlySet<string>): Set<string> {
+  const { kids } = underOf(model);
+  const shown = new Set<string>();
+  const stack = Object.values(model.roots);
+  while (stack.length) {
+    const id = stack.pop()!;
+    if (shown.has(id)) continue;
+    shown.add(id);
+    if (open.has(id)) stack.push(...(kids.get(id) ?? []));
+  }
+  return shown;
+}
+
+/** The same map with only these claims to lay out. One object for each set, so its layouts are kept. */
+const folds = new WeakMap<MapModel, Map<string, MapModel>>();
+export function foldModel(model: MapModel, shown: ReadonlySet<string>): MapModel {
+  if (shown.size >= model.claims.size) return model;
+  const key = [...shown].sort().join();
+  let kept = folds.get(model);
+  if (!kept) folds.set(model, (kept = new Map()));
+  let made = kept.get(key);
+  if (!made) {
+    const byEdition = {} as Record<EditionId, string[]>;
+    for (const edition of EDITIONS) byEdition[edition] = model.byEdition[edition].filter((id) => shown.has(id));
+    made = { ...model, byEdition, drawn: model.drawn.filter((e) => shown.has(e.from) && shown.has(e.to)) };
+    kept.set(key, made);
+  }
+  return made;
+}
+
+/** The map as it opens: each essay's main claim and the claims directly under it. */
+export const openingModel = (model: MapModel) => foldModel(model, shownFor(model, new Set(Object.values(model.roots))));

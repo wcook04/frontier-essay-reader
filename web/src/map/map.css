@@ -1063,3 +1063,56 @@ html[data-view="map"] .app {
   font-weight: 400;
 }
 
+
+/* ---- Folding ------------------------------------------------------------------------------ */
+
+/* A claim with claims under it carries a marker on its lower edge, clear of the title: "+N" for
+   the claims under it that are not on show, "−" to fold them away again. */
+.map-card__fold {
+  position: absolute;
+  left: 0.7rem;
+  bottom: -0.62rem;
+  z-index: 1;
+  min-width: 1.15rem;
+  padding: 0 0.3rem;
+  border: 1px solid var(--ink-3);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.05rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-card[data-fold="closed"] .map-card__fold {
+  color: var(--ink);
+}
+
+.map-card__fold:hover {
+  border-color: var(--lit-line);
+  color: var(--ink);
+}
+
+.map-tree-head__fold {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-tree-head__fold:hover,
+.map-tree-head__fold:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.map-caption__basis {
+  color: var(--ink-3);
+}
