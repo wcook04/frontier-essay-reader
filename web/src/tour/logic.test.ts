@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { firstStep, keyAction, linkPath, pickTarget, placeCard, stepFrom } from "./logic";
+import { firstStep, keyAction, lineCrosses, linkPath, pickTarget, placeCard, stepFrom } from "./logic";
 import { STEPS, type TourStep } from "./steps";
 
 const fake = (id: string): TourStep => ({ id, title: id, body: id, at: () => "#/", target: [`.${id}`], sides: ["below"] });
@@ -27,8 +27,23 @@ describe("the steps", () => {
     }
   });
 
-  it("shows what a control does on every step but the last two by pressing it", () => {
-    for (const step of STEPS.slice(0, 6)) expect(step.demo?.length).toBeGreaterThan(0);
+  it("shows what its thing does on every step: each act presses one control or rests on one thing", () => {
+    for (const step of STEPS) {
+      expect(step.demo?.length, step.id).toBeGreaterThan(0);
+      for (const act of step.demo ?? []) expect([act.press, act.point].filter(Boolean).length, step.id).toBe(1);
+    }
+  });
+
+  it("marks a step that rests the pointer on a thing, so a touch screen passes over it", () => {
+    for (const step of STEPS) expect(!!step.hover, step.id).toBe((step.demo ?? []).some((act) => act.point));
+    expect(STEPS.filter((step) => step.hover).map((step) => step.id)).toEqual(["link"]);
+  });
+
+  it("goes through the map in three steps: open a claim, read one of its links, fold the map back", () => {
+    const ids = STEPS.map((step) => step.id);
+    expect(ids.slice(ids.indexOf("map"), ids.indexOf("map") + 3)).toEqual(["map", "link", "fold"]);
+    // Each names its address in full: a claim is selected, or none is.
+    for (const id of ["map", "link", "fold"]) expect(STEPS.find((step) => step.id === id)?.exact, id).toBe(true);
   });
 });
 
@@ -116,6 +131,41 @@ describe("the card and the other lit things", () => {
   });
 });
 
+describe("the card when no side beside its thing is free", () => {
+  const card = { width: 320, height: 160 };
+  const view = { width: 1440, height: 900, top: 56 };
+
+  it("stands further below, past the lit thing in its way", () => {
+    const claim = { left: 40, top: 200, width: 300, height: 40 };
+    const under = { left: 70, top: 260, width: 300, height: 40 };
+    const placed = placeCard(claim, card, view, ["below", "right"], [under]);
+    expect(placed).toMatchObject({ side: "below", top: 316, clear: true });
+  });
+
+  it("stands further to the left with no pointer, past the lit thing a control at its foot changes", () => {
+    const control = { left: 1280, top: 850, width: 150, height: 40 };
+    const notes = { left: 960, top: 110, width: 470, height: 730 };
+    const placed = placeCard(control, card, view, ["left", "above"], [notes]);
+    expect(placed).toMatchObject({ side: "over", left: 624, top: 728, clear: true });
+  });
+
+  it("takes the corner of the window that covers nothing drawn in a thing that fills it", () => {
+    const map = { left: 0, top: 110, width: 1440, height: 790 };
+    const atFootLeft = { left: 20, top: 760, width: 300, height: 60 };
+    expect(placeCard(map, card, view, [], [], [])).toMatchObject({ side: "over", left: 560, top: 724 });
+    expect(placeCard(map, card, view, [], [], [{ left: 600, top: 300, width: 200, height: 60 }])).toMatchObject({ side: "over", left: 12, top: 728, clear: true });
+    expect(placeCard(map, card, view, [], [], [atFootLeft])).toMatchObject({ side: "over", left: 1108, top: 728, clear: true });
+  });
+
+  it("counts a few pixels of an edge as none of a thing, and takes the least covered corner when none is clear", () => {
+    const map = { left: 0, top: 110, width: 1440, height: 790 };
+    const grazing = { left: 20, top: 700, width: 300, height: 31 };
+    expect(placeCard(map, card, view, [], [], [grazing])).toMatchObject({ left: 12, clear: true });
+    const all = [{ left: 0, top: 600, width: 1440, height: 300 }, { left: 0, top: 56, width: 1200, height: 300 }];
+    expect(placeCard(map, card, view, [], [], all)).toMatchObject({ left: 1108, top: 68, clear: false });
+  });
+});
+
 describe("the line between two lit things", () => {
   it("runs level between things side by side", () => {
     const level = linkPath({ left: 100, top: 300, width: 400, height: 100 }, { left: 700, top: 60, width: 500, height: 800 });
@@ -125,6 +175,17 @@ describe("the line between two lit things", () => {
   it("turns at right angles when the second thing does not reach that level", () => {
     expect(linkPath({ left: 100, top: 700, width: 400, height: 100 }, { left: 700, top: 60, width: 500, height: 300 })?.d).toBe("M500 750H600V342H700");
   });
+  it("is left out where it would run across another lit thing", () => {
+    const down = linkPath({ left: 100, top: 100, width: 400, height: 100 }, { left: 100, top: 400, width: 400, height: 300 });
+    expect(lineCrosses(down?.d ?? "", [{ left: 200, top: 250, width: 300, height: 60 }])).toBe(true);
+    expect(lineCrosses(down?.d ?? "", [{ left: 320, top: 250, width: 300, height: 60 }])).toBe(false);
+    const bent = linkPath({ left: 100, top: 700, width: 400, height: 100 }, { left: 700, top: 60, width: 500, height: 300 });
+    expect(lineCrosses(bent?.d ?? "", [{ left: 520, top: 400, width: 160, height: 40 }])).toBe(true);
+    expect(lineCrosses(bent?.d ?? "", [{ left: 620, top: 400, width: 60, height: 40 }])).toBe(false);
+    // The things at its two ends are touched, never crossed.
+    expect(lineCrosses(down?.d ?? "", [{ left: 100, top: 100, width: 400, height: 100 }, { left: 100, top: 400, width: 400, height: 300 }])).toBe(false);
+  });
+
   it("runs down between things one above the other, and is absent when they overlap", () => {
     expect(linkPath({ left: 100, top: 100, width: 400, height: 100 }, { left: 100, top: 400, width: 400, height: 300 })?.d).toBe("M300 200V400");
     expect(linkPath({ left: 100, top: 100, width: 400, height: 100 }, { left: 300, top: 150, width: 400, height: 300 })).toBeNull();

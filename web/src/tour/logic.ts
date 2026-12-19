@@ -53,14 +53,16 @@ const GAP = 16;
 /** The pointer keeps this far from the card's corners. */
 const CORNER = 22;
 
-const overlap = (a: Box, b: Box) => a.left < b.left + b.width && b.left < a.left + a.width && a.top < b.top + b.height && b.top < a.top + a.height;
+/** Whether two boxes share any ground. */
+export const overlap = (a: Box, b: Box) => a.left < b.left + b.width && b.left < a.left + a.width && a.top < b.top + b.height && b.top < a.top + a.height;
 
 /**
  * Where the card goes: on the first of the step's sides with room where it covers none of `avoid`
  * (the other things the step lights), else the first with room. It is centred on the middle of its
  * thing (the part of it in the window), kept inside the window and under the top bar (`top`), with
- * its pointer under that middle. With no side free it sits inside its subject at the foot; with no
- * subject, in the middle of the window.
+ * its pointer under that middle. With no side free it sits inside its subject, at the foot or, given
+ * the things `inside` it to keep in view, in the corner that covers least of them; with no subject,
+ * in the middle of the window.
  */
 export function placeCard(
   box: Box | null,
@@ -68,6 +70,7 @@ export function placeCard(
   view: { width: number; height: number; top: number },
   sides: readonly Side[],
   avoid: readonly Box[] = [],
+  inside: readonly Box[] = [],
 ): Placed {
   const { width: w, height: h } = card;
   const within = (value: number, low: number, high: number) => Math.max(low, Math.min(value, Math.max(low, high)));
@@ -102,8 +105,54 @@ export function placeCard(
     const where = at[each];
     return !!where && unlit(where);
   };
+  // No side is free next to its thing: the card may stand further off on a side, just past the lit
+  // thing in its way (the claim that unfolds under the one a step selects, the notes a switch at
+  // their foot changes). Off to the left or right it is no longer beside its thing, so it has no pointer.
+  const apart = new Set<Side>();
+  if (!sides.some(clear)) {
+    for (const each of sides) {
+      const where = at[each];
+      if (!where) continue;
+      const down = each === "below" || each === "above";
+      const from = down ? where.top : where.left;
+      const tries = avoid
+        .map((other) => (each === "below" ? other.top + other.height + GAP : each === "above" ? other.top - GAP - h : each === "right" ? other.left + other.width + GAP : other.left - GAP - w))
+        .filter((to) =>
+          each === "below" ? to > from && to + h <= view.height - EDGE : each === "above" ? to < from && to >= top : each === "right" ? to > from && to + w <= view.width - EDGE : to < from && to >= EDGE,
+        )
+        .sort((a, b) => Math.abs(a - from) - Math.abs(b - from));
+      const off = tries.map((to) => (down ? { left: where.left, top: to } : { left: to, top: where.top })).find(unlit);
+      if (!off) continue;
+      at[each] = off;
+      if (!down) apart.add(each);
+    }
+  }
   const free = sides.find(clear);
   const side = free ?? sides.find((each) => at[each]);
+  if (side && apart.has(side)) {
+    const where = at[side] as { left: number; top: number };
+    return { left: Math.round(where.left), top: Math.round(where.top), side: "over", caret: 0, clear: true };
+  }
+  // No side has room: its thing fills the window. Where the step names what inside it must stay in
+  // view (a map's cards), the card takes the corner of the window that covers none of that, or the
+  // least of it: the foot before the top, and the left before the right. A corner beside the thing,
+  // over a part of the page that is not lit, is as good as an empty one inside it.
+  if (!side && inside.length) {
+    const low = EDGE;
+    const high = view.width - w - EDGE;
+    const up = top;
+    const down = view.height - h - EDGE;
+    const spots = [{ left: low, top: down }, { left: high, top: down }, { left: within(midX - w / 2, low, high), top: down }, { left: high, top: up }, { left: low, top: up }];
+    // How much of a thing the card would cover there. A few pixels of its edge is none of it.
+    const shared = (a: Box, b: Box) => {
+      const across = Math.min(a.left + a.width, b.left + b.width) - Math.max(a.left, b.left);
+      const down = Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top);
+      return across > 4 && down > 4 ? across * down : 0;
+    };
+    const covers = (spot: { left: number; top: number }) => [...inside, ...avoid].reduce((sum, other) => sum + shared({ ...spot, width: w, height: h }, other), 0);
+    const best = spots.reduce((least, spot) => (covers(spot) < covers(least) ? spot : least));
+    return { left: Math.round(best.left), top: Math.round(best.top), side: "over", caret: 0, clear: covers(best) === 0 };
+  }
   const where = (side && at[side]) || { left: x, top: within(bottom - h - GAP, top, view.height - h - EDGE) };
   const along = side === "left" || side === "right" ? within(midY - where.top, CORNER, h - CORNER) : within(midX - where.left, CORNER, w - CORNER);
   return { left: Math.round(where.left), top: Math.round(where.top), side: side ?? "over", caret: Math.round(along), clear: !!free || !avoid.some((other) => overlap({ ...where, width: w, height: h }, other)) };
@@ -154,6 +203,28 @@ export function linkPath(from: Box, to: Box): Link | null {
     return { d, start: { x: r(x0), y: r(y0) }, end: { x: r(x1), y: r(y1) }, label: { x: r(x1), y: r((mid + y1) / 2), room: r(Math.abs(y1 - mid)) } };
   }
   return null;
+}
+
+/** Whether a line would run across one of these things. A line across another lit thing is left out:
+ *  on a narrow screen the panel opens under its claim, and a line between them would strike through
+ *  the claim that unfolds there. */
+export function lineCrosses(d: string, boxes: Box[]): boolean {
+  let x = 0;
+  let y = 0;
+  let first = true;
+  for (const [, cmd, a, b] of d.matchAll(/([MHV])(-?\d+)(?: (-?\d+))?/g)) {
+    const from = { x, y };
+    if (cmd === "M") [x, y] = [Number(a), Number(b)];
+    else if (cmd === "H") x = Number(a);
+    else y = Number(a);
+    if (first) {
+      first = false;
+      continue;
+    }
+    const [left, right, top, bottom] = [Math.min(from.x, x), Math.max(from.x, x), Math.min(from.y, y), Math.max(from.y, y)];
+    if (boxes.some((box) => left < box.left + box.width && box.left < right + (left === right ? 1 : 0) && top < box.top + box.height && box.top < bottom + (top === bottom ? 1 : 0))) return true;
+  }
+  return false;
 }
 
 /** The key a step answers to: forward, back, close, or none of the tour's. */

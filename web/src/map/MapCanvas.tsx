@@ -776,6 +776,7 @@ export function MapCanvas({ model, layout, open, onFold, onFoldAll, selected, fo
                 key={link.key}
                 type="button"
                 className="map-word"
+                data-to={link.other}
                 data-over={tab ? link.at : undefined}
                 data-hot={pointed?.key === link.key ? "" : undefined}
                 data-quiet={pointed && pointed.key !== link.key ? "" : undefined}

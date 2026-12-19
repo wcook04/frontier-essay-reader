@@ -1398,14 +1398,16 @@ with sync_playwright() as p:
     print("compare     ", {"all": every, "topic": chosen["topic"], "shown": len(chosen["rows"]), "only_that_topic": set(chosen["rows"]) == {chosen["topic"]},
                            "after_escape": after_escape, "second_topic": one, "after_click_elsewhere": page.evaluate(rows)})
     # The guided tour, from the "?" key. It plays by itself, and each step shows what its thing does
-    # by pressing it on the page: a sentence is selected, its sources opened, a card of the graph
-    # opened, a point and a claim opened, the More menu opened. It ends where it began.
+    # on the page: a sentence is selected, its sources opened, a card of the graph opened, a point
+    # opened; on the map a claim is opened, the pointer rests on two of its links and the panel shows
+    # each, and Close folds the map back; then the More menu is opened. It ends where it began.
     page.goto(URL + "/#/read/amodei/risk-assessments.s04")
     page.wait_for_timeout(600)
     before = page.evaluate("[location.hash, Math.round(scrollY)]")
+    esc_uses = page.evaluate("localStorage.getItem('fer-map-esc')")
     page.keyboard.press("?")
-    seen, did = [], {}
-    for _ in range(600):
+    seen, did, links, folded, covered, run = [], {}, [], [], [], 0
+    for _ in range(700):
         page.wait_for_timeout(120)
         title = page.evaluate("document.querySelector('.tour:not([data-waiting]) .tour__title')?.textContent ?? null")
         if not title:
@@ -1419,20 +1421,48 @@ with sync_playwright() as p:
             did[title] = now
         for key, value in now.items():
             did[title][key] = value if key in ("pin", "page") else max(did[title][key], value)
+        if title in ("See both arguments", "Hover over a link", "Fold the map back"):
+            on_map = page.evaluate("""(() => {
+              const card = document.querySelector('.tour').getBoundingClientRect();
+              const lit = [...document.querySelectorAll('.tour-ring')].filter((e) => !e.hidden).map((e) => e.getBoundingClientRect());
+              const whole = lit.some((r) => r.width > innerWidth * 0.6 && r.height > innerHeight * 0.6);
+              const over = (r) => r.left < card.right - 4 && card.left < r.right - 4 && r.top < card.bottom - 4 && card.top < r.bottom - 4;
+              // While the whole map is lit the card may cover none of its claims; else none of the few lit things.
+              const things = whole ? [...document.querySelectorAll('.map-world .map-card, .map-world .map-word')].map((e) => e.getBoundingClientRect()) : lit;
+              return {link: document.querySelector('.map-pointed__rel')?.textContent ?? null, hot: document.querySelector('.map-word[data-hot]')?.textContent ?? null,
+                cards: document.querySelectorAll('.map-world .map-card').length, panel: !!document.querySelector('.map-panel--claim'),
+                still: getComputedStyle(document.querySelector('.tour')).left === document.querySelector('.tour').style.left, covers: things.filter(over).length};
+            })()""")
+            if title == "Hover over a link" and on_map["link"] and on_map["link"] == on_map["hot"] and on_map["link"] not in links:
+                links.append(on_map["link"])
+            if title == "Fold the map back":
+                folded.append((on_map["cards"], on_map["panel"]))
+            # Only where it stays there: when a panel opens under it the card leaves at once, and on
+            # its way to a new place it passes over things.
+            run = run + 1 if on_map["still"] and on_map["covers"] else 0
+            if run >= 3:
+                covered.append((title, on_map["covers"]))
         if title == "New to this?" and now["menu"]:
             break
     page.wait_for_timeout(600)
     page.keyboard.press("Escape")
     page.wait_for_timeout(900)
-    assert seen == ["Click any sentence", "Open its sources", "Follow the argument", "Auto select or Manual",
-                    "Compare the essays", "See each essay’s argument", "New to this?"], seen
+    assert seen == ["Click any sentence", "Open its sources", "Follow the argument", "Auto select or Manual", "Compare the essays",
+                    "See both arguments", "Hover over a link", "Fold the map back", "New to this?"], seen
     print("tour        ", {"steps": seen, "selected": did["Click any sentence"]["pin"] != "risk-assessments.s04", "sources": did["Open its sources"]["sources"],
-                           "marked": did["Follow the argument"]["marked"] > 0, "row": did["Compare the essays"]["row"], "claim": did["See each essay’s argument"]["claim"],
+                           "marked": did["Follow the argument"]["marked"] > 0, "row": did["Compare the essays"]["row"], "claim": did["See both arguments"]["claim"],
+                           "links": links, "folded": [folded[0], folded[-1]], "card_over_lit": covered[:4],
                            "menu": did["New to this?"]["menu"], "menu_closed": page.evaluate("!document.querySelector('.topbar-menu')"),
                            "pages": [did[title]["page"] for title in seen], "back_at": page.evaluate("location.hash"), "open": page.evaluate("!!document.querySelector('.tour')"),
                            "views": page.evaluate("[...document.querySelectorAll('.topbar__views > *')].map(e => e.textContent)")})
     assert did["Open its sources"]["sources"] and did["Follow the argument"]["marked"] > 0
-    assert did["Compare the essays"]["row"] and did["See each essay’s argument"]["claim"] and did["New to this?"]["menu"]
+    assert did["Compare the essays"]["row"] and did["See both arguments"]["claim"] and did["New to this?"]["menu"]
+    # The pointer rested on a link inside the essay and on one to the other essay, and the panel showed each.
+    assert len(links) == 2 and links[0].startswith("Motivates") and links[1].startswith("They differ"), links
+    # Close folded the map back to its opening claims, with no panel.
+    assert folded[0][1] and folded[-1] == (19, False), (folded[0], folded[-1])
+    assert not covered, f"The tour's card sat over something lit: {covered[:6]}"
+    assert page.evaluate("localStorage.getItem('fer-map-esc')") == esc_uses, "The tour's own Close must not count as the reader's use of Esc"
     page.wait_for_timeout(1200)
     after = page.evaluate("[location.hash, Math.round(scrollY)]")
     assert after[0] == before[0] and abs(after[1] - before[1]) < 4, f"The tour must end where it began: {before} then {after}"

@@ -18,7 +18,7 @@ import { useCorpus } from "../corpus";
 import { useRoute } from "../router";
 import { tour } from "../tourState";
 import { TOUR } from "../words";
-import { firstStep, keyAction, linkPath, pickTarget, placeCard, stepFrom, type Box } from "./logic";
+import { firstStep, keyAction, lineCrosses, linkPath, overlap, pickTarget, placeCard, stepFrom, type Box } from "./logic";
 import { warmTour } from "./preload";
 import { STEPS } from "./steps";
 import "./tour.css";
@@ -30,6 +30,8 @@ const helpOpener = () => document.querySelector<HTMLElement>(".topbar__tour");
 const NARROW = "(max-width: 37.5em)";
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const narrow = () => window.matchMedia(NARROW).matches;
+/** Whether there is a pointer that can rest on a thing without pressing it: a mouse, not a finger. */
+const hovers = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches && !narrow();
 
 /** Change the address without adding to the history: a tour should not fill the Back button. */
 /**
@@ -204,8 +206,9 @@ export function Tour() {
   const [began] = useState<Began>(() => {
     return { hash: window.location.hash, state: window.history.state as unknown, y: window.scrollY };
   });
-  // A step whose thing is not on this screen is passed over, never shown ringing nothing.
-  const [skip] = useState(() => new Set<string>());
+  // A step whose thing is not on this screen is passed over, never shown ringing nothing. So is one
+  // about resting a pointer on a thing, where the reader has only a finger.
+  const [skip] = useState(() => new Set<string>(hovers() ? [] : steps.filter((each) => each.hover).map((each) => each.id)));
   const way = useRef<1 | -1>(1);
   const [n, setN] = useState(() => firstStep(steps, (step) => skip.has(step.id)) ?? 0);
   // The ring starts on the Help button, so the first glide comes from where the reader clicked.
@@ -226,6 +229,9 @@ export function Tour() {
   const [sheet, setSheet] = useState(narrow);
   const card = useRef<HTMLDivElement>(null);
   const placedFor = useRef(-1);
+  /** The box of the thing the card was last placed beside, and the step it was that step's own thing for. */
+  const stoodBy = useRef<Box | null>(null);
+  const stoodFor = useRef(-1);
   const step = steps[n];
   const ended = useRef(false);
   const lit = useRef<Lit>({ el: helpOpener(), none: false, also: [], link: false, words: "", shut: false, wide: false, glideUntil: 0 });
@@ -288,7 +294,8 @@ export function Tour() {
     // stay as it is. Changing the address would make the page bring its passage back to the reading
     // line, against the scroll this step is about to make.
     // A step can ask for one of the pane's tabs (the graph): only the tab changes then.
-    const next = wanted.split("?")[0] === was.split("?")[0] ? withTab(was, wanted) : wanted;
+    // A step on the map names its address in full: which claim is selected is the step's subject.
+    const next = !step.exact && wanted.split("?")[0] === was.split("?")[0] ? withTab(was, wanted) : wanted;
     const page = (hash: string) => hash.replace(/^#\/?/, "").split(/[/?]/)[0];
     // Another page: close the dimming first, change the page under it, and scroll there at once.
     const paging = next !== was && page(next) !== page(was || "#/") && !still();
@@ -486,8 +493,6 @@ export function Tour() {
       const again = window.setInterval(place, 250);
       return () => window.clearInterval(again);
     }
-    node.style.width = "";
-    node.style.bottom = "";
     const view = { width: window.innerWidth, height: window.innerHeight, top: topEdge() };
     // Clear of the other lit things as they will be: found now, since the loop draws them a frame later.
     const others = (step.also ?? []).flatMap((selectors) => {
@@ -495,11 +500,34 @@ export function Tour() {
       return other ? [ring(asBox(other.getBoundingClientRect()), view.top)] : [];
     });
     const subject = missing || !box ? null : ring(box);
-    let placed = placeCard(subject, { width: node.offsetWidth, height: node.offsetHeight }, view, step.sides, others);
+    // What a card inside its thing must leave in view, as drawn now (a copy kept out of sight for measuring is not).
+    const kept = (step.clearOf ?? []).flatMap((selector) =>
+      [...document.querySelectorAll<HTMLElement>(selector)]
+        .filter((each) => drawn(each) && getComputedStyle(each).visibility !== "hidden")
+        .map((each) => asBox(each.getBoundingClientRect())),
+    );
+    // Where the step's thing moves about, the card stays where it first stood while nothing lit is
+    // under it there. Its pointer is for the thing it stood beside, so it goes once that has moved.
+    if (step.steady && stoodFor.current === n) {
+      const now = asBox(node.getBoundingClientRect());
+      // A card inside its thing is over what is drawn there, not over the thing as a whole.
+      const within = !!subject && subject.left <= now.left && subject.top <= now.top && now.left + now.width <= subject.left + subject.width && now.top + now.height <= subject.top + subject.height;
+      const lit = within ? kept : subject ? [subject] : [];
+      if (![...lit, ...others].some((each) => overlap(now, each))) {
+        if (!same(subject, stoodBy.current) && node.dataset.side !== "over") node.dataset.side = "apart";
+        return;
+      }
+    }
+    stoodBy.current = subject;
+    // Until the step's own thing is found, the box in hand is still the last step's: no place to keep.
+    if (found === n) stoodFor.current = n;
+    node.style.width = "";
+    node.style.bottom = "";
+    let placed = placeCard(subject, { width: node.offsetWidth, height: node.offsetHeight }, view, step.sides, others, kept);
     if (!placed.clear) {
       // It would cover another lit thing: a narrower card may fit beside it (the contents column is narrow).
       node.style.width = "19rem";
-      const slim = placeCard(subject, { width: node.offsetWidth, height: node.offsetHeight }, view, step.sides, others);
+      const slim = placeCard(subject, { width: node.offsetWidth, height: node.offsetHeight }, view, step.sides, others, kept);
       if (slim.clear) placed = slim;
       else node.style.width = "";
     }
@@ -515,7 +543,7 @@ export function Tour() {
     }
     node.style.setProperty("--caret", `${placed.caret}px`);
     node.dataset.side = placed.side;
-  }, [box, n, ready, sheet, missing, step.sides, step.also, tick]);
+  }, [box, n, ready, found, sheet, missing, step.sides, step.also, step.clearOf, tick]);
 
   const shown = found === n && ready;
   useEffect(() => {
@@ -626,7 +654,9 @@ export function Tour() {
       }
       put(mainRing.current, !state.shut && !state.wide && main && main.width > 0 ? round(main) : null);
       for (let i = 0; i < 2; i += 1) put(alsoRings.current[i], !state.shut && also[i] ? round(also[i] as Box) : null);
-      const line = !state.shut && !state.wide && state.link && main && also[0] ? linkPath(round(also[0]), round(main)) : null;
+      const between = !state.shut && !state.wide && state.link && main && also[0] ? linkPath(round(also[0]), round(main)) : null;
+      // A line that would run across another lit thing is left out.
+      const line = between && lineCrosses(between.d, also.slice(1).filter((each): each is Box => !!each).map(round)) ? null : between;
       // The line's words, in a bordered label the line runs into and out of, where the run is long enough.
       const words = edgeLabel.current;
       if (words) {
@@ -686,8 +716,11 @@ export function Tour() {
     const wait = (ms: number) => new Promise<void>((done) => timers.push(window.setTimeout(done, ms)));
     const pointer = cursor.current;
     const quiet = still();
-    const at = (el: HTMLElement) => {
+    // A control is pressed near its middle. A thing to read is rested on at its far end, so the
+    // pointer leaves its words in view.
+    const at = (el: HTMLElement, resting = false) => {
       const rect = el.getBoundingClientRect();
+      if (resting) return { x: rect.right - Math.min(rect.width / 4, 12), y: rect.top + rect.height * 0.6 };
       return { x: rect.left + Math.min(rect.width / 2, 150), y: rect.top + Math.min(rect.height / 2, 30) };
     };
     const moveTo = (x: number, y: number) => {
@@ -709,25 +742,38 @@ export function Tour() {
       document.body.append(mark);
       timers.push(window.setTimeout(() => mark.remove(), 700));
     };
+    // The thing the pointer rests on, told so as a real pointer would tell it: the page shows what
+    // resting there shows. Going to another thing, or leaving the step, takes the pointer off it.
+    let rested: HTMLElement | null = null;
+    const rest = (el: HTMLElement | null) => {
+      if (rested === el) return;
+      if (rested?.isConnected) rested.dispatchEvent(new PointerEvent("pointerout", { bubbles: true }));
+      rested = el;
+      el?.dispatchEvent(new PointerEvent("pointerover", { bubbles: true }));
+    };
     const run = async () => {
       await wait(quiet ? 200 : 300);
       let out = false;
       for (let time = 0; live && time < (step.times ?? 1); time += 1) {
         for (const act of step.demo ?? []) {
           if (!live) return;
-          const el = find(act.press);
+          if (act.wait) await wait(quiet ? 0 : act.wait);
+          if (!live) return;
+          const el = find(act.press ?? act.point ?? []);
           if (!el) continue;
           // Never press a thing out of sight or under the card: bring it clear first, and let the page settle.
           const over = card.current?.getBoundingClientRect();
           const its = el.getBoundingClientRect();
           const hidden = !!over && its.left < over.right && over.left < its.right && its.top < over.bottom && over.top < its.bottom;
-          if (!onScreen(el) || hidden) {
+          // A thing to rest on is on a drawing that places itself (the map): the card moves off it, the page is left alone.
+          if (act.point && !onScreen(el)) continue;
+          if (!act.point && (!onScreen(el) || hidden)) {
             bringIntoView(el, narrow() ? (over?.height ?? 0) : 0);
             await wait(quiet ? 60 : 420);
             if (!live) return;
           }
           if (pointer && !quiet) {
-            const to = at(el);
+            const to = at(el, !!act.point);
             if (!out) {
               // It comes in from just below and right of where it is going.
               pointer.dataset.jump = "";
@@ -742,36 +788,43 @@ export function Tour() {
             if (!live) return;
             // Keep to the control if the page moved under it.
             if (el.isConnected) {
-              const now = at(el);
+              const now = at(el, !!act.point);
               moveTo(now.x, now.y);
             }
-            pointer.dataset.press = "";
+            if (!act.point) pointer.dataset.press = "";
             await wait(150);
             if (!live) return;
           }
-          if (el.isConnected) {
-            flash(el);
-            demoPress = true;
-            try {
-              el.click();
-            } finally {
-              demoPress = false;
+          if (act.point) rest(el.isConnected ? el : null);
+          else {
+            rest(null);
+            if (el.isConnected) {
+              flash(el);
+              demoPress = true;
+              try {
+                el.click();
+              } finally {
+                demoPress = false;
+              }
             }
+            timers.push(window.setTimeout(() => pointer && delete pointer.dataset.press, 260));
           }
-          timers.push(window.setTimeout(() => pointer && delete pointer.dataset.press, 260));
-          // What the press lit may sit where the card is: place the card again once the page has moved.
-          for (const ms of [450, 900]) timers.push(window.setTimeout(() => live && setTick((was) => was + 1), ms));
-          // After its last press the pointer goes, so only the result is left to look at.
-          const lastPress = time === (step.times ?? 1) - 1 && act === step.demo?.[step.demo.length - 1];
-          if (lastPress) timers.push(window.setTimeout(() => pointer && delete pointer.dataset.on, 520));
+          // What the act lit may sit where the card is: place the card again once the page has moved.
+          // Resting on a thing lights another at once (a link's far claim): looked at sooner.
+          for (const ms of act.point ? [180, 450, 900] : [450, 900]) timers.push(window.setTimeout(() => live && setTick((was) => was + 1), ms));
+          // After its last press the pointer goes, so only the result is left to look at. Resting on a
+          // thing it stays, since what it shows lasts only while it is there.
+          const lastAct = time === (step.times ?? 1) - 1 && act === step.demo?.[step.demo.length - 1];
+          if (lastAct && !act.point) timers.push(window.setTimeout(() => pointer && delete pointer.dataset.on, 520));
           await wait(act.hold ?? 1000);
         }
       }
-      if (pointer) delete pointer.dataset.on;
+      if (pointer && !rested) delete pointer.dataset.on;
     };
     void run();
     return () => {
       live = false;
+      rest(null);
       timers.forEach((each) => window.clearTimeout(each));
       if (pointer) {
         delete pointer.dataset.on;
@@ -787,7 +840,7 @@ export function Tour() {
 
   // How long a step stays when the tour is playing by itself: its demo, then time to see the result.
   const stay = (() => {
-    const demo = (step.demo ?? []).reduce((sum, act) => sum + 670 + (act.hold ?? 1000), 0) * (step.times ?? 1);
+    const demo = (step.demo ?? []).reduce((sum, act) => sum + (act.wait ?? 0) + 670 + (act.hold ?? 1000), 0) * (step.times ?? 1);
     return demo ? 300 + demo + 750 : 2300 + (step.body ? 500 : 0);
   })();
   const lastStep = stepFrom(steps, n, 1, (each) => skip.has(each.id)) === null;
