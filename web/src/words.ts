@@ -500,6 +500,15 @@ export const MAP_COMPARE = {
   fitPair: "Fit both claims",
   reading: "Our reading",
   guide: "Select a claim to open the claims under it and see every link it has.",
+  escLead: "Press",
+  escDoes: (what: "link" | "claim" | "comparison" | "list" | "map") =>
+    what === "link" ? "to go back to the claim’s links."
+      : what === "claim" ? "to close this claim. The map folds back to how it was."
+      : what === "comparison" ? "to close this comparison. The map folds back to how it was."
+      : what === "list" ? "to close the list of points."
+      : "to fold the map back to how it opened.",
+  foldBack: "Fold back",
+  foldBackTip: "Fold both essays back to their main claims and the claims directly under them",
   /** Over a card, for a link the tree does not draw: the kind of link, then the link's own words. */
   kindWords: (kind: string, label: string) => (label ? `${kind} · ${label}` : kind),
   shown: (shown: number, all: number) => (shown >= all ? `${all} claims` : `${shown} of ${all} claims shown`),
@@ -514,7 +523,7 @@ export const MAP_COMPARE = {
     reconstructed: (who: string) => `This site’s reading: ${who} does not state the link.`,
   } as Record<string, (who: string) => string>,
   between: "Links between the essays",
-  betweenTip: "Show or hide the claims that link to the other essay and the list of points they are compared on",
+  betweenTip: "Show or hide the list of points the two essays are compared on; a claim that links to the other essay carries a mark",
   topicsTip: "Show or hide the topic colours; point at a topic to light its claims",
   betweenLead: (points: string) => `${points} points where the essays differ or agree. Point at one to light its claims in both essays; select it to draw its links on the map.`,
   comparedWith: (other: string) => `Compared with ${other}’s essay`,

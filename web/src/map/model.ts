@@ -293,22 +293,20 @@ function below(kids: Map<string, string[]>, id: string): Set<string> {
 /** Every claim under this one, at any depth. */
 export const claimsUnder = (model: MapModel, id: string) => below(underOf(model).kids, id);
 
-/** The claims a card must have open above it to be on show: the chain it hangs from, main claim first. */
-export function chainTo(model: MapModel, id: string): string[] {
-  const { above } = underOf(model);
-  const out: string[] = [];
-  for (let at = above.get(id), guard = 0; at && guard < model.claims.size; at = above.get(at), guard++) out.unshift(at);
-  return out;
-}
-
 /** Every claim with claims under it: opening them all shows the whole map. */
 export const allOpen = (model: MapModel) => new Set(underOf(model).kids.keys());
 
-/** The claims on show when these cards are open: the main claims, and the claims under each open card on show. */
-export function shownFor(model: MapModel, open: ReadonlySet<string>): Set<string> {
-  const { kids } = underOf(model);
+/**
+ * The claims on show when these cards are open: the main claims and the claims under each open
+ * card on show. Each claim in `also` is on show too, with only the chain it hangs from: the other
+ * claims beside it stay folded, counted on the card above them.
+ */
+export function shownFor(model: MapModel, open: ReadonlySet<string>, also: Iterable<string> = []): Set<string> {
+  const { kids, above } = underOf(model);
   const shown = new Set<string>();
   const stack = Object.values(model.roots);
+  for (const id of also)
+    for (let at: string | undefined = id, guard = 0; at && guard <= model.claims.size; at = above.get(at), guard++) stack.push(at);
   while (stack.length) {
     const id = stack.pop()!;
     if (shown.has(id)) continue;

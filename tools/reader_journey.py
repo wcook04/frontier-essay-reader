@@ -399,7 +399,81 @@ def check_folded_map(browser):
         page.locator('.map-card[data-selected][data-claim="oa-monitorability"]').wait_for()
         rows = page.locator(".map-conn").count()
         assert rows and page.locator(".map-word").count() == rows, (rows, page.locator(".map-word").count())
-        print("folded map  opens on", opening, "of 74 claims; marker, switch and a deep link unfold it")
+        # What a selected claim puts on show lasts only while it is selected. Selecting a claim
+        # adds the claims under it and the claims it links to, each with only the chain it hangs
+        # from; the whole drawing stays inside the canvas beside the panel; the counts still add
+        # up; and Esc, Close or a click on the ground leaves the map as it was.
+        page.goto(URL + "/#/map")
+        page.evaluate("localStorage.removeItem('fer-map-esc')")
+        page.reload()
+        page.locator(".map-tree-head").first.wait_for()
+        say = page.locator(".map-head__say")
+        guide = say.inner_text()
+        assert not guide.startswith("Press") and not page.locator(".map-head__fold").count(), guide
+        whole = """() => { const cv = document.querySelector('.map-canvas').getBoundingClientRect();
+          return [...document.querySelectorAll('.map-world .map-card')].map(c => c.getBoundingClientRect())
+            .filter(r => r.left < cv.left - 1 || r.right > cv.right + 1 || r.top < cv.top - 1 || r.bottom > cv.bottom + 1).length; }"""
+        counted = """() => document.querySelectorAll('.map-world .map-card').length + [...document.querySelectorAll('.map-card[data-fold=closed] .map-card__fold')]
+          .reduce((sum, m) => sum + Number(m.textContent), 0)"""
+        seen = []
+        for claim, leave in [("speed-pressure", "key"), ("risk-shapeable", "close"), ("prototypes-provisional", "ground")]:
+            page.locator(f'.map-world .map-card[data-claim="{claim}"]').click()
+            page.locator(f'.map-card[data-selected][data-claim="{claim}"]').wait_for()
+            page.wait_for_timeout(700)
+            during = cards.count()
+            assert opening < during < 40, (claim, during)
+            assert page.evaluate(counted) == 74, (claim, page.evaluate(counted))
+            assert page.evaluate(whole) == 0 and page.evaluate(tidy) == 0, claim
+            seen.append((claim, during, say.inner_text()[:26]))
+            if leave == "key":
+                page.keyboard.press("Escape")
+            elif leave == "close":
+                page.locator(".map-panel__close").click()
+            else:
+                box = page.locator(".map-canvas").bounding_box()
+                page.mouse.click(box["x"] + box["width"] - 6, box["y"] + box["height"] - 6)
+            page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length === n", arg=opening)
+            assert page.url.endswith("#/map") and not page.locator(".map-panel").count()
+        # Stepping from a claim to one under it keeps the claims beside that one on show.
+        page.locator('.map-world .map-card[data-claim="common-rules"]').click()
+        page.locator('.map-card[data-selected][data-claim="common-rules"]').wait_for()
+        page.locator('.map-world .map-card[data-claim="voluntary-coordination"]').click()
+        page.locator('.map-card[data-selected][data-claim="voluntary-coordination"]').wait_for()
+        page.wait_for_timeout(500)
+        for claim in ("liability-retained", "state-federal-floor"):
+            assert page.locator(f'.map-world .map-card[data-claim="{claim}"]').count() == 1, claim
+        assert page.evaluate(counted) == 74 and page.evaluate(whole) == 0 and page.evaluate(tidy) == 0
+        page.locator(".map-panel__close").click()
+        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length === n", arg=opening)
+        # The line about Esc is there until the key has been used twice. A card unfolded by hand
+        # stays unfolded when a claim opened after it closes, and Fold back or Esc folds it away.
+        assert seen[0][2].startswith("Press Esc to close this"), seen
+        marker = page.locator(".map-world .map-card[data-fold=closed] .map-card__fold").first
+        marker.click()
+        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length > n", arg=opening)
+        by_hand = cards.count()
+        page.locator(".map-head__fold").wait_for()
+        assert say.inner_text().startswith("Press Esc to fold the map back"), say.inner_text()
+        page.locator('.map-world .map-card[data-claim="speed-pressure"]').click()
+        page.locator('.map-card[data-selected][data-claim="speed-pressure"]').wait_for()
+        page.keyboard.press("Escape")
+        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length === n", arg=by_hand)
+        assert say.inner_text().startswith(guide), say.inner_text()
+        page.keyboard.press("Escape")
+        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length === n", arg=opening)
+        assert not page.locator(".map-head__fold").count() and say.inner_text() == guide
+        # The list of points leaves the map folded; pointing at a point lights cards on show.
+        page.get_by_role("switch", name="Links between the essays").click()
+        page.locator(".map-row").first.wait_for()
+        page.wait_for_timeout(600)
+        assert cards.count() == opening and page.evaluate(whole) == 0, cards.count()
+        greyed = page.locator(".map-world .map-card[data-dimmed]").count()
+        page.locator(".map-row").first.hover()
+        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card[data-dimmed]').length > n", arg=greyed)
+        assert cards.count() == opening and page.locator(".map-world .map-card[data-lit]").count()
+        page.keyboard.press("Escape")
+        page.locator(".map-panel").wait_for(state="detached")
+        print("folded map  opens on", opening, "of 74 claims; marker, switch and a deep link unfold it;", seen, "fold back on Esc, Close and a click on the ground")
     finally:
         page.close()
 

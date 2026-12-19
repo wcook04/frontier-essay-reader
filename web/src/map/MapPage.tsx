@@ -10,7 +10,8 @@ import { navigate, type Route } from "../router";
 import { MAP_COMPARE, READING } from "../words";
 import { Panel, type PanelTab } from "./Inspector";
 import { MapCanvas, type CameraApi, type MapFocus } from "./MapCanvas";
-import { allOpen, chainTo, claimsUnder, edgeKey, foldModel, modelFor, shownFor, underOf } from "./model";
+import { EDITIONS, allOpen, claimsUnder, edgeKey, foldModel, modelFor, shownFor, underOf } from "./model";
+import { escapeLearnt, noteEscape } from "./escape";
 import type { EditionId } from "../api";
 import "./map.css";
 
@@ -68,42 +69,50 @@ export function MapPage({ route }: { route: Route }) {
   }, [selected, pinned, pair]);
 
   const open = !!(selected || pinned || meet);
+  // The line that says what Esc does shows until the reader has used the key twice.
+  const [learnt, setLearnt] = useState(escapeLearnt);
 
   // ---- Folding: the map opens on each essay's main claim and the claims directly under it.
+  // `unfolded` holds the cards the reader opened with a fold marker or a switch, and only those.
+  // What a selected claim, an open comparison or the list of points puts on show lasts while it
+  // is open: closing it leaves the map as the reader had it, so opening one claim after another
+  // never piles up.
   const [unfolded, setUnfolded] = useState<ReadonlySet<string> | null>(null);
   const opened = useMemo(() => {
     if (!model) return new Set<string>();
     const set = new Set<string>(unfolded ?? Object.values(model.roots));
-    // What the address names is always on show: a selected claim with the claims under it and
-    // every claim of an open comparison.
+    // A selected claim shows the claims under it, and the claims that hang beside it stay on show,
+    // so the reader can step from one to the next without the group folding away between them.
+    const { kids, above } = underOf(model);
+    if (selected && kids.has(selected) && !shutRef.current.has(selected)) set.add(selected);
+    const over = selected && above.get(selected);
+    if (over) set.add(over);
+    return set;
+  }, [model, unfolded, selected]);
+  const layout = useMemo(() => {
+    if (!model) return null;
+    // What the address names is always on show: a selected claim and every claim of an open comparison.
     const need = [selected, neighbour, ...(pinned ? [...(model.members.get(pinned) ?? []), ...(model.pairs.get(pinned) ?? []).flatMap((e) => [e.from, e.to])] : [])];
     // Every claim the selected one links to, in either essay, so each of its links has a line to follow.
     if (selected) for (const e of model.edges) if (e.from === selected || e.to === selected) need.push(e.from === selected ? e.to : e.from);
-    for (const id of need) if (id && model.claims.has(id)) for (const up of chainTo(model, id)) set.add(up);
-    if (selected && underOf(model).kids.has(selected) && !shutRef.current.has(selected)) set.add(selected);
-    // The links between the essays run across both whole arguments.
-    if (meet && !pinned && !selected) for (const id of allOpen(model)) set.add(id);
-    return set;
-  }, [model, unfolded, selected, neighbour, pinned, meet]);
-  // A card opened by selecting it stays open when the selection moves on.
-  useEffect(() => {
-    if (!model || meet) return;
-    setUnfolded((was) => {
-      const base = was ?? new Set(Object.values(model.roots));
-      return [...opened].every((id) => base.has(id)) ? was : new Set([...base, ...opened]);
-    });
-  }, [model, opened, meet]);
-  const layout = useMemo(() => (model ? foldModel(model, shownFor(model, opened)) : null), [model, opened]);
+    return foldModel(model, shownFor(model, opened, need.filter((id): id is string => !!id && model.claims.has(id))));
+  }, [model, opened, selected, neighbour, pinned]);
+  /** The reader has opened cards beyond the view the map starts on. */
+  const byHand = !!model && !!unfolded && [...unfolded].some((id) => !Object.values(model.roots).includes(id));
+  const foldBack = () => {
+    shutRef.current.clear();
+    setMeet(false);
+    setUnfolded(null);
+    if (selected || pinned) navigate({ view: "map" });
+  };
   const fold = (id: string) => {
     if (!model) return;
-    const next = new Set(opened);
-    if (next.has(id)) {
+    const next = new Set(unfolded ?? Object.values(model.roots));
+    if (opened.has(id)) {
       next.delete(id);
       shutRef.current.add(id);
-      // Folding away the selected claim, or a claim above it, lets the selection go.
-      if (selected && (selected === id || claimsUnder(model, id).has(selected)) && !Object.values(model.roots).includes(selected)) {
-        if (selected !== id) navigate({ view: "map" });
-      }
+      // Folding away a claim above the selected one lets the selection go.
+      if (selected && claimsUnder(model, id).has(selected)) navigate({ view: "map" });
       if (pinned) navigate({ view: "map" });
     } else {
       next.add(id);
@@ -118,7 +127,7 @@ export function MapPage({ route }: { route: Route }) {
     if (!model) return;
     const mine = (id: string) => model.claims.get(id)?.edition === edition;
     // The switch folds or opens both essays in one go: the second call builds on the first.
-    const next = new Set([...(both && pending.current ? pending.current : opened)].filter((id) => !mine(id)));
+    const next = new Set([...(both && pending.current ? pending.current : unfolded ?? Object.values(model.roots))].filter((id) => !mine(id)));
     pending.current = both ? next : null;
     queueMicrotask(() => (pending.current = null));
     if (on) for (const id of allOpen(model)) mine(id) && next.add(id);
@@ -140,15 +149,18 @@ export function MapPage({ route }: { route: Route }) {
     setHoverRow(null);
     navigate({ view: "map", row: id });
   };
-  /** Close what the panel shows: a comparison or claim first; the list of points last. */
-  const close = () => {
+  /** Close what is open, one thing at a time: a link, then the comparison or claim, then the list of points, then the cards the reader unfolded. True when there was something to close. */
+  const close = (): boolean => {
     if (link && selected) {
       select(selected);
     } else if (pinned || selected) {
       navigate({ view: "map" });
     } else if (meet) {
       setMeet(false);
-    }
+    } else if (byHand) {
+      foldBack();
+    } else return false;
+    return true;
   };
   const clearSelection = () => {
     setHoverRow(null);
@@ -158,7 +170,7 @@ export function MapPage({ route }: { route: Route }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || e.defaultPrevented || document.querySelector("dialog[open]")) return;
-      close();
+      if (close()) setLearnt(noteEscape());
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -184,11 +196,23 @@ export function MapPage({ route }: { route: Route }) {
       return { cards, edges: between(cards) };
     }
     if (link) return { cards: new Set([link.from, link.to]), edges: new Set([edgeKey(link)]) };
+    // A claim folded away is lit as the card it is folded under: the list of points leaves the map as the reader has it.
+    const shown = new Set(layout ? EDITIONS.flatMap((edition) => layout.byEdition[edition]) : []);
+    const { above } = underOf(model);
+    const onShow = (ids: Iterable<string>) => {
+      const cards = new Set<string>();
+      for (const id of ids) {
+        let at: string | undefined = id;
+        for (let guard = 0; at && !shown.has(at) && guard <= model.claims.size; guard++) at = above.get(at);
+        if (at) cards.add(at);
+      }
+      return cards;
+    };
     const comparison = hoverRow ?? pinned;
     if (comparison) {
       const pairs = pair && pinned === comparison ? [pair] : model.pairs.get(comparison);
       const cards = pairs ? new Set(pairs.flatMap((e) => [e.from, e.to])) : model.members.get(comparison) ?? new Set<string>();
-      return { cards, edges: new Set<string>(), comparison };
+      return { cards: comparison === pinned ? cards : onShow(cards), edges: new Set<string>(), comparison };
     }
     if (selected) {
       const cards = new Set([selected, ...model.claims.get(selected)!.alongside]);
@@ -203,18 +227,29 @@ export function MapPage({ route }: { route: Route }) {
     }
     if (meet) {
       // Only the cards: lighting the arrows among them in amber would read as a selection.
-      const cards = new Set([...model.claims.values()].filter((c) => c.comparisons.length > 0).map((c) => c.id));
+      const cards = onShow([...model.claims.values()].filter((c) => c.comparisons.length > 0).map((c) => c.id));
       return { cards, edges: new Set<string>() };
     }
     return null;
-  }, [model, hoverTopic, hoverRow, pinned, pair, link, selected, meet]);
+  }, [model, layout, hoverTopic, hoverRow, pinned, pair, link, selected, meet]);
 
   if (!model || !layout) return <p className="app-state">Loading the map</p>;
 
   return (
     <div className="map" ref={page}>
       <div className="map-head">
-        <p className="map-head__say">{MAP_COMPARE.guide}</p>
+        <p className="map-head__say">
+          {!learnt && (open || byHand) ? (
+            <span className="map-head__esc">
+              {MAP_COMPARE.escLead} <kbd className="kbd">Esc</kbd> {MAP_COMPARE.escDoes(link ? "link" : selected ? "claim" : pinned ? "comparison" : meet ? "list" : "map")}
+            </span>
+          ) : MAP_COMPARE.guide}
+        </p>
+        {byHand && (
+          <button type="button" className="control control--plain map-head__btn map-head__fold" onClick={foldBack} title={MAP_COMPARE.foldBackTip}>
+            {MAP_COMPARE.foldBack}
+          </button>
+        )}
         <div className="map-head__tools">
           <Switch on={meet} tip={MAP_COMPARE.betweenTip} onChange={(on) => {
             setMeet(on);
@@ -286,7 +321,7 @@ export function MapPage({ route }: { route: Route }) {
             onSelect={select}
             onPin={pin}
             onHoverRow={setHoverRow}
-            onClose={close}
+            onClose={() => void close()}
           />
         )}
       </div>

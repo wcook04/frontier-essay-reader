@@ -39,6 +39,20 @@ html[data-view="map"] .app {
   color: var(--ink);
 }
 
+/* What the Esc key does, said until the reader has used it twice. */
+.map-head__esc .kbd {
+  margin: 0 0.15rem;
+  color: var(--ink);
+}
+
+/* Shown once the reader has unfolded cards by hand: back to the view the map opens on. */
+/* Beside the sentence, and on a phone, where the sentence is not shown, first in the row. */
+.map-head__fold {
+  margin-left: -0.75rem;
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
 .map-head__tools {
   display: flex;
   flex-wrap: wrap;
@@ -779,6 +793,10 @@ html[data-view="map"] .app {
     gap: 0.3rem;
   }
 
+  .map-head__fold {
+    margin-left: 0;
+  }
+
   .map-head__btn {
     padding-inline: 0.45rem;
   }
@@ -1152,6 +1170,13 @@ html[data-view="map"] .app {
   line-height: 1;
   white-space: nowrap;
   pointer-events: none;
+}
+
+/* The heading's words stand on the ground's own colour, so a link that passes behind never strikes through them. */
+.map-group > span {
+  padding: 2px 5px 2px 0;
+  border-radius: 3px;
+  background: var(--ground);
 }
 
 /* An essay's main claim. */

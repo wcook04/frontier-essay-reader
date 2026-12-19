@@ -65,6 +65,8 @@ const WORD_GAP = 3;
 const WORD_OFF = 3;
 const NO_WORDS = new Map<string, { key: string; lines: string[]; w: number; h: number }[]>();
 const K_MIN = 0.04;
+/** The smallest a card's title may be on screen, in pixels, for the whole drawing to stay in view while a claim is open. */
+const WHOLE_PX = 11.5;
 const K_MAX = 2.5;
 const INSET = 12;
 /** Room kept under the drawing for the caption: two lines of small type. */
@@ -393,11 +395,9 @@ export function MapCanvas({ model, layout, open, onFold, onFoldAll, selected, fo
   useLayoutEffect(() => {
     if (!heights || focused || !canvas.current || !size) return;
     const vp = viewport();
-    // With a claim or a comparison in hand the camera frames its cards, so the columns are chosen
-    // for the canvas the reader goes back to when the panel shuts. With nothing in hand the whole
-    // drawing is in view, and it is chosen for the canvas as it is.
-    const body = selected || pinned || pair ? canvas.current.parentElement ?? canvas.current : canvas.current;
-    const avail = { w: Math.max(vp.width, body.clientWidth) - vp.insets.left - vp.insets.right, h: Math.max(vp.height, body.clientHeight) - vp.insets.top - vp.insets.bottom };
+    // For the canvas as it is, beside an open panel too: what a selected claim puts on show goes
+    // again when it closes, so the drawing is made for the room it has now.
+    const avail = { w: vp.width - vp.insets.left - vp.insets.right, h: vp.height - vp.insets.top - vp.insets.bottom };
     const key = `${avail.w}x${avail.h}@${unit}`;
     if (laidOut?.of === layout && laidOut.key === key) return;
     // A set of claims shown before, on a canvas this size, keeps the drawing it had.
@@ -406,7 +406,7 @@ export function MapCanvas({ model, layout, open, onFold, onFoldAll, selected, fo
     let made = kept.get(key);
     if (!made) kept.set(key, (made = chooseShape(layout, new Set(EDITIONS.flatMap((edition) => layout.byEdition[edition])), heights, avail, unit, layout === model ? FIT_MAX : FOLD_MAX)));
     setOverview({ of: layout, shape: made, key });
-  }, [heights, laidOut, focused, layout, model, unit, viewport, size, selected, pinned, pair]);
+  }, [heights, laidOut, focused, layout, model, unit, viewport, size]);
 
   // Keep both ends of a comparison in view. When a claim is selected, frame
   // all its neighbours together so the panel cannot cover the other essay.
@@ -422,10 +422,30 @@ export function MapCanvas({ model, layout, open, onFold, onFoldAll, selected, fo
       moveTo(fitBounds(scene.bounds, viewport(), { min: K_MIN, max: (sceneRef.current ?? scene)?.cap ?? FIT_MAX }), false);
       return;
     }
-    if (first) apply(fitBounds(scene.bounds, viewport(), { min: K_MIN, max: (sceneRef.current ?? scene)?.cap ?? FIT_MAX }));
-    // A card chosen by an address or a click is brought up to reading size: it and the cards it
-    // links to, nearest first, as many as fit whole at titles of 14px or more. With the Links tab
-    // open the links are the subject, so the camera frames every link of the card instead, as before.
+    const whole = fitBounds(scene.bounds, viewport(), { min: K_MIN, max: (sceneRef.current ?? scene)?.cap ?? FIT_MAX });
+    // A new drawing is fitted at once. A move still running was aimed at the drawing before it.
+    if (first) {
+      stop();
+      apply(whole);
+    }
+    // With a claim or a comparison open, the whole drawing stays in view beside the panel for as
+    // long as its titles are a size to read: no card is cut off and the reader keeps their place.
+    if ((selected || pinned) && whole.k >= WHOLE_PX / (0.9375 * unit)) {
+      if (first) return;
+      const held = pair ? [pair] : pinned ? model.pairs.get(pinned) ?? [] : model.edges.filter((edge) => edge.from === selected || edge.to === selected);
+      const cards = [selected, ...held.flatMap((edge) => [edge.from, edge.to])].map((id) => (id ? scene.boxes.get(id) : undefined)).filter((c): c is NonNullable<typeof c> => !!c);
+      if (!cards.length) return;
+      const bounds = {
+        x0: Math.min(...cards.map((c) => c.x)), x1: Math.max(...cards.map((c) => c.x + c.w)),
+        y0: Math.min(...cards.map((c) => c.y)), y1: Math.max(...cards.map((c) => c.y + c.h)),
+      };
+      if (!boxInView(bounds, viewport(), view.current)) moveTo(whole, true);
+      return;
+    }
+    // On a drawing too large for that, a card chosen by an address or a click is brought up to
+    // reading size: it and the cards it links to, nearest first, as many as fit whole at titles
+    // of 14px or more. With the Links tab open the links are the subject, so the camera frames
+    // every link of the card instead.
     if (selected && !pair && !pinned && !linksOpen) {
       const chosen = scene.boxes.get(selected);
       if (chosen) {
@@ -709,13 +729,14 @@ export function MapCanvas({ model, layout, open, onFold, onFoldAll, selected, fo
             </h2>
           ))}
           {!focused && scene.labels.map((label) => (
-            <span key={label.key} className="map-group" style={{ left: label.x, top: label.y, height: label.h }}>{RELATION[label.rel].below}</span>
+            <span key={label.key} className="map-group" style={{ left: label.x, top: label.y, height: label.h }}><span>{RELATION[label.rel].below}</span></span>
           ))}
           {order.map((id) => {
             const claim = model.claims.get(id)!;
             const box = scene.boxes.get(id)!;
             const under = !focused && underOf(model).kids.has(id);
-            const hidden = under ? [...claimsUnder(model, id)].filter((c) => !scene.boxes.has(c)).length : 0;
+            // The claims folded away under this card: each claim under it that is not on show, with all under that one.
+            const hidden = under ? (underOf(model).kids.get(id) ?? []).reduce((n, kid) => n + (scene.boxes.has(kid) ? 0 : 1 + claimsUnder(model, kid).size), 0) : 0;
             // Pointing at a card keeps it and the cards its blue lines reach; every other card greys out.
             const near = !!preview && direct;
             const on = near ? id === preview || !!linkTo(id) : !!focus?.cards.has(id);
