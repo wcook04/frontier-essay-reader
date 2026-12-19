@@ -203,12 +203,39 @@ export interface ReadingGuide {
   title: string;
   intro?: string;
   parts?: [number, string][];
+  sections?: [heading: string, fragment: string, question: string][];
   article?: string;
   appendix?: string;
   supplement?: { source: string; title: string; label: string };
 }
 
 export const INTERVIEWS = {
+  abram: {
+    source: "amodei-cleo-abram-2026-12-17",
+    title: "Amodei with Cleo Abram",
+    intro: "How would we know if a rule actually slowed a lab down? Cleo Abram asks Dario Amodei on 10 December, a week before publication.",
+    parts: [
+      [0, "Why build a system you can’t fully explain?"],
+      [303, "Does a race for safety speed everyone up?"],
+      [717, "Four reasons for the same risk"],
+      [993, "What changed in February?"],
+      [1158, "Which ideas have survived a test?"],
+      [1932, "Who can make the trade for everyone?"],
+      [2711, "What should the public hear?"],
+      [2914, "How would we know a limit worked?"],
+      [3146, "Who bears responsibility?"],
+    ],
+  },
+  inside: {
+    source: "inside-anthropic-conjectures",
+    title: "Inside Anthropic",
+    intro: "A producer returns to the scientists behind Claude Conjectures. They have hundreds of leads. What became of the one they discussed last time?",
+    parts: [
+      [0, "How an idea reaches a scientist"],
+      [259, "How important would it be if true?"],
+      [395, "What happened to the first lead?"],
+    ],
+  },
   amodei: {
     source: "amodei-60-minutes-extended",
     title: "Amodei on 60 Minutes",
@@ -263,6 +290,46 @@ const AGENT_REPORT = {
 
 export const REPORTS: ReadingGuide[] = [
   {
+    source: "openai-staying-in-the-loop",
+    title: "Staying in the loop",
+    intro: "OpenAI asked 94 researchers about recent Codex sessions. Could they tell which decisions their agents had made?",
+    sections: [
+      ["From tasks to decisions", "from-tasks-to-decisions", "What did Codex decide on its own?"],
+      ["Oversight of agent-driven decisions", "oversight-of-agent-driven-decisions", "What could researchers remember?"],
+      ["Understanding of systems", "understanding-of-systems", "Who knows how the lab works?"],
+      ["A qualitative study of consequential decision-making", "a-qualitative-study-of-consequential-decision-making", "Who chooses the evidence reviewers see?"],
+      ["Conclusion", "conclusion", "When would oversight slow development?"],
+    ],
+  },
+  {
+    source: "anthropic-expanding-safeguards",
+    title: "Claude’s research limits",
+    intro: "Anthropic says its own research models retain abilities it restricts for customers. Sam McCandlish explains the difference and the costs he thinks the company should bear.",
+    sections: [
+      ["Overview", "overview", "Which users will notice a change?"],
+      ["Why we’re limiting Claude’s AI research capabilities", "why-were-limiting-claudes-ai-research-capabilities", "How far can an idea travel?"],
+      ["What we’re doing", "what-were-doing", "What changes in training and what gets blocked?"],
+      ["What about our own work?", "what-about-our-own-work", "What does Anthropic keep for itself?"],
+    ],
+  },
+  {
+    source: "anthropic-dec10-rd-update",
+    article: "anthropic-dec10-risk-announcement",
+    title: "Anthropic’s AI R&D risk update",
+    intro: "Why did Anthropic change its risk rating from low to uncertain on 10 December? Compare the estimates in the report with the decisions the company says it took.",
+    parts: [
+      [1, "Why did the rating change?"],
+      [5, "How fast are models improving?"],
+      [11, "How much sooner can people finish?"],
+      [17, "Who had access?"],
+      [20, "Which work had to wait?"],
+      [24, "What did the lab check?"],
+      [30, "What would trigger action?"],
+      [38, "How sensitive are the estimates?"],
+      [43, "What has Anthropic promised?"],
+    ],
+  },
+  {
     source: "anthropic-conjectures-pdf",
     article: "anthropic-conjectures",
     supplement: {
@@ -304,12 +371,24 @@ export const REPORTS: ReadingGuide[] = [
   },
 ];
 
+// Only use anchors confirmed in the article. A citation elsewhere keeps its original URL.
+export function articleSection(id: string, locator?: string) {
+  const sections = REPORTS.find((guide) => guide.source === id)?.sections;
+  if (!sections || !locator) return;
+  const index = sections.findIndex(([heading]) => locator === heading || locator.startsWith(heading + ","));
+  if (index < 0) return;
+  const [, fragment, title] = sections[index];
+  return { number: index + 1, fragment, title };
+}
+
 export const QUESTIONS = {
   title: "Questions",
   recording: "Interview guide",
   allQuestions: "All questions",
   guide: "Reading guides",
   report: "Report guide",
+  sectionHelp: "Select a section number to open the article there or a question to read it beside the essay.",
+  section: (n: number) => `§ ${n}`,
   reportHelp: "Select a page number to open the PDF or a question to read it beside the essay.",
   viewReport: "Open the PDF",
   article: "Read the article",

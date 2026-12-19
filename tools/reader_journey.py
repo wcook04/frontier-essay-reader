@@ -808,10 +808,16 @@ def check_recording(browser):
         page.goto(URL + "/#/read/openai")
         page.locator('.essay__by a[href*="a16z-altman"]').click()
         page.locator(".qsp__clip").first.wait_for()
+        guides = page.get_by_role("button", name="Reading guides", exact=True)
+        assert guides.get_attribute("aria-expanded") == "false"
+        guides.click()
         page.locator('.qsp__guides a[href*="ackman-master-investor"]').click()
         page.locator('.qsp__clip a[href*="DDNt5vKpK9Y"]').first.wait_for()
+        assert guides.get_attribute("aria-expanded") == "false"
+        page.set_viewport_size({"width": 1440, "height": 820})
         page.locator('.qsp__guides a[href*="anthropic-scaling-agents-pdf"]').click()
         page.locator('.qsp__clip a[href$=".pdf#page=3"]').first.wait_for()
+        page.set_viewport_size({"width": 390, "height": 820})
         pages = page.locator(".qsp__clip > a").evaluate_all(
             "els => els.map(el => Number(new URL(el.href).hash.slice(6)))")
         assert len(pages) >= 25 and pages == sorted(pages) and min(pages) > 0 and max(pages) <= 22
@@ -893,7 +899,41 @@ def check_recording(browser):
         page.locator('.qsp__clip a[href$="personal-motivation.s02?q=14"]').click()
         for end in (".pdf#page=8", ".pdf#page=19", "anthropic.com/conjectures"):
             answer.locator(f'a[href$="{end}"]').first.wait_for()
-        print("reading guides", "balanced strips, clip and page order, grants, answers, search and return")
+        for source, fragment, phrase, groups in (
+            ("openai-staying-in-the-loop", "oversight-of-agent-driven-decisions", "51% figure", 5),
+            ("anthropic-expanding-safeguards", "what-about-our-own-work", "Who gets to keep", 4),
+        ):
+            page.goto(URL + "/#/sources?s=" + source)
+            page.get_by_role("link", name="Report guide", exact=True).click()
+            item = page.locator(".qsp__clip").filter(has_text=phrase)
+            item.locator(".qsp__answer").wait_for()
+            assert page.locator(".qsp__part").count() == groups
+            assert page.get_by_role("link", name="Read the article", exact=True).count() == 1
+            section = item.locator("a.out").get_attribute("href")
+            assert section.endswith("#" + fragment)
+            item.locator(".qsp__row").click()
+            answer.locator(f'a[href="{section}"]').first.wait_for()
+            page.go_back()
+            item.wait_for()
+        guides.click()
+        page.locator('.qsp__guides a[href*="amodei-cleo-abram"]').click()
+        page.locator('.qsp__clip a[href$="GZ5yON9Bhpk&t=1656s"]').first.wait_for()
+        starts = page.locator(".qsp__clip > a").evaluate_all(
+            "els => els.map(el => parseInt(new URL(el.href).searchParams.get('t')))")
+        assert len(starts) >= 33 and starts == sorted(starts)
+        query.fill("75 to 80")
+        page.locator('.qsp__clip a[href*="public-updates.s03"]').click()
+        for end in ("GZ5yON9Bhpk&t=1656s", ".pdf#page=8", ".pdf#page=19"):
+            answer.locator(f'a[href$="{end}"]').first.wait_for()
+        page.goto(URL + "/#/questions?s=inside-anthropic-conjectures")
+        page.locator('.qsp__clip a[href$="mY9lemOtqmU&t=395s"]').wait_for()
+        guides.click()
+        page.locator('.qsp__guides a[href*="anthropic-dec10-rd-update"]').click()
+        page.locator('.qsp__clip a[href$=".pdf#page=47"]').first.wait_for()
+        pages = page.locator(".qsp__clip > a").evaluate_all(
+            "els => els.map(el => Number(new URL(el.href).hash.slice(6)))")
+        assert len(pages) >= 66 and pages == sorted(pages) and 1 <= min(pages) <= max(pages) <= 49
+        print("reading guides", "balanced strips, clip, section and page order, grants, answers, search and return")
     finally:
         page.close()
 

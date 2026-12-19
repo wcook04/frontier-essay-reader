@@ -2,14 +2,15 @@
 // sentence with the answer open. The kinds of reader (economics, law, security and so on) are a
 // filter: a question with no kind is one any reader would ask.
 
-import { useMemo } from "react";
+import { useMemo, useSyncExternalStore } from "react";
+import { Disclosure } from "../compare/Disclosure";
 import type { CitedRow, EditionId, ReaderKind, SearchRow, SourceRow } from "../api";
 import { useCited, useCorpus, useSearchRows, useSources } from "../corpus";
 import { href, navigate, type QuestionKey, type Route } from "../router";
 import { excerpt, includesTerm, words } from "../SearchPalette";
 import { OutGlyph } from "../read/glyphs";
 import { placeLabels, sentenceLabel } from "../sources/where";
-import { EVIDENCE, INTERVIEWS, type ReadingGuide, QUESTIONS, READER, REPORTS, SEARCH } from "../words";
+import { articleSection, EVIDENCE, INTERVIEWS, type ReadingGuide, QUESTIONS, READER, REPORTS, SEARCH } from "../words";
 import "./questions.css";
 
 const KINDS: ReaderKind[] = ["", ...Object.keys(READER) as ReaderKind[]];
@@ -23,6 +24,7 @@ interface Reference {
   terms: string;
   second?: number;
   page?: number;
+  section?: ReturnType<typeof articleSection>;
   url?: string;
 }
 
@@ -48,7 +50,9 @@ export function questionIndex(rows: SearchRow[], sources: (SourceRow | CitedRow)
       const key = checks ? note.id : `${note.sentence_id}?${note.number}`;
       const text = ["publisher" in source && source.publisher, source.title, checks && note.heading, note.locator].filter(Boolean).join(" · ");
       const list = refs.get(key) ?? [];
-      list.push({ id: note.id, source: source.id, second: note.clip?.start, page: note.pdf_page, url: note.url, text, terms: words(text).join(" ") });
+      const section = articleSection(source.id, note.locator);
+      const url = section ? source.url + "#" + section.fragment : note.url;
+      list.push({ id: note.id, source: source.id, second: note.clip?.start, page: note.pdf_page, section, url, text, terms: words(text).join(" ") });
       refs.set(key, list);
     }
   }
@@ -71,12 +75,12 @@ export function questionIndex(rows: SearchRow[], sources: (SourceRow | CitedRow)
 // Count each answer once per document. Its primary citation sets the order,
 // even when an earlier page or clip supplies supporting evidence.
 // A linked document without pages or timestamps follows the numbered passages.
-const position = (ref: Reference) => ref.page ?? ref.second ?? Number.MAX_SAFE_INTEGER;
+const position = (ref: Reference) => ref.page ?? ref.second ?? ref.section?.number ?? Number.MAX_SAFE_INTEGER;
 
 export function guideIndex(index: Asked[], source: string, appendixId?: string, supplementId?: string) {
   return index.flatMap((each) => {
     const refs = each.refs.filter((r) => r.url && (
-      (r.source === source && (r.page !== undefined || r.second !== undefined)) || r.source === supplementId
+      (r.source === source && (r.page !== undefined || r.second !== undefined || r.section)) || r.source === supplementId
     ));
     if (!refs.length) return [];
     const primary = refs.findIndex((r) => r.id === each.sid + "?" + each.n);
@@ -100,6 +104,27 @@ export function filterQuestions(index: Asked[], tokens: string[]) {
     if (fromSource.length && !ref) return [];
     return [{ ...each, showAnswer: rest.length > fromSource.length, ref }];
   });
+}
+
+const narrow = () => window.matchMedia("(max-width: 42em)");
+function watchWidth(change: () => void) {
+  const query = narrow();
+  query.addEventListener("change", change);
+  return () => query.removeEventListener("change", change);
+}
+
+function GuideLinks({ source, answers }: { source?: string; answers: boolean }) {
+  const compact = useSyncExternalStore(watchWidth, () => narrow().matches);
+  const links = (
+    <nav className="qsp__guides" aria-label={QUESTIONS.guide}>
+      <a aria-current={!source ? "page" : undefined} href={href({ view: "questions" })}>{QUESTIONS.allQuestions}</a>
+      {GUIDES.map((item) => (
+        <a key={item.source} aria-current={item.source === source ? "page" : undefined}
+          href={href({ view: "questions", source: item.source, answers })}>{item.title}</a>
+      ))}
+    </nav>
+  );
+  return compact ? <Disclosure key={source} label={QUESTIONS.guide}>{links}</Disclosure> : links;
 }
 
 export function QuestionsPage({ route }: { route: Route }) {
@@ -142,16 +167,10 @@ export function QuestionsPage({ route }: { route: Route }) {
       {source ? (
         <p className="page__lede">
           {guide?.intro && guide.intro + " "}
-          {report ? QUESTIONS.reportHelp : QUESTIONS.guideHelp}
+          {guide?.sections ? QUESTIONS.sectionHelp : report ? QUESTIONS.reportHelp : QUESTIONS.guideHelp}
         </p>
       ) : rows && <p className="page__lede">{checks ? QUESTIONS.checkIntro(all.length) : QUESTIONS.intro(all.length)}</p>}
-      <nav className="qsp__guides" aria-label={QUESTIONS.guide}>
-        <a aria-current={!source ? "page" : undefined} href={href({ view: "questions" })}>{QUESTIONS.allQuestions}</a>
-        {GUIDES.map((item) => (
-          <a key={item.source} aria-current={item === guide ? "page" : undefined}
-            href={href({ view: "questions", source: item.source, answers })}>{item.title}</a>
-        ))}
-      </nav>
+      <GuideLinks source={source} answers={answers} />
 
       <div className="qsp__tools">
         <label className="qsp__filter">
@@ -202,7 +221,7 @@ export function QuestionsPage({ route }: { route: Route }) {
           {document && <>
             <a href={href({ view: "sources", source: document.id })}>{QUESTIONS.sourceLink}</a>
             {article && <a className="out" href={article.url} target="_blank" rel="noopener">{QUESTIONS.article}<OutGlyph /></a>}
-            <a className="out" href={document.url} target="_blank" rel="noopener">{report ? QUESTIONS.viewReport : QUESTIONS.play}<OutGlyph /></a>
+            <a className="out" href={document.url} target="_blank" rel="noopener">{guide?.sections ? QUESTIONS.article : report ? QUESTIONS.viewReport : QUESTIONS.play}<OutGlyph /></a>
           </>}
           {filtered && <button type="button" className="textlink" onClick={() => go({ reader: undefined, edition: undefined, find: undefined })}>{QUESTIONS.reset}</button>}
         </div>
@@ -272,7 +291,7 @@ function GuideQuestions({ guide, shown, answers, tokens }: {
   for (const each of [...shown].sort((a, b) => position(passage(a)) - position(passage(b)))) {
     const ref = passage(each);
     const part = ref.source === guide?.supplement?.source ? guide.supplement.title
-      : parts.find(([start]) => start <= position(ref))?.[1] ?? (ref.page ? QUESTIONS.pageOrder : QUESTIONS.inOrder);
+      : ref.section?.title ?? parts.find(([start]) => start <= position(ref))?.[1] ?? (ref.page ? QUESTIONS.pageOrder : QUESTIONS.inOrder);
     if (!groups.has(part)) groups.set(part, []);
     groups.get(part)!.push(each);
   }
@@ -283,8 +302,9 @@ function GuideQuestions({ guide, shown, answers, tokens }: {
         {items.map((each) => {
           const ref = passage(each);
           const supplement = ref.source === guide?.supplement?.source ? guide.supplement : undefined;
-          const label = supplement ? supplement.label : ref.page ? QUESTIONS.page(ref.page) : EVIDENCE.time(position(ref));
-          const accessible = supplement ? ref.text : ref.page ? EVIDENCE.page(ref.page) : EVIDENCE.playTime(label);
+          const label = ref.section ? QUESTIONS.section(ref.section.number)
+            : supplement ? supplement.label : ref.page ? QUESTIONS.page(ref.page) : EVIDENCE.time(position(ref));
+          const accessible = supplement || ref.section ? ref.text : ref.page ? EVIDENCE.page(ref.page) : EVIDENCE.playTime(label);
           const edition = corpus.editions[each.edition];
           return (
             <li key={each.sid + "?" + each.n} className="qsp__clip">

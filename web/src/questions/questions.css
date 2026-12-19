@@ -237,6 +237,15 @@
     gap: var(--space-1);
   }
   .qsp__guides {
-    gap: 0 var(--space-3);
+    margin-top: 0;
+    flex-direction: column;
+    gap: 0;
+  }
+  .qsp .dis__head {
+    min-height: 2.75rem;
+    color: var(--lit);
+  }
+  .qsp .dis + .qsp__tools {
+    margin-top: var(--space-2);
   }
 }

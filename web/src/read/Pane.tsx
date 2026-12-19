@@ -25,7 +25,7 @@ import { ComparisonActions, OutsideEvidence, PairTest, Records } from "../compar
 import { StanceMark } from "../compare/StanceMark";
 import { SentenceTimeline } from "../timeline/SentenceTimeline";
 import { byPlace, placeLabels, sentenceLabel } from "../sources/where";
-import { READING, QUESTIONS, EVIDENCE, BEARS, COMPARISON, COPY, MAP_COMPARE, MAP_EVIDENCE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, NOTE_STATUS, host } from "../words";
+import { articleSection, READING, QUESTIONS, EVIDENCE, BEARS, COMPARISON, COPY, MAP_COMPARE, MAP_EVIDENCE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, NOTE_STATUS, host } from "../words";
 import { OutGlyph } from "./glyphs";
 import { Words } from "./Words";
 
@@ -123,9 +123,11 @@ function CitationLink({ occurrence, showClaims, passage }: { occurrence: string;
 /** In both tabs a question keeps the same ordinal even when it draws on several records. */
 function answerCitations(sid: string, item: Question, index: number) {
   if (!item.source) return [];
-  return [{ source: item.source, locator: item.locator }, ...(item.also ?? [])].map((ref, offset) => ({
-    ...ref, question: item.q, number: index + 1, id: `${sid}?${index + 1}${offset ? "." + (offset + 1) : ""}`,
-  }));
+  return [{ source: item.source, locator: item.locator }, ...(item.also ?? [])].map((ref, offset) => {
+    const section = articleSection(ref.source.id, ref.locator);
+    const url = section ? ref.source.url + "#" + section.fragment : ref.source.url;
+    return { ...ref, url, question: item.q, number: index + 1, id: `${sid}?${index + 1}${offset ? "." + (offset + 1) : ""}` };
+  });
 }
 
 /** As on the timeline, name each document once and keep every page or clip addressable. */
@@ -137,11 +139,11 @@ function AnswerSources({ refs }: { refs: ReturnType<typeof answerCitations> }) {
     groups.set(ref.source.id, group);
   }
   return [...groups.values()].map((group) => {
-    const { source, locator, id } = group[0];
+    const { source, locator, id, url } = group[0];
     const credit = [source.publisher, source.date && dateWords(source.date)].filter(Boolean).join(", ");
     if (group.length === 1) return (
       <p className="snote__source" key={id}>
-        <a className="out" href={source.url} target="_blank" rel="noopener">{source.title}<OutGlyph /></a>
+        <a className="out" href={url} target="_blank" rel="noopener">{source.title}<OutGlyph /></a>
         <span>{locator}</span>
         <CitationLink occurrence={id} />
         <span>{credit}</span>
@@ -152,7 +154,7 @@ function AnswerSources({ refs }: { refs: ReturnType<typeof answerCitations> }) {
         <strong>{source.title}</strong> {credit}
         {group.map((ref) => (
           <p key={ref.id} className="snote__source">
-            <a className="out" href={ref.source.url} target="_blank" rel="noopener">
+            <a className="out" href={ref.url} target="_blank" rel="noopener">
               {ref.locator || ref.source.title}<OutGlyph />
             </a>
             <CitationLink occurrence={ref.id} passage={ref.locator} />

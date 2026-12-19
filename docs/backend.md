@@ -309,6 +309,28 @@ conjectures. For the estimate of two months on page 13, page 38 gives the
 actual running times. Exhibit A of the grant terms explains who controls
 publication and what a grantee can report privately after six months.
 
+The 18 December review distinguishes the recording of [Cleo Abram’s interview](https://www.youtube.com/watch?v=GZ5yON9Bhpk)
+on 10 December from publication on 17 December. At 27:36 Amodei discusses ideas the team tested.
+He gives no denominator for his estimate. The [return visit to the team](https://www.youtube.com/watch?v=mY9lemOtqmU)
+covers the potential significance of a lead and follows an unresolved example.
+The grant note uses the 18 December clarification of cash and credits. Page links
+still refer to the version of the paper cited on 17 December.
+
+The [AI R&D risk update](https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf#page=21)
+excludes the internal deployments it describes from the waiting experiment.
+[Sam McCandlish’s account](https://www.anthropic.com/news/expanding-safeguards-ai-research#what-about-our-own-work)
+distinguishes the limits on public models from the internal trial.
+The [FlashProve report](https://www.anthropic.com/research/progress-on-flashprove) concerns a particular exchange.
+The timeline keeps it separate from evidence about a lab’s use of models over time.
+
+For [OpenAI’s study](https://openai.com/index/human-oversight-of-ai-research/),
+the classifier counted decisions in conversation windows. The quiz asked 94 people
+about recent sessions. The answer about 51% restricts the denominator to attempted
+questions on decisions the respondent rated most important. The infrastructure quiz
+and the ten interviews have separate populations. For this article and McCandlish’s
+account, the leading section heading in a question’s `locator` selects a verified
+fragment in `web/src/words.ts`. Both the guide and the answer use that link.
+
 ### Map and comparison links
 
 The overlay can add `argument.nodes_added`, revise existing `nodes` and retire an inherited

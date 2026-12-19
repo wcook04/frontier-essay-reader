@@ -27,6 +27,19 @@ describe("finding questions and their evidence", () => {
     { id: "a?2", use: "question" as const, sentence_id: "a", number: 2, heading: "Which part?", locator: "37:49 · survey" },
   ] };
   const entries = questionIndex([row], [interview]);
+  it("links a named article section once per answer and keeps the second passage searchable", () => {
+    const article = { ...source("anthropic-expanding-safeguards"), notes: [
+      { ...interview.notes[0], locator: "Overview, exceptions" },
+      { ...interview.notes[1], locator: "What we’re doing, Figures 1 and 2" },
+      { ...interview.notes[1], id: "a?1", number: 1, locator: "Overview, the change in June" },
+    ] };
+    const guide = guideIndex(questionIndex([row], [article]), article.id);
+    expect(guide.map((each) => each.refs[0].section?.number)).toEqual([1, 3]);
+    expect(guide[1].refs[0].url).toBe(article.url + "#what-were-doing");
+    expect(filterQuestions(guide, words("exceptions"))[0].ref?.url).toBe(article.url + "#overview");
+    const other = { ...article, id: "unrelated" };
+    expect(guideIndex(questionIndex([row], [other]), other.id)).toEqual([]);
+  });
   it("orders each answer by its own recording and keeps secondary times searchable", () => {
     const timed = { ...interview, notes: [
       ...interview.notes.map((n, i) => ({ ...n, clip: { start: i ? 2269 : 469, end: 2300 }, url: interview.url })),

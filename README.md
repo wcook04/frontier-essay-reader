@@ -25,6 +25,18 @@ While changing the interface, run `npm run dev` in [`web/`](web/package.json) af
 
 Press `/` to search both essays and their annotations, map claims, comparisons, timeline entries, full research notes, source titles and the places cited within each source. On the [Astra system card](https://wcook04.github.io/frontier-essay-reader/#/sources?s=openai-gpt-6-3-astra-system-card), try filtering the passages by “parentheses”. Follow the explanation to see what the monitor missed, or open the linked PDF page. **Where this source is used** takes you back to the same passage in Sources. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
 
+[What did Codex decide on its own?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=openai-staying-in-the-loop&answers=1)
+OpenAI asked 94 researchers about their recent sessions. Compare [what they remembered](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s03?q=14)
+with [what evidence reaches a reviewer](https://wcook04.github.io/frontier-essay-reader/#/map?c=review-time&v=evidence).
+Each section number opens the relevant part of the article.
+
+[Cleo Abram asks Dario Amodei](https://wcook04.github.io/frontier-essay-reader/#/questions?s=amodei-cleo-abram-2026-12-17&answers=1)
+how anyone could tell that a waiting period had slowed a lab down.
+Check [which models the December report covered](https://wcook04.github.io/frontier-essay-reader/#/questions?s=anthropic-dec10-rd-update&answers=1)
+and [which limits apply only to customers](https://wcook04.github.io/frontier-essay-reader/#/questions?s=anthropic-expanding-safeguards&answers=1).
+In [Inside Anthropic](https://wcook04.github.io/frontier-essay-reader/#/questions?s=inside-anthropic-conjectures&answers=1),
+the producer returns to a scientist to ask what became of a promising lead.
+
 [Read *Claude Conjectures* alongside both essays](https://wcook04.github.io/frontier-essay-reader/#/questions?s=anthropic-conjectures-pdf&answers=1). How did Anthropic’s researchers [choose 270 ideas](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/personal-motivation.s02?q=13)? What did it mean for a model to [recover a claim 99.7% of the time](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-purpose.s02?q=11)? Follow the [grants on the timeline](https://wcook04.github.io/frontier-essay-reader/#/timeline?later=1&e=anthropic-conjectures-2026-12-17) to see what an outside scientist can learn from the public record.
 
 [Read *Undercurrents* alongside both essays](https://wcook04.github.io/frontier-essay-reader/#/questions?s=anthropic-undercurrents-pdf&answers=1). What happens to [pay when output per hour rises](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/public-updates.s02?q=11)? On the [reasoning map](https://wcook04.github.io/frontier-essay-reader/#/map?c=ai-benefits&v=evidence&n=public-updates.s02%23labour-share), follow the figures back to the appendix. Then ask [which of Jack Clark’s three hiring scenarios fits the US evidence](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-benefits.s03?q=12) and [who is missing from the unemployment chart](https://wcook04.github.io/frontier-essay-reader/#/timeline?later=1&e=anthropic-undercurrents-2026-12-15).
