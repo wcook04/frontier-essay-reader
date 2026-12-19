@@ -1074,6 +1074,49 @@ html[data-view="map"] .app {
   scroll-margin-block-start: 3rem;
 }
 
+/* One link pointed at on the map, in place of the claim's own panel: the claim's title stays where
+   it was, then the link's words with a sample of its line, then the claim at the other end as a
+   card, as on the map. It is text to read and goes when the pointer leaves the link. */
+.map-pointed__rel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: var(--space-3) 0 var(--space-2);
+  color: var(--lit-line);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+
+.map-pointed__rel[data-compare] {
+  color: var(--comparison);
+}
+
+.map-pointed__rel .rel-line {
+  flex: none;
+  width: 2rem;
+}
+
+.map-pointed__other,
+.map-pointed__other:hover {
+  border-color: var(--card-border, var(--rule));
+  border-left-color: var(--tone, var(--ink-3));
+  background: var(--card, var(--surface));
+  cursor: default;
+}
+
+.map-pointed__point {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.map-panel--pointed .map-conn__basis {
+  margin: var(--space-2) 0 0;
+}
+
 /* In a claim's links, the author's name sits quietly above the claim it names. */
 .map-link__who {
   display: inline-block;

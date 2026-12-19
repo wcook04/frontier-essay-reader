@@ -678,7 +678,8 @@ export function MapCanvas({ model, layout, open, onFold, onFoldAll, selected, fo
     );
   }
 
-  const caption = pointed ? pointed.reads : hover ? model.claims.get(hover)?.text : null;
+  // With a claim selected, the panel beside the map gives the pointed-at link, so it is not said twice here.
+  const caption = pointed ? (selected ? null : pointed.reads) : hover ? model.claims.get(hover)?.text : null;
 
   return (
     <div
@@ -809,7 +810,7 @@ export function MapCanvas({ model, layout, open, onFold, onFoldAll, selected, fo
       )}
       {!focused && <p className="map-caption" aria-live="polite" style={{ right: INSET }}>
         {caption}
-        {pointed?.basis && <span className="map-caption__basis"> {pointed.basis}</span>}
+        {pointed?.basis && !selected && <span className="map-caption__basis"> {pointed.basis}</span>}
       </p>}
     </div>
   );

@@ -478,6 +478,57 @@ def check_folded_map(browser):
         page.close()
 
 
+def check_pointed_link(browser):
+    """Pointing at one link of a selected claim shows that link alone in the panel, and leaving brings the claim back."""
+    page = browser.new_page(viewport={"width": 1600, "height": 900}, reduced_motion="reduce")
+    try:
+        page.goto(URL + "/#/map?c=risk-shapeable")
+        page.locator('.map-card[data-selected][data-claim="risk-shapeable"]').wait_for()
+        panel = page.locator(".map-panel")
+        panel.locator(".map-tabs").wait_for()
+        panel.evaluate("p => { p.scrollTop = 180; }")
+        page.wait_for_timeout(150)
+        left = panel.evaluate("p => p.scrollTop")
+        ground = page.locator(".map-canvas").bounding_box()
+        seen = []
+        for words, other, says in [
+            ("Motivates · other labs can copy", "A company can encourage rivals to be safer", "Amodei makes this link."),
+            ("They differ: what the observer sees", "Stronger models can be harder to monitor", "What should guide crossing the first capability threshold?"),
+        ]:
+            page.locator(".map-word", has_text=words.split(" · ")[-1].split(": ")[-1]).hover()
+            view = page.locator(".map-panel--pointed")
+            view.locator(".map-pointed__rel", has_text=words).wait_for()
+            # The selected claim keeps its place as the title; the claim at the other end follows as a card.
+            assert view.locator(".map-panel__title").inner_text().replace("\n", " ") == "Choices can reduce AI risk"
+            assert view.locator(".map-pointed__other .map-conn__title").inner_text() == other
+            assert says in view.inner_text(), says
+            assert view.locator(".map-panel__quotes .quote").count() and not view.locator(".map-tabs").count()
+            # Nothing in the view is a control except Close, and the map says the link once, in the panel.
+            assert view.locator("button, a").count() == 1 and view.evaluate("p => p.scrollTop") == 0
+            assert page.locator(".map-caption").inner_text().strip() == ""
+            assert page.locator(".map-word[data-hot]").count() == 1
+            seen.append(words)
+        # The pointer leaves the link: the claim's own panel is back where the reader left it.
+        page.mouse.move(ground["x"] + ground["width"] - 8, ground["y"] + ground["height"] - 8)
+        page.locator(".map-panel--pointed").wait_for(state="detached")
+        panel.locator(".map-tabs").wait_for()
+        assert panel.evaluate("p => p.scrollTop") == left, (panel.evaluate("p => p.scrollTop"), left)
+        # The card at a link's other end shows the same link. A row under Links picks the link out
+        # on the map and leaves the panel on the claim.
+        page.locator('.map-world .map-card[data-claim="race-to-top"]').hover()
+        page.locator(".map-panel--pointed .map-pointed__rel", has_text="Motivates").wait_for()
+        page.mouse.move(ground["x"] + ground["width"] - 8, ground["y"] + ground["height"] - 8)
+        page.locator(".map-panel--pointed").wait_for(state="detached")
+        panel.get_by_role("tab", name="Links").click()
+        panel.locator(".map-conn").first.hover()
+        page.locator(".map-word[data-hot]").wait_for()
+        page.wait_for_timeout(400)
+        assert not page.locator(".map-panel--pointed").count() and panel.locator(".map-conn[data-hot]").count() == 1
+        print("pointed link ", seen, "claim panel back at", left)
+    finally:
+        page.close()
+
+
 def check_linked_views(browser):
     """Open a pair on a narrow screen, change views and find evidence by its words."""
     page = browser.new_page(viewport={"width": 531, "height": 717}, reduced_motion="reduce")
@@ -1034,6 +1085,7 @@ with sync_playwright() as p:
     check_loading_answer(browser)
     check_passage_retry(browser)
     check_folded_map(browser)
+    check_pointed_link(browser)
     check_linked_views(browser)
     check_graph_ports(browser)
     if "--graph-only" in sys.argv:

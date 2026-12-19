@@ -522,6 +522,8 @@ export const MAP_COMPARE = {
     stated: (who: string) => `${who} makes this link.`,
     reconstructed: (who: string) => `This site’s reading: ${who} does not state the link.`,
   } as Record<string, (who: string) => string>,
+  /** The panel while the pointer rests on one of a selected claim's links on the map. */
+  pointed: "The link you are pointing at",
   between: "Links between the essays",
   betweenTip: "Show or hide the list of points the two essays are compared on; a claim that links to the other essay carries a mark",
   topicsTip: "Show or hide the topic colours; point at a topic to light its claims",

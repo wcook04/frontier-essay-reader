@@ -2,7 +2,7 @@
 // selected claim with the author's sentences behind it and its links in words, a comparison
 // between the essays, or the list of points the essays are compared on.
 
-import { Fragment, useEffect, useRef } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef } from "react";
 import { ComparisonActions, PairTest, Records } from "../compare/OutsideEvidence";
 import { NoteRow } from "../read/Pane";
 import type { Comparison, EditionId } from "../api";
@@ -13,7 +13,7 @@ import { EVIDENCE, MAP_COMPARE, MAP_EVIDENCE, SEARCH, STANCE, RELATION, RELATION
 import type { ClaimEdge, Voice } from "../api";
 import { StanceMark } from "../compare/StanceMark";
 import { numberWord, placeLabels, sentenceLabel } from "../sources/where";
-import { edgeKey, type MapModel } from "./model";
+import { EDITIONS, edgeKey, type MapModel } from "./model";
 
 /** What the panel shows of a claim: the author's sentences, its links to other claims, or what other people have published on it. */
 export type PanelTab = "essay" | "links" | "others";
@@ -32,17 +32,28 @@ interface Props {
   /** The link under the pointer, on the map or in the list here, by its key. */
   hot: string | null;
   onHot(key: string | null): void;
+  /** One of the selected claim's links, pointed at on the map: the panel shows that link alone until the pointer leaves it. */
+  pointed?: string | null;
   onSelect(id: string): void;
   onPin(id: string): void;
   onHoverRow(id: string | null): void;
   onClose(): void;
 }
 
-function Quote({ sentence, place, point, pair }: { sentence: string; place?: boolean; point?: string; pair?: string }) {
+/** One of the author's sentences. `still` sets it as text to read, for a view that lasts only while the pointer is on the map. */
+function Quote({ sentence, place, point, pair, still }: { sentence: string; place?: boolean; point?: string; pair?: string; still?: boolean }) {
   const corpus = useCorpus();
   const edition = corpus.editionOf(sentence);
   if (!edition) return null;
   const tone = corpus.editions[edition].marks.get(sentence)?.topic_ids[0];
+  if (still) return (
+    <li>
+      {place && <span className="map-panel__place num">{sentenceLabel(corpus.editions[edition], sentence)}</span>}
+      <div className="quote map-panel__quote" data-tone={tone}>
+        <Words edition={corpus.editions[edition]} sentence={sentence} />
+      </div>
+    </li>
+  );
   return (
     <li>
       {place && <span className="map-panel__place num">{sentenceLabel(corpus.editions[edition], sentence)}</span>}
@@ -79,8 +90,15 @@ function ComparisonRow({ c, onPin, onHoverRow }: { c: Comparison; onPin(id: stri
   );
 }
 
-export function Panel({ model, selected, comparison, pairId, link, context, meet, tab, noteOpen, onTab, hot, onHot, onSelect, onPin, onHoverRow, onClose }: Props) {
+export function Panel({ model, selected, comparison, pairId, link, context, meet, tab, noteOpen, onTab, hot, onHot, pointed, onSelect, onPin, onHoverRow, onClose }: Props) {
   const corpus = useCorpus();
+  // The claim's panel keeps its place while a pointed-at link stands in for it: the link opens at
+  // its top, and the claim comes back scrolled to where the reader left it.
+  const claimPanel = useRef<HTMLElement>(null);
+  const place = useRef(0);
+  useLayoutEffect(() => {
+    if (claimPanel.current) claimPanel.current.scrollTop = pointed ? 0 : place.current;
+  }, [pointed]);
   const route = useRoute();
   const testing = route.view === "map" && route.test;
   const voiceOpen = route.view === "map" ? route.voice : undefined;
@@ -237,6 +255,60 @@ export function Panel({ model, selected, comparison, pairId, link, context, meet
       if (groups[groups.length - 1]?.words !== row.words) groups.push({ words: row.words, rows: [] });
       groups[groups.length - 1].rows.push(row);
     }
+    // One link, pointed at on the map: the two claims with the link's words between them, the
+    // link in a sentence, and the sentences behind it. Text to read, with nothing to press: it
+    // goes when the pointer leaves the link.
+    const aimed = pointed ? rows.find((r) => r.key === pointed) : undefined;
+    if (aimed) {
+      const e = aimed.edge;
+      const other = model.claims.get(aimed.other)!;
+      const who = corpus.short(claim.edition);
+      const point = e.comparison_id ? model.comparisons.find((x) => x.id === e.comparison_id) : undefined;
+      const chosen = point?.pairs?.find((p) => p.id === aimed.key);
+      const passages = e.inferred_from ?? e.stated_in ?? [];
+      return (
+        <aside ref={claimPanel} className="map-panel map-panel--claim map-panel--pointed" aria-label={MAP_COMPARE.pointed}>
+          <div className="map-panel__top">{close}</div>
+          <h2 className="map-panel__title">{claim.title}</h2>
+          {/* Keyed apart from the claim's own panel: an element carried over from one view to the other would move as it changed. */}
+          <Fragment key="pointed">
+          <p className="map-pointed__rel" data-compare={e.comparison_id}>
+            <span className="rel-line" data-rel={e.comparison_id ? "comparison" : e.relation} />
+            {point ? MAP_COMPARE.lineWords(MAP_COMPARE.stance[point.stance], e.label) : e.label ? MAP_COMPARE.kindWords(aimed.words, e.label) : aimed.words}
+          </p>
+          <div className="map-conn map-pointed__other" data-tone={other.topic_ids[0]} data-compare={e.comparison_id}>
+            {point && <span className="map-link__who">{corpus.short(other.edition)}</span>}
+            <span className="map-conn__title">{other.title}</span>
+            <span className="map-conn__says">{other.text}</span>
+          </div>
+          <p className="map-panel__text">{chosen?.reading ?? e.reads_as ?? e.why}</p>
+          {!point && <p className="map-conn__basis" data-basis={e.basis}>{MAP_COMPARE.basis[e.basis](who)}</p>}
+          {!point && e.commentary && <p className="map-panel__text"><strong>{MAP_COMPARE.why}.</strong> {e.commentary}</p>}
+          {point && (
+            <section className="map-panel__section">
+              <h3 className="map-panel__h">{MAP_COMPARE.comparedWith(corpus.short(other.edition))}</h3>
+              <p className="map-pointed__point">{point.title}</p>
+            </section>
+          )}
+          {point ? EDITIONS.map((each) => (
+            <section key={each} className="map-panel__section">
+              <h3 className="map-panel__h">{MAP_COMPARE.passages(corpus.short(each))}</h3>
+              <ul className="map-panel__quotes">
+                {(chosen ?? point).sides[each].map((s) => <Quote key={s} sentence={s} place still />)}
+              </ul>
+            </section>
+          )) : passages.length > 0 && (
+            <section className="map-panel__section">
+              <h3 className="map-panel__h">{MAP_COMPARE.passages(who)}</h3>
+              <ul className="map-panel__quotes">
+                {passages.map((sid) => <Quote key={sid} sentence={sid} place still />)}
+              </ul>
+            </section>
+          )}
+          </Fragment>
+        </aside>
+      );
+    }
     const reading = href({ view: "map", claim: claim.id, panel: "evidence" });
     const back = <a className="map-reading__back" href={reading} onClick={(event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -287,9 +359,10 @@ export function Panel({ model, selected, comparison, pairId, link, context, meet
     ).filter((each) => each.count > 0);
     const shown = tabs.some((each) => each.id === tab) ? tab : (tabs[0]?.id ?? "essay");
     return (
-      <aside className="map-panel map-panel--claim" aria-label="Selected claim">
+      <aside ref={claimPanel} className="map-panel map-panel--claim" aria-label="Selected claim" onScroll={(event) => (place.current = event.currentTarget.scrollTop)}>
         <div className="map-panel__top">{close}</div>
         <h2 className="map-panel__title">{claim.title}</h2>
+        <Fragment key="claim">
         <p className="map-panel__topics">
           {claim.topic_ids.map((t) => (
             <span key={t} className="topic" data-tone={t}>
@@ -431,6 +504,7 @@ export function Panel({ model, selected, comparison, pairId, link, context, meet
           )}
         </div>
         <p className="map-panel__note">The claims and arrows were written for this site with AI assistance.</p>
+        </Fragment>
       </aside>
     );
   }

@@ -61,9 +61,23 @@ export function MapPage({ route }: { route: Route }) {
   };
   // The link under the pointer, on the map or in the panel's list: each shows it in the other.
   const [hot, setHot] = useState<string | null>(null);
+  // The link the panel shows in place of the selected claim: the one pointed at on the map. The
+  // drawing answers the pointer at once. The panel follows when the pointer has rested on the
+  // link and lets go a moment after it leaves, so crossing the map on the way elsewhere does
+  // not flip the panel, and going from one link to the next does not flash the claim between.
+  const [aimed, setAimed] = useState<string | null>(null);
+  const aim = useRef<number | undefined>(undefined);
+  const pointOnMap = (key: string | null) => {
+    setHot(key);
+    window.clearTimeout(aim.current);
+    aim.current = window.setTimeout(() => setAimed(key), key ? 120 : 200);
+  };
+  useEffect(() => () => window.clearTimeout(aim.current), []);
   // Cards the reader folded while they were selected: selecting does not open them again until chosen anew.
   const shutRef = useRef(new Set<string>());
   useEffect(() => {
+    window.clearTimeout(aim.current);
+    setAimed(null);
     setHot(null);
     setHoverRow(null);
   }, [selected, pinned, pair]);
@@ -302,7 +316,7 @@ export function MapPage({ route }: { route: Route }) {
         )}
       </div>
       <div className="map-body">
-        <MapCanvas model={model} layout={layout} open={opened} onFold={fold} onFoldAll={foldAll} selected={selected} focus={focus} pinned={pinned} pair={pair} focused={focused && !hoverTopic} peers={meet && !pinned && !selected} camera={camera} hot={hot} onHot={setHot} onSelect={select} onBackground={clearSelection} />
+        <MapCanvas model={model} layout={layout} open={opened} onFold={fold} onFoldAll={foldAll} selected={selected} focus={focus} pinned={pinned} pair={pair} focused={focused && !hoverTopic} peers={meet && !pinned && !selected} camera={camera} hot={hot} onHot={pointOnMap} onSelect={select} onBackground={clearSelection} />
         {open && (
           <Panel
             key={pair ? edgeKey(pair) : pinned ?? selected ?? "meet"}
@@ -318,6 +332,7 @@ export function MapPage({ route }: { route: Route }) {
             onTab={setTab}
             hot={hot}
             onHot={setHot}
+            pointed={selected && !link ? aimed : null}
             onSelect={select}
             onPin={pin}
             onHoverRow={setHoverRow}
