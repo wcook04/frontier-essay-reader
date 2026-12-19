@@ -39,36 +39,6 @@ html[data-view="map"] .app {
   color: var(--ink);
 }
 
-.map-key {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.2rem 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.map-key__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  white-space: nowrap;
-}
-
-.map-key .rel-line {
-  width: 22px;
-}
-
-/* Answer is a long dash: four patterns in all, solid, dashed, dotted and long-dashed. */
-.map .wire[data-rel="addresses"] {
-  stroke-dasharray: 16 6;
-}
-
-.map .rel-line[data-rel="addresses"] {
-  background: repeating-linear-gradient(to right, currentColor 0 11px, transparent 11px 15px);
-}
-
 .map-head__tools {
   display: flex;
   flex-wrap: wrap;
@@ -518,7 +488,6 @@ html[data-view="map"] .app {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 2;
   overflow: visible;
   pointer-events: none;
 }
@@ -1070,8 +1039,10 @@ html[data-view="map"] .app {
    the claims under it that are not on show, "−" to fold them away again. */
 .map-card__fold {
   position: absolute;
-  left: 0.7rem;
-  bottom: -0.62rem;
+  left: var(--stem, 1.25rem);
+  /* The marker reaches no further into the card than the space under the title's last line. */
+  bottom: -0.72rem;
+  transform: translateX(-50%);
   z-index: 1;
   min-width: 1.15rem;
   padding: 0 0.3rem;
@@ -1081,7 +1052,7 @@ html[data-view="map"] .app {
   color: var(--ink-2);
   font-size: var(--fs-xs);
   font-weight: 600;
-  line-height: 1.05rem;
+  line-height: 0.95rem;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -1115,4 +1086,59 @@ html[data-view="map"] .app {
 
 .map-caption__basis {
   color: var(--ink-3);
+}
+
+/* ---- The tree ----------------------------------------------------------------------------- */
+
+/* The tree's own lines: one down from each open claim and a short branch to each claim under it.
+   They say only "hangs from"; the heading over a group says how. */
+.map-line {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: opacity var(--t-state) var(--ease-out);
+}
+
+.map-line[data-dimmed] {
+  opacity: 0.45;
+}
+
+/* The heading over a group of claims: how they bear on the claim they hang from. */
+.map-group {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding-left: 1px;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* An essay's main claim. */
+.map-world .map-card[data-main] {
+  border-color: var(--ink-3);
+}
+
+.map-card[data-main] .claim__title {
+  font-weight: 700;
+}
+
+/* A link's words over the card at its far end, in the room the drawing keeps there: they lie on
+   no line and no card. */
+.map-word[data-over] {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 0 0.45rem;
+  border-width: 1px;
+  border-radius: 6px;
+  line-height: 1.25;
+  text-align: left;
 }

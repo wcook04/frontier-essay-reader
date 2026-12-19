@@ -13,7 +13,7 @@
 // page, so the reader sees the result. While a step moves to another page the dimming closes over
 // the page, so the next one is never seen loading in (preload.ts fetches every page beforehand).
 
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useCorpus } from "../corpus";
 import { useRoute } from "../router";
 import { tour } from "../tourState";
@@ -23,8 +23,6 @@ import { warmTour } from "./preload";
 import { STEPS } from "./steps";
 import "./tour.css";
 
-// Works the map's layouts out in idle moments while the earlier steps play (map/Warm.tsx).
-const MapWarm = lazy(() => import("../map/Warm").then((m) => ({ default: m.MapWarm })));
 
 /** The button the tour was started from, where the first glide begins and focus returns. */
 const helpOpener = () => document.querySelector<HTMLElement>(".topbar__tour");
@@ -859,9 +857,6 @@ export function Tour() {
   const motion = still() ? "still" : undefined;
   return (
     <>
-      <Suspense fallback={null}>
-        <MapWarm />
-      </Suspense>
       {/* The dimming, with a hole for each lit thing, and the line between two of them. A click anywhere on it goes on. */}
       <svg className="tour-dim" aria-hidden="true" data-motion={motion} data-curtain={curtain ? "" : undefined} data-leaving={leaving ? "" : undefined} onPointerDown={(event) => event.preventDefault()}
         onClick={(event) => {

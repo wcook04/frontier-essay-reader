@@ -499,7 +499,9 @@ export const MAP_COMPARE = {
   fit: "Show the whole map",
   fitPair: "Fit both claims",
   reading: "Our reading",
-  guide: "Select a claim to open the claims under it.",
+  guide: "Select a claim to open the claims under it and see every link it has.",
+  /** Over a card, for a link the tree does not draw: the kind of link, then the link's own words. */
+  kindWords: (kind: string, label: string) => (label ? `${kind} · ${label}` : kind),
   shown: (shown: number, all: number) => (shown >= all ? `${all} claims` : `${shown} of ${all} claims shown`),
   showAll: "Show all",
   allClaims: "All claims",

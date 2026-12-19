@@ -365,6 +365,19 @@ def check_folded_map(browser):
         cut = page.evaluate("""() => [...document.querySelectorAll('.map-world .map-card .claim__title')]
           .filter(t => t.scrollWidth > t.clientWidth + 1).length""")
         assert cut == 0, cut
+        # Each essay is a tree: every claim hangs from one claim, so the counts on the folded cards
+        # and the cards on show add up to every claim, and each group of claims has its heading.
+        folded = page.evaluate("""() => [...document.querySelectorAll('.map-card[data-fold=closed] .map-card__fold')]
+          .reduce((sum, m) => sum + Number(m.textContent), 0)""")
+        assert opening + folded == 74, (opening, folded)
+        headings = set(page.locator(".map-group").all_text_contents())
+        assert headings and headings <= {"Supported by", "Motivated by", "Caveats", "Examples", "Answered by", "Goes with"}, headings
+        tidy = """() => { const over = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+          const cards = [...document.querySelectorAll('.map-world .map-card')].map(c => c.getBoundingClientRect());
+          const heads = [...document.querySelectorAll('.map-group')].map(c => c.getBoundingClientRect());
+          let bad = 0; cards.forEach((c, i) => { cards.forEach((d, j) => { if (j > i && over(c, d) > 1) bad++; }); heads.forEach(h => { if (over(c, h) > 1) bad++; }); });
+          return bad; }"""
+        assert page.evaluate(tidy) == 0
         # A marker unfolds the claims under its card without selecting it, and folds them again.
         marker = page.locator(".map-world .map-card[data-fold=closed] .map-card__fold").first
         claim = marker.locator("xpath=..").get_attribute("data-claim")
@@ -378,6 +391,7 @@ def check_folded_map(browser):
         switch.click()
         page.wait_for_function("document.querySelectorAll('.map-world .map-card').length === 74")
         assert switch.get_attribute("aria-checked") == "true"
+        assert page.evaluate(tidy) == 0 and not page.locator(".map-card[data-fold=closed]").count()
         switch.click()
         page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length === n", arg=opening)
         # A link to a claim far down the argument opens on it, with every claim it links to on show.
@@ -1123,8 +1137,8 @@ with sync_playwright() as p:
                            "definition": page.evaluate("document.querySelector('.term-tip .term-tip__label')?.textContent ?? null"),
                            "author_links": page.evaluate("getComputedStyle(document.querySelector('.essay .cite')).textDecorationStyle")})
     page.mouse.move(5, 300)
-    # On the map each link of the selected claim is its own line with its words on it. Whichever
-    # end is selected, the words are between the two cards, and no two links' words overlap.
+    # On the map each link of the selected claim is its own line, and its words stand directly over
+    # the card at its other end, whichever end is selected; no two links' words overlap.
     # Pointing at the card at a link's other end picks that link out.
     places = {}
     for end, other in (("prototypes-provisional", "fourteen-days-example"), ("fourteen-days-example", "prototypes-provisional")):
@@ -1135,10 +1149,12 @@ with sync_playwright() as p:
         page.wait_for_timeout(200)
         places[end] = page.evaluate("""() => { const box = s => document.querySelector(s).getBoundingClientRect();
           const all = [...document.querySelectorAll('.map-word')].map(s => s.getBoundingClientRect());
-          const word = [...document.querySelectorAll('.map-word')].find(s => s.textContent.startsWith('a trial for lawmakers'))?.getBoundingClientRect();
-          const below = box('.map-card[data-claim="fourteen-days-example"]'), above = box('.map-card[data-claim="prototypes-provisional"]');
+          const word = [...document.querySelectorAll('.map-word')].find(s => s.textContent.endsWith('a trial for lawmakers'))?.getBoundingClientRect();
+          const far = box('.map-card[data-claim="%s"]');
           let overlaps = 0; for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) if (all[i].left < all[j].right - 1 && all[j].left < all[i].right - 1 && all[i].top < all[j].bottom - 1 && all[j].top < all[i].bottom - 1) overlaps++;
-          return {lines: document.querySelectorAll('.map-links g').length, words: all.length, overlaps, between: !!word && word.top >= above.bottom - 1 && word.bottom <= below.top + 1}; }""")
+          return {lines: document.querySelectorAll('.map-links g').length, words: all.length, overlaps,
+            over_its_card: !!word && word.bottom <= far.top + 1 && far.top - word.bottom < 8 && Math.abs(word.left - far.left) < 2}; }""" % other)
+        assert places[end]["over_its_card"] and not places[end]["overlaps"], places[end]
         # A chosen card opens at reading size with the linked cards that fit beside it, so the far end
         # can be off screen; a reader then presses Fit to see the whole map before pointing at it.
         if not page.evaluate(f"""(() => {{ const r = document.querySelector(".map-card[data-claim='{other}']").getBoundingClientRect();
@@ -1150,7 +1166,8 @@ with sync_playwright() as p:
         page.wait_for_timeout(300)
         places[end]["pointed"] = page.evaluate("document.querySelector('.map-word[data-hot]')?.textContent ?? null")
     print("map links   ", places)
-    assert all(place["pointed"] == "a trial for lawmakers" for place in places.values()), places
+    # The claim hangs from another claim on the tree, so the words of this link begin with its kind.
+    assert all(place["pointed"] == "Example · a trial for lawmakers" for place in places.values()), places
     covered = page.evaluate("""async () => {
       const over = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
       const back = location.hash; const bad = []; let words = 0;
@@ -1183,6 +1200,13 @@ with sync_playwright() as p:
     strokes = page.locator(".map-links .wire").evaluate_all(
         "els => [...new Set(els.map(el => getComputedStyle(el).stroke))]")
     assert len(strokes) == 2, strokes
+    # The words stand over the claim in the other essay, which the open panel can leave off the
+    # canvas: Fit shows the whole map. Focusing the words brings their card in without scrolling the canvas.
+    bridge.focus()
+    page.wait_for_timeout(900)
+    assert page.evaluate("document.querySelector('.map-canvas').scrollTop + document.querySelector('.map-canvas').scrollLeft") == 0
+    page.get_by_role("button", name="Fit", exact=True).click()
+    page.wait_for_timeout(900)
     bridge.click()
     point = page.locator("#cmp-monitoring-control[data-open]")
     selected = point.locator(".pt__links a[aria-current]").get_attribute("href")

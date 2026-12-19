@@ -1,10 +1,14 @@
 // The links of the claim in hand, each as its own line.
 //
-// The map's standing lines are routed at right angles and share tracks, so the lines into one
-// claim run together and cannot be told apart where they meet. When a claim is selected its links
-// are drawn again, directly: one curve from the edge of one card to the edge of the other, with an
-// arrowhead at the claim the link points to and the link's words set in the middle of the curve.
-// A link is then one line between two cards, and its words are on that line and nowhere else.
+// On the map (`drawCurves`): the tree's own lines already join a claim to the claim it hangs from
+// and to the claims under it, and those are lit where they stand. Every other link of the claim is
+// one curve from the edge of one card to the edge of the other, with an arrowhead at the claim the
+// link points to. Two cards in one column are joined by an arc through the space beside the
+// column, which no card stands in. Each link's words sit above the card at its far end (the canvas
+// keeps room for them there), so words never lie on a line or on a card.
+//
+// In the two-card view (`drawLinks`): one curve between the two cards with the link's words set
+// in the middle of it.
 //
 // The words are placed where they cover no card and no other link's words: each is tried at
 // the middle of its curve first and then at points either side.
@@ -223,6 +227,68 @@ export function drawLinks(hub: string, links: readonly Link[], boxes: ReadonlyMa
       d,
       head: link.arrow ? `M${f(tip.x)},${f(tip.y)} L${f(base.x + side.x * WING)},${f(base.y + side.y * WING)} L${f(base.x - side.x * WING)},${f(base.y - side.y * WING)} Z` : null,
       label: { x: best.at.x, y: best.at.y, w, h: high, turn: (Math.atan2(run.y, run.x) * 180) / Math.PI },
+    });
+  }
+  return out;
+}
+
+export interface Curve {
+  d: string;
+  head: string | null;
+}
+
+/**
+ * A curve for each of these links, between the cards as they stand on the tree. `hub` is the claim
+ * in hand, where there is one: the links leave it at separate points down its side.
+ */
+export function drawCurves(hub: string | undefined, links: readonly Link[], boxes: ReadonlyMap<string, Rect>,
+  lanes: ReadonlyMap<string, { x0: number; x1: number }>, step: number): Map<string, Curve> {
+  const out = new Map<string, Curve>();
+  const xy = (p: Pt) => `${f(p.x)},${f(p.y)}`;
+  const plans = links.flatMap((link) => {
+    const a = boxes.get(link.from);
+    const b = boxes.get(link.to);
+    if (!a || !b) return [];
+    // Cards that stand over one another, in one column or in two essays set one above the other.
+    const column = a.x < b.x + b.w + 2 * step && b.x < a.x + a.w + 2 * step;
+    const fromSide: Side = column ? "right" : centre(b).x >= centre(a).x ? "right" : "left";
+    const toSide: Side = column ? "right" : fromSide === "right" ? "left" : "right";
+    return [{ link, a, b, column, fromSide, toSide }];
+  });
+  // Where several links meet one side of the claim in hand, they are spread down that side in the
+  // order of the cards at their other ends.
+  const along = new Map<string, number>();
+  for (const side of ["left", "right"] as const) {
+    const group = plans.filter((p) => (p.link.from === hub && p.fromSide === side) || (p.link.to === hub && p.toSide === side));
+    group.sort((p, q) => centre(p.link.from === hub ? p.b : p.a).y - centre(q.link.from === hub ? q.b : q.a).y);
+    group.forEach((p, i) => along.set(p.link.key, group.length === 1 ? 0.5 : 0.24 + (0.52 * i) / (group.length - 1)));
+  }
+  // Arcs beside one column: the longest runs furthest out, so no two cross.
+  const arcs = plans.filter((p) => p.column).sort((p, q) => Math.abs(centre(q.a).y - centre(q.b).y) - Math.abs(centre(p.a).y - centre(p.b).y));
+  const depth = new Map(arcs.map((p, i) => [p.link.key, arcs.length - 1 - i]));
+  for (const { link, a, b, column, fromSide, toSide } of plans) {
+    const start = on(a, fromSide, link.from === hub ? along.get(link.key) ?? 0.5 : 0.5);
+    const tip = on(b, toSide, link.to === hub ? along.get(link.key) ?? 0.5 : 0.5);
+    const into = OUT[toSide];
+    const end = link.arrow ? { x: tip.x + into.x * (ARROW - 1), y: tip.y + into.y * (ARROW - 1) } : tip;
+    let c1: Pt;
+    let c2: Pt;
+    if (column) {
+      const edge = Math.max(lanes.get(link.from)?.x1 ?? 0, lanes.get(link.to)?.x1 ?? 0, a.x + a.w, b.x + b.w);
+      // A cubic with both handles at one x reaches three quarters of the way out to it.
+      const far = edge + step * (0.6 + 0.55 * Math.min(depth.get(link.key) ?? 0, 3));
+      c1 = { x: start.x + (far - start.x) / 0.75, y: start.y };
+      c2 = { x: end.x + (far - end.x) / 0.75, y: end.y };
+    } else {
+      const reach = Math.max(step * 1.5, Math.abs(end.x - start.x) * 0.45);
+      c1 = { x: start.x + OUT[fromSide].x * reach, y: start.y };
+      c2 = { x: end.x + into.x * reach, y: end.y };
+    }
+    const side = { x: -into.y, y: into.x };
+    const base = { x: tip.x + into.x * ARROW, y: tip.y + into.y * ARROW };
+    out.set(link.key, {
+      d: `M${xy(start)} C${xy(c1)} ${xy(c2)} ${xy(end)}`,
+      head: link.arrow ? `M${f(tip.x)},${f(tip.y)} L${f(base.x + side.x * WING)},${f(base.y + side.y * WING)} L${f(base.x - side.x * WING)},${f(base.y - side.y * WING)} Z` : null,
     });
   }
   return out;

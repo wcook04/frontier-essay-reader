@@ -1,26 +1,18 @@
 // The reasoning map: both essays' claims side by side on one canvas that takes the whole width,
-// one quiet row above it (what to do, the four kinds of line, two switches for the links between the
-// essays and for the topic key, zoom), and a panel beside or below the diagram that opens only for a
+// one quiet row above it (what to do, three switches for the links between the essays, every
+// claim and the topic key, zoom), and a panel beside or below the diagram that opens only for a
 // selected claim, a comparison, or the list of points the essays are compared on. The address holds
 // the selected claim.
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useCorpus, useGraph } from "../corpus";
 import { navigate, type Route } from "../router";
-import { MAP_COMPARE, READING, RELATION } from "../words";
+import { MAP_COMPARE, READING } from "../words";
 import { Panel, type PanelTab } from "./Inspector";
 import { MapCanvas, type CameraApi, type MapFocus } from "./MapCanvas";
 import { allOpen, chainTo, claimsUnder, edgeKey, foldModel, modelFor, shownFor, underOf } from "./model";
 import type { EditionId } from "../api";
 import "./map.css";
-
-/** The line key: Supports and Motivates share the solid line; the panel names which. */
-const KEY: { rel: "supports" | "qualifies" | "illustrates" | "addresses"; words: string }[] = [
-  { rel: "supports", words: `${RELATION.supports.name} or ${RELATION.motivates.name.toLowerCase()}` },
-  { rel: "qualifies", words: RELATION.qualifies.name },
-  { rel: "illustrates", words: RELATION.illustrates.name },
-  { rel: "addresses", words: RELATION.addresses.name },
-];
 
 /** A two-state switch drawn in the site's style: a small track and knob, then its words. */
 function Switch({ on, tip, onChange, children }: { on: boolean; tip: string; onChange(on: boolean): void; children: ReactNode }) {
@@ -223,14 +215,6 @@ export function MapPage({ route }: { route: Route }) {
     <div className="map" ref={page}>
       <div className="map-head">
         <p className="map-head__say">{MAP_COMPARE.guide}</p>
-        <ul className="map-key" aria-label="Lines">
-          {KEY.map(({ rel, words }) => (
-            <li key={rel} className="map-key__item">
-              <span className="rel-line" data-rel={rel} />
-              {words}
-            </li>
-          ))}
-        </ul>
         <div className="map-head__tools">
           <Switch on={meet} tip={MAP_COMPARE.betweenTip} onChange={(on) => {
             setMeet(on);
