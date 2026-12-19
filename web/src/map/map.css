@@ -314,6 +314,39 @@ html[data-view="map"] .app {
   opacity: 0.38;
 }
 
+/* On the map a greyed card stays solid, so a link that passes behind it never shows through its
+   title: the card takes a colour near the ground and its bar, title and marks fade. */
+.map-world .map-card {
+  transition:
+    opacity var(--t-state) var(--ease-out),
+    background-color var(--t-state) var(--ease-out),
+    border-color var(--t-state) var(--ease-out);
+}
+
+.map-world .map-card::before,
+.map-world .map-card > * {
+  transition: opacity var(--t-state) var(--ease-out);
+}
+
+.map-world .map-card[data-dimmed] {
+  opacity: 1;
+  background: color-mix(in srgb, var(--card) 38%, var(--ground));
+  border-color: color-mix(in srgb, var(--card-border) 38%, var(--ground));
+  box-shadow: none;
+}
+
+.map-world .map-card[data-dimmed]::before,
+.map-world .map-card[data-dimmed] > * {
+  opacity: 0.38;
+}
+
+.map-world .map-card[data-dimmed] > .map-card__fold {
+  opacity: 1;
+  background: color-mix(in srgb, var(--card) 38%, var(--ground));
+  border-color: color-mix(in srgb, var(--ink-3) 38%, var(--ground));
+  color: color-mix(in srgb, var(--ink-2) 38%, var(--ground));
+}
+
 .map-measurer {
   position: absolute;
   top: 0;
