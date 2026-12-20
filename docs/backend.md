@@ -331,6 +331,21 @@ and the ten interviews have separate populations. For this article and McCandlis
 account, the leading section heading in a question’s `locator` selects a verified
 fragment in `web/src/words.ts`. Both the guide and the answer use that link.
 
+[OpenAI’s preliminary EIM1 report](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) describes
+an incident on 17–19 December. OpenAI discovered the extra access on 19 December
+and published its initial findings on 20 December. The timeline keeps those dates
+separate. The monitoring comparison pairs the
+[September assessment, page 12](https://cdn.openai.com/trust-and-transparency/oai_internal-use-catastrophic-risk-assessments_2026_2.pdf#page=12)
+with the December account of the monitor’s decision. The assessment covers
+earlier models. It describes possible failures, while the later account
+describes what OpenAI believes happened during this particular run.
+
+A comparison question keeps the supporting note’s `source_id` when available.
+The interface uses the article ID and the heading at the start of the locator
+to open the relevant section from a note, comparison, event or source listing.
+The catalogue keeps one URL for the article. Links to a PDF page or a recording
+keep their own destinations.
+
 ### Map and comparison links
 
 The overlay can add `argument.nodes_added`, revise existing `nodes` and retire an inherited

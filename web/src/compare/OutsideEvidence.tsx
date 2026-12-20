@@ -7,7 +7,7 @@ import { sentenceLabel } from "../sources/where";
 import { Disclosure } from "./Disclosure";
 import { OutGlyph } from "../read/glyphs";
 import { href, navigate, useRoute } from "../router";
-import { COMPARISON, dayWords, host } from "../words";
+import { COMPARISON, dayWords, host, passageUrl } from "../words";
 
 function recordsFor(point: Comparison, pair?: string) {
   return pair ? point.elsewhere.filter((item) => item.pair_ids?.includes(pair)) : point.elsewhere;
@@ -57,7 +57,7 @@ export function PairTest({ point, pair }: { point: Comparison; pair: ComparisonP
               <a href={href({ view: "read", edition: side, sentence: note.sentence_id, pane: "sources",
                 note: note.id, row: point.id, pair: pair.id })}>{note.heading}</a>
               <span className="outside__src">
-                <a className="out" href={note.url} target="_blank" rel="noopener" title={note.source_title}>
+                <a className="out" href={passageUrl(note.source_id, note.url, note.locator)} target="_blank" rel="noopener" title={note.source_title}>
                   {note.publisher || host(note.url)}<OutGlyph />
                 </a>{" "}{note.locator}
               </span>
@@ -110,7 +110,7 @@ function OutsideList({ point, side, pair }: { point: Comparison; side?: EditionI
           </a>
           <p>{each.text}</p>
           <span className="outside__src">
-            <a className="out" href={each.url} target="_blank" rel="noopener" title={each.title}>
+            <a className="out" href={passageUrl(each.source_id, each.url, each.locator)} target="_blank" rel="noopener" title={each.title}>
               {each.source_title || host(each.url)}<OutGlyph />
             </a>
             {each.locator && <>{" "}{each.locator}</>}

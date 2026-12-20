@@ -93,6 +93,13 @@ On **Questions**, open **Scaling agents at Anthropic** for the 15 December repor
 
 Choose **Undercurrents** and **Read all answers**. Search for `2.5 percentage points`. The page number on the left opens the main report. **Appendix p. 19** beside the answer opens the calculation in the separate PDF. Open the question beside the essay to see all the supporting pages. When an answer uses several pages or clips from one source, the heading appears once. Each passage has its own external link and its own **In Sources** link.
 
+In **The EIM1 incident**, choose **Had OpenAI considered this kind of failure before?**
+The answer beside Amodei’s proposal links to page 12 of OpenAI’s September report
+and the December account of the change in access. On the reasoning map, open
+[the same two passages](https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control&pair=risk-assessment-policy%3Eoa-monitorability&test=1).
+On **Timeline**, the incident starts on 17 December. **After the essays** lists
+the preliminary report on 20 December.
+
 On a phone, tap **Reading guides** above the search field to open the list. Choose **Staying in the loop** for the questions OpenAI put to its researchers, or **Claude’s research limits** to compare what Anthropic’s own staff and its customers can use. In these guides each section number opens the corresponding heading on the publisher’s page. The question beside it opens the answer in the essay. **Read the article** starts at the top. Both guides also open from **Sources**.
 
 In **Amodei with Cleo Abram**, try `51:09`. The answer links to the recording, page 21 of **Anthropic’s AI R&D risk update** and the 18 December account of the trial. At `27:36` compare Amodei’s estimate with the paper’s four early examples, then open **Inside Anthropic** at `6:35` to hear the follow-up on a lead from an earlier episode.

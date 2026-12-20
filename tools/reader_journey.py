@@ -1039,6 +1039,7 @@ def check_recording(browser):
         for end in (".pdf#page=8", ".pdf#page=19", "anthropic.com/conjectures"):
             answer.locator(f'a[href$="{end}"]').first.wait_for()
         for source, fragment, phrase, groups in (
+            ("openai-eim1", "internet-access-and-safeguards", "Had OpenAI considered", 5),
             ("openai-staying-in-the-loop", "oversight-of-agent-driven-decisions", "51% figure", 5),
             ("anthropic-expanding-safeguards", "what-about-our-own-work", "Who gets to keep", 4),
         ):
@@ -1052,6 +1053,8 @@ def check_recording(browser):
             assert section.endswith("#" + fragment)
             item.locator(".qsp__row").click()
             answer.locator(f'a[href="{section}"]').first.wait_for()
+            if source == "openai-eim1":
+                answer.locator('a[href$="2026_2.pdf#page=12"]').wait_for()
             page.go_back()
             item.wait_for()
         guides.click()

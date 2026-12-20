@@ -156,6 +156,7 @@ export interface Note {
   url: string;
   locator: string;
   source_title?: string;
+  source_id?: string;
   source_type?: string;
   /** How the fact bears on the sentence: it supports it, complicates it, cuts against it, or is background. */
   bears: Bears;
@@ -378,7 +379,7 @@ export interface ComparisonPair {
   test?: {
     question: string;
     reason: string;
-    notes: Record<EditionId, Pick<Note, "id" | "heading" | "publisher" | "source_title" | "locator" | "url"> & { sentence_id: string }>;
+    notes: Record<EditionId, Pick<Note, "id" | "heading" | "publisher" | "source_title" | "source_id" | "locator" | "url"> & { sentence_id: string }>;
   };
   id: string;
   label: string;

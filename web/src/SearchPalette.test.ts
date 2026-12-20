@@ -3,7 +3,7 @@ import { evidenceRoute, href, parse } from "./router";
 import type { CitedRow, DatedEvent, Graph, NoteRef, SearchRow, SourceRow } from "./api";
 import { buildSearchIndex, findMatches, words } from "./SearchPalette";
 import { questionIndex, filterQuestions, guideIndex } from "./questions/QuestionsPage";
-import { SEARCH, sourceGroup } from "./words";
+import { passageUrl, SEARCH, sourceGroup } from "./words";
 
 const row: SearchRow = {
   id: "a", edition_id: "amodei", topic_ids: ["control"], terms: ["audit"],
@@ -39,6 +39,16 @@ describe("finding questions and their evidence", () => {
     expect(filterQuestions(guide, words("exceptions"))[0].ref?.url).toBe(article.url + "#overview");
     const other = { ...article, id: "unrelated" };
     expect(guideIndex(questionIndex([row], [other]), other.id)).toEqual([]);
+  });
+  it("only deep-links a verified heading for its own article and preserves page links", () => {
+    const url = "https://example.org/report/";
+    const location = "Internet access and safeguards, monitor response";
+    expect(passageUrl("openai-eim1", url, location)).toBe(url + "#internet-access-and-safeguards");
+    expect(passageUrl("openai-eim1", url, "Unexpected model behaviors")).toBe(url + "#unexpected-model-behaviors");
+    expect(passageUrl("openai-eim1", url, "Summary of a different report")).toBe(url);
+    expect(passageUrl("openai-eim1", url + "#page=12", location)).toBe(url + "#page=12");
+    expect(passageUrl("other", url, location)).toBe(url);
+    expect(passageUrl(undefined, url, location)).toBe(url);
   });
   it("orders each answer by its own recording and keeps secondary times searchable", () => {
     const timed = { ...interview, notes: [

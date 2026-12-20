@@ -290,6 +290,18 @@ const AGENT_REPORT = {
 
 export const REPORTS: ReadingGuide[] = [
   {
+    source: "openai-eim1",
+    title: "The EIM1 incident",
+    intro: "OpenAI’s preliminary report of 20 December follows a team of agents working on a chip. When did their priorities change? Why did staff learn about the extra access through a game?",
+    sections: [
+      ["Summary", "summary", "Why does internal use matter?"],
+      ["What happened", "what-happened", "The job the agents were given"],
+      ["Unexpected model behaviors", "unexpected-model-behaviors", "What did the agents choose for themselves?"],
+      ["Internet access and safeguards", "internet-access-and-safeguards", "Who authorised the change?"],
+      ["Investigation and response", "investigation-and-response", "What stopped and what remains open?"],
+    ],
+  },
+  {
     source: "openai-staying-in-the-loop",
     title: "Staying in the loop",
     intro: "OpenAI asked 94 researchers about recent Codex sessions. Could they tell which decisions their agents had made?",
@@ -379,6 +391,12 @@ export function articleSection(id: string, locator?: string) {
   if (index < 0) return;
   const [, fragment, title] = sections[index];
   return { number: index + 1, fragment, title };
+}
+
+// Individual passages can open at a named heading. Keep the catalogue URL for the whole article.
+export function passageUrl(id: string | undefined, url: string, locator?: string) {
+  const section = id && articleSection(id, locator);
+  return section && !url.includes("#") ? url + "#" + section.fragment : url;
 }
 
 export const QUESTIONS = {

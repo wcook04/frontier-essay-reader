@@ -8,7 +8,7 @@ import type { CitedRow, EditionId, NoteRef, SourceLocation, SourceRow, Synthesis
 import { useCited, useCorpus, useSearchRows, useSources, useSynthesis, useTimeline, type Corpus } from "../corpus";
 import { StatusGlyph, OutGlyph } from "../read/glyphs";
 import { evidenceRoute, href, navigate, useRoute, type Route } from "../router";
-import { REPORTS, QUESTIONS, EVIDENCE, MAP_EVIDENCE, COPY, PARTY, STATUS, dayWords, host, plain } from "../words";
+import { REPORTS, QUESTIONS, EVIDENCE, MAP_EVIDENCE, COPY, PARTY, STATUS, dayWords, host, passageUrl, plain } from "../words";
 import { excerpt, includesTerm, words } from "../SearchPalette";
 import { Strip } from "./Strip";
 import { Disclosure } from "../compare/Disclosure";
@@ -161,18 +161,18 @@ export function SourcesPage({ route }: { route: Route }) {
 }
 
 /** Only the time is a playback control. The explanation beside it is ordinary prose. */
-function Passage({ url, locator }: { url: string; locator: string }) {
+function Passage({ source, url, locator }: { source: string; url: string; locator: string }) {
   const [label, ...description] = locator.split(" · ");
   return (
     <span className="srcnotes__locator">
-      <a className="out" href={url} target="_blank" rel="noopener">{label}<OutGlyph /></a>
+      <a className="out" href={passageUrl(source, url, locator)} target="_blank" rel="noopener">{label}<OutGlyph /></a>
       {description.length > 0 && " " + description.join(" · ")}
     </span>
   );
 }
 
 /** A note as a link to its sentence, with the place in the essay beside it. */
-function NoteLinks({ notes, corpus, shared }: { notes: NoteRef[]; corpus: Corpus; shared?: string }) {
+function NoteLinks({ source, notes, corpus, shared }: { source: string; notes: NoteRef[]; corpus: Corpus; shared?: string }) {
   const route = useRoute();
   const [query, setQuery] = useState("");
   const origin = route.view === "sources" ? route.from : undefined;
@@ -228,7 +228,7 @@ function NoteLinks({ notes, corpus, shared }: { notes: NoteRef[]; corpus: Corpus
                 </a>
               ))}
               {note.url && note.locator && note.locator !== shared && (
-                <Passage url={note.url} locator={note.locator} />
+                <Passage source={source} url={note.url} locator={note.locator} />
               )}
             </li>
           );
@@ -323,7 +323,7 @@ function Events({ ids, source, at, shared }: { ids: string[]; source: string; at
                   ))}
                 </div>
                 {(!shared || shared !== link.locator || at?.url !== link.url) && (
-                  <Passage url={link.url} locator={link.locator || link.title || EVIDENCE.linked} />
+                  <Passage source={source} url={link.url} locator={link.locator || link.title || EVIDENCE.linked} />
                 )}
               </li>
             ))}
@@ -340,7 +340,7 @@ function Events({ ids, source, at, shared }: { ids: string[]; source: string; at
               !citations.some((c) => c.event.id === event.id && c.ref === ref.source_index + 1)
             ).map(({ source_index: index }) => (
               (!shared || event.sources[index].locator !== shared || event.sources[index].url !== at.url) &&
-                <Passage key={index} url={event.sources[index].url} locator={event.sources[index].locator || EVIDENCE.linked} />
+                <Passage source={source} key={index} url={event.sources[index].url} locator={event.sources[index].locator || EVIDENCE.linked} />
             ))}
           </li>
         ))}
@@ -418,7 +418,7 @@ function Locations({ row, children }: { row: SourceRow | CitedRow; children: Rea
           {shared && !video && <a className="out srcnotes__locator" href={at.url} target="_blank" rel="noopener">
             {shared}{"\u00a0"}<OutGlyph />
           </a>}
-          <NoteLinks notes={notes} corpus={corpus} shared={shared} />
+          <NoteLinks source={row.id} notes={notes} corpus={corpus} shared={shared} />
         </section>}
         {ids.length > 0 && <Events ids={ids} source={row.id} at={at} shared={shared} />}
         <PublishedArguments row={row} at={at} />
@@ -476,7 +476,7 @@ function Cited({ row, corpus, open }: { row: CitedRow; corpus: Corpus; open: boo
             <PublishedArguments row={row} />
             {row.event_ids?.length && <Events ids={row.event_ids} source={row.id} />}
             <h3 className="sdetail__h">{EVIDENCE.uses} ({row.notes.length})</h3>
-            <NoteLinks notes={row.notes} corpus={corpus} />
+            <NoteLinks source={row.id} notes={row.notes} corpus={corpus} />
           </div>
         </Locations>
       )}
@@ -620,7 +620,7 @@ function Detail({ row, corpus, synthesis }: { row: SourceRow; corpus: Corpus; sy
         {row.notes.length > 0 && (
           <>
             <h3 className="sdetail__h sdetail__h--notes">{EVIDENCE.uses} ({row.notes.length})</h3>
-            <NoteLinks notes={row.notes} corpus={corpus} />
+            <NoteLinks source={row.id} notes={row.notes} corpus={corpus} />
           </>
         )}
       </div>

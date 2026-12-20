@@ -7,7 +7,7 @@ import { OutGlyph } from "../read/glyphs";
 import { Disclosure } from "../compare/Disclosure";
 import { useCorpus, useTimeline } from "../corpus";
 import { href } from "../router";
-import { COMPARISON, EVIDENCE, EVENT_KIND, TIMELINE, dayShort, dayWords, host } from "../words";
+import { COMPARISON, EVIDENCE, EVENT_KIND, TIMELINE, dayShort, dayWords, host, passageUrl } from "../words";
 
 interface Props {
   event: DatedEvent;
@@ -195,7 +195,7 @@ function EventSources({ event, point, pair, passage, followup }: Pick<Props, "ev
               <p>{text}</p>
               {dated && dated !== event.start && <span>{COMPARISON.dated(dayWords(dated))}</span>}
               <span className="ev__src">
-                <a className="out" href={source.url} target="_blank" rel="noopener">
+                <a className="out" href={passageUrl(id, source.url, source.locator)} target="_blank" rel="noopener">
                   {source.title || host(source.url)}<OutGlyph />
                 </a>
                 {source.locator && <>{" "}{source.locator}</>}
@@ -236,14 +236,14 @@ function SourceGroups({ groups }: { groups: Map<string, SourceGroup> }) {
             {date && <span className="num">{first.revised_on ? TIMELINE.revised(dayWords(date)) : dayWords(date)}</span>}
             {entries.length === 1 ? (
               <>
-                <a className="out" href={first.url} target="_blank" rel="noopener">{title} <OutGlyph /></a>
+                <a className="out" href={passageUrl(id, first.url, first.locator)} target="_blank" rel="noopener">{title} <OutGlyph /></a>
                 {first.locator && <span>{first.locator}</span>}
               </>
             ) : (
               <>
                 <strong>{title}</strong>
                 {entries.map((source, index) => (
-                  <a className="out ev__passage" key={index} href={source.url} target="_blank" rel="noopener">
+                  <a className="out ev__passage" key={index} href={passageUrl(id, source.url, source.locator)} target="_blank" rel="noopener">
                     {source.locator || source.title || EVIDENCE.linked}{"\u00a0"}<OutGlyph />
                   </a>
                 ))}

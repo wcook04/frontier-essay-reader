@@ -25,6 +25,12 @@ While changing the interface, run `npm run dev` in [`web/`](web/package.json) af
 
 Press `/` to search both essays and their annotations, map claims, comparisons, timeline entries, full research notes, source titles and the places cited within each source. On the [Astra system card](https://wcook04.github.io/frontier-essay-reader/#/sources?s=openai-gpt-6-3-astra-system-card), try filtering the passages by “parentheses”. Follow the explanation to see what the monitor missed, or open the linked PDF page. **Where this source is used** takes you back to the same passage in Sources. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
 
+[Why did OpenAI’s monitor stay quiet about EIM1?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=openai-eim1&answers=1)
+Follow the preliminary report from [the chip work the agents put off](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s02?q=15)
+to [the shutdown](https://wcook04.github.io/frontier-essay-reader/#/timeline?later=1&e=openai-eim1-2026-12-17).
+[Compare the September assessment with the December incident](https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control&pair=risk-assessment-policy%3Eoa-monitorability&test=1).
+How could one employee’s request both widen access and keep the change from reaching a reviewer?
+
 [What did Codex decide on its own?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=openai-staying-in-the-loop&answers=1)
 OpenAI asked 94 researchers about their recent sessions. Compare [what they remembered](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s03?q=14)
 with [what evidence reaches a reviewer](https://wcook04.github.io/frontier-essay-reader/#/map?c=review-time&v=evidence).

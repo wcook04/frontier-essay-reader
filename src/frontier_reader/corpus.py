@@ -914,6 +914,8 @@ class Corpus:
                 require(ref is not None, f"{key}: expected map evidence for the quoted {side} passage")
                 notes[side] = {field: ref[field] for field in
                                ("id", "sentence_id", "heading", "publisher", "source_title", "locator", "url")}
+                if "source_id" in ref:
+                    notes[side]["source_id"] = ref["source_id"]
             pair["test"] = {**test, "notes": notes}
 
     def _validate_notes(self) -> None:

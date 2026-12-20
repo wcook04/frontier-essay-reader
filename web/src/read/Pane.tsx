@@ -25,7 +25,7 @@ import { ComparisonActions, OutsideEvidence, PairTest, Records } from "../compar
 import { StanceMark } from "../compare/StanceMark";
 import { SentenceTimeline } from "../timeline/SentenceTimeline";
 import { byPlace, placeLabels, sentenceLabel } from "../sources/where";
-import { articleSection, READING, QUESTIONS, EVIDENCE, BEARS, COMPARISON, COPY, MAP_COMPARE, MAP_EVIDENCE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, NOTE_STATUS, host } from "../words";
+import { passageUrl, READING, QUESTIONS, EVIDENCE, BEARS, COMPARISON, COPY, MAP_COMPARE, MAP_EVIDENCE, PARTY, PRIMER_FOR, READER, STANCE, dateWords, NOTE_STATUS, host } from "../words";
 import { OutGlyph } from "./glyphs";
 import { Words } from "./Words";
 
@@ -124,8 +124,7 @@ function CitationLink({ occurrence, showClaims, passage }: { occurrence: string;
 function answerCitations(sid: string, item: Question, index: number) {
   if (!item.source) return [];
   return [{ source: item.source, locator: item.locator }, ...(item.also ?? [])].map((ref, offset) => {
-    const section = articleSection(ref.source.id, ref.locator);
-    const url = section ? ref.source.url + "#" + section.fragment : ref.source.url;
+    const url = passageUrl(ref.source.id, ref.source.url, ref.locator);
     return { ...ref, url, question: item.q, number: index + 1, id: `${sid}?${index + 1}${offset ? "." + (offset + 1) : ""}` };
   });
 }
@@ -205,7 +204,7 @@ export function NoteRow({ note, open, onOpen, passage }: { note: Note; passage?:
             <Glossed text={note.text} />
           </p>
           <p className="snote__source">
-            <a className="out" href={note.url} target="_blank" rel="noopener">
+            <a className="out" href={passageUrl(note.source_id, note.url, note.locator)} target="_blank" rel="noopener">
               {where}
               <OutGlyph />
             </a>
@@ -834,9 +833,11 @@ function Sources({ edition, statement, focus, cite, note, onNote, point, pair, f
           <ol className="srcs srcs--cited">
             {[...numbers].map(([url, n]) => {
               const mine = cites.filter((each) => each.source.url === url);
-              const source = mine[0].source;
+              const active = (cite !== null && url === flashed) ? cites[cite] : mine[0];
+              const source = active.source;
               return (
-                <SourceRow key={url} at={url === flashed ? at : undefined} flash={url === flashed} n={n} title={source.title} url={source.url}
+                <SourceRow key={url} at={url === flashed ? at : undefined} flash={url === flashed} n={n} title={source.title}
+                  url={passageUrl(source.id, source.url, active.locator)}
                   who={whoAndWhen(source.publisher || host(source.url), source.party, source.date && dateWords(source.date))}
                   open={(url === flashed) !== shut.has(`c${url}`)} onToggle={() => flip(`c${url}`)} more={(on) => on ? READING.hideWords : READING.showWords}>
                   {mine.map((each) => (
@@ -844,7 +845,7 @@ function Sources({ edition, statement, focus, cite, note, onNote, point, pair, f
                       <q>{lead.slice(each.start, each.end)}</q> {each.locator}
                     </span>
                   ))}
-                  <CitationLink occurrence={`${statement.id}~${(cite !== null && flashed === url ? cite : cites.indexOf(mine[0])) + 1}`} />
+                  <CitationLink occurrence={`${statement.id}~${cites.indexOf(active) + 1}`} />
                 </SourceRow>
               );
             })}

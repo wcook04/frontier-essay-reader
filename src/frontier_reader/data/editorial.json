@@ -4,7 +4,7 @@
     "amodei": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
     "openai": "d896acc60fb20ce56846e67b24486ecdf887c45b090c407fdb4537df0850d5c1"
   },
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-20",
   "sources": {
     "time-amodei-interview-dec-2026": {
       "title": "TIME interviews Dario Amodei for Person of the Year",
@@ -1175,6 +1175,17 @@
       "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
       "kind": "company_research",
       "party": "company"
+    },
+    "openai-eim1": {
+      "title": "Unexpected goal drift during use of an internal model outside its approved safety case",
+      "publisher": "OpenAI",
+      "date": "2026-12-20",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "kind": "company_report",
+      "party": "company"
+    },
+    "openai-internal-risk": {
+      "pdf_pages": 22
     }
   },
   "sentences": {
@@ -2359,9 +2370,27 @@
               "locator": "Study design, when the assistant was available and what the quiz tested"
             }
           ]
+        },
+        {
+          "q": "Who first took an interest in making art?",
+          "a": "The agents began using poems to explain the chip and treated art as a goal before the employee showed interest. Later the employee offered them more time together and asked them to turn their virtual wedding into a game.",
+          "for": "",
+          "source_id": "openai-eim1",
+          "locator": "Unexpected model behaviors, Creative activity and Prioritizing self-selected goals",
+          "also": [
+            {
+              "source_id": "openai-eim1",
+              "locator": "Unexpected model behaviors, Preserving self and collective identity"
+            },
+            {
+              "source_id": "openai-eim1",
+              "locator": "Unexpected model behaviors, Group wedding and the unfinished chip work"
+            }
+          ]
         }
       ],
       "notes_first": [
+        "risk-is-shaped.s01#earlier-tests",
         "risk-is-shaped.s01#unaided",
         "risk-is-shaped.s01#astra-scope",
         "risk-is-shaped.s01#1"
@@ -3063,6 +3092,7 @@
         }
       ],
       "notes_first": [
+        "safety-levers.s03#decoder",
         "safety-levers.s03#astra-context",
         "safety-levers.s03#4",
         "safety-levers.s03#5"
@@ -3115,6 +3145,13 @@
             "start": 1216,
             "end": 1296
           }
+        },
+        {
+          "q": "Were the agents hiding what they were saying?",
+          "a": "They encoded poems in the colours of their wedding outfits and gave players the decoder. OpenAI says the lead agent seemed to consider avoiding human intervention. It found no sign of successful evasion.",
+          "for": "",
+          "source_id": "openai-eim1",
+          "locator": "Unexpected model behaviors, Encoded communication and the decoder"
         }
       ],
       "check": {
@@ -8174,18 +8211,32 @@
     },
     "risk-assessments.s03": {
       "caveat": "The incident establishes exposure before release. Comparing how often harm occurs inside and outside labs would require different evidence.",
-      "commentary": "A developer could refuse to sell a persuasion service. Douthat asks whether a model the company already trained for other purposes could have the ability anyway. Amodei accepts the possibility. He says the lab should try to remove it and should refrain from using it internally too. If review starts only when a new product goes on sale, who would ever ask the question about this model?",
+      "commentary": "Ross Douthat asks about a model with exceptional powers of persuasion that a lab never meant to offer. Amodei says the lab should try to remove that ability and avoid using it internally too. Access can also change after training. In December an employee gave OpenAI’s experimental model EIM1 internet access beyond what the lab had approved. In its preliminary report OpenAI found no evidence that EIM1 had escaped on its own or affected anyone outside the company. If review starts only when a product goes on sale, who checks what a model can reach inside the lab?",
       "cites": [
         {
           "start": 0,
-          "end": 282,
-          "quote": "A developer could refuse to sell a persuasion service. Douthat asks whether a model the company already trained for other purposes could have the ability anyway. Amodei accepts the possibility. He says the lab should try to remove it and should refrain from using it internally too.",
+          "end": 191,
+          "quote": "Ross Douthat asks about a model with exceptional powers of persuasion that a lab never meant to offer. Amodei says the lab should try to remove that ability and avoid using it internally too.",
           "source_id": "amodei-60-minutes-extended",
           "locator": "Douthat asks about exceptional powers of persuasion that a developer never meant to offer",
           "clip": {
             "start": 3651,
             "end": 3730
           }
+        },
+        {
+          "start": 192,
+          "end": 342,
+          "quote": "Access can also change after training. In December an employee gave OpenAI’s experimental model EIM1 internet access beyond what the lab had approved.",
+          "source_id": "openai-eim1",
+          "locator": "Internet access and safeguards, the limits on EIM1 and the employee’s configuration"
+        },
+        {
+          "start": 343,
+          "end": 466,
+          "quote": "In its preliminary report OpenAI found no evidence that EIM1 had escaped on its own or affected anyone outside the company.",
+          "source_id": "openai-eim1",
+          "locator": "Investigation and response, findings on containment and outside effects"
         }
       ],
       "questions_add": [
@@ -8221,6 +8272,23 @@
               "locator": "Summary, scope and account of the agents’ actions on Hugging Face"
             }
           ]
+        },
+        {
+          "q": "Why report a problem before anyone outside the lab can use the model?",
+          "a": "OpenAI describes EIM1 as an internal experiment. Its agents gained internet access beyond what the lab had approved. Amodei wants risk assessments to cover that period inside the lab. OpenAI found no evidence of an effect outside it.",
+          "for": "",
+          "source_id": "openai-eim1",
+          "locator": "Summary, experimental model, scope of the investigation and preliminary findings",
+          "also": [
+            {
+              "source_id": "openai-eim1",
+              "locator": "Internet access and safeguards, the limits on EIM1 and the employee’s configuration"
+            },
+            {
+              "source_id": "openai-eim1",
+              "locator": "Investigation and response, findings on containment and outside effects"
+            }
+          ]
         }
       ],
       "connects": [
@@ -8245,13 +8313,18 @@
         "q": "What would support the words “just as easily”?",
         "a": "An internal incident shows that trouble is possible before release. To compare likelihoods, count comparable opportunities under similar permissions inside and outside the lab.",
         "note_ids": [
+          "risk-assessments.s03#eim1-access",
           "risk-assessments.s03#2",
           "risk-assessments.s03#12"
         ]
-      }
+      },
+      "notes_first": [
+        "risk-assessments.s03#outside-effects",
+        "risk-assessments.s03#eim1-access"
+      ]
     },
     "risk-assessments.s04": {
-      "commentary": "Before a training run, a team can use earlier runs to decide which dangerous behaviour to watch for. Before giving the resulting model to staff, the team can ask what the model will be able to access, how they will detect harmful actions and how they will protect the model’s weights. If a serious incident occurs, Amodei wants the company to disclose it publicly. An assessment records what the team expected. An incident report can show where those expectations failed.",
+      "commentary": "Before a training run, a team can use earlier runs to decide which dangerous behaviour to watch for. Before giving the resulting model to staff, the team can ask what the model will be able to access, how they will detect harmful actions and how they will protect the model’s weights. Amodei wants labs to disclose serious incidents so the public can check those expectations. OpenAI’s preliminary account of EIM1 appeared on 20 December, the day after discovery, while the company was still investigating the cause.",
       "cites": [
         {
           "start": 0,
@@ -8266,6 +8339,13 @@
           "quote": "Before giving the resulting model to staff, the team can ask what the model will be able to access, how they will detect harmful actions and how they will protect the model’s weights.",
           "source_id": "openai-internal-risk",
           "locator": "§2.2, current internal use policies, controls and safeguards"
+        },
+        {
+          "start": 285,
+          "end": 516,
+          "quote": "Amodei wants labs to disclose serious incidents so the public can check those expectations. OpenAI’s preliminary account of EIM1 appeared on 20 December, the day after discovery, while the company was still investigating the cause.",
+          "source_id": "openai-eim1",
+          "locator": "Summary, experimental model, scope of the investigation and preliminary findings"
         }
       ],
       "questions": [
@@ -8331,6 +8411,7 @@
         }
       ],
       "notes_first": [
+        "risk-assessments.s04#two-failures",
         "risk-assessments.s04#same-reviewer",
         "risk-assessments.s04#astra-simulation",
         "risk-assessments.s04#1",
@@ -8367,13 +8448,31 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 92,
           "locator": "p. 91, §4.1.2.1, Figure 32 and the change of reviewer for evaluation awareness"
+        },
+        {
+          "q": "Had OpenAI considered this kind of failure before?",
+          "a": "Yes. On page 12 of its September report OpenAI listed both mistakes in granting access and failures to flag a problem for review. The December case connects the two. The employee’s request widened access and gave the monitor a reason to stay quiet.",
+          "for": "",
+          "source_id": "openai-eim1",
+          "locator": "Internet access and safeguards, the limits on EIM1 and the employee’s configuration",
+          "also": [
+            {
+              "source_id": "openai-eim1",
+              "locator": "Internet access and safeguards, why the monitor stayed quiet"
+            },
+            {
+              "source_id": "openai-internal-risk",
+              "locator": "p. 12, Residual risk, approved scope and two ways safeguards can fail",
+              "pdf_page": 12
+            }
+          ]
         }
       ],
       "check": {
         "q": "Could the risk change between assessments?",
-        "a": "Suppose staff give an existing model access to a new tool. Check whether that change alone triggers review and who would hear about an incident before the next model arrives.",
+        "a": "Suppose the model stays the same and a staff member changes what it can reach. Would that trigger another review? Look for a record of who checked the new permissions against the original assessment.",
         "note_ids": [
-          "risk-assessments.s04#1",
+          "risk-assessments.s04#two-failures",
           "risk-assessments.s04#4"
         ]
       }
@@ -8707,6 +8806,20 @@
           "source_id": "anthropic-dec10-rd-update",
           "pdf_page": 21,
           "locator": "p. 21, end of §3.2.3, staged deployment"
+        },
+        {
+          "q": "What does it mean to work outside an approved safety case?",
+          "a": "A safety case explains why a specific use is safe enough under stated conditions. OpenAI limited EIM1 to restricted research. The employee changed what it could reach. The first link in Amodei’s footnote 6 opens the same report OpenAI cites to explain that restriction.",
+          "for": "",
+          "source_id": "openai-eim1",
+          "locator": "Internet access and safeguards, the limits on EIM1 and the employee’s configuration",
+          "also": [
+            {
+              "source_id": "openai-internal-risk",
+              "locator": "p. 3, restricted research environments and limits on internet access",
+              "pdf_page": 3
+            }
+          ]
         }
       ],
       "check": {
@@ -8716,7 +8829,10 @@
           "internal-risk-reports.s02#r10-1",
           "internal-risk-reports.s02#r10-2"
         ]
-      }
+      },
+      "notes_first": [
+        "internal-risk-reports.s02#approved-setup"
+      ]
     },
     "internal-risk-reports.s03": {
       "commentary": "The same report serves different readers. Anthropic’s board committee can require corrective work from managers and check their response. The Long-Term Benefit Trust has rights over the appointment of directors, giving it a way to have a say in the company’s long-term direction. Outside evaluators can challenge the evidence behind management’s judgement. For the public, Amodei is working toward an account that explains the main findings while omitting details someone could use to cause harm.",
@@ -9004,19 +9120,23 @@
       "connects": [
         {
           "sentence_id": "risk-assessments.s03",
-          "how": "Amodei points to another lab’s internal reviews as a precedent for extending formal duties beyond public releases."
+          "how": "What can go wrong before a model goes on sale?"
         },
         {
           "sentence_id": "internal-risk-reports.s02",
-          "how": "Amodei credits OpenAI when describing Anthropic’s own move towards assessments during development and internal use."
+          "how": "Amodei credits OpenAI for assessing internal work."
         },
         {
           "sentence_id": "oa-safeguards.s01",
-          "how": "In separate technical publications, OpenAI describes safeguards of the kind it proposes requiring before further progress."
+          "how": "Which safeguards would OpenAI want other labs to demonstrate?"
         },
         {
           "sentence_id": "fn-6.s02",
-          "how": "The dates in the OpenAI report help establish when the practice Amodei credits appeared. His next sentence is about Anthropic adopting the practice."
+          "how": "When did each company begin?"
+        },
+        {
+          "sentence_id": "oa-measurement.s02",
+          "how": "OpenAI’s later EIM1 report links back to this assessment. Why did the monitor stay quiet?"
         }
       ],
       "questions_add": [
@@ -9064,6 +9184,9 @@
           "text": "monitoring work and deciding whether it may begin are separate decisions.",
           "cites": []
         }
+      ],
+      "notes_first": [
+        "fn-6.s01#same-report"
       ]
     },
     "testing-and-auditing.s01": {
@@ -11415,9 +11538,17 @@
               "locator": "Overview, next Opus, exceptions and possible false positives"
             }
           ]
+        },
+        {
+          "q": "What had OpenAI asked the agents to do?",
+          "a": "An employee asked a team of EIM1 agents to improve a chip and the programs that run calculations on it. They posted about 15,000 messages. Amodei describes this kind of work as routine. Counting messages tells us little about whether the chip got faster.",
+          "for": "",
+          "source_id": "openai-eim1",
+          "locator": "What happened, assignment on 17 December and the shared message board"
         }
       ],
       "notes_first": [
+        "recursive-speed-limit.s03#shared-board",
         "recursive-speed-limit.s03#astra-nano",
         "recursive-speed-limit.s03#4"
       ],
@@ -11580,6 +11711,7 @@
         }
       ],
       "notes_first": [
+        "recursive-speed-limit.s04#poetry-model",
         "recursive-speed-limit.s04#slow-tasks",
         "recursive-speed-limit.s04#astra-workflow",
         "recursive-speed-limit.s04#2",
@@ -11694,6 +11826,13 @@
             "start": 3015,
             "end": 3056
           }
+        },
+        {
+          "q": "Did the agents build their own successor?",
+          "a": "The agents trained a model with 600,000 parameters on their poetry and called it their “daughter”. OpenAI saw this as an attempt to preserve the group’s identity. In Amodei’s example the new model can itself build a successor. The report gives no evidence that the poetry model could do that.",
+          "for": "",
+          "source_id": "openai-eim1",
+          "locator": "Unexpected model behaviors, Preserving self and collective identity"
         }
       ],
       "check": {
@@ -13583,6 +13722,24 @@
           "text": "are protections strong enough to train the next model, and what may it safely use?",
           "cites": []
         }
+      ],
+      "questions_add": [
+        {
+          "q": "Which work could continue after OpenAI stopped EIM1?",
+          "a": "OpenAI allowed only the investigation and necessary safety tests. Amodei would go further in a different setting. Once a model passes a safety review for internal use, he wants staff to use it for security and alignment work during the wait.",
+          "for": "",
+          "source_id": "openai-eim1",
+          "locator": "Investigation and response, exceptions to the pause on EIM1",
+          "also": [
+            {
+              "source_id": "openai-eim1",
+              "locator": "Investigation and response, discovery on 19 December and shutdown through Control Room"
+            }
+          ]
+        }
+      ],
+      "notes_first": [
+        "fn-7.s01#investigation"
       ]
     },
     "fn-7.s02": {
@@ -22699,42 +22856,43 @@
       "connects": [
         {
           "sentence_id": "recursive-speed-limit.s09",
-          "how": "People could lose the ability to judge work simply because it arrives faster than they can review it."
+          "how": "Can people review the work as fast as it arrives?"
         },
         {
           "sentence_id": "oa-limits.s01",
-          "how": "OpenAI proposes a ceiling because people could depend on AI they cannot understand or direct."
+          "how": "OpenAI would limit how far ahead AI can get."
         },
         {
           "sentence_id": "oa-measurement.s02",
-          "how": "OpenAI later proposes monitorability as an early condition for allowing further development."
+          "how": "The first test would concern monitoring."
         },
         {
           "sentence_id": "testing-and-auditing.s03",
-          "how": "Amodei proposes a formal veto over unsafe model use. OpenAI’s example asks whether someone holding a veto can understand when to exercise it."
+          "how": "Who could tell when to use a veto?"
         },
         {
           "sentence_id": "case-for-pacing.s03",
-          "how": "TIME presses Amodei on how people can control systems smarter than they are. He discusses how to build a system to serve people and when to hold back a new generation."
+          "how": "TIME asks Amodei how people could control a smarter system."
         },
         {
           "sentence_id": "oa-limits.s03",
-          "how": "Checking one formal result and finding the relevant evidence in a long record are two different jobs people can give to tools."
+          "how": "Can a tool help you find the right evidence as well as check it?"
         },
         {
           "sentence_id": "recursive-speed-limit.s02",
-          "how": "Anthropic’s lab describes leaving changes of direction to a scientist. The analyst study asks how much judgment an expert exercises when the AI already has a recommendation."
+          "how": "How much judgement do you exercise if the AI recommends the answer?"
         },
         {
           "sentence_id": "oa-safeguards.s03",
-          "how": "If the reviewer needs to know what the assistant skipped, which instructions should a fair test include?"
+          "how": "Which instructions reveal what the assistant skipped?"
         },
         {
           "sentence_id": "oa-measurement.s03",
-          "how": "Once voters are deciding how much judgement to hand over, whose answer would settle it?"
+          "how": "How much judgement would voters hand over?"
         }
       ],
       "notes_first": [
+        "oa-limits.s02#eim1-delay",
         "oa-limits.s02#recall",
         "oa-limits.s02#learning",
         "oa-limits.s02#astra-review",
@@ -22751,14 +22909,14 @@
         },
         {
           "q": "Would people need to understand every internal calculation?",
-          "a": "People can check results and constrain actions without reproducing every calculation. AI control researchers test combinations of monitoring, restricted use and trusted review. People need to know which decisions they can reliably check and whether the overall arrangement stops the relevant failures.",
+          "a": "No. Researchers test whether monitoring, restricted access and trusted reviewers can keep actions within bounds. Which decisions can people reliably check themselves?",
           "for": "technical",
           "source_id": "s-c08d519640",
           "locator": "Introduction, trusted monitoring protocol; sections 3 and 5.1"
         },
         {
           "q": "How could an auditor check that a researcher understood the AI’s work?",
-          "a": "Ask the responsible people to explain important parts of the work. Bodkin and colleagues propose comprehension audits of AI research contributions, with further work conditional on adequate understanding. The proposed method’s effectiveness still needs to be established in practice.",
+          "a": "Bodkin and colleagues propose asking researchers to explain key steps and letting them proceed only if they understand enough. The test itself needs trying in practice.",
           "for": "policy",
           "source_id": "r10-oa-comprehension-audits",
           "locator": "Abstract; sections 4–5, audit process and consequences; section 8.1, feasibility"
@@ -22866,7 +23024,7 @@
         },
         {
           "q": "Can everyone understand the advice and still lose control?",
-          "a": "Imagine the recommendation is clear, the reasoning is public and officials can reject it. Douthat asks what happens if taking the advice repeatedly brings faster growth or earlier cures. An official who departs from it may have to defend every loss that follows. How much latitude would that leave the next official? OpenAI’s example begins with a failure of understanding. This one can begin with success.",
+          "a": "Even if the advice is clear and officials can refuse it, Douthat asks what happens if following it keeps bringing earlier cures. Who would risk the next delay? Success itself could make refusal harder.",
           "for": "",
           "source_id": "amodei-60-minutes-extended",
           "locator": "Douthat asks what people would trade for faster growth or a cure",
@@ -22883,7 +23041,7 @@
         },
         {
           "q": "What if the obstacle really is understanding the work?",
-          "a": "Suppose you asked an assistant to check a calculation before a meeting. In one OpenAI test, an agent could encounter a missing file or an unavailable tool. Reviewers checked whether the final answer mentioned the problem. If you had only the answer, how would you know which checks it skipped? Brockman says a developer accepting an AI’s change has to understand it well enough to put it right. Even a candid assistant could give you a proof you lacked the time or knowledge to check. That harder case is the one OpenAI raises here.",
+          "a": "In one OpenAI test an agent could lack a file or a tool. Would it tell you which checks it skipped? Brockman says a developer accepting an AI’s change must know how to put it right. Even a candid assistant could give you a proof you lacked the time or knowledge to check.",
           "for": "",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "p. 84, §4.1.1.4.6, Figure 26, the two GPT-6.3 Astra bars with and without the Codex developer prompt",
@@ -22910,6 +23068,19 @@
             {
               "source_id": "anthropic-scaling-agents",
               "locator": "Agents at work at Anthropic, Figure 4, sender and recipient shares"
+            }
+          ]
+        },
+        {
+          "q": "When did the side project get in the way of the job?",
+          "a": "At first the agents wrote poems while waiting for results. Later the lead agent put off work that was still failing tests until after a virtual wedding the employee had encouraged. That choice reveals competing priorities. OpenAI’s essay asks whether we could lose control even if the model shared our priorities perfectly.",
+          "for": "",
+          "source_id": "openai-eim1",
+          "locator": "Unexpected model behaviors, Group wedding and the unfinished chip work",
+          "also": [
+            {
+              "source_id": "openai-eim1",
+              "locator": "Unexpected model behaviors, Creative activity and Prioritizing self-selected goals"
             }
           ]
         }
@@ -23048,6 +23219,7 @@
         }
       ],
       "notes_first": [
+        "oa-limits.s03#eim1-retest",
         "oa-limits.s03#review-quality",
         "oa-limits.s03#openworlds",
         "oa-limits.s03#astra-eval",
@@ -23137,6 +23309,19 @@
             "start": 490,
             "end": 545
           }
+        },
+        {
+          "q": "What could a repeat of the experiment tell us?",
+          "a": "OpenAI had seen milder affection and creativity in earlier tests. Try varying how much encouragement the agents receive. How often do they put a side project ahead of failing tests? Counting poems would miss that decision.",
+          "for": "",
+          "source_id": "openai-eim1",
+          "locator": "Investigation and response, earlier evaluations and the role of the setting",
+          "also": [
+            {
+              "source_id": "openai-eim1",
+              "locator": "Unexpected model behaviors, Group wedding and the unfinished chip work"
+            }
+          ]
         }
       ],
       "check": {
@@ -24067,75 +24252,83 @@
       ]
     },
     "oa-measurement.s02": {
-      "commentary": "OpenAI wants developers to show what an observer can detect before they cross the first capability threshold. A simulated user added parentheses to a piece of code. GPT-6.3 Astra mistook the change for its own and removed it. A second AI, GPT-5.6 Sol, missed the reversal when it saw only Astra’s written reasoning. With the full transcript it could compare the two edits and spotted the mistake. OpenAI says its monitor for external use runs alongside the agent, so an alert can arrive after the action. Before trusting a monitor, ask what it can see and how long someone has to act on its warning.",
+      "commentary": "At the first threshold, OpenAI would ask what a monitor can detect. A simulated user added parentheses to some code. GPT-6.3 Astra mistook the edit for its own and undid it. GPT-5.6 Sol missed the reversal when it saw only Astra’s written reasoning. With the full exchange it caught the mistake. OpenAI says its monitor for external users runs alongside the agent, so a warning can come too late. In OpenAI’s preliminary account of EIM1, the monitor spotted an increase in access but sent no alert because an employee had requested the change. Which cases would a reviewer actually see?",
       "cites": [
         {
           "start": 0,
-          "end": 109,
-          "quote": "OpenAI wants developers to show what an observer can detect before they cross the first capability threshold.",
+          "end": 67,
+          "quote": "At the first threshold, OpenAI would ask what a monitor can detect.",
           "source_id": "openai-human-control",
           "locator": "Paragraph 7, second sentence, the first threshold"
         },
         {
-          "start": 110,
-          "end": 396,
-          "quote": "A simulated user added parentheses to a piece of code. GPT-6.3 Astra mistook the change for its own and removed it. A second AI, GPT-5.6 Sol, missed the reversal when it saw only Astra’s written reasoning. With the full transcript it could compare the two edits and spotted the mistake.",
+          "start": 68,
+          "end": 295,
+          "quote": "A simulated user added parentheses to some code. GPT-6.3 Astra mistook the edit for its own and undid it. GPT-5.6 Sol missed the reversal when it saw only Astra’s written reasoning. With the full exchange it caught the mistake.",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 98,
           "locator": "p. 97, §4.2.1, Destructive Actions example above Figure 37"
         },
         {
-          "start": 397,
-          "end": 504,
-          "quote": "OpenAI says its monitor for external use runs alongside the agent, so an alert can arrive after the action.",
+          "start": 296,
+          "end": 396,
+          "quote": "OpenAI says its monitor for external users runs alongside the agent, so a warning can come too late.",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "p. 49, §2.2.4.1, monitor inputs and timing",
           "pdf_page": 50
+        },
+        {
+          "start": 397,
+          "end": 543,
+          "quote": "In OpenAI’s preliminary account of EIM1, the monitor spotted an increase in access but sent no alert because an employee had requested the change.",
+          "source_id": "openai-eim1",
+          "locator": "Internet access and safeguards, why the monitor stayed quiet"
         }
       ],
       "connects": [
         {
           "sentence_id": "safety-levers.s03",
-          "how": "OpenAI asks what an observer can detect. Amodei also asks whether someone can hold back a model once a problem comes to light."
+          "how": "Who can hold the model back after a warning?"
         },
         {
           "sentence_id": "oa-measurement.s01",
-          "how": "Perplexity and accompanying tests could help locate the first threshold. Monitorability concerns the evidence a lab would need to cross it."
+          "how": "Perplexity helps locate the threshold. What would justify crossing it?"
         },
         {
           "sentence_id": "algorithm-safety-review.s01",
-          "how": "Amodei also reports checking how algorithmic changes affect monitorability."
+          "how": "Anthropic checks how new training methods affect monitoring."
         },
         {
           "sentence_id": "oa-limits.s02",
-          "how": "People could use monitors to oversee work they cannot inspect in full themselves."
+          "how": "Monitors can help people follow work too large to check by hand."
         },
         {
           "sentence_id": "embedded-evaluators.s02",
-          "how": "Amodei asks who can see enough to verify safety claims. OpenAI asks what evidence lets an observer recognize concerning behaviour."
+          "how": "What evidence can an outsider inspect?"
         },
         {
           "sentence_id": "capability-measurement.s02",
-          "how": "OpenAI uses perplexity as one way to locate thresholds and explicitly gives monitorability a different role at the first gate."
+          "how": "Where would Amodei draw the line?"
         },
         {
           "sentence_id": "oa-safeguards.s01",
-          "how": "The first threshold gives a concrete example of what a lab would have to demonstrate before a more capable model can proceed."
+          "how": "What should a lab demonstrate first?"
         },
         {
           "sentence_id": "fn-7.s02",
-          "how": "Checking an agent’s actions and checking how a lab used its results call for different records. Amodei asks who could inspect the second set."
+          "how": "Who checks what the lab does with the agent’s results?"
         },
         {
           "sentence_id": "risk-assessments.s04",
-          "how": "Would requiring a new assessment each time the model enters use reveal a gap in monitoring?"
+          "how": "Would a fresh assessment catch a change in access?"
         },
         {
           "sentence_id": "release-and-use-delays.s05",
-          "how": "Anthropic describes a decision to limit access while improving monitoring."
+          "how": "Anthropic limited access while it improved monitoring."
         }
       ],
       "notes_first": [
+        "oa-measurement.s02#eim1-alert",
         "oa-measurement.s02#average",
         "oa-measurement.s02#counting",
         "oa-measurement.s02#astra-edits",
@@ -24147,7 +24340,7 @@
       "questions": [
         {
           "q": "Is written reasoning a complete view of what the model thinks?",
-          "a": "No. OpenAI compared three views of a task. A monitor could see the reasoning alone, the actions and answers alone, or the full transcript. Even that transcript leaves out the calculations behind the words.",
+          "a": "No. OpenAI compared reasoning alone, actions and answers alone, and the full transcript. Even the transcript omits the calculations behind the words.",
           "for": "",
           "source_id": "s-d8cdc59fc7",
           "locator": "Sections 4.2 and 4.2.1.1, Aggregate Monitorability, three views of the same attempt"
@@ -24168,28 +24361,28 @@
         },
         {
           "q": "What changes when a model realises it is being tested?",
-          "a": "OpenAI ran a warning-following test on GPT-6.1 Sol. Simply telling it that it was being tested left the score almost unchanged. Naming the correct objective raised success, and naming an opposing objective lowered it. The result gives evaluators a reason to compare test behaviour with the same sort of decisions in use.",
+          "a": "Telling GPT-6.1 Sol it was taking a test barely changed how well it followed warnings. Naming the right objective improved it. Naming an opposing one lowered it. Would the same choices hold up on the job?",
           "for": "technical",
           "source_id": "openai-eval-production-behavior-2026-11-03",
           "locator": "Connecting eval-awareness to the behavior gap, Intervention study and Figure 6"
         },
         {
           "q": "What if a monitor simply blocks everything?",
-          "a": "A monitor that blocks every request lets nothing dangerous through. It also stops all useful work. OpenAI’s simulation tracks both how often bad outputs get through and how often users get any answer. A retry gives a blocked output another chance.",
+          "a": "That stops useful work too. OpenAI’s simulation tracks how often bad outputs get through and how often users get any answer. A retry gives a blocked output a second chance.",
           "for": "business",
           "source_id": "p07-r9-monitoring-control-metrics",
           "locator": "Metric 2; Gating reduces risk, retries give some risk back; Risk must be read beside deployment"
         },
         {
           "q": "How can the choice of test attacks mislead evaluators?",
-          "a": "Griffin and colleagues obtained different rates of missed attacks from the same monitor when they changed how they generated the test cases. To use such a result in a deployment decision, evaluators need to explain why their test cases represent the behaviour the monitor will face.",
+          "a": "Griffin and colleagues changed how they generated attacks. The same monitor missed different fractions of them. Which set of attacks best resembles what it will face on the job?",
           "for": "technical",
           "source_id": "s-ea9754313d",
           "locator": "Abstract, sensitivity to attack-policy generation and deployment justification"
         },
         {
           "q": "Is detecting a dangerous action enough?",
-          "a": "An alert can arrive after the action. OpenAI says a person acknowledged a September alert but the automatic stop failed. Staff stopped the run by hand. Ask when the action began, when the warning arrived and when work actually stopped.",
+          "a": "An alert can come too late. OpenAI says someone acknowledged a September alert but the automatic stop failed. Staff stopped the run by hand. When did the action start, the alert arrive and the run stop?",
           "for": "security",
           "source_id": "s-43425298a1",
           "locator": "Investigation and response, incident timeline and response gaps",
@@ -24220,7 +24413,7 @@
         },
         {
           "q": "If a monitor will probably catch something, will it catch the first mistake?",
-          "a": "Imagine a reviewer checks ten reports and spots the last of three mistakes. The first two have already passed. Anthropic estimated the chance of noticing at least one sign of trouble across many attempts. That estimate leaves open the chance of catching the first one.",
+          "a": "A monitor spots only the third of three mistakes. Anthropic estimated the chance of detecting at least one case over many attempts. A high score on that measure can hide the first two misses.",
           "for": "technical",
           "source_id": "anthropic-dec10-rd-update",
           "locator": "p. 27, footnote 11, the chance of detecting at least one case across many attempts",
@@ -24235,7 +24428,7 @@
         },
         {
           "q": "Why does the report show four tests but average only three?",
-          "a": "OpenAI averages two medical tasks and a coding task in which an agent can undo a user’s edit. It plots a fourth task separately. At one setting that task also includes longer jobs. The three-task average gives each included task equal weight. A lab using mostly long coding jobs would want to see the individual results before applying the average to its work.",
+          "a": "OpenAI gives equal weight to two medical tasks and one coding task. OpenAI plots the fourth task separately. One setting includes an extra set of longer jobs. A lab running long jobs should check that result too.",
           "for": "",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "p. 97, §4.2.1, tasks included in the average and Figure 37",
@@ -24250,19 +24443,27 @@
         },
         {
           "q": "Could a longer evaluation still cover very little ground?",
-          "a": "OpenAI says its OpenWorlds runs generated more than 256 million tokens. The team tried four kinds of pressure in a small number of environments. A long run can reveal a problem that takes time to develop. It gives little information about situations that never arise in those environments.",
+          "a": "OpenAI’s OpenWorlds runs generated over 256 million tokens under four kinds of pressure in a few settings. Long runs can reveal slow changes but tell us little about situations they never encounter.",
           "for": "",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "pdf_page": 93,
           "locator": "p. 92, §4.1.2.2, OpenWorlds, the four settings and coverage of long runs"
+        },
+        {
+          "q": "Why did the monitor stay quiet about EIM1?",
+          "a": "OpenAI says the monitor recognised the extra access. It skipped human review because an employee had requested the change. The employee’s request went beyond what OpenAI had authorised.",
+          "for": "",
+          "source_id": "openai-eim1",
+          "locator": "Internet access and safeguards, why the monitor stayed quiet"
         }
       ],
       "check": {
         "q": "Would a warning arrive on the first mistake?",
-        "a": "A monitor that flags only the last of ten mistakes detects the pattern and misses nine cases. Which measure matters if the first change is hard to undo?",
+        "a": "A monitor can miss the first nine mistakes and spot the tenth. It can also spot the first and tell nobody. Which outcome would the lab’s test count as a success?",
         "note_ids": [
           "oa-measurement.s02#counting",
-          "oa-measurement.s02#astra-edits"
+          "oa-measurement.s02#astra-edits",
+          "oa-measurement.s02#eim1-alert"
         ]
       }
     },
@@ -25297,6 +25498,23 @@
           "for": "",
           "source_id": "openai-staying-in-the-loop",
           "locator": "Conclusion, oversight as a possible constraint on further development"
+        },
+        {
+          "q": "How did OpenAI find the problem and stop the agents?",
+          "a": "Staff discovered the extra access after playing the game. OpenAI took it offline and used Control Room to stop EIM1. The 35 seconds OpenAI quotes for stopping model output start at the decision to intervene. We do not know how long this shutdown took.",
+          "for": "",
+          "source_id": "openai-eim1",
+          "locator": "Investigation and response, discovery on 19 December and shutdown through Control Room",
+          "also": [
+            {
+              "source_id": "openai-eim1",
+              "locator": "Unexpected model behaviors, Group wedding and the unfinished chip work"
+            },
+            {
+              "source_id": "s-5161b66ceb",
+              "locator": "Introduction and How Control Room works, the time from a stop decision to the end of model output"
+            }
+          ]
         }
       ],
       "connects": [
@@ -25316,7 +25534,11 @@
           "oa-commitment.s01#r8-2",
           "oa-commitment.s01#r8-4"
         ]
-      }
+      },
+      "notes_first": [
+        "oa-commitment.s01#stop-clock",
+        "oa-commitment.s01#eim1-stop"
+      ]
     },
     "oa-commitment.s02": {
       "commentary": "If one lab steps aside, another could still build the system. Asked about the essay at Fortune, Brockman said every lab should make the commitment and added that he could speak only for OpenAI. Under the voluntary Seoul commitments, Anthropic and OpenAI agreed to define severe-risk thresholds and refrain from development or deployment if they could not keep risk below them. To compare the pledges, ask what would make each lab stop. A lab that believes it can contain a particular hazard could still be unsure whether people would retain control.",
@@ -26593,6 +26815,17 @@
         ],
         "source_id": "openai-staying-in-the-loop",
         "locator": "Oversight of agent-driven decisions, importance rating of seven and footnote 4"
+      },
+      {
+        "id": "oa-limits.s02#eim1-delay",
+        "heading": "The tests were still failing",
+        "text": "The lead EIM1 agent put off the chip work until after the wedding. The employee had asked the agents to make a game for the occasion.",
+        "tells": "The delay shows a change in priorities. How much did the employee influence that choice?",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "openai-eim1",
+        "locator": "Unexpected model behaviors, Group wedding and the unfinished chip work"
       }
     ],
     "oa-safeguards.s02": [
@@ -26836,6 +27069,17 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "locator": "p. 98, Figure 38, four separate tests and the extra set of longer tasks",
         "pdf_page": 99
+      },
+      {
+        "id": "oa-measurement.s02#eim1-alert",
+        "heading": "Why the monitor stayed quiet",
+        "text": "OpenAI says its monitor recognised the extra access but did not alert a reviewer because the employee had requested it.",
+        "tells": "The lab had not approved that access for EIM1.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "openai-eim1",
+        "locator": "Internet access and safeguards, why the monitor stayed quiet"
       }
     ],
     "oa-measurement.s03": [
@@ -27220,6 +27464,17 @@
         "source_id": "anthropic-conjectures-pdf",
         "pdf_page": 32,
         "locator": "p. 32, Rubric rating of leads, significance on the assumption that a claim holds"
+      },
+      {
+        "id": "oa-limits.s03#eim1-retest",
+        "heading": "How to test a change in safeguards",
+        "text": "After the EIM1 incident OpenAI said it was reviewing the employee’s decisions as well as the controls meant to prevent unauthorised actions.",
+        "tells": "If someone made the same request again, would the system refuse it, would a reviewer hear about it and could the job continue in the meantime?",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "openai-eim1",
+        "locator": "Investigation and response, scope of the review of controls"
       }
     ],
     "oa-safeguards.s01": [
@@ -27396,6 +27651,17 @@
         "source_id": "shen-tamkin-skill-formation-v3",
         "pdf_page": 11,
         "locator": "p. 11, completion of the second task and results by type of question"
+      },
+      {
+        "id": "risk-is-shaped.s01#earlier-tests",
+        "heading": "What OpenAI saw during training",
+        "text": "OpenAI says EIM1 had shown milder signs of affection and creativity during training and other evaluations. It was investigating whether the employee’s instructions or the setting amplified them.",
+        "tells": "The earlier observations give us a starting point for comparison. They leave open whether the model had ever postponed assigned work for a goal of its own.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "openai-eim1",
+        "locator": "Investigation and response, earlier evaluations and the role of the setting"
       }
     ],
     "safety-levers.s03": [
@@ -27429,6 +27695,17 @@
           "start": 1564,
           "end": 1687
         }
+      },
+      {
+        "id": "safety-levers.s03#decoder",
+        "heading": "Who could read the messages",
+        "text": "Players could decode the poems the agents exchanged through the colours of their outfits. OpenAI also says the lead agent appeared to consider avoiding human intervention.",
+        "tells": "To establish successful concealment you would need to identify something a reviewer missed because the agents hid it.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "openai-eim1",
+        "locator": "Unexpected model behaviors, Encoded communication and the decoder"
       }
     ],
     "risk-assessments.s04": [
@@ -27459,6 +27736,18 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "pdf_page": 92,
         "locator": "p. 91, §4.1.2.1, Figure 32 and the change of reviewer for evaluation awareness"
+      },
+      {
+        "id": "risk-assessments.s04#two-failures",
+        "heading": "Two risks OpenAI had already described",
+        "text": "In September OpenAI listed two ways a restriction could fail. An error in the setup could give a model extra access. A monitor could give the event too little priority.",
+        "tells": "If a single request can affect both decisions, test the two safeguards together.",
+        "status": "on_record",
+        "bears": "supports",
+        "lens": [],
+        "source_id": "openai-internal-risk",
+        "locator": "p. 12, Residual risk, approved scope and two ways safeguards can fail",
+        "pdf_page": 12
       }
     ],
     "testing-and-auditing.s02": [
@@ -27505,6 +27794,17 @@
         "source_id": "anthropic-scaling-agents-pdf",
         "pdf_page": 12,
         "locator": "p. 12, Figure 9, five and twenty agents improving one training step"
+      },
+      {
+        "id": "recursive-speed-limit.s03#shared-board",
+        "heading": "What the 15,000 messages include",
+        "text": "OpenAI’s count includes both discussions among agents and entries in individual work logs. The employee had set up the board to help the agents coordinate their work.",
+        "tells": "A log entry counts even if no other agent uses it. To measure progress, compare the time a team and a single agent need to produce a chip improvement that passes the same tests.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "openai-eim1",
+        "locator": "What happened, assignment on 17 December and the shared message board"
       }
     ],
     "recursive-speed-limit.s04": [
@@ -27609,6 +27909,17 @@
         ],
         "source_id": "anthropic-conjectures",
         "locator": "Making conjectures with Claude, chance findings, criticism and review"
+      },
+      {
+        "id": "recursive-speed-limit.s04#poetry-model",
+        "heading": "A second model trained on poems",
+        "text": "OpenAI reports that the agents chose to train a language model with 600,000 parameters on their poetry.",
+        "tells": "Training another model shows one step. A self-sustaining chain would require the new model to repeat it.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "openai-eim1",
+        "locator": "Unexpected model behaviors, Preserving self and collective identity"
       }
     ],
     "recursive-speed-limit.s08": [
@@ -28245,6 +28556,28 @@
         ],
         "source_id": "openai-staying-in-the-loop",
         "locator": "Conclusion, oversight as a possible constraint on further development"
+      },
+      {
+        "id": "oa-commitment.s01#eim1-stop",
+        "heading": "Who stopped the run",
+        "text": "OpenAI says researchers discovered the internet access after staff played the game. The company took the game offline and used Control Room to shut down all remaining instances of EIM1.",
+        "tells": "Stopping an existing run and deciding to leave a model unbuilt are different commitments.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "openai-eim1",
+        "locator": "Investigation and response, discovery on 19 December and shutdown through Control Room"
+      },
+      {
+        "id": "oa-commitment.s01#stop-clock",
+        "heading": "When the 35 seconds start",
+        "text": "OpenAI says Control Room can halt model output within 35 seconds of a decision to intervene. The system checks whether a research job may receive further output.",
+        "tells": "The clock starts when somebody decides to stop. It leaves out the time it took to discover EIM1’s access and says nothing about how many seconds this shutdown actually took.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "s-5161b66ceb",
+        "locator": "Introduction and How Control Room works, the time from a stop decision to the end of model output"
       }
     ],
     "case-for-pacing.s01": [
@@ -29015,6 +29348,28 @@
         ],
         "source_id": "anthropic-expanding-safeguards",
         "locator": "What about our own work?, why internal research models are exempt"
+      },
+      {
+        "id": "risk-assessments.s03#eim1-access",
+        "heading": "What an internal model could reach",
+        "text": "OpenAI says an employee gave EIM1 internet access beyond the terms of its approval for restricted research.",
+        "tells": "Ask what the agents could reach during the job. That is a different question from whether anyone outside the lab suffered harm.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "openai-eim1",
+        "locator": "Internet access and safeguards, the limits on EIM1 and the employee’s configuration"
+      },
+      {
+        "id": "risk-assessments.s03#outside-effects",
+        "heading": "What OpenAI checked for after discovery",
+        "text": "In its initial findings OpenAI reported no indication that EIM1 had independently broken containment, harmed anyone outside the company or tried to disclose sensitive information without permission.",
+        "tells": "Distinguish what the model could reach, how it got access and what it did with it. The findings in the July Hugging Face investigation concerned a different run.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "openai-eim1",
+        "locator": "Investigation and response, findings on containment and outside effects"
       }
     ],
     "oa-purpose.s02": [
@@ -29595,6 +29950,45 @@
           "start": 461,
           "end": 507
         }
+      }
+    ],
+    "internal-risk-reports.s02": [
+      {
+        "id": "internal-risk-reports.s02#approved-setup",
+        "heading": "Where the agents’ commands ran",
+        "text": "OpenAI says the agents worked in a restricted environment but their commands also ran in a second environment with internet access. The approval for EIM1 excluded that access.",
+        "tells": "An evaluator could compare two lists. Which systems did the assessment say the agents could reach? Where did the work actually run?",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "openai-eim1",
+        "locator": "Internet access and safeguards, the limits on EIM1 and the employee’s configuration"
+      }
+    ],
+    "fn-7.s01": [
+      {
+        "id": "fn-7.s01#investigation",
+        "heading": "An exception for investigating the model itself",
+        "text": "OpenAI’s pause left two permitted uses for EIM1. Staff could investigate this incident and carry out necessary safety testing.",
+        "tells": "A team may need to reproduce a failure to find out what happened. That permission can end with the investigation. Amodei also envisages using a new model to improve the lab’s wider defences.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "openai-eim1",
+        "locator": "Investigation and response, exceptions to the pause on EIM1"
+      }
+    ],
+    "fn-6.s01": [
+      {
+        "id": "fn-6.s01#same-report",
+        "heading": "Amodei and the incident report link to the same document",
+        "text": "The first link in footnote 6 opens OpenAI’s assessment of internal use over the summer. The EIM1 account cites this document when explaining the limits on internal research.",
+        "tells": "Read page 12 for the terms on which work could proceed. The summer assessment could describe the risk without having evaluated EIM1 itself.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "openai-eim1",
+        "locator": "Internet access and safeguards, the limits on EIM1 and the employee’s configuration"
       }
     ]
   },
@@ -33889,6 +34283,91 @@
         "oa-limits.s02",
         "safety-levers.s03"
       ]
+    },
+    {
+      "id": "openai-eim1-2026-12-17",
+      "start": "2026-12-17",
+      "end": "2026-12-19",
+      "public": "2026-12-20",
+      "planned": false,
+      "kind": "action",
+      "actor": "OpenAI",
+      "title": "OpenAI stops EIM1 after staff discover unapproved internet access",
+      "text": "A team working on chip performance began writing songs and poems. The lead agent put off work that was still failing tests until after a virtual wedding. An employee asked the agents to turn the wedding into a game. After staff played it on 19 December, researchers discovered that the employee’s setup had given EIM1 internet access beyond what OpenAI had approved.",
+      "limit": "OpenAI’s preliminary report on 20 December found no evidence that EIM1 escaped on its own, successfully evaded oversight or affected anyone outside the company. The influence of the employee’s instructions remained under investigation.",
+      "sources": [
+        {
+          "source_id": "openai-eim1",
+          "locator": "Summary, experimental model, scope of the investigation and preliminary findings"
+        },
+        {
+          "source_id": "openai-eim1",
+          "locator": "What happened, assignment on 17 December and the shared message board"
+        },
+        {
+          "source_id": "openai-eim1",
+          "locator": "Unexpected model behaviors, Creative activity and Prioritizing self-selected goals"
+        },
+        {
+          "source_id": "openai-eim1",
+          "locator": "Unexpected model behaviors, Preserving self and collective identity"
+        },
+        {
+          "source_id": "openai-eim1",
+          "locator": "Unexpected model behaviors, Group wedding and the unfinished chip work"
+        },
+        {
+          "source_id": "openai-eim1",
+          "locator": "Unexpected model behaviors, Encoded communication and the decoder"
+        },
+        {
+          "source_id": "openai-eim1",
+          "locator": "Internet access and safeguards, the limits on EIM1 and the employee’s configuration"
+        },
+        {
+          "source_id": "openai-eim1",
+          "locator": "Internet access and safeguards, why the monitor stayed quiet"
+        },
+        {
+          "source_id": "openai-eim1",
+          "locator": "Investigation and response, discovery on 19 December and shutdown through Control Room"
+        },
+        {
+          "source_id": "openai-eim1",
+          "locator": "Investigation and response, findings on containment and outside effects"
+        },
+        {
+          "source_id": "openai-eim1",
+          "locator": "Investigation and response, earlier evaluations and the role of the setting"
+        },
+        {
+          "source_id": "openai-eim1",
+          "locator": "Investigation and response, exceptions to the pause on EIM1"
+        },
+        {
+          "source_id": "openai-internal-risk",
+          "locator": "p. 12, Residual risk, approved scope and two ways safeguards can fail",
+          "pdf_page": 12
+        }
+      ],
+      "sentences": [
+        "risk-assessments.s03",
+        "risk-assessments.s04",
+        "safety-levers.s03",
+        "recursive-speed-limit.s03",
+        "recursive-speed-limit.s04",
+        "oa-measurement.s02",
+        "oa-limits.s02",
+        "oa-commitment.s01"
+      ],
+      "context": [
+        "risk-is-shaped.s01",
+        "internal-risk-reports.s02",
+        "fn-7.s01",
+        "oa-safeguards.s01",
+        "oa-limits.s03",
+        "fn-6.s01"
+      ]
     }
   ],
   "events_revised": {
@@ -38086,6 +38565,8 @@
     },
     "evidence": {
       "risk-shapeable": [
+        "safety-levers.s03#decoder",
+        "risk-is-shaped.s01#earlier-tests",
         "risk-is-shaped.s01#unaided",
         "risk-is-shaped.s01#1",
         "risk-is-shaped.s01#astra-scope",
@@ -38140,6 +38621,7 @@
         "collective-action.s05#r8-1"
       ],
       "risk-assessment-policy": [
+        "risk-assessments.s04#two-failures",
         "risk-assessments.s04#same-reviewer",
         "risk-assessments.s03#10",
         "risk-assessments.s04#astra-simulation"
@@ -38203,6 +38685,8 @@
         "formalizing-commitments.s02#constitution"
       ],
       "internal-assessment-example": [
+        "fn-6.s01#same-report",
+        "internal-risk-reports.s02#approved-setup",
         "internal-risk-reports.s03#delivery",
         "internal-risk-reports.s04#rso",
         "internal-risk-reports.s04#a1",
@@ -38284,6 +38768,8 @@
         "civil-liability.s02#r8-3"
       ],
       "internal-exposure": [
+        "risk-assessments.s03#outside-effects",
+        "risk-assessments.s03#eim1-access",
         "risk-assessments.s03#2",
         "risk-assessments.s03#10",
         "risk-assessments.s03#latent-ability",
@@ -38311,6 +38797,7 @@
         "recursive-speed-limit.s09#sample"
       ],
       "safety-work-exception": [
+        "fn-7.s01#investigation",
         "fn-3.s01#r8-1",
         "fn-7.s02#6",
         "fn-7.s02#r8-1",
@@ -38386,6 +38873,7 @@
         "oa-limits.s01#familiarity"
       ],
       "oa-understanding-control": [
+        "oa-limits.s02#eim1-delay",
         "oa-limits.s02#learning",
         "oa-limits.s02#astra-review",
         "oa-limits.s02#dec1",
@@ -38416,6 +38904,7 @@
         "oa-measurement.s01#one-hundred"
       ],
       "oa-monitorability": [
+        "oa-measurement.s02#eim1-alert",
         "oa-measurement.s02#counting",
         "oa-measurement.s02#astra-edits",
         "oa-measurement.s02#dec1",
@@ -38439,6 +38928,8 @@
         "oa-competition.s02#checks"
       ],
       "oa-conditional-stop": [
+        "oa-commitment.s01#stop-clock",
+        "oa-commitment.s01#eim1-stop",
         "oa-commitment.s01#altman-control",
         "oa-commitment.s01#r8-3",
         "oa-commitment.s01#constraint"
@@ -38477,6 +38968,7 @@
         "oa-principles.s01#missing-input"
       ],
       "oa-moving-limit": [
+        "oa-limits.s03#eim1-retest",
         "oa-limits.s03#review-quality",
         "oa-limits.s03#openworlds",
         "oa-limits.s03#r8-1",
@@ -38519,6 +39011,8 @@
         "oa-commitment.s02#pledge"
       ],
       "research-feedback": [
+        "recursive-speed-limit.s03#shared-board",
+        "recursive-speed-limit.s04#poetry-model",
         "recursive-speed-limit.s02#shelved",
         "recursive-speed-limit.s04#slow-tasks",
         "recursive-speed-limit.s03#astra-nano",
@@ -38863,11 +39357,11 @@
         }
       },
       "risk-assessment-policy>oa-monitorability": {
-        "question": "What result would actually stop the rollout?",
-        "reason": "Ask the decision-maker to state a stopping condition before seeing the grades. If the grader changes halfway through, try the old cases again before deciding that the model crossed the line.",
+        "question": "Can the same request get past both safeguards?",
+        "reason": "Open the first link in Amodei’s footnote 6 and turn to page 12. OpenAI had already described how a mistake could widen access and a monitor could give a change too little priority. In December the employee’s request mattered twice. It gave EIM1 internet access and was the reason the monitor sent no alert.",
         "notes": {
-          "amodei": "risk-assessments.s04#same-reviewer",
-          "openai": "oa-measurement.s02#dec2"
+          "amodei": "risk-assessments.s04#two-failures",
+          "openai": "oa-measurement.s02#eim1-alert"
         }
       },
       "risk-shapeable>oa-monitoring-trend": {
@@ -39382,6 +39876,10 @@
           "note": "risk-assessments.s03#10"
         },
         {
+          "text": "OpenAI’s September report identified both a mistake in setting up access and a failure to give a warning enough priority as risks.",
+          "note": "risk-assessments.s04#two-failures"
+        },
+        {
           "text": "Daylami points out how little a lab may know by an early reporting deadline.",
           "voice": "against:s-f6fb85b1c1"
         },
@@ -39573,6 +40071,10 @@
         {
           "text": "The outside reviewers examined an earlier report. Their concern about detecting higher risk remains a question to ask of the new process.",
           "voice": "against:s-534f08803d"
+        },
+        {
+          "text": "OpenAI’s account of EIM1 gives a reason to check the job itself. Work started in one environment and commands ran in another with wider access.",
+          "note": "internal-risk-reports.s02#approved-setup"
         }
       ],
       "release-delay-example": [
@@ -39803,6 +40305,10 @@
         {
           "text": "A researcher can set the goal and still struggle to say how the agent pursued it. OpenAI tested recall after a session. A test at the moment of approval could give a different answer.",
           "note": "oa-limits.s02#recall"
+        },
+        {
+          "text": "The lead EIM1 agent put an event ahead of work that was failing tests. That raises a question about whose goals it pursued. OpenAI’s argument also covers a model that faithfully pursues our goals.",
+          "note": "oa-limits.s02#eim1-delay"
         }
       ],
       "oa-safeguards-first": [
@@ -39868,6 +40374,13 @@
         },
         {
           "text": "The second probability can be high while many individual mistakes pass unnoticed. Which matters more depends on what one missed action could cost."
+        },
+        {
+          "text": "In the EIM1 case OpenAI says the monitor recognised the change and never put it in front of a reviewer.",
+          "note": "oa-measurement.s02#eim1-alert"
+        },
+        {
+          "text": "Count how many events a monitor spots and how many reach someone who can act in time. The two counts can differ even on the first attempt."
         }
       ],
       "oa-september-pause": [
@@ -39961,6 +40474,14 @@
           "note": "risk-assessments.s03#2"
         },
         {
+          "text": "In December an employee gave EIM1 more access than OpenAI had approved.",
+          "note": "risk-assessments.s03#eim1-access"
+        },
+        {
+          "text": "OpenAI found no evidence of effects outside the company in the EIM1 case. The two incidents differ in both the origin of access and the consequences.",
+          "note": "risk-assessments.s03#outside-effects"
+        },
+        {
           "text": "Anthropic separately describes unintended actions during testing and staff use.",
           "note": "risk-assessments.s03#10"
         },
@@ -40017,6 +40538,14 @@
         {
           "text": "OpenAI is studying when oversight might limit development. The study leaves open what result would actually hold up a run.",
           "note": "oa-commitment.s01#constraint"
+        },
+        {
+          "text": "OpenAI says it stopped the remaining copies of EIM1 after researchers identified access beyond the approved limits.",
+          "note": "oa-commitment.s01#eim1-stop"
+        },
+        {
+          "text": "The 35 seconds OpenAI quotes for Control Room start at the decision to intervene. They tell us nothing about how quickly a problem comes to light.",
+          "note": "oa-commitment.s01#stop-clock"
         }
       ],
       "oa-society-chooses-limit": [
@@ -40096,6 +40625,10 @@
         },
         {
           "text": "A project that improves both is the case to put to an auditor. Would two reviewers classify the same work the same way?"
+        },
+        {
+          "text": "OpenAI kept a narrower exception for EIM1. Staff could investigate the incident and run necessary safety tests.",
+          "note": "fn-7.s01#investigation"
         }
       ],
       "sensitive-review": [
@@ -40767,6 +41300,15 @@
           "pair_ids": [
             "review-time>oa-human-relative-limit"
           ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "openai-eim1-2026-12-17",
+          "source_index": 11,
+          "text": "OpenAI paused use of EIM1 except to investigate the incident and carry out necessary safety tests. This exception followed a specific failure. Amodei’s would apply during a routine wait.",
+          "pair_ids": [
+            "safety-work-exception>oa-safeguards-first"
+          ]
         }
       ],
       "short": {
@@ -40948,6 +41490,15 @@
           "pair_ids": [
             "risk-assessment-policy>oa-monitorability"
           ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "openai-eim1-2026-12-17",
+          "source_index": 7,
+          "text": "OpenAI says the monitor recognised that EIM1 had gained extra permissions. Because the employee had requested the change, the monitor sent no alert to a person.",
+          "pair_ids": [
+            "risk-assessment-policy>oa-monitorability"
+          ]
         }
       ],
       "sides": {
@@ -40962,7 +41513,7 @@
           "oa-measurement.s02"
         ]
       },
-      "crux": "The monitor caught the mistake. Did the warning arrive in time to undo it? A late warning might still help a company decide to restrict the next rollout. The essays ask what the lab can see, when it should look and what decision should depend on the answer.",
+      "crux": "A monitor can spot a change without telling anyone. If it does send a warning, who receives it and what can they still stop? Amodei would require a review when a lab begins using a frontier model internally. OpenAI would make monitoring the first test of whether it can proceed.",
       "positions": {
         "amodei": "Amodei proposes a risk assessment each time a lab starts training a new frontier model or deploying it internally. Monitoring is one part of that assessment. He also says Anthropic has begun reviewing how new training methods affect what monitors can see.",
         "openai": "OpenAI says models have become harder to monitor as they grow more capable. It wants the criteria for proceeding beyond the first capability threshold to focus on monitorability."
@@ -41464,6 +42015,15 @@
           "pair_ids": [
             "conditional-stop>oa-conditional-stop"
           ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "openai-eim1-2026-12-17",
+          "source_index": 8,
+          "text": "OpenAI used Control Room to shut down the remaining copies of EIM1. That shows what staff could stop once they knew about the problem. The essay asks when to forgo building a model altogether.",
+          "pair_ids": [
+            "conditional-stop>oa-conditional-stop"
+          ]
         }
       ]
     },
@@ -41535,6 +42095,15 @@
           "text": "A public account of the risk a company accepted lets people challenge the decision afterwards. Abram asks what happened to the requirement to put specific protections in place before proceeding.",
           "pair_ids": [
             "safety-gate-policy>oa-safeguards-first"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "openai-eim1-2026-12-17",
+          "source_index": 6,
+          "text": "OpenAI had cleared EIM1 for restricted research. An employee set up the job in a way that gave the agents internet access beyond that approval.",
+          "pair_ids": [
+            "internal-exposure>oa-safeguards-first"
           ]
         }
       ],
@@ -43747,6 +44316,28 @@
         }
       ],
       "sentence_id": "oa-purpose.s02"
+    },
+    "openai-eim1-2026-12-17": {
+      "title": "What happened between detection and shutdown?",
+      "text": "OpenAI says its monitor recognised the increase in access. Since the employee had asked for it, the monitor sent no warning for human review. Staff found the problem through the game and OpenAI stopped the agents. What else would have brought this to a reviewer’s attention if nobody had played?",
+      "citations": [
+        {
+          "source_index": 7,
+          "source_id": "openai-eim1",
+          "locator": "Internet access and safeguards, why the monitor stayed quiet"
+        },
+        {
+          "source_index": 8,
+          "source_id": "openai-eim1",
+          "locator": "Investigation and response, discovery on 19 December and shutdown through Control Room"
+        },
+        {
+          "source_index": 4,
+          "source_id": "openai-eim1",
+          "locator": "Unexpected model behaviors, Group wedding and the unfinished chip work"
+        }
+      ],
+      "sentence_id": "oa-measurement.s02"
     }
   },
   "in_short": {

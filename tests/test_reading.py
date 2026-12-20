@@ -980,6 +980,26 @@ class ReadingTests(unittest.TestCase):
         before = next(piece for piece in original if piece["title"] == title)
         self.assertEqual(revised, {**before, "text": pieces[title]["text"]})
 
+    def test_eim1_incident_keeps_prior_assessment_and_later_report_separate(self):
+        reader = self.reader
+        report = reader.source("openai-eim1")
+        timeline = reader.timeline()
+        event_id, = report["event_ids"]
+        event = next(row for row in timeline["events"] if row["id"] == event_id)
+        self.assertEqual((event["start"], event["end"], event["public"]),
+                         ("2026-12-17", "2026-12-19", "2026-12-20"))
+        self.assertEqual(timeline["followups"][event_id]["date"], event["public"])
+        point = next(row for row in reader.comparison()["rows"] if row["id"] == "monitoring-control")
+        pair = next(link for link in point["pairs"] if link["id"] == "risk-assessment-policy>oa-monitorability")
+        notes = pair["test"]["notes"]
+        self.assertEqual(notes["amodei"]["url"], reader.source("openai-internal-risk")["url"] + "#page=12")
+        self.assertEqual(notes["openai"]["source_id"], report["id"])
+        self.assertEqual(notes["openai"]["url"], report["url"])
+        self.assertTrue(notes["openai"]["locator"].startswith("Internet access and safeguards,"))
+        account = next(row for row in point["elsewhere"] if row["event_id"] == event_id)
+        self.assertEqual(account["locator"], notes["openai"]["locator"])
+        self.assertEqual(account["pair_ids"], [pair["id"]])
+
     def test_system_card_links_retain_the_page_at_each_use(self):
         c = self.reader
         key = "openai-gpt-6-3-astra-system-card"
