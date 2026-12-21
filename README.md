@@ -25,6 +25,11 @@ While changing the interface, run `npm run dev` in [`web/`](web/package.json) af
 
 Press `/` to search both essays and their annotations, map claims, comparisons, timeline entries, full research notes, source titles and the places cited within each source. On the [Astra system card](https://wcook04.github.io/frontier-essay-reader/#/sources?s=openai-gpt-6-3-astra-system-card), try filtering the passages by “parentheses”. Follow the explanation to see what the monitor missed, or open the linked PDF page. **Where this source is used** takes you back to the same passage in Sources. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
 
+[Read Anthropic’s alignment evaluations alongside both essays](https://wcook04.github.io/frontier-essay-reader/#/questions?s=anthropic-alignment-evaluations&answers=1).
+Why does one report say [27% of audits](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/evaluator-access.s01?q=9)
+when the new chart shows 4–11% of attempts? Follow [what the monitor might miss](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s02?q=9)
+and [which models the tests can tell apart](https://wcook04.github.io/frontier-essay-reader/#/map?c=oa-moving-limit&v=evidence&n=oa-limits.s03%23near-neighbours).
+
 [Why did OpenAI’s monitor stay quiet about EIM1?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=openai-eim1&answers=1)
 Follow the preliminary report from [the chip work the agents put off](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s02?q=15)
 to [the shutdown](https://wcook04.github.io/frontier-essay-reader/#/timeline?later=1&e=openai-eim1-2026-12-17).

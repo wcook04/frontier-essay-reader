@@ -556,7 +556,7 @@ def check_linked_views(browser):
         page.goto(URL + "/#/map?c=oa-monitorability&v=links&link=risk-shapeable")
         page.locator(".map-panel--claim").wait_for()
         assert not page.locator(".map-panel--link").count()
-        # Follow one blue line through two reports and back to the exact
+        # Follow one blue line through its reports and back to the exact
         # passage on a document used by several different comparisons.
         pair = "safety-review-methods%3Eoa-standard-design"
         point_id = "applying-safety-rules"
@@ -604,10 +604,15 @@ def check_linked_views(browser):
         page.reload()
         page.locator(".pt .pair-test[data-open] .dis__head").click()
         open_records(page.locator(".pt"))
+        cited = page.locator(".pt .map-records .outside__date").evaluate_all(
+            "links => links.map(a => 'ev-' + new URLSearchParams(a.hash.split('?')[1]).get('e'))")
+        assert {"ev-anthropic-alignment-risk-update-2026-12-10", "ev-openai-astra-instructions-2026-12-11",
+                "ev-anthropic-alignment-evaluations-2026-12-21"} <= set(cited), cited
         page.locator(".pt .map-records li", has_text="21.57%").locator(".outside__date").click()
         passage = page.locator(".ev__cited li[data-chosen]")
         passage.locator('a[href$="#page=85"]').wait_for()
-        assert page.locator(".tlp__rows .ev").count() == 2
+        events = page.locator(".tlp__rows .ev").evaluate_all("rows => rows.map(row => row.id)")
+        assert sorted(events) == sorted(set(cited)), (events, cited)
         record_url = page.url
         passage.locator('a[href*="sources?s="]').click()
         page.locator(".source-citations li[data-origin]").wait_for()
@@ -1039,6 +1044,7 @@ def check_recording(browser):
         for end in (".pdf#page=8", ".pdf#page=19", "anthropic.com/conjectures"):
             answer.locator(f'a[href$="{end}"]').first.wait_for()
         for source, fragment, phrase, groups in (
+            ("anthropic-alignment-evaluations", "automated-auditing", "Why does one report say 27%", 10),
             ("openai-eim1", "internet-access-and-safeguards", "Had OpenAI considered", 5),
             ("openai-staying-in-the-loop", "oversight-of-agent-driven-decisions", "51% figure", 5),
             ("anthropic-expanding-safeguards", "what-about-our-own-work", "Who gets to keep", 4),
@@ -1055,6 +1061,8 @@ def check_recording(browser):
             answer.locator(f'a[href="{section}"]').first.wait_for()
             if source == "openai-eim1":
                 answer.locator('a[href$="2026_2.pdf#page=12"]').wait_for()
+            if source == "anthropic-alignment-evaluations":
+                answer.locator('a[href$=".pdf#page=34"]').wait_for()
             page.go_back()
             item.wait_for()
         guides.click()

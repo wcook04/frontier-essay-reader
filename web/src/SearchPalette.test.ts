@@ -50,6 +50,21 @@ describe("finding questions and their evidence", () => {
     expect(passageUrl("other", url, location)).toBe(url);
     expect(passageUrl(undefined, url, location)).toBe(url);
   });
+  it("keeps Anthropic’s subsection numbers and follows the cited passage when filtering", () => {
+    const id = "anthropic-alignment-evaluations";
+    const article = { ...source(id), notes: [
+      { ...interview.notes[0], locator: "Do our evaluations overstate progress? · Figure 10" },
+      { ...interview.notes[1], locator: "Automated auditing, Figure 6" },
+      { ...interview.notes[1], id: "a?1", number: 1, locator: "Potential sources of bias in replay evaluations, Figure 3" },
+    ] };
+    const guide = guideIndex(questionIndex([row], [article]), id);
+    expect(guide.map((each) => each.refs[0].section?.number)).toEqual([2.2, 3]);
+    const [hit] = filterQuestions(guide, words("Figure 10"));
+    expect(hit.ref?.section?.number).toBe(6.1);
+    expect(hit.ref?.url).toBe(article.url + "#do-our-evaluations-overstate-progress");
+    expect(passageUrl(id, article.url, "Held-out alignment training tasks, Figure 8"))
+      .toBe(article.url + "#heldout-alignment-training-tasks");
+  });
   it("orders each answer by its own recording and keeps secondary times searchable", () => {
     const timed = { ...interview, notes: [
       ...interview.notes.map((n, i) => ({ ...n, clip: { start: i ? 2269 : 469, end: 2300 }, url: interview.url })),

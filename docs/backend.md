@@ -340,6 +340,15 @@ with the December account of the monitor’s decision. The assessment covers
 earlier models. It describes possible failures, while the later account
 describes what OpenAI believes happened during this particular run.
 
+[Anthropic’s alignment evaluations](https://alignment.anthropic.com/training/evaluations/)
+has one publication entry on 21 December. [Figure 6 and footnote 4](https://alignment.anthropic.com/training/evaluations/#automated-auditing)
+count individual attempts and explain the earlier count of whole audits on
+[page 34 of the risk update](https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf#page=34).
+Figure 9 compares scores and flags across models. Figure 10 illustrates a
+hypothetical risk on longer tasks. The guide keeps the publisher’s numbering
+for sections and subsections. A fourth value on a section in `web/src/words.ts`
+supplies its printed number when the list position would give the wrong one.
+
 A comparison question keeps the supporting note’s `source_id` when available.
 The interface uses the article ID and the heading at the start of the locator
 to open the relevant section from a note, comparison, event or source listing.

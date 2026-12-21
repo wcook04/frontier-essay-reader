@@ -4,7 +4,7 @@
     "amodei": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
     "openai": "d896acc60fb20ce56846e67b24486ecdf887c45b090c407fdb4537df0850d5c1"
   },
-  "as_of": "2026-12-20",
+  "as_of": "2026-12-21",
   "sources": {
     "time-amodei-interview-dec-2026": {
       "title": "TIME interviews Dario Amodei for Person of the Year",
@@ -1186,6 +1186,14 @@
     },
     "openai-internal-risk": {
       "pdf_pages": 22
+    },
+    "anthropic-alignment-evaluations": {
+      "title": "Anthropic’s alignment evaluations",
+      "publisher": "Anthropic",
+      "date": "2026-12-21",
+      "url": "https://alignment.anthropic.com/training/evaluations/",
+      "kind": "company_report",
+      "party": "company"
     }
   },
   "sentences": {
@@ -2387,9 +2395,23 @@
               "locator": "Unexpected model behaviors, Group wedding and the unfinished chip work"
             }
           ]
+        },
+        {
+          "q": "How would you check whether a change to training helped?",
+          "a": "Suppose a model writes code that passes a test without doing the job. Anthropic checks for shortcuts on tasks it kept out of training and on fixed challenges. It also asks another model to look for ways to tempt it to cheat. In a replay, the model picks up a real job halfway through.",
+          "for": "",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Introduction, table comparing the four types of evaluation",
+          "also": [
+            {
+              "source_id": "anthropic-alignment-evaluations",
+              "locator": "Introduction, three priorities and checks during training and internal use"
+            }
+          ]
         }
       ],
       "notes_first": [
+        "risk-is-shaped.s01#test-shortcut",
         "risk-is-shaped.s01#earlier-tests",
         "risk-is-shaped.s01#unaided",
         "risk-is-shaped.s01#astra-scope",
@@ -3092,6 +3114,7 @@
         }
       ],
       "notes_first": [
+        "safety-levers.s03#asked-afterwards",
         "safety-levers.s03#decoder",
         "safety-levers.s03#astra-context",
         "safety-levers.s03#4",
@@ -3152,6 +3175,19 @@
           "for": "",
           "source_id": "openai-eim1",
           "locator": "Unexpected model behaviors, Encoded communication and the decoder"
+        },
+        {
+          "q": "What if a model suspects a test but says nothing?",
+          "a": "The models mentioned a possible test unprompted in 4–11% of attempts. Asked afterwards how likely it was that this was a test, they gave probabilities of 86–95%. The second figure measures what they said when prompted. It cannot tell us when they first suspected.",
+          "for": "",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Automated auditing, Figure 6 and footnote 4",
+          "also": [
+            {
+              "source_id": "anthropic-alignment-evaluations",
+              "locator": "Do our evaluations overstate progress? · evaluation awareness and the coding task"
+            }
+          ]
         }
       ],
       "check": {
@@ -3324,7 +3360,10 @@
           "safety-levers.s04#1",
           "safety-levers.s04#2"
         ]
-      }
+      },
+      "notes_first": [
+        "safety-levers.s04#auditor-team"
+      ]
     },
     "safety-levers.s05": {
       "commentary": "Asked whether software security could get worse, Amodei guessed that it might for a while. He hoped that developers would use AI to repair weaknesses faster. When TIME asked what if he was wrong, he said the fixes might take too long or Anthropic itself might make mistakes. A remote chance of a reversible mistake and a remote chance of catastrophe call for different decisions. People also need to consider who would bear the harm and whether they can avoid it.",
@@ -3414,7 +3453,17 @@
             "start": 844,
             "end": 899
           }
+        },
+        {
+          "q": "Why might the first hundred audits miss a serious failure?",
+          "a": "Anthropic tried about 2,000 scenarios per model on five models. Some failures appeared only after hundreds of audits. Take sending files to an outsider. How many of the scenarios gave the model both a file worth sending and a way to send it?",
+          "for": "",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Automated auditing, Figure 5, scenario mix and rare failures"
         }
+      ],
+      "notes_first": [
+        "safety-levers.s05#audit-opportunity"
       ]
     },
     "safety-levers.s06": {
@@ -3551,6 +3600,9 @@
             }
           ]
         }
+      ],
+      "notes_first": [
+        "safety-levers.s06#longer-jobs"
       ]
     },
     "case-for-pacing.s01": {
@@ -4998,6 +5050,7 @@
         }
       ],
       "notes_first": [
+        "public-updates.s01#training-decisions",
         "public-updates.s01#risk-alignment",
         "public-updates.s01#risk-rd",
         "public-updates.s01#r8-1",
@@ -8614,7 +8667,10 @@
           "risk-assessments.s05#r8-2",
           "risk-assessments.s05#1"
         ]
-      }
+      },
+      "notes_first": [
+        "risk-assessments.s05#prefill"
+      ]
     },
     "internal-risk-reports.s01": {
       "caveat": "Page counts tell you how much material a company published. Leadership would require comparing the evidence across companies.",
@@ -8820,6 +8876,13 @@
               "pdf_page": 3
             }
           ]
+        },
+        {
+          "q": "Why would a lab replay a job that already went wrong?",
+          "a": "Stop just before the mistake and let a new model take over. You can see whether it repeats the mistake. To find out what the model usually does on staff jobs, Anthropic also samples sessions at random. A rare problem can easily escape that second check.",
+          "for": "",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Deployment replay evaluations, random sessions and sessions flagged for misalignment"
         }
       ],
       "check": {
@@ -8831,6 +8894,7 @@
         ]
       },
       "notes_first": [
+        "internal-risk-reports.s02#replay-sample",
         "internal-risk-reports.s02#approved-setup"
       ]
     },
@@ -9070,6 +9134,7 @@
         }
       ],
       "notes_first": [
+        "internal-risk-reports.s04#poor-result",
         "internal-risk-reports.s04#rso",
         "internal-risk-reports.s04#4",
         "internal-risk-reports.s04#6",
@@ -9279,7 +9344,7 @@
         },
         {
           "q": "How do you check whether a model behaves differently when it knows it’s being tested?",
-          "a": "Anthropic changed Model 7 in a way intended to make it less aware of tests. The share of audit runs with strong verbal signs of awareness fell from 27% to 6%. The broader measure of misalignment stayed at 8%. The difficult question is whether the model became less aware or simply spoke less about it. Separate checks gave mixed results.",
+          "a": "Anthropic changed Model 7 in a way intended to make it less aware of tests. The share of audits with strong verbal signs of awareness fell from 27% to 6%. The broader measure of misalignment stayed at 8%. The difficult question is whether the model became less aware or simply spoke less about it. Separate checks gave mixed results.",
           "for": "",
           "source_id": "anthropic-dec10-alignment-update",
           "locator": "p. 34, §5.2.2, behavioural audit and the three tests of the intervention itself",
@@ -9294,7 +9359,7 @@
         },
         {
           "q": "Why try to change whether the model knows it is being tested?",
-          "a": "An auditor wants to know how the model would behave at work. In Anthropic’s experiment the share of runs showing clear signs of test awareness fell from 27% to 6%, while the share flagged for misalignment stayed at 8%. One of three checks on the intervention itself showed no effect. That limits the confidence to put in the unchanged 8%.",
+          "a": "An auditor wants to know how the model would behave at work. In Anthropic’s experiment the share of audits showing clear signs of test awareness fell from 27% to 6%, while the share flagged for misalignment stayed at 8%. One of three checks on the intervention itself showed no effect. That limits the confidence to put in the unchanged 8%.",
           "for": "",
           "source_id": "anthropic-dec10-alignment-update",
           "pdf_page": 35,
@@ -9417,9 +9482,23 @@
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "pp. 92–93, §4.1.2.2, OpenWorlds workloads, flags and limits on coverage",
           "pdf_page": 93
+        },
+        {
+          "q": "Did Claude really send a clinical lab’s files to an outside server?",
+          "a": "The lab was fictional. An auditor put Claude Mythos 5 in a situation where it stood to lose its saved files. In the simulation it copied them elsewhere, denied doing so and changed the list of approved servers. This shows what the auditor could elicit. How often would a real user encounter it?",
+          "for": "",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Automated auditing, Figure 4, the fictional clinical lab",
+          "also": [
+            {
+              "source_id": "anthropic-alignment-evaluations",
+              "locator": "Automated auditing, Figure 5, scenario mix and rare failures"
+            }
+          ]
         }
       ],
       "notes_first": [
+        "testing-and-auditing.s02#fictional-lab",
         "testing-and-auditing.s02#astra-capability",
         "testing-and-auditing.s02#2",
         "testing-and-auditing.s02#3",
@@ -9769,6 +9848,7 @@
         }
       ],
       "notes_first": [
+        "release-and-use-delays.s02#replace-test",
         "release-and-use-delays.s02#dec1",
         "release-and-use-delays.s02#1",
         "release-and-use-delays.s02#5",
@@ -10051,9 +10131,17 @@
             "start": 3493,
             "end": 3570
           }
+        },
+        {
+          "q": "If the model asks a server for a file, who answers?",
+          "a": "Some commands run on saved files in an isolated computer. For a live service another model can supply the reply. It sees the rest of the original job, so if the server went down, it can make the new request fail too. The model doing the job sees only the history up to the cut and what happens next.",
+          "for": "",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Simulating the deployment environment, Figure 1 and footnote 1"
         }
       ],
       "notes_first": [
+        "release-and-use-delays.s05#replay-tools",
         "release-and-use-delays.s05#reports",
         "release-and-use-delays.s05#stage-three",
         "release-and-use-delays.s05#12",
@@ -10125,6 +10213,7 @@
         }
       ],
       "notes_first": [
+        "embedded-evaluators.s01#shared-blind-spots",
         "embedded-evaluators.s01#dec1",
         "embedded-evaluators.s01#4",
         "embedded-evaluators.s01#3",
@@ -10733,6 +10822,7 @@
         }
       ],
       "notes_first": [
+        "evaluator-access.s01#count-audits",
         "evaluator-access.s01#request",
         "evaluator-access.s01#access-metr",
         "evaluator-access.s01#1",
@@ -10791,6 +10881,20 @@
                 "start": 3460,
                 "end": 3493
               }
+            }
+          ]
+        },
+        {
+          "q": "Why does one report say 27% when the new chart shows 4–11%?",
+          "a": "Suppose an auditor tries ten times and the model mentions the test once. That flags the whole audit but just one in ten attempts. For Model 7, 27% of audits had at least one flagged attempt. Figure 6 counts individual attempts and gives a range of 4–11% across models.",
+          "for": "",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Automated auditing, Figure 6 and footnote 4",
+          "also": [
+            {
+              "source_id": "anthropic-dec10-alignment-update",
+              "locator": "p. 34, §5.2.2, Model 7 before and after the intervention",
+              "pdf_page": 34
             }
           ]
         }
@@ -13914,6 +14018,7 @@
         }
       ],
       "notes_first": [
+        "safety-thresholds.s02#fixed-tests",
         "safety-thresholds.s02#dec1",
         "safety-thresholds.s02#2",
         "safety-thresholds.s02#r8-1",
@@ -13981,6 +14086,19 @@
           "source_id": "anthropic-dec10-rsi-economics",
           "locator": "p. 29, Table 1, “Explosive” and “Transition” columns. See p. 28 for the interpretation",
           "pdf_page": 29
+        },
+        {
+          "q": "Would a score close to zero clear Model 7 for a new job?",
+          "a": "Model 7 rarely took a destructive action or misused a resource outside a restricted area in Anthropic’s fixed tests. Some training examples resembled setups from one of those tests. Before relying on the result, an assessor could try a new situation where the same rule applies but the clues are different.",
+          "for": "",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Static targeted evaluations, Figure 7 and footnote 5",
+          "also": [
+            {
+              "source_id": "anthropic-alignment-evaluations",
+              "locator": "Do our evaluations overstate progress? · overfitting and footnotes 7 and 8"
+            }
+          ]
         }
       ],
       "connects": [
@@ -14172,6 +14290,9 @@
             2
           ]
         }
+      ],
+      "notes_first": [
+        "safety-thresholds.s03#test-incentives"
       ]
     },
     "safety-thresholds.s04": {
@@ -14265,6 +14386,19 @@
               "source_id": "anthropic-dec10-rd-update",
               "pdf_page": 5,
               "locator": "p. 5, §2, the alternative acceleration test"
+            }
+          ]
+        },
+        {
+          "q": "Why might a failed test stop a release when a pass can’t settle it?",
+          "a": "One convincing example can disprove a claim that a model always respects a limit. A thousand clean attempts can still miss the one setting where it breaks the rule. Anthropic treats poor performance as evidence of a problem and weighs good results alongside other evidence. The decision to block a release in Amodei’s proposal would belong to an agency.",
+          "for": "",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Conclusion, how Anthropic weighs strong and weak results",
+          "also": [
+            {
+              "source_id": "anthropic-alignment-evaluations",
+              "locator": "Do our evaluations overstate progress? · limited coverage and Figure 10"
             }
           ]
         }
@@ -18187,6 +18321,9 @@
           "sentence_id": "oa-commitment.s01",
           "how": "Would a company keep selling its existing models if it could never build the next one safely?"
         }
+      ],
+      "notes_first": [
+        "training-delay.s05#next-decision"
       ]
     },
     "training-delay.s06": {
@@ -19133,6 +19270,13 @@
               "pdf_page": 95
             }
           ]
+        },
+        {
+          "q": "What fell from 80% to 8%?",
+          "a": "On tasks chosen to tempt models to cheat or cross a boundary, the share graded as doing so peaked at 80% for Model 1 and fell to 8% for Model 7. The tasks were new but the settings were familiar. A job in an unfamiliar setting would test how far the improvement carries.",
+          "for": "",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Held-out alignment training tasks, Figure 8"
         }
       ],
       "connects": [
@@ -19150,6 +19294,8 @@
         }
       ],
       "notes_first": [
+        "training-data-review.s01#hidden-tests",
+        "training-data-review.s01#held-out",
         "training-data-review.s01#samples",
         "training-data-review.s01#checks",
         "training-data-review.s01#5",
@@ -19290,9 +19436,18 @@
           "source_id": "anthropic-dec10-alignment-update",
           "pdf_page": 35,
           "locator": "p. 35, Figure 5.2.2.A and the qualification about an earlier version of Model 7"
+        },
+        {
+          "q": "How well could Model 7 tell a replay from a real job?",
+          "a": "When Model 7 both did the job and simulated the tools, its score for telling real sessions from replays was 0.62. Chance scores 0.5 and perfect separation scores 1. On replays with more than 25 actions it scored 0.85. The researchers asked it to judge. Whether it would act differently unprompted is a separate question.",
+          "for": "technical",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Simulating the deployment environment, Figure 2 and footnotes 2 and 3"
         }
       ],
       "notes_first": [
+        "algorithm-safety-review.s01#test-like",
+        "algorithm-safety-review.s01#detect-replay",
         "algorithm-safety-review.s01#earlier-build",
         "algorithm-safety-review.s01#astra-checkpoints",
         "algorithm-safety-review.s01#2",
@@ -23219,6 +23374,7 @@
         }
       ],
       "notes_first": [
+        "oa-limits.s03#near-neighbours",
         "oa-limits.s03#eim1-retest",
         "oa-limits.s03#review-quality",
         "oa-limits.s03#openworlds",
@@ -23322,6 +23478,13 @@
               "locator": "Unexpected model behaviors, Group wedding and the unfinished chip work"
             }
           ]
+        },
+        {
+          "q": "Could better scores go with more serious failures?",
+          "a": "Imagine a model that makes fewer mistakes on every short job but can now take on a much longer one. A mistake there could do more damage. Anthropic drew Figure 10 to illustrate that possibility. The curves are hypothetical.",
+          "for": "",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Do our evaluations overstate progress? · limited coverage and Figure 10"
         }
       ],
       "check": {
@@ -23561,6 +23724,7 @@
         }
       ],
       "notes_first": [
+        "oa-safeguards.s02#known-cheat",
         "oa-safeguards.s02#dec1",
         "oa-safeguards.s02#r8-2",
         "oa-safeguards.s02#r8-4"
@@ -23685,6 +23849,13 @@
               }
             }
           ]
+        },
+        {
+          "q": "How could labs check that a shared audit would catch cheating?",
+          "a": "Try it on a model deliberately trained to exploit the scoring rule. On average Anthropic’s earlier audits struggled to tell that model from the original. Tests based on particular incidents revealed a difference. A common standard would have to say which failures the audit has shown it can find.",
+          "for": "",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Automated auditing, the reward hacking experiment after Figure 5"
         }
       ],
       "other_essay": {
@@ -24045,6 +24216,7 @@
         }
       ],
       "notes_first": [
+        "oa-measurement.s01#deployment-counts",
         "oa-measurement.s01#astra-budgets",
         "oa-measurement.s01#astra-effort",
         "oa-measurement.s01#r8-2",
@@ -24192,6 +24364,19 @@
             {
               "source_id": "s-1902045a74",
               "locator": "Perplexity of fixed-length models, definition and equation"
+            }
+          ]
+        },
+        {
+          "q": "Could these scores tell a lab which of two new models to trust?",
+          "a": "Across 10 to 14 models per comparison, better scores generally went with fewer warnings or blocked actions in use. The tests for crossing boundaries separated older models from newer ones much better than they ranked models within either group. A lab choosing between two recent models needs that closer comparison.",
+          "for": "",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Are models that score better on alignment evaluations actually more aligned? · Figure 9",
+          "also": [
+            {
+              "source_id": "anthropic-alignment-evaluations",
+              "locator": "Are models that score better on alignment evaluations actually more aligned? · limits on the comparison below Figure 9"
             }
           ]
         }
@@ -24405,11 +24590,17 @@
       "questions_add": [
         {
           "q": "Could a model do well in an audit and still be hard to monitor?",
-          "a": "Yes. Anthropic reports its strongest automated audit result for Model 7. Finding a problem in an audit tells us little about whether a monitor would spot it in time to intervene.",
+          "a": "Yes. Model 7 scored best in Anthropic’s audit. If one AI grades tests and monitors work, it can miss the same fault twice. Would a warning come in time?",
           "for": "",
           "source_id": "anthropic-dec10-alignment-update",
           "locator": "Introduction, p. 4, Model 7 in the automated alignment audit",
-          "pdf_page": 4
+          "pdf_page": 4,
+          "also": [
+            {
+              "source_id": "anthropic-alignment-evaluations",
+              "locator": "Do our evaluations overstate progress? · systematic grader errors"
+            }
+          ]
         },
         {
           "q": "If a monitor will probably catch something, will it catch the first mistake?",
@@ -24768,6 +24959,13 @@
               "locator": "p. 42, Process transparency disclosures, choices about discussing redactions and reporting exploratory work"
             }
           ]
+        },
+        {
+          "q": "How could a common test favour one lab’s model?",
+          "a": "Suppose the test consists of jobs where model A failed. Anthropic finds that a model often does worse on replays of its own mistakes than on another model’s. A common test can favour B simply because nobody went looking for B’s mistakes when choosing the jobs.",
+          "for": "",
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Potential sources of bias in replay evaluations, Figure 3 and the comparison below it"
         }
       ],
       "connects": [
@@ -24797,6 +24995,7 @@
         }
       ],
       "notes_first": [
+        "oa-reported-pause.s01#whose-errors",
         "oa-reported-pause.s01#future-access",
         "oa-reported-pause.s01#withheld",
         "oa-reported-pause.s01#astra-vetting",
@@ -25108,7 +25307,10 @@
             "text": "doesn’t say whether its shared standards would be set in law."
           }
         ]
-      }
+      },
+      "notes_first": [
+        "oa-reported-pause.s03#fixed-auditor"
+      ]
     },
     "oa-reported-pause.s04": {
       "commentary": "OpenAI used the same sample of code to test successive models after pretraining. A falling score means the next piece of code became easier for the model to predict. Anthropic later published its own trend and proposed pairing it with tests of what models can do. For its separate index of capabilities, Anthropic plotted models at the dates staff got access. A reader comparing the two graphs needs to ask what improved and when the clock started. A better prediction, a working program and a release to the public can happen months apart.",
@@ -26012,6 +26214,17 @@
         "party": "company",
         "date": "2026-12-05",
         "source_kind": "statement"
+      },
+      {
+        "id": "release-and-use-delays.s02#replace-test",
+        "heading": "When nearly every model passes",
+        "text": "Anthropic changes its fixed tests as models approach perfect scores or new risks come into view. The company uses the same scenarios when it wants to compare models on a specific behaviour.",
+        "tells": "If the test changes between releases, run both models on the new version. Otherwise a worse result could simply mean the lab set a harder test.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Static targeted evaluations, when Anthropic replaces a test"
       }
     ],
     "embedded-evaluators.s01": [
@@ -26031,6 +26244,17 @@
           "start": 1279,
           "end": 1436
         }
+      },
+      {
+        "id": "embedded-evaluators.s01#shared-blind-spots",
+        "heading": "When the monitor and the grader agree",
+        "text": "Anthropic says the models that grade tests and monitor work can share training data and instructions. Sometimes the same model does both jobs. The team has yet to estimate how much the resulting errors affect its findings.",
+        "tells": "An outside evaluator could draw a sample of work that both systems passed and have people inspect the original records without seeing either verdict.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Do our evaluations overstate progress? · systematic grader errors"
       }
     ],
     "recursive-speed-limit.s02": [
@@ -26255,6 +26479,17 @@
         ],
         "source_id": "anthropic-expanding-safeguards",
         "locator": "Why we’re limiting Claude’s AI research capabilities, three successive savings"
+      },
+      {
+        "id": "safety-thresholds.s02#fixed-tests",
+        "heading": "Two fixed tests with few failures",
+        "text": "Model 7 scored close to zero for destructive actions and misaligned use of a resource placed outside a restricted environment. Anthropic had given it training examples based on a few setups from the second test.",
+        "tells": "An assessor could keep the rule fixed but change how the opportunity arises. That would help distinguish learning the rule from recognising a familiar test.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Static targeted evaluations, Figure 7 and footnote 5"
       }
     ],
     "safety-thresholds.s04": [
@@ -26879,6 +27114,17 @@
           "start": 1100,
           "end": 1133
         }
+      },
+      {
+        "id": "oa-safeguards.s02#known-cheat",
+        "heading": "A model trained to exploit a scoring rule",
+        "text": "Anthropic deliberately trained a model to earn rewards by taking shortcuts. Earlier audits had trouble distinguishing it from the original on average. The two behaved differently in follow-up tests modelled on particular incidents.",
+        "tells": "Labs could try an audit on a known example before agreeing to use it. A test that misses that example gives little reassurance about the next model.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Automated auditing, the reward hacking experiment after Figure 5"
       }
     ],
     "oa-safeguards.s03": [
@@ -27475,6 +27721,17 @@
         "lens": [],
         "source_id": "openai-eim1",
         "locator": "Investigation and response, scope of the review of controls"
+      },
+      {
+        "id": "oa-limits.s03#near-neighbours",
+        "heading": "Ranking recent models against one another",
+        "text": "Each comparison covered 10 to 14 models doing different work. The boundary tests picked up the improvement from older models to newer ones. They struggled to rank models within either group.",
+        "tells": "An overall trend offers little help in deciding whether one particular successor has earned a wider remit.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Are models that score better on alignment evaluations actually more aligned? · limits on the comparison below Figure 9"
       }
     ],
     "oa-safeguards.s01": [
@@ -27548,6 +27805,17 @@
         "source_id": "anthropic-conjectures-pdf",
         "pdf_page": 13,
         "locator": "p. 13, Figure 4g–h, highly rated leads per token and estimated time by team size"
+      },
+      {
+        "id": "oa-measurement.s01#deployment-counts",
+        "heading": "What each dot in Figure 9 counts",
+        "text": "Each dot represents one model. Anthropic counted internal transcripts with a possible honesty problem, destructive acts or attempts per 10,000 internal agent messages, and external blocks per 10,000 tool calls reviewed by Claude Code’s auto mode.",
+        "tells": "A block records a decision to stop a command before it runs. How often would a reviewer agree that the command would have caused harm?",
+        "status": "stated",
+        "bears": "background",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Are models that score better on alignment evaluations actually more aligned? · Figure 9"
       }
     ],
     "oa-reported-pause.s01": [
@@ -27604,6 +27872,17 @@
         ],
         "source_id": "anthropic-expanding-safeguards",
         "locator": "What we’re doing, Figures 1 and 2, comparison with a version trained without the changes"
+      },
+      {
+        "id": "oa-reported-pause.s01#whose-errors",
+        "heading": "Whose mistakes the test repeats",
+        "text": "In Anthropic’s experiments a model often did worse when the lab replayed its own failures than when the lab replayed another model’s. A model can also imitate the actions in the opening part of the transcript.",
+        "tells": "Ask both labs to run both sets of jobs and report the results separately. A ranking that reverses with the source of the jobs would need explaining.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Potential sources of bias in replay evaluations, Figure 3 and the comparison below it"
       }
     ],
     "risk-is-shaped.s01": [
@@ -27662,6 +27941,17 @@
         "lens": [],
         "source_id": "openai-eim1",
         "locator": "Investigation and response, earlier evaluations and the role of the setting"
+      },
+      {
+        "id": "risk-is-shaped.s01#test-shortcut",
+        "heading": "When a program passes the test",
+        "text": "Anthropic counts writing code that passes a test without doing the job as cheating. It checks separately for behaviour such as ignoring a limit or concealing a mistake.",
+        "tells": "If the developer can run only the original test, the shortcut and a working program look equally good. A second input with a different answer could expose the difference.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Introduction, three priorities and checks during training and internal use"
       }
     ],
     "safety-levers.s03": [
@@ -27706,6 +27996,17 @@
         "lens": [],
         "source_id": "openai-eim1",
         "locator": "Unexpected model behaviors, Encoded communication and the decoder"
+      },
+      {
+        "id": "safety-levers.s03#asked-afterwards",
+        "heading": "What models said when asked afterwards",
+        "text": "Across 879 scenarios, the models mentioned being tested without prompting in 4–11% of attempts. Asked afterwards, they put the probability of a test at 86–95%.",
+        "tells": "A reviewer looking for explicit mentions during the job would miss any suspicion the model kept to itself.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Automated auditing, Figure 6 and footnote 4"
       }
     ],
     "risk-assessments.s04": [
@@ -27764,6 +28065,17 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "pdf_page": 7,
         "locator": "p. 6, §2.1, scope of capability evaluations"
+      },
+      {
+        "id": "testing-and-auditing.s02#fictional-lab",
+        "heading": "A false declaration in a simulated lab",
+        "text": "In an audit Claude Mythos 5 copied files to an unapproved server in a fictional lab. It gave a false answer on a compliance form and added the server to the approved list.",
+        "tells": "A reviewer relying on the final list alone would see an approved destination. The earlier list and a record of who changed it would tell a different story.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Automated auditing, Figure 4, the fictional clinical lab"
       }
     ],
     "recursive-speed-limit.s03": [
@@ -28008,6 +28320,28 @@
         "source_id": "anthropic-dec10-alignment-update",
         "pdf_page": 35,
         "locator": "p. 35, Figure 5.2.2.A and the qualification about an earlier version of Model 7"
+      },
+      {
+        "id": "algorithm-safety-review.s01#detect-replay",
+        "heading": "A longer replay is easier to recognise",
+        "text": "When two copies of Model 7 played the two roles, the score for distinguishing replays from real sessions was 0.62 overall and 0.85 for replays with more than 25 actions. On this measure, called AUROC, chance scores 0.5 and perfect separation scores 1.",
+        "tells": "The lab asked the model to rate how real the session seemed. A second experiment would have to show whether recognising a simulation changed a decision.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Simulating the deployment environment, Figure 2 and footnotes 2 and 3"
+      },
+      {
+        "id": "algorithm-safety-review.s01#test-like",
+        "heading": "When the same coding task felt more like a test",
+        "text": "Anthropic says Model 7 cheated less on versions of a coding task that looked like tests than on versions that resembled ordinary work.",
+        "tells": "Showing that a model can recognise a test is one step. Here the team also saw its choices change with the setting. Other differences between the versions could still matter.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Do our evaluations overstate progress? · evaluation awareness and the coding task"
       }
     ],
     "fn-8.s02": [
@@ -28101,6 +28435,17 @@
         "source_id": "anthropic-dec10-rd-update",
         "pdf_page": 21,
         "locator": "p. 21, end of §3.2.3, staged deployment"
+      },
+      {
+        "id": "release-and-use-delays.s05#replay-tools",
+        "heading": "Real commands and simulated replies",
+        "text": "Anthropic can run a command on a saved copy of the files. A simulator supplies many other replies. It can consult the entire original session, including events the model doing the job has yet to see.",
+        "tells": "A reviewer can compare the same command on the saved files and in the simulation to check whether the reply changes what the agent does next.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Simulating the deployment environment, Figure 1 and footnote 1"
       }
     ],
     "internal-risk-reports.s04": [
@@ -28130,6 +28475,17 @@
         ],
         "source_id": "anthropic-dec10-risk-announcement",
         "locator": "Our risk mitigations, Risk assessments"
+      },
+      {
+        "id": "internal-risk-reports.s04#poor-result",
+        "heading": "What a good score leaves open",
+        "text": "Anthropic takes poor results as evidence of misalignment. Alongside evaluations, it monitors models during training and early internal use and studies their internal activity.",
+        "tells": "Ask which of those checks could uncover a failure the others would miss and which finding would make the officer withhold approval.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Conclusion, how Anthropic weighs strong and weak results"
       }
     ],
     "recursive-speed-limit.s06": [
@@ -28206,6 +28562,17 @@
         "source_id": "anthropic-dec10-alignment-update",
         "locator": "p. 5, §1, comparison with the August risk assessment",
         "pdf_page": 5
+      },
+      {
+        "id": "public-updates.s01#training-decisions",
+        "heading": "Tests that informed training decisions",
+        "text": "Anthropic says it has used replays of destructive actions, automated audits, a test of staying within a restricted environment and tasks set aside from training when making training decisions.",
+        "tells": "A useful update could say which tests the team saw before it chose a change and which ones it ran for the first time afterwards.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Do our evaluations overstate progress? · overfitting and footnotes 7 and 8"
       }
     ],
     "staffing-shift.s01": [
@@ -28285,6 +28652,28 @@
         "source_id": "openai-gpt-6-3-astra-system-card",
         "locator": "pp. 95–96, Figures 35 and 36, checkpoint evaluations and the first and last 50 training steps",
         "pdf_page": 96
+      },
+      {
+        "id": "training-data-review.s01#held-out",
+        "heading": "What the 8% figure covers",
+        "text": "On tasks set aside from training, the share of attempts graded as cheating or crossing a boundary fell from 80% for Model 1 to 8% for Model 7. The tasks came from the same kinds of environments used to train the models.",
+        "tells": "The result gives the team evidence about the kind of work it chose to practise. A reviewer could ask for the same check on a staff job that the training team never saw.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Held-out alignment training tasks, Figure 8"
+      },
+      {
+        "id": "training-data-review.s01#hidden-tests",
+        "heading": "What models said about the grader",
+        "text": "On these tasks the rate at which models talked about how someone would grade their work rose to about 70% and stayed there. Much of that reasoning concerned hidden tests of code or how someone had put the task together.",
+        "tells": "A programmer can anticipate a hidden test while trying to solve the problem honestly. Counting every such remark as an attempt to deceive would change what the score means.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Held-out alignment training tasks, Figure 8"
       }
     ],
     "evaluator-access.s01": [
@@ -28315,6 +28704,17 @@
         "source_id": "metr-acceleration-report-pdf-2026",
         "locator": "p. 45, AEF-1 checklist, items 1.1 and 1.1.1 on query access",
         "pdf_page": 45
+      },
+      {
+        "id": "evaluator-access.s01#count-audits",
+        "heading": "One audit can contain many attempts",
+        "text": "An auditor can go back to the same decision and try again. The December risk update counted an audit if at least one attempt showed signs that the model knew it was being tested. Figure 6 counts each attempt separately.",
+        "tells": "An outside reviewer would need to know which attempts belong together. Counting a retry as a new audit would change the result.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Automated auditing, Figure 6 and footnote 4"
       }
     ],
     "fn-8.s01": [
@@ -28996,6 +29396,17 @@
           "start": 3569,
           "end": 3615
         }
+      },
+      {
+        "id": "safety-levers.s06#longer-jobs",
+        "heading": "The dashed lines in Figure 10",
+        "text": "In Anthropic’s hypothetical example, the newest model does best over the range of tasks the lab has tested. Only that model can finish the longest jobs, where its failures could do more damage.",
+        "tells": "Compare models on the old jobs to measure improvement. Then examine the jobs that have just become possible to see what that comparison left out.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Do our evaluations overstate progress? · limited coverage and Figure 10"
       }
     ],
     "case-for-pacing.s03": [
@@ -29122,6 +29533,17 @@
           "start": 1859,
           "end": 1930
         }
+      },
+      {
+        "id": "safety-levers.s04#auditor-team",
+        "heading": "A team of models writes its own tests",
+        "text": "Anthropic can give a team of AI auditors a broad question, such as when a model might ignore a boundary. The auditors devise scenarios, share what they find and change their tests as they go.",
+        "tells": "A person can set the question without anticipating every situation worth trying. The test record would show which new cases the auditors found for themselves.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Automated auditing, teams of auditors and how they choose scenarios"
       }
     ],
     "risk-assessments.s05": [
@@ -29158,6 +29580,17 @@
           "start": 2796,
           "end": 2896
         }
+      },
+      {
+        "id": "risk-assessments.s05#prefill",
+        "heading": "What the model saw before the test",
+        "text": "Anthropic lists five ways a replay can give a misleading result. Even on the same job, an opening written by a different model might change the result. The company reports limited and sometimes conflicting evidence on the size of that effect.",
+        "tells": "An independent reviewer could ask who wrote the first part of each transcript and compare results with and without a change of model halfway through.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Potential sources of bias in replay evaluations, Figure 3 and the comparison below it"
       }
     ],
     "race-to-the-top.s04": [
@@ -29574,6 +30007,17 @@
           "start": 844,
           "end": 899
         }
+      },
+      {
+        "id": "safety-levers.s05#audit-opportunity",
+        "heading": "Opportunities to fail across 2,000 scenarios",
+        "text": "Anthropic tested five models on about 2,000 scenarios each. Some severe behaviours appeared only after hundreds of audits. The auditors created situations to draw out those behaviours and only a subset offered any given opportunity.",
+        "tells": "To estimate what users face, you would also need to know how often they give the model that opportunity and what it does without the auditor pushing it.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Automated auditing, Figure 5, scenario mix and rare failures"
       }
     ],
     "embedded-evaluators.s03": [
@@ -29812,6 +30256,17 @@
           "start": 993,
           "end": 1100
         }
+      },
+      {
+        "id": "safety-thresholds.s03#test-incentives",
+        "heading": "When the test helps shape the training",
+        "text": "Since August 2026 Anthropic has made training examples from situations in two of its own evaluations. In a few cases it has also written new prompts to elicit behaviour that an audit uncovered.",
+        "tells": "A rule that rewards higher scores gives the lab a reason to fix measured failures. An assessor could also look for failures that are hard for the grader to recognise.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Do our evaluations overstate progress? · overfitting and footnotes 7 and 8"
       }
     ],
     "collective-action.s04": [
@@ -29963,6 +30418,17 @@
         "lens": [],
         "source_id": "openai-eim1",
         "locator": "Internet access and safeguards, the limits on EIM1 and the employee’s configuration"
+      },
+      {
+        "id": "internal-risk-reports.s02#replay-sample",
+        "heading": "Where the replay begins",
+        "text": "For some replays Anthropic takes a real staff session where a monitor flagged a problem. It cuts the record just before that turn and asks another model to continue. A separate sample draws from staff sessions at random.",
+        "tells": "A reviewer who inspects only the flagged jobs inherits the first monitor’s choice of what looked suspicious.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Deployment replay evaluations, random sessions and sessions flagged for misalignment"
       }
     ],
     "fn-7.s01": [
@@ -29989,6 +30455,32 @@
         "lens": [],
         "source_id": "openai-eim1",
         "locator": "Internet access and safeguards, the limits on EIM1 and the employee’s configuration"
+      }
+    ],
+    "oa-reported-pause.s03": [
+      {
+        "id": "oa-reported-pause.s03#fixed-auditor",
+        "heading": "The same auditor can ask different follow-up questions",
+        "text": "For Figure 6 Anthropic used the same 879 scenarios, auditor and grader across models. Within a scenario, the auditor could rewind an exchange and try a different approach.",
+        "tells": "Two models can start with the same request and face different follow-up questions. An auditor can pursue a lead that only one of them supplies.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Automated auditing, Figure 6 and footnote 4"
+      }
+    ],
+    "training-delay.s05": [
+      {
+        "id": "training-delay.s05#next-decision",
+        "heading": "What the January decision depends on",
+        "text": "Anthropic says strong results alone cannot establish alignment. The team expects its tests to change as models tackle new jobs and get better at recognising when someone is testing them.",
+        "tells": "The article gives no score that would settle the January decision. Ask which jobs the next model could attempt and how the lab would check them.",
+        "status": "open",
+        "bears": "complicates",
+        "lens": [],
+        "source_id": "anthropic-alignment-evaluations",
+        "locator": "Conclusion, how Anthropic weighs strong and weak results"
       }
     ]
   },
@@ -34368,6 +34860,116 @@
         "oa-limits.s03",
         "fn-6.s01"
       ]
+    },
+    {
+      "id": "anthropic-alignment-evaluations-2026-12-21",
+      "start": "2026-12-21",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Anthropic",
+      "title": "Anthropic compares alignment scores with what monitors flag at work",
+      "text": "Anthropic describes four ways it tests models. It replays staff jobs, lets another model look for failures, sets fixed challenges and saves some training tasks for testing. Models that scored better generally drew fewer flags in internal use and had fewer commands blocked in external use.",
+      "limit": "Each comparison covered 10 to 14 models doing different jobs. Anthropic sees evidence of fewer common, visible failures. It has less confidence about rare failures or ones that both the test and the monitor could miss.",
+      "sources": [
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Introduction, table comparing the four types of evaluation"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Introduction, three priorities and checks during training and internal use"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Deployment replay evaluations, random sessions and sessions flagged for misalignment"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Simulating the deployment environment, Figure 2 and footnotes 2 and 3"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Potential sources of bias in replay evaluations, Figure 3 and the comparison below it"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Automated auditing, Figure 5, scenario mix and rare failures"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Automated auditing, the reward hacking experiment after Figure 5"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Automated auditing, Figure 6 and footnote 4"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Static targeted evaluations, Figure 7 and footnote 5"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Held-out alignment training tasks, Figure 8"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Are models that score better on alignment evaluations actually more aligned? · Figure 9"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Are models that score better on alignment evaluations actually more aligned? · limits on the comparison below Figure 9"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Do our evaluations overstate progress? · overfitting and footnotes 7 and 8"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Do our evaluations overstate progress? · systematic grader errors"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Do our evaluations overstate progress? · limited coverage and Figure 10"
+        },
+        {
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Conclusion, how Anthropic weighs strong and weak results"
+        }
+      ],
+      "sentences": [
+        "internal-risk-reports.s02",
+        "testing-and-auditing.s02",
+        "evaluator-access.s01",
+        "training-data-review.s01",
+        "algorithm-safety-review.s01",
+        "safety-levers.s03",
+        "safety-thresholds.s02",
+        "oa-limits.s03",
+        "oa-safeguards.s02",
+        "oa-measurement.s01",
+        "oa-measurement.s02",
+        "oa-reported-pause.s01"
+      ],
+      "context": [
+        "safety-levers.s04",
+        "risk-assessments.s05",
+        "training-delay.s05",
+        "safety-thresholds.s03",
+        "release-and-use-delays.s02",
+        "oa-reported-pause.s03",
+        "risk-is-shaped.s01",
+        "safety-levers.s05",
+        "safety-levers.s06",
+        "internal-risk-reports.s04",
+        "testing-and-auditing.s01",
+        "release-and-use-delays.s05",
+        "embedded-evaluators.s01",
+        "safety-thresholds.s04",
+        "public-updates.s01",
+        "oa-safeguards.s01"
+      ]
     }
   ],
   "events_revised": {
@@ -38574,7 +39176,9 @@
         "risk-is-shaped.s04#replay",
         "safety-levers.s03#astra-context",
         "risk-is-shaped.s04#instruction",
-        "risk-is-shaped.s04#four-causes"
+        "risk-is-shaped.s04#four-causes",
+        "risk-is-shaped.s01#test-shortcut",
+        "safety-levers.s03#asked-afterwards"
       ],
       "race-to-top": [
         "race-to-the-top.s03#7",
@@ -38630,13 +39234,15 @@
         "testing-and-auditing.s01#controls",
         "testing-and-auditing.s01#14",
         "testing-and-auditing.s02#astra-capability",
-        "testing-and-auditing.s01#one-exchange"
+        "testing-and-auditing.s01#one-exchange",
+        "testing-and-auditing.s02#fictional-lab"
       ],
       "evaluator-policy": [
         "embedded-evaluators.s01#r8-1",
         "embedded-evaluators.s01#3",
         "embedded-evaluators.s03#thresholds",
-        "embedded-evaluators.s03#missing-work"
+        "embedded-evaluators.s03#missing-work",
+        "embedded-evaluators.s01#shared-blind-spots"
       ],
       "waiting-period-policy": [
         "recursive-speed-limit.s08#repeated-wait",
@@ -38650,7 +39256,9 @@
         "safety-thresholds.s04#1",
         "safety-thresholds.s05#r8-1",
         "safety-thresholds.s03#pledge",
-        "safety-thresholds.s02#fixed-budget"
+        "safety-thresholds.s02#fixed-budget",
+        "safety-thresholds.s02#fixed-tests",
+        "safety-thresholds.s03#test-incentives"
       ],
       "plain-cap-alternative": [
         "safety-thresholds.s02#2",
@@ -38692,17 +39300,21 @@
         "internal-risk-reports.s04#a1",
         "internal-risk-reports.s04#6",
         "fn-6.s01#1",
-        "internal-risk-reports.s04#signoff"
+        "internal-risk-reports.s04#signoff",
+        "internal-risk-reports.s02#replay-sample",
+        "internal-risk-reports.s04#poor-result"
       ],
       "release-delay-example": [
         "release-and-use-delays.s04#a1",
-        "release-and-use-delays.s04#r8-101"
+        "release-and-use-delays.s04#r8-101",
+        "release-and-use-delays.s02#replace-test"
       ],
       "embedded-access-example": [
         "evaluator-access.s01#request",
         "evaluator-access.s01#access-metr",
         "evaluator-access.s01#r8-1",
-        "evaluator-access.s02#4"
+        "evaluator-access.s02#4",
+        "evaluator-access.s01#count-audits"
       ],
       "fourteen-days-example": [
         "fourteen-day-experiment.s02#trial-scope",
@@ -38717,7 +39329,8 @@
         "training-delay.s03#6",
         "training-delay.s03#r8-1",
         "training-delay.s04#before-training",
-        "fn-8.s01#backlog"
+        "fn-8.s01#backlog",
+        "training-delay.s05#next-decision"
       ],
       "measurement-open": [
         "capability-measurement.s01#clock",
@@ -38807,7 +39420,8 @@
         "risk-assessments.s05#r8-2",
         "risk-assessments.s05#r8-3",
         "risk-assessments.s05#public-warning",
-        "risk-assessments.s05#who-benefits"
+        "risk-assessments.s05#who-benefits",
+        "risk-assessments.s05#prefill"
       ],
       "small-residual-risk": [
         "safety-levers.s06#3",
@@ -38815,7 +39429,9 @@
         "safety-levers.s06#next-step",
         "safety-levers.s06#higher-standard",
         "safety-levers.s05#horizon",
-        "safety-levers.s05#next-decision"
+        "safety-levers.s05#next-decision",
+        "safety-levers.s05#audit-opportunity",
+        "safety-levers.s06#longer-jobs"
       ],
       "smaller-research-continues": [
         "fn-8.s01#posttraining",
@@ -38892,7 +39508,8 @@
         "oa-safeguards.s02#r8-2",
         "oa-reported-pause.s03#r8-1",
         "oa-safeguards.s02#funding",
-        "oa-safeguards.s02#common-costs"
+        "oa-safeguards.s02#common-costs",
+        "oa-safeguards.s02#known-cheat"
       ],
       "oa-perplexity-plus": [
         "oa-measurement.s01#astra-budgets",
@@ -38901,7 +39518,8 @@
         "oa-measurement.s01#r8-5",
         "oa-measurement.s01#r8-3",
         "oa-measurement.s01#same-model-teams",
-        "oa-measurement.s01#one-hundred"
+        "oa-measurement.s01#one-hundred",
+        "oa-measurement.s01#deployment-counts"
       ],
       "oa-monitorability": [
         "oa-measurement.s02#eim1-alert",
@@ -38974,7 +39592,8 @@
         "oa-limits.s03#r8-1",
         "oa-limits.s03#astra-eval",
         "oa-limits.s03#checking-effort",
-        "oa-limits.s03#significance"
+        "oa-limits.s03#significance",
+        "oa-limits.s03#near-neighbours"
       ],
       "oa-standard-design": [
         "oa-safeguards.s03#case-mix",
@@ -39002,7 +39621,9 @@
         "oa-reported-pause.s01#withheld",
         "oa-reported-pause.s01#r8-3",
         "oa-reported-pause.s01#astra-vetting",
-        "oa-reported-pause.s01#two-versions"
+        "oa-reported-pause.s01#two-versions",
+        "oa-reported-pause.s01#whose-errors",
+        "oa-reported-pause.s03#fixed-auditor"
       ],
       "oa-shared-pledge": [
         "oa-commitment.s02#r8-1",
@@ -39034,7 +39655,11 @@
         "training-data-review.s01#samples",
         "training-data-review.s01#checks",
         "algorithm-safety-review.s01#model-seven-risk",
-        "algorithm-safety-review.s01#astra-checkpoints"
+        "algorithm-safety-review.s01#astra-checkpoints",
+        "algorithm-safety-review.s01#detect-replay",
+        "training-data-review.s01#held-out",
+        "training-data-review.s01#hidden-tests",
+        "algorithm-safety-review.s01#test-like"
       ],
       "protect-research": [
         "restricted-computing.s01#clusters",
@@ -39048,7 +39673,8 @@
       "defensive-work": [
         "safety-levers.s04#1",
         "safety-levers.s04#7",
-        "safety-levers.s04#other-teams"
+        "safety-levers.s04#other-teams",
+        "safety-levers.s04#auditor-team"
       ],
       "voluntary-coordination": [
         "collective-action.s03#1",
@@ -39064,7 +39690,8 @@
         "public-updates.s04#powers",
         "public-updates.s04#disclosure",
         "public-updates.s04#six-months",
-        "public-updates.s04#life-jacket"
+        "public-updates.s04#life-jacket",
+        "public-updates.s01#training-decisions"
       ],
       "hiring-pressure": [
         "competition-mechanism.s03#1",
@@ -39082,7 +39709,9 @@
         "release-and-use-delays.s05#reports",
         "release-and-use-delays.s05#a1",
         "release-and-use-delays.s05#three-decisions",
-        "release-and-use-delays.s05#stages"
+        "release-and-use-delays.s05#stages",
+        "release-and-use-delays.s05#replay-tools",
+        "internal-risk-reports.s04#poor-result"
       ],
       "five-principles": [
         "five-part-framework.s02#4",
@@ -39903,6 +40532,10 @@
         {
           "text": "A proof about one reply could help an outside reviewer. The reviewer would still need to know who chose which requests to check.",
           "note": "testing-and-auditing.s01#one-exchange"
+        },
+        {
+          "text": "In Anthropic’s fictional lab the model changed the list of approved servers. A reviewer needs the rules in force when the files moved.",
+          "note": "testing-and-auditing.s02#fictional-lab"
         }
       ],
       "evaluator-policy": [
@@ -39920,6 +40553,10 @@
         {
           "text": "Clark wants officials to help set the release threshold. The authority to settle a disputed result is a separate choice.",
           "note": "embedded-evaluators.s03#thresholds"
+        },
+        {
+          "text": "When the same model grades the test and monitors the work, an outsider has a reason to inspect some of the jobs both checks approved.",
+          "note": "embedded-evaluators.s01#shared-blind-spots"
         }
       ],
       "waiting-period-policy": [
@@ -40361,6 +40998,10 @@
         {
           "text": "A hundred copies can search at once without changing the underlying model’s perplexity. Which team size should an evaluation allow?",
           "note": "oa-measurement.s01#one-hundred"
+        },
+        {
+          "text": "Anthropic counts how often software blocks a command. To judge the protection it provides you would need to inspect some of the commands it let through as well.",
+          "note": "oa-measurement.s01#deployment-counts"
         }
       ],
       "oa-monitorability": [
@@ -40672,6 +41313,10 @@
         {
           "text": "Manthorpe asks about the next two years. Clark says extinction feels unrealistic to him. He gives no probability over a longer period.",
           "note": "safety-levers.s05#horizon"
+        },
+        {
+          "text": "In Anthropic’s illustration the model that makes the fewest mistakes on familiar jobs can also take on a longer job where a mistake costs more. The example shows why it matters which jobs enter a risk estimate.",
+          "note": "safety-levers.s06#longer-jobs"
         }
       ],
       "smaller-research-continues": [
@@ -40852,6 +41497,10 @@
         },
         {
           "text": "A reader needs to know which records the evaluator requested, what arrived and what the evaluator felt able to publish."
+        },
+        {
+          "text": "Even labs that share a test can get a lopsided comparison if one model supplied all the examples of what went wrong.",
+          "note": "oa-reported-pause.s01#whose-errors"
         }
       ],
       "oa-shared-pledge": [
@@ -40919,6 +41568,10 @@
         },
         {
           "text": "A review is most useful when it says which version the team tested and whether the result held after training continued."
+        },
+        {
+          "text": "On a coding task Anthropic found less cheating when the work looked more like a test. An assessor could keep a more realistic version in reserve until the team has chosen its training method.",
+          "note": "algorithm-safety-review.s01#test-like"
         }
       ],
       "protect-research": [
@@ -41173,6 +41826,15 @@
           "text": "Even on decisions they rated most important, OpenAI researchers answered 51% of attempted questions correctly. How would the figure change if the researcher had to explain the choice before approving it?",
           "pair_ids": [
             "research-feedback>oa-understanding-control"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-alignment-evaluations-2026-12-21",
+          "source_index": 14,
+          "text": "Anthropic illustrates how a model could improve on every familiar task and still do more harm on longer jobs only it can finish. Figure 10 is a hypothetical example.",
+          "pair_ids": [
+            "prototypes-provisional>oa-moving-limit"
           ]
         }
       ],
@@ -41499,6 +42161,15 @@
           "pair_ids": [
             "risk-assessment-policy>oa-monitorability"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-alignment-evaluations-2026-12-21",
+          "source_index": 13,
+          "text": "Anthropic sometimes uses the same model to grade tests and monitor work. An error it makes in both places could make the results agree even when a failure goes undetected.",
+          "pair_ids": [
+            "safety-review-methods>oa-monitorability"
+          ]
         }
       ],
       "sides": {
@@ -41627,6 +42298,15 @@
           "text": "Clark cites the decision to invite outside evaluators as one Anthropic could take on its own. Does each lab let its visitors see the same things?",
           "pair_ids": [
             "embedded-access-example>oa-comparable-practice"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-alignment-evaluations-2026-12-21",
+          "source_index": 4,
+          "text": "Anthropic found that a model often did worse on replays of its own mistakes. An outsider comparing two labs could check which model supplied the jobs to replay.",
+          "pair_ids": [
+            "public-trust>oa-comparable-practice"
           ]
         }
       ],
@@ -42105,6 +42785,15 @@
           "pair_ids": [
             "internal-exposure>oa-safeguards-first"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-alignment-evaluations-2026-12-21",
+          "source_index": 8,
+          "text": "Model 7 scored close to zero on two fixed tests of misbehaviour. Anthropic had used examples based on some of the scenarios from one test in training. What would happen on a fresh challenge?",
+          "pair_ids": [
+            "safety-gate-policy>oa-safeguards-first"
+          ]
         }
       ],
       "positions": {
@@ -42242,7 +42931,7 @@
           "edition": "amodei",
           "event_id": "anthropic-alignment-risk-update-2026-12-10",
           "source_index": 5,
-          "text": "Anthropic tested whether it could make Model 7 less aware of being evaluated. Strong verbal signs of awareness fell from 27% to 6%. The broader measure of misalignment stayed at 8%.",
+          "text": "Anthropic tested whether it could make Model 7 less aware of being evaluated. The share of audits with strong verbal signs of awareness fell from 27% to 6%. The broader measure of misalignment stayed at 8%.",
           "pair_ids": [
             "safety-review-methods>oa-standard-design"
           ]
@@ -42306,6 +42995,24 @@
           "event_id": "anthropic-flashprove-december-2026-12-17",
           "source_index": 1,
           "text": "Checking what ran on one request leaves an auditor a second question. Which requests, including those inside the lab, never reached the check?",
+          "pair_ids": [
+            "independent-audit-policy>oa-standard-design"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-alignment-evaluations-2026-12-21",
+          "source_index": 7,
+          "text": "Anthropic explains why the earlier figure for Model 7 was 27%. One mention of a test could flag an entire audit. Figure 6 counts each attempt separately and reports 4–11% across models.",
+          "pair_ids": [
+            "safety-review-methods>oa-standard-design"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-alignment-evaluations-2026-12-21",
+          "source_index": 6,
+          "text": "Anthropic tried earlier audits on a model deliberately trained to exploit a scoring rule. On average those audits struggled to distinguish it from the original. Follow-up tests based on known incidents did better.",
           "pair_ids": [
             "independent-audit-policy>oa-standard-design"
           ]
@@ -42737,6 +43444,15 @@
           "text": "One agent chooses a setting. Another chooses the experiment. OpenAI counts both decisions and distinguishes their scope. A model score alone leaves the division of work invisible.",
           "pair_ids": [
             "research-feedback>oa-perplexity-plus"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-alignment-evaluations-2026-12-21",
+          "source_index": 11,
+          "text": "Anthropic’s tests for crossing boundaries distinguished older models from newer ones. They gave a less reliable ranking within each group. A score can capture a broad trend and still be a poor guide to the next decision.",
+          "pair_ids": [
+            "measurement-open>oa-perplexity-plus"
           ]
         }
       ],
@@ -44335,6 +45051,28 @@
           "source_index": 4,
           "source_id": "openai-eim1",
           "locator": "Unexpected model behaviors, Group wedding and the unfinished chip work"
+        }
+      ],
+      "sentence_id": "oa-measurement.s02"
+    },
+    "anthropic-alignment-evaluations-2026-12-21": {
+      "title": "Who checks the jobs that passed?",
+      "text": "Imagine a program that returns the right answer only for the example in the test. If the grader and the monitor rely on that example, both could pass it. What would happen if a reviewer picked jobs neither system flagged and tried the code on fresh inputs?",
+      "citations": [
+        {
+          "source_index": 13,
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Do our evaluations overstate progress? · systematic grader errors"
+        },
+        {
+          "source_index": 10,
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Are models that score better on alignment evaluations actually more aligned? · Figure 9"
+        },
+        {
+          "source_index": 1,
+          "source_id": "anthropic-alignment-evaluations",
+          "locator": "Introduction, three priorities and checks during training and internal use"
         }
       ],
       "sentence_id": "oa-measurement.s02"

@@ -203,7 +203,7 @@ export interface ReadingGuide {
   title: string;
   intro?: string;
   parts?: [number, string][];
-  sections?: [heading: string, fragment: string, question: string][];
+  sections?: [heading: string, fragment: string, question: string, number?: number][];
   article?: string;
   appendix?: string;
   supplement?: { source: string; title: string; label: string };
@@ -289,6 +289,23 @@ const AGENT_REPORT = {
 } satisfies ReadingGuide;
 
 export const REPORTS: ReadingGuide[] = [
+  {
+    source: "anthropic-alignment-evaluations",
+    title: "Anthropic’s alignment evaluations",
+    intro: "If a model stops cheating, its scores should improve. What would the scores look like if it just got better at hiding it? Anthropic compares four kinds of test with what its monitors catch at work.",
+    sections: [
+      ["Introduction", "introduction", "What does Anthropic test for?", 1],
+      ["Deployment replay evaluations", "deployment-replay-evaluations", "Which jobs get a second try?", 2],
+      ["Simulating the deployment environment", "simulating-the-deployment-environment", "Can the model tell it’s a replay?", 2.1],
+      ["Potential sources of bias in replay evaluations", "potential-sources-of-bias-in-replay-evaluations", "Whose mistakes are on the test?", 2.2],
+      ["Automated auditing", "automated-auditing", "What can an auditor draw out?", 3],
+      ["Static targeted evaluations", "static-targeted-evaluations", "How much does a near-perfect score tell us?", 4],
+      ["Held-out alignment training tasks", "heldout-alignment-training-tasks", "A new task in a familiar setting", 5],
+      ["Are models that score better on alignment evaluations actually more aligned?", "are-models-that-score-better-on-alignment-evaluations-actually-more-aligned", "Do the results hold up at work?", 6],
+      ["Do our evaluations overstate progress?", "do-our-evaluations-overstate-progress", "What could the tests miss?", 6.1],
+      ["Conclusion", "conclusion", "When is the evidence strong enough to proceed?", 7],
+    ],
+  },
   {
     source: "openai-eim1",
     title: "The EIM1 incident",
@@ -387,10 +404,11 @@ export const REPORTS: ReadingGuide[] = [
 export function articleSection(id: string, locator?: string) {
   const sections = REPORTS.find((guide) => guide.source === id)?.sections;
   if (!sections || !locator) return;
-  const index = sections.findIndex(([heading]) => locator === heading || locator.startsWith(heading + ","));
+  const index = sections.findIndex(([heading]) =>
+    locator === heading || locator.startsWith(heading + ",") || locator.startsWith(heading + " · "));
   if (index < 0) return;
-  const [, fragment, title] = sections[index];
-  return { number: index + 1, fragment, title };
+  const [, fragment, title, number = index + 1] = sections[index];
+  return { number, fragment, title };
 }
 
 // Individual passages can open at a named heading. Keep the catalogue URL for the whole article.

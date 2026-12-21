@@ -980,6 +980,27 @@ class ReadingTests(unittest.TestCase):
         before = next(piece for piece in original if piece["title"] == title)
         self.assertEqual(revised, {**before, "text": pieces[title]["text"]})
 
+    def test_alignment_guide_connects_the_two_ways_of_counting_audits(self):
+        c = self.reader
+        source = c.source("anthropic-alignment-evaluations")
+        self.assertEqual(source["url"], "https://alignment.anthropic.com/training/evaluations/")
+        event_id, = source["event_ids"]
+        timeline = c.timeline()
+        self.assertEqual(timeline["followups"][event_id]["date"], "2026-12-21")
+        self.assertIn("monitoring-control", {row["id"] for row in timeline["compared_in"][event_id]})
+        # Following the newer chart back to the earlier audit must keep the page reference.
+        questions = c.statement("evaluator-access.s01")["reading"]["questions"]
+        audit, = [q for q in questions if q["source"] and q["source"]["id"] == source["id"]]
+        self.assertIn("footnote 4", audit["locator"])
+        self.assertEqual(audit["also"][0]["source"]["url"], c.source("anthropic-dec10-alignment-update")["url"] + "#page=34")
+        # The existing monitorability question still starts at the December risk update.
+        monitor = c.statement("oa-measurement.s02")["reading"]["questions"][8]
+        self.assertEqual(monitor["source"]["id"], "anthropic-dec10-alignment-update")
+        self.assertEqual(monitor["also"][0]["source"]["id"], source["id"])
+        self.assertIn("systematic grader errors", monitor["also"][0]["locator"])
+        claims = {claim["id"] for note in source["notes"] for claim in note.get("claims", [])}
+        self.assertTrue({"safety-review-methods", "oa-moving-limit"} <= claims)
+
     def test_eim1_incident_keeps_prior_assessment_and_later_report_separate(self):
         reader = self.reader
         report = reader.source("openai-eim1")

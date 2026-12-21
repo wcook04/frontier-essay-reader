@@ -93,6 +93,13 @@ On **Questions**, open **Scaling agents at Anthropic** for the 15 December repor
 
 Choose **Undercurrents** and **Read all answers**. Search for `2.5 percentage points`. The page number on the left opens the main report. **Appendix p. 19** beside the answer opens the calculation in the separate PDF. Open the question beside the essay to see all the supporting pages. When an answer uses several pages or clips from one source, the heading appears once. Each passage has its own external link and its own **In Sources** link.
 
+In [**Anthropic’s alignment evaluations**](https://wcook04.github.io/frontier-essay-reader/#/questions?s=anthropic-alignment-evaluations&answers=1),
+search for `27%`. Open the question beside Amodei’s passage on embedded
+evaluators. The first link opens Figure 6’s section and the second goes to
+page 34 of the earlier report. Back in the guide, try `Figure 10` to see how
+a model could score better on familiar jobs and still make a more serious
+mistake on a longer one. Select **§ 6.1** to see Anthropic’s illustration.
+
 In **The EIM1 incident**, choose **Had OpenAI considered this kind of failure before?**
 The answer beside Amodei’s proposal links to page 12 of OpenAI’s September report
 and the December account of the change in access. On the reasoning map, open
