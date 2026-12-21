@@ -315,6 +315,52 @@
   text-decoration: none;
 }
 
+.stl__reading {
+  max-width: var(--measure);
+  border-color: var(--lit-line);
+  margin-bottom: var(--space-4);
+}
+
+.stl__lead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem var(--space-3);
+  margin-bottom: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+}
+
+.stl__lead h3 {
+  font: inherit;
+  font-weight: 600;
+}
+
+.stl__lead button,
+.stl__related {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.stl .stl__related {
+  margin-bottom: var(--space-2);
+  font: var(--fs-ui) var(--font-sans);
+}
+
+.ev__connection {
+  margin-block: var(--space-1) var(--space-3);
+  border-inline-start: 2px solid var(--lit-line);
+  padding-inline-start: var(--space-3);
+  text-wrap: pretty;
+}
+
+.stl__reading button:hover {
+  color: var(--ink);
+}
+
 .tlp__scope {
   display: flex;
   flex-wrap: wrap;

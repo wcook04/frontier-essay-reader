@@ -2,7 +2,7 @@
 // on a click. The pane and the Timeline page both use it, so an event reads the same in both.
 
 import type { ReactNode } from "react";
-import type { DatedEvent, EventPoint, Followup } from "../api";
+import type { DatedEvent, EventPoint, Followup, TimelineDoc } from "../api";
 import { OutGlyph } from "../read/glyphs";
 import { Disclosure } from "../compare/Disclosure";
 import { useCorpus, useTimeline } from "../corpus";
@@ -39,6 +39,26 @@ function span(event: DatedEvent, underYear: boolean): string {
   return `${from}–\u200b${dayShort(event.end, !sameYear)}`;
 }
 
+/** The same event can have a different bearing on two sentences. Keep its date and sources on the row. */
+export function SentenceReading({ doc, sentence, events, onJump }: {
+  doc: TimelineDoc; sentence: string; events: DatedEvent[]; onJump(id: string): void;
+}) {
+  const note = doc.sentence_readings?.[sentence];
+  const event = note && events.find((row) => row.id === note.event_id);
+  if (!note || !event) return null;
+  return (
+    <div className="ev__quote stl__reading">
+      <div className="stl__lead">
+        <h3>{event.planned ? TIMELINE.targetDate(span(event, false)) : TIMELINE.reading(span(event, false))}</h3>
+        <button type="button" className="textlink" onClick={() => onJump(event.id)} title={event.title}>
+          {TIMELINE.seeEvent}<span aria-hidden="true"> ↓</span>
+        </button>
+      </div>
+      <p>{note.text}</p>
+    </div>
+  );
+}
+
 export function EventRow({ event, contextual, sentence, followup, point, pair, passage, open, onOpen, underYear = false, id, aside, children }: Props) {
   const range = event.end && event.end !== event.start ? `${dayWords(event.start)} to ${dayWords(event.end)}` : dayWords(event.start);
   return (
@@ -55,7 +75,7 @@ export function EventRow({ event, contextual, sentence, followup, point, pair, p
       </div>
       {open && (
         <div className="ev__body">
-          {contextual && <p className="ev__limit">{TIMELINE.contextNote}</p>}
+          {sentence && <Connection event={event} sentence={sentence} contextual={contextual} />}
           {followup ? (
             <LaterReading event={event} note={followup} sentence={sentence} range={range} />
           ) : (
@@ -69,7 +89,7 @@ export function EventRow({ event, contextual, sentence, followup, point, pair, p
               <p className="ev__when">
                 <span>{range}</span>
                 {event.actor && <span>{event.actor}</span>}
-                {event.public && <span>On the public record from {dayWords(event.public)}</span>}
+                {event.public && event.public !== event.start && <span>{TIMELINE.publicFrom(dayWords(event.public))}</span>}
               </p>
               <EventSources event={event} point={point} pair={pair} passage={passage} />
               <LaterLink event={event} sentence={sentence} />
@@ -81,6 +101,12 @@ export function EventRow({ event, contextual, sentence, followup, point, pair, p
       )}
     </article>
   );
+}
+
+function Connection({ event, sentence, contextual }: { event: DatedEvent; sentence: string; contextual?: boolean }) {
+  const note = useTimeline()?.event_readings?.[event.id]?.[sentence];
+  if (!note) return contextual ? <p className="ev__limit">{TIMELINE.contextNote}</p> : null;
+  return <p className="ev__connection"><strong>{contextual ? TIMELINE.related : TIMELINE.bearing}.</strong> {note}</p>;
 }
 
 function LaterLink({ event, sentence }: Pick<Props, "event" | "sentence">) {
@@ -96,7 +122,7 @@ function LaterLink({ event, sentence }: Pick<Props, "event" | "sentence">) {
 
 function LaterReading({ event, note, sentence, range }: Pick<Props, "event" | "sentence"> & { note: Followup; range: string }) {
   const corpus = useCorpus();
-  const sid = note.sentence_id;
+  const sid = sentence ?? note.sentence_id;
   const side = sid && corpus.editionOf(sid);
   return (
     <>

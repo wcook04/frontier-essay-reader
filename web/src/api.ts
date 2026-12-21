@@ -54,6 +54,7 @@ export interface Manifest {
   sections: Record<EditionId, Record<string, Descriptor>>;
   context_index?: Descriptor;
   bibliography?: Descriptor;
+  bibliographies?: Record<EditionId, Descriptor>;
   statement_index: Descriptor;
   source_index: Descriptor;
   originals: Record<EditionId, Descriptor>;
@@ -438,8 +439,9 @@ export interface Statement {
   notes: Note[];
   reading: Reading | null;
   reference: Reference;
-  /** Dated events by id: tied to this sentence, and on its subject without being tied to it. */
-  events: { direct: string[]; context: string[] };
+  /** Zero-based rows in this bundle's timeline. Older exports carried event IDs. */
+  event_positions?: { direct: number[]; context: number[] };
+  events?: { direct: string[]; context: string[] };
   argument: {
     roots: string[];
     root_basis: "literal_sentence" | "same_passage" | "edition_topic" | "no_claim_context";
@@ -461,7 +463,6 @@ export interface ReadingContext {
   reading: Omit<Reading, "searched" | "open"> | null;
   references: StatementRef[];
   notes: Pick<Note, "id" | "heading" | "publisher" | "date">[];
-  events: Statement["events"];
   comparisons: Pick<Comparison, "id" | "stance">[];
   argument: { roots: string[]; nodes: Pick<ClaimNode, "id" | "title">[] };
   citation_links: Record<string, { source: string; claims?: NoteRef["claims"] }>;
@@ -542,6 +543,10 @@ export interface Followup {
 }
 
 export interface TimelineDoc {
+  /** The direct event that best explains each sentence, with a note written for this site. */
+  sentence_readings?: Record<string, { event_id: string; text: string }>;
+  /** Event ID, then sentence ID. Includes direct evidence and related context. */
+  event_readings?: Record<string, Record<string, string>>;
   /** The document or revision date for each passage. Empty means unknown. */
   source_dates: Record<string, string[]>;
   followups: Record<string, Followup>;

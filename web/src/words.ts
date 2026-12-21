@@ -609,6 +609,17 @@ export const MAP_EVIDENCE = {
 export const RELATION_ORDER: Relation[] = ["supports", "motivates", "qualifies", "illustrates", "addresses", "complements"];
 
 export const TIMELINE = {
+  reading: (date: string) => `Why ${date} matters`,
+  targetDate: (date: string) => `Target for ${date}`,
+  seeEvent: "See evidence",
+  bearing: "For this sentence",
+  relatedTo: (name: string) => `Background for ${name}`,
+  appliesTo: (name: string) => `Bears on ${name}`,
+  includeRelated: (n: number) => `Include ${n} related ${n === 1 ? "event" : "events"}`,
+  hideRelated: "Hide related events",
+  thisEssay: "This essay is published",
+  publicFrom: (date: string) => `Public from ${date}`,
+  seeSubject: "See the full timeline for this sentence",
   later: "After the essays",
   loading: "Loading the timeline",
   byEvent: "By event date",

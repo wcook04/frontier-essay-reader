@@ -58,7 +58,9 @@ class BundleTests(unittest.TestCase):
         contexts = json.loads((root / m["context_index"]["path"]).read_bytes())
         self.assertLess(max(size(ref) for ref in contexts.values()), 7 * 1024)
         self.assertLess(sum(size(ref) for ref in contexts.values()), sum(size(ref) for ref in ids.values()) / 2)
-        self.assertLess(size(m["bibliography"]), 24 * 1024)
+        self.assertEqual(m["bibliographies"].keys(), m["sections"].keys())
+        for ref in m["bibliographies"].values():
+            self.assertLess(size(ref), 24 * 1024)
         # Every compact row resolves to its full evidence by the same comparison ID.
         rows = json.loads((root / m["comparison"]["path"]).read_bytes())["rows"]
         graph = json.loads((root / m["graph"]["path"]).read_bytes())
@@ -90,23 +92,34 @@ class BundleTests(unittest.TestCase):
             return json.loads((root / desc["path"]).read_bytes())
 
         sources = read(manifest["sources"])
-        bibliography = read(manifest["bibliography"])["sources"]
-        self.assertEqual([row["id"] for row in bibliography], [row["id"] for row in sources["sources"]])
-        for row, source in zip(bibliography, sources["sources"]):
-            self.assertNotIn("notes", row)
-            self.assertEqual(row["citations"], [{"sentence_id": c["sentence_id"]} for c in source["citations"]])
-            for field in ("url", "title", "kind", "party", "linked_by", "essay_of", "sentence_ids"):
-                self.assertEqual(row.get(field), source.get(field))
+        for edition, descriptor in manifest["bibliographies"].items():
+            bibliography = read(descriptor)["sources"]
+            order = {sid: i for i, sid in enumerate(self.corpus.sentence_ids)
+                     if self.corpus.statement(sid)["edition_id"] == edition}
+            expected = [row for row in sources["sources"] if edition in row["linked_by"] or
+                        any(sid in order for sid in row["sentence_ids"])]
+            self.assertEqual([row["id"] for row in bibliography], [row["id"] for row in expected])
+            for row, source in zip(bibliography, expected):
+                self.assertNotIn("notes", row)
+                self.assertEqual(row["citations"], [{"sentence_id": c["sentence_id"]} for c in source["citations"]])
+                self.assertEqual(row["first_sentence_id"], min(order.keys() & set(source["sentence_ids"]), key=order.get))
+                for field in ("url", "title", "kind", "party", "linked_by", "essay_of"):
+                    self.assertEqual(row.get(field), source.get(field))
 
         targets = {ref["id"]: (row["id"], ref) for group in sources.values() for row in group for ref in row["notes"]}
         details = read(manifest["statement_index"])
         contexts = read(manifest["context_index"])
+        timeline = read(manifest["timeline"])
         self.assertEqual(contexts.keys(), details.keys())
         seen = set()
         for sid, descriptor in contexts.items():
             context, full = read(descriptor), read(details[sid])
             self.assertEqual(context["id"], sid)
-            self.assertEqual(context["events"], full["events"])
+            self.assertNotIn("events", context)
+            for relation, field in (("direct", "sentences"), ("context", "context")):
+                ids = [timeline["events"][i]["id"] for i in full["event_positions"][relation]]
+                self.assertEqual(ids, [e["id"] for e in timeline["events"] if sid in e[field]])
+                self.assertEqual(ids, self.corpus.statement(sid)["events"][relation])
             self.assertEqual(context["argument"]["roots"], full["argument"]["roots"])
             self.assertNotIn("edges", context["argument"])
             self.assertEqual(context["references"], [ref for ref in full["references"] if ref["kind"] == "footnote"])

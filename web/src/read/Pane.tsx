@@ -628,7 +628,7 @@ function Context({ edition, statement, focus, ask, onAsk, onSentence, onOther, o
               );
             })}
             <p className="snote__source">
-              {statement.events.direct.length > 0 && <a href={href({ view: "timeline", sentence: statement.id })}>{QUESTIONS.checkTimeline}</a>}
+              {!!edition.marks.get(statement.id)?.events && <a href={href({ view: "timeline", sentence: statement.id })}>{QUESTIONS.checkTimeline}</a>}
               <a href={href({ view: "questions", checks: true })}>{QUESTIONS.moreChecks}</a>
             </p>
           </Fold>
@@ -1111,9 +1111,7 @@ export function Pane(props: Props) {
   const stance = props.comparison
     ? ready?.comparisons.find((row) => row.id === props.comparison)?.stance
     : marks?.comparison_stance;
-  const related = props.event && ready?.events.context.includes(props.event);
-  const eventCount = (marks?.events ?? 0) + (related ? 1 : 0);
-  const has: Record<PaneView, boolean> = { notes: true, graph: (marks?.claim_ids.length ?? 0) > 0, timeline: eventCount > 0, sources: sourceCount > 0, compare: compareCount > 0 };
+  const has: Record<PaneView, boolean> = { notes: true, graph: (marks?.claim_ids.length ?? 0) > 0, timeline: !!marks?.events || !!props.event, sources: sourceCount > 0, compare: compareCount > 0 };
   const shown: PaneView = has[view] ? view : "notes";
   const tabs: { id: PaneView; label: string; none: string }[] = [
     { id: "notes", label: "Context", none: "" },
@@ -1128,7 +1126,7 @@ export function Pane(props: Props) {
   else if (failed) body = <p className="view view--empty" role="alert">
     {EVIDENCE.failed} <button className="textlink" type="button" onClick={retry}>{EVIDENCE.retry}</button>
   </p>;
-  else if (shown === "timeline" && held) body = <SentenceTimeline selected={props.event} edition={edition} statement={held} />;
+  else if (shown === "timeline" && held) body = <SentenceTimeline selected={props.event} edition={edition} sentence={held.id} />;
   else if (shown === "sources" && full) body = <Sources fromCheck={props.ask === "check"} edition={edition} statement={full} focus={focus} cite={props.cite ? props.cite - 1 : null} note={props.note} point={props.comparison} pair={props.pair} onNote={(note) => props.onView("sources", { note })} />;
   else if (shown === "compare" && full) body = <Compare point={props.comparison} selected={props.pair} edition={edition} sentence={full.id} statement={full} onSentence={props.onSentence} />;
   else if (shown === "graph" && full) body = <GraphDock edition={edition} statement={full} claim={claim} onSentence={(id) => props.onSentence(id)} onClaim={props.onClaim} onPlaces={props.onPlaces} />;

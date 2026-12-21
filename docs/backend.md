@@ -41,7 +41,9 @@ Topics belong to `families`, and their colours are computed from the families by
 
 `src/frontier_reader/data/events.json` holds 231 dated events, drawn from the 485 chronology records in nine of the ten Round 7 returns (packet 03 has none). An event has a `start` that is a year, a month or a day, an optional `end`, the date the public record appeared where that is later (`public`), `planned` for something announced that had not been shown to happen when the essay was published, a `kind` (`law`, `policy`, `publication`, `statement`, `test`, `release`, `agreement`, `action`), an `actor`, a `title`, a `text`, a `limit` saying what the record does not show, its `sources` with title and location, the `sentences` the return ties it to directly, and `context` for sentences on the same subject. Direct events cover 146 of Amodei’s 160 sentences.
 
-`python3 -I tools/import_events.py --returns DIRECTORY` stages the returns’ own wording in `build/events_raw.json`, one row per event with every packet’s record of it as a variant. Records merge when they start on the same date and share a source address or a clearly matching title. The committed events are those rows edited for readers under the humanizer rules: one title and one text per event with every number kept, and rows the editors identified as one event folded together. A statement carries `events.direct` and `events.context` as ids, a section’s marks carry the direct count, and the `timeline` document holds every event in date order with the day each essay was published.
+`python3 -I tools/import_events.py --returns DIRECTORY` stages the returns’ own wording in `build/events_raw.json`, one row per event with every packet’s record of it as a variant. Records merge when they start on the same date and share a source address or a clearly matching title. The committed events are those rows edited for readers under the humanizer rules: one title and one text per event with every number kept, and rows the editors identified as one event folded together. The Python and CLI statement carries stable IDs in `events.direct` and `events.context`. Each section’s sentence marks give the direct count. The `timeline` document holds every event in date order and the publication date of each essay.
+
+In the current edition, every sentence has a short note in `sentence_readings` with the `event_id` of a direct event and a `text` explaining the connection. The editors record the remaining links under `event_readings[event_id][sentence_id]`. The loader inserts the starting notes into that index for export. It rejects missing, repeated or unrelated entries. The same event can support one claim directly and provide background for another. The event’s `sentences` and `context` lists distinguish those uses.
 
 The `sources` document also lists, under `cited_in_notes`, each source that only a note cites, with the notes that cite it. A source in the main list carries the `notes` that cite its address.
 
@@ -61,18 +63,20 @@ Run `frontier-reader build DIRECTORY`. The first file is `manifest.json` and the
 | --- | --- |
 | Open an essay section | `sections[edition_id][section_id]` in the manifest |
 | Read an explanation or a linked answer | `contexts[sentence_id]` in the section, or `context_index` for a direct lookup |
-| List the documents at the end of each essay | `bibliography` in the manifest |
+| List the documents at the end of each essay | `bibliographies[edition_id]` in the manifest |
 | Retrieve the full sentence record | `statements[sentence_id]` in that section, including its attached footnotes |
 | Open a sentence from a cross-link | Resolve the `statement_index` once and look up the target ID |
 | Open a source and its uses | Resolve the `source_index` and look up the shared source ID |
 | Explore at essay or corpus scale | `graph`, `comparison`, `synthesis`, `glossary`, `sources`, or `search` from the manifest |
 | Read the complete captured original | `originals[edition_id]` |
 
-The build derives each Context record from its full statement. The record carries the explanation, questions, cited phrases, footnotes, related sentences, event IDs, comparison stances and the titles of the claims in the map chooser. For an evidence question it includes the heading, publisher and date of every note that question cites. The full text of the notes and the edges of the local graph stay in the statement.
+The build derives each Context record from its full statement. The record carries the explanation, questions, cited phrases, footnotes, related sentences, comparison stances and the titles of the claims in the map chooser. For an evidence question it includes the heading, publisher and date of every note that question cites. The full text of the notes and the edges of the local graph stay in the statement.
 
 The build resolves each entry in `citation_links` from the document that lists that occurrence in the source catalogue. For example, `oa-benefits.s02?6` and `oa-benefits.s02?6.2` both lead back to answer 6. Each `source` holds the public bookmark for its own study, which can differ from the ID in the research notes. Use the original occurrence ID as `from` in the Sources link. For notes used on the reasoning map, `claims` also gives their claim IDs and titles.
 
-Verification reconstructs the bibliography and every Context record from the full data, checks both indexes against the sections and checks the content hashes. Earlier v1 bundles without either new document still open through the full statements and catalogue.
+The exported statement stores `event_positions.direct` and `event_positions.context` as zero-based positions in the same manifest’s `timeline.events`. Use the event ID for bookmarks and across builds. Context loads separately, so the reader can open the timeline using just the sentence ID. Each essay’s bibliography records the first use of each source as `first_sentence_id` and keeps the authors’ citation locations. The source catalogue retains the complete lists of uses.
+
+Verification reconstructs the bibliographies and Context records from the full data and checks event positions, section indexes and content hashes. Older v1 bundles may have a shared `bibliography` and inline event IDs. The reader also supports editions that use the full statements and catalogue for these views.
 
 The statement payload includes compact citation cards. A source shard additionally returns the other citation occurrences and finding IDs. Whole-essay graph, synthesis and search are separate requests. The local server binds to IPv4 loopback and serves the manifest and its verified objects. It returns ETags and conditional responses. Restart it after building a new manifest to serve that revision.
 
@@ -97,7 +101,7 @@ Review staged notes and public source locators before editing the corpus. The ad
 
 ## Build measurements
 
-The tests measure each JSON file separately with gzip. The manifest plus each essay’s first section must fit in 25 KiB. A Context record must fit in 7 KiB, a full statement in 12 KiB and the bibliography in 24 KiB. Together the Context records must weigh less than half the full statements. These are file budgets. The website also loads the other sections and the glossary. `tools/reader_journey.py` checks which files the browser requests when opening a question, showing a graph and following a citation.
+The tests measure each JSON file separately with gzip. The manifest plus each essay’s first section must fit in 25 KiB. A Context record must fit in 7 KiB, a full statement in 12 KiB and each essay’s bibliography in 24 KiB. Together the Context records must weigh less than half the full statements. These are file budgets. The website also loads the other sections and the glossary. `tools/reader_journey.py` checks which files the browser requests when opening a question, showing a graph and following a citation.
 
 ## Round 8 returns
 

@@ -9,14 +9,16 @@ import { host } from "../words";
 import { byPlace, firstWords, inGroups, isAdded } from "./where";
 import "./sources.css";
 
-type Entry = Pick<SourceRow, "id" | "title" | "url" | "kind" | "party" | "essay_of" | "linked_by" | "sentence_ids"> & {
+type Entry = Pick<SourceRow, "id" | "title" | "url" | "kind" | "party" | "essay_of" | "linked_by"> & {
+  first_sentence_id?: string;
+  sentence_ids?: string[];
   citations: { sentence_id: string }[];
 };
 
 export function EssaySources({ edition }: { edition: EditionId }) {
   const corpus = useCorpus();
   const { manifest } = corpus;
-  const sources = useObject<{ sources: Entry[] }>(manifest.bibliography ?? manifest.sources)?.sources;
+  const sources = useObject<{ sources: Entry[] }>(manifest.bibliographies?.[edition] ?? manifest.bibliography ?? manifest.sources)?.sources;
   if (!sources) return null;
   const essay = corpus.editions[edition];
   const position = (sid: string) => essay.position.get(sid) ?? Infinity;
@@ -27,9 +29,11 @@ export function EssaySources({ edition }: { edition: EditionId }) {
     .map((row) => ({ row, at: row.citations.map((c) => c.sentence_id).filter(mine).sort((a, b) => position(a) - position(b)) }))
     .sort((a, b) => position(a.at[0]) - position(b.at[0]));
 
+  const firstUse = (row: Entry) => row.first_sentence_id ? position(row.first_sentence_id)
+    : Math.min(...(row.sentence_ids ?? []).map(position));
   const added = sources
-    .filter((row) => isAdded(row) && row.sentence_ids.some(mine))
-    .sort((a, b) => Math.min(...a.sentence_ids.filter(mine).map(position)) - Math.min(...b.sentence_ids.filter(mine).map(position)));
+    .filter((row) => isAdded(row) && Number.isFinite(firstUse(row)))
+    .sort((a, b) => firstUse(a) - firstUse(b));
 
   const title = (row: Entry) => (
     <a className="out esrc__title" href={row.url} target="_blank" rel="noopener">

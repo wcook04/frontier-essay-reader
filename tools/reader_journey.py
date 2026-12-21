@@ -644,9 +644,26 @@ def check_linked_views(browser):
         topic_url = page.url
         page.get_by_role("link", name="Back to the sentence").click()
         related = page.locator("#timeline-" + background + "[data-open]")
-        related.get_by_text("Related context", exact=False).wait_for()
+        related.locator(".ev__title", has_text="Related context").wait_for()
+        assert related.locator(".ev__connection").inner_text().startswith("Related context.")
+        more = page.locator(".stl__related")
+        original = page.locator(".stl .ev").count()
+        more.click()
+        assert page.locator(".stl .ev").count() > original
+        more.click()
+        assert page.locator(".stl .ev").count() == original
+        page.locator(".stl__reading button").click()
+        lead = page.locator(".stl .ev[data-open] .ev__connection", has_text=page.locator(".stl__reading p").inner_text())
+        lead.wait_for()
         related.get_by_role("link", name="See all events on this subject").click()
         page.wait_for_url(topic_url)
+        # Several links in one paragraph must return to their own sentences with the date open.
+        for sid in ("risk-is-shaped.s01", "risk-is-shaped.s03", "risk-is-shaped.s04"):
+            page.locator(f'#ev-{background} .ev__sentences a[href*="/{sid}?"]').click()
+            page.locator("#timeline-" + background + "[data-open] .ev__connection").wait_for()
+            assert "/" + sid + "?" in page.url
+            page.go_back()
+            page.wait_for_url(topic_url)
         page.goto(URL + "/#/sources?s=ref-f9e9a266567f4114")
         page.wait_for_selector("#src-s-63d18346c1[data-open]")
         assert page.locator(".srow[data-open]").count() == 1

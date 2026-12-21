@@ -394,6 +394,8 @@ class Corpus:
         self._validate_in_short()
         self._validate_revision()
         self.sentence_ids = tuple(key for values in self._edition_sentences.values() for key in values)
+        self._sentence_readings = self._resolve_sentence_readings((editorial or {}).get("sentence_readings", {}))
+        self._event_readings = self._resolve_event_readings((editorial or {}).get("event_readings"))
         self._prepare_cases((editorial or {}).get("argument", {}).get("assessments", {}))
         self._prepare_source_uses()
         self._followups = self._resolve_followups((editorial or {}).get("followups", {}))
@@ -795,11 +797,56 @@ class Corpus:
                     f"{key}: repeated sentence")
             require(set(direct) | set(loose) <= every, f"{key}: unknown sentence")
             require(event.get("essay") in (None, *self._editions), f"{key}: unknown essay")
+            if event.get("essay"):
+                require(not set(direct + loose).intersection(self._edition_sentences[event["essay"]]),
+                        f"{key}: an essay cannot be evidence for its own sentences")
             self._events_by_id[key] = event
             for sid in direct:
                 self._events_by_sentence.setdefault(sid, {"direct": [], "context": []})["direct"].append(key)
             for sid in loose:
                 self._events_by_sentence.setdefault(sid, {"direct": [], "context": []})["context"].append(key)
+
+    def _resolve_sentence_readings(self, readings: dict) -> dict:
+        """Keep the choice of a starting point separate from the chronological order."""
+        require(isinstance(readings, dict), "sentence_readings must be keyed by sentence")
+        if not readings:
+            return {}
+        require(readings.keys() == set(self.sentence_ids), "sentence_readings must cover both essays exactly")
+        seen = set()
+        for sid, note in readings.items():
+            label = f"{sid}: timeline reading"
+            require(isinstance(note, dict) and note.keys() == {"event_id", "text"}, f"{label} needs an event and text")
+            require(note["event_id"] in self._events_by_sentence.get(sid, {}).get("direct", []),
+                    f"{label} needs a direct event")
+            _nonempty_text(note["text"], label)
+            require(note["text"] not in seen, f"{label} repeats another sentence's reading")
+            seen.add(note["text"])
+        return readings
+
+    def _resolve_event_readings(self, readings: dict | None) -> dict:
+        """One explanation per link, including the sentence's starting event and related context."""
+        if readings is None:
+            return {}
+        require(isinstance(readings, dict) and readings.keys() <= self._events_by_id.keys(),
+                "event_readings must be keyed by known events")
+        result = {}
+        for event in self._events:
+            key = event["id"]
+            label = f"{key}: timeline connections"
+            notes = readings.get(key, {})
+            require(isinstance(notes, dict), f"{label} need sentence IDs")
+            notes = dict(notes)
+            expected = set(event["sentences"] + event["context"])
+            for sid in expected:
+                lead = self._sentence_readings.get(sid)
+                if lead and lead["event_id"] == key:
+                    require(sid not in notes, f"{label} repeat the starting event for {sid}")
+                    notes[sid] = lead["text"]
+            require(notes.keys() == expected, f"{label} must match the linked sentences")
+            for sid, text in notes.items():
+                _nonempty_text(text, f"{label} for {sid}")
+            result[key] = notes
+        return result
 
     def _event_source_date(self, event_id: str, index: int) -> str:
         """Date of this account, which may differ from the event and its first public mention."""
@@ -868,6 +915,8 @@ class Corpus:
                 compared_in[event_id].append({"id": key, "title": point["title"], "citations": passages})
         return {"as_of": self._data["as_of"],
                 "compared_in": dict(compared_in),
+                "sentence_readings": self._sentence_readings,
+                "event_readings": self._event_readings,
                 "followups": self._followups,
                 "source_dates": {key: [self._event_source_date(key, i) for i in range(len(pages))]
                                  for key, pages in self._event_pages.items()},

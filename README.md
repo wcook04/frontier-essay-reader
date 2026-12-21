@@ -19,6 +19,8 @@ python3 -m http.server 8770 --bind 127.0.0.1 --directory build/site
 
 Open [the local site](http://127.0.0.1:8770/). Select any sentence to read its explanation in **Context**. Try [what would show that the 14-day wait changed anything](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s01?q=2). You can scroll on and return to the sentence using its paragraph number, or choose **Auto select** to follow the essay again.
 
+Open **Timeline** beside [Amodei’s plans for outside evaluators](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/evaluator-access.s02?v=timeline) or [OpenAI’s proposal for monitoring models](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s02?v=timeline). **See evidence** opens the dated source behind the first note. Include related events to see the broader history in date order. Each event on the full timeline links back to the individual sentences it helps explain.
+
 The contents column rests as one block naming the part and topic of the sentence in hand; the full list and the colour key appear while you scroll, point at it or press it. The **Graph** tab shows the claims connected to this sentence across the whole pane, and **Whole map** opens the chosen one on the full map.
 
 While changing the interface, run `npm run dev` in [`web/`](web/package.json) after `frontier-reader build web/public/data`.

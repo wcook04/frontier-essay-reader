@@ -21,6 +21,9 @@ class ReadingTests(unittest.TestCase):
         cls.snapshots = {key: cls.reader.source_bytes(key) for key in cls.raw["editions"]}
         # The record a reader sees: the stored files with the latest research round laid over them.
         cls.record = stored()
+        # Synthetic overlays run without editorial.json. Its dates can precede the base events.
+        additions = {event["id"] for event in cls.record["editorial"]["events"]}
+        cls.base_event = next(event["id"] for event in cls.record["events"]["events"] if event["id"] not in additions)
 
     def assert_rejected(self, edit, message):
         data = copy.deepcopy(self.raw)
@@ -347,6 +350,62 @@ class ReadingTests(unittest.TestCase):
         first, = events["source_ids"]["p01-r8-deepspeech-preprint"]
         self.assertIn("1512.02595", sources[first]["url"])
 
+    def test_timeline_explains_one_direct_event_for_each_sentence(self):
+        readings = self.reader.timeline()["sentence_readings"]
+        self.assertEqual(readings.keys(), set(self.reader.sentence_ids))
+        self.assertEqual(len({note["text"] for note in readings.values()}), len(readings))
+        for sid, note in readings.items():
+            self.assertIn(note["event_id"], self.reader.statement(sid)["events"]["direct"])
+            self.assertTrue(note["text"].strip())
+            self.assertLessEqual(len(note["text"]), 210, sid)
+
+    def test_sentence_reading_cannot_use_context_or_skip_a_sentence(self):
+        overlay = copy.deepcopy(self.record["editorial"])
+        readings = overlay["sentence_readings"]
+        sid = next(s for s in readings if self.reader.statement(s)["events"]["context"])
+        readings[sid]["event_id"] = self.reader.statement(sid)["events"]["context"][0]
+        with self.assertRaisesRegex(CorpusError, "needs a direct event"):
+            self._load_edition(overlay)
+        del readings[sid]
+        with self.assertRaisesRegex(CorpusError, "must cover both essays"):
+            self._load_edition(overlay)
+
+    def test_timeline_explains_every_link_in_both_directions(self):
+        timeline = self.reader.timeline()
+        notes = timeline["event_readings"]
+        seen = set()
+        for event in timeline["events"]:
+            key = event["id"]
+            linked = set(event["sentences"] + event["context"])
+            self.assertEqual(notes[key].keys(), linked, key)
+            for sid in linked:
+                text = notes[key][sid]
+                self.assertTrue(text.strip())
+                self.assertLessEqual(len(text), 210, (key, sid))
+                self.assertNotIn(text, seen, (key, sid))
+                seen.add(text)
+                lead = timeline["sentence_readings"][sid]
+                if lead["event_id"] == key:
+                    self.assertEqual(text, lead["text"])
+
+    def test_timeline_rejects_missing_unlinked_and_duplicate_notes(self):
+        overlay = copy.deepcopy(self.record["editorial"])
+        notes = overlay["event_readings"]
+        key = next(key for key, values in notes.items() if values)
+        sid, text = notes[key].popitem()
+        with self.assertRaisesRegex(CorpusError, "must match the linked sentences"):
+            self._load_edition(overlay)
+        notes[key][sid] = text
+        extra = next(s for s in self.reader.sentence_ids if s not in self.reader.timeline()["event_readings"][key])
+        notes[key][extra] = text
+        with self.assertRaisesRegex(CorpusError, "must match the linked sentences"):
+            self._load_edition(overlay)
+        del notes[key][extra]
+        sid, lead = next(iter(overlay["sentence_readings"].items()))
+        notes.setdefault(lead["event_id"], {})[sid] = lead["text"]
+        with self.assertRaisesRegex(CorpusError, "repeat the starting event"):
+            self._load_edition(overlay)
+
     def test_later_readings_follow_the_passages_instead_of_the_event_clock(self):
         timeline = self.reader.timeline()
         updates = timeline["followups"]
@@ -595,7 +654,7 @@ class ReadingTests(unittest.TestCase):
                          notes={sid: [{**ref, "id": note_id, "heading": "An interview about safeguards", "text": "They discussed safeguards.",
                                        "status": "stated", "bears": "background", "lens": []}]},
                          notes_revised={note_id: {"locator": "Government oversight"}},
-                         events=[event], events_revised={self.record["events"]["events"][0]["id"]: {"limit": "This is the revised limit."}},
+                         events=[event], events_revised={self.base_event: {"limit": "This is the revised limit."}},
                          argument={"nodes": {claim: {"text": "This is a revised claim."}}, "edges": [edge]},
                          comparisons={"safe-or-capped": {"elsewhere": [{"edition": "openai", "event_id": event["id"],
                                                                         "text": "The other interview is relevant.", "source_index": 1}]}})
@@ -618,7 +677,8 @@ class ReadingTests(unittest.TestCase):
         self.assertIn(event["id"], statement["events"]["direct"])
         recorded = next(row for row in reader.timeline()["events"] if row["id"] == event["id"])
         self.assertEqual(recorded["sources"][0]["url"], timed)
-        self.assertEqual(reader.timeline()["events"][0]["limit"], "This is the revised limit.")
+        revised = next(row for row in reader.timeline()["events"] if row["id"] == self.base_event)
+        self.assertEqual(revised["limit"], "This is the revised limit.")
         self.assertEqual(reader.full_graph()["nodes"][claim]["text"], "This is a revised claim.")
         self.assertIn(edge, reader.full_graph()["edges"])
         comparison = next(row for row in reader.comparison()["rows"] if row["id"] == "safe-or-capped")
@@ -1085,7 +1145,7 @@ class ReadingTests(unittest.TestCase):
         question = {"q": "What happened?", "a": "An interview was published.", "for": "", "source_id": "interview",
                     "clip": {"start": 2, "end": 4}}
         note_id = self.record["notes"]["sentences"][sid][0]["id"]
-        elsewhere = {"edition": "openai", "event_id": self.record["events"]["events"][0]["id"], "text": "A statement.", "source_index": 999}
+        elsewhere = {"edition": "openai", "event_id": self.base_event, "text": "A statement.", "source_index": 999}
         for edit, reason in (
             ({"snapshots": {}}, "different essay snapshots"),
             ({"primer_text": {"No such question": "An answer."}}, "expected one known title"),

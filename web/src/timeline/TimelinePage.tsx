@@ -9,7 +9,7 @@ import { useCorpus, useTimeline } from "../corpus";
 import { href, navigate, type Route } from "../router";
 import { byPlace, firstWords, placeLabels, plural, sentenceLabel } from "../sources/where";
 import { EVENT_KIND, MONTHS, MAP_COMPARE, TIMELINE, dayKey, dayWords } from "../words";
-import { EventRow } from "./EventRow";
+import { EventRow, SentenceReading } from "./EventRow";
 import { words } from "../SearchPalette";
 import "./timeline.css";
 
@@ -94,10 +94,12 @@ export function TimelinePage({ route }: { route: Route }) {
     if (!phrase) return scope;
     const precise = /\d[:.]\d/.test(phrase);
     return scope.filter((event) => {
-      const text = searchable(event, doc?.source_dates?.[event.id] ?? [], points.get(event.id), later ? notes?.[event.id] : undefined);
+      const note = sentence && !later && doc?.event_readings?.[event.id]?.[sentence];
+      let text = searchable(event, doc?.source_dates?.[event.id] ?? [], points.get(event.id), later ? notes?.[event.id] : undefined);
+      if (note) text += " " + normalize(note);
       return precise ? ` ${text} `.includes(` ${phrase} `) : text.includes(phrase);
     });
-  }, [scope, points, query, doc, later, notes]);
+  }, [scope, points, query, doc, later, notes, sentence]);
   const shown = useMemo(() => matches.filter((event) => !kind || event.kind === kind).reverse(), [matches, kind]);
 
   const years = useMemo(() => {
@@ -177,6 +179,11 @@ export function TimelinePage({ route }: { route: Route }) {
         </p>
       )}
 
+      {sentence && !later && (
+        <SentenceReading doc={doc} sentence={sentence} events={shown}
+          onJump={(id) => selected === id ? jump(`ev-${id}`) : open(id)} />
+      )}
+
       {/* One line: which dates the list follows, the kind of event, and a search. */}
       <div className="tlp__tools">
         {!point && accounts.length > 0 && (
@@ -234,7 +241,7 @@ export function TimelinePage({ route }: { route: Route }) {
             <div className="tlp__rows">
               {events.map((event) => {
                 const note = notes![event.id];
-                const sid = note.sentence_id;
+                const sid = sentence ?? note.sentence_id;
                 const side = sid && corpus.editionOf(sid);
                 return (
                   <EventRow key={event.id} id={`ev-${event.id}`} event={event} followup={note} sentence={sentence}
@@ -293,17 +300,25 @@ export function TimelinePage({ route }: { route: Route }) {
                 </span>
               }
             >
-              {sides.map(({ side, ids }) => (
-                <p key={side} className="ev__more">
-                  Bears on{" "}
-                  {byPlace(corpus.editions[side], ids).map(({ sid, label }) => (
-                    <a key={sid} href={href({ view: "read", edition: side, sentence: sid, pane: "timeline", event: event.id })} title={firstWords(corpus.editions[side].text(sid))}>
-                      {label}
-                    </a>
-                  ))}{" "}
-                  of {corpus.short(side)}’s essay
-                </p>
-              ))}
+              {selected === event.id && [event.sentences, event.context].map((ids, group) =>
+                SIDES.map((side) => {
+                  const edition = corpus.editions[side];
+                  const places = ids.filter((sid) => edition.position.has(sid))
+                    .sort((a, b) => edition.position.get(a)! - edition.position.get(b)!);
+                  if (!places.length) return null;
+                  return (
+                    <p key={side + group} className="ev__more ev__sentences">
+                      {group ? TIMELINE.relatedTo(corpus.short(side)) : TIMELINE.appliesTo(corpus.short(side))}
+                      {places.map((sid) => (
+                        <a key={sid} href={href({ view: "read", edition: side, sentence: sid, pane: "timeline", event: event.id })}
+                          title={firstWords(edition.text(sid), 24)}>
+                          {sentenceLabel(edition, sid)}
+                        </a>
+                      ))}
+                    </p>
+                  );
+                }),
+              )}
             </EventRow>
           );
         };

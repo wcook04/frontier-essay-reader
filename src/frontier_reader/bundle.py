@@ -215,7 +215,6 @@ def _context(statement: dict[str, Any], links: dict[str, Any]) -> dict[str, Any]
         "references": [ref for ref in statement["references"] if ref["kind"] == "footnote"],
         "notes": [{k: note[k] for k in ("id", "heading", "date", "publisher")}
                   for note in statement["notes"] if note["id"] in check.get("note_ids", ())],
-        "events": statement["events"],
         "comparisons": [{"id": row["id"], "stance": row["stance"]} for row in statement["comparisons"]],
         "argument": {"roots": roots, "nodes": [
             {"id": node["id"], "title": node["title"]}
@@ -224,14 +223,30 @@ def _context(statement: dict[str, Any], links: dict[str, Any]) -> dict[str, Any]
     }
 
 
-def _bibliography(catalog: dict[str, Any]) -> dict[str, Any]:
-    """The essay end lists need document titles and paragraph links, never the research notes."""
-    fields = ("id", "title", "url", "kind", "party", "essay_of", "linked_by", "sentence_ids")
-    return {"sources": [
-        {**{k: row[k] for k in fields if k in row},
-         "citations": [{"sentence_id": ref["sentence_id"]} for ref in row["citations"]]}
-        for row in catalog["sources"]
-    ]}
+def _bibliography(catalog: dict[str, Any], sections: list[dict] | None = None) -> dict[str, Any]:
+    """Keep the author's links and the first place each added source appears in this essay."""
+    fields = ("id", "title", "url", "kind", "party", "essay_of", "linked_by")
+    order = {}
+    if sections is not None:
+        blocks = [block for section in sections for block in section["blocks"]]
+        notes = {k: v for section in sections for k, v in section["footnotes"].items()}
+        blocks.extend(sorted(notes.values(), key=lambda note: note["number"]))
+        for block in blocks:
+            for sid in block["sentence_ids"]:
+                order[sid] = len(order)
+    sources = []
+    for row in catalog["sources"]:
+        entry = {k: row[k] for k in fields if k in row}
+        if sections is None:  # Previous exports used one shared list with every occurrence.
+            entry["sentence_ids"] = row["sentence_ids"]
+        else:
+            first = min((sid for sid in row["sentence_ids"] if sid in order), key=order.get, default=None)
+            if first is None:
+                continue
+            entry["first_sentence_id"] = first
+        entry["citations"] = [{"sentence_id": ref["sentence_id"]} for ref in row["citations"]]
+        sources.append(entry)
+    return {"sources": sources}
 
 
 def _citation_index(catalog: dict[str, Any]) -> dict[str, Any]:
@@ -254,8 +269,12 @@ def _citation_index(catalog: dict[str, Any]) -> dict[str, Any]:
     return by_sentence
 
 
-def _statement_bytes(statement: dict[str, Any]) -> bytes:
+def _statement_bytes(statement: dict[str, Any], positions: dict[str, int]) -> bytes:
     """Keep both positions and the quotations here. Dated accounts live once per comparison."""
+    # A position names a row in this manifest's immutable timeline. URLs still use stable IDs.
+    statement = dict(statement)
+    statement["event_positions"] = {kind: [positions[key] for key in ids]
+                                    for kind, ids in statement.pop("events").items()}
     if statement.get("comparisons"):
         points = [{k: v for k, v in row.items() if k != "elsewhere"} for row in statement["comparisons"]]
         statement = {**statement, "comparisons": points}
@@ -282,11 +301,13 @@ def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
         with _directory("objects", root) as objects:
             source_catalog = corpus.source_catalog()
             links = _citation_index(source_catalog)
+            timeline = corpus.timeline()
+            positions = {event["id"]: i for i, event in enumerate(timeline["events"])}
             statements = {}
             contexts = {}
             for sentence_id in corpus.sentence_ids:
                 statement = corpus.statement(sentence_id)
-                statements[sentence_id] = _put_object(objects, _statement_bytes(statement), "json")
+                statements[sentence_id] = _put_object(objects, _statement_bytes(statement, positions), "json")
                 context = _context(statement, links.get(sentence_id, {}))
                 contexts[sentence_id] = _put_object(objects, _json_bytes(context), "json")
             sources = {
@@ -294,12 +315,15 @@ def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
                 for source_id in corpus.source_ids
             }
             sections = {}
+            bibliographies = {}
             originals = {}
             for edition_id, section_ids in editions.items():
                 shards = {}
+                edition_shards = []
                 for section_id in section_ids:
                     section = corpus.section(edition_id, section_id)
                     statement_ids = _section_sentence_ids(section)
+                    edition_shards.append(section)
                     missing = statement_ids - statements.keys()
                     if missing:
                         raise BundleError(
@@ -314,6 +338,8 @@ def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
                     }
                     shards[section_id] = _put_object(objects, _json_bytes(shard), "json")
                 sections[edition_id] = shards
+                bibliography = _bibliography(source_catalog, edition_shards)
+                bibliographies[edition_id] = _put_object(objects, _json_bytes(bibliography), "json")
                 originals[edition_id] = _put_object(objects, corpus.source_bytes(edition_id), "md")
 
             documents = {
@@ -324,13 +350,13 @@ def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
                 "primer": corpus.primer,
                 "search": corpus.search_index,
                 "sources": lambda: source_catalog,
-                "bibliography": lambda: _bibliography(source_catalog),
-                "timeline": corpus.timeline,
+                "timeline": lambda: timeline,
             }
             manifest = {
                 "schema": SCHEMA,
                 "catalog": catalog,
                 "sections": sections,
+                "bibliographies": bibliographies,
                 "context_index": _put_object(objects, _json_bytes(contexts), "json"),
                 "statement_index": _put_object(objects, _json_bytes(statements), "json"),
                 "source_index": _put_object(objects, _json_bytes(sources), "json"),
@@ -405,14 +431,25 @@ def _bundle_snapshot(output: Path) -> tuple[dict[str, Any], bytes, dict[str, Des
             # each context must be the exact projection of its matching statement.
             contexts = {}
             links = {}
-            if "context_index" in manifest or "bibliography" in manifest:
+            split = "bibliographies" in manifest
+            if split or "context_index" in manifest or "bibliography" in manifest:
                 catalog = read_json(manifest.get("sources"), "sources")
                 try:
                     links = _citation_index(catalog)
-                    bibliography = _bibliography(catalog)
+                    bibliography = None if split else _bibliography(catalog)
                 except (KeyError, TypeError, AttributeError) as exc:
                     raise BundleError("Invalid citation data in the source catalogue") from exc
-                if read_json(manifest.get("bibliography"), "bibliography") != bibliography:
+                if split:
+                    bibliographies = _mapping(manifest["bibliographies"], "bibliographies")
+                    if "bibliography" in manifest or bibliographies.keys() != editions.keys():
+                        raise BundleError("Bibliographies differ from catalogue editions")
+                    by_sentence = {}
+                    timeline = read_json(manifest.get("timeline"), "timeline")
+                    for i, event in enumerate(timeline["events"]):
+                        for kind, field in (("direct", "sentences"), ("context", "context")):
+                            for sid in event[field]:
+                                by_sentence.setdefault(sid, {"direct": [], "context": []})[kind].append(i)
+                elif read_json(manifest.get("bibliography"), "bibliography") != bibliography:
                     raise BundleError("Bibliography differs from the source catalogue")
                 for sid, ref in read_json(manifest.get("context_index"), "context index").items():
                     contexts[sid] = admit(ref, "json", f"context {sid}")
@@ -422,9 +459,15 @@ def _bundle_snapshot(output: Path) -> tuple[dict[str, Any], bytes, dict[str, Des
                 row = _json_mapping(read_object(descriptor), f"statement {key}")
                 if row.get("id") != key or row.get("edition_id") not in editions:
                     raise BundleError(f"Statement object identity mismatch for {key}")
+                if split and row.get("event_positions") != by_sentence.get(key, {"direct": [], "context": []}):
+                    raise BundleError(f"Timeline differs from statement for {key}")
                 if key in contexts:
                     try:
-                        expected = _json_bytes(_context(row, links.get(key, {})))
+                        context = _context(row, links.get(key, {}))
+                        # Older compact bundles carried the event IDs in each Context as well.
+                        if not split:
+                            context["events"] = row["events"]
+                        expected = _json_bytes(context)
                     except (KeyError, TypeError, AttributeError) as exc:
                         raise BundleError(f"Invalid context fields for {key}") from exc
                     if hashlib.sha256(expected).hexdigest() != contexts[key]["sha256"]:
@@ -442,6 +485,7 @@ def _bundle_snapshot(output: Path) -> tuple[dict[str, Any], bytes, dict[str, Des
 
             for edition_id, section_ids in editions.items():
                 descriptor = admit(originals[edition_id], "md", f"original {edition_id}")
+                edition_shards = {}
                 if descriptor["sha256"] != catalog_editions[edition_id].get("snapshot_sha256"):
                     raise BundleError(f"Original snapshot mismatch for {edition_id}")
                 edition_sections = _mapping(sections[edition_id], f"sections for {edition_id}")
@@ -453,6 +497,7 @@ def _bundle_snapshot(output: Path) -> tuple[dict[str, Any], bytes, dict[str, Des
                     if (shard.get("edition_id"), shard.get("id")) != (edition_id, section_id):
                         raise BundleError(f"Section object identity mismatch for {label}")
                     embedded = _mapping(shard.get("statements"), f"statements for {label}")
+                    edition_shards[section_id] = shard
                     if embedded.keys() != _section_sentence_ids(shard):
                         raise BundleError(f"Statement IDs differ between blocks and {label}")
                     if "context_index" in manifest or "contexts" in shard:
@@ -462,6 +507,10 @@ def _bundle_snapshot(output: Path) -> tuple[dict[str, Any], bytes, dict[str, Des
                     for sentence_id, value in embedded.items():
                         if _descriptor(value, "json", label) != statement_index.get(sentence_id):
                             raise BundleError(f"Statement descriptor mismatch in {label}: {sentence_id}")
+                if split:
+                    actual = read_json(bibliographies[edition_id], f"bibliography for {edition_id}")
+                    if actual != _bibliography(catalog, [edition_shards[key] for key in section_ids]):
+                        raise BundleError(f"Bibliography differs from the source catalogue for {edition_id}")
 
     return manifest, manifest_bytes, allowed
 
