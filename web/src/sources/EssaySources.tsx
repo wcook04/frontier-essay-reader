@@ -5,8 +5,8 @@ import type { EditionId, SourceRow } from "../api";
 import { useCorpus, useObject } from "../corpus";
 import { OutGlyph } from "../read/glyphs";
 import { href } from "../router";
-import { host } from "../words";
-import { byPlace, firstWords, inGroups, isAdded } from "./where";
+import { EVIDENCE, host } from "../words";
+import { byPlace, firstWords, inGroups, isAdded, placeName } from "./where";
 import "./sources.css";
 
 type Entry = Pick<SourceRow, "id" | "title" | "url" | "kind" | "party" | "essay_of" | "linked_by"> & {
@@ -63,7 +63,7 @@ export function EssaySources({ edition }: { edition: EditionId }) {
                   {byPlace(essay, at).map(({ sid, label }, i) => (
                     <span key={sid}>
                       {i > 0 && ", "}
-                      <a href={href({ view: "read", edition, sentence: sid, pane: "notes" })} title={firstWords(essay.text(sid))}>
+                      <a href={href({ view: "read", edition, sentence: sid, pane: "notes" })} aria-label={placeName(corpus.short(edition), essay, sid)} title={firstWords(essay.text(sid))}>
                         {label}
                       </a>
                     </span>
@@ -91,8 +91,8 @@ export function EssaySources({ edition }: { edition: EditionId }) {
               {group.rows.map((row) => (
                 <li key={row.id} className="esrc__line">
                   {title(row)} <span className="esrc__host">{host(row.url)}</span>{" "}
-                  <a className="esrc__open" href={href({ view: "sources", source: row.id })}>
-                    Open in Sources
+                  <a className="esrc__open" href={href({ view: "sources", source: row.id })} aria-label={EVIDENCE.openInSourcesOf(row.title ?? row.url)}>
+                    {EVIDENCE.openInSources}
                   </a>
                 </li>
               ))}

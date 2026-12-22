@@ -1,18 +1,20 @@
-// Every source, with who put it in front of the reader: the essays' authors linked some in their
-// own text, and the rest were found in research for this site. Each row shows where in each essay
-// the source is used; selecting a row opens what it contributes, the findings that cite it and
-// the notes that cite it. Sources that only a note beside one sentence cites come last, by site.
+// Every source, in folded groups. The first holds the two essays and what their authors link to in
+// their own text. The rest were added for this site, grouped by kind, the most cited first. A row
+// names the paragraphs the source is used at; selecting it opens what it contributes, the findings
+// that cite it and the notes that cite it. A search shows its matches from every group, open.
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { CitedRow, EditionId, NoteRef, SourceLocation, SourceRow, Synthesis } from "../api";
 import { useCited, useCorpus, useSearchRows, useSources, useSynthesis, useTimeline, type Corpus } from "../corpus";
+import { landOn } from "../kept";
 import { StatusGlyph, OutGlyph } from "../read/glyphs";
 import { evidenceRoute, href, navigate, useRoute, type Route } from "../router";
-import { REPORTS, QUESTIONS, EVIDENCE, MAP_EVIDENCE, COPY, PARTY, STATUS, dayWords, host, passageUrl, plain } from "../words";
+import { REPORTS, QUESTIONS, EVIDENCE, MAP_EVIDENCE, COPY, PARTY, STATUS, TIMELINE, dayWords, host, passageUrl, plain } from "../words";
 import { excerpt, includesTerm, words } from "../SearchPalette";
-import { Strip } from "./Strip";
 import { Disclosure } from "../compare/Disclosure";
-import { byPlace, firstWords, inGroups, isAdded, placeLabels, plural, provenanceWords, type Provenance } from "./where";
+import { Fold } from "../compare/Fold";
+import { closeRow, holdPlace, useEscape, useFolds } from "../compare/place";
+import { byPlace, firstWords, isAdded, placeLabels, placeName, provenanceWords, sampleTitles, sourcePageGroups } from "./where";
 import "./sources.css";
 
 function matches(row: SourceRow | CitedRow, words: string) {
@@ -25,9 +27,8 @@ function matches(row: SourceRow | CitedRow, words: string) {
 
 const EDITIONS: EditionId[] = ["amodei", "openai"];
 
-function rank(row: SourceRow): number {
-  return row.essay_of ? 0 : row.linked_by.length ? 1 : 2;
-}
+/** Paragraphs named on a closed row, for each essay. */
+const PLACES = 3;
 
 export function SourcesPage({ route }: { route: Route }) {
   const corpus = useCorpus();
@@ -36,126 +37,83 @@ export function SourcesPage({ route }: { route: Route }) {
   const synthesis = useSynthesis();
   const requested = route.view === "sources" ? route.source : undefined;
   const selected = requested && (sources?.find((row) => row.reference_id === requested)?.id ?? requested);
-  const origin = route.view === "sources" ? route.from ?? route.event ?? route.voice ?? route.page ?? route.second : undefined;
-  const [show, setShow] = useState<Provenance>("all");
   const [query, setQuery] = useState("");
+  const term = query.trim().toLowerCase();
 
-  const counts = useMemo(() => {
-    const rows = sources ?? [];
-    return {
-      all: rows.length,
-      amodei: rows.filter((r) => r.linked_by.includes("amodei")).length,
-      openai: rows.filter((r) => r.linked_by.includes("openai")).length,
-      added: rows.filter(isAdded).length + (cited?.length ?? 0),
-      cited: cited?.length ?? 0,
-      both: rows.filter((r) => r.linked_by.length === 2).length,
-    };
-  }, [sources, cited]);
+  const groups = useMemo(() => {
+    if (!sources || !cited) return [];
+    const { linked, added } = sourcePageGroups(sources, cited, (sid) => {
+      const side = corpus.editionOf(sid);
+      return side ? corpus.editions[side].position.get(sid)! + (side === "openai" ? 1e6 : 0) : Infinity;
+    });
+    return [{ id: "linked", name: EVIDENCE.linkedGroup, rows: linked }, ...added]
+      .map((group) => ({ ...group, all: group.rows, rows: group.rows.filter((row) => matches(row, term)) }))
+      .filter((group) => group.rows.length > 0);
+  }, [sources, cited, corpus, term]);
+  const folds = useFolds("sources");
+  const group = selected && groups.find((each) => each.rows.some((row) => row.id === selected))?.id;
+  const visible = !!group && (!!term || folds.isOpen(group));
 
-  const shownCited = useMemo(() => {
-    if (!cited || (show !== "all" && show !== "added")) return [];
-    const words = query.trim().toLowerCase();
-    if (!words) return cited;
-    return cited.filter((row) => matches(row, words));
-  }, [cited, show, query]);
-
-  const shown = useMemo(() => {
-    if (!sources) return [];
-    const words = query.trim().toLowerCase();
-    return sources
-      .filter((row) => (show === "all" ? true : show === "added" ? isAdded(row) : row.linked_by.includes(show)))
-      .filter((row) => matches(row, words))
-      .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
-  }, [sources, show, query]);
-
-  // A deep-linked source is always visible: widen the switch and clear the filter if they hide it.
+  // An address opens its source's group and brings the source into view once. A source opened by
+  // hand is already where the reader is looking.
+  const settled = useRef<string>(undefined);
   useEffect(() => {
-    if (!selected || !sources) return;
-    if (![...shown, ...shownCited].some((row) => row.id === selected)) {
-      setShow("all");
-      setQuery("");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected, sources, cited]);
-
-  useEffect(() => {
-    if (!selected || !sources || !synthesis || !cited) return;
+    if (!selected || !groups.length || !synthesis || settled.current === selected) return;
+    if (!group) return setQuery("");
+    if (!visible) return folds.set(group, true);
+    settled.current = selected;
     const node = document.getElementById(`src-${selected}`);
     if (!node) return;
-    const box = node.getBoundingClientRect();
-    const header = document.querySelector(".srow--head")?.getBoundingClientRect().bottom ?? 60;
-    if (box.top < header || box.top > window.innerHeight * 0.6) node.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [selected, origin, sources, synthesis, cited, shown, shownCited]);
+    landOn(node);
+    const top = node.getBoundingClientRect().top;
+    if (top < 110 || top > window.innerHeight * 0.4) node.scrollIntoView({ block: "start", behavior: "instant" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected, group, visible, groups, synthesis]);
+
+  const show = (id: string | undefined) => {
+    settled.current = id;
+    navigate({ view: "sources", source: id });
+  };
+  const press = (id: string) => (selected === id ? closeRow(`src-${id}`, () => show(undefined)) : holdPlace(document.getElementById(`src-${id}`), () => show(id)));
+  const lastFold = term ? undefined : folds.last;
+  useEscape(selected && visible ? () => press(selected) : lastFold ? () => closeRow(`sg-${lastFold}`, () => folds.set(lastFold, false)) : null, selected && visible ? 1 : 0);
 
   if (!sources || !synthesis || !cited) return <p className="app-state">Loading the sources</p>;
 
-  const choices: { id: Provenance; label: string; n: number }[] = [
-    { id: "all", label: "All", n: counts.all + counts.cited },
-    { id: "amodei", label: "Linked by Amodei", n: counts.amodei },
-    { id: "openai", label: "Linked by OpenAI", n: counts.openai },
-    { id: "added", label: "Added for this site", n: counts.added },
-  ];
+  const list = (rows: (SourceRow | CitedRow)[]) => (
+    <ul className="sgroup__rows">
+      {rows.map((row) => <Row key={row.id} row={row} open={row.id === selected} onToggle={() => press(row.id)} corpus={corpus} synthesis={synthesis} />)}
+    </ul>
+  );
+  const groupRow = (each: (typeof groups)[number]) => term ? (
+    <section key={each.id} className="sgroup" aria-labelledby={`sg-${each.id}`}>
+      <h2 id={`sg-${each.id}`} className="sgroup__title">{each.name}</h2>
+      {list(each.rows)}
+    </section>
+  ) : (
+    <Fold key={each.id} id={`sg-${each.id}`} title={each.name} sample={sampleTitles(each.id === "linked" ? each.rows.slice(2) : each.rows)}
+      open={folds.isOpen(each.id)} onToggle={() => folds.set(each.id, !folds.isOpen(each.id))}>
+      {list(each.rows)}
+    </Fold>
+  );
+  const linked = groups.filter((each) => each.id === "linked");
+  const added = groups.filter((each) => each.id !== "linked");
 
   return (
     <div className="page srcp">
       <h1 className="page__title">Sources</h1>
-      <p className="page__lede">
-        {EVIDENCE.intro(counts.amodei, counts.openai, counts.both, counts.added)} {EVIDENCE.strip}
-      </p>
-
-      <div className="srcp__tools">
-        <div className="seg" role="group" aria-label="Who linked the source">
-          {choices.map((choice) => (
-            <button key={choice.id} type="button" className="seg__side" aria-pressed={show === choice.id} onClick={() => setShow(choice.id)}>
-              {choice.label} <span className="count">{choice.n}</span>
-            </button>
-          ))}
-        </div>
-        <label className="srcp__filter">
-          <span className="srcp__filter-label">Filter</span>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={EVIDENCE.filter} />
-        </label>
+      <p className="page__lede">{EVIDENCE.intro}</p>
+      <div className="page__tools">
+        <input className="find" type="search" aria-label="Search the sources" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={EVIDENCE.filter} />
       </div>
-
-      <div className="srcp__list">
-        <div className="srow srow--head" aria-hidden="true">
-          <span className="srow__main">{EVIDENCE.source}</span>
-          {EDITIONS.map((id) => (
-            <span key={id} className={`srow__strip srow__strip--${id}`}>
-              <span>{corpus.short(id)}</span>
-              <span className="srow__headnote">{EVIDENCE.stripCount(corpus.editions[id].order.length)}</span>
-            </span>
-          ))}
+      {groups.length === 0 && <p className="srcp__empty">No source matches “{query}”.</p>}
+      <div className="srcp__list">{linked.map(groupRow)}</div>
+      {added.length > 0 && (
+        <div className="srcp__list">
+          <p className="srcp__added">{EVIDENCE.addedGroups}</p>
+          {added.map(groupRow)}
         </div>
-        {shown.length === 0 && shownCited.length === 0 && <p className="srcp__empty">No source matches “{query}”.</p>}
-        {inGroups(shown).map((group) => (
-          <section key={group.id} className="sgroup" aria-labelledby={`sg-${group.id}`}>
-            <h2 id={`sg-${group.id}`} className="sgroup__title">
-              {group.name} <span className="count">{group.rows.length}</span>
-            </h2>
-            <ul className="sgroup__rows">
-              {group.rows.map((row) => (
-                <Row key={row.id} row={row} open={row.id === selected} corpus={corpus} synthesis={synthesis} />
-              ))}
-            </ul>
-          </section>
-        ))}
-        {shownCited.length > 0 && (
-          <section className="sgroup" aria-labelledby="sg-cited">
-            <h2 id="sg-cited" className="sgroup__title">
-              {EVIDENCE.linkedOnly} <span className="count">{shownCited.length}</span>
-            </h2>
-            <p className="sgroup__note">
-              {EVIDENCE.linkedHelp}
-            </p>
-            <ul className="sgroup__rows">
-              {shownCited.map((row) => (
-                <Cited key={row.id} row={row} open={selected === row.id} corpus={corpus} />
-              ))}
-            </ul>
-          </section>
-        )}
-      </div>
+      )}
     </div>
   );
 }
@@ -427,103 +385,68 @@ function Locations({ row, children }: { row: SourceRow | CitedRow; children: Rea
   </>;
 }
 
-function Cited({ row, corpus, open }: { row: CitedRow; corpus: Corpus; open: boolean }) {
-  const toggle = () => navigate({ view: "sources", source: open ? undefined : row.id });
-  const sides = (["amodei", "openai"] as const)
-    .map((side) => ({ side, essay: corpus.editions[side], ids: row.sentence_ids.filter((sid) => corpus.editionOf(sid) === side) }))
-    .filter((each) => each.ids.length > 0);
+/** One source: its title opens the original, and the rest of the row opens what the site has on it. */
+function Row({ row, open, onToggle, corpus, synthesis }: { row: SourceRow | CitedRow; open: boolean; onToggle(): void; corpus: Corpus; synthesis: Synthesis }) {
+  const full = "linked_by" in row ? row : undefined;
+  const added = !full || isAdded(full);
+  const publisher = "publisher" in row && row.publisher ? row.publisher : host(row.url);
+  const about = full ? plain(full.kind) : row.party && PARTY[row.party].toLowerCase();
   return (
-    <li id={`src-${row.id}`} className="srow srow--cited" data-open={open ? "" : undefined} data-added="">
+    <li id={`src-${row.id}`} className={"srow" + (full ? "" : " srow--cited")} data-open={open ? "" : undefined} data-added={added ? "" : undefined}>
       <div
         className="srow__line"
         onClick={(event) => {
-          if (!(event.target as Element).closest("a, button")) toggle();
+          // The row opens the detail; its links and button keep their own action.
+          if (!(event.target as Element).closest("a, button")) onToggle();
         }}
       >
+        <button type="button" className="srow__more" aria-expanded={open} aria-controls={open ? `srcd-${row.id}` : undefined}
+          aria-label={`${open ? EVIDENCE.close : EVIDENCE.more}: ${row.title || addressWords(row.url)}`} onClick={onToggle}>
+          <span className="dis__mark" aria-hidden="true" />
+        </button>
         <div className="srow__main">
           <a className="out srow__title" href={row.url} target="_blank" rel="noopener">
             {row.title || addressWords(row.url)}
             <OutGlyph />
           </a>
           <span className="srow__meta">
-            <span>{row.publisher || host(row.url)}</span>
-            {row.party && <span>{PARTY[row.party].toLowerCase()}</span>}
+            <span>{publisher}</span>
+            {about && <span>{about}</span>}
             {row.date && <span>{dayWords(row.date)}</span>}
-            <span>{EVIDENCE.count(row.notes.length)}</span>
-            {row.event_ids?.length && <span>{EVIDENCE.events(row.event_ids.length)}</span>}
-            {row.map_uses?.length && <span>{MAP_EVIDENCE.arguments(row.map_uses.length)}</span>}
-            <button type="button" className="srow__more" aria-expanded={open} onClick={toggle}>
-              {open ? EVIDENCE.close : EVIDENCE.more}
-            </button>
+            {full && !added && <span>{provenanceWords(full, corpus.short)}</span>}
           </span>
         </div>
-        {sides.map(({ side, essay, ids }) => (
-          <div key={side} className={`srow__strip srow__strip--${side} srow__places`}>
-            <span className="srow__side">
-              <span className="sr-only">{corpus.short(side)}</span>
-              {byPlace(essay, ids).map(({ sid, label, count }) => (
-                <a key={sid} href={href({ view: "read", edition: side, sentence: sid, pane: "notes" })} title={`${count > 1 ? `${count} sentences, from: ` : ""}${firstWords(essay.text(sid))}`}>
-                  {label}
-                </a>
-              ))}
-            </span>
-          </div>
-        ))}
+        <span className="srow__places">
+          {EDITIONS.map((side) => {
+            const essay = corpus.editions[side];
+            const all = byPlace(essay, row.sentence_ids.filter((sid) => essay.position.has(sid)));
+            if (!all.length) return null;
+            return (
+              <span key={side} className="ev__side">
+                <span className="ev__essay" data-essay={side}>{corpus.short(side)}</span>
+                {all.slice(0, PLACES).map(({ sid, label, count }) => (
+                  <a key={sid} href={href({ view: "read", edition: side, sentence: sid, pane: "notes" })} aria-label={placeName(corpus.short(side), essay, sid)} title={`${count > 1 ? `${count} sentences, from: ` : ""}${firstWords(essay.text(sid))}`}>
+                    {label}
+                  </a>
+                ))}
+                {all.length > PLACES && <span title={TIMELINE.morePassages(all.length - PLACES)}>+{all.length - PLACES}</span>}
+              </span>
+            );
+          })}
+        </span>
       </div>
       {open && (
         <Locations row={row}>
-          <div className="sdetail sdetail--cited">
-            <PublishedArguments row={row} />
-            {row.event_ids?.length && <Events ids={row.event_ids} source={row.id} />}
-            <h3 className="sdetail__h">{EVIDENCE.uses} ({row.notes.length})</h3>
-            <NoteLinks source={row.id} notes={row.notes} corpus={corpus} />
-          </div>
+          {full ? <Detail row={full} corpus={corpus} synthesis={synthesis} /> : (
+            <div id={`srcd-${row.id}`} className="sdetail sdetail--cited">
+              <PublishedArguments row={row} />
+              {row.event_ids?.length && <Events ids={row.event_ids} source={row.id} />}
+              <h3 className="sdetail__h">{EVIDENCE.uses} ({row.notes.length})</h3>
+              <NoteLinks source={row.id} notes={row.notes} corpus={corpus} />
+            </div>
+          )}
         </Locations>
       )}
-    </li>
-  );
-}
-
-function Row({ row, open, corpus, synthesis }: { row: SourceRow; open: boolean; corpus: Corpus; synthesis: Synthesis }) {
-  const toggle = () => navigate({ view: "sources", source: open ? undefined : row.id }, { replace: false });
-  const provenance = provenanceWords(row, corpus.short);
-  const added = isAdded(row);
-  return (
-    <li id={`src-${row.id}`} className="srow" data-open={open ? "" : undefined} data-added={added ? "" : undefined}>
-      <div
-        className="srow__line"
-        onClick={(event) => {
-          // The row body opens the detail; its links and button keep their own action.
-          if (!(event.target as Element).closest("a, button")) toggle();
-        }}
-      >
-        <div className="srow__main">
-          <a className="out srow__title" href={row.url} target="_blank" rel="noopener">
-            {row.title}
-            <OutGlyph />
-          </a>
-          <span className="srow__meta">
-            <span>{host(row.url)}</span>
-            <span>{plain(row.kind)}</span>
-            {row.finding_ids.length > 0 && <span>{plural(row.finding_ids.length, "finding")}</span>}
-            {row.notes.length > 0 && <span>{EVIDENCE.count(row.notes.length)}</span>}
-            {row.event_ids?.length && <span>{EVIDENCE.events(row.event_ids.length)}</span>}
-            {row.map_uses?.length && <span>{MAP_EVIDENCE.arguments(row.map_uses.length)}</span>}
-            <span className="srow__prov" data-added={added ? "" : undefined}>
-              {provenance}
-            </span>
-            <button type="button" className="srow__more" aria-expanded={open} aria-controls={`srcd-${row.id}`} onClick={toggle}>
-              {open ? EVIDENCE.close : EVIDENCE.more}
-            </button>
-          </span>
-        </div>
-        {EDITIONS.map((edition) => (
-          <div key={edition} className={`srow__strip srow__strip--${edition}`}>
-            <Strip edition={corpus.editions[edition]} editionId={edition} lit={row.sentence_ids} />
-          </div>
-        ))}
-      </div>
-      {open && <Locations row={row}><Detail row={row} corpus={corpus} synthesis={synthesis} /></Locations>}
     </li>
   );
 }

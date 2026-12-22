@@ -1,0 +1,73 @@
+/* The questions card (AskCard.tsx): a few plain rows over the page, on the site's raised surface. */
+
+.askcard {
+  position: fixed;
+  z-index: 60;
+  width: max-content;
+  min-width: 17rem;
+  max-width: min(27rem, calc(100vw - 24px));
+  padding: 0.35rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-l);
+  background: var(--raised);
+  box-shadow: var(--shadow-sheet);
+  font-family: var(--font-sans);
+  visibility: hidden;
+}
+
+/* With less motion asked for, every property takes a millisecond to change (styles/base.css): the
+   card's rows would still be hidden, and refuse the focus, at the moment the card opens. */
+.askcard,
+.askcard__row {
+  transition-property: none;
+}
+
+.askcard[data-placed] {
+  visibility: visible;
+  animation: askcard-in var(--t-press) var(--ease-out);
+}
+
+@keyframes askcard-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.askcard__row {
+  display: block;
+  width: 100%;
+  padding: 0.58rem 0.8rem;
+  border: 0;
+  border-radius: calc(var(--radius-l) - 0.35rem);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  text-align: left;
+  text-wrap: pretty;
+  cursor: pointer;
+}
+
+.askcard__row:is(:hover, :focus-visible) {
+  outline: none;
+  background: color-mix(in oklab, var(--lit-line) 22%, transparent);
+}
+
+/* The thing asked about stays marked while its card is open. */
+.essay .s[data-ask] {
+  background: var(--pin-wash);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .askcard[data-placed] {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .askcard__row:is(:hover, :focus-visible) {
+    outline: 2px solid Highlight;
+  }
+}

@@ -12,9 +12,11 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator, Protocol, TypedDict
 
+from .argdown import essay_map, quotation
+
 SCHEMA = "frontier-reader.bundle.v1"
 MANIFEST_NAME = "manifest.json"
-_OBJECT_PATH = re.compile(r"objects/([0-9a-f]{64})\.(json|md)")
+_OBJECT_PATH = re.compile(r"objects/([0-9a-f]{64})\.(json|md|argdown)")
 _DOCUMENTS = ("graph", "comparison", "synthesis", "glossary", "primer", "search", "sources", "timeline")
 
 
@@ -223,17 +225,18 @@ def _context(statement: dict[str, Any], links: dict[str, Any]) -> dict[str, Any]
     }
 
 
+def _essay_order(sections: list[dict]) -> list[str]:
+    """The sentences of one essay as they come on the page, with its footnotes after the text."""
+    blocks = [block for section in sections for block in section["blocks"]]
+    notes = {k: v for section in sections for k, v in section["footnotes"].items()}
+    blocks.extend(sorted(notes.values(), key=lambda note: note["number"]))
+    return list(dict.fromkeys(sid for block in blocks for sid in block["sentence_ids"]))
+
+
 def _bibliography(catalog: dict[str, Any], sections: list[dict] | None = None) -> dict[str, Any]:
     """Keep the author's links and the first place each added source appears in this essay."""
     fields = ("id", "title", "url", "kind", "party", "essay_of", "linked_by")
-    order = {}
-    if sections is not None:
-        blocks = [block for section in sections for block in section["blocks"]]
-        notes = {k: v for section in sections for k, v in section["footnotes"].items()}
-        blocks.extend(sorted(notes.values(), key=lambda note: note["number"]))
-        for block in blocks:
-            for sid in block["sentence_ids"]:
-                order[sid] = len(order)
+    order = {} if sections is None else {sid: i for i, sid in enumerate(_essay_order(sections))}
     sources = []
     for row in catalog["sources"]:
         entry = {k: row[k] for k in fields if k in row}
@@ -272,11 +275,12 @@ def _citation_index(catalog: dict[str, Any]) -> dict[str, Any]:
 def _statement_bytes(statement: dict[str, Any], positions: dict[str, int]) -> bytes:
     """Keep both positions and the quotations here. Dated accounts live once per comparison."""
     # A position names a row in this manifest's immutable timeline. URLs still use stable IDs.
-    statement = dict(statement)
+    # The essay's entry in the manifest carries the hash and address every sentence was checked against.
+    statement = {k: v for k, v in statement.items() if k not in ("source_check", "source_line")}
     statement["event_positions"] = {kind: [positions[key] for key in ids]
                                     for kind, ids in statement.pop("events").items()}
     if statement.get("comparisons"):
-        points = [{k: v for k, v in row.items() if k != "elsewhere"} for row in statement["comparisons"]]
+        points = [{k: v for k, v in row.items() if k not in ("elsewhere", "answer")} for row in statement["comparisons"]]
         statement = {**statement, "comparisons": points}
     # The map and search load the shared graph. The small graph beside the
     # essay needs only the short reading and the references, once per edge.
@@ -317,6 +321,8 @@ def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
             sections = {}
             bibliographies = {}
             originals = {}
+            argdown = {}
+            graph = corpus.full_graph()
             for edition_id, section_ids in editions.items():
                 shards = {}
                 edition_shards = []
@@ -341,9 +347,14 @@ def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
                 bibliography = _bibliography(source_catalog, edition_shards)
                 bibliographies[edition_id] = _put_object(objects, _json_bytes(bibliography), "json")
                 originals[edition_id] = _put_object(objects, corpus.source_bytes(edition_id), "md")
+                # The record beneath the revision doesn't say who states a link, so it has no map to download.
+                if all("basis" in edge for edge in graph["edges"]):
+                    texts = {sid: quotation(corpus.statement(sid)) for sid in _essay_order(edition_shards)}
+                    argdown[edition_id] = _put_object(
+                        objects, essay_map(catalog, graph, texts, edition_id).encode("utf-8"), "argdown")
 
             documents = {
-                "graph": corpus.full_graph,
+                "graph": lambda: graph,
                 "comparison": corpus.comparison,
                 "synthesis": corpus.synthesis,
                 "glossary": corpus.glossary,
@@ -361,6 +372,7 @@ def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
                 "statement_index": _put_object(objects, _json_bytes(statements), "json"),
                 "source_index": _put_object(objects, _json_bytes(sources), "json"),
                 "originals": originals,
+                "argdown": argdown,
                 **{
                     name: _put_object(objects, _json_bytes(read_document()), "json")
                     for name, read_document in documents.items()
@@ -454,6 +466,7 @@ def _bundle_snapshot(output: Path) -> tuple[dict[str, Any], bytes, dict[str, Des
                 for sid, ref in read_json(manifest.get("context_index"), "context index").items():
                     contexts[sid] = admit(ref, "json", f"context {sid}")
             statement_index = {}
+            texts = {}
             for key, value in read_json(manifest.get("statement_index"), "statement index").items():
                 descriptor = _descriptor(value, "json", f"statement {key}")
                 row = _json_mapping(read_object(descriptor), f"statement {key}")
@@ -473,6 +486,11 @@ def _bundle_snapshot(output: Path) -> tuple[dict[str, Any], bytes, dict[str, Des
                     if hashlib.sha256(expected).hexdigest() != contexts[key]["sha256"]:
                         raise BundleError(f"Context differs from statement or citations for {key}")
                 statement_index[key] = descriptor
+                if "argdown" in manifest:
+                    try:
+                        texts[key] = quotation(row)
+                    except (KeyError, TypeError) as exc:
+                        raise BundleError(f"Invalid text or footnote marks for {key}") from exc
             if not links.keys() <= statement_index.keys():
                 raise BundleError("Citation refers to an unknown sentence")
             if "context_index" in manifest and contexts.keys() != statement_index.keys():
@@ -482,6 +500,11 @@ def _bundle_snapshot(output: Path) -> tuple[dict[str, Any], bytes, dict[str, Des
                     raise BundleError(f"Source object identity mismatch for {key}")
             for name in _DOCUMENTS:
                 admit(manifest.get(name), "json", name)
+            # Exports made before the map could be downloaded have no Argdown files.
+            maps = _mapping(manifest.get("argdown", {}), "argdown")
+            if maps and maps.keys() != editions.keys():
+                raise BundleError("Argdown files differ from catalogue editions")
+            graph = read_json(manifest["graph"], "graph") if maps else {}
 
             for edition_id, section_ids in editions.items():
                 descriptor = admit(originals[edition_id], "md", f"original {edition_id}")
@@ -511,6 +534,11 @@ def _bundle_snapshot(output: Path) -> tuple[dict[str, Any], bytes, dict[str, Des
                     actual = read_json(bibliographies[edition_id], f"bibliography for {edition_id}")
                     if actual != _bibliography(catalog, [edition_shards[key] for key in section_ids]):
                         raise BundleError(f"Bibliography differs from the source catalogue for {edition_id}")
+                if maps:
+                    order = _essay_order([edition_shards[key] for key in section_ids])
+                    written = essay_map(manifest["catalog"], graph, {sid: texts[sid] for sid in order}, edition_id)
+                    if read_object(_descriptor(maps[edition_id], "argdown", f"map of {edition_id}")) != written.encode("utf-8"):
+                        raise BundleError(f"Argdown file differs from the map for {edition_id}")
 
     return manifest, manifest_bytes, allowed
 

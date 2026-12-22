@@ -1,155 +1,91 @@
-/* The small graph under the notes. A canvas that pans and zooms and never scrolls (after the
-   Library's map/focus-graph.css). It reads left to right: what backs the claim, the claim, what
-   it leads to. A card is a title; a group's heading names the relation. */
+/* The Graph tab's drawing (LocalGraph.tsx): the claim, the claims linked to it, and one line to each. */
 
 .lg {
-  position: relative;
-  height: 100%;
-  overflow: hidden;
-  touch-action: none;
-  cursor: grab;
-  user-select: none;
-  /* A plain well under the drawing: the cards and lines carry it, not a dotted ground. */
-  background-color: var(--ground);
-}
-
-.lg.is-panning {
-  cursor: grabbing;
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
 }
 
 .lg__world {
-  position: absolute;
-  top: 0;
-  left: 0;
+  position: relative;
   display: grid;
-  grid-template-columns: fit-content(38%) auto fit-content(38%);
-  column-gap: 32px;
+  grid-template-columns: repeat(3, minmax(0, 27rem));
+  column-gap: 3.5rem;
+  align-content: center;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  padding: 8px 14px;
-  transform-origin: 0 0;
-  will-change: transform;
+  min-height: 100%;
+  padding: 1.25rem var(--pane-inset);
 }
 
-.lg__world[data-shape="before"],
-.lg__world[data-shape="after"] {
-  grid-template-columns: fit-content(56%) auto;
-}
-
-.lg__world[data-shape="after"] {
-  grid-template-columns: auto fit-content(56%);
+.lg__world:is([data-shape="before"], [data-shape="after"]) {
+  grid-template-columns: minmax(0, 28rem) minmax(0, 28rem);
 }
 
 .lg__world[data-shape="lone"] {
-  grid-template-columns: auto;
+  grid-template-columns: minmax(0, 28rem);
 }
 
 .lg__col {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  /* Fit measures these columns. Keep enough space for each title’s longest word. */
-  min-width: min-content;
-}
-
-/* The claim in the middle and the group under it are one width, so a line into or out of the claim
-   never crosses the group. */
-.lg__col--mid {
-  align-items: stretch;
-  gap: 14px;
-}
-
-/* A group: the relation in words over the claims that stand in it. */
-.lg__group {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+  display: grid;
+  gap: clamp(1.1rem, 2.6cqi, 1.9rem);
   min-width: 0;
-  padding: 5px 6px 6px;
-  border: 1px solid var(--rule-strong);
-  border-radius: calc(var(--radius-card) + 3px);
-  background: color-mix(in oklab, var(--surface) 72%, transparent);
+}
+
+/* The claims under the claim in the middle hang from it, clear of the lines that come down to them. */
+.lg__col--mid > .lg__group {
+  margin-left: 36px;
+}
+
+/* One under the other where three columns would be too narrow to read. A line runs down the left from
+   the claims above, and down the right to the claims below. */
+@container (max-width: 640px) {
+  .lg__world:is([data-shape], [data-shape="before"], [data-shape="after"], [data-shape="lone"]) {
+    grid-template-columns: minmax(0, 27rem);
+    row-gap: 1.5rem;
+    padding-inline: calc(max(var(--pane-inset), 1.75rem) + 4px);
+  }
+}
+
+.lg__group {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
 .lg__label {
-  margin: 0 2px;
+  margin: 0;
   color: var(--ink-2);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.lg__group[data-group="compare"] {
-  border-color: var(--comparison);
-  --lit-line: var(--comparison);
+  font-size: var(--fs-label);
+  line-height: 1.3;
 }
 
 .lg__group[data-group="compare"] .lg__label {
   color: var(--comparison);
 }
 
-.lg__cards {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-/* A tall drawing in a wide frame: a group of several claims stands in two columns (LocalGraph's fit). */
-.lg__world[data-paired] .lg__cards[data-many] {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(min-content, 1fr));
-}
-
-.lg__world[data-paired] {
-  grid-template-columns: fit-content(46%) auto fit-content(46%);
-}
-
-.lg__world[data-paired][data-shape="before"] {
-  grid-template-columns: fit-content(64%) auto;
-}
-
-.lg__world[data-paired][data-shape="after"] {
-  grid-template-columns: auto fit-content(64%);
-}
-
-/* The claims a group has no room for are on the whole map. */
-.lg__more {
-  margin: 0 2px;
-  color: var(--ink-2);
-  font-size: var(--fs-xs);
-  line-height: 1.2;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
-  text-underline-offset: 0.16em;
-  white-space: nowrap;
-}
-
-.lg__more:hover {
-  color: var(--ink);
-}
-
-/* A card is as wide as its title when its column has the room, so the title is on one line. */
 .lg__card {
-  min-width: min-content;
-  max-width: 21rem;
-  padding: 0.34rem 0.6rem 0.38rem 0.8rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.55em 0.8em 0.6em 1em;
+  font-size: var(--fs-card);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-decoration: none;
 }
 
 .lg__card .claim__title {
-  min-width: min-content;
-  font-size: 0.875rem;
-  line-height: 1.22;
+  font-size: 1em;
+  line-height: 1.28;
+}
+
+.lg__group[data-group="compare"] .lg__card {
+  border-color: var(--comparison);
 }
 
 .lg__subject {
-  max-width: 21rem;
-  padding: 0.5rem 0.75rem 0.55rem 0.95rem;
-}
-
-.lg__subject .claim__title {
-  font-size: 0.9375rem;
+  cursor: default;
 }
 
 /* The claim of the sentence in hand, while another claim is in the middle: the way back. */
@@ -159,68 +95,21 @@
 }
 
 .lg__wires {
-  width: 100%;
-  height: 100%;
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
   pointer-events: none;
 }
 
-/* The fitter measures several trial widths within one frame. Keep these
-   coordinates synchronous even when the reduced-motion rule sets a duration
-   on every element. The overlay and cards use the same CSS-pixel space. */
-.lg__world,
-.lg__wires,
-.lg__wires path {
-  transition-property: none;
+/* The lines are measured from the cards: they follow a new layout at once. */
+.lg__wires * {
+  transition: none;
 }
 
-.lg__tools {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  display: flex;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-m);
-  background: var(--surface);
-  opacity: 0;
-  transition: opacity var(--t-hover) var(--ease-out);
-}
-
-/* The zoom tools stay out of the drawing until the reader has moved it and may want Fit, or the
-   keyboard is on them. Dragging, the wheel and a pinch need no button. */
-.lg__tools:focus-within,
-.lg[data-moved] .lg__tools {
-  opacity: 1;
-}
-
-.lg:not([data-moved]) .lg__tools:not(:focus-within) {
-  pointer-events: none;
-}
-
-.lg__tool {
-  min-width: 1.5rem;
-  height: 1.5rem;
-  padding: 0 0.35rem;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--ink-2);
-  font-size: var(--fs-ui);
-  line-height: 1;
-  cursor: pointer;
-}
-
-.lg__tool:hover {
-  background: color-mix(in oklab, var(--ink) 7%, transparent);
-  color: var(--ink);
-}
-
-.lg__tool--word {
-  font-size: var(--fs-sm);
+.lg .wire[data-rel="comparison"] {
+  stroke-width: 2;
 }
 
 .lg__word {

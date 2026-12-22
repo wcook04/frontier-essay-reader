@@ -2,13 +2,17 @@
 
 import type { Bears, Party, PrimerReader, ReaderKind, Relation, SentenceKind, Stance, Status, TermKind } from "./api";
 
+/** The guided tour, by the name it has in a phone's menu. */
+export const HOW_TO = "How to use this site";
+
 export const READING = {
-  inShort: "In short",
+  original: "Read the original",
+  fivePoints: (count: string) => `Our ${count}-point summary`,
   summaryOf: (name: string) => `This site’s summary of ${name}’s essay.`,
-  start: "Select a sentence to read its explanation.",
   credit: "Notes written for this site with AI assistance.",
   mobileStart: "Select a sentence for this site’s notes, written with AI assistance.",
-  keys: "Shortcuts",
+  phoneStart: "Tap a sentence to read this site’s notes on it, written with AI assistance.",
+  singleKeys: "Use the letter, number, / and ? keys",
   contents: "Contents",
   topics: "Topics",
   whereTip: "Show the contents and the topics",
@@ -23,10 +27,41 @@ export const READING = {
   claims: "The claims this sentence makes",
   back: "Back to the sentence",
   backTip: "Back to the sentence you were reading and its claim (Esc)",
-  showWords: "Show the words it backs",
-  hideWords: "Hide the words it backs",
-  showQuestions: "Show the questions it answers",
-  hideQuestions: "Hide the questions it answers",
+  words: "What this source is cited for",
+  answers: "The questions it answers",
+  madeAt: "In the essay at",
+  moreClaims: (n: number) => (n === 1 ? "Show one more claim" : `Show ${n} more claims`),
+  more: "More on this sentence",
+  less: "Show less",
+  simply: "In simpler words.",
+  /** The mark in the margin beside the sentence in hand, where the other essay speaks to the same point. */
+  otherEssay: (name: string) => `${name}’s essay`,
+  close: "Close the notes",
+  open: "Show the notes",
+  /** Said to a screen reader when the reader changes the sentence or the tab. */
+  notesFor: (place: string, tab: string) => `Notes for ${place}, ${tab}`,
+};
+
+/** How far a claim on the map stands from the essay, said once under the claim. */
+export const WORDING = {
+  stated: (who: string) => `${who} says this almost word for word.`,
+  reworded: (who: string) => `Our wording of one passage in ${who}’s essay.`,
+  gathered: (who: string) => `Our summary of several passages in ${who}’s essay.`,
+  supplied: (who: string) => `Partly our own reading of ${who}’s essay.`,
+  comment: "Our comment",
+};
+
+/** The questions card (ask/AskCard.tsx): a few rows, each a question whose answer opens in the panel. */
+export const ASK = {
+  about: (title: string) => `Questions about ${title}`,
+  sentence: "this sentence",
+  claim: "this claim",
+  plain: "Can you put this more simply?",
+  argument: "How does this fit the argument?",
+  other: (name: string) => `What does ${name} say about this?`,
+  wording: (name: string) => `Where does ${name} say this?`,
+  links: "What supports this, and what does it support?",
+  published: "What has been published for and against it?",
 };
 
 /** "reported_action" → "Reported action". */
@@ -42,39 +77,37 @@ export const plain = (code: string): string => {
 export const STATUS: Record<Status, { label: string; says: string }> = {
   documented: { label: "On the record", says: "The cited document establishes this." },
   attributed: { label: "Stated by the source", says: "The cited document shows that a person, company or institution said this." },
-  qualified: { label: "With a caveat", says: "The evidence holds within the limits described here." },
+  qualified: { label: "With a caveat", says: "The source supports this only under the conditions given here." },
   open: { label: "Unresolved", says: "The cited documents leave this question open." },
 };
 /** How far a note's source goes, in a few plain words, with one sentence on what that means. */
 export const NOTE_STATUS: Record<"on_record" | "stated" | "caveat" | "open" | "background", { label: string; says: string }> = {
   on_record: { label: "On the record", says: "A public record, law, filing or publication documents this." },
   stated: { label: "Their own account", says: "The source is the person or organisation concerned, describing itself or its plans." },
-  caveat: { label: "With a caveat", says: "The source supports this within the limits the note describes." },
+  caveat: { label: "With a caveat", says: "The source supports this only under the conditions the note gives." },
   open: { label: "Unresolved", says: "The sources leave this question open." },
-  background: { label: "Background", says: "Context for the sentence. It neither supports nor challenges it." },
+  background: { label: "Background", says: "Information that helps you follow the sentence. It isn’t evidence for or against it." },
 };
 
 export const STATUS_ORDER: Status[] = ["documented", "attributed", "qualified", "open"];
 
-export const STANCE_ORDER: Stance[] = ["disagree", "differently", "amodei_only", "openai_only", "agree"];
-
-/** How the essays stand on a point: the words beside a point, and the heading for a group of them. */
-export const STANCE: Record<Stance, { label: string; heading: string }> = {
-  disagree: { label: "They disagree", heading: "They disagree" },
-  differently: { label: "They differ", heading: "They differ" },
-  amodei_only: { label: "Only Amodei proposes this", heading: "Only Amodei proposes" },
-  openai_only: { label: "Only OpenAI proposes this", heading: "Only OpenAI proposes" },
-  agree: { label: "They agree", heading: "They agree" },
+/** How the essays stand on a point: the words beside it on the map. */
+export const STANCE: Record<Stance, { label: string }> = {
+  disagree: { label: "They want different things" },
+  differently: { label: "Each gives its own answer" },
+  amodei_only: { label: "Only Amodei proposes this" },
+  openai_only: { label: "Only OpenAI proposes this" },
+  agree: { label: "They agree" },
 };
 
 /** What a sentence is doing, in a word or two, with one line on how to read a sentence of that kind. */
 export const SENTENCE_KIND: Record<SentenceKind, { label: string; says: string }> = {
-  fact: { label: "Statement of fact", says: "A claim about the world that records can be checked against." },
-  own_report: { label: "The author’s own account", says: "The author reports what their own company did or plans. Other records may or may not confirm it." },
-  forecast: { label: "Forecast", says: "A prediction. Evidence can make it more or less likely and cannot yet settle it." },
-  proposal: { label: "Proposal", says: "Something the author wants done. The notes cover how it would work and what others say about it." },
-  argument: { label: "Argument", says: "A step of reasoning. The notes cover the reasons given for it and where people dispute it." },
-  value: { label: "Statement of values", says: "What the author thinks matters. Evidence does not prove or disprove it." },
+  fact: { label: "Statement of fact", says: "The author says something is true. You can compare it with public records." },
+  own_report: { label: "The author’s own account", says: "The author reports what their own company did or plans. Outside records may not confirm it." },
+  forecast: { label: "Forecast", says: "The author predicts something. Evidence can make it more or less likely, but nobody can know yet." },
+  proposal: { label: "Proposal", says: "The author wants something done. The notes explain how it would work and what other people say about it." },
+  argument: { label: "Argument", says: "The author gives a reason for something. The notes explain the reason and who disputes it." },
+  value: { label: "Statement of values", says: "The author says what they think matters. Evidence can’t prove or disprove it." },
   definition: { label: "Definition", says: "The author says what a word or phrase means here." },
   transition: { label: "Linking sentence", says: "It moves the essay from one point to the next and makes no claim of its own." },
 };
@@ -82,10 +115,10 @@ export const SENTENCE_KIND: Record<SentenceKind, { label: string; says: string }
 /** How a note bears on its sentence. The order is the order the groups are listed in, and is not a ranking. */
 export const BEARS_ORDER: Bears[] = ["supports", "complicates", "against", "background"];
 export const BEARS: Record<Bears, { label: string; says: string }> = {
-  supports: { label: "Supports", says: "A source that backs the sentence, within the limits the note gives." },
-  complicates: { label: "Complicates", says: "A source that adds a condition, a limit or a missing step." },
-  against: { label: "Cuts against", says: "A source that points the other way." },
-  background: { label: "Background", says: "What you need to know to follow the sentence. It takes no side." },
+  supports: { label: "Supports", says: "The source is evidence for the sentence, with any conditions the note gives." },
+  complicates: { label: "Adds a condition", says: "The source gives a condition, a limit or a step that the sentence doesn’t mention." },
+  against: { label: "Disagrees", says: "The source gives evidence or an argument against the sentence." },
+  background: { label: "Background", says: "Information that helps you follow the sentence. It isn’t evidence for or against it." },
 };
 
 /** The kind of reader a question under a sentence is for. A question for any reader has no tag. */
@@ -134,7 +167,9 @@ export const PARTY: Record<Party, string> = {
 export const RELATION: Record<Relation, { name: string; incoming: string; outgoing: string; above: string; below: string }> = {
   supports: { name: "Supports", incoming: "Is supported by", outgoing: "Supports", above: "Supports", below: "Supported by" },
   motivates: { name: "Motivates", incoming: "Is motivated by", outgoing: "Motivates", above: "Motivates", below: "Motivated by" },
-  qualifies: { name: "Caveat", incoming: "Has a caveat in", outgoing: "Is a caveat on", above: "A caveat on", below: "Caveats" },
+  carries_out: { name: "Way to do it", incoming: "Could be done by", outgoing: "Is a way to do", above: "A way to do", below: "Ways to do it" },
+  part_of: { name: "Part", incoming: "Has as a part", outgoing: "Is part of", above: "Part of", below: "Parts of it" },
+  qualifies: { name: "Limits", incoming: "Is limited by", outgoing: "Limits", above: "Limits", below: "Limited by" },
   illustrates: { name: "Example", incoming: "Has an example in", outgoing: "Is an example of", above: "An example of", below: "Examples" },
   addresses: { name: "Answer", incoming: "Is answered by", outgoing: "Answers", above: "Answers", below: "Answered by" },
   complements: { name: "Goes with", incoming: "Goes with", outgoing: "Goes with", above: "Goes with", below: "Goes with" },
@@ -179,21 +214,19 @@ export const EVIDENCE = {
   match: (shown: number, count: number) => `${shown} of ${count}`,
   from: "You came from here",
   linked: "Open the original",
-  linkedOnly: "Other sources cited beside the essays",
-  linkedHelp: "These are listed by site. Open Details to find the passage that cites each one.",
+  /** The same words with the source's name, for a screen reader's list of links. */
+  openOf: (title: string) => `Where this source is used: ${title}`,
+  openInSources: "Open in Sources",
+  openInSourcesOf: (title: string) => `Open in Sources: ${title}`,
   places: "Where the source appears",
   noUses: "Background reading",
   kind: { note: "Research note", question: "Question", phrase: "Explanation" },
-  count: (n: number) => n === 1 ? "1 citation" : `${n} citations`,
-  events: (n: number) => n === 1 ? "1 event" : `${n} events`,
   more: "Details",
   close: "Close",
   filter: "Title, author, site or passage",
-  source: "Source",
-  strip: "Coloured marks link to sentences. Gaps separate sections.",
-  stripCount: (n: number) => `${n} sentences`,
-  intro: (amodei: number, openai: number, shared: number, extra: number) =>
-    `Amodei links to ${amodei} sources. OpenAI links to ${openai === 1 ? "one" : openai}${shared === openai && openai === 1 ? " of them" : ""}. We’ve included both essays and ${extra} other sources. Select a title to read the original or Details to see where it’s cited.`,
+  intro: "What the essays link to, and what we added to explain and check them. Select a title to read the original, or the rest of the row to see where it is used.",
+  linkedGroup: "The essays and what they link to",
+  addedGroups: "Added for this site",
 };
 
 export const MAP_SHORT = "Map";
@@ -213,44 +246,44 @@ export const INTERVIEWS = {
   abram: {
     source: "amodei-cleo-abram-2026-12-17",
     title: "Amodei with Cleo Abram",
-    intro: "How would we know if a rule actually slowed a lab down? Cleo Abram asks Dario Amodei on 10 December, a week before publication.",
+    intro: "Cleo Abram interviewed Dario Amodei on 10 December, a week before the video came out. They discuss the risks of AI, and how anyone could tell whether a rule had slowed a lab down.",
     parts: [
-      [0, "Why build a system you can’t fully explain?"],
-      [303, "Does a race for safety speed everyone up?"],
-      [717, "Four reasons for the same risk"],
-      [993, "What changed in February?"],
-      [1158, "Which ideas have survived a test?"],
-      [1932, "Who can make the trade for everyone?"],
-      [2711, "What should the public hear?"],
-      [2914, "How would we know a limit worked?"],
-      [3146, "Who bears responsibility?"],
+      [0, "Building systems nobody can fully explain"],
+      [303, "Whether a race on safety speeds everyone up"],
+      [717, "How big the risk is, and when to train"],
+      [993, "The February change to Anthropic’s policy"],
+      [1158, "Research ideas and which have been tested"],
+      [1932, "Who decides for everyone"],
+      [2711, "What the public should be told"],
+      [2914, "How to tell whether a limit worked"],
+      [3146, "Claude’s welfare, and who is responsible"],
     ],
   },
   inside: {
     source: "inside-anthropic-conjectures",
     title: "Inside Anthropic",
-    intro: "A producer returns to the scientists behind Claude Conjectures. They have hundreds of leads. What became of the one they discussed last time?",
+    intro: "A producer returns to the scientists behind Claude Conjectures and asks what became of the idea they discussed last time.",
     parts: [
       [0, "How an idea reaches a scientist"],
-      [259, "How important would it be if true?"],
-      [395, "What happened to the first lead?"],
+      [259, "How the ideas are scored"],
+      [395, "What happened to the first idea"],
     ],
   },
   amodei: {
     source: "amodei-60-minutes-extended",
     title: "Amodei on 60 Minutes",
-    intro: "How much can Dario Amodei decide for himself if other labs keep going? Ross Douthat asks him about decisions he has already faced.",
+    intro: "Ross Douthat asks Dario Amodei about decisions he has already faced, and how much he can decide alone if other labs keep going.",
     parts: [
-      [0, "Why work on AI?"],
-      [1140, "Who benefits first?"],
-      [1795, "Who should hear a warning?"],
-      [2111, "Can a rival become a partner?"],
-      [2428, "Who can slow the work down?"],
-      [2953, "What would count as safe enough?"],
-      [3651, "What could the best model do?"],
-      [3822, "Advice and authority"],
-      [4110, "Giving up control by choice"],
-      [4622, "A story with one hero?"],
+      [0, "Why Amodei works on AI"],
+      [1140, "Medicine, and who benefits first"],
+      [1795, "Telling the government about a security flaw"],
+      [2111, "The race with China, and agreements"],
+      [2428, "Slowing the work down"],
+      [2953, "What would be safe enough"],
+      [3651, "What the company with the best model could do"],
+      [3822, "Claude’s advice and people’s decisions"],
+      [4110, "Handing decisions to AI by choice"],
+      [4622, "How Amodei wants to be judged"],
     ],
   },
   openai: { source: "a16z-altman-dec-2026", title: "Altman on a16z" },
@@ -258,16 +291,16 @@ export const INTERVIEWS = {
   clark: {
     source: "clark-sky-news-2026-12-15",
     title: "Jack Clark on Sky News",
-    intro: "Who decides when a model can start building its successor? Rowland Manthorpe asks Anthropic co-founder Jack Clark what he expects in 2027 and which decisions he would keep in human hands.",
+    intro: "Rowland Manthorpe asks Anthropic co-founder Jack Clark what he expects in 2027 and which decisions he would keep in human hands.",
     parts: [
-      [0, "Why keep building?"],
-      [208, "Who chooses the next experiment?"],
-      [393, "Does safety depend on being ahead?"],
-      [523, "What could happen in two years?"],
-      [637, "How much power should governments have?"],
-      [881, "What happens to jobs?"],
-      [974, "Who controls access?"],
-      [1216, "What does Claude’s behaviour tell us?"],
+      [0, "Why Anthropic keeps building"],
+      [208, "Who chooses the next experiment"],
+      [393, "Whether safety depends on being ahead"],
+      [523, "The risk of extinction or many deaths"],
+      [637, "How much power governments should have"],
+      [881, "What happens to jobs"],
+      [974, "Britain’s access, and models anyone can download"],
+      [1216, "Claude’s behaviour and character"],
     ],
   },
 } satisfies Record<string, ReadingGuide>;
@@ -276,15 +309,15 @@ const AGENT_REPORT = {
   source: "anthropic-scaling-agents-pdf",
   article: "anthropic-scaling-agents",
   title: "Scaling agents at Anthropic",
-  intro: "What can a lab finish sooner by running more copies of the model it already has? The Anthropic Institute’s 15 December report follows teams at work and tests them on the same tasks.",
+  intro: "The Anthropic Institute’s 15 December report follows teams of AI agents at work, and measures how much sooner a larger team finishes the same task.",
   parts: [
-    [1, "Who is doing the work?"],
-    [7, "When the team makes more work"],
-    [9, "What counts as a week of work?"],
-    [12, "Two ways to measure speed"],
-    [16, "What can improve during a wait?"],
-    [17, "How much sooner can scientists finish?"],
-    [20, "Who checks the work?"],
+    [1, "How many agents Anthropic uses, and for what"],
+    [7, "How agents and people work together"],
+    [9, "How long the agents’ tasks are"],
+    [12, "How much faster larger teams finish"],
+    [16, "What can improve during a wait"],
+    [17, "How much sooner scientists finish"],
+    [20, "How mistakes are found"],
   ],
 } satisfies ReadingGuide;
 
@@ -292,70 +325,70 @@ export const REPORTS: ReadingGuide[] = [
   {
     source: "anthropic-alignment-evaluations",
     title: "Anthropic’s alignment evaluations",
-    intro: "If a model stops cheating, its scores should improve. What would the scores look like if it just got better at hiding it? Anthropic compares four kinds of test with what its monitors catch at work.",
+    intro: "Anthropic compares four kinds of test with what its monitors catch when the model does real work. A better score could mean the model misbehaves less, or that it hides it better.",
     sections: [
-      ["Introduction", "introduction", "What does Anthropic test for?", 1],
-      ["Deployment replay evaluations", "deployment-replay-evaluations", "Which jobs get a second try?", 2],
-      ["Simulating the deployment environment", "simulating-the-deployment-environment", "Can the model tell it’s a replay?", 2.1],
-      ["Potential sources of bias in replay evaluations", "potential-sources-of-bias-in-replay-evaluations", "Whose mistakes are on the test?", 2.2],
-      ["Automated auditing", "automated-auditing", "What can an auditor draw out?", 3],
-      ["Static targeted evaluations", "static-targeted-evaluations", "How much does a near-perfect score tell us?", 4],
-      ["Held-out alignment training tasks", "heldout-alignment-training-tasks", "A new task in a familiar setting", 5],
-      ["Are models that score better on alignment evaluations actually more aligned?", "are-models-that-score-better-on-alignment-evaluations-actually-more-aligned", "Do the results hold up at work?", 6],
-      ["Do our evaluations overstate progress?", "do-our-evaluations-overstate-progress", "What could the tests miss?", 6.1],
-      ["Conclusion", "conclusion", "When is the evidence strong enough to proceed?", 7],
+      ["Introduction", "introduction", "The four kinds of test", 1],
+      ["Deployment replay evaluations", "deployment-replay-evaluations", "Replaying past jobs with a new model", 2],
+      ["Simulating the deployment environment", "simulating-the-deployment-environment", "Whether the model can tell it’s a replay", 2.1],
+      ["Potential sources of bias in replay evaluations", "potential-sources-of-bias-in-replay-evaluations", "How a replay can favour one model", 2.2],
+      ["Automated auditing", "automated-auditing", "One model testing another", 3],
+      ["Static targeted evaluations", "static-targeted-evaluations", "Fixed tests for one behaviour at a time", 4],
+      ["Held-out alignment training tasks", "heldout-alignment-training-tasks", "Training tasks kept back for testing", 5],
+      ["Are models that score better on alignment evaluations actually more aligned?", "are-models-that-score-better-on-alignment-evaluations-actually-more-aligned", "Whether better scores mean better behaviour at work", 6],
+      ["Do our evaluations overstate progress?", "do-our-evaluations-overstate-progress", "What the tests could miss", 6.1],
+      ["Conclusion", "conclusion", "How Anthropic weighs the results", 7],
     ],
   },
   {
     source: "openai-eim1",
     title: "The EIM1 incident",
-    intro: "OpenAI’s preliminary report of 20 December follows a team of agents working on a chip. When did their priorities change? Why did staff learn about the extra access through a game?",
+    intro: "OpenAI’s preliminary report of 20 December describes a team of agents working on a chip, the internet access they had without approval, and how staff found out through a game.",
     sections: [
-      ["Summary", "summary", "Why does internal use matter?"],
+      ["Summary", "summary", "Why a problem inside the lab matters"],
       ["What happened", "what-happened", "The job the agents were given"],
-      ["Unexpected model behaviors", "unexpected-model-behaviors", "What did the agents choose for themselves?"],
-      ["Internet access and safeguards", "internet-access-and-safeguards", "Who authorised the change?"],
-      ["Investigation and response", "investigation-and-response", "What stopped and what remains open?"],
+      ["Unexpected model behaviors", "unexpected-model-behaviors", "What the agents did besides the job"],
+      ["Internet access and safeguards", "internet-access-and-safeguards", "How the model got internet access"],
+      ["Investigation and response", "investigation-and-response", "What OpenAI stopped and what it is still investigating"],
     ],
   },
   {
     source: "openai-staying-in-the-loop",
     title: "Staying in the loop",
-    intro: "OpenAI asked 94 researchers about recent Codex sessions. Could they tell which decisions their agents had made?",
+    intro: "OpenAI asked 94 researchers about their recent Codex sessions, to test whether they knew which decisions their agents had made.",
     sections: [
-      ["From tasks to decisions", "from-tasks-to-decisions", "What did Codex decide on its own?"],
-      ["Oversight of agent-driven decisions", "oversight-of-agent-driven-decisions", "What could researchers remember?"],
-      ["Understanding of systems", "understanding-of-systems", "Who knows how the lab works?"],
-      ["A qualitative study of consequential decision-making", "a-qualitative-study-of-consequential-decision-making", "Who chooses the evidence reviewers see?"],
-      ["Conclusion", "conclusion", "When would oversight slow development?"],
+      ["From tasks to decisions", "from-tasks-to-decisions", "What Codex decided on its own"],
+      ["Oversight of agent-driven decisions", "oversight-of-agent-driven-decisions", "What researchers remembered of those decisions"],
+      ["Understanding of systems", "understanding-of-systems", "How well staff understand the lab’s systems"],
+      ["A qualitative study of consequential decision-making", "a-qualitative-study-of-consequential-decision-making", "Who chooses the evidence reviewers see"],
+      ["Conclusion", "conclusion", "When OpenAI would slow development"],
     ],
   },
   {
     source: "anthropic-expanding-safeguards",
     title: "Claude’s research limits",
-    intro: "Anthropic says its own research models retain abilities it restricts for customers. Sam McCandlish explains the difference and the costs he thinks the company should bear.",
+    intro: "Anthropic says the models its own researchers use keep abilities it restricts for customers. Anthropic’s Sam McCandlish explains the difference, and the costs he thinks the company should bear.",
     sections: [
-      ["Overview", "overview", "Which users will notice a change?"],
-      ["Why we’re limiting Claude’s AI research capabilities", "why-were-limiting-claudes-ai-research-capabilities", "How far can an idea travel?"],
-      ["What we’re doing", "what-were-doing", "What changes in training and what gets blocked?"],
-      ["What about our own work?", "what-about-our-own-work", "What does Anthropic keep for itself?"],
+      ["Overview", "overview", "Which customers will notice a change"],
+      ["Why we’re limiting Claude’s AI research capabilities", "why-were-limiting-claudes-ai-research-capabilities", "Why Anthropic limits help with AI research"],
+      ["What we’re doing", "what-were-doing", "What changed in training and what is blocked"],
+      ["What about our own work?", "what-about-our-own-work", "What Anthropic keeps for its own staff"],
     ],
   },
   {
     source: "anthropic-dec10-rd-update",
     article: "anthropic-dec10-risk-announcement",
     title: "Anthropic’s AI R&D risk update",
-    intro: "Why did Anthropic change its risk rating from low to uncertain on 10 December? Compare the estimates in the report with the decisions the company says it took.",
+    intro: "On 10 December Anthropic changed its rating of the risk from AI-accelerated research from low to uncertain. The report gives its estimates and the decisions it says it took.",
     parts: [
-      [1, "Why did the rating change?"],
-      [5, "How fast are models improving?"],
-      [11, "How much sooner can people finish?"],
-      [17, "Who had access?"],
-      [20, "Which work had to wait?"],
-      [24, "What did the lab check?"],
-      [30, "What would trigger action?"],
-      [38, "How sensitive are the estimates?"],
-      [43, "What has Anthropic promised?"],
+      [1, "Why the rating changed"],
+      [5, "How fast the models are improving"],
+      [11, "How much AI speeds up the research"],
+      [17, "Who could use Model 7"],
+      [20, "Which work was delayed"],
+      [24, "What Anthropic tested"],
+      [30, "What would count as crossing the threshold"],
+      [38, "How much the estimates could change"],
+      [43, "What Anthropic has promised"],
     ],
   },
   {
@@ -363,21 +396,21 @@ export const REPORTS: ReadingGuide[] = [
     article: "anthropic-conjectures",
     supplement: {
       source: "anthropic-conjectures-terms",
-      title: "Who pays, who decides and what becomes public?",
+      title: "Who pays, who decides and what is published",
       label: "Terms",
     },
     title: "Claude Conjectures",
-    intro: "Anthropic’s scientists chose 270 ideas and reported experimental support for four early examples. What did the agents discover, and what remains for scientists to check?",
+    intro: "Anthropic’s scientists chose 270 ideas its agents had proposed, and reported experimental support for four early examples. The paper explains how the ideas were found, rated and tested.",
     parts: [
-      [1, "Which ideas made it into the paper?"],
-      [6, "How much faster was the search?"],
-      [8, "What happened when scientists tested four ideas?"],
-      [12, "What could the agents do on their own?"],
-      [15, "What can a shark’s nose tell us?"],
-      [19, "What still takes time?"],
-      [32, "Who picked the shortlist?"],
-      [38, "How long did one agent really work?"],
-      [49, "What changes when you check the scores?"],
+      [1, "How 270 ideas were chosen"],
+      [6, "How fast the search was"],
+      [8, "Testing four ideas in experiments"],
+      [12, "What the agents did on their own"],
+      [15, "One example: how sharks smell"],
+      [19, "What still takes scientists time"],
+      [32, "How the ideas were rated"],
+      [38, "How long one agent would have needed"],
+      [49, "Other ways to compare the models"],
     ],
   },
   AGENT_REPORT,
@@ -386,16 +419,16 @@ export const REPORTS: ReadingGuide[] = [
     article: "anthropic-undercurrents",
     appendix: "anthropic-undercurrents-appendix",
     title: "Undercurrents",
-    intro: "Who gains when an hour of work produces more? Anthropic’s economists compare US industries, ask Claude users about their jobs and look at what students are choosing to study.",
+    intro: "Anthropic’s economists compare US industries, ask Claude users about their jobs and look at what students are choosing to study.",
     parts: [
-      [1, "Who benefits from faster work?"],
-      [2, "How much can we credit to AI?"],
-      [5, "What can a worker hand over?"],
-      [6, "Who gets hired and who gets paid?"],
-      [8, "What do workers expect?"],
-      [9, "Choosing a degree"],
-      [10, "A new tool or a lost commission?"],
-      [11, "What the footnotes change"],
+      [1, "Productivity and pay in US industries"],
+      [2, "How much of the growth is due to AI"],
+      [5, "Which tasks workers give to Claude"],
+      [6, "Hiring, unemployment and pay"],
+      [8, "What workers expect"],
+      [9, "What students choose to study"],
+      [10, "Commissions, call centres and new work"],
+      [11, "What the report’s notes add"],
     ],
   },
 ];
@@ -439,21 +472,21 @@ export const QUESTIONS = {
   inOrder: "In recording order",
   mode: "Choose a set of questions",
   answers: "Explanations",
-  checks: "Weigh the evidence",
-  checkIntro: (n: number) => `Explore ${n} questions about what the evidence shows. Each opens beside the sentence it concerns, with links to the research and timeline.`,
+  checks: "What the evidence shows",
+  checkIntro: "Each question asks what a source does or doesn’t show. Select one to read it beside the sentence it is about.",
   readNote: (title: string) => `Read the note · ${title}`,
   returnCheck: (q: string) => `Back to the question · ${q}`,
   checkTimeline: "See the timeline for this sentence",
   moreChecks: "More questions about the evidence",
-  intro: (n: number) => `Explore ${n.toLocaleString("en-GB")} questions across both essays. Choose a question to read the answer beside the sentence that prompted it.`,
+  intro: "Questions you might ask, grouped by the paragraph that prompts them. Select one to read the answer beside the sentence.",
+  such: (n: number, q: string) => n === 1 ? q : `${n} questions, such as “${q}”`,
+  beside: (name: string) => `on ${name}’s essay`,
+  guides: "Questions about one interview or report",
   search: "Search questions, answers and sources",
-  hint: "Try a phrase, a name or a timestamp",
   general: "General",
   generalHint: "Questions that assume no specialist knowledge",
-  reader: "Kind of reader",
-  essay: "Essay",
+  reader: "Subject",
   for: (kind: string) => `Questions for readers who know ${kind.toLowerCase()}`,
-  both: "Both essays",
   all: "All",
   parts: "Footnotes",
   empty: "No questions match these filters.",
@@ -464,6 +497,7 @@ export const QUESTIONS = {
 
 export const SEARCH = {
   prompt: "Search both essays and their notes",
+  close: "Close",
   help: "Search both essays, explanations, questions, answers, map claims, published arguments, comparisons, research notes, timeline entries, later evidence, titles and locations within sources.",
   claim: "Reasoning map",
   link: "Link within the essay",
@@ -487,16 +521,51 @@ export const SEARCH = {
   term: "Term",
 };
 
+/** The picture of the two essays, on the page the site opens on. */
+export const PICTURE = {
+  heading: (count: string, date: string) => `How two essays published on ${date} answer ${count} questions.`,
+  how: "Each stroke is one sentence. A thread joins it to our short answer. Select a question to read what each wrote.",
+  howNarrow: "Each stroke is one sentence. The short answers are ours. Select a question to read what each wrote.",
+  read: "Read the essay",
+  sentences: (count: number) => `${count} sentences`,
+  question: "Question",
+  /** The groups of questions, as the link preview names them. */
+  group: {
+    want: (n: number) => `They want different things on ${n}`,
+    own: (n: number) => `Each gives its own answer on ${n}`,
+    one: (n: number) => `Only one essay proposes ${n}`,
+    agree: (n: number) => `They agree on ${n}`,
+  },
+  /** The same groups in the picture itself. */
+  kind: { want: "They want different things", own: "Each gives its own answer", one: "Only one essay proposes this", agree: "They agree" },
+  /** After "Not in this essay": what the company has said elsewhere, and the day it said it. */
+  elsewhere: (answer: string, day: string) => `${answer} on ${day}.`,
+  summary: "Our summary",
+  /** For the keyboard and a screen reader: an essay's strokes, one stop for each essay. */
+  strokes: (name: string) => `${name}’s sentences`,
+  unchosen: "No sentence chosen. Use the arrow keys.",
+  stroke: (place: string, text: string, questions: string[]) => `${place}: ${text}${questions.length ? ` Compared on: ${questions.join(" ")}` : ""}`,
+  reading: "Our reading.",
+  whole: "All the passages and sources",
+  less: "Fewer passages",
+  /** Over the passages nearest to the question, from an essay that doesn't answer it. */
+  nearest: (name: string) => `The nearest passages in ${name}’s essay`,
+  topics: "Topic",
+  allTopics: "All topics",
+};
+
 export const COMPARISON = {
+  /** What a company said on the question outside its essay, with the day of the source. */
+  said: (day: string, text: string) => `On ${day} ${text}`,
   noteOn: (name: string, place: string) => `Note on ${name} ${place}`,
   returnTest: (question: string) => `Back to the comparison · ${question}`,
   // One name for the tab on every sentence; how the essays stand is said inside it.
   tab: (_other: string, _stance?: Stance | null) => "Compare",
-  intro: (agree: string, differ: string, single: string, oppose: string | null) =>
-    `The essays agree on ${agree} points and take different approaches on ${differ}. Only one essay raises each of ${single} further proposals. ${oppose ? `They contradict each other on ${oppose} points. ` : ""}Each group starts with its most important point. Select a point to compare the authors’ words and check the evidence.`,
-  quotes: (name: string) => `${name}’s words`,
-  moreQuotes: (n: number) => n === 1 ? "Show one more sentence" : `Show ${n} more sentences`,
-  fewerQuotes: "Show fewer sentences",
+  brief: "Our summary of each essay in five sentences",
+  themes: "The questions by theme",
+  sideBySide: "See them side by side",
+  openIn: (name: string) => `Open this sentence in ${name}’s essay`,
+  moreRows: (n: number) => (n === 1 ? "Show one more comparison" : `Show ${n} more comparisons`),
   outside: (n: number) => n === 1 ? "One dated source outside the essay" : `${n} dated sources outside the essay`,
   pairs: "Choose a link between the essays",
   allPassages: "All passages",
@@ -510,11 +579,15 @@ export const COMPARISON = {
   planned: "Planned for",
   timeline: "View the timeline entry",
   chronology: (n: number) => n === 1 ? "View the cited event" : `See ${n} events on the timeline`,
-  detail: "Read the full comparison and sources",
+  detail: "Open this question on Compare",
   allEvents: "Timeline for the full comparison",
   linkedRecords: (n: number) => n === 1 ? "One dated source for this link" : `${n} dated sources for this link`,
   linkedEvents: (n: number) => n === 1 ? "One event for this link" : `${n} events for this link`,
 };
+
+/** How the essays stand on the point a blue line joins. */
+/** How the essays stand on a point, in the words Compare uses for its groups. */
+const ON_POINT = Object.fromEntries(Object.entries(STANCE).map(([stance, { label }]) => [stance, label])) as Record<string, string>;
 
 export const MAP_COMPARE = {
   roots: "Claims connected to this sentence",
@@ -527,15 +600,14 @@ export const MAP_COMPARE = {
   all: "All passages",
   overview: "See the whole comparison",
   allLines: "Show all links for this comparison",
-  isolate: "Focus on these two claims",
-  context: "Show this link on the full map",
-  canvasLink: "Two claims from one essay. Select a claim to see its other links.",
-  canvasPair: "Two claims from different essays. Select either claim for its argument or the blue line to compare the passages.",
-  canvas: "Map of both essays’ claims. Drag to move, scroll or pinch to zoom, arrow keys move, plus and minus zoom, 0 fits the whole map.",
-  fit: "Show the whole map",
-  fitPair: "Fit both claims",
+  canvas: "The two essays’ arguments, facing each other. With a claim focused, the up and down arrow keys go to the next claim, and left and right go across to the other essay.",
   reading: "Our reading",
-  guide: "Select a claim to open the claims under it and see every link it has.",
+  guide: "Each short line is a claim under the title beside it. Select a title to open them.",
+  /** Beside a drawn dash, wherever the map is. */
+  ours: "Our reading",
+  oursTip: "A dashed line is a link this site reads in the essay. The author doesn’t state it.",
+  /** With every claim on show: how many links have a line, and where the others are. */
+  allSays: (drawn: number, of: number) => `${drawn} of the ${of} links inside the essays are drawn here. Select a claim to see all of its links.`,
   escLead: "Press",
   escDoes: (what: "link" | "claim" | "comparison" | "list" | "map") =>
     what === "link" ? "to go back to the claim’s links."
@@ -543,17 +615,9 @@ export const MAP_COMPARE = {
       : what === "comparison" ? "to close this comparison. The map folds back to how it was."
       : what === "list" ? "to close the list of points."
       : "to fold the map back to how it opened.",
-  foldBack: "Fold back",
-  foldBackTip: "Fold both essays back to their main claims and the claims directly under them",
-  /** Over a card, for a link the tree does not draw: the kind of link, then the link's own words. */
-  kindWords: (kind: string, label: string) => (label ? `${kind} · ${label}` : kind),
-  shown: (shown: number, all: number) => (shown >= all ? `${all} claims` : `${shown} of ${all} claims shown`),
-  showAll: "Show all",
   allClaims: "All claims",
-  allTip: "Show every claim of both essays, or fold the map back to each essay’s main claim and the claims directly under it",
-  foldAll: "Fold",
+  allTip: "Show every claim of both essays, or only each essay’s conclusion and the claims directly under it",
   unfoldTip: (n: number) => (n === 1 ? "Show the 1 claim under this one" : `Show the claims under this one (${n} not shown)`),
-  foldTip: "Fold the claims under this one away",
   basis: {
     stated: (who: string) => `${who} makes this link.`,
     reconstructed: (who: string) => `This site’s reading: ${who} does not state the link.`,
@@ -561,29 +625,35 @@ export const MAP_COMPARE = {
   /** The panel while the pointer rests on one of a selected claim's links on the map. */
   pointed: "The link you are pointing at",
   between: "Links between the essays",
-  betweenTip: "Show or hide the list of points the two essays are compared on; a claim that links to the other essay carries a mark",
   topicsTip: "Show or hide the topic colours; point at a topic to light its claims",
   betweenLead: (points: string) => `${points} points where the essays differ or agree. Point at one to light its claims in both essays; select it to draw its links on the map.`,
   comparedWith: (other: string) => `Compared with ${other}’s essay`,
-  comparePassages: (label: string) => `Compare the passages on ${label}`,
-  readLink: (label: string) => `Read the link “${label}”`,
+  comparePassages: "Compare the passages",
   label: "Compare",
-  /** The words on a blue line: how the essays stand on the point, then what the two claims are compared on. */
-  stance: { disagree: "They disagree", differently: "They differ", agree: "They agree", amodei_only: "Only Amodei", openai_only: "Only OpenAI" } as Record<string, string>,
-  lineWords: (stance: string, label: string) => `${stance}: ${label}`,
+  /** The words on a blue line: how the essays stand, then what the comparison finds. One essay's own point says whose it is in the finding. */
+  stance: ON_POINT,
+  lineWords: (stance: string, label: string) => (stance.endsWith("_only") ? label : `${ON_POINT[stance]}: ${label}`),
   with: (name: string) => `Compare with ${name}`,
+  homeTip: "The claim of the sentence you were reading. Select it to go back.",
   open: "Read the comparison",
   map: "Show on the reasoning map",
   link: "Read this link",
   links: "All links for this claim",
-  labelFor: (name: string, other: string) => `${name} · Read the link with “${other}”`,
+  labelFor: (name: string, other: string) => `${name}. The link with “${other}”`,
   readingOf: (who: string) => `Our reading of ${who}’s argument`,
   statedBy: (who: string) => `${who} makes this link`,
-  why: "How to read it",
+  why: "Our comment",
   passages: (who: string) => `In ${who}’s words`,
   noteFor: (place: string) => `Research note on ${place}`,
   return: "Back to links",
-  together: "goes with",
+  /** Under the claim in hand: its links to claims that stand elsewhere on the map. */
+  alsoLinked: "Also linked in this essay",
+  across: "In the other essay",
+  points: (n: number) => `All ${n} points compared`,
+  pointsTip: "List every point the two essays are compared on",
+  closedUp: (n: number) => (n === 1 ? "1 other claim. Close this claim to see it" : `${n} other claims. Close this claim to see them`),
+  sides: "Which essay’s map to show",
+  essayOf: (author: string) => `${author}’s essay`,
 };
 
 export const MAP_EVIDENCE = {
@@ -603,18 +673,18 @@ export const MAP_EVIDENCE = {
   passage: (who: string, place: string) => `Read this note beside ${who} ${place}`,
   stated: "Stated by the author",
   reading: "Our reading of the argument",
+  credit: "The claims and arrows were written for this site with AI assistance.",
   other: "Other views",
   open: "Open the sentence in the essay",
 };
-export const RELATION_ORDER: Relation[] = ["supports", "motivates", "qualifies", "illustrates", "addresses", "complements"];
+export const RELATION_ORDER: Relation[] = ["supports", "motivates", "carries_out", "part_of", "qualifies", "illustrates", "addresses", "complements"];
 
 export const TIMELINE = {
-  reading: (date: string) => `Why ${date} matters`,
-  targetDate: (date: string) => `Target for ${date}`,
-  seeEvent: "See evidence",
+  axis: "Events in each month or year, newest first. Tap one to read them.",
+  close: "Close",
   bearing: "For this sentence",
   relatedTo: (name: string) => `Background for ${name}`,
-  appliesTo: (name: string) => `Bears on ${name}`,
+  appliesTo: (name: string) => `About ${name}`,
   includeRelated: (n: number) => `Include ${n} related ${n === 1 ? "event" : "events"}`,
   hideRelated: "Hide related events",
   thisEssay: "This essay is published",
@@ -642,11 +712,11 @@ export const TIMELINE = {
   laterFilter: "Date, question or source",
   empty: "No event matches.",
   emptyLater: "No note matches.",
-  sentenceScope: (count: number, later: boolean, where: string, excerpt: string) =>
-    `${count} ${later ? (count === 1 ? "note" : "notes") : (count === 1 ? "event" : "events")} on the subject of ${where} · “${excerpt}”`,
+  sentenceScope: (count: number, later: boolean, where: string) =>
+    `${count} ${later ? (count === 1 ? "note" : "notes") : (count === 1 ? "event" : "events")} on the subject of ${where}`,
   back: "Back to the sentence",
   related: "Related context",
-  contextNote: "This event concerns the same subject. The reader does not count it as evidence for this sentence.",
+  contextNote: "This event is on the same subject. It isn’t evidence for or against this sentence.",
   backToSubject: "See all events on this subject",
   amongAll: "See it among all the events",
   filtered: (shown: number, total: number) =>
@@ -658,13 +728,41 @@ export const TIMELINE = {
   filter: "Date, name, event or source",
   cited: "Cited in this comparison",
   other: (count: number) => count === 1 ? "One other passage" : `${count} other passages`,
-  intro: (count: number, cutoff: string) =>
-    `Select one of ${count} events, recorded up to ${cutoff}, to see its sources, or a paragraph number to read the passage it helps explain.`,
+  intro: (cutoff: string) =>
+    `What happened before and after the two essays, up to ${cutoff}, newest first. Select an event to read the account and its sources.`,
+  ahead: (count: number, year: string | null, cutoff: string) =>
+    `${count} ${count === 1 ? "event" : "events"} planned ${year ? `for ${year}` : `after ${cutoff}`}`,
+  bothPublished: "Both essays are published",
+  morePassages: (n: number) => n === 1 ? "One more paragraph" : `${n} more paragraphs`,
+  kinds: { law: "Laws", policy: "Policies", publication: "Publications", statement: "Statements", test: "Tests", release: "Releases", agreement: "Agreements", action: "Actions" } as Record<string, string>,
+  morePlaces: (n: number) => n === 1 ? "One more place in it" : `${n} more places in it`,
+  moreSources: (n: number) => n === 1 ? "One more source" : `${n} more sources`,
+};
+
+/** The picture at the top of the Timeline page. */
+export const TIME_PICTURE = {
+  since: (events: number, some: number, all: number, listed: boolean) =>
+    `${events} ${listed ? "of the events below" : events === 1 ? "event" : "events"} happened after the essays and ${events === 1 ? "is" : "are"} about ${some} of their ${all} sentences.`,
+  widest: (title: string) => `These lines join one of them to its sentences: ${title}.`,
+  none: "None of these events has happened since the essays.",
+  noneTied: "None of the events after the essays is about one of their sentences.",
+  scale: "Dates are spaced wider near the essays",
+  day: (iso: string) => `${dayWords(iso)}, both essays`,
+  ahead: "Planned",
+  planned: "planned",
+  /** After an author's name. */
+  own: "’s sentences",
+  events: (n: number) => `${n} events this site recorded`,
+  untied: "It isn’t about any one sentence.",
+  walk: "Events by date",
+  unchosen: "No event chosen. Use the arrow keys.",
+  stroke: (place: string, text: string, events: number) =>
+    `${place}: ${text} ${events === 0 ? "No event here is about it." : events === 1 ? "One event is about it." : `${events} events are about it.`}`,
 };
 
 /** Source groups for the source list. */
 export const SOURCE_GROUPS: { id: string; name: string; kinds: string[] }[] = [
-  { id: "essays", name: "The essays and their authors", kinds: ["author_essay", "author_statement"] },
+  { id: "essays", name: "By the essays’ authors", kinds: ["author_essay", "author_statement"] },
   { id: "law", name: "Law and legal records", kinds: ["legal_record", "legislation", "annotated_legislation", "regulator_document"] },
   { id: "government", name: "Government publications", kinds: ["government_publication", "government_statement", "agency_site"] },
   {
@@ -726,6 +824,9 @@ export function dayWords(iso: string): string {
   return day ? `${day} ${MONTHS[month - 1]} ${year}` : `${MONTHS[month - 1]} ${year}`;
 }
 
+/** A day of the essays' own year: "19 September". */
+export const daySaid = (iso: string): string => dayWords(iso).replace(/ \d{4}$/, "");
+
 /** The same, short: "19 Sep", "Sep", or the year when that is all there is. */
 export function dayShort(iso: string, withYear: boolean): string {
   const [year, month, day] = iso.split("-").map(Number);
@@ -749,14 +850,25 @@ export function dateWords(iso: string): string {
  */
 export const TOUR = {
   sentence: { title: "Click any sentence", body: "Its notes open.", line: "opens its notes" },
-  notes: { title: "Open its sources", body: "" },
+  ask: { title: "Ask about a sentence", body: "Hold Control and click." },
   graph: { title: "Follow the argument", body: "Click any card." },
-  mode: { title: "Auto select or Manual", body: "Follows you, or stays." },
+  mode: { title: "Auto select or Manual", body: "The notes follow, or stay." },
   compare: { title: "Compare the essays", body: "Click a question." },
   map: { title: "See both arguments", body: "Click a claim to unfold.", line: "opens the claim" },
   link: { title: "Hover over a link", body: "The panel shows that link.", line: "shows the link" },
-  fold: { title: "Fold the map back", body: "Click Close or press Esc." },
+  fold: { title: "Fold the map back", body: "" },
   more: { title: "New to this?", body: "Start with Background." },
+  /** The same steps for a finger. */
+  touch: {
+    sentence: { title: "Tap any sentence", body: "Its notes open." },
+    ask: { title: "Ask about a sentence", body: "Tap a question for its answer." },
+    graph: { title: "Follow the argument", body: "Tap any card." },
+    mode: { title: "Auto select or Manual", body: "The notes follow, or stay." },
+    compare: { title: "Compare the essays", body: "Tap a question." },
+    map: { title: "See each argument", body: "Tap a claim to unfold." },
+    fold: { title: "Fold the map back", body: "Tap Close." },
+    more: { title: "New to this?", body: "Start with Background." },
+  },
   next: "Next",
   back: "Back",
   done: "Done",
@@ -764,8 +876,24 @@ export const TOUR = {
   count: (step: number, of: number) => `Step ${step} of ${of}`,
 };
 
+/** About this site, on a phone: how a finger works the pages, in place of the keyboard's list. */
+export const ABOUT_PHONE = {
+  close: "Close",
+  title: "Reading on a phone",
+  does: [
+    "Tap a sentence to open its notes. Questions about it are listed under the explanation, and each one opens to its answer.",
+    "Tap a word with a dotted underline for its definition.",
+    "Tap the name of the part at the top of an essay for the contents.",
+    "Pull the page down to bring back the menu.",
+    "Back closes what you opened last.",
+  ],
+};
+
+/** On a phone the first thing under the site's name says what the site is. */
+export const HOME_SAYS = "Two essays on how fast to build more capable AI, both published on 30 November 2026, printed word for word with notes on every sentence.";
+
 /** Each page's name, as it follows "Back to". */
-export const PLACE: Record<"amodei" | "openai" | "questions" | "background" | "glossary" | "compare" | "map" | "sources" | "timeline", string> = {
+export const PLACE: Record<"amodei" | "openai" | "questions" | "background" | "glossary" | "compare" | "map" | "sources" | "timeline" | "argdown", string> = {
   amodei: "Amodei’s essay",
   openai: "OpenAI’s essay",
   questions: "Questions",
@@ -775,4 +903,133 @@ export const PLACE: Record<"amodei" | "openai" | "questions" | "background" | "g
   map: "the Reasoning map",
   sources: "Sources",
   timeline: "the Timeline",
+  argdown: "the opened map",
 };
+
+/** "3, 8 and 12", or the first few and how many more. */
+const someOf = (list: readonly (string | number)[], most = 6) =>
+  list.length > most ? `${list.slice(0, most).join(", ")} and ${list.length - most} more`
+    : list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : `${list[0]}`;
+const onLines = (lines: readonly number[]) => (lines.length === 1 ? `on line ${lines[0]}` : `on lines ${someOf(lines)}`);
+
+interface LinkWords { name: string; incoming: string; outgoing: string; above: string; below: string }
+
+/** The page that opens an Argdown file (argdown/ArgdownPage.tsx), and the links that download each essay's map. */
+export const ARGDOWN = {
+  title: "Open an argument map",
+  lead: "Choose an Argdown file to see its claims and links on a map.",
+  what: "What is Argdown?",
+  home: "https://argdown.org",
+  stays: "The file stays in this browser and is not uploaded.",
+  choose: "Choose a file",
+  drop: "or drop one here",
+  paste: "Or paste the text of a file",
+  show: "Show the map",
+  reading: (name: string) => `Reading ${name}`,
+  pasted: "the pasted text",
+  another: "Open another file",
+  /** The entries that belong on the map page. */
+  open: "Open an Argdown file",
+  download: "Download as Argdown",
+  downloads: "Download the maps of these essays",
+  downloadOf: (who: string) => `${who}’s map`,
+  /** What the file shows in another program that reads Argdown. */
+  elsewhere: "Other Argdown tools draw every link except “Goes with”, as support, attack or undercut.",
+  fileName: (id: string) => `${id}-map.argdown`,
+  failed: (name: string) => `Couldn’t open ${name}`,
+  line: (n: number) => `Line ${n}`,
+  problem: {
+    empty: "The file is empty.",
+    claims: "The file has no titled claims, arguments or links to draw.",
+    slow: "The file took longer than 20 seconds to read, so reading was stopped.",
+    large: "The file is larger than 4 MB, the most this page reads.",
+    unread: "The file is not plain text in UTF-8.",
+    parser: "The Argdown parser did not load. Check the connection and try again.",
+    indent: "This line’s indent doesn’t match the line above.",
+    syntax: "The parser can’t read the file past this line.",
+  },
+  about: "About this file",
+  aboutTip: "The file’s own details, and what the map does not show",
+  tags: "Tags",
+  tagsTip: "Show or hide the tag colours; point at a tag to light its claims",
+  all: "All claims",
+  allTip: "Show every claim, or fold the map back to the main claim and the claims directly under it",
+  canvas: "Map of the claims in the opened file. With a claim focused, the up and down arrow keys go to the next claim.",
+  alsoLinked: "Also linked",
+  selected: "Selected claim",
+  tabs: { steps: "Argument", quotes: "Quotations", links: "Links", data: "Data" },
+  also: "Also worded as",
+  comment: "Site comment",
+  place: (line: number, group: readonly string[]) => (group.length ? `Line ${line}, under ${group.join(" › ")}` : `Line ${line}`),
+  role: { premise: "Premise", step: "Intermediate conclusion", conclusion: "Conclusion" },
+  by: (rules: readonly string[]) => `By ${rules.join(", ")}`,
+  passage: (n: number) => `Passage ${n}`,
+  outside: "Open the source",
+  compared: (essay: string) => (essay ? `Compared with ${essay}’s essay` : "Compared with"),
+  unseen: "Not shown on the map",
+  /** One line for each thing in the file that the map has no place for. */
+  missing: (what: string, lines: readonly number[], names: readonly string[]): string => {
+    switch (what) {
+      case "comments": return `Comments ${onLines(lines)}`;
+      case "prose": return `Paragraphs with no title and no link, ${onLines(lines)}`;
+      case "lists": return `List items ${onLines(lines)}`;
+      case "headings": return `Tags and data on the headings ${onLines(lines)}`;
+      case "inside": return `Links between two steps of one argument, ${onLines(lines)}`;
+      case "images": return `Pictures for the claims ${onLines(lines)}`;
+      case "targets": return `Links to claims the file does not have: ${someOf(names.map((name) => `“${name}”`), 3)}`;
+      case "settings": return `Settings for Argdown’s own drawings: ${someOf(names)}`;
+      default: return "Data nested too deeply, or too long, to set out in full";
+    }
+  },
+  /** The step of an argument that a link touches. */
+  step: (role: string, n: number) =>
+    role === "premise" ? `premise ${n}` : role === "conclusion" ? "its conclusion" : role === "inference" ? `the step to ${n}` : `conclusion ${n}`,
+  reads: (from: string, kind: string, to: string, step: string) =>
+    `“${from}” ${kind.charAt(0).toLowerCase()}${kind.slice(1)} ${step ? `${step} of ` : ""}“${to}”.`,
+  basis: {
+    stated: "The author makes this link.",
+    reconstructed: "The author does not state this link.",
+  } as Record<string, string>,
+  /** Beside a drawn dash, for a file that says which links its author states. */
+  dashed: "Not stated by the author",
+  apart: "Not linked to this claim",
+  relation: {
+    ...RELATION,
+    attacks: { name: "Attacks", incoming: "Is attacked by", outgoing: "Attacks", above: "Attacks", below: "Attacked by" },
+    undercuts: { name: "Undercuts", incoming: "Is undercut by", outgoing: "Undercuts", above: "Undercuts", below: "Undercut by" },
+    entails: { name: "Entails", incoming: "Is entailed by", outgoing: "Entails", above: "Entails", below: "Entailed by" },
+    contrary: { name: "Contrary to", incoming: "Is contrary to", outgoing: "Is contrary to", above: "Contrary to", below: "Contrary to" },
+    contradicts: { name: "Contradicts", incoming: "Contradicts", outgoing: "Contradicts", above: "Contradicts", below: "Contradicts" },
+  } as Record<string, LinkWords>,
+  /** A kind of link named only in a file's data: its own name, and which way it points. */
+  unknown: (kind: string): LinkWords => ({ name: kind, incoming: `“${kind}” from`, outgoing: `“${kind}” to`, above: `“${kind}” to`, below: `“${kind}” from` }),
+};
+
+/** The site's name, and each page's name in the browser's tab, history and bookmarks. */
+export const SITE_NAME = "Frontier Essay Reader";
+export const SKIP = "Skip to the text";
+export const SKIP_NOTES = "Skip to the notes";
+
+/** At the top of the page a link lands on, when the thing the link names is not there. */
+export const LOST = {
+  sentence: "That link’s sentence wasn’t found.",
+  claim: "That link’s claim wasn’t found.",
+  comparison: "That link’s comparison wasn’t found.",
+  source: "That link’s source wasn’t found.",
+  event: "That link’s event wasn’t found.",
+  term: "That link’s term wasn’t found.",
+  piece: "That link’s background piece wasn’t found.",
+  questions: "None of the questions here draws on that link’s source.",
+} as const;
+export const PAGE_NAME = {
+  amodei: "Amodei’s essay",
+  openai: "OpenAI’s essay",
+  compare: "Compare the essays",
+  map: "Reasoning map",
+  timeline: "Timeline",
+  questions: "Questions",
+  background: "Background",
+  glossary: "Glossary",
+  sources: "Sources",
+  argdown: "Open an argument map",
+} as const;

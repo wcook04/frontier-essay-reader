@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { evidenceRoute, href, parse } from "./router";
 import type { CitedRow, DatedEvent, Graph, NoteRef, SearchRow, SourceRow } from "./api";
-import { buildSearchIndex, findMatches, words } from "./SearchPalette";
+import { buildSearchIndex, findMatches, words, marked, worthMarking } from "./SearchPalette";
 import { questionIndex, filterQuestions, guideIndex } from "./questions/QuestionsPage";
 import { passageUrl, SEARCH, sourceGroup } from "./words";
 
@@ -196,13 +196,13 @@ describe("following a link within one essay", () => {
     expect(href(parse("#/map?c=first&v=evidence&link=other&n=note"))).toBe("#/map?c=first&v=evidence&n=note");
     expect(href(parse("#/map?r=test&link=other"))).toBe("#/map?r=test");
   });
-  it("matches a label and its explanation together and opens that link", () => {
+  it("matches a link and the comment on it together and opens that link", () => {
     const claim = { title: "Review", text: "Staff check the report.", kind: "proposal", topic_ids: [], sentence_ids: ["s"] };
     const graph: Graph = { theses: ["second"], nodes: { first: claim, second: claim }, comparisons: [],
-      edges: [{ from: "first", to: "second", relation: "supports", label: "review time", note_id: "s#1",
+      edges: [{ from: "first", to: "second", relation: "supports", note_id: "s#1",
         reads_as: "The wait helps.", why: "The wait helps.", commentary: "When did the evaluator get access?",
         basis: "reconstructed", stated_in: [], inferred_from: ["s"] }] };
-    const hits = findMatches(buildSearchIndex([], [], [], graph), words("review evaluator"));
+    const hits = findMatches(buildSearchIndex([], [], [], graph), words("wait evaluator"));
     expect(hits).toHaveLength(1);
     expect(hits[0].entry).toMatchObject({ target: { view: "map", claim: "first", panel: "links", link: "second" } });
   });
@@ -377,7 +377,7 @@ describe("following an argument", () => {
         pairs: [{ id: "delay>pause", label: "Which experiment", reading: "A smaller project continued.",
           test: { question: "What marked the restart?", reason: "Look at the first job.", notes: { amodei: note, openai: { ...note, id: "b#1", sentence_id: "b" } } },
           titles: { amodei: "Delay", openai: "Pause" }, sides: { amodei: ["a"], openai: ["b"] }, claims: { amodei: "delay", openai: "pause" } }],
-        stance: "differently", positions: { amodei: "Fixed time", openai: "Check safeguards" },
+        stance: "differently", answer: { amodei: "Fixed time", openai: "Check safeguards" },
         elsewhere: [{ edition: "amodei", event_id: "rollout", title: "A report", start: "2026", url: "https://example.com/",
           text: "The rule excluded earlier deployments", pair_ids: ["delay>pause"], source_index: 2, locator: "Figure 23" },
           { edition: "openai", event_id: "rollout", title: "A report", start: "2026", url: "https://example.com/",
@@ -409,5 +409,27 @@ describe("the Graph tab beside the essay", () => {
   });
   it("drops a claim under another tab", () => {
     expect(href(parse("#/read/amodei/b?v=sources&c=safeguards"))).toBe("#/read/amodei/b?v=sources");
+  });
+});
+
+describe("searching for an author's phrase", () => {
+  const claim = { title: "Good practice spreads", text: "Rivals copy it.", kind: "premise" as const, topic_ids: ["t"], sentence_ids: ["a"] };
+  const graph = { theses: [], edges: [], comparisons: [], nodes: { spread: claim } } as unknown as Graph;
+  it("finds the claim made in the sentence, under its own title", () => {
+    const index = buildSearchIndex([{ ...row, text: "We call this a Race to the Top." }], [], [], graph);
+    const hits = findMatches(index, words("race to the top"));
+    const hit = hits.find((each) => "target" in each.entry)!;
+    expect(hit.entry).toMatchObject({ title: "Good practice spreads", target: { view: "map", claim: "spread" } });
+    expect(hit.fields[0]).toMatchObject({ essay: true, text: "We call this a Race to the Top." });
+  });
+  it("leaves the claim findable by its title before the sentences have loaded", () => {
+    expect(findMatches(buildSearchIndex([], [], [], graph), words("practice spreads"))).toHaveLength(1);
+  });
+  it("marks the telling words of a phrase, at the start of a word where it can", () => {
+    expect(worthMarking(words("race to the top"))).toEqual(["race", "top"]);
+    expect(worthMarking(words("to the"))).toEqual(["to", "the"]);
+    const parts = ["", "Stop", " the ", "race", " to the ", "top", ""];
+    expect(marked(parts, words("race to the top"))).toEqual([false, false, false, true, false, true, false]);
+    expect(marked(["", "Stop", ""], ["top"])).toEqual([false, true, false]);
   });
 });

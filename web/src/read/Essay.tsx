@@ -7,16 +7,18 @@
 //
 // Selection and following are written onto the spans as attributes by ReadPage, outside
 // React, after the Library reader's reader/page/statements.ts: scrolling must not re-render 30,000
-// characters of prose.
+// characters of prose. The one place Tab stops in the text is written the same way (stops.ts), so
+// every sentence, link and term here starts outside the tab order.
 
 import { useGloss } from "../glossary/gloss";
-import { memo, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
+import { memo, useLayoutEffect, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { href } from "../router";
-import { INTERVIEWS, READING, MAP_COMPARE } from "../words";
-import { StanceMark } from "../compare/StanceMark";
-import { Disclosure } from "../compare/Disclosure";
-import { tour, useTour } from "../tourState";
+import { READING, MAP_COMPARE } from "../words";
+import { numberWord } from "../sources/where";
 import { useCorpus } from "../corpus";
+import { touch } from "../phone";
+import { askAt, asks, type AskAt } from "../ask/AskCard";
+import { focusByKeys } from "../keys";
 import type { Block, Edition, Marks, Reference } from "../api";
 
 export interface Pick {
@@ -27,12 +29,16 @@ export interface Pick {
   reference?: string;
   /** That reference is a link to a source (a footnote mark otherwise). */
   source?: boolean;
+  /** Picked with the Enter key, which also moves the focus into the notes. */
+  enter?: boolean;
 }
 
 interface Props {
   edition: Edition;
   otherName: string;
   onPick(pick: Pick): void;
+  /** A Control-click on a sentence: open its questions card there. */
+  onAsk(sentence: string, at: AskAt): void;
 }
 
 interface Piece {
@@ -70,7 +76,7 @@ function BlockView({ block, edition, otherName, number }: { block: Block; editio
   const parts = pieces(block, marks);
   const children: ReactNode[] = [];
   // A defined term is marked where it first occurs in the paragraph.
-  const gloss = useGloss();
+  const gloss = useGloss(-1);
   const seen = new Set<string>();
   const inline = (piece: Piece, key: string): ReactNode => {
     const ref = piece.reference;
@@ -78,13 +84,13 @@ function BlockView({ block, edition, otherName, number }: { block: Block; editio
     if (ref.kind === "footnote")
       return (
         <sup key={key} className="fnref">
-          <a href={`#${ref.target}`} data-ref={ref.id} data-footnote={ref.target} aria-label={`Footnote ${piece.text}`}>
+          <a href={`#${ref.target}`} data-ref={ref.id} data-footnote={ref.target} tabIndex={-1} aria-label={`Footnote ${piece.text}`}>
             {piece.text}
           </a>
         </sup>
       );
     return (
-      <a key={key} className="cite" href="#" data-ref={ref.id} data-source={ref.target}>
+      <a key={key} className="cite" href="#" data-ref={ref.id} data-source={ref.target} tabIndex={-1}>
         {piece.text}
       </a>
     );
@@ -97,7 +103,7 @@ function BlockView({ block, edition, otherName, number }: { block: Block; editio
     if (sentence) {
       const row = marks.get(sentence)!;
       children.push(
-        <span key={sentence} className="s" data-s={sentence} data-tone={row.topic_ids[0]} data-topics={row.topic_ids.join(" ")} tabIndex={0}>
+        <span key={sentence} className="s" data-s={sentence} data-tone={row.topic_ids[0]} data-topics={row.topic_ids.join(" ")} tabIndex={-1}>
           {run.map((piece, k) => inline(piece, `${sentence}:${k}`))}
         </span>,
       );
@@ -138,10 +144,9 @@ function BlockView({ block, edition, otherName, number }: { block: Block; editio
               data-sign={id}
               data-compare=""
               data-stance={marks.get(id)!.comparison_stance ?? undefined}
-              title={marks.get(id)!.comparison_stance === "disagree" ? `${otherName}’s essay disagrees here. Open the comparison.` : MAP_COMPARE.peer(otherName)}
+              title={MAP_COMPARE.peer(otherName)}
             >
-              {marks.get(id)!.comparison_stance === "disagree" && <StanceMark stance="disagree" />}
-              {otherName}
+              {READING.otherEssay(otherName)}
             </span>
           ))}
         </span>
@@ -184,89 +189,48 @@ function placeMargins(root: HTMLElement) {
 }
 
 /**
- * Under the title: how to move around, as the keys and what each does. Until this browser has
- * been through the guided tour, the way into it is here too, where a first visit begins.
- */
-function HowTo() {
-  const { done } = useTour();
-  const [keys, setKeys] = useState(false);
-  const Key = ({ children }: { children: ReactNode }) => <kbd className="kbd">{children}</kbd>;
-  return (
-    <div className="howto">
-      <span>{READING.start}</span>
-      {!done && (
-        <button type="button" className="howto__tour textlink" onClick={tour.start}>
-          Show me around
-        </button>
-      )}
-      <button type="button" className="howto__desk textlink" aria-expanded={keys} aria-controls="howto-keys" onClick={() => setKeys(!keys)}>
-        {READING.keys}
-      </button>
-      {keys && (
-        <ul className="howto__keys" id="howto-keys">
-          <li>
-            <Key>←</Key> <Key>→</Key> next or previous sentence
-          </li>
-          <li>
-            <Key>Esc</Key> return to Auto select
-          </li>
-          <li>
-            <Key>1</Key>–<Key>5</Key> change the panel’s tab
-          </li>
-          <li>
-            <Key>e</Key> the other essay
-          </li>
-          <li>
-            <Key>/</Key> search
-          </li>
-          <li>
-            Hover a <span className="howto__term">dotted word</span> for its definition
-          </li>
-        </ul>
-      )}
-    </div>
-  );
-}
-
-/**
  * Under the title: the essay's main points in this site's words, so a first look says what it argues.
  * Each point opens the sentence it comes from.
  */
-function InShort({ edition }: { edition: Edition }) {
+/** Who wrote the essay and when, the original, this site's summary behind one control, and whose the notes are. */
+function TitleBlock({ edition }: { edition: Edition }) {
+  const { info } = edition;
   const corpus = useCorpus();
-  // When Context is below the essay, leave the opening sentence visible above it.
-  const [layout] = useState(() => window.matchMedia("(max-width: 56em)"));
-  const stacked = useSyncExternalStore(
-    (change) => {
-      layout.addEventListener("change", change);
-      return () => layout.removeEventListener("change", change);
-    },
-    () => layout.matches,
-  );
-  const points = edition.info.in_short ?? [];
-  if (!points.length) return null;
-  const title = <>{READING.inShort} <span className="inshort__by">{READING.summaryOf(corpus.short(edition.info.id))}</span></>;
-  const list = (
-    <ul className="bullets inshort__list">
-      {points.map((each) => (
-        <li key={each.sentence_id}>
-          <a href={href({ view: "read", edition: edition.info.id, sentence: each.sentence_id, pane: "notes" })}>
-            <b>{each.point}</b> {each.text}
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-  if (stacked) return <Disclosure key={edition.info.id} className="inshort" label={title}>{list}</Disclosure>;
+  const [open, setOpen] = useState(false);
+  const points = info.in_short ?? [];
+  useEffect(() => setOpen(false), [info.id]);
   return (
-    <section className="inshort" aria-labelledby="inshort-head">
-      <p className="inshort__head" id="inshort-head">{title}</p>
-      {list}
-    </section>
+    <header className="essay__head">
+      <h1 className="essay__title">{info.title}</h1>
+      <p className="essay__byline">
+        <span><b>{info.authors.join(", ").replace(/, ([^,]*)$/, " and $1")}</b>, {info.display_date}</span>
+        <a className="out" href={info.url} target="_blank" rel="noopener">{READING.original}</a>
+        {points.length > 0 && (
+          <button type="button" className="textlink" aria-expanded={open} aria-controls="inshort" onClick={() => setOpen(!open)}>{READING.fivePoints(numberWord(points.length))}</button>
+        )}
+      </p>
+      <p className="essay__how">
+        <span className="essay__credit">{READING.credit}</span>
+        <span className="essay__prompt">{touch() ? READING.phoneStart : READING.mobileStart}</span>
+      </p>
+      {open && (
+        <section id="inshort" className="inshort" aria-label={READING.summaryOf(corpus.short(info.id))}>
+          <ul className="bullets inshort__list">
+            {points.map((each) => (
+              <li key={each.sentence_id}>
+                <a href={href({ view: "read", edition: info.id, sentence: each.sentence_id, pane: "notes" })}>
+                  <b>{each.point}</b> {each.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </header>
   );
 }
 
-export const Essay = memo(function Essay({ edition, otherName, onPick }: Props) {
+export const Essay = memo(function Essay({ edition, otherName, onPick, onAsk }: Props) {
   const root = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -284,7 +248,15 @@ export const Essay = memo(function Essay({ edition, otherName, onPick }: Props) 
     };
   }, [edition]);
 
+  const ask = (event: MouseEvent) => {
+    const span = (event.target as HTMLElement).closest<HTMLElement>(".s[data-s]");
+    if (!span || !asks(event)) return false;
+    event.preventDefault();
+    onAsk(span.dataset.s!, askAt(event, span));
+    return true;
+  };
   const pick = (event: MouseEvent) => {
+    if (ask(event)) return;
     const target = event.target as HTMLElement;
     const link = target.closest<HTMLElement>("a[data-ref]");
     const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
@@ -295,10 +267,8 @@ export const Essay = memo(function Essay({ edition, otherName, onPick }: Props) 
     if (!sentence || modified) return;
     // Selecting words to copy is not a click on the sentence.
     if (!window.getSelection()?.isCollapsed) return;
-    onPick({ sentence, compare: !!target.closest("[data-compare]"), reference: link?.dataset.ref, source: !!link?.dataset.source });
+    onPick({ sentence, compare: !!target.closest("[data-compare]"), reference: link?.dataset.ref, source: !!link?.dataset.source, enter: !!link && event.detail === 0 });
   };
-  const info = edition.info;
-  const interview = INTERVIEWS[info.id];
   // Paragraphs and list items are numbered in reading order, the numbers the source lists cite ("¶12").
   const numbers = new Map<string, number>();
   for (const section of edition.sections) for (const block of section.blocks) numbers.set(block.id, numbers.size + 1);
@@ -307,31 +277,16 @@ export const Essay = memo(function Essay({ edition, otherName, onPick }: Props) 
       className="essay"
       ref={root}
       onClick={pick}
+      onContextMenu={ask}
       onKeyDown={(event) => {
         const sentence = (event.target as HTMLElement).dataset?.s;
-        if (sentence && (event.key === "Enter" || event.key === " ")) {
+        if (sentence && (event.key === "Enter" || (event.key === " " && focusByKeys()))) {
           event.preventDefault();
-          onPick({ sentence });
+          onPick({ sentence, enter: event.key === "Enter" });
         }
       }}
     >
-      <header className="essay__head">
-        <h1 className="essay__title">{info.title}</h1>
-        <p className="essay__by">
-          {info.authors.join(", ")}, {info.display_date}.{" "}
-          <a className="out" href={info.url} target="_blank" rel="noopener">
-            Read the original
-          </a>
-          {" · "}
-          <a href={href({ view: "questions", source: interview.source })}>{interview.title}</a>
-        </p>
-        <p className="essay__how">
-          <span className="essay__credit">{READING.credit}</span>
-          <span className="essay__prompt">{READING.mobileStart}</span>
-        </p>
-        <InShort edition={edition} />
-        <HowTo />
-      </header>
+      <TitleBlock edition={edition} />
       {edition.sections.map((section) => (
         <section key={section.id} className="essay__section" id={`section-${section.id}`} data-section={section.id}>
           {/* Only a heading the author wrote is printed. A part this reader named keeps its name for the contents list. */}

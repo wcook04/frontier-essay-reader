@@ -1,0 +1,27 @@
+/* The Argdown entries: words in the ink of the page, with a line only when pointed at. */
+.argdown-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.75rem;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-base);
+}
+
+.argdown-links span {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+}
+
+.argdown-link {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.argdown-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-color: var(--rule-control);
+  text-underline-offset: 0.18em;
+}

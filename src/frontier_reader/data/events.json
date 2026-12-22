@@ -2,7 +2,7 @@
  "schema": "frontier-reader.events.v2",
  "round": 8,
  "snapshots": {
-  "amodei": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
+  "amodei": "e261aea84d9106b918f9c4865c908d30afffc744f18a10fe6bc5480473e87867",
   "openai": "d896acc60fb20ce56846e67b24486ecdf887c45b090c407fdb4537df0850d5c1"
  },
  "events": [
@@ -60,8 +60,8 @@
    "planned": false,
    "kind": "publication",
    "actor": "Amodei and coauthors",
-   "title": "Concrete Problems in AI Safety appears",
-   "text": "Six authors publish research directions for preventing unintended harmful behaviour in machine-learning systems.",
+   "title": "Amodei and five co-authors publish Concrete Problems in AI Safety",
+   "text": "Six authors, including Amodei, set out research problems in preventing AI accidents, meaning unintended harmful behaviour by machine-learning systems.",
    "limit": "",
    "sources": [
     {
@@ -109,7 +109,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "NIST",
-   "title": "NIST publishes its voluntary AI risk framework",
+   "title": "US standards agency publishes a voluntary AI risk framework",
    "text": "The framework supplies a process for managing risks across development and use, including decisions to stop when risks are unacceptable.",
    "limit": "",
    "sources": [
@@ -134,7 +134,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Sam Altman",
-   "title": "Altman sets out a plan for AGI",
+   "title": "Sam Altman sets out OpenAI’s plan for AGI",
    "text": "Sam Altman called for public consultation and slowing at critical stages, including to allow social adaptation.",
    "limit": "Its description of OpenAI’s corporate structure was superseded, as the page itself states.",
    "sources": [
@@ -182,7 +182,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "OpenAI",
-   "title": "OpenAI publishes the GPT-4 system card",
+   "title": "OpenAI publishes a safety report with GPT-4",
    "text": "The GPT-4 launch provides a dated comparator for public release reporting.",
    "limit": "",
    "sources": [
@@ -207,7 +207,7 @@
    "actor": "Future of Life Institute",
    "title": "A letter calls for a frontier-training pause",
    "text": "The letter proposes at least six months without training systems beyond GPT-4, while continuing safety work.",
-   "limit": "This is a published proposal, not an implemented global moratorium.",
+   "limit": "",
    "sources": [
     {
      "url": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/",
@@ -229,7 +229,7 @@
    "kind": "publication",
    "actor": "Federal Reserve",
    "title": "The Fed reviews the failures preceding SVB's collapse",
-   "text": "The Federal Reserve published its retrospective review of SVB management, regulation and supervision.",
+   "text": "The Federal Reserve reviewed how Silicon Valley Bank (SVB) was managed, regulated and supervised before it collapsed. It found that supervisors had seen weaknesses and took too long to make the bank fix them.",
    "limit": "A review of one failure does not estimate the effect of resident inspection in other sectors.",
    "sources": [
     {
@@ -251,7 +251,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Sam Altman",
-   "title": "Altman proposes licensing above a capability threshold",
+   "title": "Altman asks the US Senate to license very capable AI",
    "text": "Sam Altman’s Senate testimony proposed licensing or registration above a capability threshold, supported by testing and international coordination.",
    "limit": "Testimony records a proposal; it does not establish an enacted licensing system.",
    "sources": [
@@ -276,7 +276,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "OpenAI",
-   "title": "OpenAI proposes international oversight of superintelligence",
+   "title": "OpenAI’s leaders propose international oversight of superintelligence",
    "text": "Sam Altman, Greg Brockman and Ilya Sutskever proposed coordination among leading developers and an international body able to inspect, audit and restrict systems above a capability threshold.",
    "limit": "The authors favored avoiding burdensome licensing for systems below that threshold; the post announced no such authority.",
    "sources": [
@@ -305,7 +305,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Dario Amodei",
-   "title": "Amodei proposes mandatory development tests",
+   "title": "Amodei asks the Senate for mandatory AI safety tests",
    "text": "Amodei’s Senate testimony recommends required safety tests during training and before release.",
    "limit": "",
    "sources": [
@@ -351,8 +351,8 @@
    "planned": false,
    "kind": "publication",
    "actor": "Harrison Lee and colleagues",
-   "title": "Researchers publish a study of AI feedback training",
-   "text": "The first preprint of the later RLAIF versus RLHF study was submitted to arXiv.",
+   "title": "Researchers compare AI feedback with human feedback in training",
+   "text": "The first version of this study, known as RLAIF vs. RLHF, was posted to arXiv. It compared training a language model on feedback from another AI with training it on feedback from people.",
    "limit": "Current revisions should not all be attributed to the initial publication date.",
    "sources": [
     {
@@ -402,9 +402,9 @@
    "planned": false,
    "kind": "publication",
    "actor": "UK government",
-   "title": "UK guidance lists ways to anticipate capabilities",
-   "text": "The government publishes possible frontier-safety practices including forecasts, predecessor-model tests and evaluations during training.",
-   "limit": "The document does not mandate a particular combination of measures.",
+   "title": "UK government lists safety practices for frontier AI companies",
+   "text": "The UK government published a list of possible safety practices for frontier AI. They include forecasting what a model will be able to do, testing earlier models and testing during training.",
+   "limit": "The list is guidance, and companies can choose which practices to use.",
    "sources": [
     {
      "url": "https://www.gov.uk/government/publications/emerging-processes-for-frontier-ai-safety/emerging-processes-for-frontier-ai-safety",
@@ -426,7 +426,7 @@
    "planned": false,
    "kind": "agreement",
    "actor": "Governments at the AI Safety Summit",
-   "title": "Rival states endorse a shared statement on AI risks",
+   "title": "China and the US back a joint statement on AI risks",
    "text": "China, the United States and other participants endorsed the Bletchley Declaration’s call for international cooperation over AI risks while recognizing national approaches.",
    "limit": "The declaration itself supplies no shared enforcement authority.",
    "sources": [
@@ -452,8 +452,8 @@
    "planned": false,
    "kind": "publication",
    "actor": "OpenAI",
-   "title": "OpenAI reports on public-input experiments",
-   "text": "OpenAI described lessons from ten projects developing methods for public participation in decisions about model behaviour.",
+   "title": "OpenAI reports on ten public-input projects",
+   "text": "OpenAI described what it learnt from ten projects it had funded to find ways for the public to take part in decisions about how AI models behave.",
    "limit": "OpenAI reported the work; participation experiments did not themselves create public decision-making authority.",
    "sources": [
     {
@@ -502,7 +502,7 @@
    "actor": "US and Chinese officials",
    "title": "US and China hold their first AI risk talks",
    "text": "Officials met in Geneva for an intergovernmental discussion of AI risk and safety. Both accounts describe exchanges on governance; the Chinese account also objects to US restrictions on China’s AI sector.",
-   "limit": "The readouts record a discussion, without an agreement restricting training or establishing the later incident channel.",
+   "limit": "The talks produced no agreement on limiting training or setting up a hotline.",
    "sources": [
     {
      "url": "https://www.presidency.ucsb.edu/documents/statement-nsc-spokesperson-adrienne-watson-the-us-prc-talks-ai-risk-and-safety-0",
@@ -529,8 +529,8 @@
    "planned": false,
    "kind": "policy",
    "actor": "Google DeepMind",
-   "title": "Google DeepMind introduces a frontier safety framework",
-   "text": "Google DeepMind announced a framework for assessing dangerous capabilities and selecting mitigations, initially describing it as exploratory.",
+   "title": "Google DeepMind publishes its first frontier safety framework",
+   "text": "Google DeepMind announced a framework for spotting dangerous capabilities in its models and choosing protections. It called the framework exploratory.",
    "limit": "The announcement does not identify Anthropic candidate feedback as its cause.",
    "sources": [
     {
@@ -605,9 +605,9 @@
    "planned": false,
    "kind": "statement",
    "actor": "Dario Amodei",
-   "title": "Amodei gives qualified support to amended SB 1047",
+   "title": "Amodei gives qualified support to California’s SB 1047",
    "text": "Amodei judged the amended California bill likely to do more good than harm while retaining concerns about its enforcement. He favored liability and outcome-based incentives while also supporting mandatory safety processes.",
-   "limit": "This is his assessment of the amended proposal, not an unconditional endorsement of earlier versions.",
+   "limit": "",
    "sources": [
     {
      "url": "https://the-decoder.com/wp-content/uploads/2024/08/anthropic-sb1047-letter.pdf",
@@ -629,7 +629,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "OpenAI",
-   "title": "OpenAI opposes California SB 1047",
+   "title": "OpenAI opposes California’s SB 1047",
    "text": "OpenAI’s letter opposed SB 1047 and argued that frontier security policy should be led at federal level, citing national-security and regulatory-fragmentation concerns.",
    "limit": "These are the company’s stated reasons; the letter does not demonstrate the predicted economic effects.",
    "sources": [
@@ -653,7 +653,7 @@
    "planned": false,
    "kind": "agreement",
    "actor": "NIST",
-   "title": "US institute announces agreements with Anthropic and OpenAI",
+   "title": "Anthropic and OpenAI agree to US government testing",
    "text": "Separate agreements provide a framework for model access, safety research and feedback.",
    "limit": "The announcement does not confer a general release-approval power.",
    "sources": [
@@ -678,7 +678,7 @@
    "planned": false,
    "kind": "action",
    "actor": "Gavin Newsom",
-   "title": "Newsom vetoes SB 1047 and questions its coverage test",
+   "title": "Newsom vetoes SB 1047, California’s AI safety bill",
    "text": "Newsom vetoed the bill, arguing that smaller specialized models could also present serious risks and that regulation should account for how systems are deployed.",
    "limit": "His message also supported preventive safeguards; it was not a rejection of all AI safety regulation.",
    "sources": [
@@ -727,7 +727,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "GAO",
-   "title": "GAO examines escalation of supervisory concerns",
+   "title": "US auditors find weaknesses in how bank supervisors escalate problems",
    "text": "GAO published its review of how banking supervisors escalate findings; it reissued the report with agency comments on 25 November.",
    "limit": "",
    "sources": [
@@ -750,9 +750,9 @@
    "planned": false,
    "kind": "publication",
    "actor": "Federal Trade Commission",
-   "title": "FTC publishes its AI partnership study",
+   "title": "US regulator reports on deals between cloud and AI companies",
    "text": "The FTC reported possible input restrictions, switching costs and information advantages in three cloud–AI partnerships; Ferguson and Holyoak disputed wider speculative inferences.",
-   "limit": "The study covered specified agreements and information through September 2024, supplemented by public material through January 2025.",
+   "limit": "The study used information up to September 2024, plus public material up to January 2025.",
    "sources": [
     {
      "url": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-issues-staff-report-ai-partnerships-investments-study",
@@ -802,7 +802,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "OpenAI",
-   "title": "OpenAI proposes an optional federal safety partnership",
+   "title": "OpenAI proposes a voluntary federal safety partnership",
    "text": "OpenAI proposed a voluntary federal partnership combining government access and safety evaluation with regulatory benefits, including preemption of certain state frontier rules.",
    "limit": "The submission says implementing preemption would require congressional action; it does not show an exemption was granted.",
    "sources": [
@@ -850,7 +850,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Google DeepMind",
-   "title": "Google DeepMind describes AlphaEvolve in AI development",
+   "title": "DeepMind uses its AlphaEvolve AI to speed up Gemini’s training",
    "text": "Google DeepMind publishes AlphaEvolve examples, including improvements to Gemini training.",
    "limit": "A company account of selected engineering results.",
    "sources": [
@@ -876,7 +876,7 @@
    "planned": false,
    "kind": "policy",
    "actor": "Anthropic",
-   "title": "Anthropic activates ASL-3 protections for Opus 4",
+   "title": "Anthropic adds stronger safeguards for Claude Opus 4",
    "text": "Anthropic announces precautionary activation of stronger deployment and security safeguards.",
    "limit": "Company account of protections, not an independent compliance determination.",
    "sources": [
@@ -904,8 +904,8 @@
    "planned": false,
    "kind": "action",
    "actor": "U.S. House of Representatives",
-   "title": "House passes budget bill containing an AI moratorium",
-   "text": "The House passed H.R. 1 by 215–214. Its AI section proposed a direct ten-year bar on specified state and local enforcement, with exceptions.",
+   "title": "US House votes to block state AI enforcement for ten years",
+   "text": "The House passed its budget bill, H.R. 1, by 215–214. One section would have stopped states and local governments enforcing certain AI laws for ten years, with some exceptions.",
    "limit": "The vote was on the whole bill. The cited text is the subsequent Senate-calendar version.",
    "sources": [
     {
@@ -932,7 +932,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "UK AI Security Institute",
-   "title": "AISI links safeguard tests to a misuse safety case",
+   "title": "UK institute explains how to judge whether safeguards are enough",
    "text": "AISI explains a worked approach connecting red-team results, assumptions about attackers and safeguards to estimates of misuse risk.",
    "limit": "The approach is a hypothetical example requiring context-specific assumptions; it does not certify a model.",
    "sources": [
@@ -1004,8 +1004,8 @@
    "planned": false,
    "kind": "publication",
    "actor": "NTSB",
-   "title": "NTSB identifies Boeing and FAA oversight failures",
-   "text": "The board adopts findings on the Alaska Airlines door-plug accident, including failures of Boeing’s processes and the FAA’s oversight.",
+   "title": "Investigators fault Boeing and the FAA over a door-plug accident",
+   "text": "The National Transportation Safety Board (NTSB) investigated an accident in which a door plug came off an Alaska Airlines plane. It found failures in Boeing’s processes and in the Federal Aviation Administration’s (FAA) oversight.",
    "limit": "This is the public finding date; the accident occurred earlier. The case does not measure the comparative effectiveness of AI regulation.",
    "sources": [
     {
@@ -1027,9 +1027,9 @@
    "planned": false,
    "kind": "action",
    "actor": "U.S. Senate",
-   "title": "Senate substitute ties AI restriction to new broadband funds",
+   "title": "Senate version ties the AI enforcement ban to broadband money",
    "text": "Amendment 2360 linked a ten-year restriction on specified state AI enforcement to acceptance of a new $500 million BEAD appropriation.",
-   "limit": "This version differs from earlier proposals involving the existing broadband allocation and from the House’s direct restriction.",
+   "limit": "An earlier proposal used existing broadband money. The House version simply banned enforcement.",
    "sources": [
     {
      "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS3687-2.htm",
@@ -1050,8 +1050,8 @@
    "planned": false,
    "kind": "action",
    "actor": "U.S. Senate",
-   "title": "Senate removes the proposed AI enforcement restriction",
-   "text": "After the five-year Blackburn-Cruz compromise was withdrawn, senators voted 99–1 for amendment 2814 to strike section 40012.",
+   "title": "Senate votes 99–1 to remove the AI enforcement ban",
+   "text": "Senators Blackburn and Cruz had worked on a compromise with a five-year limit, which was withdrawn. The Senate then voted 99–1 for amendment 2814, which took the section on state AI laws out of the budget bill.",
    "limit": "The official roll call supplies 1 July as the calendar date; the Congressional Record issue is dated 30 June.",
    "sources": [
     {
@@ -1078,8 +1078,8 @@
    "planned": false,
    "kind": "law",
    "actor": "United States",
-   "title": "Budget law is enacted without the AI moratorium",
-   "text": "Public Law 119-21 was enacted without the proposed section 40012 restriction on state AI enforcement.",
+   "title": "US budget law passes without the AI enforcement ban",
+   "text": "Public Law 119-21 was enacted without section 40012, which would have restricted states from enforcing AI laws.",
    "limit": "",
    "sources": [
     {
@@ -1102,7 +1102,7 @@
    "kind": "publication",
    "actor": "Anthropic",
    "title": "Anthropic proposes public frameworks and cards",
-   "text": "Anthropic publishes its frontier-AI transparency proposal.",
+   "text": "Anthropic proposed that developers of the largest AI models publish their safety frameworks, and publish system cards when they deploy a model.",
    "limit": "",
    "sources": [
     {
@@ -1124,7 +1124,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "European Commission",
-   "title": "Experts publish the general-purpose AI code",
+   "title": "The EU publishes its code of practice for general-purpose AI",
    "text": "The EU’s voluntary Code of Practice offers providers one route to demonstrating compliance with mandatory general-purpose-model duties.",
    "limit": "Choosing another adequate compliance method does not remove the underlying statutory duties.",
    "sources": [
@@ -1150,9 +1150,9 @@
    "planned": false,
    "kind": "statement",
    "actor": "Anthropic",
-   "title": "Anthropic opposes a gap in public protection",
-   "text": "Anthropic supported a national transparency standard but opposed preventing state protections when the federal government failed to act.",
-   "limit": "This records the company’s public position, not the causal effect of its advocacy.",
+   "title": "Anthropic opposes blocking state AI laws without federal ones",
+   "text": "Anthropic supported a national transparency standard. It opposed stopping states from protecting people if the federal government failed to act.",
+   "limit": "",
    "sources": [
     {
      "url": "https://www.anthropic.com/news/thoughts-on-america-s-ai-action-plan",
@@ -1173,7 +1173,7 @@
    "planned": false,
    "kind": "release",
    "actor": "OpenAI",
-   "title": "OpenAI releases gpt-oss under Apache terms",
+   "title": "OpenAI releases gpt-oss models anyone can run",
    "text": "OpenAI released gpt-oss models that users could run and modify on their own infrastructure under the Apache 2.0 license.",
    "limit": "One product release does not establish the competitiveness of the market as a whole.",
    "sources": [
@@ -1243,8 +1243,8 @@
    "planned": false,
    "kind": "statement",
    "actor": "Anthropic",
-   "title": "Anthropic endorses California SB 53",
-   "text": "Anthropic endorsed SB 53 and described its transparency requirements as targeting major frontier developers. It acknowledged that fixed training-compute thresholds may need to change as methods become more efficient.",
+   "title": "Anthropic endorses California’s SB 53",
+   "text": "Anthropic supported SB 53, a bill requiring transparency from the biggest frontier AI developers. It said the bill’s fixed threshold for training compute might need to change as training methods become more efficient.",
    "limit": "",
    "sources": [
     {
@@ -1266,8 +1266,8 @@
    "planned": false,
    "kind": "statement",
    "actor": "CalChamber, CCIA and TechNet",
-   "title": "Industry groups object to the SB 53 draft",
-   "text": "The coalition objects to the 5 September SB 53 draft.",
+   "title": "Business groups object to the draft of California’s SB 53",
+   "text": "A coalition led by the California Chamber of Commerce objected to the 5 September draft. It said a revenue cutoff could miss powerful models made by small companies. It also called quarterly summaries of internal risks unnecessary and warned that sensitive material could leak.",
    "limit": "",
    "sources": [
     {
@@ -1328,7 +1328,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Anthropic",
-   "title": "Anthropic releases its Petri auditing tool",
+   "title": "Anthropic releases Petri, a free tool for auditing AI",
    "text": "Anthropic released Petri and credited UK AISI’s Inspect framework as its foundation.",
    "limit": "Tool reuse does not establish the relative influence of leading and non-leading companies.",
    "sources": [
@@ -1381,7 +1381,7 @@
    "kind": "statement",
    "actor": "Dario Amodei",
    "title": "Amodei favors a federal alternative to a state freeze",
-   "text": "Amodei restated opposition to a ten-year state moratorium without an alternative and said a uniform federal approach was preferable to inconsistent state rules.",
+   "text": "Amodei repeated his opposition to a ten-year ban on state AI rules without a federal alternative. He also said one federal approach would be better than inconsistent state rules.",
    "limit": "",
    "sources": [
     {
@@ -1404,8 +1404,8 @@
    "planned": false,
    "kind": "publication",
    "actor": "AI Evaluator Forum",
-   "title": "AEF-1 sets out minimum operating conditions",
-   "text": "Version 1 of the voluntary framework sets out conditions and a disclosure checklist for individual evaluations.",
+   "title": "AEF-1 sets minimum conditions for outside AI testers",
+   "text": "AEF-1 is a voluntary standard for independent AI evaluations. It lists the conditions a tester should have, and a checklist of what to disclose about each evaluation.",
    "limit": "The standard does not certify scientific validity or model safety.",
    "sources": [
     {
@@ -1434,7 +1434,7 @@
    "planned": false,
    "kind": "policy",
    "actor": "President Donald Trump",
-   "title": "Executive order directs challenges to state AI laws",
+   "title": "White House orders legal challenges to state AI laws",
    "text": "Executive Order 14365 directs litigation, agency processes and a proposed federal legislative framework concerning state AI laws.",
    "limit": "The order relies on existing legal authority; it does not enact the rejected congressional moratorium.",
    "sources": [
@@ -1458,9 +1458,9 @@
    "planned": false,
    "kind": "publication",
    "actor": "OpenAI",
-   "title": "OpenAI studies the model and monitor together",
+   "title": "OpenAI measures how well monitors can follow an AI’s reasoning",
    "text": "OpenAI reports that reasoning budgets and monitor resources change measured monitorability, including a tradeoff between larger agents and smaller agents reasoning for longer.",
-   "limit": "The tests cover selected tasks and model setups. The linked paper was first submitted two days after the article.",
+   "limit": "The tests covered selected tasks and models.",
    "sources": [
     {
      "url": "https://openai.com/index/evaluating-chain-of-thought-monitorability/",
@@ -1481,8 +1481,8 @@
    "planned": false,
    "kind": "publication",
    "actor": "OpenAI",
-   "title": "A Model Spec edition states human-autonomy rules",
-   "text": "The dated Model Spec edition included human control, autonomy and protection against manipulation among its red-line principles.",
+   "title": "OpenAI’s rules for its models protect human control",
+   "text": "The December 2025 edition of OpenAI’s Model Spec, its rules for how its models should behave, set some principles that must never be broken. They include human control, personal autonomy and protection against manipulation.",
    "limit": "This is a fixed historical policy edition; the document describes intended model behaviour.",
    "sources": [
     {
@@ -1504,8 +1504,8 @@
    "planned": false,
    "kind": "law",
    "actor": "New York",
-   "title": "New York signs the original RAISE Act",
-   "text": "Governor Hochul signs the original law with agreed chapter amendments to follow.",
+   "title": "New York signs its AI safety law, the RAISE Act",
+   "text": "Governor Hochul signed the law, with agreed amendments to follow.",
    "limit": "The current replacement text is established by the later enacted amendment.",
    "sources": [
     {
@@ -1527,8 +1527,8 @@
    "planned": false,
    "kind": "statement",
    "actor": "Anthropic",
-   "title": "Anthropic publishes its SB 53 compliance framework",
-   "text": "Anthropic published its transparency framework and recommended a federal approach focused on established frontier companies, with exemptions for smaller companies unlikely to pose serious risks.",
+   "title": "Anthropic publishes its safety plan for California’s SB 53",
+   "text": "Anthropic published the framework that SB 53 requires. It also recommended a federal law aimed at established frontier companies, with exemptions for smaller ones unlikely to pose serious risks.",
    "limit": "The publication establishes what the company says its framework does; it is not an independent finding of compliance.",
    "sources": [
     {
@@ -1550,8 +1550,8 @@
    "planned": false,
    "kind": "law",
    "actor": "California",
-   "title": "California’s SB 53 duties take effect",
-   "text": "The Governor’s commencement notice includes SB 53 among laws taking effect on 1 January.",
+   "title": "California’s SB 53 takes effect",
+   "text": "The Governor’s office listed SB 53 among the laws taking effect on 1 January 2026.",
    "limit": "",
    "sources": [
     {
@@ -1573,7 +1573,7 @@
    "planned": false,
    "kind": "action",
    "actor": "House Foreign Affairs Committee",
-   "title": "House committee advances AI OVERWATCH",
+   "title": "House committee approves the AI OVERWATCH bill",
    "text": "The committee ordered H.R. 6875 reported in the nature of a substitute. The recorded vote was 42 to 2.",
    "limit": "Committee approval is an intermediate stage; it does not enact a bill.",
    "sources": [
@@ -1621,7 +1621,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "NIST",
-   "title": "NIST releases draft benchmark evaluation practices",
+   "title": "US standards agency drafts advice on testing AI with benchmarks",
    "text": "NIST’s initial draft calls for precise evaluation specifications, uncertainty analysis and distinctions between measured observations and broader inferences.",
    "limit": "Draft voluntary guidance; it supplies neither a legal capability boundary nor a certification procedure.",
    "sources": [
@@ -1698,7 +1698,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Linux Foundation",
-   "title": "Linux Foundation announces joint security funding",
+   "title": "Linux Foundation announces $12.5 million for open-source security",
    "text": "The foundation named both companies among contributors to a joint grant pool.",
    "limit": "Individual contributions were not itemized.",
    "sources": [
@@ -1723,7 +1723,7 @@
    "actor": "The White House",
    "title": "White House proposes national AI rules with preemption",
    "text": "The administration recommended congressional limits on state AI-development regulation while preserving specified general state powers.",
-   "limit": "These are recommendations to Congress.",
+   "limit": "These are recommendations, and Congress would have to pass them.",
    "sources": [
     {
      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
@@ -1750,7 +1750,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "METR",
-   "title": "METR reports its Anthropic monitoring exercise",
+   "title": "METR tests Anthropic’s monitoring of its own AI agents",
    "text": "METR published David Rein's account of a three-week assessment of part of Anthropic's internal monitoring and security.",
    "limit": "26 March is the displayed publication date; the URL contains 25 March. Exact exercise start and end days are not established.",
    "sources": [
@@ -1774,7 +1774,7 @@
    "planned": false,
    "kind": "action",
    "actor": "House Foreign Affairs Committee",
-   "title": "House committee advances Chip Security",
+   "title": "House committee approves the Chip Security bill",
    "text": "The committee ordered H.R. 3447 reported in the nature of a substitute. The recorded vote was 42 to 0.",
    "limit": "Committee approval is an intermediate stage; it does not enact a bill.",
    "sources": [
@@ -1797,7 +1797,7 @@
    "planned": false,
    "kind": "law",
    "actor": "New York",
-   "title": "New York enacts the RAISE chapter amendment",
+   "title": "New York amends its AI safety law, the RAISE Act",
    "text": "S8828 was signed as Chapter 96. It revises the RAISE Act’s definitions, safety frameworks, reporting and enforcement, and sets 1 January 2027 as the commencement for its main requirements.",
    "limit": "The amendment’s immediate provisions do not mean that all substantive developer duties were already in force.",
    "sources": [
@@ -1850,7 +1850,7 @@
    "planned": false,
    "kind": "action",
    "actor": "Anthropic",
-   "title": "Anthropic temporarily redirects product engineers",
+   "title": "Anthropic moves about 150 product engineers to safety work",
    "text": "Anthropic later described temporary product-engineer transfers.",
    "limit": "November overlap is unspecified.",
    "sources": [
@@ -1873,7 +1873,7 @@
    "planned": false,
    "kind": "release",
    "actor": "Mozilla",
-   "title": "Firefox receives AI-discovered bug fixes",
+   "title": "Firefox ships 271 fixes for flaws found with Claude",
    "text": "Maintainers report that fixes for 271 bugs found with Mythos shipped in Firefox 150.",
    "limit": "",
    "sources": [
@@ -1896,7 +1896,7 @@
    "planned": false,
    "kind": "action",
    "actor": "Apache Software Foundation",
-   "title": "Apache confirms an Anthropic contribution",
+   "title": "Apache confirms $1.5 million from Anthropic",
    "text": "Apache reports receipt of Anthropic’s $1.5 million contribution.",
    "limit": "This historical payment does not price the later training delay.",
    "sources": [
@@ -1919,7 +1919,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "UK AI Security Institute",
-   "title": "UK AISI publishes a Petri-based evaluation study",
+   "title": "UK institute builds its own AI tests on Anthropic’s Petri",
    "text": "The institute reported building an alignment evaluation framework on Petri, with a custom scaffold.",
    "limit": "It described evaluation limitations, rather than proving the absence of hidden dangerous behaviour.",
    "sources": [
@@ -1992,7 +1992,7 @@
    "planned": false,
    "kind": "action",
    "actor": "House Foreign Affairs Committee",
-   "title": "House committee advances MATCH",
+   "title": "House committee approves the MATCH bill",
    "text": "The committee ordered H.R. 8170 reported in the nature of a substitute. The recorded vote was 36 to 8, with an additional amendment adopted.",
    "limit": "Committee approval is an intermediate stage; it does not enact a bill.",
    "sources": [
@@ -2015,8 +2015,8 @@
    "planned": false,
    "kind": "agreement",
    "actor": "NIST",
-   "title": "NIST announces further national-security testing agreements",
-   "text": "The US institute announces partnerships with Google DeepMind, Microsoft and xAI for prerelease testing and research.",
+   "title": "Google DeepMind, Microsoft and xAI agree to US government testing",
+   "text": "The US Center for AI Standards and Innovation (CAISI) signed agreements with the three companies to test their models before release and do research with them.",
    "limit": "Agreement terms do not establish completed evaluation or release approval.",
    "sources": [
     {
@@ -2040,8 +2040,8 @@
    "planned": false,
    "kind": "policy",
    "actor": "OpenAI",
-   "title": "OpenAI publishes a frontier governance framework",
-   "text": "OpenAI published a framework mapping its safety practices to obligations under California’s frontier transparency law and the EU AI Act Code of Practice.",
+   "title": "OpenAI explains how it meets California and EU safety rules",
+   "text": "OpenAI published a framework matching its safety practices to its duties under California’s frontier AI law and the EU’s code of practice.",
    "limit": "Publication is the company’s compliance account, not an independent compliance finding.",
    "sources": [
     {
@@ -2089,8 +2089,8 @@
    "planned": false,
    "kind": "policy",
    "actor": "US president",
-   "title": "Executive order sets a voluntary frontier-model framework",
-   "text": "Executive Order 14409 directs cyber-capability benchmarking and a voluntary framework for sharing access to covered frontier models. Section 3 disclaims authority to create mandatory licensing or preclearance under that section.",
+   "title": "White House order sets up voluntary checks on frontier AI",
+   "text": "Executive Order 14409 tells officials to set up tests of AI models’ cyber abilities. It also asks them to design a voluntary scheme for giving government access to frontier models. The section on this says it creates no power to require licences or approval before release.",
    "limit": "The disclaimer is section-specific and the order preserves existing legal authority; it does not establish that government has no other relevant powers.",
    "sources": [
     {
@@ -2118,9 +2118,9 @@
    "planned": false,
    "kind": "publication",
    "actor": "OpenAI",
-   "title": "OpenAI publishes a blueprint for federal frontier governance",
+   "title": "OpenAI proposes a federal law for frontier AI",
    "text": "OpenAI published a blueprint, dated 2 June, proposing a comprehensive federal framework and preemption of state rules on the same frontier-safety risks. It also opposed blanket liability safe harbors.",
-   "limit": "The blueprint is company policy, not legislation.",
+   "limit": "",
    "sources": [
     {
      "url": "https://openai.com/index/frontier-safety-blueprint/",
@@ -2149,7 +2149,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Anthropic Institute",
-   "title": "Anthropic Institute publishes When AI builds itself",
+   "title": "Anthropic Institute asks what happens when AI builds itself",
    "text": "The Institute publication index dates When AI builds itself to 4 June. The essay concerns AI participation in AI development and the prospect of models building their successors.",
    "limit": "The current page contains a 18 September update. Its present measurements and wording cannot all be assigned to the original June publication.",
    "sources": [
@@ -2204,7 +2204,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Anthropic",
-   "title": "Anthropic reports an export-control access restriction",
+   "title": "Anthropic turns off two models after a US order",
    "text": "Anthropic says a US directive restricted foreign-national access to Fable 5 and Mythos 5 and prompted customer suspensions.",
    "limit": "The original directive was not inspected; this is the company’s account of a different legal intervention.",
    "sources": [
@@ -2229,7 +2229,7 @@
    "kind": "publication",
    "actor": "SaferAI",
    "title": "Tracker checks publication of promised risk frameworks",
-   "text": "SaferAI assesses 12 qualifying frameworks and lists six unfulfilled publication pledges plus two documents outside its evaluation criteria.",
+   "text": "SaferAI assessed 12 published safety frameworks. It listed six developers that had promised one and not published it, and two documents that didn’t meet its criteria.",
    "limit": "These are findings about public documents, not an inspection of all internal safeguards.",
    "sources": [
     {
@@ -2253,8 +2253,8 @@
    "planned": false,
    "kind": "action",
    "actor": "Anthropic",
-   "title": "Anthropic reports restored Fable access",
-   "text": "A 1 July update said Fable access had been restored after restrictions were lifted on 30 June.",
+   "title": "Anthropic restores access to Fable after US limits end",
+   "text": "Anthropic said on 1 July that Fable was available again. The US had lifted its restrictions on 30 June.",
    "limit": "Lifting an order and completing access restoration are separate events.",
    "sources": [
     {
@@ -2276,7 +2276,7 @@
    "planned": false,
    "kind": "policy",
    "actor": "Anthropic",
-   "title": "Anthropic’s RSP version 3.4 becomes effective",
+   "title": "Anthropic updates its Responsible Scaling Policy to version 3.4",
    "text": "The policy history identifies 8 July as the effective date; the index update is 14 August.",
    "limit": "The page-update date is not treated as the beginning of the new November practice.",
    "sources": [
@@ -2323,8 +2323,8 @@
    "planned": false,
    "kind": "action",
    "actor": "Senators Banks and Ricketts",
-   "title": "Senators submit export-control amendments",
-   "text": "Jim Banks, with Elizabeth Warren, submitted amendment 6575 on AI chip licensing. Pete Ricketts, with Andy Kim, submitted amendment 6585 on semiconductor manufacturing equipment. Both were ordered to lie on the table.",
+   "title": "Senators propose chip and equipment export controls for defence bill",
+   "text": "Senators Jim Banks and Elizabeth Warren submitted amendment 6575 to the defence bill, on licences for exporting AI chips. Pete Ricketts and Andy Kim submitted amendment 6585, on equipment for making semiconductors. Both were ordered to lie on the table, which means they were filed for possible later action.",
    "limit": "Submission does not establish adoption or final NDAA wording.",
    "sources": [
     {
@@ -2351,7 +2351,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Demis Hassabis",
-   "title": "Hassabis proposes a frontier standards body",
+   "title": "Demis Hassabis proposes a standards body for frontier AI",
    "text": "Hassabis proposes initial voluntary review before release and leaves coordinated slowdown available if needed.",
    "limit": "",
    "sources": [
@@ -2424,7 +2424,7 @@
    "kind": "law",
    "actor": "European Commission",
    "title": "EU evaluation and intervention procedures are adopted",
-   "text": "Regulation 2026/1755 specifies evaluation access and permits defined urgent interim measures affecting market access.",
+   "text": "Regulation 2026/1755 sets out how the Commission can get access to an AI model to evaluate it. In defined urgent cases, the Commission can also take temporary measures that affect whether a model may be sold in the EU.",
    "limit": "Targeted powers within the AI Act, not universal approval of every training run.",
    "sources": [
     {
@@ -2503,7 +2503,7 @@
    "planned": false,
    "kind": "action",
    "actor": "U.S. House sponsors",
-   "title": "Representatives introduce the FRONTIER Act",
+   "title": "House members introduce the FRONTIER Act on AI oversight",
    "text": "H.R. 9925 proposed federal frontier-safety duties and limits on new state requirements in enumerated fields.",
    "limit": "This introduced text is distinct from the later discussion summary.",
    "sources": [
@@ -2550,8 +2550,8 @@
    "kind": "publication",
    "actor": "European Union",
    "title": "Official AI Act text distinguishes classification from duties",
-   "text": "The consolidated text retains a compute-based presumption and other routes to systemic-risk classification. Separate provisions govern notification, evaluation, mitigation and enforcement.",
-   "limit": "This date identifies the inspected consolidated text. It is not the Act’s adoption date or evidence of a new model-size ban.",
+   "text": "The EU’s updated AI Act still presumes that a model trained with enough computing power poses systemic risk, and it keeps other ways to classify one. Separate provisions cover notification, evaluation, reducing risk and enforcement.",
+   "limit": "The date is that of the version checked here. The Act was adopted earlier, and this version is no evidence of a new ban on models above a certain size.",
    "sources": [
     {
      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-51",
@@ -2636,8 +2636,8 @@
    "kind": "law",
    "actor": "European Commission",
    "title": "Commission GPAI enforcement powers begin applying",
-   "text": "Commission enforcement powers begin applying to covered general-purpose model obligations.",
-   "limit": "Earlier marketed models have a separate transition until 2 August 2027.",
+   "text": "The European Commission can now enforce the AI Act’s duties on the companies it covers that provide general-purpose AI models.",
+   "limit": "Models that were already on the market have until 2 August 2027.",
    "sources": [
     {
      "url": "https://digital-strategy.ec.europa.eu/en/policies/guidelines-gpai-providers",
@@ -2659,7 +2659,7 @@
    "kind": "publication",
    "actor": "Anthropic",
    "title": "Fable’s biology safeguards are revised",
-   "text": "Anthropic describes revised filtering after initially routing nearly all biology queries to another model.",
+   "text": "Anthropic at first sent nearly all biology questions put to Fable 5 to another model. It now describes revised filters that let more ordinary requests through.",
    "limit": "A specific earlier safeguard change; no link to the unnamed November hold is established.",
    "sources": [
     {
@@ -2681,8 +2681,8 @@
    "planned": false,
    "kind": "test",
    "actor": "METR and Anthropic",
-   "title": "METR assesses AI-driven research acceleration at Anthropic",
-   "text": "METR assesses AI-driven research acceleration through negotiated access. Its report distinguishes growing assistance from fully autonomous contributions.",
+   "title": "METR studies how far AI speeds up research at Anthropic",
+   "text": "METR studied how far AI was speeding up research at Anthropic, using access it had negotiated with the company. Its report separates growing help from AI from AI that does research entirely by itself.",
    "limit": "",
    "sources": [
     {
@@ -2720,7 +2720,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Anthropic",
-   "title": "Anthropic publishes its August Risk Report",
+   "title": "Anthropic’s August report rates two catastrophic risks as low",
    "text": "Anthropic publishes the report later reviewed by METR.",
    "limit": "",
    "sources": [
@@ -2767,7 +2767,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "METR",
-   "title": "METR publishes its OpenAI incident investigation",
+   "title": "METR publishes its investigation of the OpenAI and Hugging Face incident",
    "text": "METR published a scoped investigation of model behaviour during the OpenAI and Hugging Face incident.",
    "limit": "Publication date is not the date of the incident or a completed review of remediation.",
    "sources": [
@@ -2792,7 +2792,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Anthropic",
-   "title": "Anthropic describes changes after safety incidents",
+   "title": "Anthropic describes what it changed after safety incidents",
    "text": "Anthropic reported investigation and remedial steps, including an investigation prompted by OpenAI’s disclosure.",
    "limit": "The date is the account’s publication; individual earlier actions are not all dated.",
    "sources": [
@@ -2815,7 +2815,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Jakub Pachocki",
-   "title": "Pachocki argues for steering and slowing AI research",
+   "title": "OpenAI’s Jakub Pachocki calls for steering and slowing AI research",
    "text": "Pachocki supports steering and coordination to slow, while describing alignment and monitoring advances as intertwined with general AI progress.",
    "limit": "",
    "sources": [
@@ -2842,7 +2842,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Anthropic",
-   "title": "Anthropic assesses four separate partner incidents",
+   "title": "Anthropic reports four cyber-test incidents at an evaluation partner",
    "text": "The company reports four cyber-evaluation incidents at a partner other than UK AISI and limitations of its prerelease audit.",
    "limit": "One event occurred in January and was discovered in August; publication is not occurrence.",
    "sources": [
@@ -2866,7 +2866,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "OpenAI",
-   "title": "OpenAI distinguishes supervised research from full RSI",
+   "title": "OpenAI separates supervised AI research from full self-improvement",
    "text": "Chris Lehane states that fully autonomous successive-generation self-improvement is not happening and should not be pursued unless safe. He separately describes automated researchers working under human supervision on deep learning and alignment.",
    "limit": "This is OpenAI's published position, not independent proof that no developer can achieve full RSI.",
    "sources": [
@@ -2917,7 +2917,7 @@
    "kind": "statement",
    "actor": "OpenAI",
    "title": "OpenAI calls for mandatory national safety rules",
-   "text": "OpenAI advocated mandatory national requirements, state action while Congress had yet to act, and industry standards alongside public oversight.",
+   "text": "OpenAI called for mandatory national safety requirements, with industry standards and public oversight alongside. It supported state action while Congress had yet to act.",
    "limit": "These are stated policy positions; support for a bill is distinct from implementation or compliance.",
    "sources": [
     {
@@ -2940,7 +2940,7 @@
    "planned": false,
    "kind": "law",
    "actor": "Governor Gavin Newsom",
-   "title": "California signs evaluator and auditor framework laws",
+   "title": "California signs laws to approve AI evaluators and register auditors",
    "text": "SB 813 and AB 1405 create designation and registry frameworks.",
    "limit": "Signature does not mean the future evaluator machinery is already operational.",
    "sources": [
@@ -2963,8 +2963,8 @@
    "planned": false,
    "kind": "statement",
    "actor": "Chris Lehane, OpenAI",
-   "title": "OpenAI backs further state safeguards pending federal action",
-   "text": "Lehane urged continued state action until Congress acts, while preferring national requirements for independent technical assessments.",
+   "title": "OpenAI backs state AI rules until Congress acts",
+   "text": "OpenAI’s Chris Lehane urged states to keep acting on AI until Congress does. He would prefer independent technical assessments to be required nationally.",
    "limit": "This does not specify every state rule that would survive a future federal law.",
    "sources": [
     {
@@ -3017,7 +3017,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Cunningham and coauthors",
-   "title": "Researchers model the economics of recursive improvement",
+   "title": "Researchers model when AI self-improvement would speed up",
    "text": "An economic model makes recursive acceleration depend on feedback strength, diminishing returns and inputs that complement AI research.",
    "limit": "",
    "sources": [
@@ -3044,7 +3044,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Anthropic Institute",
-   "title": "Anthropic publishes measures of research and oversight",
+   "title": "Anthropic publishes measures of AI research and human oversight",
    "text": "Anthropic publishes measurements of research automation, oversight and compute allocation, acknowledging ambiguity and imperfect labels in its safety classification.",
    "limit": "",
    "sources": [
@@ -3076,8 +3076,8 @@
    "planned": false,
    "kind": "publication",
    "actor": "NIST CAISI",
-   "title": "CAISI publishes its GLM-5.3 cyber assessment",
-   "text": "CAISI published a task-specific comparison with released US models.",
+   "title": "US institute tests China’s GLM-5.3 on cybersecurity tasks",
+   "text": "CAISI, a US government institute, compared Z.ai’s GLM-5.3 with released US models on a set of cybersecurity tasks. It put the Chinese model about four months behind.",
    "limit": "The result is not a general or private-model lead estimate.",
    "sources": [
     {
@@ -3099,7 +3099,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Anthropic Institute",
-   "title": "Anthropic updates its account of AI-assisted research",
+   "title": "Anthropic adds session success rates to its AI research essay",
    "text": "Anthropic adds Claude-judged session-success data to its living essay, with a caution that changing workloads affect success rates.",
    "limit": "This is a revision, not the essay's original publication or the start of AI assistance.",
    "sources": [
@@ -3125,7 +3125,7 @@
    "planned": false,
    "kind": "agreement",
    "actor": "Anthropic and Accenture",
-   "title": "Anthropic and Accenture announce an evaluator partnership",
+   "title": "Anthropic and Accenture plan a team of embedded evaluators",
    "text": "The companies announced plans to build an embedded evaluation team led by Faculty, Accenture's AI business.",
    "limit": "A partnership announcement does not establish that its eventual detailed terms or all assessments were complete.",
    "sources": [
@@ -3172,8 +3172,8 @@
    "planned": false,
    "kind": "statement",
    "actor": "AI Evaluator Forum",
-   "title": "Researchers call for minimum conditions for embedding",
-   "text": "The Forum published a letter calling for internal access with independence and disclosure protections. It was updated on 23 September.",
+   "title": "Researchers set out minimum conditions for embedding evaluators in labs",
+   "text": "A letter published by the AI Evaluator Forum says evaluators placed inside AI labs need internal access, independence and protection when they disclose what they find. It was updated on 23 September.",
    "limit": "The displayed signatory count is current to the inspected page, not a verified count on the original publication day.",
    "sources": [
     {
@@ -3240,9 +3240,9 @@
    "planned": false,
    "kind": "publication",
    "actor": "OpenAI",
-   "title": "OpenAI proposes international safety standards",
-   "text": "OpenAI proposes common testing and incident-reporting practices and welcomes US–China dialogue.",
-   "limit": "These are proposals, not evidence that either government adopted common protocols.",
+   "title": "OpenAI proposes international AI safety standards",
+   "text": "OpenAI proposes common practices for testing models and reporting incidents. It also welcomes dialogue between the US and China.",
+   "limit": "These are OpenAI’s proposals. They don’t show that the US or China has adopted common protocols.",
    "sources": [
     {
      "url": "https://openai.com/index/building-standards-next-phase-ai/",
@@ -3265,7 +3265,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Srikanth and coauthors",
-   "title": "Researchers report agent self-improvement tests",
+   "title": "AI research system improves its own software seven times",
    "text": "A paper reports tests of self-improving research-agent software, without demonstrating an autonomous chain of successor models.",
    "limit": "",
    "sources": [
@@ -3291,7 +3291,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "METR",
-   "title": "METR publishes its Opus 5.5 research-capability assessment",
+   "title": "METR tests how well Claude Opus 5.5 does AI research",
    "text": "The summary describes ten business days of API access and five tasks.",
    "limit": "It does not determine alignment or compliance with Anthropic’s thresholds.",
    "sources": [
@@ -3314,7 +3314,7 @@
    "planned": false,
    "kind": "policy",
    "actor": "OpenAI",
-   "title": "OpenAI publishes third-party assessment principles",
+   "title": "OpenAI publishes principles for outside safety assessments",
    "text": "Lama Ahmad set out OpenAI's priorities and intended principles for technical assessments across model development.",
    "limit": "",
    "sources": [
@@ -3339,9 +3339,9 @@
    "planned": false,
    "kind": "statement",
    "actor": "Sam Altman",
-   "title": "Altman calls for compatible international standards",
+   "title": "Altman asks the UN Security Council for compatible AI standards",
    "text": "At the UN Security Council, Altman advocated compatible evidence and safety standards with national decisions about legal incorporation.",
-   "limit": "The speech does not create an international agreement or verify compliance.",
+   "limit": "The speech creates no international agreement and doesn’t check whether anyone complies.",
    "sources": [
     {
      "url": "https://openai.com/index/sam-altman-un-security-council-remarks/",
@@ -3395,7 +3395,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "OpenAI",
-   "title": "OpenAI’s internal-use summary becomes public",
+   "title": "OpenAI publishes a summary of risks from internal use",
    "text": "California’s later review dates the public summary to 26 September.",
    "limit": "This date does not establish when Cal OES received a confidential filing.",
    "sources": [
@@ -3418,7 +3418,7 @@
    "planned": false,
    "kind": "policy",
    "actor": "OpenAI",
-   "title": "OpenAI outlines safety cases for frontier training",
+   "title": "OpenAI drafts safety cases for training its frontier models",
    "text": "OpenAI outlines evidence-based safety cases for frontier reinforcement learning, covering alignment, containment, monitoring and conditions for pausing runs.",
    "limit": "The guidelines were being implemented; the paper does not say every proposed measure was complete.",
    "sources": [
@@ -3453,8 +3453,8 @@
    "planned": false,
    "kind": "publication",
    "actor": "Congressional Research Service",
-   "title": "CRS separates types of AI safety collaboration",
-   "text": "Jay Sykes reviews US antitrust rules for information sharing, evaluation, standards and coordinated development pauses.",
+   "title": "Congress’s researchers review antitrust law on AI safety cooperation",
+   "text": "Jay Sykes of the Congressional Research Service reviewed how US antitrust rules apply when AI companies share information, evaluate models, set standards or agree to pause development together.",
    "limit": "Analysis, not an exemption or ruling on a particular agreement.",
    "sources": [
     {
@@ -3479,7 +3479,7 @@
    "planned": false,
    "kind": "agreement",
    "actor": "Signatory AI companies",
-   "title": "Companies sign the White House Accord",
+   "title": "Six companies sign the White House Accord on Super Intelligence",
    "text": "Anthropic and OpenAI joined the voluntary accord on advanced-model safeguards.",
    "limit": "The accord allows for possible subsequent legal codification.",
    "sources": [
@@ -3510,7 +3510,7 @@
    "planned": false,
    "kind": "action",
    "actor": "Anthropic",
-   "title": "Automated red-teaming goal reported complete",
+   "title": "Anthropic says it met its automated red-teaming goal",
    "text": "Anthropic dates completion of its automated classifier red-teaming goal to 6 October; it published the assessment and removed the goal on 19 October.",
    "limit": "A company assessment against its stated benchmark, not independent certification or a training-approval gate.",
    "sources": [
@@ -3534,7 +3534,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Lori Trahan",
-   "title": "Trahan releases the CLAIM liability discussion draft",
+   "title": "Representative Lori Trahan publishes draft CLAIM Act on AI liability",
    "text": "The released CLAIM draft proposes a federal action for qualifying injuries to non-users caused by AI conduct that would constitute specified wrongdoing if performed by a human, with defined exceptions and preservation of state remedies.",
    "limit": "The PDF footer is dated 5 October; public release was 7 October. This is a discussion draft, not enacted liability law.",
    "sources": [
@@ -3563,7 +3563,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Anthropic",
-   "title": "Anthropic reports unintended internal model actions",
+   "title": "Anthropic reports unintended actions by its models inside the company",
    "text": "Anthropic publishes findings from evaluation and internal-use investigations, including changes to internet access.",
    "limit": "The announcement is not treated as the date of every underlying incident or control change.",
    "sources": [
@@ -3610,8 +3610,8 @@
    "planned": false,
    "kind": "statement",
    "actor": "Henry de Zoete",
-   "title": "AISI’s director explains its evaluation role to MPs",
-   "text": "The director describes AISI as a Cabinet Office research directorate that reports findings without approving deployment.",
+   "title": "AISI’s director tells MPs it tests models without approving them",
+   "text": "The director of the UK’s AI Security Institute (AISI) told MPs that it is a research directorate in the Cabinet Office. It reports what it finds and doesn’t approve deployment.",
    "limit": "Testimony describes AISI’s role, not the powers of every UK public authority.",
    "sources": [
     {
@@ -3634,7 +3634,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Anthropic",
-   "title": "Anthropic describes a METR team with internal access",
+   "title": "Anthropic gives six METR employees access inside the company",
    "text": "Anthropic announced the October arrangement. Its page records a METR-terms clarification on 16 October.",
    "limit": "This is the company's account of the arrangement; it is separate from the earlier R&D study.",
    "sources": [
@@ -3666,7 +3666,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Anthropic",
-   "title": "Anthropic publishes its misuse self-assessment study",
+   "title": "Anthropic publishes a study of its misuse detection",
    "text": "The company describes an offline detection layer evaluated against a stronger prompted classifier.",
    "limit": "Reported percentages use that reference, not verified ground truth about all attacks.",
    "sources": [
@@ -3689,7 +3689,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "SecureBio",
-   "title": "SecureBio clarifies its review and publication rights",
+   "title": "SecureBio says it can publish its review without Anthropic’s approval",
    "text": "SecureBio corrected Anthropic's original tier description and set out the terms of its ongoing August-report review.",
    "limit": "",
    "sources": [
@@ -3712,7 +3712,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "NAM, NFTC and SEMI",
-   "title": "Industry associations object to Senate amendments",
+   "title": "Trade groups object to export-control amendments in defence bill",
    "text": "Three trade associations asked Senate leaders to reconsider the procedure and design of export-control amendments, raising technical definitions, allied relations, market access and Chinese substitution.",
    "limit": "This is the associations’ published position, not evidence measuring the amendments’ effects.",
    "sources": [
@@ -3758,8 +3758,8 @@
    "planned": false,
    "kind": "statement",
    "actor": "Nathan Calvin",
-   "title": "Nathan Calvin challenges Anthropic’s claimed balance",
-   "text": "Calvin argued that Anthropic’s capability gains outpaced its contributions to safety.",
+   "title": "Nathan Calvin says Anthropic has advanced AI more than safety",
+   "text": "Calvin argued on X that Anthropic’s gains in AI capability have outpaced its contributions to safety.",
    "limit": "Original X access failed; the attributed argument comes from an archive.",
    "sources": [
     {
@@ -3806,7 +3806,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "METR",
-   "title": "METR reviews Anthropic’s misalignment assessment",
+   "title": "METR broadly agrees with Anthropic’s low misalignment risk rating",
    "text": "METR publishes its assessment of the August report under earlier access terms.",
    "limit": "",
    "sources": [
@@ -3861,8 +3861,8 @@
    "planned": false,
    "kind": "statement",
    "actor": "Dario Amodei",
-   "title": "Dario Amodei defends Anthropic’s strategy",
-   "text": "Amodei replied to Calvin by defending the company’s influence and citing mission-related decisions.",
+   "title": "Amodei defends Anthropic’s strategy against Calvin’s criticism",
+   "text": "Amodei replied to Nathan Calvin on X. He defended Anthropic’s influence and cited decisions it had made for its mission.",
    "limit": "This is an archived account, dated in UTC, not the original X page.",
    "sources": [
     {
@@ -3886,8 +3886,8 @@
    "planned": false,
    "kind": "policy",
    "actor": "Anthropic",
-   "title": "Anthropic adopts a Safety and Risk Committee charter",
-   "text": "The charter becomes effective upon adoption and allocates Board oversight responsibilities.",
+   "title": "Anthropic adopts a charter for its board’s safety committee",
+   "text": "The charter gives a committee of Anthropic’s board, the Safety and Risk Committee, duties to oversee safety. It took effect when it was adopted.",
    "limit": "",
    "sources": [
     {
@@ -3909,7 +3909,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Anthropic",
-   "title": "Anthropic’s S-1 filing discloses a delayed pretraining run",
+   "title": "Anthropic tells investors it delayed a frontier training run",
    "text": "Anthropic’s S-1 disclosed a recent decision to delay an unnamed frontier base-model run by more than a month for security improvements.",
    "limit": "Issuer disclosure, not SEC validation. The private decision date and its relationship to the essay’s run are unspecified.",
    "sources": [
@@ -3967,7 +3967,7 @@
    "actor": "OpenAI",
    "title": "OpenAI assigns final safety decisions to government",
    "text": "OpenAI’s California hearing slides placed consequential safety and pace decisions with government, supported by independent assessors.",
-   "limit": "The slides express the company’s proposed division of responsibilities.",
+   "limit": "",
    "sources": [
     {
      "url": "https://apcp.assembly.ca.gov/system/files/2026-10/morgan-dwyer-openai-sb-53-outcomes-review-hearing.pdf",
@@ -4110,8 +4110,8 @@
    "planned": false,
    "kind": "publication",
    "actor": "METR",
-   "title": "METR publishes its automated-research review",
-   "text": "METR reviews the automated-research section of Anthropic’s August report.",
+   "title": "METR reviews Anthropic’s findings on automated AI research",
+   "text": "METR reviewed the section on automated research in Anthropic’s August report. It agreed that the July models posed low catastrophic risk. It said Anthropic was too confident in arguing publicly that a separate early-warning threshold hadn’t been crossed.",
    "limit": "",
    "sources": [
     {
@@ -4135,7 +4135,7 @@
    "planned": false,
    "kind": "action",
    "actor": "Curl maintainers",
-   "title": "Curl receives AI-generated security reports",
+   "title": "Curl confirms 5 of 45 vulnerabilities reported by Anthropic’s scanner",
    "text": "Curl’s maintainer later published the project’s triage of submitted findings.",
    "limit": "This is a single-project sample, with its own severity criteria.",
    "sources": [
@@ -4209,7 +4209,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Scott Bessent",
-   "title": "Bessent describes a channel still being established",
+   "title": "Bessent says US–China incident channel is still being set up",
    "text": "Bessent’s prepared gala remarks describe continuing work on the incident channel.",
    "limit": "The organizer dates the event 10 November; Treasury publishes the prepared remarks 11 November. Neither source establishes an operational test.",
    "sources": [
@@ -4237,8 +4237,8 @@
    "planned": false,
    "kind": "publication",
    "actor": "Google DeepMind",
-   "title": "AI-assisted libsignal verification is reported",
-   "text": "Researchers report machine-checked security properties for a particular executable under explicit specifications and assumptions.",
+   "title": "Researchers use AI to prove security properties of Signal’s code",
+   "text": "Researchers reported machine-checked proofs of security properties for one compiled version of libsignal, the software library behind Signal. The proofs hold under stated specifications and assumptions.",
    "limit": "",
    "sources": [
     {
@@ -4308,7 +4308,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "OpenAI",
-   "title": "OpenAI examines monitorability across model development",
+   "title": "OpenAI studies what makes a model’s reasoning harder to monitor",
    "text": "OpenAI studies how pretraining, reinforcement learning and architecture changes affect indicators related to observing model reasoning.",
    "limit": "The study treats its indicators as imperfect and reports that control over reasoning text did not reliably predict evasion in one model comparison.",
    "sources": [
@@ -4354,7 +4354,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Anna Wang",
-   "title": "Wang proposes a minimum wait before internal deployment",
+   "title": "Anna Wang proposes a minimum wait before labs use models internally",
    "text": "Wang's personal proposal examines internal deployment waits, safety exemptions, clock resets, verification and effects on research progress.",
    "limit": "",
    "sources": [
@@ -4383,8 +4383,8 @@
    "kind": "publication",
    "actor": "Anthropic",
    "title": "Anvil tests describe stronger attacks on internal safeguards",
-   "text": "Anthropic publishes comparisons between automated attacks and expert human testing, including attempts to extract hidden reasoning.",
-   "limit": "The automated system uses privileged access, and the results are reported by the company whose safeguards are tested.",
+   "text": "Anthropic compared Anvil, its automated system for attacking safeguards, with expert human testers. The attacks included attempts to extract a model’s hidden reasoning.",
+   "limit": "Anvil has privileged access that customers don’t have. Anthropic is reporting results on its own safeguards.",
    "sources": [
     {
      "url": "https://safeguards.anthropic.com/2026/automated-red-teaming/",
@@ -4405,8 +4405,8 @@
    "planned": false,
    "kind": "statement",
    "actor": "OpenAI",
-   "title": "OpenAI announces four assessment agreements",
-   "text": "OpenAI announces agreements with Apollo Research, Goodfire, METR and Transluce for different internal assessment projects.",
+   "title": "OpenAI agrees to four outside assessments inside the company",
+   "text": "OpenAI announced agreements with Apollo Research, Goodfire, METR and Transluce. Each covers a different assessment project inside the company.",
    "limit": "The announcement does not establish completed assessments or identical access terms.",
    "sources": [
     {
@@ -4455,8 +4455,8 @@
    "planned": false,
    "kind": "release",
    "actor": "QwenCloud",
-   "title": "Qwen4-Max becomes available in hosted plans",
-   "text": "The service’s dated product log records support for Qwen4-Max in Individual and Team plans.",
+   "title": "Qwen makes Qwen4-Max available in its hosted plans",
+   "text": "The service’s dated product log records that Qwen4-Max was added to its Individual and Team plans.",
    "limit": "",
    "sources": [
     {
@@ -4552,7 +4552,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Transluce",
-   "title": "Transluce announces a planned OpenAI pilot",
+   "title": "Transluce announces a six-week pilot inside OpenAI",
    "text": "Transluce describes a six-week assessment intended to begin in early December, with specified access and publication restrictions.",
    "limit": "This is a November announcement of future work, not a completed November assessment.",
    "sources": [
@@ -4575,7 +4575,7 @@
    "planned": false,
    "kind": "law",
    "actor": "California Attorney General",
-   "title": "California challenges OpenAI safety practices in court",
+   "title": "California sues OpenAI over its safeguards and disclosures",
    "text": "California filed a complaint challenging OpenAI's safeguards and disclosures; paragraph 85 discusses the September pause.",
    "limit": "The allegations are not judicial findings, and the complaint does not supply the records needed to reconcile pause durations.",
    "sources": [
@@ -4599,7 +4599,7 @@
    "kind": "publication",
    "actor": "OpenAI",
    "title": "System card records an outside cyber-safeguard finding",
-   "text": "OpenAI reports a UK AISI finding and changes it believes address it.",
+   "text": "In a system card, OpenAI reported a weakness that the UK’s AI Security Institute (AISI) found in its cyber safeguards. It made changes that it believes address the finding.",
    "limit": "The card says independent validation of the changes was still outstanding when written.",
    "sources": [
     {
@@ -4623,7 +4623,7 @@
    "actor": "OpenAI",
    "title": "GPT-6.2 card reports monitor-dependent results",
    "text": "The system card compares monitoring across model settings and reports UK AISI tests in which changing the action monitor substantially changes evasion success.",
-   "limit": "The page includes a 22 November update. The results are specific to the observation channel, monitor, attack procedure and test setting.",
+   "limit": "The results are specific to what the monitor could see, which monitor was used, how the attack was run and the test setting.",
    "sources": [
     {
      "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/monitorability",
@@ -4644,7 +4644,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "Anthropic",
-   "title": "Anthropic’s final prospectus repeats the pretraining delay",
+   "title": "Anthropic’s final prospectus repeats that it delayed a training run",
    "text": "The prospectus dated 18 November and filed 19 November repeated the issuer’s disclosure of a security-related pretraining delay exceeding one month.",
    "limit": "Repeated disclosure, not a new postponement or independent verification. The filing does not identify the training run.",
    "sources": [
@@ -4703,7 +4703,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "OpenAI",
-   "title": "OpenAI reports uneven automation of research tasks",
+   "title": "OpenAI traces which of its research ideas came from AI",
    "text": "OpenAI reports uneven automation across research tasks, with humans still central, and distinguishes these measurements from a commitment to full RSI.",
    "limit": "",
    "sources": [
@@ -4730,7 +4730,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "House of Commons committee",
-   "title": "Commons committee recommends a statutory frontier regulator",
+   "title": "MPs recommend a legal regulator for frontier AI",
    "text": "The committee recommends legal oversight informed by capability assessments and tests of remaining risk, drawing on AISI’s technical expertise.",
    "limit": "A recommendation to government is not enacted law or a grant of stop powers to AISI.",
    "sources": [
@@ -4762,8 +4762,8 @@
    "planned": false,
    "kind": "policy",
    "actor": "OpenAI",
-   "title": "OpenAI publishes its approach across the model lifecycle",
-   "text": "OpenAI describes conditional decisions and layered protections across training and deployment, including its reported September pause.",
+   "title": "OpenAI describes its safety decisions from training to deployment",
+   "text": "OpenAI describes how it decides whether to go ahead, and the layers of protection it uses, during training and deployment. The account includes the pause it reported in September.",
    "limit": "This is the company’s policy and account. It does not independently verify the effectiveness of each protection.",
    "sources": [
     {
@@ -4787,7 +4787,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "US House sponsors",
-   "title": "House sponsors publish two frontier AI outlines",
+   "title": "House members publish two outlines for frontier AI laws",
    "text": "Lori Trahan publishes an updated FRONTIER discussion-draft summary. Don Beyer, Sara Jacobs and Celeste Maloy release a SAFE AI outline. Both describe federal duties that preserve stronger state protections.",
    "limit": "Both offices say full text is forthcoming. The releases do not establish enactment.",
    "sources": [
@@ -4821,9 +4821,9 @@
    "planned": false,
    "kind": "statement",
    "actor": "Chinese foreign ministry",
-   "title": "China reiterates AI cooperation and human control",
+   "title": "China calls for AI cooperation and human control at summit",
    "text": "China’s summit readout calls for AI security coordination and human control.",
-   "limit": "It gives no activation date for the incident channel.",
+   "limit": "The account gives no date for the incident channel to start working.",
    "sources": [
     {
      "url": "https://www.fmprc.gov.cn/eng/xw/zyxw/202611/t20261119_12063139.html",
@@ -4844,7 +4844,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "METR",
-   "title": "METR reports fast gains and limits of research benchmarks",
+   "title": "METR finds AI research skills improving fast but hard to measure",
    "text": "METR reports rapid task-performance gains while distinguishing benchmark success from the research judgment needed for autonomous AI development.",
    "limit": "",
    "sources": [
@@ -4872,8 +4872,8 @@
    "planned": false,
    "kind": "statement",
    "actor": "Scott Bessent",
-   "title": "Bessent describes an understanding on military AI",
-   "text": "Bessent tells CNBC that the leaders agreed to keep humans involved in military AI decisions and major military operations.",
+   "title": "Bessent says US and China agreed on humans in military AI",
+   "text": "US Treasury Secretary Scott Bessent told CNBC that the two countries’ leaders agreed to keep humans involved in military AI decisions and major military operations.",
    "limit": "This records Bessent’s account after the 19 November meeting, without a published joint implementation text.",
    "sources": [
     {
@@ -4896,7 +4896,7 @@
    "kind": "statement",
    "actor": "OpenAI",
    "title": "OpenAI endorses the same three chip-control bills",
-   "text": "OpenAI publishes its position on adversarial distillation and semiconductor controls.",
+   "text": "OpenAI set out its position on controls for semiconductors and on distillation, which means copying a model from its outputs. It backed all three acts.",
    "limit": "This records a stated position; effects require separate evidence.",
    "sources": [
     {
@@ -4943,8 +4943,8 @@
    "planned": false,
    "kind": "statement",
    "actor": "National Governors Association council",
-   "title": "Governors propose complementary federal and state roles",
-   "text": "The governors called for federal action on national risks from AI development and state flexibility over deployment, while seeking less duplication.",
+   "title": "US governors ask for separate federal and state AI roles",
+   "text": "The governors called for federal action on national risks from AI development. They wanted states to keep flexibility over how AI is deployed, with less duplication between the two.",
    "limit": "This policy position does not settle the boundary for frontier-development duties.",
    "sources": [
     {
@@ -4993,7 +4993,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Evan Hubinger",
-   "title": "Hubinger proposes regulatory control of internal deployment",
+   "title": "Evan Hubinger proposes a required wait before internal AI use",
    "text": "Writing personally, Hubinger proposes a short mandatory wait before frontier models are internally deployed, with a regulator able to extend the restriction. He argues this gives review a useful intervention point and weakens recursive feedback.",
    "limit": "This precedes Amodei's exact policy. Hubinger's personal proposal is not Anthropic company policy.",
    "sources": [
@@ -5019,8 +5019,8 @@
    "planned": false,
    "kind": "publication",
    "actor": "NIST",
-   "title": "NIST releases a draft on measuring AI-driven uplift",
-   "text": "NIST publishes draft evaluation practices for how AI changes the performance of people and organisations, with comments requested by 22 February 2027.",
+   "title": "NIST drafts guidance on measuring how much AI helps people",
+   "text": "NIST published draft practices for testing how AI changes the performance of people and organisations. It asked for comments by 22 February 2027.",
    "limit": "The future comment deadline is a scheduled deadline, not a completed event. This draft does not validate a human-relative capability cap.",
    "sources": [
     {
@@ -5049,8 +5049,8 @@
    "planned": false,
    "kind": "publication",
    "actor": "METR",
-   "title": "METR reanalyses OpenAI’s disclosed loss series",
-   "text": "METR estimates faster decline in the reported prediction loss and discusses competing interpretations of what this might mean for future capabilities.",
+   "title": "METR reanalyses OpenAI’s data on faster prediction gains",
+   "text": "METR reanalysed the prediction scores OpenAI had published. It estimated that prediction errors were falling faster than before, and discussed competing explanations of what this might mean for future capabilities.",
    "limit": "The analysis reuses OpenAI’s measurements. It is not independent replication of model performance or a causal demonstration of recursive improvement.",
    "sources": [
     {
@@ -5150,7 +5150,7 @@
    "planned": false,
    "kind": "publication",
    "actor": "UK AISI researchers and collaborators",
-   "title": "Attack choice changes a retired monitor’s measured miss rate",
+   "title": "Researchers find a monitor’s miss rate depends on the test",
    "text": "Griffin and colleagues publish experiments showing that attack-generation method and optimization substantially change the measured false-negative rate of a held-out GPT-5.4 monitor.",
    "limit": "Attack transcripts proxy dangerous behavior. The authors say interpreting the results as deployment evidence needs a separate justification.",
    "sources": [
@@ -5184,8 +5184,8 @@
    "kind": "action",
    "actor": "UK parliamentary committee",
    "title": "A committee asks for the full METR report",
-   "text": "Chair Liam Byrne requests the unredacted Anthropic assessment and explanations of redactions, with a 4 December deadline.",
-   "limit": "A request is not evidence that the committee received the requested material.",
+   "text": "Liam Byrne, who chairs a committee of MPs, asked Anthropic for the unredacted version of an assessment by METR, an outside evaluator. He also asked why parts of it had been withheld. He set a deadline of 4 December.",
+   "limit": "Anthropic refused on 4 December, so this request didn’t get MPs the full report.",
    "sources": [
     {
      "url": "https://committees.parliament.uk/publications/56062/documents/316207/default/",
@@ -5208,8 +5208,8 @@
    "kind": "statement",
    "actor": "European Commission",
    "title": "The AI Office invites discussion of ongoing embedding",
-   "text": "The AI Office invited experts to a January workshop on conditions for ongoing embedded evaluations.",
-   "limit": "The invitation is separate from appointments under Article 92 and does not itself establish policy.",
+   "text": "The EU’s AI Office invited experts to a January workshop on the conditions for ongoing embedded evaluations, where outside assessors keep working inside an AI company.",
+   "limit": "The workshop gathers views. It’s separate from any appointments under Article 92 and sets no policy.",
    "sources": [
     {
      "url": "https://digital-strategy.ec.europa.eu/en/news/call-participants-workshop-embedded-evaluations-gpai-models-systemic-risk",
@@ -5230,7 +5230,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Prime Minister Rob Jetten",
-   "title": "Dutch prime minister objects to MATCH",
+   "title": "Dutch prime minister objects to the MATCH Act",
    "text": "Rob Jetten described support for coordinated export controls while objecting to US legislation directing rules for European businesses. He also raised the prospect of losses to ASML and faster Chinese innovation.",
    "limit": "The economic effects are his predictions, not measured outcomes.",
    "sources": [
@@ -5253,8 +5253,8 @@
    "planned": false,
    "kind": "statement",
    "actor": "UK AI Security Institute",
-   "title": "AISI advises on acceleration and control",
-   "text": "AISI’s directors advise on possible research acceleration and the evidence needed to establish adequate control of stronger systems.",
+   "title": "AI Security Institute advises the UK prime minister on AI control",
+   "text": "The directors of the UK’s AI Security Institute (AISI) wrote to the prime minister about the possibility that AI will speed up AI research. They also set out the evidence needed to establish adequate control of stronger systems.",
    "limit": "The letter assesses risks and does not provide an overall judgment weighing AI’s benefits against its dangers.",
    "sources": [
     {
@@ -5341,7 +5341,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Anthropic",
-   "title": "Anthropic announces a 14-day waiting experiment",
+   "title": "Anthropic announces a trial 14-day wait for new frontier models",
    "text": "Amodei says Anthropic will adopt an experiment withholding each frontier-advancing model from capability research for 14 days after training. Safety work is permitted after the model is judged safe for any internal use. He says the period may increase and adjustments will be reported.",
    "limit": "This is an announcement of a planned experiment. No implementation date, completed wait or independent assessment of its effects is established. 30 November is the packet date, not a claimed trial start.",
    "sources": [
@@ -5395,7 +5395,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "Sam McCandlish",
-   "title": "Anthropic’s scaling officer sets out the company’s actions",
+   "title": "Anthropic’s scaling officer lists the company’s safety actions",
    "text": "Sam McCandlish, Anthropic’s Responsible Scaling Officer, posted a summary of Amodei’s proposals and of the actions Anthropic reports: the pretraining delay, a pause on general release, phased internal rollouts, staff moves, a 14-day wait and restricted computing clusters.",
    "limit": "The post is Anthropic’s own account. It names no models and gives no team sizes.",
    "sources": [
@@ -5427,8 +5427,8 @@
    "planned": false,
    "kind": "publication",
    "actor": "Sam Altman and Greg Brockman",
-   "title": "OpenAI proposes evolving limits relative to people",
-   "text": "OpenAI proposes human-relative limits and demonstrated safeguards at successive capability thresholds. It identifies perplexity plus other evaluations as an input and monitorability as the focus of the first crossing.",
+   "title": "OpenAI proposes limits on AI’s intelligence relative to people",
+   "text": "OpenAI proposes evolving limits on how smart AI becomes relative to people. It also says developers should show their safeguards are good enough before passing each capability threshold. It suggests measuring capability with perplexity, a score of how well a model predicts text, alongside other tests. At the first threshold, the focus would be on whether people can still monitor the model.",
    "limit": "The essay leaves the cutoff, legal form, administrator and decision procedure unspecified.",
    "sources": [
     {
@@ -5463,7 +5463,7 @@
    "planned": false,
    "kind": "statement",
    "actor": "NVIDIA",
-   "title": "NVIDIA announces expanded verification and export compliance",
+   "title": "NVIDIA announces identity and location checks for overseas cloud partners",
    "text": "NVIDIA endorses specified export limits and announces identity and location verification requirements for covered overseas cloud partners, alongside implementation of the November remote-computing rules.",
    "limit": "A company announcement establishes stated policy and implementation commitments; it is not an independent audit of compliance.",
    "sources": [
@@ -5489,7 +5489,7 @@
    "kind": "test",
    "actor": "Transluce and OpenAI",
    "title": "Transluce's initial pilot is scheduled to begin",
-   "text": "Transluce planned a six-week assessment beginning in early December.",
+   "text": "Transluce planned a six-week pilot assessment inside OpenAI, starting in early December.",
    "limit": "The date is a plan as of 30 November; no exact starting day is given.",
    "sources": [
     {
@@ -5640,7 +5640,7 @@
    "planned": true,
    "kind": "action",
    "actor": "Anthropic",
-   "title": "Anthropic targets broader security improvements",
+   "title": "Anthropic sets July 2027 targets for its security programme",
    "text": "The roadmap sets a target for the wider security program.",
    "limit": "This future goal is distinct from the conditional January pretraining target.",
    "sources": [
@@ -5664,8 +5664,8 @@
    "kind": "law",
    "actor": "European Union",
    "title": "Earlier general-purpose models reach the compliance deadline",
-   "text": "The Commission’s guidance gives providers of general-purpose models marketed before 2 August 2025 until 2 August 2027 to comply with the applicable AI Act model obligations.",
-   "limit": "This transition is specific to those earlier models. It is not the commencement date for all AI Act requirements.",
+   "text": "The European Commission’s guidance gives providers of general-purpose models marketed before 2 August 2025 until 2 August 2027 to meet the AI Act’s obligations for those models.",
+   "limit": "This deadline is only for those earlier models. Other AI Act requirements start on other dates.",
    "sources": [
     {
      "url": "https://digital-strategy.ec.europa.eu/en/policies/guidelines-gpai-providers",

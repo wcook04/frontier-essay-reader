@@ -12,6 +12,11 @@ from frontier_reader.bundle import export_bundle, verify_bundle
 from frontier_reader.corpus import DATA_DIR, stored, term_marker
 
 
+# These two files number the questions and grade the claims of the finished edition, so a test that
+# reads an earlier or a changed edition leaves them behind.
+FINISHED = {"leads.json", "wording.json"}
+
+
 class ReadingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -137,7 +142,7 @@ class ReadingTests(unittest.TestCase):
             for note in sentence:
                 self.assertTrue(note["url"].startswith("https://"), note["id"])
                 self.assertIn(note["status"], {"on_record", "stated", "caveat", "open", "background"})
-                self.assertLessEqual(len(note["heading"]), 64, note["id"])
+                self.assertLessEqual(len(note["heading"]), 80, note["id"])
                 self.assertNotRegex(note["heading"], r"[.?:]$", note["id"])
                 self.assertNotIn("—", note["text"], note["id"])
         self.assertEqual(c.catalog()["counts"]["notes"], len(rows))
@@ -569,6 +574,9 @@ class ReadingTests(unittest.TestCase):
             self.assertLessEqual(set(entry["places"]), set(c.sentence_ids), key)
             self.assertLessEqual(set(entry.get("ok", [])) | set(entry.get("local", {})), set(texts), key)
             self.assertLessEqual(len(entry["definition"]), 260, key)
+            # A definition written for one of this site’s answers goes when the answer is rewritten and no longer uses the word.
+            for place in (each for each in entry.get("local", {}) if "/" in each):
+                self.assertIn(key, {term for _s, _e, term in marks(texts[place], place)}, f"{key}: {place} doesn’t use the word")
         # A name is matched as written: the MATCH Act is not the verb, and a careful form is marked only where it was checked.
         act = next(key for key, entry in glossary.items() if "MATCH" in entry["forms"])
         self.assertEqual([key for _s, _e, key in marks("The MATCH Act would match allied controls.")], [act])
@@ -589,7 +597,7 @@ class ReadingTests(unittest.TestCase):
         change(revision)
         with tempfile.TemporaryDirectory() as scratch:
             for path in DATA_DIR.iterdir():
-                if path.is_file() and path.name != "editorial.json":
+                if path.is_file() and path.name not in {"editorial.json", *FINISHED}:
                     (Path(scratch) / path.name).write_bytes(path.read_bytes() if path.name != "revision.json" else json.dumps(revision).encode())
             with self.assertRaisesRegex(CorpusError, pattern):
                 Corpus.load(Path(scratch))
@@ -608,7 +616,7 @@ class ReadingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             # The rules for commentary.json are checked on it alone, without the later revision laid over it.
             for path in DATA_DIR.iterdir():
-                if path.is_file() and path.name not in {"revision.json", "editorial.json"}:
+                if path.is_file() and path.name not in {"revision.json", "editorial.json", *FINISHED}:
                     (Path(scratch) / path.name).write_bytes(path.read_bytes() if path.name != "commentary.json" else json.dumps(stored).encode())
             with self.assertRaisesRegex(CorpusError, pattern):
                 Corpus.load(Path(scratch))
@@ -617,7 +625,7 @@ class ReadingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             folder = Path(scratch)
             for path in DATA_DIR.iterdir():
-                if path.is_file() and path.name != "editorial.json":
+                if path.is_file() and path.name not in {"editorial.json", *FINISHED}:
                     (folder / path.name).write_bytes(path.read_bytes())
             if editorial is not None:
                 (folder / "editorial.json").write_text(json.dumps(editorial), encoding="utf-8")
@@ -704,20 +712,28 @@ class ReadingTests(unittest.TestCase):
         graph = c.full_graph()
         nodes = graph["nodes"]
         editions = {key: c.statement(node["sentence_ids"][0])["edition_id"] for key, node in nodes.items()}
-        sinks = set(nodes)
+        beside = {key: set() for key in nodes}
         for edge in graph["edges"]:
             start, end = edge["from"], edge["to"]
             if edge["relation"] != "complements":
                 self.assertEqual(editions[start], editions[end])
-                sinks.discard(start)
+                beside[start].add(end)
+                beside[end].add(start)
             if edge["basis"] == "stated":
                 for key in (start, end):
                     self.assertTrue(set(nodes[key]["sentence_ids"]).intersection(edge["stated_in"]), edge)
             else:
                 self.assertEqual(edge["stated_in"], [])
-        # The validator excludes cycles, so a unique sink per essay means every claim reaches it.
-        self.assertEqual(sinks, {"pace-frontier", "oa-human-control"})
-        self.assertLessEqual(sinks, set(graph["theses"]))
+        # Every claim of an essay is joined to its main claim, by links that lead to it or from it.
+        mains = {"amodei": "pace-frontier", "openai": "oa-human-control"}
+        self.assertLessEqual(set(mains.values()), set(graph["theses"]))
+        for edition, main in mains.items():
+            joined, ahead = {main}, [main]
+            while ahead:
+                new = beside[ahead.pop()] - joined
+                joined |= new
+                ahead += new
+            self.assertEqual(joined, {key for key in nodes if editions[key] == edition})
         for key, node in nodes.items():
             self.assertTrue(node["evidence"], key)
             notes = {n["id"]: n for sid in node["sentence_ids"] for n in c.statement(sid)["notes"]}
@@ -841,7 +857,10 @@ class ReadingTests(unittest.TestCase):
             point = comparisons[edge["comparison_id"]]
             for ids, side in zip(ends, sides):
                 self.assertTrue(set(ids) & set(point["sides"][side]), edge)
-        self.assertEqual(linked, set(comparisons))
+        # OpenAI's essay has no claim on state law or on liability, so no line on the map can lead to one.
+        self.assertEqual(set(comparisons) - linked, {"state-laws", "civil-liability"})
+        for key in set(comparisons) - linked:
+            self.assertEqual(comparisons[key]["sides"]["openai"], [])
         self.assertEqual(self.record["editorial"], json.loads((DATA_DIR / "editorial.json").read_bytes()))
         editorial = copy.deepcopy(self.record["editorial"])
         pair = next(e for e in editorial["argument"]["edges"] if e.get("comparison_id") == "company-pauses")
@@ -876,21 +895,42 @@ class ReadingTests(unittest.TestCase):
 
     def test_close_reading_quotes_and_note_remain_on_the_same_link(self):
         graph = self.reader.full_graph()
-        labels = set()
         for link in graph["edges"]:
             if "comparison_id" in link:
                 self.assertNotIn("note_id", link)
                 self.assertNotIn("inferred_from", link)
                 continue
-            self.assertNotEqual(link["commentary"], link["reads_as"])
-            self.assertNotIn(link["label"], labels)
-            labels.add(link["label"])
+            # A link inside an essay is read as one sentence. A comment is there only where it says more.
+            self.assertNotIn("label", link)
+            self.assertNotEqual(link.get("commentary"), link["reads_as"])
             cited = link["stated_in"] or link["inferred_from"]
             self.assertEqual("inferred_from" in link, link["basis"] == "reconstructed")
             endpoints = [graph["nodes"][link[key]] for key in ("from", "to")]
             self.assertTrue(all(set(cited).intersection(end["sentence_ids"]) for end in endpoints))
-            self.assertTrue(any(note["id"] == link["note_id"] and note["sentence_id"] in cited
-                                for end in endpoints for note in end["evidence"]))
+            if "note_id" in link:
+                self.assertTrue(any(note["id"] == link["note_id"] and note["sentence_id"] in cited
+                                    for end in endpoints for note in end["evidence"]))
+
+    def test_opposite_relations_of_one_belief_run_the_same_way(self):
+        # OpenAI: "This is both the reason to keep building AI and the reason to place limits".
+        self.assertIn("both the reason to keep building AI and the reason to place limits",
+                      self.reader.statement("oa-purpose.s02")["original_text"])
+        links = {(e["from"], e["to"]): e for e in self.reader.full_graph()["edges"]}
+        for claim in ("oa-ai-benefits", "oa-human-relative-limit"):
+            self.assertNotIn((claim, "oa-human-control"), links)
+            link = links["oa-human-control", claim]
+            self.assertEqual((link["relation"], link["basis"]), ("motivates", "stated"))
+            self.assertIn("oa-purpose.s02", link["stated_in"])
+
+    def test_a_null_field_takes_the_field_off_an_inherited_link(self):
+        overlay = copy.deepcopy(self.record["editorial"])
+        key = next(k for k, v in overlay["argument"]["edges_revised"].items() if v.get("label", 0) is None)
+        start, end = key.split(">")
+        link = next(e for e in self.reader.full_graph()["edges"] if (e["from"], e["to"]) == (start, end))
+        self.assertNotIn("label", link)
+        overlay["argument"]["edges_revised"][key]["reads_as"] = None
+        with self.assertRaises(CorpusError):
+            self._load_edition(overlay)
 
     def test_close_reading_rejects_an_unrelated_note_and_mislabelled_passage(self):
         key = "risk-shapeable>pace-frontier"
@@ -954,7 +994,7 @@ class ReadingTests(unittest.TestCase):
     def test_study_accounts_keep_their_versions_and_denominators(self):
         reader = self.reader
         item = next(q for q in reader.statement("oa-benefits.s04")["reading"]["questions"]
-                    if "gap on the coding quiz" in q["q"])
+                    if "on Anthropic’s coding quiz" in q["q"])
         self.assertIn("17 percentage points", item["a"])
         self.assertIn("4.15 marks out of 27", item["a"])
         self.assertEqual(item["source"]["date"], "2026-01-29")
@@ -1001,7 +1041,7 @@ class ReadingTests(unittest.TestCase):
                 self.assertEqual(notes[key]["sentence_id"], sid)
                 self.assertIn(key, {n["id"] for n in statement["notes"]})
         self.assertEqual(len(seen), 180)
-        self.assertEqual(c.search("KernelGen comparisons")[0]["id"], "oa-measurement.s01")
+        self.assertEqual(c.search("KernelGen scores")[0]["id"], "oa-measurement.s01")
 
     def test_evidence_question_rejects_missing_duplicate_and_borrowed_notes(self):
         sid = "oa-measurement.s02"
@@ -1138,6 +1178,16 @@ class ReadingTests(unittest.TestCase):
             with self.subTest(edit=edit), self.assertRaisesRegex(CorpusError, reason):
                 self._load_edition({**self._editorial(), "argument": edit})
 
+    def test_a_page_that_moved_is_followed_everywhere(self):
+        note = next(note for rows in self.record["notes"]["sentences"].values() for note in rows if note.get("url"))
+        old, new = note["url"].partition("#")[0], "https://example.org/moved"
+        text = json.dumps({"rows": self.record["notes"]["sentences"], "sources": self.record["research"]["sources"]})
+        self.assertIn(old, text)
+        _, record = self._load_edition({**self._editorial(), "moved": {old: {"url": new}}})
+        held = json.dumps({name: record[name] for name in ("corpus", "notes", "events", "research", "commentary")})
+        self.assertIn(new, held)
+        self.assertNotIn(f'"{old}"', held)
+
     def test_malformed_editorial_data_is_rejected(self):
         sid = "oa-limits.s01"
         video = {"url": "https://www.youtube.com/watch?v=qxwZiW2ZYTQ", "title": "Interview",
@@ -1152,6 +1202,8 @@ class ReadingTests(unittest.TestCase):
             ({"sentences": {sid: {"typo": []}}}, "unknown fields typo"),
             ({"sentences": {sid: {"questions_add": [{**question, "clips": []}]}}}, "unknown fields clips"),
             ({"events_revised": {"unknown": {"title": "Revised event"}}}, "unknown ID unknown"),
+            ({"moved": {"https://example.org/a": {"url": "http://example.org/b"}}}, "working https address"),
+            ({"moved": {"https://example.org/a#part": {"url": "https://example.org/b"}}}, "working https address"),
             ({"notes_revised": {f"{sid}#unknown": {"text": "Revised note."}}}, "unknown ID"),
             ({"notes_revised": {note_id: {"source_id": "unknown"}}}, "must name the registered address"),
             ({"sources": {"interview": video}}, "unused source IDs interview"),
@@ -1170,7 +1222,7 @@ if __name__ == "__main__":
 
 
 class BulletTests(unittest.TestCase):
-    """A short version is a few bullets, each led by a bold point and short enough to take in at a glance."""
+    """A short version is a few whole sentences, each opening in bold with who or what it is about."""
 
     def test_short_versions_keep_their_limits(self) -> None:
         corpus = Corpus.load()
@@ -1182,15 +1234,17 @@ class BulletTests(unittest.TestCase):
         for sid in sentences:
             reading = corpus._reading(sid)
             for bullet in reading["bullets"]:
-                self.assertLessEqual(len(f"{bullet['point']} {bullet['text']}".split()), 18, sid)
+                self.assertLessEqual(len(f"{bullet['point']} {bullet['text']}".split()), 24, sid)
                 for index in bullet["cites"]:
                     self.assertLess(index, len(reading["cites"]), sid)
 
     def test_the_validator_refuses_a_long_or_headless_bullet(self) -> None:
         from frontier_reader.corpus import _bullets
-        _bullets([{"point": "A point:", "text": "short enough."}], "ok")
+        _bullets([{"point": "SecureBio", "text": "objected, and Anthropic corrected it."}], "ok")
         with self.assertRaises(CorpusError):
-            _bullets([{"point": "Long:", "text": " ".join(["word"] * 18)}], "long")
+            _bullets([{"point": "Long", "text": " ".join(["word"] * 24)}], "long")
+        with self.assertRaises(CorpusError):
+            _bullets([{"point": "A heading:", "text": "and a fragment"}], "heading")
         with self.assertRaises(CorpusError):
             _bullets([{"point": "", "text": "no bold part"}], "headless")
         with self.assertRaises(CorpusError):

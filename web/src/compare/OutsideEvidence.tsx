@@ -7,7 +7,15 @@ import { sentenceLabel } from "../sources/where";
 import { Disclosure } from "./Disclosure";
 import { OutGlyph } from "../read/glyphs";
 import { href, navigate, useRoute } from "../router";
-import { COMPARISON, dayWords, host, passageUrl } from "../words";
+import { COMPARISON, daySaid, dayWords, host, passageUrl } from "../words";
+
+/** What a company said on the question outside an essay that doesn't say it: one dated sentence, which opens its source. */
+export function SaidElsewhere({ point, side: only }: { point: Pick<Comparison, "said_elsewhere">; side?: EditionId }) {
+  return (["amodei", "openai"] as const).filter((side) => !only || side === only).map((side) => {
+    const said = point.said_elsewhere?.[side];
+    return said && <span key={side}>{" "}<a className="out" href={said.url} target="_blank" rel="noopener">{COMPARISON.said(daySaid(said.date), said.text)}<OutGlyph /></a></span>;
+  });
+}
 
 function recordsFor(point: Comparison, pair?: string) {
   return pair ? point.elsewhere.filter((item) => item.pair_ids?.includes(pair)) : point.elsewhere;
@@ -29,7 +37,7 @@ export function ComparisonActions({ point, children, pair }: { point: Comparison
 
 /** An editorial thought experiment. The linked notes assess the individual
  * sentences, never the views of the other author or the hypothetical outcome. */
-export function PairTest({ point, pair }: { point: Comparison; pair: ComparisonPair }) {
+export function PairTest({ point, pair }: { point: Omit<Comparison, "answer">; pair: ComparisonPair }) {
   const corpus = useCorpus();
   const route = useRoute();
   const test = pair.test;

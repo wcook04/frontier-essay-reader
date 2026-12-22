@@ -1,0 +1,271 @@
+/* The Timeline page's picture. The site's channels hold: amber is what is in hand, serif is the
+   authors' words, sans is this site's. A sentence is an upright stroke and an event a level mark, so
+   the two are told apart without colour. */
+
+.tpic {
+  position: relative;
+  margin-block: var(--space-5) var(--space-4);
+}
+
+.tpic__frame {
+  position: relative;
+}
+
+.tpic__box {
+  position: relative;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.tpic__box:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 6px;
+}
+
+.tpic__box svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+/* What the pointer or the arrow keys have reached is named here, left of the essays. */
+.tpic__say {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.tpic[data-narrow] .tpic__say {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* A date and the longest title: naming an event never moves the picture or the list. */
+  min-height: 6.2rem;
+  padding-bottom: var(--space-2);
+}
+
+.tpic[data-narrow] {
+  margin-top: 0;
+}
+
+.tpic[data-narrow] .tpic__title {
+  font-size: 1.0625rem;
+}
+
+.tpic[data-narrow] .tpic__title + .tpic__when {
+  display: none;
+}
+
+.tpic__when {
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.tpic__title {
+  color: var(--ink);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.tpic__title:not(:has(a)) {
+  text-wrap: balance;
+}
+
+.tpic__title a {
+  color: inherit;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.tpic__when .ev-close {
+  margin-left: var(--space-4);
+  pointer-events: auto;
+}
+
+/* The key's frame must not push the title down. */
+.tpic__when .kbd {
+  margin-block: -3px;
+  padding-block: 0;
+  line-height: 1.2;
+}
+
+.tpic__quote {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.38;
+}
+
+.tpic__s,
+.tpic__e {
+  fill: var(--ink);
+}
+
+/* Thinner and paler: a sentence nothing since bears on, and an event that bears on no sentence. */
+.tpic__s[data-quiet],
+.tpic__e[data-quiet] {
+  fill: color-mix(in oklab, var(--ink) 46%, var(--ground));
+}
+
+.tpic__plan {
+  fill: var(--ground);
+  stroke: var(--ink-2);
+  stroke-width: 1;
+}
+
+.tpic__plan[data-vague] {
+  stroke-dasharray: 2 1.5;
+}
+
+/* The time the event in hand covers, on the time line: broken where only its month or year is known. */
+.tpic__over {
+  fill: none;
+  stroke: var(--lit-line);
+  stroke-width: 4;
+}
+
+.tpic__over[data-vague] {
+  stroke-dasharray: 5 3;
+}
+
+.tpic__rest [data-off] {
+  opacity: 0.18;
+}
+
+.tpic__day {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.tpic__axis {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1;
+}
+
+.tpic__axis[data-ahead] {
+  stroke-dasharray: 2 4;
+}
+
+.tpic__box[data-hand] .tpic__rest :is(.tpic__s, .tpic__e, .tpic__plan) {
+  opacity: 0.5;
+}
+
+.tpic__box[data-hand] .tpic__rest [data-off] {
+  opacity: 0.14;
+}
+
+.tpic__lit rect,
+.tpic__lit .tpic__e {
+  fill: var(--lit-line);
+}
+
+.tpic__lit .tpic__plan {
+  fill: var(--ground);
+}
+
+.tpic__lit .tpic__plan {
+  stroke: var(--lit-line);
+}
+
+.tpic__thread {
+  fill: none;
+  stroke: color-mix(in oklab, var(--ink) 62%, var(--ground));
+  stroke-width: 1;
+}
+
+.tpic__box[data-hand] .tpic__thread {
+  stroke: var(--lit-line);
+  stroke-width: 1.5;
+}
+
+.tpic__box[data-hand] .tpic__thread[data-many] {
+  stroke-width: 1.15;
+}
+
+.tpic__who,
+.tpic__date {
+  position: absolute;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tpic b[data-essay="amodei"] {
+  color: var(--essay-amodei);
+}
+
+.tpic b[data-essay="openai"] {
+  color: var(--essay-openai);
+}
+
+.tpic__date {
+  transform: translateX(-50%);
+}
+
+.tpic__date[data-main] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tpic__date[data-end="start"] {
+  transform: none;
+}
+
+.tpic__date[data-end="end"] {
+  transform: translateX(-100%);
+}
+
+/* Forced colours leave a drawing's own fills and strokes alone, so it takes the system's here. */
+@media (forced-colors: active) {
+  .tpic__s,
+  .tpic__e {
+    fill: CanvasText;
+  }
+
+  :is(.tpic__s, .tpic__e)[data-quiet] {
+    fill: GrayText;
+  }
+
+  .tpic__plan,
+  .tpic__lit .tpic__plan {
+    fill: Canvas;
+  }
+
+  .tpic__plan,
+  .tpic__day,
+  .tpic__axis,
+  .tpic__thread {
+    stroke: CanvasText;
+  }
+
+  /* What is in hand is told by the system's selection colour, so the rest can stay easy to see. */
+  .tpic__box[data-hand] .tpic__rest :is(.tpic__s, .tpic__e, .tpic__plan) {
+    opacity: 0.75;
+  }
+
+  .tpic__rest [data-off],
+  .tpic__box[data-hand] .tpic__rest [data-off] {
+    opacity: 0.4;
+  }
+
+  .tpic__lit rect,
+  .tpic__lit .tpic__e {
+    fill: Highlight;
+  }
+
+  .tpic__over,
+  .tpic__lit .tpic__plan,
+  .tpic__box[data-hand] .tpic__thread {
+    stroke: Highlight;
+  }
+}

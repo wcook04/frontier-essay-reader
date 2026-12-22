@@ -1,15 +1,19 @@
-// Every question answered under a sentence, in reading order. A question is a link to its
-// sentence with the answer open. The kinds of reader (economics, law, security and so on) are a
-// filter: a question with no kind is one any reader would ask.
+// Every question answered under a sentence, folded by the part of the essay and then by the paragraph
+// that prompted it. A question is a link to its sentence with the answer open. The kinds of reader
+// (economics, law, security and so on) are a filter: a question with no kind is one any reader would
+// ask. A search shows every match, open.
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo, type ReactNode } from "react";
 import { Disclosure } from "../compare/Disclosure";
+import { Fold } from "../compare/Fold";
+import { closeRow, useEscape, useFolds } from "../compare/place";
 import type { CitedRow, EditionId, ReaderKind, SearchRow, SourceRow } from "../api";
 import { useCited, useCorpus, useSearchRows, useSources } from "../corpus";
 import { href, navigate, type QuestionKey, type Route } from "../router";
+import { LostLine } from "../LostLine";
 import { excerpt, includesTerm, words } from "../SearchPalette";
 import { OutGlyph } from "../read/glyphs";
-import { placeLabels, sentenceLabel } from "../sources/where";
+import { firstWords, placeLabels, sentenceLabel } from "../sources/where";
 import { articleSection, EVIDENCE, INTERVIEWS, type ReadingGuide, QUESTIONS, READER, REPORTS, SEARCH } from "../words";
 import "./questions.css";
 
@@ -106,25 +110,26 @@ export function filterQuestions(index: Asked[], tokens: string[]) {
   });
 }
 
-const narrow = () => window.matchMedia("(max-width: 42em)");
-function watchWidth(change: () => void) {
-  const query = narrow();
-  query.addEventListener("change", change);
-  return () => query.removeEventListener("change", change);
-}
+/** A filter that leaves this many questions or fewer shows them without folds. */
+const SHORT = 40;
 
 function GuideLinks({ source, answers }: { source?: string; answers: boolean }) {
-  const compact = useSyncExternalStore(watchWidth, () => narrow().matches);
-  const links = (
-    <nav className="qsp__guides" aria-label={QUESTIONS.guide}>
-      <a aria-current={!source ? "page" : undefined} href={href({ view: "questions" })}>{QUESTIONS.allQuestions}</a>
+  return (
+    <nav className="qsp__guides" aria-label={QUESTIONS.guides}>
       {GUIDES.map((item) => (
         <a key={item.source} aria-current={item.source === source ? "page" : undefined}
           href={href({ view: "questions", source: item.source, answers })}>{item.title}</a>
       ))}
     </nav>
   );
-  return compact ? <Disclosure key={source} label={QUESTIONS.guide}>{links}</Disclosure> : links;
+}
+
+/** One paragraph's questions. */
+interface Paragraph {
+  label: string;
+  /** Its first sentence, to say which paragraph it is. */
+  sid: string;
+  rows: ReturnType<typeof filterQuestions>;
 }
 
 export function QuestionsPage({ route }: { route: Route }) {
@@ -132,7 +137,7 @@ export function QuestionsPage({ route }: { route: Route }) {
   const rows = useSearchRows(true);
   const sources = useSources();
   const cited = useCited();
-  const source = route.view === "questions" ? route.source : undefined;
+  const asked = route.view === "questions" ? route.source : undefined;
   const answers = route.view === "questions" && !!route.answers;
   const checks = route.view === "questions" && !!route.checks;
   const reader = route.view === "questions" ? route.reader : undefined;
@@ -140,142 +145,154 @@ export function QuestionsPage({ route }: { route: Route }) {
   const query = route.view === "questions" ? route.find ?? "" : "";
   const tokens = useMemo(() => words(query), [query]);
   const documents = useMemo(() => [...(sources ?? []), ...(cited ?? [])], [sources, cited]);
+  const guide = GUIDES.find((item) => item.source === asked);
+  const every = useMemo(() => questionIndex(rows ?? [], documents, checks), [rows, documents, checks]);
+  const guided = useMemo(() => asked ? guideIndex(every, asked, guide?.appendix, guide?.supplement?.source) : [], [every, asked, guide]);
+  // A source that isn't here, or that no question draws on, leaves the whole list and says so.
+  const known = !rows || !sources || !cited || guided.length > 0;
+  const source = known ? asked : undefined;
+  const lost = known ? null : documents.some((item) => item.id === asked) ? "questions" : asked ? "source" : null;
   const document = documents.find((item) => item.id === source);
-  const guide = GUIDES.find((item) => item.source === source);
   const article = guide?.article && documents.find((item) => item.id === guide.article);
   const report = !!guide?.article || document?.locations?.some((location) => "page" in location);
-  const all = useMemo(() => {
-    const index = questionIndex(rows ?? [], documents, checks);
-    return source ? guideIndex(index, source, guide?.appendix, guide?.supplement?.source) : index;
-  }, [rows, documents, checks, source, guide]);
+  const all = source ? guided : every;
   const hits = useMemo(() => filterQuestions(all, tokens), [all, tokens]);
-  // Counts show how many questions each button would reveal with the
-  // other filter and search term left in place.
   const withinEssay = hits.filter((each) => !only || each.edition === only);
-  const withinKind = hits.filter((each) => reader === undefined || each.for === reader);
-  const shown = withinKind.filter((each) => !only || each.edition === only);
-  const counts = new Map<ReaderKind, number>();
-  for (const each of withinEssay) counts.set(each.for, (counts.get(each.for) ?? 0) + 1);
+  const shown = withinEssay.filter((each) => reader === undefined || each.for === reader);
+  const kinds = new Set(withinEssay.map((each) => each.for));
   const loading = !rows || ((!!source || tokens.length > 0) && (!sources || !cited));
   const filtered = !!query || reader !== undefined || !!only;
   const go = (next: { answers?: boolean; checks?: boolean; reader?: ReaderKind; edition?: EditionId; find?: string }) =>
     navigate({ view: "questions", source, answers, checks, reader, edition: only, find: query, ...next }, { replace: true });
 
+
+  // Each essay's parts in reading order, the footnotes last, and each part's questions by paragraph.
+  const essays = SIDES.filter((id) => !source && (!only || only === id)).map((id) => {
+    const edition = corpus.editions[id];
+    const places = placeLabels(edition);
+    const parts = new Map<string, { title: string; paragraphs: Paragraph[] }>();
+    for (const each of shown) {
+      if (each.edition !== id) continue;
+      const section = edition.sectionOf(each.sid);
+      const key = `${id}:${section?.id ?? "footnotes"}`;
+      const part = parts.get(key) ?? { title: section?.title ?? QUESTIONS.parts, paragraphs: [] };
+      parts.set(key, part);
+      const label = places.get(each.sid) ?? "";
+      const last = part.paragraphs[part.paragraphs.length - 1];
+      if (last?.label === label) last.rows.push(each);
+      else part.paragraphs.push({ label, sid: edition.blocks.get(edition.marks.get(each.sid)?.block ?? "")?.sentence_ids[0] ?? each.sid, rows: [each] });
+    }
+    return { id, edition, parts: [...parts] };
+  }).filter((each) => each.parts.length > 0);
+
+  const folds = useFolds(checks ? "questions-checks" : "questions");
+  const flat = tokens.length > 0 || (filtered && shown.length <= SHORT);
+  const lastFold = source || flat ? undefined : folds.last;
+  useEscape(lastFold ? () => closeRow(`qf-${lastFold}`, () => folds.set(lastFold, false)) : null);
+  const fold = (key: string, title: ReactNode, sample: ReactNode, children: ReactNode, inner = false) => (
+    <Fold key={key} id={`qf-${key}`} title={title} sample={sample} inner={inner} className={inner ? "qsp__para" : undefined}
+      open={folds.isOpen(key)} onToggle={() => folds.set(key, !folds.isOpen(key))}>
+      {children}
+    </Fold>
+  );
+  const questions = (id: EditionId, paragraph: Paragraph) => (
+    <ul className="qsp__list">
+      {paragraph.rows.map((each) => (
+        <li key={`${each.sid}?${each.n}`}>
+          <a className="qsp__row" href={href({ view: "read", edition: id, sentence: each.sid, pane: "notes", ask: each.n })} title={corpus.editions[id].text(each.sid)}>
+            <span className="qsp__q">
+              {tokens.length ? excerpt(each.q, tokens, true) : each.q}
+              {each.showAnswer && <span className="qsp__answer"><strong>{SEARCH.answer} </strong>{excerpt(each.a, tokens)}</span>}
+            </span>
+          </a>
+          {each.ref && (
+            <a className="qsp__source" title={EVIDENCE.open} href={href({ view: "sources", source: each.ref.source, from: each.ref.id })}>
+              <strong>{SEARCH.source} </strong>{excerpt(each.ref.text, tokens)}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <div className="page qsp">
+      <LostLine kind={lost} />
       <h1 className="page__title">{source ? guide?.title ?? document?.title ?? QUESTIONS.guide : QUESTIONS.title}</h1>
-      {source ? (
-        <p className="page__lede">
+      <p className="page__lede">
+        {source ? <>
           {guide?.intro && guide.intro + " "}
           {guide?.sections ? QUESTIONS.sectionHelp : report ? QUESTIONS.reportHelp : QUESTIONS.guideHelp}
-        </p>
-      ) : rows && <p className="page__lede">{checks ? QUESTIONS.checkIntro(all.length) : QUESTIONS.intro(all.length)}</p>}
-      <GuideLinks source={source} answers={answers} />
+        </> : checks ? QUESTIONS.checkIntro : QUESTIONS.intro}
+      </p>
 
-      <div className="qsp__tools">
+      <div className="page__tools">
         <label className="qsp__filter">
-          <span>{QUESTIONS.search}</span>
-          <input type="search" value={query} onChange={(event) => go({ find: event.target.value })} placeholder={QUESTIONS.hint} />
+          <input className="find" type="search" aria-label={QUESTIONS.search} value={query} onChange={(event) => go({ find: event.target.value })} placeholder={QUESTIONS.search} />
         </label>
-        <div className="seg" role="group" aria-label={QUESTIONS.essay}>
-          <button type="button" className="seg__side" aria-pressed={!only} onClick={() => go({ edition: undefined })}>
-            {QUESTIONS.both} <span className="count">{withinKind.length}</span>
-          </button>
-          {SIDES.map((id) => (
-            <button key={id} type="button" className="seg__side" aria-pressed={only === id} onClick={() => go({ edition: only === id ? undefined : id })}>
-              {corpus.short(id)} <span className="count">{withinKind.filter((q) => q.edition === id).length}</span>
-            </button>
-          ))}
-        </div>
-        <div className="seg" role="group" aria-label={QUESTIONS.mode}>
+        <div className="picks" role="group" aria-label={QUESTIONS.mode}>
           {source ? <>
-            <button type="button" className="seg__side" aria-pressed={!answers} onClick={() => go({ answers: false })}>
-              {QUESTIONS.prompts}
-            </button>
-            <button type="button" className="seg__side" aria-pressed={answers} onClick={() => go({ answers: true })}>
-              {QUESTIONS.together}
-            </button>
+            <button type="button" aria-pressed={!answers} onClick={() => go({ answers: false })}>{QUESTIONS.prompts}</button>
+            <button type="button" aria-pressed={answers} onClick={() => go({ answers: true })}>{QUESTIONS.together}</button>
           </> : <>
-            <button type="button" className="seg__side" aria-pressed={!checks} onClick={() => go({ checks: false })}>
-              {QUESTIONS.answers}
-            </button>
-            <button type="button" className="seg__side" aria-pressed={checks} onClick={() => go({ checks: true, reader: undefined })}>
-              {QUESTIONS.checks}
-            </button>
+            <button type="button" aria-pressed={!checks} onClick={() => go({ checks: false })}>{QUESTIONS.answers}</button>
+            <button type="button" aria-pressed={checks} onClick={() => go({ checks: true, reader: undefined })}>{QUESTIONS.checks}</button>
           </>}
         </div>
-        {!source && !checks && <div className="seg" role="group" aria-label={QUESTIONS.reader}>
-          <button type="button" className="seg__side" aria-pressed={reader === undefined} onClick={() => go({ reader: undefined })}>
-            {QUESTIONS.all} <span className="count">{withinEssay.length}</span>
-          </button>
-          {KINDS.filter((kind) => counts.has(kind) || reader === kind).map((kind) => (
-            <button key={kind} type="button" className="seg__side" aria-pressed={reader === kind} title={kind ? QUESTIONS.for(READER[kind]) : QUESTIONS.generalHint} onClick={() => go({ reader: reader === kind ? undefined : kind })}>
-              {kind ? READER[kind] : QUESTIONS.general} <span className="count">{counts.get(kind) ?? 0}</span>
-            </button>
-          ))}
-        </div>}
       </div>
+      {!source && !checks && kinds.size > 1 && (
+        <div className="qsp__kinds">
+          <span>{QUESTIONS.reader}</span>
+          <div className="picks" role="group" aria-label={QUESTIONS.reader}>
+            <button type="button" aria-pressed={reader === undefined} onClick={() => go({ reader: undefined })}>{QUESTIONS.all}</button>
+            {KINDS.filter((kind) => kinds.has(kind) || reader === kind).map((kind) => (
+              <button key={kind} type="button" aria-pressed={reader === kind} title={kind ? QUESTIONS.for(READER[kind]) : QUESTIONS.generalHint} onClick={() => go({ reader: reader === kind ? undefined : kind })}>
+                {kind ? READER[kind] : QUESTIONS.general}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {(source || filtered || loading) && (
         <div className="qsp__status">
-          <span role="status">{loading ? QUESTIONS.loading : shown.length ? QUESTIONS.found(shown.length) : QUESTIONS.empty}</span>
+          <span role="status">{loading ? QUESTIONS.loading : shown.length ? QUESTIONS.found(shown.length) + (only ? ` ${QUESTIONS.beside(corpus.short(only))}` : "") : QUESTIONS.empty}</span>
           {document && <>
             <a href={href({ view: "sources", source: document.id })}>{QUESTIONS.sourceLink}</a>
             {article && <a className="out" href={article.url} target="_blank" rel="noopener">{QUESTIONS.article}<OutGlyph /></a>}
             <a className="out" href={document.url} target="_blank" rel="noopener">{guide?.sections ? QUESTIONS.article : report ? QUESTIONS.viewReport : QUESTIONS.play}<OutGlyph /></a>
           </>}
           {filtered && <button type="button" className="textlink" onClick={() => go({ reader: undefined, edition: undefined, find: undefined })}>{QUESTIONS.reset}</button>}
+          {source && <a href={href({ view: "questions" })}>{QUESTIONS.allQuestions}</a>}
         </div>
       )}
+      {source && <Disclosure key={source} label={QUESTIONS.guides}><GuideLinks source={source} answers={answers} /></Disclosure>}
 
       {!loading && source && <GuideQuestions guide={guide} shown={shown} answers={answers} tokens={tokens} />}
-      {!loading && !source && SIDES.filter((id) => !only || only === id).map((id) => {
-        const edition = corpus.editions[id];
-        const mine = shown.filter((each) => each.edition === id);
-        if (!mine.length) return null;
-        const places = placeLabels(edition);
-        // Group by the essay's parts, in reading order; the footnotes come last.
-        const groups = new Map<string, { title: string; rows: typeof shown }>();
-        for (const each of mine) {
-          const section = edition.sectionOf(each.sid);
-          const key = section?.id ?? "footnotes";
-          if (!groups.has(key)) groups.set(key, { title: section?.title ?? QUESTIONS.parts, rows: [] });
-          groups.get(key)!.rows.push(each);
-        }
-        return (
-          <section key={id} className="qsp__essay">
-            <h2 className="page__h2">
-              {edition.info.title} <span className="qsp__by">{corpus.short(id)}</span> <span className="count num">{mine.length}</span>
-            </h2>
-            {[...groups].map(([key, group]) => (
-              <div key={key} className="qsp__group">
-                <h3 className="qsp__part">{group.title}</h3>
-                <ul className="qsp__list">
-                  {group.rows.map((each) => (
-                    <li key={`${each.sid}?${each.n}`}>
-                      <a className="qsp__row" href={href({ view: "read", edition: id, sentence: each.sid, pane: "notes", ask: each.n })} title={edition.text(each.sid)}>
-                        <span className="qsp__place num">
-                          <span className="topic__dot" data-tone={each.topic} />
-                          {places.get(each.sid)}
-                        </span>
-                        <span className="qsp__q">
-                          {tokens.length ? excerpt(each.q, tokens, true) : each.q}
-                          {each.showAnswer && <span className="qsp__answer"><strong>{SEARCH.answer} </strong>{excerpt(each.a, tokens)}</span>}
-                        </span>
-                        {each.for && <span className="qsp__for">{READER[each.for]}</span>}
-                      </a>
-                      {each.ref && (
-                        <a className="qsp__source" title={EVIDENCE.open} href={href({ view: "sources", source: each.ref.source, from: each.ref.id })}>
-                          <strong>{SEARCH.source} </strong>{excerpt(each.ref.text, tokens)}
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </section>
-        );
-      })}
+      {!loading && essays.map(({ id, edition, parts }) => (
+        <section key={id} className="qsp__essay" aria-labelledby={`qe-${id}`}>
+          <p id={`qe-${id}`} className="qsp__name">
+            <span className="ev__essay" data-essay={id}>{corpus.short(id)}</span> <cite>{edition.info.title}</cite>
+          </p>
+          {parts.map(([key, { title, paragraphs }]) => flat ? (
+            <section key={key} className="qsp__group">
+              <h2 className="qsp__part">{title}</h2>
+              {paragraphs.map((paragraph) => (
+                <div key={paragraph.label} className="qsp__place-group">
+                  <span className="qsp__place num">{paragraph.label}</span>
+                  {questions(id, paragraph)}
+                </div>
+              ))}
+            </section>
+          ) : fold(key, title,
+            QUESTIONS.such(paragraphs.reduce((n, each) => n + each.rows.length, 0), (paragraphs[0].rows.find((each) => !each.for) ?? paragraphs[0].rows[0]).q),
+            paragraphs.map((paragraph) => fold(`${key}:${paragraph.label}`, paragraph.label, <q>{firstWords(edition.text(paragraph.sid), 16)}</q>, questions(id, paragraph), true))))}
+        </section>
+      ))}
+      {!loading && !source && !flat && !only && (
+        <div className="qsp__essay">
+          {fold("guides", QUESTIONS.guides, GUIDES.slice(0, 5).map((item) => item.title).join(" · "), <GuideLinks answers={false} />)}
+        </div>
+      )}
     </div>
   );
 }
@@ -315,7 +332,6 @@ function GuideQuestions({ guide, shown, answers, tokens }: {
                   title={edition.text(each.sid)}>
                   <span className="qsp__q">{tokens.length ? excerpt(each.q, tokens, true) : each.q}</span>
                   <span className="qsp__place">
-                    <span className="topic__dot" data-tone={each.topic} />
                     {corpus.short(each.edition)} {sentenceLabel(edition, each.sid)}
                   </span>
                 </a>

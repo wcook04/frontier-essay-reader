@@ -16,6 +16,7 @@
     "topic-colours": "node scripts/topic-colours.ts"
   },
   "dependencies": {
+    "@argdown/core": "2.0.1",
     "@fontsource-variable/source-sans-3": "5.3.1",
     "@fontsource/stix-two-text": "5.3.0",
     "react": "19.3.1",
@@ -29,5 +30,8 @@
     "typescript": "6.0.3",
     "vite": "8.3.5",
     "vitest": "5.0.5"
+  },
+  "overrides": {
+    "lodash-es": "4.18.1"
   }
 }

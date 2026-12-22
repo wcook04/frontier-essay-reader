@@ -136,7 +136,8 @@ export function placeCard(
   // No side has room: its thing fills the window. Where the step names what inside it must stay in
   // view (a map's cards), the card takes the corner of the window that covers none of that, or the
   // least of it: the foot before the top, and the left before the right. A corner beside the thing,
-  // over a part of the page that is not lit, is as good as an empty one inside it.
+  // over a part of the page that is not lit, is as good as an empty one inside it. With no corner
+  // clear it goes to a clear place between those things, the nearest to the foot.
   if (!side && inside.length) {
     const low = EDGE;
     const high = view.width - w - EDGE;
@@ -150,7 +151,19 @@ export function placeCard(
       return across > 4 && down > 4 ? across * down : 0;
     };
     const covers = (spot: { left: number; top: number }) => [...inside, ...avoid].reduce((sum, other) => sum + shared({ ...spot, width: w, height: h }, other), 0);
-    const best = spots.reduce((least, spot) => (covers(spot) < covers(least) ? spot : least));
+    let best = spots.reduce((least, spot) => (covers(spot) < covers(least) ? spot : least));
+    if (covers(best) > 0) {
+      const CLEAR = 6;
+      const things = [...inside, ...avoid];
+      const lefts = [low, high, ...things.flatMap((each) => [each.left + each.width + CLEAR, each.left - w - CLEAR])].filter((each) => each >= low && each <= high);
+      const tops = things.flatMap((each) => [each.top + each.height + CLEAR, each.top - h - CLEAR]).filter((each) => each >= up && each <= down).sort((a, b) => b - a);
+      for (const to of tops) {
+        const free = lefts.filter((left) => covers({ left, top: to }) === 0).sort((a, b) => b - a)[0];
+        if (free === undefined) continue;
+        best = { left: free, top: to };
+        break;
+      }
+    }
     return { left: Math.round(best.left), top: Math.round(best.top), side: "over", caret: 0, clear: covers(best) === 0 };
   }
   const where = (side && at[side]) || { left: x, top: within(bottom - h - GAP, top, view.height - h - EDGE) };

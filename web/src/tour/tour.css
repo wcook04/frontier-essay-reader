@@ -444,6 +444,22 @@
   outline: none;
 }
 
+/* Between the rows of a map there is more width than height: the words and the buttons share a row. */
+.tour[data-flat] {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 1.75rem;
+  max-width: min(44rem, calc(100vw - 24px));
+  padding: 0.55rem 1.1rem 0.65rem;
+}
+.tour[data-flat] .tour__head {
+  grid-column: 1 / -1;
+}
+.tour[data-flat] :is(.tour__body, .tour__foot) {
+  margin: 0;
+}
+
 .tour__caret {
   position: absolute;
   width: 12px;

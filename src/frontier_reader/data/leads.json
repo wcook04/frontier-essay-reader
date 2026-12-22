@@ -1,0 +1,899 @@
+{
+ "personal-motivation.s01": [
+  2,
+  3,
+  10
+ ],
+ "personal-motivation.s02": [
+  2,
+  4,
+  10
+ ],
+ "personal-motivation.s03": [
+  7,
+  2,
+  8
+ ],
+ "personal-motivation.s04": [
+  1,
+  4,
+  3
+ ],
+ "personal-motivation.s05": [
+  5,
+  4,
+  8
+ ],
+ "risk-is-shaped.s01": [
+  2,
+  3,
+  7
+ ],
+ "risk-is-shaped.s02": [
+  2,
+  1,
+  5
+ ],
+ "risk-is-shaped.s03": [
+  1,
+  3,
+  2
+ ],
+ "risk-is-shaped.s04": [
+  5,
+  7,
+  3
+ ],
+ "safety-levers.s01": [
+  2,
+  1
+ ],
+ "safety-levers.s02": [
+  3,
+  7,
+  8
+ ],
+ "safety-levers.s03": [
+  1,
+  7,
+  14
+ ],
+ "safety-levers.s04": [
+  2,
+  1,
+  4
+ ],
+ "safety-levers.s05": [
+  5,
+  2,
+  3
+ ],
+ "safety-levers.s06": [
+  8,
+  4,
+  10
+ ],
+ "race-to-the-top.s01": [
+  3,
+  2,
+  1
+ ],
+ "race-to-the-top.s02": [
+  1,
+  4,
+  5
+ ],
+ "race-to-the-top.s03": [
+  9,
+  4,
+  1
+ ],
+ "race-to-the-top.s04": [
+  2,
+  1
+ ],
+ "competition-mechanism.s01": [
+  3,
+  2,
+  4
+ ],
+ "competition-mechanism.s02": [
+  3,
+  4
+ ],
+ "competition-mechanism.s03": [
+  1,
+  3,
+  4
+ ],
+ "competition-mechanism.s04": [
+  2,
+  4
+ ],
+ "competition-mechanism.s05": [
+  1,
+  2
+ ],
+ "competition-mechanism.s06": [
+  1,
+  2
+ ],
+ "competition-mechanism.s07": [
+  2,
+  1
+ ],
+ "competition-mechanism.s08": [
+  1,
+  2,
+  3
+ ],
+ "leadership-tension.s01": [
+  8,
+  1,
+  2
+ ],
+ "leadership-tension.s02": [
+  1,
+  4,
+  6
+ ],
+ "leadership-tension.s03": [
+  2,
+  6,
+  4
+ ],
+ "leadership-tension.s04": [
+  6,
+  10,
+  8
+ ],
+ "case-for-pacing.s01": [
+  1,
+  4,
+  11
+ ],
+ "case-for-pacing.s02": [
+  4,
+  1,
+  5
+ ],
+ "case-for-pacing.s03": [
+  2,
+  7,
+  6
+ ],
+ "case-for-pacing.s04": [
+  1,
+  3,
+  5
+ ],
+ "september-plan.s01": [
+  5,
+  3,
+  6
+ ],
+ "september-plan.s02": [
+  3,
+  2,
+  5
+ ],
+ "five-part-framework.s01": [
+  1
+ ],
+ "five-part-framework.s02": [
+  1,
+  5,
+  4
+ ],
+ "policy-and-practice.s01": [
+  3,
+  5,
+  4
+ ],
+ "policy-and-practice.s02": [
+  1
+ ],
+ "fn-1.s01": [
+  1
+ ],
+ "fn-2.s01": [
+  3,
+  1,
+  4
+ ],
+ "legislation-intro.s01": [
+  1,
+  5,
+  7
+ ],
+ "risk-assessments.s01": [
+  3,
+  5,
+  2
+ ],
+ "risk-assessments.s02": [
+  3,
+  5,
+  6
+ ],
+ "risk-assessments.s03": [
+  2,
+  1,
+  3
+ ],
+ "risk-assessments.s04": [
+  3,
+  2,
+  9
+ ],
+ "risk-assessments.s05": [
+  2,
+  3,
+  7
+ ],
+ "testing-and-auditing.s01": [
+  1,
+  3,
+  8
+ ],
+ "testing-and-auditing.s02": [
+  2,
+  4,
+  5
+ ],
+ "testing-and-auditing.s03": [
+  5,
+  4,
+  6
+ ],
+ "testing-and-auditing.s04": [
+  1,
+  3,
+  4
+ ],
+ "embedded-evaluators.s01": [
+  2,
+  1,
+  9
+ ],
+ "embedded-evaluators.s02": [
+  2,
+  4,
+  9
+ ],
+ "embedded-evaluators.s03": [
+  1,
+  3,
+  4
+ ],
+ "embedded-evaluators.s04": [
+  3,
+  5,
+  6
+ ],
+ "recursive-speed-limit.s01": [
+  1,
+  9,
+  4
+ ],
+ "recursive-speed-limit.s02": [
+  1,
+  13,
+  7
+ ],
+ "recursive-speed-limit.s03": [
+  12,
+  5,
+  8
+ ],
+ "recursive-speed-limit.s04": [
+  1,
+  3,
+  13
+ ],
+ "recursive-speed-limit.s05": [
+  14,
+  3,
+  10
+ ],
+ "recursive-speed-limit.s06": [
+  7,
+  9,
+  2
+ ],
+ "recursive-speed-limit.s07": [
+  3,
+  1,
+  5
+ ],
+ "recursive-speed-limit.s08": [
+  3,
+  5,
+  1
+ ],
+ "recursive-speed-limit.s09": [
+  7,
+  4,
+  6
+ ],
+ "safety-thresholds.s01": [
+  3,
+  1
+ ],
+ "safety-thresholds.s02": [
+  1,
+  4,
+  5
+ ],
+ "safety-thresholds.s03": [
+  5,
+  2
+ ],
+ "safety-thresholds.s04": [
+  1,
+  5,
+  8
+ ],
+ "safety-thresholds.s05": [
+  1,
+  3
+ ],
+ "frontier-scope.s01": [
+  1
+ ],
+ "frontier-scope.s02": [
+  5,
+  7,
+  1
+ ],
+ "frontier-scope.s03": [
+  4,
+  3
+ ],
+ "frontier-scope.s04": [
+  1,
+  2,
+  4
+ ],
+ "federal-floor.s01": [
+  1,
+  3,
+  2
+ ],
+ "federal-floor.s02": [
+  1,
+  2
+ ],
+ "federal-floor.s03": [
+  6,
+  4,
+  1
+ ],
+ "civil-liability.s01": [
+  1,
+  3
+ ],
+ "civil-liability.s02": [
+  1,
+  4,
+  6
+ ],
+ "civil-liability.s03": [
+  3,
+  4,
+  5
+ ],
+ "civil-liability.s04": [
+  3,
+  2,
+  4
+ ],
+ "geopolitical-buffer.s01": [
+  2,
+  4,
+  1
+ ],
+ "geopolitical-buffer.s02": [
+  9,
+  7,
+  3
+ ],
+ "geopolitical-buffer.s03": [
+  2,
+  1,
+  4
+ ],
+ "geopolitical-buffer.s04": [
+  4,
+  1,
+  5
+ ],
+ "geopolitical-buffer.s05": [
+  2,
+  4,
+  1
+ ],
+ "geopolitical-buffer.s06": [
+  2,
+  4,
+  5
+ ],
+ "collective-action.s01": [
+  1,
+  3,
+  4
+ ],
+ "collective-action.s02": [
+  1,
+  2,
+  3
+ ],
+ "collective-action.s03": [
+  4,
+  3,
+  2
+ ],
+ "collective-action.s04": [
+  5,
+  2,
+  4
+ ],
+ "collective-action.s05": [
+  1,
+  2,
+  3
+ ],
+ "collective-action.s06": [
+  4,
+  2,
+  1
+ ],
+ "collective-action.s07": [
+  3,
+  1,
+  2
+ ],
+ "legislative-commitment.s01": [
+  6,
+  3,
+  4
+ ],
+ "fn-3.s01": [
+  2,
+  1
+ ],
+ "fn-3.s02": [
+  3,
+  2,
+  4
+ ],
+ "fn-4.s01": [
+  2,
+  4,
+  6
+ ],
+ "fn-4.s02": [
+  1,
+  2
+ ],
+ "fn-5.s01": [
+  3,
+  1,
+  5
+ ],
+ "voluntary-action-rationale.s01": [
+  2,
+  4
+ ],
+ "voluntary-action-rationale.s02": [
+  1,
+  2
+ ],
+ "voluntary-action-rationale.s03": [
+  3,
+  1,
+  2
+ ],
+ "voluntary-action-rationale.s04": [
+  2
+ ],
+ "voluntary-action-rationale.s05": [
+  1,
+  2,
+  4
+ ],
+ "provisional-experiments.s01": [
+  3,
+  2,
+  4
+ ],
+ "provisional-experiments.s02": [
+  3,
+  1
+ ],
+ "provisional-experiments.s03": [
+  1
+ ],
+ "internal-risk-reports.s01": [
+  3,
+  1,
+  5
+ ],
+ "internal-risk-reports.s02": [
+  1,
+  8,
+  3
+ ],
+ "internal-risk-reports.s03": [
+  5,
+  8,
+  2
+ ],
+ "internal-risk-reports.s04": [
+  3,
+  1,
+  8
+ ],
+ "release-and-use-delays.s01": [
+  5,
+  1,
+  3
+ ],
+ "release-and-use-delays.s02": [
+  1,
+  4
+ ],
+ "release-and-use-delays.s03": [
+  1,
+  3,
+  2
+ ],
+ "release-and-use-delays.s04": [
+  1,
+  2,
+  4
+ ],
+ "release-and-use-delays.s05": [
+  8,
+  7,
+  1
+ ],
+ "evaluator-access.s01": [
+  5,
+  7,
+  4
+ ],
+ "evaluator-access.s02": [
+  1,
+  3,
+  4
+ ],
+ "evaluator-access.s03": [
+  3,
+  5,
+  7
+ ],
+ "fourteen-day-experiment.s01": [
+  2,
+  1
+ ],
+ "fourteen-day-experiment.s02": [
+  2,
+  4,
+  9
+ ],
+ "fourteen-day-experiment.s03": [
+  1,
+  4,
+  3
+ ],
+ "fourteen-day-experiment.s04": [
+  1,
+  2,
+  5
+ ],
+ "fourteen-day-experiment.s05": [
+  2,
+  3
+ ],
+ "fourteen-day-experiment.s06": [
+  1,
+  4,
+  3
+ ],
+ "training-delay.s01": [
+  4,
+  2
+ ],
+ "training-delay.s02": [
+  6,
+  1,
+  4
+ ],
+ "training-delay.s03": [
+  3,
+  5,
+  4
+ ],
+ "training-delay.s04": [
+  1,
+  2
+ ],
+ "training-delay.s05": [
+  2,
+  4,
+  3
+ ],
+ "training-delay.s06": [
+  1,
+  2
+ ],
+ "staffing-shift.s01": [
+  1,
+  3,
+  2
+ ],
+ "staffing-shift.s02": [
+  1,
+  2
+ ],
+ "restricted-computing.s01": [
+  4,
+  5,
+  1
+ ],
+ "restricted-computing.s02": [
+  3
+ ],
+ "restricted-computing.s03": [
+  3,
+  1,
+  2
+ ],
+ "restricted-computing.s04": [
+  1,
+  2,
+  3
+ ],
+ "defensive-security-fixes.s01": [
+  1,
+  5,
+  2
+ ],
+ "defensive-security-fixes.s02": [
+  3,
+  2,
+  6
+ ],
+ "software-dependencies.s01": [
+  2,
+  1,
+  3
+ ],
+ "training-data-review.s01": [
+  1,
+  4,
+  3
+ ],
+ "algorithm-safety-review.s01": [
+  3,
+  7,
+  1
+ ],
+ "delay-as-prototype.s01": [
+  1,
+  2,
+  5
+ ],
+ "delay-as-prototype.s02": [
+  2,
+  3,
+  4
+ ],
+ "capability-measurement.s01": [
+  4,
+  9,
+  10
+ ],
+ "capability-measurement.s02": [
+  1,
+  2,
+  5
+ ],
+ "fn-6.s01": [
+  3,
+  2
+ ],
+ "fn-6.s02": [
+  1,
+  2
+ ],
+ "fn-7.s01": [
+  3,
+  2,
+  1
+ ],
+ "fn-7.s02": [
+  3,
+  4
+ ],
+ "fn-8.s01": [
+  1,
+  3,
+  2
+ ],
+ "fn-8.s02": [
+  1,
+  4,
+  6
+ ],
+ "formalizing-commitments.s01": [
+  2,
+  4,
+  5
+ ],
+ "formalizing-commitments.s02": [
+  4,
+  2
+ ],
+ "public-updates.s01": [
+  2,
+  3,
+  6
+ ],
+ "public-updates.s02": [
+  1,
+  6,
+  2
+ ],
+ "public-updates.s03": [
+  2,
+  3,
+  1
+ ],
+ "public-updates.s04": [
+  1,
+  3,
+  8
+ ],
+ "oa-purpose.s01": [
+  2,
+  4,
+  3
+ ],
+ "oa-purpose.s02": [
+  1,
+  4,
+  3
+ ],
+ "oa-benefits.s01": [
+  3,
+  4,
+  9
+ ],
+ "oa-benefits.s02": [
+  1,
+  3,
+  5
+ ],
+ "oa-benefits.s03": [
+  2,
+  1,
+  7
+ ],
+ "oa-benefits.s04": [
+  2,
+  3,
+  9
+ ],
+ "oa-competition.s01": [
+  1,
+  2,
+  8
+ ],
+ "oa-competition.s02": [
+  2,
+  3,
+  5
+ ],
+ "oa-competition.s03": [
+  1,
+  3,
+  7
+ ],
+ "oa-competition.s04": [
+  2,
+  3,
+  1
+ ],
+ "oa-competition.s05": [
+  1,
+  4,
+  3
+ ],
+ "oa-competition.s06": [
+  1,
+  7,
+  2
+ ],
+ "oa-principles.s01": [
+  4,
+  2,
+  8
+ ],
+ "oa-limits.s01": [
+  2,
+  4,
+  1
+ ],
+ "oa-limits.s02": [
+  1,
+  7,
+  8
+ ],
+ "oa-limits.s03": [
+  1,
+  3,
+  4
+ ],
+ "oa-safeguards.s01": [
+  4,
+  6,
+  7
+ ],
+ "oa-safeguards.s02": [
+  2,
+  3,
+  8
+ ],
+ "oa-safeguards.s03": [
+  10,
+  6,
+  1
+ ],
+ "oa-measurement.s01": [
+  1,
+  7,
+  10
+ ],
+ "oa-measurement.s02": [
+  1,
+  3,
+  7
+ ],
+ "oa-measurement.s03": [
+  1,
+  2,
+  9
+ ],
+ "oa-reported-pause.s01": [
+  2,
+  5,
+  7
+ ],
+ "oa-reported-pause.s02": [
+  2,
+  5,
+  8
+ ],
+ "oa-reported-pause.s03": [
+  1,
+  2,
+  7
+ ],
+ "oa-reported-pause.s04": [
+  3,
+  1,
+  6
+ ],
+ "oa-commitment.s01": [
+  3,
+  14,
+  2
+ ],
+ "oa-commitment.s02": [
+  7,
+  5,
+  4
+ ]
+}

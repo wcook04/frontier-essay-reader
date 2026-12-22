@@ -1,14 +1,15 @@
-// How the essays stand on a point, as a small sign beside the words: unequal for a disagreement,
-// a single bar for a proposal only one author makes, a wavy equals for the same view put
-// differently, equals for agreement. The sign repeats the words next to it, so it is hidden from screen readers.
+// How the essays stand on a point, as a small sign beside the words: unequal where they differ or
+// disagree, a single bar for a proposal only one author makes, equals for agreement. The sign
+// repeats the words next to it, so it is hidden from screen readers.
 
 import type { Stance } from "../api";
 
+const UNEQUAL = "M2.5 4.5h7M2.5 7.5h7M8 2 4 10";
 const PATHS: Record<Stance, string> = {
-  disagree: "M2.5 4.5h7M2.5 7.5h7M8 2 4 10",
+  disagree: UNEQUAL,
   amodei_only: "M2.5 6h7",
   openai_only: "M2.5 6h7",
-  differently: "M2.5 4.6c1.2-1.2 2.3-1.2 3.5 0s2.3 1.2 3.5 0M2.5 7.8c1.2-1.2 2.3-1.2 3.5 0s2.3 1.2 3.5 0",
+  differently: UNEQUAL,
   agree: "M2.5 4.5h7M2.5 7.5h7",
 };
 

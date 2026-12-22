@@ -2,7 +2,7 @@
  "schema": "frontier-reader.research.v1",
  "round": 8,
  "snapshots": {
-  "amodei": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
+  "amodei": "e261aea84d9106b918f9c4865c908d30afffc744f18a10fe6bc5480473e87867",
   "openai": "d896acc60fb20ce56846e67b24486ecdf887c45b090c407fdb4537df0850d5c1"
  },
  "returns": [

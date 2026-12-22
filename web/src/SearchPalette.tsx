@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CitedRow, DatedEvent, Followup, Graph, NoteRef, SearchRow, SourceRow } from "./api";
 import { useCited, useCorpus, useGraph, useSearchRows, useSources, useTimeline } from "./corpus";
+import { stayInside } from "./keys";
+import { useLayer } from "./way/layers";
 import { evidenceRoute, navigate, type QuestionKey, type Route } from "./router";
 import { QUESTIONS, SEARCH, MAP_EVIDENCE, TIMELINE, dayWords, host } from "./words";
 
@@ -16,8 +18,8 @@ export function includesTerm(terms: string, token: string) {
   return /^\d+(?:[.:]\d+)+$/.test(token) ? ` ${terms} `.includes(` ${token} `) : terms.includes(token);
 }
 
-function passage(text: string, label: string, priority: number, ask?: QuestionKey) {
-  return { text, label, priority, ask, normalized: words(text).join(" ") };
+function passage(text: string, label: string, priority: number, ask?: QuestionKey, essay = false) {
+  return { text, label, priority, ask, essay, normalized: words(text).join(" ") };
 }
 
 type Passage = ReturnType<typeof passage>;
@@ -26,12 +28,35 @@ type Entry = { fields: Passage[] } & (
   | { row: SearchRow; question?: QuestionKey }
   | { source: IndexedSource; note?: NoteRef }
   | { event: DatedEvent }
-  | { target: Extract<Route, {view: "map" | "compare" | "timeline"}>; key: string; sid?: string }
+  | { target: Extract<Route, {view: "map" | "compare" | "timeline"}>; key: string; sid?: string; /** Shown above a passage that does not name the claim. */ title?: string }
 );
+
+// Words so common that marking them hides the ones the reader is looking for.
+const COMMON = new Set("a an and are as at be but by for from has have how in is it its not of on or that the their they this to was what when which who will with would".split(" "));
+
+/** The words of a search worth marking: all but the common ones, unless it has no others. */
+export function worthMarking(tokens: string[]): string[] {
+  const rare = tokens.filter((token) => !COMMON.has(token));
+  return rare.length ? rare : tokens;
+}
+
+/** Which words of a text to mark. A term marks the words it begins ("top", "tops"). Only where it
+ *  begins none does it mark the words that contain it ("stop"). */
+export function marked(parts: string[], tokens: string[]): boolean[] {
+  const folded = parts.map((word, i) => (i % 2 === 1 ? fold(word) : ""));
+  const out = parts.map(() => false);
+  for (const token of worthMarking(tokens)) {
+    const begins = folded.some((word) => word.startsWith(token));
+    folded.forEach((word, i) => {
+      if (word && (begins ? word.startsWith(token) : includesTerm(word, token))) out[i] = true;
+    });
+  }
+  return out;
+}
 
 export function excerpt(text: string, tokens: string[], full = false) {
   const parts = text.split(splitTerms);
-  const matches = parts.map((word, i) => i % 2 === 1 && tokens.some((token) => includesTerm(fold(word), token)));
+  const matches = marked(parts, tokens);
   const first = matches.indexOf(true);
   const start = full ? 0 : Math.max(0, first - 15);
   const end = full ? parts.length : Math.min(parts.length, Math.max(start + 56, matches.lastIndexOf(true) + 15));
@@ -48,7 +73,7 @@ export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[
   const entries: Entry[] = [];
   for (const row of rows) {
     entries.push({ row, fields: [
-      passage(row.text, SEARCH.author, 6),
+      passage(row.text, SEARCH.author, 6, undefined, true),
       passage(row.commentary, SEARCH.commentary, 4),
       ...row.terms.map((term) => passage(term, SEARCH.term, 1)),
     ] });
@@ -81,9 +106,12 @@ export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[
       fields: [passage(note.title, TIMELINE.later, 5), passage(note.text, TIMELINE.later, 3)] });
   }
   if (graph) {
+    // A reader may search for the author's phrase, which a claim's title need not repeat.
+    const text = new Map(rows.map((row) => [row.id, row.text]));
     for (const [id, claim] of Object.entries(graph.nodes)) {
-      entries.push({ target: { view: "map", claim: id }, key: "claim-" + id, sid: claim.sentence_ids[0],
-        fields: [passage(claim.title, SEARCH.claim, 5), passage(claim.text, SEARCH.claim, 3)] });
+      entries.push({ target: { view: "map", claim: id }, key: "claim-" + id, sid: claim.sentence_ids[0], title: claim.title,
+        fields: [passage(claim.title, SEARCH.claim, 5), passage(claim.text, SEARCH.claim, 3),
+          ...claim.sentence_ids.flatMap((sid) => text.has(sid) ? [passage(text.get(sid)!, SEARCH.claim, 5, undefined, true)] : [])] });
       if (claim.assessment) entries.push({
         target: { view: "map", claim: id, panel: "evidence" }, key: "assessment-" + id, sid: claim.sentence_ids[0],
         fields: [passage(claim.assessment.map((part) => part.text).join(" "), MAP_EVIDENCE.assessment, 3)],
@@ -102,12 +130,11 @@ export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[
       }
     }
     for (const edge of graph.edges) {
-      if (edge.comparison_id || !edge.commentary) continue;
+      if (edge.comparison_id) continue;
       entries.push({
         target: { view: "map", panel: "links", claim: edge.from, link: edge.to },
         key: "link-" + edge.from + ">" + edge.to, sid: graph.nodes[edge.from].sentence_ids[0],
-        fields: [passage(edge.label, SEARCH.link, 5), passage(edge.reads_as, SEARCH.link, 3),
-          passage(edge.commentary, SEARCH.link, 3)],
+        fields: [passage(edge.reads_as, SEARCH.link, 5), ...(edge.commentary ? [passage(edge.commentary, SEARCH.link, 3)] : [])],
       });
     }
     for (const point of graph.comparisons) {
@@ -119,7 +146,8 @@ export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[
       }
       entries.push({ target: { view: "compare", row: point.id }, key: "point-" + point.id,
         fields: [passage(point.title, SEARCH.comparison, 5), passage(point.crux, SEARCH.comparison, 4),
-          ...Object.values(point.positions).map((text) => passage(text, SEARCH.comparison, 3))] });
+          ...Object.values(point.answer).map((text) => passage(text, SEARCH.comparison, 3)),
+          ...Object.values(point.said_elsewhere ?? {}).map((said) => passage(said.text, SEARCH.comparison, 2))] });
       // Keep dates, figures and locators on their own account. Two sources
       // for the same comparison need not agree, even about the date.
       for (const item of point.elsewhere) {
@@ -167,6 +195,7 @@ export function SearchPalette({ onClose }: { onClose(): void }) {
   const [query, setQuery] = useState("");
   const [at, setAt] = useState(0);
   useEffect(() => { dialog.current?.showModal(); }, []);
+  useLayer(true, onClose, { modal: true });
   const index = useMemo(() => buildSearchIndex(rows, [...(sources ?? []), ...(cited ?? [])], timeline?.events, graph, timeline?.followups), [rows, sources, cited, timeline, graph]);
   const tokens = useMemo(() => words(query), [query]);
   const hits = useMemo(() => findMatches(index, tokens), [index, tokens]);
@@ -186,7 +215,8 @@ export function SearchPalette({ onClose }: { onClose(): void }) {
     else navigate({ view: "sources", source: entry.source.id });
   };
   return (
-    <dialog ref={dialog} className="sheet search" onClose={onClose} onClick={(event) => event.target === dialog.current && onClose()} aria-label={SEARCH.prompt}>
+    <dialog ref={dialog} className="sheet search" onClose={onClose} onClick={(event) => event.target === dialog.current && onClose()} onKeyDown={(event) => stayInside(event, dialog.current)} aria-label={SEARCH.prompt}>
+      <div className="search__top">
       <input
         className="search__field" type="search" role="combobox" aria-autocomplete="list"
         aria-expanded={!!hits.length} aria-controls={hits.length ? "search-results" : undefined} aria-activedescendant={active}
@@ -201,6 +231,8 @@ export function SearchPalette({ onClose }: { onClose(): void }) {
           event.preventDefault();
         }}
       />
+      <button type="button" className="control search__close" onClick={onClose}>{SEARCH.close}</button>
+      </div>
       {!hits.length ? (
         <p className="search__note" role="status">{!tokens.length ? SEARCH.help : rows && sources && cited && timeline && graph ? SEARCH.empty : SEARCH.loading}</p>
       ) : (
@@ -222,10 +254,11 @@ export function SearchPalette({ onClose }: { onClose(): void }) {
                   ) : (
                     <strong>{entry.note && `${corpus.short(corpus.editionOf(entry.note.sentence_id)!)} · `}{host(entry.source.url)}</strong>
                   )}
-                  {fields[0].label}
+                  {fields[0].label !== TIMELINE.later && fields[0].label}
                 </span>
+                {"target" in entry && entry.title && entry.title !== fields[0].text && <span className="search__text">{entry.title}</span>}
                 {fields.map((field, j) => (
-                  <span className={j ? "search__found" : "search__text"} key={j}>
+                  <span className={j ? "search__found" : "search__text"} data-essay={field.essay ? "" : undefined} key={j}>
                     {j > 0 && <strong>{field.label} · </strong>}{excerpt(field.text, tokens)}
                   </span>
                 ))}

@@ -1,17 +1,4 @@
-/* The Compare page: the essays in brief, facing pairs of quoted sentences grouped by thread, and a
-   timeline of dated events. Amodei is always the left column and OpenAI the right. */
-
-.cmp {
-  max-width: 80rem;
-}
-
-.cmp__note {
-  max-width: 44rem;
-  margin-top: var(--space-2);
-  color: var(--ink-2);
-  font-size: var(--fs-ui);
-  line-height: 1.5;
-}
+/* What stands under the picture on the Compare page, and the list of links inside an open question. */
 
 /* ---- In brief ---- */
 
@@ -78,217 +65,62 @@
   text-decoration-color: color-mix(in oklab, currentColor 25%, transparent);
 }
 
-/* ---- Threads and facing pairs ---- */
-
-/* The points: one row each, grouped by how the essays stand on them. */
-.pts {
-  margin-top: var(--space-6);
-  font-family: var(--font-sans);
-}
-
-.pts__head,
-.pt__row,
-.pt__more {
+.themes {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0 var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  gap: var(--space-5) 2.5rem;
 }
 
-.pts__head [data-essay="amodei"] {
-  color: var(--essay-amodei);
+.theme {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
 }
 
-.pts__head [data-essay="openai"] {
-  color: var(--essay-openai);
+.theme__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
 }
 
-.pts__head {
-  position: sticky;
-  top: var(--topbar-h);
-  z-index: 4;
-  padding: var(--space-2) var(--space-3);
-  border-bottom: 1px solid var(--ink-3);
-  background: var(--ground);
+.theme__text,
+.theme__open {
+  margin-top: var(--space-2);
   color: var(--ink-2);
-  font-size: var(--fs-sm);
-  font-weight: 600;
+  font-size: var(--fs-ui);
+  line-height: 1.5;
 }
 
-.pts__stance {
-  display: flex;
-  align-items: center;
-  gap: 0.45em;
-  margin: var(--space-6) 0 var(--space-2);
-  padding: 0 var(--space-3);
+.theme__open strong {
   color: var(--ink);
+}
+
+.theme__points {
+  display: grid;
+  gap: 0.2rem;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
   font-family: var(--font-sans);
   font-size: var(--fs-ui);
-  font-weight: 600;
-}
-
-.pts__group:first-of-type .pts__stance {
-  margin-top: var(--space-4);
-}
-
-.pts__group[data-stance="disagree"] .pts__stance {
-  width: fit-content;
-  padding: 0.15em 0.7em 0.2em;
-  margin-left: var(--space-3);
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--ground);
-}
-
-.pt {
-  border-top: 1px solid var(--rule);
-  scroll-margin-top: 1.5rem;
-}
-
-.pts__group .pt:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-
-.pt__row {
-  width: 100%;
-  padding: 0.7rem var(--space-3);
-  border: 0;
-  border-left: 3px solid transparent;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  font-size: 1rem;
   line-height: 1.4;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color var(--t-hover) var(--ease-out);
 }
 
-.pt__row:hover {
-  background: color-mix(in oklab, var(--ink) 4%, transparent);
-}
-
-/* A point's left edge is its topic's colour. */
-.pt .pt__row {
-  border-left-color: var(--tone, transparent);
-}
-
-/* A topic is chosen: its points are the only ones shown, and arrive together. */
-.pts[data-only] .pt {
-  animation: pt-in 220ms var(--ease-out) both;
-}
-
-@keyframes pt-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+@media (max-width: 52em) {
+  .cmp__brief {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-.pt__short strong {
-  font-weight: 650;
-}
-
-.pt__short[data-absent] strong {
-  font-weight: inherit;
-}
-
-/* The topics of the points, as a key that also picks one topic out. */
-.cmp__key {
+.brief__places {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 0.35rem;
-  max-width: 62rem;
-  margin-top: var(--space-5);
-  margin-left: -0.5rem;
-  font-family: var(--font-sans);
-}
-
-.cmp__topic {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  padding: 0.2rem 0.5rem;
-  border: 0;
-  border-radius: var(--radius-s, 6px);
-  background: none;
-  color: var(--ink-2);
-  font: inherit;
+  gap: 0.1rem 0.55rem;
   font-size: var(--fs-sm);
-  cursor: pointer;
-}
-
-.cmp__topic:hover {
-  color: var(--ink);
-  background: color-mix(in oklab, var(--ink) 5%, transparent);
-}
-
-.cmp__topic[aria-pressed="true"] {
-  color: var(--ink);
-  background: color-mix(in oklab, var(--tone) 16%, transparent);
-}
-
-/* Shown while a topic is chosen: brings every point back. */
-.cmp__all {
-  margin-left: 0.4rem;
-  padding: 0.2rem 0.55rem;
-  border: 1px solid var(--rule-control);
-  border-radius: var(--radius-s, 6px);
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  font-size: var(--fs-sm);
-  cursor: pointer;
-}
-
-.cmp__all:hover {
-  background: color-mix(in oklab, var(--ink) 6%, transparent);
-}
-
-.cmp__key + .pts {
-  margin-top: var(--space-3);
-}
-
-.pt[data-open] .pt__row {
-  border-left-color: var(--lit-line);
-  background: color-mix(in oklab, var(--lit-line) 9%, transparent);
-}
-
-.pt__title {
-  font-weight: 600;
-  text-wrap: balance;
-}
-
-.pt__short {
-  color: var(--ink);
-  text-wrap: pretty;
-}
-
-.pt__short[data-absent] {
-  color: var(--ink-3);
-}
-
-/* The author's name sits in the column head; it is repeated in the row only where the columns stack. */
-.pt__who {
-  display: none;
-}
-
-/* Opened, a point keeps the three columns: how the two differ under the title, then each
-   author's fuller position and sentences under that author's line. */
-.pt__more {
-  align-items: start;
-  padding: var(--space-2) var(--space-3) var(--space-5);
-  border-left: 3px solid var(--lit-line);
-  background: color-mix(in oklab, var(--lit-line) 9%, transparent);
-}
-
-.pt__crux {
-  color: var(--ink);
   line-height: 1.5;
-  text-wrap: pretty;
 }
 
-.pt__crux > p {
-  margin: 0;
+.cmp .fold__body {
+  padding: 0 0.5rem var(--space-5);
 }
 
 /* The links between the essays, as a short list of rows: the chosen one is marked in amber. */
@@ -332,221 +164,4 @@
   border-left-color: var(--lit-line);
   color: var(--ink);
   font-weight: 600;
-}
-
-.pt__crux .comparison-actions {
-  margin-top: var(--space-4);
-}
-
-.pt__position {
-  color: var(--ink);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-.pt__side .out {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-.pt__quotes {
-  display: grid;
-  gap: var(--space-3);
-  margin: var(--space-4) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pt__quotes .quote {
-  display: block;
-}
-
-/* What waits at the foot: a heading that opens. */
-.more {
-  margin-top: var(--space-5);
-  border-top: 1px solid var(--rule-strong);
-}
-
-.more + .more {
-  margin-top: 0;
-}
-
-.more__head {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  width: 100%;
-  padding: var(--space-3) var(--space-3);
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-}
-
-.more__head svg {
-  transition: transform var(--t-hover) var(--ease-out);
-}
-
-.more[data-open] .more__head svg {
-  transform: rotate(90deg);
-}
-
-.more__body {
-  padding: 0 var(--space-3) var(--space-5);
-}
-
-.cmp > .cmp__note {
-  margin-top: var(--space-5);
-}
-
-.themes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
-  gap: var(--space-5) 2.5rem;
-}
-
-.theme {
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--rule);
-}
-
-.theme__title {
-  font-family: var(--font-serif);
-  font-size: var(--fs-h3);
-  line-height: var(--lh-snug);
-}
-
-.theme__text,
-.theme__open {
-  margin-top: var(--space-2);
-  color: var(--ink-2);
-  font-size: var(--fs-ui);
-  line-height: 1.5;
-}
-
-.theme__open strong {
-  color: var(--ink);
-}
-
-.theme__points {
-  display: grid;
-  gap: 0.2rem;
-  margin: var(--space-3) 0 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-sans);
-  font-size: var(--fs-ui);
-  line-height: 1.4;
-}
-
-@media (max-width: 56em) {
-  .pts__head {
-    display: none;
-  }
-
-  .pt__row,
-  .pt__more {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.35rem;
-  }
-
-  .pt__more {
-    gap: var(--space-4);
-  }
-
-  .pt__who {
-    display: inline;
-    margin-right: 0.5em;
-    color: var(--ink-2);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-  }
-}
-
-.thread__open {
-  max-width: 46rem;
-  margin-top: var(--space-5);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-m);
-  background: var(--sunk);
-  color: var(--ink);
-  line-height: 1.55;
-}
-
-.thread__open strong {
-  font-weight: 600;
-}
-
-/* A wide window: the thread's title and text stay in a rail beside its pairs. */
-@media (min-width: 110em) {
-  .cmp {
-    max-width: 108rem;
-  }
-  .thread {
-    display: grid;
-    grid-template-columns: 19rem minmax(0, 1fr);
-    gap: 3rem;
-    padding-top: var(--space-5);
-    border-top: 2px solid var(--ink);
-  }
-  .thread__head {
-    position: sticky;
-    top: calc(var(--topbar-h) + var(--space-5));
-    align-self: start;
-  }
-  .thread__body > .pair:first-child {
-    margin-top: 0;
-    border-top: 0;
-    padding-top: 0;
-  }
-}
-
-@media (max-width: 52em) {
-  .cmp__brief,
-  .pair__sides {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .pair {
-    padding-left: var(--space-3);
-  }
-}
-
-
-.pt__position + .pt__quotes {
-  margin-top: var(--space-4);
-}
-
-.pt__side > .pt__quotes:first-child {
-  margin-top: 0;
-}
-
-/* Under each quotation, quiet until pointed at: the research behind that sentence. */
-a.pt__sources {
-  display: inline-block;
-  margin: 0.15rem 0 0 0.9rem;
-  font: 500 var(--fs-sm)/1.35 var(--font-sans);
-  color: var(--ink-3);
-  text-decoration: none;
-}
-
-a.pt__sources:hover {
-  color: var(--ink);
-  text-decoration: underline;
-}
-
-.brief__places {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.1rem 0.55rem;
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-}
-
-.pt__side > .dis {
-  margin-top: var(--space-2);
 }

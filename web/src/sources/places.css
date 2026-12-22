@@ -24,6 +24,7 @@
 }
 
 .where-line__essay a {
+  white-space: nowrap;
   margin-right: 0.4rem;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;

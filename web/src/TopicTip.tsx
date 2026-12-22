@@ -6,12 +6,13 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { EditionId } from "./api";
+import { barFoot } from "./bar";
 import { useCorpus } from "./corpus";
 
 const EDGE = 8;
 const GAP = 8;
 // The map's topic strip is left out: pointing at a topic there lights its claims, and a card would cover them.
-const NAMED = "[data-topic-tip], .topic[data-tone]:not(.map-topics__topic), .cmp__topic[data-tone]";
+const NAMED = "[data-topic-tip], .topic[data-tone]:not(.map-topics__topic)";
 
 export function TopicTip() {
   const corpus = useCorpus();
@@ -84,7 +85,7 @@ export function TopicTip() {
     if (!node || !at) return;
     if (!at.el.isConnected) return setAt(null);
     const name = at.el.getBoundingClientRect();
-    const top = (document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0) + EDGE;
+    const top = barFoot() + EDGE;
     const within = (value: number, low: number, high: number) => Math.max(low, Math.min(value, Math.max(low, high)));
     const beside = at.el.closest(".contents") && name.right + GAP + node.offsetWidth <= window.innerWidth - EDGE;
     const above = name.top - GAP - node.offsetHeight;

@@ -1,38 +1,6 @@
 /* The Glossary page: the kinds of entry and a filter, then a term and its definition on one row,
    opening to the rest. */
 
-.glp__tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-4);
-  margin-top: var(--space-5);
-}
-
-.glp__filter {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-left: auto;
-  color: var(--ink-2);
-  font-size: var(--fs-ui);
-}
-
-.glp__filter input {
-  width: 15rem;
-  min-height: 2rem;
-  padding: 0 0.6rem;
-  border: 1px solid var(--rule-control);
-  border-radius: var(--radius-m);
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-}
-
-.glp__filter input::placeholder {
-  color: var(--ink-3);
-}
-
 .glp__empty {
   margin-top: var(--space-5);
   color: var(--ink-2);
@@ -77,9 +45,16 @@
 }
 
 .gl__def {
+  max-width: 44rem;
   color: var(--ink-2);
   line-height: 1.5;
   text-wrap: pretty;
+}
+
+/* The open term is the marked one. */
+.gl__row[data-open] {
+  box-shadow: inset 3px 0 var(--lit-line);
+  background: color-mix(in oklab, var(--lit-line) 9%, transparent);
 }
 
 .gl__row[data-open] .gl__def {
@@ -89,8 +64,8 @@
 .gl__body {
   display: grid;
   gap: 0.45rem;
-  max-width: 52rem;
-  margin: 0 0 0.9rem calc(17rem + var(--space-5) + 0.5rem);
+  max-width: calc(44rem + 17rem + var(--space-5) + 0.5rem);
+  padding: 0 0.5rem 0.9rem calc(17rem + var(--space-5) + 0.5rem);
   line-height: 1.55;
 }
 
@@ -126,15 +101,11 @@
 }
 
 @media (max-width: 760px) {
-  .glp__filter {
-    margin-left: 0;
-  }
-
   .gl__head {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .gl__body {
-    margin-left: 0.5rem;
+    padding-left: 0.5rem;
   }
 }

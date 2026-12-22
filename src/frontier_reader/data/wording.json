@@ -1,0 +1,1132 @@
+{
+ "ai-benefits": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "personal-motivation.s03",
+    "text": "in medicine, science, poverty reduction, and the quality of human life"
+   },
+   {
+    "sentence_id": "case-for-pacing.s03",
+    "text": "stopping or pausing AI development is both infeasible and undesirable"
+   },
+   {
+    "sentence_id": "public-updates.s02",
+    "text": "believe this future can be achieved with AI"
+   },
+   {
+    "sentence_id": "public-updates.s03",
+    "text": "in order to achieve that future, we must build with extraordinary care"
+   }
+  ]
+ },
+ "bank-precedent": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "embedded-evaluators.s04",
+    "text": "policymakers could take inspiration from bank supervision, which has similar legally mandated functions"
+   }
+  ]
+ },
+ "blocking-authority": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "testing-and-auditing.s03",
+    "text": "ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public"
+   },
+   {
+    "sentence_id": "testing-and-auditing.s03",
+    "text": "subject to a well-defined administrative process"
+   }
+  ]
+ },
+ "common-rules": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "voluntary-action-rationale.s01",
+    "text": "only be effective in the long run if they are enforced by law on every frontier AI company"
+   },
+   {
+    "sentence_id": "collective-action.s02",
+    "text": "voluntary company action can play an important role"
+   },
+   {
+    "sentence_id": "collective-action.s06",
+    "text": "The only way to ensure universal compliance is to mandate it in law"
+   }
+  ]
+ },
+ "conditional-stop": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "case-for-pacing.s03",
+    "text": "I believe it is possible to build AI safely (if we ever came to believe differently, we would stop)"
+   }
+  ]
+ },
+ "coordinate-with-controls": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "september-plan.s01",
+    "text": "that the United States pursue international coordination with China on AI safety while also holding the line on export controls"
+   },
+   {
+    "sentence_id": "geopolitical-buffer.s05",
+    "text": "will increase the lead of the US and its democratic allies"
+   },
+   {
+    "sentence_id": "geopolitical-buffer.s05",
+    "text": "strengthening our hand in negotiations on reducing risks"
+   }
+  ]
+ },
+ "defensive-work": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "safety-levers.s04",
+    "text": "likely to be among our best tools for defending against AI that’s built carelessly or used maliciously"
+   },
+   {
+    "sentence_id": "defensive-security-fixes.s01",
+    "text": "found and fixed over 18,000 security issues in Anthropic’s internal systems"
+   },
+   {
+    "sentence_id": "defensive-security-fixes.s02",
+    "text": "rapidly use our best models to find and fix vulnerabilities"
+   },
+   {
+    "sentence_id": "software-dependencies.s01",
+    "text": "currently working to replace as many third-party dependencies as we can"
+   }
+  ]
+ },
+ "embedded-access-example": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "evaluator-access.s01",
+    "text": "already begun the work of granting embedded evaluators employee-like access"
+   },
+   {
+    "sentence_id": "evaluator-access.s02",
+    "text": "add a wider set of embedded evaluators with complementary expertise, as well as deepening our collaborations with existing evaluators"
+   }
+  ]
+ },
+ "evaluator-policy": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "embedded-evaluators.s01",
+    "text": "required to grant roughly employee-like access to embedded evaluators"
+   },
+   {
+    "sentence_id": "embedded-evaluators.s01",
+    "text": "assess whether the company’s safety practices and risk controls are adequate, and verify that they operate as described"
+   },
+   {
+    "sentence_id": "embedded-evaluators.s03",
+    "text": "come directly from the government, or could be private organizations licensed by governments"
+   }
+  ]
+ },
+ "export-buffer": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "geopolitical-buffer.s05",
+    "text": "Export controls and improved security will increase the lead of the US and its democratic allies"
+   },
+   {
+    "sentence_id": "geopolitical-buffer.s04",
+    "text": "blocking the shipment of chips and semiconductor equipment to China, blocks on remote access to datacenters by China"
+   },
+   {
+    "sentence_id": "geopolitical-buffer.s04",
+    "text": "strong security to protect model weights and algorithmic secrets"
+   }
+  ]
+ },
+ "fault-based-responsibility": {
+  "grade": "stated",
+  "phrases": [
+   {
+    "sentence_id": "civil-liability.s02",
+    "text": "AI companies should be responsible for harms they cause when they fail to exercise reasonable care"
+   },
+   {
+    "sentence_id": "civil-liability.s02",
+    "text": "responsibility should be apportioned based on fault"
+   }
+  ]
+ },
+ "five-principles": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "legislation-intro.s01",
+    "text": "effective AI safety legislation should have at least 5 central elements"
+   },
+   {
+    "sentence_id": "five-part-framework.s02",
+    "text": "risk assessment requirements, testing and auditing, embedded evaluators, speed limits to prevent full recursive self-improvement, and pacing the frontier of AI"
+   },
+   {
+    "sentence_id": "recursive-speed-limit.s07",
+    "text": "a frontier AI model with significantly greater capabilities cannot be used to enhance the capabilities of future frontier AI models"
+   },
+   {
+    "sentence_id": "safety-thresholds.s04",
+    "text": "block the training or deployment of models which don’t meet these requirements"
+   }
+  ],
+  "note": "Amodei doesn’t say so outright, but a lab could pass an audit and still have to wait before using a new model for research."
+ },
+ "fourteen-days-example": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "fourteen-day-experiment.s01",
+    "text": "will adopt, as an experiment, a short waiting period"
+   },
+   {
+    "sentence_id": "fourteen-day-experiment.s02",
+    "text": "For the first 14 days after training each model that advances the frontier of capabilities"
+   },
+   {
+    "sentence_id": "fourteen-day-experiment.s02",
+    "text": "will not apply that model to research aimed at improving the capabilities of future AI models"
+   },
+   {
+    "sentence_id": "fn-7.s01",
+    "text": "Once we have determined a model is safe for any internal use, we do think it should be swiftly deployed for security, alignment"
+   }
+  ]
+ },
+ "geopolitical-objection": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "geopolitical-buffer.s01",
+    "text": "domestic regulation of AI allowing autocratic regimes like that of the Chinese Communist Party to catch up to democracies"
+   },
+   {
+    "sentence_id": "geopolitical-buffer.s02",
+    "text": "I share these concerns"
+   },
+   {
+    "sentence_id": "geopolitical-buffer.s03",
+    "text": "must be balanced with ensuring that we build the technology safely within democracies"
+   }
+  ]
+ },
+ "hiring-pressure": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "competition-mechanism.s03",
+    "text": "many joined because we were known for some responsible or positive practice X"
+   },
+   {
+    "sentence_id": "competition-mechanism.s04",
+    "text": "please tell the companies you turned down that you chose Anthropic because of X"
+   },
+   {
+    "sentence_id": "competition-mechanism.s05",
+    "text": "once a few candidates have said this, other companies become much more interested in X"
+   }
+  ],
+  "note": "Amodei doesn’t say so outright, but a rival would still have to adopt the practice for it to spread."
+ },
+ "independent-audit-policy": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "testing-and-auditing.s01",
+    "text": "rigorous, mandatory testing by government agencies and/or third-party organizations they license"
+   },
+   {
+    "sentence_id": "testing-and-auditing.s02",
+    "text": "risks related to biology, cybersecurity, loss of control"
+   },
+   {
+    "sentence_id": "testing-and-auditing.s04",
+    "text": "strong adversarial testing) of companies’ protection of model weights and algorithmic secrets"
+   }
+  ]
+ },
+ "internal-assessment-example": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "internal-risk-reports.s02",
+    "text": "recently began doing risk assessments for internal training and internal deployment"
+   },
+   {
+    "sentence_id": "internal-risk-reports.s04",
+    "text": "approval of these reports by our Responsible Scaling Officer acts as a gate on substantially more powerful training runs or deployments"
+   },
+   {
+    "sentence_id": "internal-risk-reports.s04",
+    "text": "for the reports to also be independently audited before we proceed"
+   }
+  ]
+ },
+ "internal-exposure": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "risk-assessments.s03",
+    "text": "should also cover deployment and training of models within AI companies"
+   },
+   {
+    "sentence_id": "risk-assessments.s03",
+    "text": "internal models can cause alignment incidents — or be stolen and misused — just as easily as externally released ones"
+   }
+  ]
+ },
+ "internal-rollout": {
+  "grade": "stated",
+  "phrases": [
+   {
+    "sentence_id": "release-and-use-delays.s05",
+    "text": "delayed full internal deployment of a frontier model, limiting its use while we continued testing and strengthened our monitoring and controls"
+   }
+  ],
+  "note": "Amodei doesn’t say which staff could use the model or in which settings."
+ },
+ "leadership-tradeoff": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "leadership-tension.s01",
+    "text": "you can pull others upward with more force — but being ahead also accelerates the field"
+   },
+   {
+    "sentence_id": "fn-1.s01",
+    "text": "still works to some extent if you are not the leading company"
+   }
+  ]
+ },
+ "liability-retained": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "civil-liability.s01",
+    "text": "should not be a substitute for, and should not weaken, existing tort liability"
+   },
+   {
+    "sentence_id": "civil-liability.s03",
+    "text": "Simply complying with AI legislation should not protect AI companies from liability"
+   }
+  ]
+ },
+ "measurement-open": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "capability-measurement.s01",
+    "text": "may also develop and release measures for model capability that could be used as an input to blocking-based pacing in legislation"
+   },
+   {
+    "sentence_id": "capability-measurement.s02",
+    "text": "applaud the release of a perplexity-based measure by OpenAI as one step towards a capabilities yardstick"
+   }
+  ]
+ },
+ "net-risk": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "race-to-the-top.s04",
+    "text": "If our company operated in this way, we could reduce the overall risk from AI"
+   },
+   {
+    "sentence_id": "race-to-the-top.s04",
+    "text": "compared to what it would be if we didn’t exist"
+   },
+   {
+    "sentence_id": "race-to-the-top.s03",
+    "text": "technical safety innovations, once published, could be adopted by other companies"
+   },
+   {
+    "sentence_id": "leadership-tension.s01",
+    "text": "being ahead also accelerates the field"
+   }
+  ],
+  "note": "Amodei doesn’t put it this way, but the safeguards other companies adopt would have to outweigh any extra speed."
+ },
+ "pace-frontier": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "case-for-pacing.s03",
+    "text": "stopping or pausing AI development is both infeasible and undesirable"
+   },
+   {
+    "sentence_id": "case-for-pacing.s04",
+    "text": "slow down enough to navigate it safely"
+   },
+   {
+    "sentence_id": "recursive-speed-limit.s07",
+    "text": "A promising proposal for doing so is to impose a “waiting period”"
+   },
+   {
+    "sentence_id": "safety-thresholds.s04",
+    "text": "block the training or deployment of models which don’t meet these requirements"
+   }
+  ]
+ },
+ "plain-cap-alternative": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "safety-thresholds.s02",
+    "text": "limiting the amount of compute that can be used for AI capabilities R&D"
+   },
+   {
+    "sentence_id": "safety-thresholds.s03",
+    "text": "Although I remain open to both, I am currently more enthusiastic about (b), because it more directly incentivizes making models safer"
+   }
+  ]
+ },
+ "prevention-and-redress": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "civil-liability.s04",
+    "text": "I disagree with those who claim that liability is enough alone to ensure safety"
+   },
+   {
+    "sentence_id": "civil-liability.s04",
+    "text": "regulation in addition to existing product liability rules, not either alone"
+   }
+  ],
+  "note": "Amodei doesn’t spell out the difference in timing. Regulation can require precautions before harm occurs, while liability claims come after it."
+ },
+ "protect-research": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "restricted-computing.s01",
+    "text": "set up highly restricted computing clusters, and begun requiring them for inference and training of our most sensitive frontier models"
+   },
+   {
+    "sentence_id": "restricted-computing.s02",
+    "text": "designed to make model weights much harder to steal"
+   },
+   {
+    "sentence_id": "restricted-computing.s04",
+    "text": "planning to move research to similar environments, to make algorithmic secrets harder to steal"
+   }
+  ]
+ },
+ "prototypes-provisional": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "provisional-experiments.s01",
+    "text": "most of these steps are experiments or individual actions rather than permanent commitments"
+   },
+   {
+    "sentence_id": "provisional-experiments.s02",
+    "text": "prototyping them can be of use to policymakers in refining legislative proposals"
+   },
+   {
+    "sentence_id": "formalizing-commitments.s01",
+    "text": "adding some aspects of them into our Responsible Scaling Policy"
+   }
+  ]
+ },
+ "public-account": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "public-updates.s04",
+    "text": "The public deserves to see our thinking, our actions, and our policy recommendations"
+   },
+   {
+    "sentence_id": "public-updates.s01",
+    "text": "regularly release updates on our pacing of the frontier, how we are thinking about safety, and any new commitments we decide to make"
+   }
+  ]
+ },
+ "public-trust": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "embedded-evaluators.s02",
+    "text": "Without this measure, it is difficult for the public to trust what AI companies say about their safety"
+   },
+   {
+    "sentence_id": "embedded-evaluators.s01",
+    "text": "assess whether the company’s safety practices and risk controls are adequate, and verify that they operate as described"
+   }
+  ]
+ },
+ "race-to-top": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "competition-mechanism.s02",
+    "text": "using market-like forces to induce them in the rest of the industry"
+   },
+   {
+    "sentence_id": "race-to-the-top.s03",
+    "text": "technical safety innovations, once published, could be adopted by other companies"
+   },
+   {
+    "sentence_id": "race-to-the-top.s03",
+    "text": "responsible practices would inspire the best talent and encourage other companies to match us"
+   },
+   {
+    "sentence_id": "competition-mechanism.s06",
+    "text": "a similar dynamic for customers, or for media"
+   }
+  ]
+ },
+ "redirect-research": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "staffing-shift.s01",
+    "text": "we moved dozens of technical employees, primarily from RL, pretraining, and inference (the key capability teams) to alignment, security, monitoring, and safeguards projects"
+   },
+   {
+    "sentence_id": "staffing-shift.s01",
+    "text": "we are now moving over 100 more"
+   }
+  ]
+ },
+ "release-delay-example": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "release-and-use-delays.s04",
+    "text": "we recently paused the general release of new frontier models (pushing back some model launches) until we can improve our misuse classifiers"
+   },
+   {
+    "sentence_id": "release-and-use-delays.s01",
+    "text": "both internally and with third-party organizations and governments"
+   }
+  ]
+ },
+ "research-feedback": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "recursive-speed-limit.s01",
+    "text": "the process of using AI models to improve the next generation of AI models"
+   },
+   {
+    "sentence_id": "recursive-speed-limit.s02",
+    "text": "it is a broad spectrum of activities"
+   },
+   {
+    "sentence_id": "recursive-speed-limit.s03",
+    "text": "improve the efficiency of mathematical operations performed by our chips, to write code for filtering data"
+   },
+   {
+    "sentence_id": "recursive-speed-limit.s04",
+    "text": "autonomously build their successor, which in turn builds its successor, all without any human intervention and understanding"
+   }
+  ],
+  "note": "A stronger successor could then help with the next round of research, which is how the gains could build on each other."
+ },
+ "review-time": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "recursive-speed-limit.s09",
+    "text": "allow humans to remain in the loop of AI development, to conduct more extensive safety testing, and to improve security"
+   },
+   {
+    "sentence_id": "fourteen-day-experiment.s04",
+    "text": "give human researchers more time to study a new model before it contributes to the next one"
+   }
+  ]
+ },
+ "risk-assessment-policy": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "risk-assessments.s04",
+    "text": "each time they commence training or internal deployment of a new frontier model"
+   },
+   {
+    "sentence_id": "risk-assessments.s04",
+    "text": "publicly disclose serious incidents attributed to that model"
+   },
+   {
+    "sentence_id": "risk-assessments.s05",
+    "text": "key sensitive information should be shared with independent evaluators and/or regulators"
+   }
+  ]
+ },
+ "risk-shapeable": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "risk-is-shaped.s01",
+    "text": "the risks of AI depend heavily on the choices made by the people who build it, and the societies that govern it"
+   },
+   {
+    "sentence_id": "risk-is-shaped.s04",
+    "text": "something we could change with our actions"
+   },
+   {
+    "sentence_id": "safety-levers.s02",
+    "text": "depends on what safeguards its developers put in place, and how they test them"
+   },
+   {
+    "sentence_id": "safety-levers.s03",
+    "text": "willing (or required) to hold it back when something looks wrong"
+   }
+  ]
+ },
+ "safety-gate-policy": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "safety-thresholds.s04",
+    "text": "implement a set of capability thresholds and safety/security requirements"
+   },
+   {
+    "sentence_id": "safety-thresholds.s04",
+    "text": "block the training or deployment of models which don’t meet these requirements"
+   },
+   {
+    "sentence_id": "safety-thresholds.s05",
+    "text": "blocked for being too capable and lacking safety requirements in the abstract, rather than just for presenting an imminent risk"
+   }
+  ]
+ },
+ "safety-review-methods": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "algorithm-safety-review.s01",
+    "text": "alignment and monitorability safety assessments of every new significant algorithmic advance before including it in model training"
+   },
+   {
+    "sentence_id": "training-data-review.s01",
+    "text": "cleaning up our RL environments and pretraining data"
+   }
+  ]
+ },
+ "safety-work-exception": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "fn-3.s01",
+    "text": "There should likely be exceptions for AI alignment, security, and safety testing"
+   },
+   {
+    "sentence_id": "fn-3.s02",
+    "text": "would need to be very narrowly scoped"
+   },
+   {
+    "sentence_id": "fn-7.s01",
+    "text": "swiftly deployed for security, alignment, and other squarely safety-targeted work"
+   },
+   {
+    "sentence_id": "fn-7.s02",
+    "text": "the sort of thing an evaluator could help determine"
+   }
+  ]
+ },
+ "sensitive-review": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "risk-assessments.s05",
+    "text": "not everything in a risk assessment should be published (for example, due to security considerations)"
+   },
+   {
+    "sentence_id": "risk-assessments.s05",
+    "text": "key sensitive information should be shared with independent evaluators and/or regulators"
+   }
+  ]
+ },
+ "single-company-defection": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "collective-action.s05",
+    "text": "all it takes is the defection of one company to put the public at risk"
+   },
+   {
+    "sentence_id": "collective-action.s06",
+    "text": "The only way to ensure universal compliance is to mandate it in law"
+   }
+  ]
+ },
+ "six-week-delay-example": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "training-delay.s02",
+    "text": "delayed the pretraining of our next model by at least six weeks, from November to January"
+   },
+   {
+    "sentence_id": "training-delay.s05",
+    "text": "will extend the delay if we are not satisfied with our safety and security progress by January"
+   },
+   {
+    "sentence_id": "fn-8.s01",
+    "text": "have not paused smaller-scale internal R&D"
+   }
+  ]
+ },
+ "small-residual-risk": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "safety-levers.s06",
+    "text": "with the right choices, we can make them very small"
+   },
+   {
+    "sentence_id": "safety-levers.s05",
+    "text": "we can never reduce risks to precisely zero"
+   }
+  ]
+ },
+ "smaller-research-continues": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "fn-8.s01",
+    "text": "which will allow us to make up some (but far from all) of the delay"
+   },
+   {
+    "sentence_id": "fn-8.s02",
+    "text": "it could make sense to pause all internal R&D rather than just frontier training"
+   },
+   {
+    "sentence_id": "fn-8.s02",
+    "text": "in order to avoid an overhang of compute multipliers"
+   }
+  ]
+ },
+ "speed-pressure": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "case-for-pacing.s01",
+    "text": "everything is happening faster, and AI is surpassing human capabilities in domain after domain"
+   },
+   {
+    "sentence_id": "case-for-pacing.s02",
+    "text": "makes the central tradeoffs more acute and the path more tortuous"
+   },
+   {
+    "sentence_id": "recursive-speed-limit.s04",
+    "text": "autonomously build their successor, which in turn builds its successor, all without any human intervention and understanding"
+   },
+   {
+    "sentence_id": "recursive-speed-limit.s05",
+    "text": "it would be dangerous and ill-advised for any AI company to do it"
+   }
+  ]
+ },
+ "spend-a-lead": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "geopolitical-buffer.s05",
+    "text": "a larger “buffer” that we can partially spend on building more slowly and carefully"
+   },
+   {
+    "sentence_id": "geopolitical-buffer.s05",
+    "text": "Export controls and improved security will increase the lead"
+   }
+  ]
+ },
+ "state-federal-floor": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "federal-floor.s03",
+    "text": "any federal bill should primarily be a floor rather than a ceiling on the strength of safety regulation"
+   },
+   {
+    "sentence_id": "federal-floor.s03",
+    "text": "states should be free to go further in most areas"
+   }
+  ]
+ },
+ "target-frontier": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "frontier-scope.s02",
+    "text": "these rules should only apply to companies which are at, or at least relatively close to, the frontier of AI capabilities"
+   },
+   {
+    "sentence_id": "frontier-scope.s03",
+    "text": "Some worry that AI regulation may hamper smaller companies"
+   },
+   {
+    "sentence_id": "frontier-scope.s04",
+    "text": "This has never been our intent"
+   }
+  ]
+ },
+ "voluntary-coordination": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "collective-action.s02",
+    "text": "voluntary company action can play an important role"
+   },
+   {
+    "sentence_id": "collective-action.s03",
+    "text": "The industry as a whole can also voluntarily take important steps to strengthen safety"
+   }
+  ],
+  "note": "Amodei doesn’t say so outright, but developers would still need to know whether everyone else is taking the same precautions."
+ },
+ "waiting-period-policy": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "recursive-speed-limit.s07",
+    "text": "at perhaps 60 to 90 days initially, with discretion for a qualified agency (see below) to increase it substantially"
+   },
+   {
+    "sentence_id": "recursive-speed-limit.s07",
+    "text": "a frontier AI model with significantly greater capabilities cannot be used to enhance the capabilities of future frontier AI models"
+   },
+   {
+    "sentence_id": "fn-3.s01",
+    "text": "There should likely be exceptions for AI alignment, security, and safety testing"
+   },
+   {
+    "sentence_id": "fn-3.s02",
+    "text": "would need to be very narrowly scoped"
+   }
+  ]
+ },
+ "oa-ai-benefits": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "oa-benefits.s01",
+    "text": "accelerating scientific discovery, enabling new businesses, helping us find treatments for diseases, and strengthening our national security"
+   },
+   {
+    "sentence_id": "oa-benefits.s02",
+    "text": "it is imperative to continue building smarter AI"
+   },
+   {
+    "sentence_id": "oa-purpose.s01",
+    "text": "AI should maximize human empowerment"
+   },
+   {
+    "sentence_id": "oa-purpose.s02",
+    "text": "the reason to keep building AI"
+   }
+  ]
+ },
+ "oa-comparable-practice": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "oa-reported-pause.s01",
+    "text": "making consequential safety decisions without knowing whether other labs are operating according to comparable standards"
+   },
+   {
+    "sentence_id": "oa-reported-pause.s03",
+    "text": "That’s why shared standards are so important"
+   }
+  ],
+  "note": "OpenAI doesn’t say so outright, but a lab’s published policy wouldn’t show what the lab actually decided under it."
+ },
+ "oa-compete-coordinate": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "oa-competition.s05",
+    "text": "must continue to compete commercially and nationally while also working together to establish common standards for superintelligence"
+   },
+   {
+    "sentence_id": "oa-competition.s06",
+    "text": "a competitive AI ecosystem in which many companies can succeed"
+   }
+  ]
+ },
+ "oa-competition-disperses-power": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "oa-competition.s02",
+    "text": "competition drives progress, gives people choice, and helps prevent a concentration of power"
+   },
+   {
+    "sentence_id": "oa-competition.s06",
+    "text": "a competitive AI ecosystem in which many companies can succeed"
+   }
+  ]
+ },
+ "oa-competitive-pressure": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "oa-safeguards.s02",
+    "text": "Shared safety standards are essential to ensuring that progress can continue"
+   },
+   {
+    "sentence_id": "oa-safeguards.s02",
+    "text": "without putting those who exercise greater caution at a competitive disadvantage"
+   },
+   {
+    "sentence_id": "oa-reported-pause.s02",
+    "text": "to undertake safety and security work, at a real competitive cost to OpenAI"
+   }
+  ],
+  "note": "OpenAI doesn’t spell out how this happens. A lab can lose ground while it checks a safeguard if a rival skips the check."
+ },
+ "oa-conditional-stop": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "oa-commitment.s01",
+    "text": "would rather never build superintelligence than build it in a way that surrenders humanity’s control over its own future"
+   }
+  ],
+  "note": "OpenAI doesn’t draw this line itself, but pausing for a while to fix a particular problem is a different decision from never building superintelligence."
+ },
+ "oa-human-control": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "oa-purpose.s01",
+    "text": "AI should maximize human empowerment and ensure that people remain in control of the future"
+   },
+   {
+    "sentence_id": "oa-purpose.s02",
+    "text": "both the reason to keep building AI and the reason to place limits on how capable superintelligence becomes relative to people"
+   }
+  ]
+ },
+ "oa-human-relative-limit": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "oa-limits.s01",
+    "text": "there should be evolving limits on how smart superintelligence becomes relative to people"
+   }
+  ],
+  "note": "OpenAI doesn’t say so outright, but a rule for the gap would need to say whose abilities count and how to compare them with an AI’s."
+ },
+ "oa-monitorability": {
+  "grade": "stated",
+  "phrases": [
+   {
+    "sentence_id": "oa-measurement.s02",
+    "text": "models have become increasingly difficult to monitor as they have grown more capable"
+   },
+   {
+    "sentence_id": "oa-measurement.s02",
+    "text": "the criteria for proceeding beyond the first threshold should focus on monitorability"
+   }
+  ],
+  "note": "OpenAI doesn’t say which monitor to use, which tasks to test it on or how many errors would be acceptable."
+ },
+ "oa-monitoring-trend": {
+  "grade": "stated",
+  "phrases": [
+   {
+    "sentence_id": "oa-measurement.s02",
+    "text": "models have become increasingly difficult to monitor as they have grown more capable"
+   }
+  ],
+  "note": "OpenAI doesn’t say so here, but whether a monitor can catch a mistake depends partly on what evidence it can inspect."
+ },
+ "oa-moving-limit": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "oa-limits.s03",
+    "text": "These limits can evolve as confidence in safety, security, and alignment techniques increases"
+   },
+   {
+    "sentence_id": "oa-limits.s03",
+    "text": "as human capabilities grow"
+   }
+  ],
+  "note": "OpenAI doesn’t say how to tell whether human capabilities have grown enough."
+ },
+ "oa-national-stakes": {
+  "grade": "stated",
+  "phrases": [
+   {
+    "sentence_id": "oa-competition.s03",
+    "text": "countries have a growing stake in developing the most capable systems"
+   },
+   {
+    "sentence_id": "oa-competition.s03",
+    "text": "vital to their security and competitiveness"
+   }
+  ]
+ },
+ "oa-perplexity-plus": {
+  "grade": "stated",
+  "phrases": [
+   {
+    "sentence_id": "oa-measurement.s01",
+    "text": "perplexity—our closest approximation of model IQ—used alongside other evaluations"
+   },
+   {
+    "sentence_id": "oa-measurement.s01",
+    "text": "the most promising basis for establishing shared standards based on capability thresholds"
+   }
+  ],
+  "note": "OpenAI doesn’t explain the term here. Perplexity measures how well a model predicts text, and the score alone can’t show that the next step is safe."
+ },
+ "oa-publish-loss": {
+  "grade": "stated",
+  "phrases": [
+   {
+    "sentence_id": "oa-reported-pause.s04",
+    "text": "decided to publish our perplexity progress over time, despite its competitive sensitivity"
+   },
+   {
+    "sentence_id": "oa-reported-pause.s04",
+    "text": "a concrete step to help establish a shared measure of AI progress"
+   }
+  ],
+  "note": "OpenAI doesn’t say so outright, but other labs can study the figures as they work out how to measure progress together."
+ },
+ "oa-safeguards-first": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "oa-safeguards.s01",
+    "text": "progress beyond successive capability thresholds should require demonstrating that sufficient safeguards are in place"
+   }
+  ],
+  "note": "OpenAI doesn’t say what evidence would count as sufficient."
+ },
+ "oa-september-pause": {
+  "grade": "stated",
+  "phrases": [
+   {
+    "sentence_id": "oa-reported-pause.s02",
+    "text": "in September, we paused training and evaluation of our most capable models to undertake safety and security work"
+   },
+   {
+    "sentence_id": "oa-reported-pause.s02",
+    "text": "at a real competitive cost to OpenAI"
+   }
+  ],
+  "note": "OpenAI doesn’t estimate how much ground it lost to rivals."
+ },
+ "oa-shared-interest": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "oa-competition.s04",
+    "text": "we have a shared interest in ensuring its responsible development"
+   }
+  ],
+  "note": "OpenAI doesn’t say so outright, but people can share this interest even when their countries and companies want different competitors to win."
+ },
+ "oa-shared-pledge": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "oa-commitment.s02",
+    "text": "a commitment every frontier lab should be willing to make"
+   },
+   {
+    "sentence_id": "oa-commitment.s01",
+    "text": "would rather never build superintelligence than build it in a way that surrenders humanity’s control over its own future"
+   }
+  ],
+  "note": "OpenAI doesn’t say who would make labs keep this commitment."
+ },
+ "oa-society-chooses-limit": {
+  "grade": "stated",
+  "phrases": [
+   {
+    "sentence_id": "oa-measurement.s03",
+    "text": "determining how far superintelligence should exceed human intelligence"
+   },
+   {
+    "sentence_id": "oa-measurement.s03",
+    "text": "one that society must answer"
+   }
+  ],
+  "note": "OpenAI doesn’t say who would represent the people affected or how a lab would be made to follow the decision."
+ },
+ "oa-standard-design": {
+  "grade": "stated",
+  "phrases": [
+   {
+    "sentence_id": "oa-safeguards.s03",
+    "text": "accommodate different technical approaches, minimize opportunities for misuse by third parties, and promote consistent application"
+   },
+   {
+    "sentence_id": "oa-safeguards.s03",
+    "text": "their interpretation will inevitably require some degree of judgment"
+   }
+  ],
+  "note": "OpenAI doesn’t say so outright, but a reviewer would have to consider how much protection each approach offers."
+ },
+ "oa-three-interests": {
+  "grade": "reworded",
+  "phrases": [
+   {
+    "sentence_id": "oa-competition.s01",
+    "text": "three overlapping lenses: commercial, national, and human"
+   },
+   {
+    "sentence_id": "oa-competition.s02",
+    "text": "competition drives progress"
+   },
+   {
+    "sentence_id": "oa-competition.s03",
+    "text": "countries have a growing stake in developing the most capable systems"
+   },
+   {
+    "sentence_id": "oa-competition.s04",
+    "text": "we have a shared interest in ensuring its responsible development"
+   }
+  ],
+  "note": "OpenAI calls the lenses overlapping. One person can have an interest in all three."
+ },
+ "oa-two-principles": {
+  "grade": "gathered",
+  "phrases": [
+   {
+    "sentence_id": "oa-limits.s01",
+    "text": "there should be evolving limits on how smart superintelligence becomes relative to people"
+   },
+   {
+    "sentence_id": "oa-safeguards.s01",
+    "text": "progress beyond successive capability thresholds should require demonstrating that sufficient safeguards are in place"
+   }
+  ],
+  "note": "OpenAI doesn’t say so outright, but a lab could pass the safeguard check and still be stopped by the limit relative to people."
+ },
+ "oa-understanding-control": {
+  "grade": "stated",
+  "phrases": [
+   {
+    "sentence_id": "oa-limits.s02",
+    "text": "Even if we succeed in building perfectly aligned AI"
+   },
+   {
+    "sentence_id": "oa-limits.s02",
+    "text": "something vastly beyond our understanding may also be beyond our control"
+   }
+  ]
+ }
+}

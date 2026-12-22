@@ -13,7 +13,7 @@
    "source_id": "amodei-part-2",
    "snapshot": {
     "file": "amodei.md",
-    "sha256": "f9dcfbec124949997f1d825579038d2b5ff7b66ce906028ae37c5cd3f3370594",
+    "sha256": "e261aea84d9106b918f9c4865c908d30afffc744f18a10fe6bc5480473e87867",
     "provenance": "Exact user-supplied snapshot verified against the publisher’s page.",
     "imported_revision": "5ade04302443a34553de97a88109e2d2dc2df3dd"
    },
@@ -469,7 +469,7 @@
    "marker": "2.",
    "segments": [
     {
-     "text": "Testing and Auditing. In addition to risk assessments by the company itself, frontier AI models should go through rigorous, mandatory testing by government agencies and/or third-party organizations they license. This would be aimed at risks related to biology, cybersecurity, loss of control, as well as other key national security risks. The government should have the ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public, although such decisions should be subject to a well-defined administrative process to avoid arbitrary, secretive judgement calls. Included in this testing and auditing should be red teaming (that is, strong adversarial testing) of companies’ protection of model weights and algorithmic secrets, since theft of these poses national security risks."
+     "text": "Testing and Auditing. In addition to risk assessments by the company itself, frontier AI models should go through rigorous, mandatory testing by government agencies and/or third-party organizations they license. This would be aimed at risks related to biology, cybersecurity, loss of control, and other key national security risks. The government should have the ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public, although such decisions should be subject to a well-defined administrative process to avoid arbitrary, secretive judgement calls. Included in this testing and auditing should be red teaming (that is, strong adversarial testing) of companies’ protection of model weights and algorithmic secrets, since theft of these poses national security risks."
     }
    ],
    "edition": "amodei",
@@ -1628,7 +1628,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei moved into AI in 2014. The progress he had seen convinced him AI would eventually be the best way to speed up medical research.",
+    "plain_language": "Amodei says he moved into AI in 2014 because of progress he had seen. It convinced him AI would eventually be the best way to speed up medical research.",
     "reader_context": "Researchers can use AlphaFold 3, published in May 2024, to predict the shape of molecules and how they interact. In June 2025, researchers reported results from a phase 2 study of a drug candidate they had developed with AI assistance. A phase 2 study tests an experimental treatment in patients.",
     "kind": "author_account",
     "packet": "01",
@@ -1661,7 +1661,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei quickly came to expect serious risks from AI alongside the gains he envisioned in health, science, poverty reduction and daily life.",
+    "plain_language": "Amodei says he soon understood that AI would bring benefits at least as great as he had imagined, in medicine, in science, in reducing poverty and in daily life. He also saw that it would bring serious risks.",
     "reader_context": "Amodei described the benefits he foresaw in Machines of Loving Grace in 2024. In his January 2026 essay The Adolescence of Technology, he described risks he believed could prevent those benefits.",
     "kind": "author_account",
     "packet": "01",
@@ -1694,7 +1694,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei compares AI to the human mind. He argues that the ability to reason and solve problems can lead to great benefits or serious harm.",
+    "plain_language": "Amodei says he realised that AI, by gaining the power to think, could do great good and great harm, much as the human mind can.",
     "reader_context": "For example, security teams can use AI to find software flaws and then fix them. Amodei is concerned that malicious users could apply the same ability for harm.",
     "kind": "author_account",
     "packet": "01",
@@ -1736,7 +1736,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says he was working on AI safety by 2016. He also recalls asking whether to keep working in AI because he saw no easy answers to its risks.",
+    "plain_language": "Amodei says he was working on AI’s risks as early as 2016, long before Anthropic existed. Because there were no easy answers, he was troubled by the question of whether to work in AI at all.",
     "reader_context": "Amodei co-wrote Concrete Problems in AI Safety, first posted online on 21 June 2016. He and his co-authors studied ways AI systems could behave differently from what their developers intended.",
     "kind": "author_account",
     "packet": "01",
@@ -1769,7 +1769,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei argues that how people build and govern AI can substantially change the risks it poses.",
+    "plain_language": "Amodei says the risks of AI depend heavily on the choices of the people who build it and the societies that govern it.",
     "reader_context": "For example, a company can keep the same model and limit which systems the model can access. The model then has fewer opportunities to cause harm through those systems.",
     "kind": "premise",
     "packet": "01",
@@ -1802,7 +1802,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says that then, as now, some people weighed AI’s benefits against its risks. Some treated the chance of disaster as fixed once people chose to build AI.",
+    "plain_language": "Amodei says people then, as now, sometimes asked whether AI’s benefits were worth its risks. Others imagined that building AI was like rolling dice, with a fixed chance of disaster.",
     "reader_context": "Under the fixed-odds assumption, the chance of disaster would stay the same whether a company added safeguards or released the model as it was.",
     "kind": "premise",
     "packet": "01",
@@ -1835,7 +1835,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei rejects the idea that the chance of an AI disaster is fixed.",
+    "plain_language": "Amodei says he believed it was a basic mistake to think of AI’s risks that way, as a gamble with fixed odds.",
     "reader_context": "If precautions can change the chance of harm, a decision about whether to build a system can depend on which precautions its developers take. People still have to decide how much risk they will accept after those precautions.",
     "kind": "premise",
     "packet": "01",
@@ -1936,7 +1936,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says developers can reduce the risk of serious AI misuse through safeguards and by testing whether those safeguards work.",
+    "plain_language": "Amodei says whether people can misuse AI for a cyberattack or a biological weapon depends on the protections its developers put in place and how they test them.",
     "reader_context": "A company can set access rules for a model it runs on its own servers. If the company distributes a downloadable model, people can run their copies outside those controls.",
     "kind": "premise",
     "packet": "01",
@@ -1971,7 +1971,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says keeping control depends on how developers train a model, what they can find out about how it works, and whether they choose or are required to hold it back when they find a problem.",
+    "plain_language": "Amodei says keeping control of a model depends on how carefully it is trained and how well people can look inside it. It also depends on whether its developers will, or must, hold it back when something looks wrong.",
     "reader_context": "Researchers can study how a model produces an answer or monitor what it does while it runs. Developers can limit the systems it can access. A test result applies to the model and conditions the researchers tested.",
     "kind": "premise",
     "packet": "01",
@@ -2006,7 +2006,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei expects AI to be among the best tools for defending against harm from carelessly built or deliberately misused AI systems.",
+    "plain_language": "Amodei says AI is also likely to be one of our best tools for defending against AI that is built carelessly or used to do harm.",
     "reader_context": "Security teams can use AI to help find software flaws or check whether software meets a specific safety requirement. To reduce harm from a flaw they find, teams still need to fix it and get the fix to users.",
     "kind": "premise",
     "packet": "01",
@@ -2107,7 +2107,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic still follows the same safety strategy. He believes AI is advancing faster and can already outperform people in a growing number of areas.",
+    "plain_language": "Amodei says Anthropic’s idea of how its work can make AI safer hasn’t changed, but everything now happens faster. AI is overtaking people’s abilities in one field after another.",
     "reader_context": "A benchmark is a standard test. A comparison with people depends on what the people and the model were asked to do, which people took part, and the conditions of the test.",
     "kind": "rationale",
     "packet": "01",
@@ -2140,7 +2140,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says faster AI progress makes the tradeoffs in Anthropic’s strategy harder to manage.",
+    "plain_language": "Amodei says that because AI is advancing faster, the hard choices in Anthropic’s strategy are now harder and the way ahead has more twists.",
     "reader_context": "Amodei thinks other companies are more likely to copy Anthropic’s safety practices when Anthropic leads the industry. He also thinks that leadership speeds up development across the industry and gives developers less time to improve safeguards.",
     "kind": "rationale",
     "packet": "01",
@@ -2173,7 +2173,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei considers an overall pause impractical and undesirable. He wants to keep authoritarian states from developing powerful AI first, sees major benefits, and believes safe development is possible.",
+    "plain_language": "Amodei says stopping or pausing AI isn’t workable or desirable. He doesn’t want authoritarian states to build it first, sees great benefits and believes AI can be built safely. If Anthropic stopped believing that, it would stop.",
     "reader_context": "In September he considered an agreement under which governments would substantially limit development, and judged it unlikely soon because a country could gain an advantage by breaking it. He says Anthropic would stop if it came to believe it could no longer build AI safely.",
     "kind": "rationale",
     "packet": "01",
@@ -2206,7 +2206,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei believes developers now need to slow some work on more capable models so they have time to test them and improve safeguards.",
+    "plain_language": "Amodei is convinced that this is the most dangerous stretch of building powerful AI. He says people must steer it in the right direction and also go slowly enough to get through safely.",
     "reader_context": "Amodei suggests starting with a wait of perhaps 60 to 90 days before developers can use a substantially more capable model to help improve future models. A regulator could also block training or deployment if a model reached a specified level of capability and lacked the required safeguards.",
     "kind": "rationale",
     "packet": "01",
@@ -2239,7 +2239,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei wants to turn his September plan for slowing some AI development into more specific proposals for law.",
+    "plain_language": "Amodei says it is time to go further than the steps already taken.",
     "reader_context": "In September he proposed giving independent reviewers access inside AI companies, having democratic governments and companies agree on the pace of development, and seeking international cooperation on safety.",
     "kind": "overview",
     "packet": "01",
@@ -2274,7 +2274,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei proposes five rules for companies building the most capable AI models.",
+    "plain_language": "Amodei sketches a possible law for the most advanced AI. Companies would assess risks, face tests and audits, admit outside evaluators, limit how fast AI builds its own successors, and slow the most capable AI’s development.",
     "reader_context": "Companies would have to assess risks, submit to testing and audits, and give outside reviewers ongoing access. A waiting period would limit how soon certain new models could help build more capable successors. A separate rule would let a regulator block training or deployment when highly capable models lack the required protections.",
     "kind": "overview",
     "packet": "01",
@@ -2313,7 +2313,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic has begun trying some of its proposed practices voluntarily and hopes to formalize them over time.",
+    "plain_language": "Amodei says Anthropic has taken several first steps towards following his proposed rules by choice, to show it believes in them. It hopes to make the steps formal over time.",
     "reader_context": "In its 26 October investor filing, Anthropic reported postponing a model’s initial training by more than a month to improve security. In November, Amodei described a postponement of at least six weeks, with a January start depending on safety and security progress. Without model names in either account, it remains unclear whether both describe the same run. Anthropic’s 14-day wait applies to using a newly trained model to make future models more capable.",
     "kind": "overview",
     "packet": "01",
@@ -2346,7 +2346,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei describes his proposed laws first and then reports what Anthropic has done voluntarily on its own.",
+    "plain_language": "Amodei says he will first go through the law he proposes for the most advanced AI, and then what Anthropic has done by its own choice.",
     "reader_context": "Anthropic can choose to delay a training run under its own policy. Under Amodei’s proposed law, a regulator could require a company to delay training if the company had missed a safety requirement.",
     "kind": "overview",
     "packet": "01",
@@ -2381,7 +2381,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei thinks an effective law for the most capable AI systems needs at least these five measures.",
+    "plain_language": "Amodei says an effective AI safety law should have at least five main parts.",
     "reader_context": "California enacted its AI safety law SB 53 on 29 September 2025. New York’s governor signed amendment S8828 into law on 27 March 2026. Amodei proposes a broader set of rules for state and national lawmakers in the US and for legislators abroad.",
     "kind": "overview",
     "packet": "01",
@@ -2416,7 +2416,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei aims to publish regular updates on how Anthropic is slowing selected development work, how it approaches safety, and any new commitments it makes.",
+    "plain_language": "Amodei says he aims to publish regular updates on how Anthropic is pacing its most advanced AI, how it thinks about safety and any new promises it makes.",
     "reader_context": "Anthropic gave 15 December 2026 and 15 January 2027 as target dates for proposals on outside evaluators and the pace of development. Those dates were still in the future when the November essay appeared.",
     "kind": "announced_intent",
     "packet": "01",
@@ -2482,7 +2482,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei thinks developers must take exceptional care if people are to see the benefits he described.",
+    "plain_language": "Amodei says companies must take exceptional care in building AI if people are to see the benefits he described.",
     "reader_context": "He wants developers to use the time gained from a delay to test models and improve safeguards before training or releasing a more capable system.",
     "kind": "announced_intent",
     "packet": "01",
@@ -2550,7 +2550,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says he helped found Anthropic because he thought the company could help people benefit from AI while reducing risk across the industry.",
+    "plain_language": "Amodei says this way of thinking led him to help found Anthropic. The idea was that one company could help bring people AI’s great benefits and make AI much less risky across the whole industry.",
     "reader_context": "A theory of change explains how specific actions could produce a result. In March 2023 Anthropic publicly outlined how it hoped its own research would encourage other developers to build AI more safely.",
     "kind": "mechanism",
     "packet": "02",
@@ -2618,7 +2618,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei thinks other companies could use Anthropic’s published research or copy safety practices that help Anthropic recruit. He also argues that publishing detailed risk assessments could improve public oversight.",
+    "plain_language": "Amodei says a “Race to the Top” would follow. Other companies could use Anthropic’s published safety research and copy responsible practices that attract good staff, and published risk analyses would help society oversee AI better.",
     "reader_context": "A research team can document that it used another organization’s tool by naming the tool in its report. To see whether recruiting or public reporting had an effect, look for who received the information and what they did afterward.",
     "kind": "mechanism",
     "packet": "02",
@@ -2686,7 +2686,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei rules out a strategy of rushing to build safe AI before a rival can build unsafe AI.",
+    "plain_language": "Amodei says that when he talks about a “Race to the Top”, he doesn’t mean hurrying to build safe AI before someone else builds unsafe AI.",
     "reader_context": "In September 2023, Anthropic used “Race to the Top” when it announced a policy for adding safeguards as its models became more capable. The company wanted rivals to compete at solving safety problems.",
     "kind": "mechanism",
     "packet": "02",
@@ -2721,7 +2721,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei thinks Anthropic can show that a safety practice is possible. If the practice helps the company recruit or win customers, rivals have a business reason to adopt it.",
+    "plain_language": "Amodei says the Race to the Top means proving by example that a company can act responsibly. Pressures like those in a market then push the rest of the industry to do the same.",
     "reader_context": "A rival can announce a similar policy before putting it into use. To assess why the rival adopted it, consider the company’s own explanation, including any laws or shared pledges it cites. To assess the result, look for what changed in its work.",
     "kind": "mechanism",
     "packet": "02",
@@ -2754,7 +2754,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic has recruited thousands of candidates since it began and that many joined because they valued a particular company practice.",
+    "plain_language": "Amodei says Anthropic has recruited thousands of candidates since it was founded, and many joined because it was known for some particular responsible practice, which he calls X.",
     "reader_context": "X stands for whichever practice mattered to a recruit. Anthropic discusses recruiting and retention in its disclosures to investors. Amodei gives no names or specific practices in this account.",
     "kind": "mechanism",
     "packet": "02",
@@ -2787,7 +2787,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says he asks each recruit who joins for that reason to tell the employers they turned down which practice led them to choose Anthropic.",
+    "plain_language": "Amodei says he asks everyone who joins because of such a practice to tell the companies they turned down that it was the reason.",
     "reader_context": "If a recruit passes on the message, the other employer hears which practice mattered in that hiring decision. Amodei names no recruit or employer whose account a reader could compare with his.",
     "kind": "mechanism",
     "packet": "02",
@@ -2820,7 +2820,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says that once a few recruits give a rival the same feedback, the rival almost always takes more interest in the practice.",
+    "plain_language": "Amodei says that once a few candidates have told a rival company the same thing, it almost always becomes much more interested in the practice.",
     "reader_context": "Amodei gives no examples that identify a rival or show whether its interest led it to change how it worked.",
     "kind": "mechanism",
     "packet": "02",
@@ -2853,7 +2853,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei suggests that buyers and news coverage can also give companies a reason to improve their practices.",
+    "plain_language": "Amodei says customers and news organisations can sometimes push companies to improve in a similar way.",
     "reader_context": "A buyer might ask a potential supplier to show how it protects customer data or checks that its models work reliably. For news coverage, the comparable question is whether reporting about a particular practice changed a company’s decision.",
     "kind": "mechanism",
     "packet": "02",
@@ -2886,7 +2886,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei thinks people underestimate how much applicants, buyers and news outlets can influence companies through choices they make independently.",
+    "plain_language": "Amodei says these pressures often come from many separate choices that nobody directs, a bit like Adam Smith’s “invisible hand”, in which people acting for themselves can benefit everyone. He says people underestimate them, though they are very strong.",
     "reader_context": "The economist Adam Smith used “invisible hand” to describe how people pursuing their own aims can affect the wider economy. Amodei uses the analogy to explain why a rival might respond when several applicants independently give the same reason for turning down its offers.",
     "kind": "mechanism",
     "packet": "02",
@@ -2919,7 +2919,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says competition can pressure companies to release sooner and take fewer precautions. He argues that competing to offer better safeguards can counter that pressure.",
+    "plain_language": "Amodei says business competition really does push companies to cut corners on safety, in a “race to the bottom”. He says the Race to the Top, in which companies copy responsible practices, is a powerful way to counter it.",
     "reader_context": "A developer may lose a sale if a buyer needs the newest model immediately. Another buyer may choose a supplier because it offers a capability they need or because it uses stronger safeguards.",
     "kind": "mechanism",
     "packet": "02",
@@ -2964,7 +2964,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei argues that a leading developer can do more to get rivals to adopt safety practices. He also thinks the leading company’s advances speed up AI development across the field.",
+    "plain_language": "Amodei says there is a real conflict. A company in the lead has more power to pull others towards safer practices, but being ahead also speeds up the whole field.",
     "reader_context": "Specify what a company leads in and when. The strongest results on a research task and the biggest share of a product market measure different things. The size of the extra influence and of the risk from any extra speed remains open.",
     "kind": "qualification",
     "packet": "02",
@@ -2999,7 +2999,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "For six years, Amodei says, Anthropic has tried to influence other companies’ safety practices while managing the risk of speeding up the field.",
+    "plain_language": "Amodei says Anthropic has spent six years doing its best to handle this conflict between leading the field and speeding it up.",
     "reader_context": "In 2023 Anthropic published a policy that tied stronger safeguards to advances in what its models could do. In February 2026 the company described limits to what it could achieve alone. Amodei’s first essay calling for slower development was public by September 12, 2026, before the November releases. His private reasons for any later change in position remain unknown.",
     "kind": "qualification",
     "packet": "02",
@@ -3032,7 +3032,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic made many mistakes and still judges its strategy a success overall.",
+    "plain_language": "Amodei says Anthropic has surely made many mistakes, but he thinks its record shows the overall strategy is right.",
     "reader_context": "In February 2026 Anthropic said its policy had led it to strengthen some safeguards and had fallen short of building agreement across the industry. Outside researchers have reported reusing specific safety work. The overall effect on public risk remains open.",
     "kind": "qualification",
     "packet": "02",
@@ -3074,7 +3074,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic has repeatedly passed up revenue or given up a substantial part of its lead over competitors to act on its mission.",
+    "plain_language": "Amodei says Anthropic has often given up income, or large parts of its lead over competitors, to make a choice that fits its mission.",
     "reader_context": "Anthropic reported a training delay in a securities filing on October 26, 2026. In November, Amodei described a delay tied to further safety work. The two accounts leave open whether they describe the same scheduling decision and how much revenue Anthropic gave up.",
     "kind": "qualification",
     "packet": "02",
@@ -3107,7 +3107,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei describes a view he opposes. Some people think developers of the most capable models can slow their own work voluntarily, with no need for government rules or outside review.",
+    "plain_language": "Amodei says some people think each leading AI company should simply slow down by its own choice, with no shared government rules, no outside review and no regulation.",
     "reader_context": "In February 2026 Anthropic revised its safety policy. The company distinguished safeguards it would implement on its own from protections it wanted other developers or governments to put in place.",
     "kind": "rationale",
     "packet": "02",
@@ -3142,7 +3142,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says companies can take useful steps on their own and that Anthropic has taken and continues to take voluntary steps to slow its work.",
+    "plain_language": "Amodei agrees that companies’ own voluntary steps can matter. He says Anthropic has done a great deal by its own choice to slow its progress, and still does.",
     "reader_context": "Later in the essay Amodei describes a trial in which Anthropic waits before using a newly trained model for research on more capable models. He separately reports delaying a large training run to create a new model.",
     "kind": "rationale",
     "packet": "02",
@@ -3184,7 +3184,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei cites the White House Accord on Super Intelligence as an example of developers choosing to make joint safety commitments.",
+    "plain_language": "Amodei says the AI industry can also take important safety steps together by choice. He gives the recent White House Accord on Super Intelligence as an example.",
     "reader_context": "Companies can sign a pledge, publish a proposed way to assess risk, or use a voluntary code to help meet an existing legal duty. A signed pledge gives the company’s commitments. Reports of its subsequent actions can show whether it kept them.",
     "kind": "rationale",
     "packet": "02",
@@ -3217,7 +3217,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei argues that the public needs more oversight than large technology companies can provide by setting and enforcing their own rules.",
+    "plain_language": "Amodei says nobody should rely on big technology companies policing themselves as the whole answer.",
     "reader_context": "To assess an outside review, check what the evaluator could inspect, who paid for the work, who controlled the analysis and what the evaluator could publish. If a company reports fixing a problem, an outside evaluator can test whether the change fixed it.",
     "kind": "rationale",
     "packet": "02",
@@ -3250,7 +3250,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei argues that one developer’s unsafe conduct can put the public at risk even when its peers operate safely.",
+    "plain_language": "Amodei says that even if Anthropic and most other leading AI companies are completely safe, a single company that breaks ranks could put the public at risk.",
     "reader_context": "An investigation can document who was affected and how the incident was reported. To establish that the developer deliberately broke a shared rule, investigators would also need to identify the rule and establish what the developer knew and did.",
     "kind": "rationale",
     "packet": "02",
@@ -3285,7 +3285,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei argues that a law is the only way to require every covered developer to follow the same rules.",
+    "plain_language": "Amodei says the only way to make every company follow the rules is to require it by law.",
     "reader_context": "When the law creates a duty, the public authority responsible for enforcement can investigate possible violations within its powers. Compliance depends on which developers the law covers, what records the authority can obtain, and what action it can take if a company breaks the rules.",
     "kind": "rationale",
     "packet": "02",
@@ -3318,7 +3318,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei wants mandatory safety oversight for AI, as governments require for aviation and medicines.",
+    "plain_language": "Amodei says other high-stakes industries, such as aviation and medicines, already have to follow safety rules set by law, and AI should be treated the same way.",
     "reader_context": "Aviation and drug regulators review aircraft and medicines under their jurisdiction before ordinary commercial use. In June 2026 Anthropic said it supported clearly defined government powers to block AI models and objected to the process US officials used to restrict two of its models.",
     "kind": "rationale",
     "packet": "02",
@@ -3351,7 +3351,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says he will make it a priority as Anthropic’s CEO to seek passage of as many of his five proposals as possible. He prefers a federal law that generally lets states adopt stronger protections.",
+    "plain_language": "Amodei says he doesn’t know what will be politically possible. He intends to make it a top priority to campaign for as much of his five-part plan as possible, ideally in a national law that mostly lets states go further.",
     "reader_context": "A federal floor is a national minimum that states can exceed. Amodei proposes that arrangement and says he is unsure how much of his agenda can pass.",
     "kind": "announced_intent",
     "packet": "02",
@@ -3386,7 +3386,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei thinks developers can influence rivals’ safety practices even when they trail the leading company. He expects the leading company to have more influence.",
+    "plain_language": "Amodei says a company can still influence its rivals’ safety practices when it isn’t in the lead, though not as strongly.",
     "reader_context": "Researchers, public institutes and smaller developers can contribute by publishing evaluation methods that other organizations can use. Estimating the extra influence of leading would require comparing what other companies adopt with and without a lead in a defined area.",
     "kind": "qualification",
     "packet": "02",
@@ -3473,7 +3473,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei cites California’s 2025 law and New York’s law, amended in 2026. New York’s main amended duties begin on January 1, 2027.",
+    "plain_language": "Amodei says some of the risk assessment rules Anthropic has called for became state law in 2025 and 2026.",
     "reader_context": "Both laws call for large frontier AI developers to send the state confidential summaries of their assessments of catastrophic risk from internal model use. The usual interval is three months. California lets developers set another reasonable schedule and tell the state in writing. In New York, the state office must agree to another schedule. Amodei proposes an assessment before each new frontier training run or internal deployment begins.",
     "kind": "historical_claim",
     "packet": "03",
@@ -3586,7 +3586,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says companies should share important sensitive details from the assessments with independent evaluators, regulators, or both. Companies could keep some details confidential for security.",
+    "plain_language": "Amodei says some of a risk assessment can stay private, for example for security. He says the important sensitive information should still go to independent evaluators, regulators or both.",
     "reader_context": "An evaluator’s access agreement can specify which records the evaluator may inspect and what they may publish. A regulator’s power to require changes comes from the law.",
     "kind": "proposal",
     "packet": "03",
@@ -3639,7 +3639,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic has led the field in assessing model risks at release. He cites the company’s system cards and risk reports and says they often run to hundreds of pages.",
+    "plain_language": "Amodei says Anthropic has led the way in assessing the risks of models when it releases them. It publishes system cards, which record a model’s tests and safeguards, and risk reports, and these often run to hundreds of pages.",
     "reader_context": "A system card describes one model, including how the developer tested it and what limits the developer found. A risk report may cover several models or uses. Checking the length claim would require page counts across releases. Checking the leadership claim would require comparing companies’ assessment practices.",
     "kind": "reported_action",
     "packet": "03",
@@ -3684,7 +3684,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic recently began assessing the risks of training and using models inside the company. He says Anthropic plans to continue the assessments for future frontier runs.",
+    "plain_language": "Amodei says Anthropic recently began assessing the risks of training and using models inside the company. It will keep doing so each time it trains one of its most advanced models.",
     "reader_context": "The exact date when Anthropic began the assessments and the dates of the individual reviews remain unverified.",
     "kind": "reported_action",
     "packet": "03",
@@ -3720,7 +3720,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic will share the assessments with its board, the Long-Term Benefit Trust and outside evaluators. He says Anthropic aims to publish key findings and keep details that could enable harm confidential.",
+    "plain_language": "Amodei says Anthropic will share these risk assessments with its board, its Long-Term Benefit Trust and outside evaluators. It will also work towards publishing the main content, while keeping back details that could help someone cause harm.",
     "reader_context": "The board oversees Anthropic, and the Long-Term Benefit Trust helps select its directors. Which reports Anthropic has shared with each group remains unverified.",
     "kind": "announced_intent",
     "packet": "03",
@@ -3755,7 +3755,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic’s Responsible Scaling Officer must approve the risk reports before the company begins substantially more powerful training runs or deployments. Anthropic aims to have independent auditors review the reports before work starts.",
+    "plain_language": "Amodei says an Anthropic official, the Responsible Scaling Officer, must approve these reports before much more powerful training or use goes ahead. Anthropic aims to have them independently audited before that point too.",
     "reader_context": "The Responsible Scaling Officer works for Anthropic. Who could stop a training run or deployment if an independent auditor objected remains unspecified.",
     "kind": "reported_action",
     "packet": "03",
@@ -3807,7 +3807,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei credits OpenAI with starting to assess risks from internal training and deployment in summer 2026.",
+    "plain_language": "Amodei says OpenAI started assessing the risks of training and using models inside the company in the summer.",
     "reader_context": "OpenAI’s internal-deployment report covers June 4 through September 4, 2026. In a September 28 article about frontier training in which models learn from rewards, OpenAI said it was working toward formal safety cases. A safety case is a written argument, backed by evidence, that a particular activity is safe enough to proceed.",
     "kind": "attributed_precedent",
     "packet": "03",
@@ -3840,7 +3840,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says he is glad Anthropic has begun its own internal risk assessments after OpenAI.",
+    "plain_language": "Amodei says Anthropic is very glad to join OpenAI in assessing risks inside the company.",
     "reader_context": "The two companies published separate accounts of how they assess the risks of models they use internally.",
     "kind": "qualification",
     "packet": "03",
@@ -3892,25 +3892,25 @@
    "anchor": "testing-and-auditing",
    "source_line": 27,
    "start": 212,
-   "end": 338,
-   "original_text": "This would be aimed at risks related to biology, cybersecurity, loss of control, as well as other key national security risks.",
+   "end": 331,
+   "original_text": "This would be aimed at risks related to biology, cybersecurity, loss of control, and other key national security risks.",
    "references": [],
    "span": {
     "code_points": [
      212,
-     338
+     331
     ],
     "utf8": [
      212,
-     338
+     331
     ],
     "utf16": [
      212,
-     338
+     331
     ]
    },
    "annotation": {
-    "plain_language": "Amodei wants evaluators to examine risks in biology and cybersecurity, the possibility that people lose control of an AI system, and other major threats to national security.",
+    "plain_language": "Amodei wants this testing to look at risks from biology and cyberattacks, the risk of losing control of AI, and other major threats to national security.",
     "reader_context": "Evaluators can measure how a model performs a task, how much it helps someone do the task, or how reliably a safeguard detects or prevents the behaviour it was designed to address. To estimate the chance of harm in everyday use, evaluators also need evidence of how people use the system and which safeguards are in place.",
     "kind": "proposal",
     "packet": "04",
@@ -3926,26 +3926,26 @@
   "testing-and-auditing.s03": {
    "anchor": "testing-and-auditing",
    "source_line": 27,
-   "start": 339,
-   "end": 642,
+   "start": 332,
+   "end": 635,
    "original_text": "The government should have the ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public, although such decisions should be subject to a well-defined administrative process to avoid arbitrary, secretive judgement calls.",
    "references": [],
    "span": {
     "code_points": [
-     339,
-     642
+     332,
+     635
     ],
     "utf8": [
-     339,
-     642
+     332,
+     635
     ],
     "utf16": [
-     339,
-     642
+     332,
+     635
     ]
    },
    "annotation": {
-    "plain_language": "Amodei wants the government to be able to block a commercial launch, a training run for an advanced model, or the model’s use inside a company if the activity poses an unacceptable risk to the public. He wants officials to follow a clear procedure to guard against arbitrary or secret decisions.",
+    "plain_language": "Amodei wants the government to be able to stop a model being trained, used inside a company or sold if it poses an unacceptable risk to the public. Officials would follow a clear process, so decisions aren’t arbitrary or secret.",
     "reader_context": "Evaluators report their findings. The law sets out who can order an activity to stop and how a company can challenge the decision. Under the EU AI Act, the AI Office can evaluate a general-purpose model to check whether the provider is following the Act when the information already collected is insufficient. A separate provision allows the European Commission to request that providers restrict a model’s availability on the market, withdraw it or recall it.",
     "kind": "proposal",
     "packet": "04",
@@ -3962,26 +3962,26 @@
   "testing-and-auditing.s04": {
    "anchor": "testing-and-auditing",
    "source_line": 27,
-   "start": 643,
-   "end": 859,
+   "start": 636,
+   "end": 852,
    "original_text": "Included in this testing and auditing should be red teaming (that is, strong adversarial testing) of companies’ protection of model weights and algorithmic secrets, since theft of these poses national security risks.",
    "references": [],
    "span": {
     "code_points": [
-     643,
-     859
+     636,
+     852
     ],
     "utf8": [
-     643,
-     861
+     636,
+     854
     ],
     "utf16": [
-     643,
-     859
+     636,
+     852
     ]
    },
    "annotation": {
-    "plain_language": "Amodei wants security reviewers to test how well companies protect their trained models and confidential methods. He treats theft of either as a national security risk.",
+    "plain_language": "Amodei wants expert testers to act as attackers and try to steal companies’ trained models and secret methods, because real theft would put national security at risk.",
     "reader_context": "Model weights are the numbers set during training that help determine how a model responds. Security reviewers call it red teaming when they have permission to deliberately look for weaknesses in protections, such as those for model weights and confidential research.",
     "kind": "proposal",
     "packet": "04",
@@ -4043,7 +4043,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it has long tested its models before release, both in-house and with outside groups. It names the nonprofit evaluator METR, the UK AI Security Institute, and CAISSI, a US government testing centre.",
+    "plain_language": "Amodei says Anthropic has long tested its models before release, both itself and with outside groups. They include the evaluator METR, the UK AI Security Institute, and CAISSI, a US government testing centre.",
     "reader_context": "US and UK government researchers tested the upgraded Claude 3.5 Sonnet and shared their findings with Anthropic before its October 22, 2024 release. An access agreement can specify what researchers may examine. A report on a completed evaluation can record which tests they ran.",
     "kind": "reported_action",
     "packet": "04",
@@ -4079,7 +4079,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it has raised its safety standards as its models have become more capable. The standards apply both when Anthropic releases a model and when it uses a model internally.",
+    "plain_language": "Amodei says Anthropic has been raising its safety standards as its models have become more capable. The standards cover both releasing a model to the public and using it inside the company.",
     "reader_context": "To see what changed, compare Anthropic’s written requirements for the same kind of use over time. For each model version, check which protections Anthropic put in place and which protections an outside reviewer examined.",
     "kind": "reported_action",
     "packet": "04",
@@ -4114,7 +4114,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic accepted the costs of postponing commercial launches and delaying wider use inside the company.",
+    "plain_language": "Amodei says Anthropic’s approach has meant accepting costly delays, both in selling its models and in using them inside the company.",
     "reader_context": "Amodei gives no cost figures for the delays. In an October filing with the US Securities and Exchange Commission, Anthropic reported that it postponed the start of a training run. The delays Amodei describes here concern when customers and staff could get access to models.",
     "kind": "reported_action",
     "packet": "04",
@@ -4149,7 +4149,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it recently postponed some public launches to improve the software it uses to flag possible misuse. The company judged that the software fell short of the standard it set for the more capable models.",
+    "plain_language": "Amodei says Anthropic recently put off some public launches until it can improve the software that flags possible misuse. The company found that software wasn’t yet good enough for more capable models.",
     "reader_context": "Anthropic calls this software a misuse classifier. It flags possible misuse so other safeguards can respond. In the essay, Amodei leaves the model names, test results and the standard the classifier had to meet unspecified.",
     "kind": "reported_action",
     "packet": "04",
@@ -4185,7 +4185,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it delayed making one of its most advanced models fully available inside the company. While it limited use, Anthropic kept testing the model, improved how it monitored the model’s behaviour, and tightened the limits on what the model could do.",
+    "plain_language": "Amodei says Anthropic also delayed letting its staff make full use of one of its most advanced models. It limited use while it kept testing the model and improved how it watches and controls it.",
     "reader_context": "An outside reviewer could examine company records to check who had access, when restrictions began, and what criteria Anthropic would use before widening access. An evaluator could test how often the monitoring software flagged the behaviour it was designed to detect. The dates and scope of the restriction remain unverified.",
     "kind": "reported_action",
     "packet": "04",
@@ -4222,7 +4222,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei proposes requiring every company that develops the most capable AI systems to give outside reviewers roughly the same access as its own employees. The reviewers would judge for themselves whether the safeguards are adequate and check whether the company uses them as described.",
+    "plain_language": "Amodei wants every leading AI company to be required to let independent reviewers work inside it with roughly an employee’s access. They would judge whether its safety measures are good enough and check that they work as described.",
     "reader_context": "Suppose an AI safety test reveals a serious problem. An outside reviewer could check whether company procedures call for a response that would address the problem, then examine internal records to see what staff actually did.",
     "kind": "proposal",
     "packet": "05",
@@ -4258,7 +4258,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says the public has difficulty judging an AI company’s safety claims without outside reviewers who can check the company’s internal evidence.",
+    "plain_language": "Amodei says that without independent reviewers working inside AI companies, it is hard for the public to trust what those companies say about safety.",
     "reader_context": "On 5 November 2026, researchers at the nonprofit METR published their main conclusions about how much AI was speeding up research at Anthropic. METR said Anthropic required it to remove most of the evidence the researchers had found most informative. Readers therefore had less evidence to judge METR’s conclusions for themselves.",
     "kind": "proposal",
     "packet": "05",
@@ -4293,7 +4293,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei suggests that government employees or private organizations with a government license could inspect AI companies from the inside.",
+    "plain_language": "Amodei says the reviewers who work inside AI companies could be government staff, or could come from private organisations that governments have licensed.",
     "reader_context": "Under the second option, the government would authorize private organizations to do the inspections. Amodei leaves open who would appoint, pay or remove the reviewers and where they could report a problem if a company disputed their findings.",
     "kind": "proposal",
     "packet": "05",
@@ -4337,7 +4337,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei suggests that officials drafting rules for outside reviewers at AI companies look at how government examiners supervise banks.",
+    "plain_language": "Amodei suggests that officials writing rules for these inside reviewers could take ideas from bank supervision, where the law already gives examiners a similar job.",
     "reader_context": "Federal Reserve examiners assess how certain banks and banking groups manage risk. They can require a bank to fix serious problems, and they communicate ratings and required fixes confidentially. Amodei leaves open who could order an AI company to fix a problem and what evaluators would have to disclose to the public.",
     "kind": "analogy",
     "packet": "05",
@@ -4381,7 +4381,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "On 15 October 2026, Anthropic said it had given six researchers from METR, a nonprofit that evaluates advanced AI, access to roughly the same internal tools and systems as its own staff who assess AI risks.",
+    "plain_language": "Amodei says Anthropic has already begun letting independent reviewers work inside the company with access much like an employee’s.",
     "reader_context": "Anthropic said it restricted the team’s access to some kinds of information, including customer data. Anthropic said METR could publish its assessments without approval, and Anthropic would decide what METR had to remove under specified categories, such as confidential intellectual property. METR’s separate study of how AI was speeding up research ran from 12 August to 29 October 2026 under its own access and publication rules.",
     "kind": "reported_action",
     "packet": "05",
@@ -4418,7 +4418,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it plans to recruit more outside reviewers with different specialties and expand its work with existing reviewers.",
+    "plain_language": "Amodei says Anthropic will bring in more outside reviewers with different kinds of expertise, and will work more closely with the ones it already has.",
     "reader_context": "In October 2026, Anthropic said its other evaluation teams had less access to internal information and more limited publication rights than the six-person METR team. Under the first of three access levels Anthropic described, the company decides what information reviewers can see and requires them to get its approval before publishing findings.",
     "kind": "announced_intent",
     "packet": "05",
@@ -4489,7 +4489,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Using one generation of AI models to improve the next is called recursive self-improvement, or RSI. Amodei says the practice has quickly gained attention in debates about AI policy.",
+    "plain_language": "Amodei says recursive self-improvement, or RSI, has quickly gained attention in AI policy. It means using AI models to improve the next generation of AI models.",
     "reader_context": "A model might suggest changes to the code engineers use for training or generate examples for the training data. Engineers can use its output to train a new model.",
     "kind": "definition",
     "packet": "06",
@@ -4524,7 +4524,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says people often talk as if AI either builds new models on its own or plays no part in building them. In practice, people can give AI one task, let it run a series of experiments, or let it choose what to investigate.",
+    "plain_language": "Amodei says people often talk as if AI either improves itself or doesn’t. He says there is really a wide range of activities in between.",
     "reader_context": "For example, engineers might ask an AI to make one calculation faster while still choosing what to test and deciding whether to use the result.",
     "kind": "rationale",
     "packet": "06",
@@ -4625,7 +4625,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei uses “full RSI” to mean AI building one new model after another without people intervening or understanding how the models were built. He says AI cannot yet do this and may be able to soon. He thinks it would be dangerous for companies to try.",
+    "plain_language": "Amodei uses “full RSI” to mean AI building one new model after another without people stepping in or understanding it. He says AI can’t do this yet but may soon, and that it would be dangerous for any company to try.",
     "reader_context": "METR, an independent evaluator, estimated that test scores for Anthropic’s internal models rose about twice as fast after October 2025 as before. METR was less certain how much AI use contributed to that faster growth. Anthropic staff told METR they used AI mainly to assist research they led.",
     "kind": "empirical_and_forecast",
     "packet": "06",
@@ -4661,7 +4661,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei wants to specify which uses of AI in building future models companies should restrict.",
+    "plain_language": "Amodei wants a clear principle for deciding which uses of AI in building future AI should be allowed and which should be limited.",
     "reader_context": "While waiting to use the new model, researchers could continue the same research using an older model that the rule already allowed them to use.",
     "kind": "rationale",
     "packet": "06",
@@ -4703,7 +4703,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei proposes a law that would make companies wait before using a significantly more capable frontier model to improve future frontier models. He suggests 60–90 days at first. A qualified agency could extend the wait substantially.",
+    "plain_language": "Amodei suggests making companies wait, perhaps 60 to 90 days at first, before a much more capable frontier model can be used to improve future ones. A qualified agency could make the wait much longer.",
     "reader_context": "Frontier models are among the most capable available at the time. Amodei does not specify how much more capable a model has to be for the rule to apply or what event starts the count.",
     "kind": "proposal",
     "packet": "06",
@@ -4748,7 +4748,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei argues that making companies wait before using a significantly more capable model to develop the next would keep successive rounds of AI-assisted development from speeding up beyond what people could oversee.",
+    "plain_language": "Amodei says the wait would slow the cycle in which AI helps build better AI, and stop that cycle speeding up until nobody can control it.",
     "reader_context": "Delaying work that needs the new model would push back the next training run if researchers had to finish that work first and could no longer finish it on time.",
     "kind": "analogy",
     "packet": "06",
@@ -4783,7 +4783,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says researchers could use the extra time to study how the new model behaves, run more safety tests, and improve security before using the model to build its successor.",
+    "plain_language": "Amodei says the wait would also give people time to stay involved in developing AI, run more safety tests and improve security.",
     "reader_context": "For example, researchers could test whether a model can take actions they have given it no permission to take. The benefit would depend on whether researchers find problems they can fix during the wait.",
     "kind": "rationale",
     "packet": "06",
@@ -4816,7 +4816,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it will test a shorter wait before its researchers use a newly trained model to make future models more capable.",
+    "plain_language": "Amodei says Anthropic will adopt a short waiting period as an experiment. He calls it a small first step towards a speed limit that stops AI from building better versions of itself without people.",
     "reader_context": "Amodei separately reports that Anthropic postponed the start of its next major training run by at least six weeks.",
     "kind": "announced_experiment",
     "packet": "06",
@@ -4861,7 +4861,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "For each model that advances what leading AI models can do, Anthropic says its researchers will wait 14 days after training before using the new model for research on how to make future AI models more capable.",
+    "plain_language": "Amodei says that after training each model that goes beyond what the best AI can do, Anthropic will wait 14 days before using it in research to make future AI models more capable.",
     "reader_context": "Amodei gives no exact test for when training counts as finished. During the wait, researchers may use the model for work specifically aimed at safety once Anthropic judges it safe to use inside the company.",
     "kind": "announced_experiment",
     "packet": "06",
@@ -4897,7 +4897,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic’s 14-day experiment is much shorter than the 60–90 days Amodei initially proposes for a law.",
+    "plain_language": "Amodei says Anthropic’s 14-day wait is much shorter than the wait of 60 days or more that he wants a law to set.",
     "reader_context": "Amodei hopes the experiment will help lawmakers decide how to design a waiting period. Which duration would work best remains unknown.",
     "kind": "announced_experiment",
     "packet": "06",
@@ -4930,7 +4930,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei argues that the experiment would prevent Anthropic researchers from using a newly trained model immediately to make its successor more capable, giving them time to study the new model first.",
+    "plain_language": "Amodei says even a short wait stops the fastest version of AI improving itself, where a new model starts work on the next one immediately. It also gives researchers more time to study the new model first.",
     "reader_context": "If researchers would otherwise use the new model to improve a later model two days after training, the 14-day rule delays that use by 12 days. If they first need the model a month after training, the wait adds no delay to that use. Anthropic’s announcement includes no measured results from the experiment.",
     "kind": "predicted_effect",
     "packet": "06",
@@ -4965,7 +4965,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic may make researchers wait longer than 14 days before they can use a new model to make future models more capable.",
+    "plain_language": "Amodei says Anthropic may make the 14-day wait longer as time goes on.",
     "reader_context": "Anthropic has not committed to the 60–90 days Amodei proposes for a law.",
     "kind": "announced_experiment",
     "packet": "06",
@@ -4998,7 +4998,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it will publish an update when it changes the length of the wait.",
+    "plain_language": "Amodei says Anthropic will publish updates when it changes the length of the wait.",
     "reader_context": "The November announcement includes no results on whether the 14-day wait changed Anthropic’s development schedule or improved safety.",
     "kind": "announced_experiment",
     "packet": "06",
@@ -5033,7 +5033,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei thinks the proposed law should probably let companies use the new model during the wait for alignment, security and safety testing. He expects those uses to strengthen protections without making models more capable.",
+    "plain_language": "Amodei says the waiting rule should probably let companies use a new model for security, safety testing and alignment, which means making AI do what people intend. That work strengthens defences without making models more capable.",
     "reader_context": "In alignment research, people try to make AI models behave as intended. Even when researchers set out to make a model safer, the method they develop could also make models more capable.",
     "kind": "proposed_exception",
     "packet": "06",
@@ -5069,7 +5069,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei wants the law to define its safety exceptions narrowly enough to stop companies from labelling research to make future models more capable as safety work.",
+    "plain_language": "Amodei says any exceptions to the waiting rule must be very narrow, so that companies can’t cheat by using them for other work.",
     "reader_context": "The law would need to say whether researchers could use the new model during the wait for a project that both improves safety and makes future models more capable.",
     "kind": "qualification",
     "packet": "06",
@@ -5102,7 +5102,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei wants Anthropic researchers to use the model promptly for security, alignment, and other work specifically aimed at safety once Anthropic has judged the model safe to use inside the company.",
+    "plain_language": "Amodei says that once Anthropic judges a new model safe to use inside the company, staff should quickly use it for security and other clear safety work. The wait only bans using it to make AI more capable.",
     "reader_context": "Using a model inside Anthropic may give it access to sensitive systems. Anthropic would assess whether the model is safe to use inside the company before letting researchers use it for safety work during the wait.",
     "kind": "planned_exception",
     "packet": "06",
@@ -5139,7 +5139,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "When a project might both improve safety and make future models more capable, Amodei thinks an evaluator could help decide whether Anthropic researchers may use the new model for that project during the wait.",
+    "plain_language": "Amodei says it isn’t always clear whether work is for safety or for making AI more capable. He thinks the two are separate enough that an outside evaluator could help decide.",
     "reader_context": "An evaluator would need to see what researchers plan to do with the new model, why they want to use it, and any evidence of how the project affects safety or model capability.",
     "kind": "qualification",
     "packet": "06",
@@ -5181,7 +5181,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "In his September essay, Amodei proposed laws to slow advances in the most capable AI models across the industry.",
+    "plain_language": "Amodei says his September essay suggested laws to control how fast AI becomes more capable across the whole industry.",
     "reader_context": "Frontier AI refers to the most capable models being built or used at a given time. In the November essay, Amodei explains two ways lawmakers could slow advances in those models.",
     "kind": "proposal",
     "packet": "07",
@@ -5214,7 +5214,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Lawmakers could limit how much computing work developers do to make AI models more capable. They could also require developers to put safety and security measures in place before training or using a model at a specified capability level.",
+    "plain_language": "Amodei names two kinds of law. One would cap the computing power used to make AI more capable. The other would block training or using a model that reaches a set level of capability without better safety and security.",
     "reader_context": "A capability threshold is a specified level of what a model can do. Before a developer starts training, whoever applies the rule would need to estimate what the new model will be able to do. Training changes a model. Deployment is putting a model to use, including inside the company that built it.",
     "kind": "proposal",
     "packet": "07",
@@ -5250,7 +5250,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei is open to both options. He prefers requiring safeguards at specified capability levels because developers could train or deploy a model once they meet the safety and security requirements.",
+    "plain_language": "Amodei is open to both kinds of law but prefers the second. He says it rewards companies more directly for making models safer, while a cap on computing power only slows down models that may or may not be safe.",
     "reader_context": "Under a simple compute cap, a developer that improves its safeguards would still have the same limit on computing work.",
     "kind": "proposal",
     "packet": "07",
@@ -5294,7 +5294,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei proposes that lawmakers authorize a government agency with expertise in testing AI to set levels of model capability and specify the protections required at each level. The agency could stop a developer from training or using a model if the required protections were missing.",
+    "plain_language": "Amodei says a law could tell a qualified agency, such as the US testing centre CAISSI, to set levels of capability and the protections each one requires. The agency could block training or use of models that fall short.",
     "reader_context": "Amodei names CAISSI as one possible agency. CAISSI is a center within the US National Institute of Standards and Technology. The center tests and evaluates AI and helps industry develop voluntary standards.",
     "kind": "proposal",
     "packet": "07",
@@ -5330,7 +5330,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "In Amodei’s proposal, the agency could also stop training or deployment if a model reaches a specified capability level and the developer lacks the required protections. The agency could act even without evidence of an imminent risk.",
+    "plain_language": "Amodei says this could build on the testing process in his point 2. The new part is that a model could be blocked for being highly capable without the required protections, even if it presents no imminent risk.",
     "reader_context": "In point 2, Amodei proposes that the government use a defined administrative process to stop a commercial release or a company’s internal training or use of a frontier model if the activity poses an “unacceptable risk” to the public. When he refers back to that proposal in point 5, he uses the phrase “imminent risk.”",
     "kind": "proposal",
     "packet": "07",
@@ -5366,7 +5366,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic may develop and publish ways to measure what AI models can do. Lawmakers could use those measures to help decide when a developer needs stronger safeguards before training or deploying a model.",
+    "plain_language": "Amodei says Anthropic may develop and publish ways to measure what AI models can do. Lawmakers could use them in rules that hold back a model’s training or release until it is safe enough.",
     "reader_context": "Evaluators can test whether a model completes a particular task with a specified set of tools and resources. When assessing risk, they also consider how people will use the model, what harm could result and how well safeguards would work.",
     "kind": "proposed_measure",
     "packet": "07",
@@ -5411,7 +5411,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei welcomes OpenAI’s use of perplexity, a score for how well a model predicts the next piece of text, as one possible measure of model capability.",
+    "plain_language": "Amodei welcomes OpenAI’s release of a measure based on perplexity, a score for how well a model predicts text. He calls it one step towards a standard way to measure what models can do.",
     "reader_context": "OpenAI compared successive models at the end of their initial training, called pretraining. The company used the same sample of its own code, reserved for testing. Lower perplexity means better prediction on that sample. Evaluators need separate evidence about which tasks a model can complete and whether its safeguards reduce the risk of harm.",
     "kind": "proposed_measure",
     "packet": "07",
@@ -5447,7 +5447,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei turns from the five proposed safeguards to how lawmakers could put them into law.",
+    "plain_language": "Amodei says a few more general things are worth saying about his proposals.",
     "reader_context": "He explains which AI companies should follow the new rules, when states should be free to require more than Congress does, and how injured people should be able to seek a remedy.",
     "kind": "qualification",
     "packet": "08",
@@ -5480,7 +5480,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei would apply the five safeguards only to companies developing AI that is among the most capable available or close to that level.",
+    "plain_language": "Amodei says his rules should apply only to companies that have, or are fairly close to having, the most capable AI. That is why he keeps saying “frontier model” and “frontier AI company”.",
     "reader_context": "Amodei gives no numerical cutoff. Under California’s SB 53, which took effect January 1, 2026, a foundation model qualifies as a frontier model if its developer uses more than 10²⁶ computer operations for training and substantial later changes. California uses annual gross revenue separately to identify large developers.",
     "kind": "qualification",
     "packet": "08",
@@ -5515,7 +5515,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Some people worry that AI regulation could make it harder for smaller companies to operate or compete.",
+    "plain_language": "Amodei says some people worry that AI rules may hold back smaller companies.",
     "reader_context": "For example, if lawmakers require an outside audit, a small company may have to pay someone to check its safety practices. Amodei does not estimate how much his proposals would cost smaller companies.",
     "kind": "qualification",
     "packet": "08",
@@ -5548,7 +5548,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic has backed rules that apply only to leading AI companies or place more of the burden on them. He includes the rules he is proposing now and says Anthropic never intended to hamper smaller companies.",
+    "plain_language": "Amodei says Anthropic has never wanted to hamper smaller companies. The AI rules it has supported, including the ones he proposes now, apply only or mostly to leading AI companies.",
     "reader_context": "Anthropic endorsed California’s SB 53 in September 2025. Under that law, frontier developers must report critical safety incidents, and developers in the large tier also have to publish a plan for assessing and managing serious risks.",
     "kind": "qualification",
     "packet": "08",
@@ -5592,7 +5592,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "If Congress adopts the five AI safety measures, should its law override state rules on the same subjects?",
+    "plain_language": "Amodei says people argue fiercely about whether a US federal AI law with his five measures should also stop states from making their own laws on the same subjects, which is called “pre-emption”.",
     "reader_context": "In the US, preemption occurs when federal law overrides state law. When Congress writes a bill, it can specify which state rules the federal law would override.",
     "kind": "proposal",
     "packet": "08",
@@ -5636,7 +5636,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "In 2025, Congress considered restricting enforcement of some state AI laws without creating national safety rules to replace them. Amodei says he publicly opposed that plan.",
+    "plain_language": "Amodei says there was an attempt in 2025 to stop US states regulating AI without passing any national AI law in its place. He says he fought it publicly.",
     "reader_context": "The House version would have barred enforcement of some state AI laws for ten years. The Senate version tied the proposed restriction to certain federal broadband funds. On July 1, 2025, the Senate voted 99–1 to remove the provision. Congress passed the final bill without the restriction, and the bill became law on July 4.",
     "kind": "historical_claim",
     "packet": "08",
@@ -5671,7 +5671,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says lawmakers should act quickly. He wants Congress to set minimum AI safety rules and allow states to require more in most areas.",
+    "plain_language": "Amodei says that because the situation is urgent, a US federal law should mainly set a minimum level of AI safety. States should be free to demand more in most areas.",
     "reader_context": "Under the FRONTIER Act revisions described in a November 2026 discussion summary, states could generally enforce rules at least as protective as the proposed federal rules. The proposal includes exceptions covering confidential material and independent reviewers who act in good faith.",
     "kind": "proposal",
     "packet": "08",
@@ -5706,7 +5706,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei wants people harmed by AI to keep their existing legal rights to seek a remedy when new safety requirements take effect.",
+    "plain_language": "Amodei says new AI rules shouldn’t replace or weaken tort liability, the existing law that lets people sue whoever harmed them.",
     "reader_context": "Tort law allows people to seek a remedy for civil wrongs such as negligence. New York’s amended RAISE Act preserves existing claims and creates no new right for individuals to sue under the act. Its main safety requirements take effect January 1, 2027.",
     "kind": "proposal",
     "packet": "08",
@@ -5741,7 +5741,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says an AI company should be liable if its failure to take reasonable care causes harm. He wants each party’s share of responsibility to reflect its fault.",
+    "plain_language": "Amodei says an AI company should be legally responsible for harm it causes by not taking reasonable care. If several parties are at fault, each should answer for its own share.",
     "reader_context": "In a negligence case, a court considers who had a duty to take reasonable care, who failed to do so, and whether the failure caused the injury. The October 2026 federal CLAIM discussion draft would let some people injured by AI they did not use sue the original developer without proving it failed to take reasonable care.",
     "kind": "proposal",
     "packet": "08",
@@ -5776,7 +5776,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei wants an injured person to be able to bring an otherwise valid legal claim even when the AI company followed the safety rules.",
+    "plain_language": "Amodei says following the AI rules shouldn’t by itself protect a company from being held legally responsible for harm.",
     "reader_context": "A company may cite its compliance when defending itself in court. The law governing that claim determines how a court treats compliance. In June 2026, Anthropic proposed keeping companies subject to otherwise valid claims even when they comply with federal safety rules.",
     "kind": "proposal",
     "packet": "08",
@@ -5809,7 +5809,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei disagrees with people who say the risk of being held legally responsible gives companies enough reason to make AI safe. He would keep existing product liability rules and add preventive safety requirements.",
+    "plain_language": "Amodei disagrees with people who say the risk of being sued is enough to make AI safe. He wants safety rules as well as the existing law that makes companies responsible for harmful products.",
     "reader_context": "Depending on the law, a court can order a company to stop or change its conduct as well as award compensation. Under a preventive safety rule, a regulator can require the company to take precautions before anyone brings a claim.",
     "kind": "proposal",
     "packet": "08",
@@ -5842,7 +5842,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei wants Congress, US state legislatures, and lawmakers outside the United States to pursue laws based on all five safety principles.",
+    "plain_language": "Amodei says his principles are meant for US federal law, US state law and laws in other countries, and that all three should be pursued.",
     "reader_context": "Under the EU AI Act, the amount of computation used to train a general-purpose model is one factor in whether its provider must follow extra safety rules. China’s interim rules mainly apply to generative AI services offered to the public in mainland China.",
     "kind": "qualification",
     "packet": "08",
@@ -5875,7 +5875,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei is referring to whether a US federal AI law should override state AI laws.",
+    "plain_language": "Amodei says pre-emption, where a national law overrides state laws, is a question that comes up specifically with US federal law.",
     "reader_context": "In December 2025, the president issued an executive order directing federal officials to challenge some state AI laws in court under existing law. In those cases, federal officials ask courts to decide whether a state law can stand.",
     "kind": "qualification",
     "packet": "08",
@@ -5927,7 +5927,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "In September, Amodei proposed that AI companies give outside evaluators access comparable to an employee’s. He asked democratic governments and AI developers to agree on how quickly to develop more capable models. He also urged the United States to pursue AI safety agreements with China while keeping limits on technology exports.",
+    "plain_language": "Amodei’s September essay had three steps. AI companies would let outside evaluators work inside them, and democratic governments and industry would manage the pace of AI together. The US would seek safety cooperation with China while keeping its export controls.",
     "reader_context": "In We Must Pace the Frontier, published on 12 September 2026 according to contemporaneous reporting, Amodei considered several kinds of international agreement. Governments could agree to restrict dangerous uses, require common model tests, limit how much AI could be used to improve future models, or slow AI development more broadly. Each option would require a different way to check whether countries and companies complied.",
     "kind": "previous_proposal",
     "packet": "09",
@@ -5979,7 +5979,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic made its own commitment to bring in outside evaluators and had begun working with them. The 29 September White House Accord on Super Intelligence contains a broader, voluntary commitment to independent assessment.",
+    "plain_language": "Amodei says Anthropic promised, by its own choice and without waiting for others, to let outside evaluators work inside the company, and has started. He says the White House Accord on Super Intelligence backed similar steps for the whole industry.",
     "reader_context": "METR is an independent organization that evaluates AI systems. On 15 October 2026, Anthropic said it had given METR staff access comparable to that of its own risk staff. On 5 November, METR published results from a separate project that ran from 12 August to 29 October. The METR researchers said they had substantial access and drew their own conclusions. Under the agreement for that project, Anthropic could redact supporting evidence before publication.",
     "kind": "previous_proposal",
     "packet": "09",
@@ -6015,7 +6015,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei takes seriously the possibility that if domestic safety rules slow AI developers in democracies, Chinese developers could close some of the gap in capabilities.",
+    "plain_language": "Amodei says people have a serious and legitimate worry that AI rules in democracies could let authoritarian governments, such as China’s, catch up.",
     "reader_context": "A domestic rule can require companies to do more testing before they train or release a model. The effect on competition depends on how much time the testing adds, whether it helps developers fix safety problems, and how quickly developers elsewhere improve their models. To compare AI capabilities across countries, researchers would need to test multiple models on a range of tasks.",
     "kind": "rationale",
     "packet": "09",
@@ -6048,7 +6048,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei shares the concern about Chinese developers catching up in AI. He has long argued that the United States should maintain an advantage over rival authoritarian governments.",
+    "plain_language": "Amodei says he has the same worries, and has long said the United States must stay ahead of rival authoritarian governments.",
     "reader_context": "In October 2024, Amodei proposed that democratic countries work together to secure their technology supply chains and keep a temporary lead in AI. In January 2025, he defended tighter chip export controls in response to progress by DeepSeek, a Chinese AI developer.",
     "kind": "rationale",
     "packet": "09",
@@ -6083,7 +6083,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei wants developers in democracies to maintain their lead in AI and make their most capable models safer.",
+    "plain_language": "Amodei says democracies must stay ahead in AI, but they must balance that with building it safely.",
     "reader_context": "In January 2026, Amodei proposed using a US and allied lead in AI to give developers more time to work on safety. In June, he argued for binding testing requirements. In September, he called for outside evaluators who could work inside AI labs.",
     "kind": "rationale",
     "packet": "09",
@@ -6125,7 +6125,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei proposes safety rules for AI developers in democracies and tighter limits on sending advanced chips and chipmaking equipment to China. He also wants to restrict Chinese organizations’ access to computing power at overseas data centers, protect sensitive research and model files, and curb unauthorized use of a model’s outputs to train another model.",
+    "plain_language": "Amodei wants careful AI rules at home combined with measures against China. He would block its access to chips, chipmaking equipment and remote data centres, protect AI companies’ models and secrets, and stop others copying models by training on their answers.",
     "reader_context": "A remote computing customer uses hardware in a data center operated elsewhere. A US rule effective 19 November 2026 requires licenses for certain chip transactions involving overseas data centers that supply substantial computing power to companies headquartered in China or other covered places. Amodei’s proposal also includes domestic safety rules and protections for the numerical settings a model learns during training, known as its weights.",
     "kind": "rationale",
     "packet": "09",
@@ -6161,7 +6161,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei predicts that export controls and stronger security will increase the AI lead of the United States and its democratic allies. In his view, developers could use some of the extra time to work on safety, and US negotiators would have more influence in talks with China about reducing AI risks.",
+    "plain_language": "Amodei says chip export controls and better security will widen the lead of the US and its allies. They could spend some of it building AI more slowly and carefully, and would be stronger in talks on reducing risks.",
     "reader_context": "A benchmark compares how selected models perform on specific tasks at a particular time. To estimate how much export controls change the gap, researchers also need to estimate how quickly US and Chinese developers would improve their models without those controls. The proposed safety benefit depends on what developers test and fix with the extra time. The diplomatic benefit depends on whether a larger lead makes China more likely to agree to measures that reduce AI risks.",
     "kind": "predicted_effect",
     "packet": "09",
@@ -6221,7 +6221,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei asks Congress to add three bipartisan proposals to the National Defense Authorization Act, the annual bill that sets US defense policy. Under MATCH, the US would restrict exports of some chipmaking equipment and work with allies on similar rules. AI OVERWATCH would give Congress time to review certain proposed chip export licenses. Chip Security would require checks on the location of covered chips after export.",
+    "plain_language": "Amodei asks Congress to pass three bills backed by both parties, MATCH, AI OVERWATCH and Chip Security, as part of the annual defence bill. They would strengthen controls on chips and the equipment used to make them.",
     "reader_context": "House committees considered amended versions of the three bills. In July, senators submitted related amendments to their defense bill. The House passed its own defense bill on 22 July. As of 30 November, the public records reviewed left open which of the three proposals would appear in the enacted law and in what form.",
     "kind": "legislative_request",
     "packet": "09",
@@ -6263,7 +6263,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei welcomes the White House’s work with China to set up a direct way for officials to alert each other to serious incidents involving advanced AI. He also welcomes efforts to expand cooperation on AI safety.",
+    "plain_language": "Amodei welcomes the White House’s steps to set up a hotline with China for reporting incidents, and to encourage more cooperation.",
     "reader_context": "The US and Chinese governments announced the agreement on 25 and 26 September 2026, respectively. In prepared remarks published on 11 November, US Treasury Secretary Scott Bessent described the broader US–China AI dialogue as established and said officials were still setting up the separate incident channel. Through 30 November, no reviewed public record confirmed that officials had activated or tested the channel.",
     "kind": "government_announcement",
     "packet": "09",
@@ -6299,7 +6299,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic has developed safeguards against unauthorized use of its models’ outputs to train other models. He says the company is also strengthening security for its own models and research.",
+    "plain_language": "Amodei says Anthropic has worked hard on the parts it controls. It has built defences against people training other models on its models’ answers, and is quickly strengthening security inside the company.",
     "reader_context": "Training one model on another model’s outputs is called distillation. Developers can also do it with the original model owner’s permission. Model weights are the numerical settings a model learns during training. Anthropic says it is strengthening security for the files that store those settings. The effect of Anthropic’s safeguards on other developers’ capabilities remains unknown.",
     "kind": "qualification",
     "packet": "09",
@@ -6335,7 +6335,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei argues that the five proposals will work in the long run only if laws require every leading AI developer to follow them.",
+    "plain_language": "Amodei says his five principles will only work in the long run if the law makes every company building the most advanced AI follow them.",
     "reader_context": "He proposes mandatory risk assessments, outside testing, independent evaluators with deep access, limits on using new models to improve their successors, and delays when safety conditions are unmet.",
     "kind": "rationale",
     "packet": "10",
@@ -6370,7 +6370,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic can lobby for the proposed rules. Amodei says he cannot predict whether or when lawmakers will pass them.",
+    "plain_language": "Amodei says nobody knows when the law he wants will pass, or whether it ever will, even if Anthropic does everything it can to support it.",
     "reader_context": "Congress would have to pass the proposed U.S. federal rules. California and New York already have narrower laws of their own.",
     "kind": "rationale",
     "packet": "10",
@@ -6436,7 +6436,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic has long adopted costly safety measures before other AI developers adopted similar practices or laws required them.",
+    "plain_language": "Amodei says Anthropic has long taken costly safety steps before the rest of the industry did or the law required them.",
     "reader_context": "Anthropic has published safety policies and reported restricting access to some advanced models. Those records document specific decisions. The cost and comparisons across the industry remain uncertain.",
     "kind": "rationale",
     "packet": "10",
@@ -6469,7 +6469,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says Anthropic’s latest voluntary measures are further examples of the company adopting costly safety practices early.",
+    "plain_language": "Amodei says the same is true now, meaning Anthropic is again taking costly safety steps before others do or the law requires them.",
     "reader_context": "In September 2026, he argued for slowing AI development when safety measures could not keep up. In November, he described Anthropic postponing its next major training run.",
     "kind": "rationale",
     "packet": "10",
@@ -6502,7 +6502,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it began putting some of the five proposals into practice in the months before the essay.",
+    "plain_language": "Amodei says Anthropic has begun, without being required to, taking steps towards these principles in recent months. He goes through some of them in this section.",
     "reader_context": "For example, Amodei says the company had already changed its training schedule. He also describes trials the company was still preparing.",
     "kind": "rationale",
     "packet": "10",
@@ -6535,7 +6535,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Most of Anthropic’s voluntary steps are trials or one-time decisions. The company says it is adjusting them quickly to see how well they work and how to write them into policy.",
+    "plain_language": "Amodei says most of Anthropic’s steps are trials or one-off actions, and aren’t permanent promises. The company is changing them quickly to see how well they work and how best to make them formal.",
     "reader_context": "For example, Anthropic says it moved the start date for one training run. A permanent policy would specify when it delays future runs.",
     "kind": "qualification",
     "packet": "10",
@@ -6568,7 +6568,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei hopes lawmakers will use the results of Anthropic’s trials to refine their proposed laws.",
+    "plain_language": "Amodei also hopes that trying these steps out early will help policymakers improve their proposed laws.",
     "reader_context": "A trial can show how long safety tests take and what an outside evaluator needs to see. Lawmakers would still have to decide who sets and enforces the requirements.",
     "kind": "qualification",
     "packet": "10",
@@ -6601,7 +6601,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei lists what Anthropic says it has done or is working on for each of his five policy proposals.",
+    "plain_language": "Amodei says he will now list what Anthropic has done, or is doing, in each of the five areas.",
     "reader_context": "For example, he describes giving outside evaluators access to the company and postponing the next major training run.",
     "kind": "qualification",
     "packet": "10",
@@ -6634,7 +6634,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says that before training its next generation of models, it decided to require tighter security and a higher standard for how the models behave.",
+    "plain_language": "Amodei says Anthropic recently decided it needed tighter security and better-behaved models than it had at the time before it would train its next generation of models.",
     "reader_context": "Security includes controlling who can obtain the model or change the systems that run it. Alignment means getting the model to behave as intended.",
     "kind": "reported_action",
     "packet": "10",
@@ -6669,7 +6669,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it moved the start of pretraining for its next model from November 2026 to January 2027, a delay of at least six weeks. It wanted more time to protect the model’s weights and improve its behavior.",
+    "plain_language": "Amodei says Anthropic put off the first big stage of training its next model by at least six weeks, from November to January. It wanted time to protect the model’s weights from theft and improve how the model behaves.",
     "reader_context": "Pretraining is the first major stage of training. Weights are the numerical settings a model learns. An October 26 investor filing describes a pretraining postponement for security without identifying the run. The January start was conditional.",
     "kind": "reported_action",
     "packet": "10",
@@ -6715,7 +6715,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei considers six weeks a substantial delay. He says leading U.S. developers are rarely more than a few months apart and rarely more than 6 to 12 months ahead of Chinese models.",
+    "plain_language": "Amodei says six weeks is a long delay, because leading US developers are rarely more than a few months apart and rarely more than 6 to 12 months ahead of Chinese models.",
     "reader_context": "Estimates of the gap depend on which models and tasks a comparison includes. Results for released models cover only what those developers had made available.",
     "kind": "competitive_estimate",
     "packet": "10",
@@ -6783,7 +6783,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it will extend the delay if it is still dissatisfied with safety or security progress in January 2027.",
+    "plain_language": "Amodei says Anthropic will make the delay longer if it isn’t satisfied with its progress on safety and security by January.",
     "reader_context": "The company gave January as a target. Amodei did not specify which tests or results Anthropic would require before starting this run.",
     "kind": "conditional_plan",
     "packet": "10",
@@ -6816,7 +6816,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says the postponement gives it time to work on security and training methods before it builds a more capable generation of models.",
+    "plain_language": "Amodei says the delay gives Anthropic time to work towards several goals, listed next, before it trains a new and more powerful class of models.",
     "reader_context": "By August 2026, the company had already reported work on making its systems harder to compromise and reviewing the tasks it uses to train models.",
     "kind": "reported_action",
     "packet": "10",
@@ -6849,7 +6849,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it had moved dozens of technical staff to safety and security work with no fixed end date. It says more than 100 additional transfers were underway.",
+    "plain_language": "Amodei says Anthropic has moved dozens of technical staff to safety and security work, with no end date. Most came from the teams that make its models more capable, and over 100 more are now being moved.",
     "reader_context": "Most came from teams that train or run models. Anthropic says they moved to work on model behavior, security, detecting problems or limiting harmful use. Its earlier staffing reports leave the overlap between the groups unknown.",
     "kind": "reported_action",
     "packet": "10",
@@ -6920,7 +6920,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it installed tightly restricted groups of computers and began requiring them for training and running its most sensitive models.",
+    "plain_language": "Amodei says Anthropic has set up tightly restricted groups of computers. It has begun requiring them for training and running its most sensitive models.",
     "reader_context": "A cluster is a group of computers working together. Anthropic’s October 19 roadmap described prototype systems. By November, Amodei was reporting that the company had begun requiring restricted clusters for some models.",
     "kind": "reported_action",
     "packet": "10",
@@ -6956,7 +6956,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it designed the restricted computers to make the models’ weights much harder to steal.",
+    "plain_language": "Amodei says the restricted computers are designed to make it much harder to steal a model’s weights, which are the numbers it learned in training.",
     "reader_context": "Weights are the numerical settings learned in training. They help determine how a model responds. The company’s account gives the purpose of the restrictions. Their effectiveness for these models remains unverified.",
     "kind": "reported_action",
     "packet": "10",
@@ -6991,7 +6991,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says restricting access to these computers is an early part of its effort to protect model weights. It says it will keep adding protections before it trains the next model.",
+    "plain_language": "Amodei says these computers are an early part of a larger effort to protect model weights, the numbers a model learned in training. Anthropic will keep strengthening that effort before it trains its next model.",
     "reader_context": "Anthropic’s roadmap gives July 1, 2027 as a target for a broader security program. The company gave January 2027 as a conditional target for this training run.",
     "kind": "reported_action",
     "packet": "10",
@@ -7024,7 +7024,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it plans to move research onto computers with similar access restrictions to make its training techniques harder to steal.",
+    "plain_language": "Amodei says Anthropic also plans to move its research onto similarly restricted computers, so that its secret methods for building AI are harder to steal.",
     "reader_context": "The company reports requiring restricted computers for training and running some models. Extending those protections to research was still a plan in November 2026.",
     "kind": "reported_action",
     "packet": "10",
@@ -7057,7 +7057,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it found and fixed more than 18,000 security issues in its own systems.",
+    "plain_language": "Amodei says Anthropic has found and fixed more than 18,000 security issues in its own systems.",
     "reader_context": "A security issue can be a bug or a setting that leaves a system exposed. Anthropic gives no breakdown by unique issue or severity and does not say how it checked the repairs.",
     "kind": "reported_action",
     "packet": "10",
@@ -7090,7 +7090,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei says the 18,000-plus issues reflect what AI is finding across the industry. He says Anthropic intends to use its best models quickly to find and fix weaknesses.",
+    "plain_language": "Amodei says the number may sound large, but it is typical of what AI is now finding across the industry. He says Anthropic is determined to use its best models quickly to find and fix weaknesses.",
     "reader_context": "A suspected weakness can be counted before anyone confirms it, and a confirmed issue can be counted before anyone fixes it. Published totals for other software cannot show whether Anthropic’s private count was typical.",
     "kind": "reported_action",
     "packet": "10",
@@ -7123,7 +7123,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it is trying to replace as much outside software as it can with software it writes itself. The company says Claude sped up the work of building secure replacements.",
+    "plain_language": "Amodei says Anthropic is replacing as much outside software as it can with software it builds itself. He says Claude has sped up the work of building it securely.",
     "reader_context": "A dependency is a piece of software another program needs to work. When Anthropic writes a replacement, it takes on testing and maintenance. Amodei gives no figures for the time saved or the security benefit.",
     "kind": "reported_action",
     "packet": "10",
@@ -7158,7 +7158,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it is quickly expanding its review of the examples and practice tasks it uses to train models. It wants the models to behave more as intended.",
+    "plain_language": "Amodei says Anthropic has a fast-growing effort to clean up the data and practice tasks it uses to train models, so that the models behave more as intended.",
     "reader_context": "Pretraining uses large collections of examples. In reinforcement learning, a model practices tasks and gets feedback on its actions. Amodei describes work to improve both and gives no results for the next run.",
     "kind": "reported_action",
     "packet": "10",
@@ -7195,7 +7195,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it has started work on checking every important new training method before using it.",
+    "plain_language": "Amodei says Anthropic has started work on checking each important new training method before using it. The checks ask whether a model would still do what people intend and whether people could still see what it is doing.",
     "reader_context": "The proposed checks would look at whether models still behave as intended and whether staff can detect problems. The company describes work to develop the checks. It does not report checking every important change yet.",
     "kind": "reported_action",
     "packet": "10",
@@ -7231,7 +7231,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei calls the postponement an early trial of waiting to train a more capable model until Anthropic judges its safety and security work sufficient.",
+    "plain_language": "Amodei says Anthropic has tried an early form of the rule he wants in law. It held back the first stage of training its next leading models until it could meet its safety and security goals.",
     "reader_context": "Anthropic had announced that it moved the planned November start. As of November 30, 2026, the company had yet to publish the results it would use to decide whether to start training.",
     "kind": "interpretation",
     "packet": "10",
@@ -7268,7 +7268,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei hopes Anthropic’s trial and the changes it makes during the trial will show lawmakers how to decide when safety concerns should hold up training.",
+    "plain_language": "Amodei hopes that Anthropic’s experience, and the quick changes it makes along the way, will help show lawmakers how slowing AI for safety reasons could work in practice.",
     "reader_context": "On November 27, a UK parliamentary committee asked for the full version of an outside evaluation by METR. The committee wanted to see material beyond what METR had published.",
     "kind": "interpretation",
     "packet": "10",
@@ -7312,7 +7312,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it will expand and revise its voluntary measures, publish more about how it carries them out, and add some to its Responsible Scaling Policy.",
+    "plain_language": "Amodei says Anthropic will keep extending and improving these steps, and will explain more about how it makes them formal and carries them out. Some will go into its Responsible Scaling Policy, the company’s own safety rulebook.",
     "reader_context": "The Responsible Scaling Policy sets out how Anthropic says it will handle severe AI risks. The company’s roadmap archive distinguishes a safety testing goal it marked complete on October 6, 2026 from a goal on model behavior it retired on October 19.",
     "kind": "announced_intent",
     "packet": "10",
@@ -7345,7 +7345,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Anthropic says it will revise its policy recommendations as it learns from the trials and publish updates.",
+    "plain_language": "Amodei says Anthropic will use what it learns from these steps to improve the policies it recommends, and will publish updates as it does.",
     "reader_context": "The company’s October roadmap set December 15, 2026 as the target for a proposal on giving independent evaluators deeper access and January 15, 2027 for a framework on how policy can influence the pace of AI development.",
     "kind": "announced_intent",
     "packet": "10",
@@ -7413,7 +7413,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "Amodei suggests that when models become more capable and need tighter security, it may make sense to pause all internal research and development, including smaller experiments.",
+    "plain_language": "Amodei says that when models are more capable and need tighter security, it could make sense to pause all internal research as well as the biggest training runs. Otherwise efficiency gains would pile up, ready to use after the pause.",
     "reader_context": "If those experiments improve training methods while a large run waits, Anthropic could train a more capable model with the same computing resources when it resumes. Amodei raises a broader pause as a future option.",
     "kind": "possible_future_action",
     "packet": "10",
@@ -7449,7 +7449,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors want AI to help people do more while people remain in charge of decisions about their future.",
+    "plain_language": "OpenAI’s central belief is that AI should give people as much power as possible, and that people must stay in control of the future.",
     "reader_context": "The authors use human empowerment to mean expanding what people can do and what they can decide for themselves.",
     "kind": "values",
     "revision": "editorial_review"
@@ -7484,7 +7484,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors want people to stay in charge of their future. They give that reason both for building AI and for limiting how far AI can surpass human abilities.",
+    "plain_language": "OpenAI says giving people more power and keeping them in control is the reason to build AI. It says the same belief is the reason to limit how far AI can get ahead of people.",
     "reader_context": "Here, superintelligence means future AI with abilities well beyond people’s.",
     "kind": "values",
     "revision": "editorial_review"
@@ -7519,7 +7519,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors say AI already speeds up research, makes new businesses possible, helps researchers find treatments, and helps protect national security, including against cyber threats.",
+    "plain_language": "OpenAI says AI already speeds up science, makes new businesses possible, helps find treatments for diseases, and makes the country safer, including against cyber attacks.",
     "reader_context": "The authors make these claims in broad terms and give no examples or measurements in this paragraph.",
     "kind": "empirical",
     "revision": "editorial_review"
@@ -7552,7 +7552,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors think developers must keep building more capable AI.",
+    "plain_language": "OpenAI says people must keep building smarter AI.",
     "reader_context": "They give the benefits they just named as their reason to keep developing AI.",
     "kind": "values",
     "revision": "editorial_review"
@@ -7585,7 +7585,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "As AI grows more capable, the authors want people to make deliberate choices about the kind of society they want to live in.",
+    "plain_language": "OpenAI says that as we approach superintelligence, meaning AI far more capable than people, we must choose deliberately what kind of world we want.",
     "reader_context": "In the next sentence, the authors name personal freedom, people’s ability to make choices, and humanity’s control of its future.",
     "kind": "values",
     "revision": "editorial_review"
@@ -7620,7 +7620,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "People should keep their freedom, their ability to make choices and their collective power to shape the future.",
+    "plain_language": "OpenAI says people must keep their freedom, their ability to make their own choices, and humanity’s control over its own future.",
     "reader_context": "Individual agency is a person’s ability to make and act on their own choices. The authors also want people to decide together how society develops.",
     "kind": "values",
     "revision": "editorial_review"
@@ -7655,7 +7655,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors ask what AI development means for companies, countries, and people everywhere.",
+    "plain_language": "OpenAI looks at AI development in three ways that overlap, as a matter for businesses, for countries and for people everywhere.",
     "reader_context": "Companies compete to win customers, countries consider their security and competitiveness, and people share an interest in developing powerful AI safely.",
     "kind": "context",
     "revision": "editorial_review"
@@ -7688,7 +7688,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors argue that when AI companies compete, they improve their products, give customers more choices, and help keep power from concentrating in a few companies.",
+    "plain_language": "OpenAI says competition between AI companies speeds up progress, gives people choice, and helps stop power gathering in a few hands.",
     "reader_context": "The authors give these reasons for keeping several companies in competition as they develop AI.",
     "kind": "empirical",
     "revision": "editorial_review"
@@ -7721,7 +7721,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors say it is increasingly important for countries to develop the most capable AI systems to protect their security and stay competitive.",
+    "plain_language": "OpenAI says countries increasingly need to develop the most capable AI to stay secure and competitive.",
     "reader_context": "The authors describe a general national interest and name no particular country or policy.",
     "kind": "context",
     "revision": "editorial_review"
@@ -7754,7 +7754,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors say companies and countries share an interest in making sure future AI with abilities well beyond people’s is developed safely.",
+    "plain_language": "OpenAI says that as superintelligence gets closer, everyone has an interest in making sure it is developed responsibly.",
     "reader_context": "They give this shared interest as a reason for developers to agree on common safeguards.",
     "kind": "values",
     "revision": "editorial_review"
@@ -7789,7 +7789,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors want AI developers to keep competing commercially and nationally while agreeing on common safety standards for AI far more capable than people.",
+    "plain_language": "OpenAI wants AI companies to keep competing, as businesses and for their countries, while agreeing on common standards for AI far more capable than people.",
     "reader_context": "Under the proposal, developers would agree on what safeguards they must show before increasing their models’ capabilities past specified levels.",
     "kind": "proposal",
     "revision": "editorial_review"
@@ -7824,7 +7824,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors favor an AI market in which many companies can succeed.",
+    "plain_language": "OpenAI wants an AI market where many companies can do well and no single company ends up as the only winner.",
     "reader_context": "The authors want multiple companies to develop competitive AI under common safety rules.",
     "kind": "values",
     "revision": "editorial_review"
@@ -7857,7 +7857,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors introduce two principles for setting common safety standards.",
+    "plain_language": "OpenAI offers two principles to guide what common safety standards for AI should say.",
     "reader_context": "The authors propose limiting how far AI can surpass people’s abilities and asking developers to show that safeguards are in place before they exceed each specified level of model capability.",
     "kind": "proposal",
     "revision": "editorial_review"
@@ -7889,7 +7889,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors propose a limit on how far AI capabilities can exceed people’s, with room to revise it over time.",
+    "plain_language": "OpenAI wants limits on how much smarter than people AI can become, and says those limits should change over time.",
     "reader_context": "The authors leave open where to set the limit and who would enforce it.",
     "kind": "proposal",
     "revision": "editorial_review"
@@ -7924,7 +7924,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "People might struggle to control a highly capable model they cannot understand, even if it behaves exactly as they intend.",
+    "plain_language": "OpenAI says that even if AI does exactly what we want, we may be unable to control it if it is far beyond what we can understand.",
     "reader_context": "Alignment here means getting AI to behave in line with human intentions. The authors ask whether people would also need to understand the model to keep control of it.",
     "kind": "forecast",
     "revision": "editorial_review"
@@ -7960,7 +7960,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors would allow the limit to change as people gain confidence in ways to prevent harm, secure AI systems, and align them with human intentions, and as people’s own capabilities grow.",
+    "plain_language": "OpenAI says these limits can change as people become more confident in the methods that keep AI safe, secure and doing what it should. They can also change as people’s own abilities grow.",
     "reader_context": "The authors do not give a schedule for changing the limits or say how much confidence in those methods would be enough.",
     "kind": "proposal",
     "revision": "editorial_review"
@@ -7996,7 +7996,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors want developers to show that sufficient safeguards are in place before they build models whose abilities exceed each specified level.",
+    "plain_language": "OpenAI says developers should have to show their safeguards are good enough each time AI is about to pass a new set level of capability.",
     "reader_context": "Each specified level is a capability threshold. The authors do not give numerical thresholds or say how developers would show that the safeguards are sufficient.",
     "kind": "proposal",
     "revision": "editorial_review"
@@ -8031,7 +8031,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors say developers need common safety rules so a company can take extra time for safety without falling behind competitors.",
+    "plain_language": "OpenAI says AI labs need shared safety standards, so that progress can continue and a lab that takes more care doesn’t fall behind its competitors.",
     "reader_context": "Later in the essay, OpenAI says that pausing training and testing its most capable models in September put it at a competitive disadvantage.",
     "kind": "proposal",
     "revision": "editorial_review"
@@ -8066,7 +8066,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors want developers to apply the safety standards consistently even when they build AI in different ways. They want to make misuse by outsiders harder and allow some judgment in applying the standards.",
+    "plain_language": "OpenAI wants standards that fit different ways of building AI, make misuse by outsiders harder, and are applied consistently. It says people will always need some judgement to interpret them.",
     "reader_context": "The authors give these conditions for the rules and leave open who would interpret and apply them.",
     "kind": "proposal",
     "revision": "editorial_review"
@@ -8110,7 +8110,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "OpenAI currently favors using perplexity, a score for how well a model predicts the next piece of text or code, alongside other tests to decide when developers must show that extra safeguards are in place.",
+    "plain_language": "OpenAI currently thinks the most promising basis for shared standards is perplexity, a score for how well a model predicts text, used alongside other tests. It calls perplexity its closest approximation of a model’s IQ.",
     "reader_context": "Lower perplexity means the model assigned higher probabilities to the pieces that actually appeared in the test data. The score depends on the test data, and OpenAI would use other tests to assess what the model can do.",
     "kind": "proposal",
     "revision": "editorial_review"
@@ -8146,7 +8146,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "OpenAI says its models have become harder to monitor as they have become more capable. The authors want the ability to detect concerning behavior to be the main consideration when deciding whether to proceed beyond the first specified level of model ability.",
+    "plain_language": "OpenAI says AI models have become harder to monitor as they have become more capable. It wants the test for passing the first set level of capability to focus on how well people can monitor a model.",
     "reader_context": "Monitorability is how reliably people or monitoring systems can detect concerning behavior from what a model does or from the reasoning text it produces.",
     "kind": "proposal",
     "revision": "editorial_review"
@@ -8181,7 +8181,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors say one of the most important decisions society faces is how far to let AI capabilities surpass human intelligence.",
+    "plain_language": "OpenAI says society must decide how much smarter than people AI should become, and calls that one of the most important questions of our time.",
     "reader_context": "The authors say society should make that decision and leave open how people would make it together.",
     "kind": "values",
     "revision": "editorial_review"
@@ -8249,7 +8249,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "OpenAI says it temporarily stopped training and testing its most capable models in September to improve safety and security, and that doing so came at a competitive cost.",
+    "plain_language": "OpenAI says that in September it paused training and testing its most capable models to work on safety and security, and that this set it back against competitors.",
     "reader_context": "In its October 23, 2026 security report, OpenAI said it paused after a September 20 incident. It said it restarted reinforcement learning, a type of training based on feedback, and began running its most capable models internally again on October 1, 11 days after the pause began. OpenAI gave no figure for the claimed competitive cost.",
     "kind": "reported_action",
     "revision": "editorial_review"
@@ -8284,7 +8284,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors offer the pause as a reason for developers to agree on common rules.",
+    "plain_language": "OpenAI says AI labs need shared safety standards because it now makes costly decisions, such as its September pause, without knowing whether other labs follow similar rules.",
     "reader_context": "If AI developers agreed on common rules, each lab could assess a decision to slow down against the same rules its competitors had accepted.",
     "kind": "proposal",
     "revision": "editorial_review"
@@ -8317,7 +8317,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "OpenAI says it shared its earlier and newer perplexity scores so developers could work toward a common measure of progress, even though competitors could use the scores to see how far OpenAI had advanced.",
+    "plain_language": "OpenAI decided to publish its perplexity scores over time, which show how well its models predict text. It says the scores are sensitive because of its competitors, but that publishing them will help create a shared measure of AI progress.",
     "reader_context": "On November 22, 2026, OpenAI published scores showing how well successive models predicted pieces of text or code in the same test data from OpenAI’s internal codebase.",
     "kind": "reported_action",
     "revision": "editorial_review"
@@ -8352,7 +8352,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors say OpenAI would forgo building AI far more capable than people if doing so meant people would lose control of their future.",
+    "plain_language": "OpenAI says it would rather never build superintelligence, meaning AI far more capable than people, than build it in a way that costs people control of their own future.",
     "reader_context": "The authors make a commitment and leave open how they would determine whether people still had control.",
     "kind": "values",
     "revision": "editorial_review"
@@ -8388,7 +8388,7 @@
     ]
    },
    "annotation": {
-    "plain_language": "The authors ask every lab building some of the most capable AI models to make the same commitment.",
+    "plain_language": "OpenAI says every lab building the most advanced AI should be willing to make the same promise.",
     "reader_context": "They want each lab to stop short of building AI far more capable than people if building it would cost people control of their future.",
     "kind": "proposal",
     "revision": "editorial_review"
@@ -8406,7 +8406,7 @@
    "kind": "research_paper",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "Amodei and coauthors identify practical problems such as unintended side effects and failures under new conditions. The paper documents his early research on AI safety.",
+   "note": "An early safety paper by Amodei and his coauthors. It describes practical problems, such as an AI causing side effects nobody intended or failing when conditions change.",
    "locator": "Abstract and paper introduction"
   },
   "amodei-x-post": {
@@ -8415,7 +8415,7 @@
    "kind": "author_statement",
    "status": "mirror",
    "cited_in_essay": true,
-   "note": "Amodei lists decisions he says cost Anthropic commercial advantage, including holding a model back from general release while improving safeguards. The post records his explanation and assessment of the costs.",
+   "note": "Amodei lists decisions that he says cost Anthropic a commercial advantage. One was holding a model back from general release while Anthropic improved its safeguards.",
    "locator": "October 21, 2026 reply, numbered examples",
    "evidence_url": "https://api.fxtwitter.com/DarioAmodei/status/2112732230124818891"
   },
@@ -8425,7 +8425,7 @@
    "kind": "author_essay",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "The September essay proposes embedded evaluators, pacing within democracies, and safety coordination with China. Its domestic proposals include limits on research computing and safety-based restrictions on development.",
+   "note": "Amodei’s September essay. It proposes evaluators inside AI companies, a slower pace within democracies and talks with China about safety. Its proposals at home include limits on computing for research and blocks on models that aren’t safe enough.",
    "locator": "Embedded Evaluators, Pacing Within Democracies, and Global Pacing"
   },
   "anthropic-evaluators": {
@@ -8434,7 +8434,7 @@
    "kind": "company_statement",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "Anthropic says it onboarded a six-person METR team with access comparable to its risk staff. The announcement describes publication rights and limited categories of information that can be withheld or redacted.",
+   "note": "Anthropic says six people from METR now have access similar to that of its own risk staff. It lists what they may publish and which kinds of information can be withheld or blacked out.",
    "locator": "What we mean by ‘employee-like access’"
   },
   "white-house-accord": {
@@ -8443,7 +8443,7 @@
    "kind": "voluntary_accord",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "The text reproduced by the American Presidency Project records voluntary commitments to internal controls, independent assessment, and board oversight. It leaves open whether the commitments will be codified.",
+   "note": "The full text, kept by the American Presidency Project. It sets out voluntary commitments to internal controls, independent assessment and oversight by company boards, and leaves open whether they will become law.",
    "locator": "Joint Commitment on Frontier Responsibilities, points 1–4"
   },
   "california-sb53": {
@@ -8452,7 +8452,7 @@
    "kind": "annotated_legislation",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "This annotated text explains California’s 2025 law on frontier developers’ safety frameworks and critical incident reporting. Amodei cites it as a transparency precedent for his broader package.",
+   "note": "California’s 2025 law, with notes. It covers large AI developers’ safety frameworks and their reports of critical safety incidents. Amodei cites it as a state law that already requires some of the transparency he wants.",
    "locator": "Bill text and commentary on frontier AI frameworks and incident reporting",
    "evidence_url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
    "aliases": [
@@ -8465,7 +8465,7 @@
    "kind": "legislation",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "The New York Senate record shows this chapter amendment was signed March 27, 2026. The text covers safety and security protocols and reporting by large frontier developers, giving Amodei a second state precedent.",
+   "note": "An amendment to New York’s RAISE Act, signed on 27 March 2026. It covers large AI developers’ safety and security protocols and their reporting. Amodei cites it alongside California’s law.",
    "locator": "Summary, Actions, and bill text",
    "aliases": [
     "RAISE Act"
@@ -8477,7 +8477,7 @@
    "kind": "regulator_document",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "The Fed explains why it supervises financial institutions. Its 2026 supervision report describes continuous monitoring and examinations for large firms, the aspect that makes the analogy relevant to embedded AI oversight.",
+   "note": "The Federal Reserve explains why it supervises banks and other financial firms. Its 2026 report describes watching and examining large firms continuously. Amodei says lawmakers could borrow ideas from this for evaluators inside AI companies.",
    "locator": "Federal Reserve supervision overview and June 2026 Supervisory Developments",
    "evidence_url": "https://www.federalreserve.gov/publications/2026-june-supervision-and-regulation-report-supervisory-developments.htm"
   },
@@ -8487,7 +8487,7 @@
    "kind": "reference",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "Reactor control rods reduce the rate of a self-sustaining reaction. Amodei borrows that idea to explain how a waiting period would slow an AI research feedback loop.",
+   "note": "Control rods slow the chain reaction in a nuclear reactor. Amodei compares his waiting period to one, because it would slow the loop in which AI speeds up AI research.",
    "locator": "Article lead and NRC glossary",
    "evidence_url": "https://www.nrc.gov/education-regulatory-research/glossary/control-rod"
   },
@@ -8497,7 +8497,7 @@
    "kind": "agency_site",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "NIST describes the center’s work in testing, measurement and cooperation with developers. Amodei suggests it as a possible agency to administer a future pacing law.",
+   "note": "A centre at NIST, a US government agency, that tests and measures AI and works with developers. Amodei suggests it as an agency that could run the capability thresholds he proposes.",
    "locator": "Overview and listed responsibilities"
   },
   "amodei-preemption-oped": {
@@ -8506,7 +8506,7 @@
    "kind": "author_essay",
    "status": "indirect",
    "cited_in_essay": true,
-   "note": "Contemporary reporting confirms he opposed a blanket ten-year moratorium on state AI regulation and advocated federal transparency requirements. The original opinion essay was inaccessible during this review.",
+   "note": "Amodei opposed a ten-year ban on state AI laws and asked for federal transparency rules. We couldn’t open the essay itself, so this comes from news reports at the time.",
    "locator": "June 5, 2025 reporting on the opinion essay",
    "evidence_url": "https://www.streetinsider.com/Reuters/Anthropic%2BCEO%2Bsays%2Bproposed%2B10-year%2Bban%2Bon%2Bstate%2BAI%2Bregulation%2B%27too%2Bblunt%27%2Bin%2BNYT%2Bop-ed/24901021.html"
   },
@@ -8516,7 +8516,7 @@
    "kind": "legislation",
    "status": "official_copy",
    "cited_in_essay": true,
-   "note": "The introduced bill concerns export restrictions on certain equipment and components used to manufacture semiconductors. Amodei asks Congress to pass it as part of a broader package.",
+   "note": "The bill as it was introduced. It would restrict exports of certain equipment and parts used to make semiconductors. Amodei asks Congress to pass it together with two other bills.",
    "locator": "GovInfo, introduced House bill",
    "evidence_url": "https://www.govinfo.gov/app/details/BILLS-119hr8170ih",
    "aliases": [
@@ -8529,7 +8529,7 @@
    "kind": "legislation",
    "status": "official_copy",
    "cited_in_essay": true,
-   "note": "The introduced bill concerns licensing exports, reexports and in-country transfers of certain advanced chips. Its text describes an intervention Amodei supports.",
+   "note": "The bill as it was introduced. It covers licences to export, re-export or transfer certain advanced chips. Amodei asks Congress to pass it together with two other bills.",
    "locator": "GovInfo, introduced House bill",
    "evidence_url": "https://www.govinfo.gov/app/details/BILLS-119hr6875ih",
    "aliases": [
@@ -8542,7 +8542,7 @@
    "kind": "legislation",
    "status": "official_copy",
    "cited_in_essay": true,
-   "note": "The introduced bill would direct the Commerce Department to set standards for security mechanisms on covered chips. It illustrates how Congress could add safeguards to the chip supply chain.",
+   "note": "The bill as it was introduced. It would direct the Commerce Department to set standards for security mechanisms on covered chips. Amodei asks Congress to pass it together with two other bills.",
    "locator": "GovInfo, introduced House bill",
    "evidence_url": "https://www.govinfo.gov/app/details/BILLS-119hr3447ih",
    "aliases": [
@@ -8555,7 +8555,7 @@
    "kind": "company_statement",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "The launch announcement describes a voluntary system of safety levels that calls for stronger protections as risks rise. It documents the origin of a policy Anthropic points to as a precedent.",
+   "note": "Anthropic announces its Responsible Scaling Policy, a voluntary system of safety levels that asks for stronger protections as the risks rise.",
    "locator": "AI Safety Levels and introductory framework"
   },
   "asl3-activation": {
@@ -8564,7 +8564,7 @@
    "kind": "company_statement",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "Anthropic describes applying stronger security and deployment safeguards under its scaling policy. It is the company’s account of implementing a higher protection level.",
+   "note": "Anthropic says it has put in place the stronger security and deployment safeguards that its scaling policy calls AI Safety Level 3.",
    "locator": "Opening announcement and capability thresholds"
   },
   "glasswing": {
@@ -8573,7 +8573,7 @@
    "kind": "company_statement",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "Anthropic describes giving selected organizations access to a model for defensive security work. The cited page records a controlled-access decision as part of the company’s safety history.",
+   "note": "Anthropic describes giving selected organisations access to a model for defensive security work. It is one of the times Anthropic limited who could use a model.",
    "locator": "Project Glasswing launch announcement"
   },
   "anthropic-safety-views": {
@@ -8582,7 +8582,7 @@
    "kind": "company_statement",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "Anthropic explains why it thinks frontier development, safety research, and policy can help it influence industry practices. This is the company’s theory of change.",
+   "note": "Anthropic explains why it builds frontier models. It thinks that doing so, along with safety research and policy work, helps it influence how the rest of the industry behaves.",
    "locator": "The role of frontier models in empirical safety"
   },
   "system-cards": {
@@ -8591,7 +8591,7 @@
    "kind": "company_document_index",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "This index lists Anthropic’s model-specific reports describing capabilities, evaluations and safeguards. It points readers to documentation prepared for releases.",
+   "note": "Anthropic’s list of the reports it publishes about its models. The reports describe what each model can do, how it was tested and what safeguards it has.",
    "locator": "Model release listings"
   },
   "anthropic-risk-report": {
@@ -8600,7 +8600,7 @@
    "kind": "company_report",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "The public, redacted report documents Anthropic’s own assessment of risks, including risks from internal use and automated AI research. METR separately reviewed the automated-research section.",
+   "note": "Anthropic’s own assessment of its risks, with some passages blacked out in this public version. It covers models used inside the company and AI that automates AI research. METR reviewed the section on automated research separately.",
    "locator": "Table of contents and risks from internal use or automated R&D"
   },
   "metr": {
@@ -8609,7 +8609,7 @@
    "kind": "evaluator_site",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "METR is an independent nonprofit evaluator. The site identifies Anthropic as a previous partner and links to METR’s published assessments.",
+   "note": "METR is an independent nonprofit that evaluates AI models. Its site names Anthropic as a past partner and links to the assessments METR has published.",
    "locator": "Partnerships and risk assessments",
    "aliases": [
     "METR"
@@ -8621,7 +8621,7 @@
    "kind": "agency_site",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "The UK government’s institute studies advanced AI risks, evaluates models and informs policymakers. The homepage describes its role. The essay gives Anthropic’s account of working with it.",
+   "note": "The UK government’s institute for the risks of advanced AI. It evaluates models and advises policymakers. Amodei says Anthropic tests models with it before release.",
    "locator": "Our mission and Areas of Focus",
    "aliases": [
     "AI Security Institute"
@@ -8633,7 +8633,7 @@
    "kind": "company_analysis",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "OpenAI argues that how well a base model predicts tokens on a held-out dataset could help track progress. Its published series is a candidate input for pacing decisions, and its broader applicability needs testing.",
+   "note": "OpenAI argues that perplexity, a score of how well a base model predicts text it hasn’t seen, could help track AI progress. It publishes its own models’ scores over time.",
    "locator": "Opening argument and description of held-out pretraining data"
   },
   "current-rsp": {
@@ -8642,7 +8642,7 @@
    "kind": "company_policy",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "This is the maintained voluntary policy that Amodei says may absorb some of the experiments. The page’s version history is where incorporation can be checked later.",
+   "note": "Anthropic’s current voluntary safety policy. Amodei says some of the experiments may be added to it, and the page’s version history would show when that happens.",
    "locator": "Current text and version history",
    "aliases": [
     "Responsible Scaling Policy"
@@ -8654,7 +8654,7 @@
    "kind": "government_statement",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "The fact sheet says the countries established a dialogue and agreed to create a bilateral channel for incidents. It establishes the announced agreement. Operational details would require further evidence.",
+   "note": "The White House says the two countries started a dialogue and agreed to set up a channel for AI incidents. This is the announcement, so it can’t show whether the channel is running yet.",
    "locator": "September 25, 2026, international and security discussion"
   },
   "openai-internal-risk": {
@@ -8663,7 +8663,7 @@
    "kind": "company_report",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "This public version of a quarterly report to California describes OpenAI’s assessment of internal deployments from June 4 to September 4, 2026. It provides an example of documenting risk from models used inside the company.",
+   "note": "The public version of a quarterly report OpenAI sends to California. It describes the risks OpenAI assessed from models used inside the company between 4 June and 4 September 2026.",
    "locator": "Executive summary, page 1"
   },
   "openai-training-safety-cases": {
@@ -8672,7 +8672,7 @@
    "kind": "company_statement",
    "status": "reviewed",
    "cited_in_essay": true,
-   "note": "OpenAI proposes structured, evidence-based safety documentation before continuing frontier reinforcement-learning runs. This is its published rationale for taking safety review into the training process.",
+   "note": "OpenAI proposes writing a structured safety case, backed by evidence, before it continues a frontier reinforcement-learning run. It explains why safety review should begin during training.",
    "locator": "Opening proposal and Technical safeguards"
   },
   "metr-embedded-assessment": {
@@ -9622,7 +9622,7 @@
     "testing-and-auditing.s03"
    ],
    "status": "documented",
-   "text": "Under the EU AI Act, the AI Office may evaluate covered general-purpose models for specified compliance or systemic-risk purposes. A separate provision allows the European Commission, where necessary and appropriate, to request specified measures from providers, including market restrictions, withdrawal, or recall. Amodei’s proposal also covers training and internal use.",
+   "text": "Under the EU AI Act, the AI Office can test certain general-purpose models to check that they comply or to look for risks to society as a whole. Where necessary, the European Commission can ask a company to restrict, withdraw or recall a model. Amodei’s proposal would also let a government block training and use inside a company.",
    "sources": [
     {
      "source_id": "ref-article-92-4c92476e57",
@@ -9693,7 +9693,7 @@
     "evaluator-access.s01"
    ],
    "status": "qualified",
-   "text": "METR’s 5 November report describes a separate 12 August–29 October study of how much AI was speeding up Anthropic’s research. METR says it worked from internal records and interviews and controlled its methods and conclusions. It reports no fees in either direction and free model-use credits. According to METR, Anthropic redacted most of the evidence METR considered most informative, leaving the public with fewer ways to assess the conclusions. METR also disclosed how it handled a reviewer’s potential conflict and said it considered the effect of publication on continued access.",
+   "text": "METR’s 5 November report covers a separate study, from 12 August to 29 October, of how much AI was speeding up Anthropic’s research. METR says it used internal records and interviews, and controlled its own methods and conclusions. It says no fees were paid either way and that it got free credits to use the models. METR also says Anthropic redacted most of the evidence METR found most informative, so the public has fewer ways to check the conclusions. METR disclosed how it handled a reviewer’s possible conflict of interest, and said it had considered how publishing might affect its future access.",
    "sources": [
     {
      "source_id": "metr-embedded-assessment",
@@ -9807,7 +9807,7 @@
     "fn-7.s02"
    ],
    "status": "documented",
-   "text": "The proposed law would likely allow narrowly defined alignment, security and safety testing. In the company experiment, Anthropic first has to judge a model safe for internal use before allowing clearly safety-focused work. An evaluator could help classify borderline cases. A project’s purpose and the broader effects of its results can differ.",
+   "text": "Amodei says the law should probably allow narrowly defined alignment, security and safety testing during the wait. In Anthropic’s own experiment, the company must first judge a model safe for internal use. It can then use the model for work clearly aimed at safety. An evaluator could help decide borderline cases, since work done for safety can also have wider effects.",
    "sources": [
     {
      "source_id": "amodei-part-2",
@@ -9829,7 +9829,7 @@
     "fourteen-day-experiment.s04"
    ],
    "status": "qualified",
-   "text": "If applied as described, the wait prevents the newest model’s immediate use for covered research. If that research would otherwise use the model two days after training, delaying it until fourteen full days have elapsed adds twelve days to that use. If the model would first be needed a month later, the same rule adds zero days to that use. A change to the successor’s schedule depends on whether the delayed work determines when it can proceed. Added safety depends on what people find and fix during the interval.",
+   "text": "The waiting period stops a company using its newest model straight away for research on the next one. If researchers would have used it two days after training, a wait of fourteen days delays that use by twelve days. If they wouldn’t have needed it for a month, the wait costs nothing. The next model comes later only if its schedule depends on the work that had to wait. People are safer only if someone finds and fixes problems during the wait.",
    "sources": [
     {
      "source_id": "amodei-part-2",
@@ -10158,7 +10158,7 @@
     "civil-liability.s02"
    ],
    "status": "qualified",
-   "text": "Amodei proposes retaining existing civil claims and assigning responsibility when a failure to take reasonable care causes harm. The federal CLAIM discussion draft, released October 7, 2026, would instead create a specific civil action for qualifying injuries to non-users and can impose liability on an initial developer without proving a lack of care, subject to the draft’s conditions and exceptions.",
+   "text": "Amodei wants to keep people’s existing rights to sue, and to hold a company responsible when it fails to take reasonable care. The federal CLAIM Act draft, released on October 7, 2026, would add a new right to sue for certain injuries to people who weren’t using the AI. Under it, the original developer could be liable without anyone proving it was careless, subject to conditions and exceptions.",
    "sources": [
     {
      "source_id": "amodei-part-2",
@@ -10491,7 +10491,7 @@
     "staffing-shift.s02"
    ],
    "status": "attributed",
-   "text": "Amodei reports that dozens of technical staff had transferred to safety-related work for an indefinite period and that more than 100 additional transfers were underway. He says several senior leads were included. The size of the source teams, the number of additional transfers eventually completed, and the overlap with earlier staffing initiatives are unverified.",
+   "text": "Amodei says dozens of technical staff have moved to safety-related work indefinitely, and that more than 100 more were moving, including several senior leads. He doesn’t say how big the teams they left were. It isn’t confirmed how many of the extra moves were completed, or whether some staff had already been counted in earlier moves.",
    "sources": [
     {
      "source_id": "amodei-part-2",
@@ -10592,7 +10592,7 @@
     "fn-8.s02"
    ],
    "status": "attributed",
-   "text": "Amodei says smaller internal research continued and expected it to recover some of the delay. He discusses a wider pause as a possible future measure. Neither the amount recovered nor an adoption date for that broader measure was known at the cutoff.",
+   "text": "Amodei says smaller research projects carried on inside Anthropic and that he expects them to win back some of the lost time. He says pausing all internal research could make sense in future. When his essay came out, it wasn’t known how much time had been won back, or when Anthropic might adopt the wider pause.",
    "sources": [
     {
      "source_id": "amodei-part-2",
@@ -10772,7 +10772,7 @@
      {
       "who": "Dario Amodei",
       "role": "Anthropic cofounder and author of the essay",
-      "says": "Amodei argues that published methods, applicant choices, customer preferences and public scrutiny can make rivals adopt more responsible practices. He presents this as a counterweight to competitive pressure, not a claim that reaching greater capability first makes a system safe.",
+      "says": "Dario Amodei argues that published methods, job applicants’ choices, customers’ preferences and public scrutiny can make rivals adopt more responsible practices. He presents this as a counterweight to competitive pressure. He doesn’t claim that reaching greater capability first makes a system safe.",
       "date": "2026-11",
       "source_id": "amodei-part-2",
       "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
@@ -10853,7 +10853,7 @@
      {
       "who": "Nathan Calvin",
       "role": "AI safety advocate writing in an archived public post",
-      "says": "Calvin accepts that frontier position can increase policy influence, but disputes whether Anthropic has used it enough to justify the capabilities it advanced.",
+      "says": "Nathan Calvin accepts that being at the frontier can give a company more influence over policy. He disputes whether Anthropic has used that influence enough to justify the capabilities it advanced.",
       "date": "2026-10-19",
       "source_id": "s-a433d2843b",
       "url": "https://postcutoff.com/p/x-_nathancalvin-2112295219765137570/",
@@ -11099,7 +11099,7 @@
      {
       "who": "Daniel Kokotajlo",
       "role": "AI Futures Project; parliamentary witness",
-      "says": "He supports mandatory AISI testing before internal deployment and warns that developers can choose accommodating auditors. Scrutiny must cover internal AI use, including work that improves successor systems.",
+      "says": "Daniel Kokotajlo supports mandatory testing by AISI, the UK’s AI Security Institute, before a model is used internally. He warns that developers can choose accommodating auditors. He wants scrutiny to cover AI used inside companies, including for work that improves later systems.",
       "date": "2026-10-13",
       "source_id": "s-d87986e1f6",
       "url": "https://committees.parliament.uk/oralevidence/18133/html/",
@@ -11109,7 +11109,7 @@
      {
       "who": "Yoshua Bengio and coauthors",
       "role": "AI researchers and scholars",
-      "says": "They call for mandatory independent assessment and stronger regulatory access for very capable systems, while warning that capability tests can miss dangers and cannot alone establish safety.",
+      "says": "Yoshua Bengio and his coauthors call for mandatory independent assessment of very capable systems, and for regulators to have stronger access to them. They warn that capability tests can miss dangers and can’t establish safety on their own.",
       "date": "2024-05-22",
       "source_id": "s-c1f99e0231",
       "url": "https://arxiv.org/html/2310.17688v3",
@@ -11333,7 +11333,7 @@
      {
       "who": "Chris Lehane",
       "role": "OpenAI Chief Global Affairs Officer",
-      "says": "Lehane supports mandatory national safeguards focused on well-resourced labs developing the most capable AI, with duties proportionate to capability and risk. He argues that startups and researchers far from the frontier should fall outside those requirements.",
+      "says": "Chris Lehane supports mandatory national safeguards for well-resourced labs that develop the most capable AI, with duties in proportion to capability and risk. He argues that startups and researchers far from the frontier should fall outside those requirements.",
       "date": "2026-09-09",
       "source_id": "s-bd21872df9",
       "url": "https://openai.com/index/ai-policy-window/",
@@ -11442,7 +11442,7 @@
      {
       "who": "Dean W. Ball",
       "role": "AI policy researcher; author of an April 2025 private-governance proposal",
-      "says": "Ball proposes liability protection for certified developers when others misuse their models, arguing that it would encourage voluntary independent oversight. He retains liability for internal use, recklessness, deceit and gross negligence, and considers rebuttable protection instead of a complete shield.",
+      "says": "Dean W. Ball proposes protecting certified developers from liability when others misuse their models, to encourage voluntary independent oversight. They’d stay liable for internal use, recklessness, deceit and gross negligence. As an option, he considers a protection that evidence could overturn, in place of a complete shield.",
       "date": "2025-04-15",
       "source_id": "s-300022fb59",
       "url": "https://arxiv.org/pdf/2504.11501",
@@ -11467,7 +11467,7 @@
      {
       "who": "Caithrin Rintoul",
       "role": "Founder of Pacific Compute",
-      "says": "Rintoul argues that rapid, widely distributed AI progress is a US advantage. Slowing it would shift competition toward state capacity and central coordination, where he expects the contest with China to be harder.",
+      "says": "Caithrin Rintoul argues that the United States has an advantage in rapid, widely distributed AI progress. If that slowed, he says, the contest would turn on state capacity and central coordination. He expects the United States to find it harder to compete with China on those.",
       "date": "2026-11-06",
       "source_id": "s-0654b1c7f5",
       "url": "https://acf.sais.jhu.edu/ai-the-united-states-and-china-key-debates-and-common-ground/",
@@ -11479,7 +11479,7 @@
      {
       "who": "Helen Toner",
       "role": "Executive Director, Georgetown Center for Security and Emerging Technology",
-      "says": "Toner argues that Chinese progress partly depends on US innovations, so a US slowdown can also slow China. She doubts strong claims about dependence on distillation and rejects treating every domestic safeguard as a competitive loss.",
+      "says": "Helen Toner argues that Chinese progress partly depends on US innovations, so a US slowdown can also slow China. She doubts strong claims that Chinese labs depend on distillation, which means training a model on another model’s answers. She rejects treating every domestic safeguard as a competitive loss.",
       "date": "2026-11-06",
       "source_id": "s-0654b1c7f5",
       "url": "https://acf.sais.jhu.edu/ai-the-united-states-and-china-key-debates-and-common-ground/",
@@ -11516,7 +11516,7 @@
      {
       "who": "Paul Triolo",
       "role": "Partner, DGA-Albright Stonebridge Group",
-      "says": "Triolo supports denying specific military capabilities but disputes broad technological containment. He warns of substitution, supplier losses and retaliation, and questions whether frontier leadership gives a durable military advantage.",
+      "says": "Paul Triolo supports denying specific military capabilities but disputes a broad effort to contain China’s technology. He warns that buyers could switch suppliers, US suppliers could lose out and China could retaliate. He also questions whether leading in AI gives a lasting military advantage.",
       "date": "2026-11-06",
       "source_id": "s-0654b1c7f5",
       "url": "https://acf.sais.jhu.edu/ai-the-united-states-and-china-key-debates-and-common-ground/",
@@ -11526,7 +11526,7 @@
      {
       "who": "Jensen Huang",
       "role": "NVIDIA chief executive",
-      "says": "He argues that wider use of American technology strengthens the US position because researchers build on the systems they can obtain. In this June 2025 interview, he questioned whether chip restrictions had achieved their goals and called for testing them against clear objectives.",
+      "says": "Jensen Huang argued in a June 2025 interview that wide use of American technology strengthens the US position, because researchers build on the systems they can get. He questioned whether chip restrictions had achieved their goals and called for testing them against clear objectives.",
       "date": "2025-06-16",
       "source_id": "s-d26ae20216",
       "url": "https://prod.transcripts.cnn.com/show/qmb/date/2025-06-16/segment/01",
@@ -11554,7 +11554,7 @@
      {
       "who": "Beth Barnes, Hjalmar Wijk and Lawrence Chan",
       "role": "ARC Evals researchers; the article is now hosted by METR",
-      "says": "Barnes, Wijk and Chan argue that voluntary policies can be adopted quickly and provide practical experience for later standards, audits and regulation. They also say voluntary commitments alone will be insufficient.",
+      "says": "Beth Barnes, Hjalmar Wijk and Lawrence Chan argue that companies can adopt voluntary policies quickly and gain practical experience for later standards, audits and regulation. They also say voluntary commitments alone won’t be enough.",
       "date": "2023-09-26",
       "source_id": "s-c967472dc2",
       "url": "https://evals.alignment.org/blog/2023-09-26-rsp/",
@@ -11869,7 +11869,7 @@
      {
       "who": "Eliezer Yudkowsky",
       "role": "AI alignment researcher and critic of frontier development",
-      "says": "He advocates a worldwide training halt because he considers developers unprepared for superhuman AI, challenging the case for proceeding now.",
+      "says": "Eliezer Yudkowsky calls for a worldwide halt to AI training because he thinks developers are unprepared for superhuman AI. So he rejects the case for carrying on now.",
       "date": "2023-03-29",
       "source_id": "s-d154fa7ff2",
       "url": "https://time.com/6266923/ai-eliezer-yudkowsky-open-letter-not-enough/",
@@ -11896,7 +11896,7 @@
      {
       "who": "Sam Altman",
       "role": "OpenAI chief executive, addressing the UN Security Council",
-      "says": "Altman argues that competing countries need compatible evidence, safeguards and incident protocols for advanced AI, with each government deciding how to incorporate standards into its own laws.",
+      "says": "Sam Altman argues that competing countries need compatible evidence, safeguards and procedures for incidents with advanced AI. Each government would decide how to put the standards into its own laws.",
       "date": "2026-09-23",
       "source_id": "s-2ceaa78f0d",
       "url": "https://openai.com/index/sam-altman-un-security-council-remarks/",
@@ -11960,7 +11960,7 @@
      {
       "who": "Arvind Narayanan and Sayash Kapoor",
       "role": "Princeton computer scientists",
-      "says": "They distinguish capability from power and argue that controlling autonomy and resource access is more useful than a single intelligence hierarchy. Their alternative predates the November essay.",
+      "says": "Arvind Narayanan and Sayash Kapoor separate what an AI can do from the power it holds. They argue that controlling its independence and its access to resources is more useful than ranking intelligence on a single scale. They wrote before OpenAI’s November essay.",
       "date": "2025-04-15",
       "source_id": "s-9a8c1b5f59",
       "url": "https://knightcolumbia.org/research/ai-as-normal-technology",
@@ -12095,7 +12095,7 @@
      {
       "who": "Jakub Pachocki",
       "role": "OpenAI chief scientist",
-      "says": "He favours a prediction metric that remains informative as task benchmarks change, combined with other measurements and demonstrated improvements in oversight.",
+      "says": "Jakub Pachocki favours a measure of prediction because it stays informative as task benchmarks change. He’d use it with other measurements and with demonstrated improvements in oversight.",
       "date": "2026-11-22",
       "source_id": "openai-perplexity",
       "url": "https://openai.com/index/perplexity-and-intelligence/",
@@ -12115,7 +12115,7 @@
      {
       "who": "Ajeya Cotra, Jean-Stanislas Denain and Tom Cunningham",
       "role": "METR researchers",
-      "says": "Cotra, Denain and Cunningham call the disclosure valuable for understanding possible research acceleration and encourage other labs to publish comparable data. They do not endorse a numerical safety limit.",
+      "says": "Ajeya Cotra, Jean-Stanislas Denain and Tom Cunningham say OpenAI’s figures are valuable for understanding whether AI research is speeding up. They encourage other labs to publish comparable data, and they don’t endorse a numerical safety limit.",
       "date": "2026-11-24",
       "source_id": "metr-perplexity-review",
       "url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/",
@@ -12278,7 +12278,7 @@
      {
       "who": "Juan Londoño and Jennifer Huddleston",
       "role": "Cato Institute technology-policy researchers",
-      "says": "They support voluntary independent testing but oppose government prerelease approval. They argue that a release veto could delay beneficial tools, favour selected firms and let officials pressure developers over model outputs or punish political disagreement.",
+      "says": "Juan Londoño and Jennifer Huddleston support voluntary independent testing but oppose government approval before release. They argue that a power to block releases could delay useful tools and favour selected firms. They also fear officials could use it to pressure developers over what models say, or to punish political disagreement.",
       "date": "2026-05-06",
       "source_id": "s-3fd4259f9d",
       "url": "https://www.cato.org/blog/ai-pre-approval-proposal-could-hand-washington-kill-switch-over-speech-innovation",
@@ -12342,7 +12342,7 @@
      {
       "who": "Chris McGuire",
       "role": "Former US National Security Council official; Council on Foreign Relations fellow",
-      "says": "McGuire argues that tighter export controls and domestic safety rules can widen the US lead and make an eventual bargain more attractive to China. He also considers a development-limiting deal unlikely while China believes it can overtake the United States.",
+      "says": "Chris McGuire argues that tighter export controls and domestic safety rules can widen the US lead and make a deal more attractive to China. He also thinks a deal to limit development is unlikely while China believes it can overtake the United States.",
       "date": "2026-09-24",
       "source_id": "s-c027e016f0",
       "url": "https://www.cfr.org/articles/how-to-reach-an-ai-arms-control-deal-with-china",
@@ -12354,7 +12354,7 @@
      {
       "who": "Alvin Wang Graylin",
       "role": "Senior fellow, Asia Society Policy Institute’s Center for China Analysis",
-      "says": "Graylin questions why China would accept Amodei’s terms while facing further restrictions. He distinguishes rejecting those terms from rejecting all agreements to pace AI. The published interview concerns the proposed bargain and does not assess whether incident hotlines can be useful.",
+      "says": "Alvin Wang Graylin questions why China would accept Amodei’s terms while it faces further restrictions. He says rejecting those terms is different from rejecting every agreement to pace AI.",
       "date": "2026-09-23",
       "source_id": "s-71630030ae",
       "url": "https://restofworld.org/2026/china-rejects-dario-amodei-anthropic-ai-slowdown-trump-xi/",
@@ -12392,7 +12392,7 @@
      {
       "who": "Lori Trahan",
       "role": "U.S. representative and sponsor of the CLAIM discussion draft",
-      "says": "Trahan argues that people injured by AI agents need a route to recovery even when developers say they used their best efforts. Her draft would hold developers liable for qualifying wrongful conduct by AI, subject to limits including user and intermediary responsibility.",
+      "says": "Lori Trahan argues that people injured by AI agents need a way to recover compensation even when developers say they used their best efforts. Her draft bill would hold developers liable for certain wrongful conduct by AI. It sets limits, including where a user or a company in between is responsible.",
       "date": "2026-10-07",
       "source_id": "ref-documentsingle-aspx-62ccfe1fdc",
       "url": "https://trahan.house.gov/news/documentsingle.aspx?documentid=3861",
@@ -12491,7 +12491,7 @@
      {
       "who": "Sam Altman",
       "role": "OpenAI chief executive",
-      "says": "He told the UN that frontier models should not be trained without a strong evidential case that people will retain control, even when commercial competition encourages speed.",
+      "says": "Sam Altman told the UN that frontier models shouldn’t be trained without strong evidence that people will keep control, even when commercial competition encourages speed.",
       "date": "2026-09-23",
       "source_id": "s-2ceaa78f0d",
       "url": "https://openai.com/index/sam-altman-un-security-council-remarks/",
@@ -12654,7 +12654,7 @@
      {
       "who": "Anna Wang",
       "role": "Anthropic alignment researcher, writing personally",
-      "says": "Wang warns that restricting internal use can delay discovering misalignment that appears during actual work, beyond narrow safety tests.",
+      "says": "Anna Wang warns that limiting internal use can delay the discovery of misalignment, which means behaviour that goes against people’s intentions. Some of it appears only during actual work, beyond narrow safety tests.",
       "date": "2026-11-11",
       "source_id": "s-0c18f9a8e3",
       "url": "https://www.lesswrong.com/posts/XNLhpWgzhF8GYZ4Er/delaying-internal-deployments-until-after-x-days-of-safety",
@@ -12721,7 +12721,7 @@
      {
       "who": "Fei-Fei Li, Jennifer Tour Chayes and Mariano-Florentino Cuéllar",
       "role": "Co-leads of California’s frontier AI policy working group",
-      "says": "The working group supports giving information to recipients able to investigate or remedy risks while protecting details that would enable exploitation.",
+      "says": "Fei-Fei Li, Jennifer Tour Chayes and Mariano-Florentino Cuéllar’s working group supports giving information to people who can investigate or fix a risk. It would protect details that could help someone exploit that risk.",
       "date": "2025-06-17",
       "source_id": "s-08613cd00d",
       "url": "https://www.gov.ca.gov/wp-content/uploads/2025/06/June-17-2025-%E2%80%93-The-California-Report-on-Frontier-AI-Policy.pdf",
@@ -12733,7 +12733,7 @@
      {
       "who": "Ronak Daylami, Aodhan Downey and Robert Boykin",
       "role": "CalChamber, CCIA and TechNet signatories",
-      "says": "The signatories warn that compulsory confidential submissions create another repository vulnerable to theft.",
+      "says": "Ronak Daylami, Aodhan Downey and Robert Boykin warn that making companies submit confidential information creates another store of it that could be stolen.",
       "date": "2025-09-09",
       "source_id": "s-f6fb85b1c1",
       "url": "https://ccianet.org/wp-content/uploads/2025/09/CalChamber-Led-Coalition-Letter-on-CA-SB-53.pdf",
@@ -13916,7 +13916,7 @@
    "elsewhere": [
     {
      "edition": "openai",
-     "text": "On 20 November 2026 OpenAI published its support for the same three chip-control bills.",
+     "text": "OpenAI published its support for the MATCH, AI OVERWATCH and Chip Security acts, the three chip-control bills Amodei backs, on 20 November 2026.",
      "event_id": "p09-e-openai-bills"
     }
    ]
@@ -14508,7 +14508,7 @@
   "in_brief": {
    "amodei": [
     {
-     "text": "Dario Amodei argues that AI could improve lives in major ways, and that how companies build and govern it determines how much danger it creates.",
+     "text": "Dario Amodei argues that AI could greatly improve people’s lives, and that how dangerous it is depends on how companies build it and how societies govern it.",
      "sentence_ids": [
       "personal-motivation.s03",
       "public-updates.s02",
@@ -14529,7 +14529,7 @@
      ]
     },
     {
-     "text": "He wants laws for frontier developers that require risk assessments even for internal work, mandatory outside testing, and independent evaluators who have access like employees.",
+     "text": "He wants laws that make frontier developers assess risks even for internal work, submit to outside testing and give independent evaluators access much like an employee’s.",
      "sentence_ids": [
       "collective-action.s04",
       "collective-action.s06",
@@ -14578,7 +14578,7 @@
    ],
    "openai": [
     {
-     "text": "OpenAI argues that expanding what people can do and preserving their control are reasons both to build more capable AI and to put limits on it.",
+     "text": "OpenAI argues that helping people do more and keeping them in control are reasons both to build more capable AI and to put limits on it.",
      "sentence_ids": [
       "oa-purpose.s01",
       "oa-purpose.s02",
@@ -14586,7 +14586,7 @@
      ]
     },
     {
-     "text": "The authors want developers to keep competing commercially and nationally while cooperating on common safety standards.",
+     "text": "The authors want AI developers to keep competing, in business and between countries, while they work together on common safety standards.",
      "sentence_ids": [
       "oa-competition.s01",
       "oa-competition.s05",
@@ -14594,7 +14594,7 @@
      ]
     },
     {
-     "text": "They propose a revisable limit on how far AI capabilities exceed people’s, with evidence of adequate safeguards required before crossing each new capability threshold.",
+     "text": "They propose a limit on how far AI can get ahead of people, which could change over time, and proof of adequate safeguards before AI crosses each new capability threshold.",
      "sentence_ids": [
       "oa-limits.s01",
       "oa-limits.s03",
@@ -14622,7 +14622,7 @@
   "threads": [
    {
     "id": "benefits-and-control",
-    "title": "Benefits, risk, and control",
+    "title": "Keep building AI and keep people in control",
     "text": "Both essays give reasons to keep developing AI and to constrain how it develops. Amodei argues that design and governance choices can change risk. OpenAI treats human agency as a goal and asks how far AI can exceed human understanding while people remain in control.",
     "open_question": "The sources reviewed describe safeguards and limits of current evidence. They leave the effectiveness of future safeguards and the acceptable degree of human–AI capability difference open.",
     "sentence_ids": [
@@ -14643,7 +14643,7 @@
    },
    {
     "id": "common-standards",
-    "title": "Competition and shared obligations",
+    "title": "Can competing AI labs keep to the same safety rules?",
     "text": "Amodei describes competition as a possible route for safety practices to spread and argues that one developer can still create risks for others. OpenAI argues that a shared standard can protect companies that exercise caution from a competitive disadvantage.",
     "open_question": "An example of research reuse, similar posted policies and enforcement across an industry answer different questions. The record does not resolve the net effect of competing for a lead.",
     "sentence_ids": [
@@ -14667,7 +14667,7 @@
    },
    {
     "id": "oversight-stack",
-    "title": "Who sees risks and who can act?",
+    "title": "Who checks an AI model, and who can stop it?",
     "text": "A company assessment, a regulator’s confidential report, an independent test and a decision to block work serve different functions. Amodei proposes all four in some form. OpenAI’s shorter essay asks how to demonstrate sufficient safeguards and gives monitorability priority for the first threshold.",
     "open_question": "A published evaluation establishes that a test or review occurred within its scope. An effective approval or intervention rule additionally needs an identified decision-maker, evidence standard and procedure.",
     "sentence_ids": [
@@ -14736,7 +14736,7 @@
    },
    {
     "id": "law-and-international",
-    "title": "Different rules apply to different decisions",
+    "title": "What national laws and international agreements should cover",
     "text": "Amodei discusses which developers a law would cover, how federal and state powers would interact, liability for harm, and US–China coordination. OpenAI frames national competition and standards as overlapping concerns in this piece.",
     "open_question": "Keep enacted text, a draft, a public commitment and an implementation record distinct. The September readouts establish agreement on an incident channel. The November Treasury statement still describes establishing that separate channel.",
     "sentence_ids": [
@@ -14761,8 +14761,8 @@
    },
    {
     "id": "reported-company-actions",
-    "title": "What the two reported pauses establish",
-    "text": "Each company cites a pause or postponement as an example of acting for safety while competing. Amodei reports moving a planned pretraining start. OpenAI describes a different pause in September and later reported what it resumed on October 1.",
+    "title": "What each company says it paused",
+    "text": "Each company gives a pause or delay of its own as an example of acting for safety while competing. Amodei says Anthropic moved the planned start of its next big training run. OpenAI describes a different pause, in September, and has reported what it resumed on October 1.",
     "open_question": "Public company accounts help establish what was reported. The records reviewed leave the counterfactual schedules, dollar costs, and effects on safety unresolved.",
     "sentence_ids": [
      "training-delay.s02",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { firstStep, keyAction, lineCrosses, linkPath, pickTarget, placeCard, stepFrom } from "./logic";
-import { STEPS, type TourStep } from "./steps";
+import { PHONE_STEPS, STEPS, TOUCH_STEPS, type TourStep } from "./steps";
 
 const fake = (id: string): TourStep => ({ id, title: id, body: id, at: () => "#/", target: [`.${id}`], sides: ["below"] });
 
@@ -27,16 +27,16 @@ describe("the steps", () => {
     }
   });
 
-  it("shows what its thing does on every step: each act presses one control or rests on one thing", () => {
+  it("shows what its thing does on every step: each act presses one control, asks about one thing or rests on one", () => {
     for (const step of STEPS) {
       expect(step.demo?.length, step.id).toBeGreaterThan(0);
-      for (const act of step.demo ?? []) expect([act.press, act.point].filter(Boolean).length, step.id).toBe(1);
+      for (const act of step.demo ?? []) expect([act.press, act.ask, act.point].filter(Boolean).length, step.id).toBe(1);
     }
   });
 
-  it("marks a step that rests the pointer on a thing, so a touch screen passes over it", () => {
-    for (const step of STEPS) expect(!!step.hover, step.id).toBe((step.demo ?? []).some((act) => act.point));
-    expect(STEPS.filter((step) => step.hover).map((step) => step.id)).toEqual(["link"]);
+  it("marks a step that needs a pointer or the Control key, so a touch screen passes over it", () => {
+    for (const step of STEPS) expect(!!step.hover, step.id).toBe((step.demo ?? []).some((act) => act.point || act.ask));
+    expect(STEPS.filter((step) => step.hover).map((step) => step.id)).toEqual(["ask", "link"]);
   });
 
   it("goes through the map in three steps: open a claim, read one of its links, fold the map back", () => {
@@ -157,11 +157,13 @@ describe("the card when no side beside its thing is free", () => {
     expect(placeCard(map, card, view, [], [], [atFootLeft])).toMatchObject({ side: "over", left: 1108, top: 728, clear: true });
   });
 
-  it("counts a few pixels of an edge as none of a thing, and takes the least covered corner when none is clear", () => {
+  it("counts a few pixels of an edge as none of a thing, takes a clear place between things when no corner is clear, and else the least covered corner", () => {
     const map = { left: 0, top: 110, width: 1440, height: 790 };
     const grazing = { left: 20, top: 700, width: 300, height: 31 };
     expect(placeCard(map, card, view, [], [], [grazing])).toMatchObject({ left: 12, clear: true });
-    const all = [{ left: 0, top: 600, width: 1440, height: 300 }, { left: 0, top: 56, width: 1200, height: 300 }];
+    const apart = [{ left: 0, top: 600, width: 1440, height: 300 }, { left: 0, top: 56, width: 1440, height: 300 }];
+    expect(placeCard(map, card, view, [], [], apart)).toMatchObject({ top: 434, side: "over", clear: true });
+    const all = [{ left: 0, top: 400, width: 1440, height: 500 }, { left: 0, top: 56, width: 1200, height: 344 }];
     expect(placeCard(map, card, view, [], [], all)).toMatchObject({ left: 1108, top: 68, clear: false });
   });
 });
@@ -200,4 +202,11 @@ describe("the words on the card", () => {
       expect(count(step.body), step.body).toBeLessThanOrEqual(5);
     }
   });
+});
+
+describe("the tour for a finger", () => {
+  const words = [...PHONE_STEPS, ...TOUCH_STEPS].map((step) => `${step.title} ${step.body}`).join(" ");
+  it("never speaks of a mouse or a key", () => expect(words).not.toMatch(/click|hover|press|control-|\besc\b/i));
+  it("has no step that needs a pointer", () => expect([...PHONE_STEPS, ...TOUCH_STEPS].some((step) => step.hover)).toBe(false));
+  it("is five steps on a phone", () => expect(PHONE_STEPS.map((step) => step.id)).toEqual(["sentence", "ask", "compare", "map", "more"]));
 });

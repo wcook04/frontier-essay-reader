@@ -1,42 +1,12 @@
-/* The Questions page: every question answered under a sentence, by essay and part. */
+/* The Questions page: every question answered under a sentence, by essay, part and paragraph. */
 
-.qsp__tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-4);
-  margin-top: var(--space-6);
-}
-
-.qsp__tools .seg {
-  flex-wrap: wrap;
-  max-width: 100%;
-}
-
-.qsp__filter, .qsp__status {
+.qsp__status {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem 0.9rem;
   color: var(--ink-2);
   font-size: var(--fs-ui);
-}
-
-.qsp__filter {
-  flex: 1 1 30rem;
-  min-width: 0;
-}
-
-.qsp__filter input {
-  flex: 1 1 17rem;
-  min-width: 0;
-  min-height: 2.1rem;
-  padding: 0 0.6rem;
-  border: 1px solid var(--rule-control);
-  border-radius: var(--radius-m, 8px);
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
 }
 
 .qsp__status {
@@ -53,67 +23,6 @@
 
 .qsp__answer {
   margin-top: 0.15rem;
-}
-
-.qsp__source {
-  margin: 0 0.5rem 0.45rem calc(0.5rem + var(--place-width) + var(--space-3));
-  text-decoration: none;
-}
-
-.qsp__essay .page__h2 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.6rem;
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--rule-strong);
-}
-
-.qsp__by {
-  color: var(--ink-2);
-  font-family: var(--font-sans);
-  font-size: var(--fs-ui);
-}
-
-.qsp__essay .count {
-  font-family: var(--font-sans);
-  font-size: var(--fs-ui);
-}
-
-/* A part of the essay: its name on the left, its questions on the right. */
-.qsp__group {
-  display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
-  gap: 0 var(--space-5);
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.qsp__part {
-  padding-top: 0.45rem;
-  color: var(--ink-2);
-  font-size: var(--fs-ui);
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.qsp__list {
-  --place-width: 4.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.qsp__row {
-  display: grid;
-  grid-template-columns: var(--place-width) minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 0 var(--space-3);
-  padding: 0.4rem 0.5rem;
-  border-radius: var(--radius-s, 6px);
-  color: var(--ink);
-  text-decoration: none;
-  transition: background-color var(--t-hover) var(--ease-out);
 }
 
 .qsp__row:hover {
@@ -135,37 +44,6 @@
   text-wrap: pretty;
 }
 
-.qsp__for {
-  color: var(--ink-3);
-  font-size: var(--fs-sm);
-  white-space: nowrap;
-}
-
-@media (max-width: 52em) {
-  .qsp__group {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .qsp__list {
-    --place-width: 3.6rem;
-  }
-  .qsp__row {
-    grid-template-columns: var(--place-width) minmax(0, 1fr);
-  }
-  .qsp__for {
-    display: none;
-  }
-}
-
-/* The recording uses the same section headings and paragraph links as the essay index. */
-.qsp__guides {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  margin-top: var(--space-5);
-  gap: var(--space-2) var(--space-5);
-  border-bottom: 1px solid var(--rule-strong);
-}
-
 .qsp__guides a,
 .qsp__status a,
 .qsp__answer a,
@@ -175,27 +53,12 @@
   font-size: var(--fs-ui);
 }
 
-.qsp__guides a {
-  padding: var(--space-2) 0;
-}
-
-.qsp__guides a[aria-current] {
-  color: var(--ink);
-  font-weight: 600;
-  box-shadow: inset 0 -2px 0 currentColor;
-}
-
 .qsp__guides a:hover,
 .qsp__status a:hover,
 .qsp__answer a:hover,
 .qsp__clip > a:hover,
 .qsp__source:hover {
   background: var(--pin-wash);
-}
-
-.qsp__recording .qsp__part {
-  font-size: var(--fs-card);
-  color: var(--ink);
 }
 
 .qsp__clip {
@@ -236,16 +99,170 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-1);
   }
-  .qsp__guides {
-    margin-top: 0;
-    flex-direction: column;
-    gap: 0;
+}
+
+.qsp__filter {
+  display: flex;
+  flex: 0 1 24rem;
+}
+
+.qsp__filter .find {
+  flex: 1;
+}
+
+.qsp__kinds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  margin-top: var(--space-3);
+  color: var(--ink-2);
+}
+
+.qsp__kinds .picks {
+  margin-left: 0;
+}
+
+.qsp__essay,
+.qsp__recording {
+  margin-top: var(--space-5);
+}
+
+.qsp__name {
+  padding: 0 0.5rem 0.35rem;
+}
+
+.qsp__name cite {
+  margin-left: 0.4em;
+  color: var(--ink-2);
+  font-family: var(--font-serif);
+  font-style: normal;
+}
+
+/* A paragraph inside a part: its number, then its first words in the author's type. */
+.fold > .fold__body > .qsp__para {
+  margin-left: 1.7rem;
+}
+
+.qsp__para .fold__head {
+  grid-template-columns: 0.7rem 4.5rem minmax(0, 1fr);
+}
+
+.qsp__para .fold__title {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.qsp__para .fold__sample {
+  font-family: var(--font-serif);
+}
+
+/* Open, the paragraph's words stay, because its questions are about them. */
+.qsp__para[data-open] > .fold__h .fold__sample {
+  display: block;
+  color: var(--ink);
+}
+
+.qsp__para .qsp__list {
+  margin-left: calc(0.7rem + 4.5rem + 2 * var(--space-4));
+}
+
+.qsp__part {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.qsp__group + .qsp__group {
+  margin-top: var(--space-5);
+}
+
+.qsp__place-group {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-left: 0.5rem;
+}
+
+.qsp__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qsp__row {
+  display: block;
+  max-width: 46rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--radius-s);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.qsp__source {
+  max-width: 46rem;
+  margin: 0 0.5rem 0.45rem;
+  text-decoration: none;
+}
+
+.qsp__guides {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 0 var(--space-5);
+}
+
+.fold .qsp__guides {
+  margin-left: calc(0.5rem + 0.7rem + var(--space-4));
+}
+
+.qsp__guides a {
+  padding: 0.4rem 0;
+}
+
+.qsp__guides a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.qsp__clip .qsp__row {
+  display: grid;
+  max-width: 60rem;
+}
+
+@media (max-width: 52em) {
+  .fold > .fold__body > .qsp__para,
+  .fold .qsp__guides {
+    margin-left: 0;
   }
-  .qsp .dis__head {
-    min-height: 2.75rem;
-    color: var(--lit);
+
+  .qsp__para .fold__head {
+    grid-template-columns: 0.7rem minmax(0, 1fr);
   }
-  .qsp .dis + .qsp__tools {
-    margin-top: var(--space-2);
+
+  .qsp__para .qsp__list {
+    margin-left: calc(0.7rem + var(--space-4));
+  }
+
+  .qsp__place-group {
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40em) {
+  .qsp__filter {
+    flex-basis: 100%;
+  }
+
+  /* The words say what they choose between. */
+  .qsp__kinds > span {
+    display: none;
+  }
+
+  .qsp__kinds .picks {
+    margin-left: -0.45rem;
   }
 }

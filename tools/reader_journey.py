@@ -25,55 +25,129 @@ STATE = """() => ({
   essay: document.querySelector('.essay__title')?.textContent,
 })"""
 
+def check_picture(browser):
+    """The page the site opens on: every answer has its thread, a question opens in place, and every way in and out works."""
+    drawn = """() => {
+      const box = e => e.getBoundingClientRect();
+      const rows = [...document.querySelectorAll(".answers tr[data-point]")];
+      const ends = [...document.querySelectorAll(".threads")].flatMap(side => [...side.querySelectorAll(".thread")].map(thread => {
+        const line = thread.querySelector(".thread__ink");
+        const at = line.getPointAtLength(line.getTotalLength()).matrixTransform(line.getScreenCTM());
+        const words = box(document.querySelector(`tr[data-point="${thread.dataset.point}"] .answer[data-essay="${side.dataset.essay}"] .answer__says`));
+        return Math.abs(at.y - (words.top + words.bottom) / 2);
+      }));
+      return { rows: rows.length, threads: ends.length, off: Math.max(...ends), strokes: document.querySelectorAll(".strokes rect").length,
+        bottom: box(rows.at(-1)).bottom, wide: document.documentElement.scrollWidth - innerWidth };
+    }"""
+    errors = []
+    for width, height in ((1280, 720), (1440, 900), (2560, 1440)):
+        page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        try:
+            page.goto(URL)
+            page.wait_for_selector(".thread[data-point]")
+            page.evaluate("document.fonts.ready")
+            page.wait_for_timeout(500)
+            got = page.evaluate(drawn)
+            silent = page.locator(".answers .answer[data-absent]").count()
+            assert got["rows"] == 18 and got["threads"] == 2 * got["rows"] - silent and silent == 7, got
+            assert got["off"] < 1.5 and got["bottom"] < height and got["wide"] <= 0, got
+        finally:
+            page.close()
+    page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    try:
+        page.goto(URL)
+        page.wait_for_selector(".thread[data-point]")
+        page.locator(".ask-of button").first.focus()
+        for _ in range(3):
+            page.keyboard.press("ArrowDown")
+        page.keyboard.press("Enter")
+        opened = page.locator(".answers tr[data-open]").get_attribute("data-point")
+        assert page.locator(".face__quote").count() == 2 and page.url.endswith(f"#/compare?r={opened}")
+        # Tab goes from the question to Amodei's sentence, to OpenAI's, then to the opener for the rest.
+        for stop in ('.face__quote[href*="/read/amodei/"]', '.face__quote[href*="/read/openai/"]', ".opened__rest button"):
+            page.keyboard.press("Tab")
+            assert page.locator(stop + ":focus").count() == 1, stop
+        assert page.evaluate("[...document.querySelectorAll('h1, h2')][0].tagName") == "H1"
+        page.locator(".answers tr[data-open] .ask-of button").focus()
+        # The other questions stay on the page, one line each, and any of them opens with one press or an arrow key.
+        tops = "[...document.querySelectorAll('.answers tr[data-point]')].map(row => row.getBoundingClientRect().top)"
+        assert min(b - a for a, b in zip(page.evaluate(tops), page.evaluate(tops)[1:])) >= 23.5
+        page.locator(".answers tr[data-point] .answer__says").last.click()
+        assert page.locator(".answers tr[data-open]").count() == 1
+        page.keyboard.press("ArrowUp")
+        assert page.locator(".answers tr[data-open]").get_attribute("data-point") != opened
+        page.keyboard.press("Escape")
+        assert not page.locator(".answers tr[data-open]").count()
+        page.locator(f'.ask-of button[data-id="{opened}"]').focus()
+        page.keyboard.press("Enter")
+        # The opener shows every sentence and source under the question and stays where it was; Back finds it so.
+        rest = page.locator(".opened__rest button")
+        before = rest.bounding_box()["y"]
+        rest.click()
+        assert abs(rest.bounding_box()["y"] - before) < 2
+        assert page.locator(".face__quote").count() > 2 and page.locator(".opened__links .comparison-link").count() == 2
+        page.locator(".opened__more .face__quote").first.click()
+        page.wait_for_url(f"**/#/read/*/*?v=compare&r={opened}")
+        page.go_back()
+        page.locator(".opened__more .face__quote").first.wait_for()
+        # An address opens its question and brings all of it into view, on a wide page and a narrow one.
+        for width, height in ((1440, 900), (2000, 1040), (390, 844)):
+            page.set_viewport_size({"width": width, "height": height})
+            for point in ("competition-with-leaders", "cautious-companies", "competition-and-safety"):
+                page.goto("about:blank")
+                page.goto(URL + "/#/compare?r=" + point)
+                page.wait_for_function("""() => {
+                  const row = document.querySelector('.answers tr[data-open]')?.getBoundingClientRect();
+                  const under = document.querySelector('.opened')?.getBoundingClientRect();
+                  return under && row.top >= document.querySelector('.topbar').offsetHeight && (row.top < innerHeight * 0.4 || under.bottom <= innerHeight);
+                }""")
+        # The last address is of a question that was merged into another.
+        assert page.locator("#cmp-competition-with-leaders[data-open]").count() == 1
+        page.set_viewport_size({"width": 1440, "height": 900})
+        page.goto(URL)
+        page.wait_for_selector(".thread[data-point]")
+        mark = page.locator('.strokes[data-essay="openai"] rect').nth(9)
+        sentence, at = mark.get_attribute("data-sid"), mark.bounding_box()
+        page.mouse.move(at["x"] + 4, at["y"] + at["height"] / 2)
+        page.locator(".face__peek").wait_for()
+        page.mouse.click(at["x"] + 4, at["y"] + at["height"] / 2)
+        page.wait_for_url(f"**/#/read/openai/{sentence}")
+    finally:
+        page.close()
+    assert not errors, errors
+    print("picture     ", "18 questions, 29 threads, three sizes; keys, quotations, all the passages, addresses and a sentence")
+
+
 def check_graph_ports(browser):
-    """Measure the painted wire ends in screen space, including the arrow tips."""
+    """Every line joins its card to the claim in the middle, and no pointing moves the drawing."""
     ports = """root => {
-      const targets = [...root.querySelectorAll('.lg__group[data-side="after"]')];
-      const subject = root.querySelector(".lg__subject").getBoundingClientRect();
-      const reasons = [...root.querySelectorAll('.lg__group[data-side="before"]')];
+      const box = e => e.getBoundingClientRect();
+      const subject = box(root.querySelector(".lg__subject"));
+      const cards = [...root.querySelectorAll(".lg__card[data-side]")];
       const wires = [...root.querySelectorAll(".lg__wires g")];
-      const peer = root.querySelector('.lg__group[data-side="beside"]').getBoundingClientRect();
-      if (reasons.length !== 1 || targets.length !== 2 || wires.length !== 4)
-        throw new Error("Expected three arrows and a cross-essay link");
-      const projected = path => path.getPointAtLength(0).matrixTransform(path.getScreenCTM());
-      return wires.flatMap((wire, index) => {
-        const line = wire.querySelector(".wire");
-        const tail = projected(line);
-        if (line.dataset.rel === "comparison") {
-          if (wire.querySelector(".wire-head")) throw new Error("A comparison must not imply direction");
-          const end = line.getPointAtLength(line.getTotalLength()).matrixTransform(line.getScreenCTM());
-          return [Math.abs(tail.y - subject.bottom), Math.abs(tail.x - subject.left - subject.width / 2),
-                  Math.abs(end.y - peer.top), Math.abs(end.x - peer.left - peer.width / 2)];
-        }
-        const tip = projected(wire.querySelector(".wire-head"));
-        if (index < reasons.length) {
-          const reason = reasons[index].getBoundingClientRect();
-          return [Math.abs(tail.x - reason.right), Math.abs(tip.x - subject.left),
-            Math.abs(tail.y - (reason.top + reason.height / 2)),
-            Math.max(0, subject.top - tip.y, tip.y - subject.bottom)];
-        }
-        const target = targets[index - reasons.length].getBoundingClientRect();
-        return [Math.abs(tail.x - subject.right), Math.abs(tip.x - target.left),
-          Math.abs(tip.y - (target.top + target.height / 2)),
-          Math.max(0, subject.top - tail.y, tail.y - subject.bottom)];
+      if (wires.length !== cards.length) throw new Error("Expected one line for each card");
+      const at = (line, length) => line.getPointAtLength(length).matrixTransform(line.getScreenCTM());
+      const off = (p, r) => Math.hypot(Math.max(r.left - p.x, 0, p.x - r.right), Math.max(r.top - p.y, 0, p.y - r.bottom));
+      return wires.map(wire => {
+        const line = wire.querySelector(".wire:not([data-ours])");
+        // The end at the card is dashed where the author does not state the link.
+        const dashed = wire.querySelector(".wire[data-ours]");
+        const from = at(dashed ?? line, 0);
+        const card = cards.reduce((a, b) => off(from, box(a)) <= off(from, box(b)) ? a : b);
+        if (!!dashed === (card.dataset.basis === "stated")) throw new Error("The dash and the origin of the link differ: " + card.textContent);
+        return Math.max(off(from, box(card)), off(at(line, line.getTotalLength()), subject));
       });
     }"""
-    for width, height, motion in [(1280, 790, "reduce"), (1440, 860, "reduce"), (2560, 1236, "reduce"), (1440, 860, "no-preference")]:
+    sizes = [(390, 844, "reduce"), (1280, 790, "reduce"), (1440, 860, "reduce"), (2560, 1236, "reduce"), (1440, 860, "no-preference")]
+    for width, height, motion in sizes:
         page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion=motion)
         try:
-            page.goto(URL + "/#/read/amodei", wait_until="domcontentloaded")
-            page.locator(".s[data-s]").nth(6).click()
-            # The graph is its own tab beside Context.
-            page.get_by_role("tab", name="Graph").click()
+            page.goto(URL + "/#/read/amodei/case-for-pacing.s04?v=graph", wait_until="domcontentloaded")
             graph = page.locator(".lg__world")
-            subject = graph.locator(".lg__subject", has_text="Choices can reduce AI risk")
+            subject = graph.locator(".lg__subject", has_text="AI should slow down enough to be built safely")
             subject.wait_for()
-            graph.locator(".wire-head").nth(2).wait_for(state="attached")
-            assert graph.locator(".lg__group .claim__title").all_text_contents() == [
-                "AI can help people find and fix faults", "People must stay in control of the future",
-                "Stronger models can be harder to monitor",
-                "AI should be built with time for safety", "A company can encourage rivals to be safer",
-            ]
             page.evaluate("document.fonts.ready")
 
             def attached():
@@ -82,33 +156,29 @@ def check_graph_ports(browser):
                 assert max(distances) < 1.5, (width, motion, distances)
 
             attached()
-            for key in ["+", "+", "-", "0"]:
-                before = graph.evaluate("el => getComputedStyle(el).transform")
-                subject.press(key)
-                attached()
-                assert graph.evaluate("el => getComputedStyle(el).transform") != before
+            cards = graph.locator(".lg__card[data-side]")
+            assert cards.count() == 3, "Three linked claims stand first"
+            sizes_seen = graph.evaluate("g => [...g.querySelectorAll('.claim__title, .lg__label')].map(e => parseFloat(getComputedStyle(e).fontSize))")
+            assert min(sizes_seen) >= 16, (width, sizes_seen)
             resting = subject.bounding_box()
-            for card in graph.locator(".lg__group .claim").all():
+            for card in cards.all():
                 card.hover()
                 attached()
                 box = subject.bounding_box()
                 assert all(abs(box[k]-resting[k]) < 1 for k in ["x","y","width","height"]), (width, motion, resting, box)
-            # Some claims have two groups below the subject. Both must be
-            # attached to it and the cross-essay line must be distinguishable.
+            page.locator(".dock__more").click()
+            assert cards.count() > 3
+            attached()
+            page.locator(".dock__more").click()
+            assert cards.count() == 3
+            # A claim opened from an address, with one claim of the other essay and one beside it.
             page.goto(URL + "/#/read/openai/oa-measurement.s02?c=oa-monitorability")
-            graph.locator(".wire[data-rel=comparison]").wait_for(state="attached")
-            graph.locator(".wire[data-rel=complements]").wait_for(state="attached")
-            for key in ["0", "+", "-"]:
-                graph.locator(".lg__subject").press(key)
-                page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
-                for group, rel in [("compare", "comparison"), ("beside", "complements")]:
-                    bounds = graph.locator(f'[data-group="{group}"]').bounding_box()
-                    end = graph.locator(f".wire[data-rel={rel}]").evaluate("""path => {
-                      const tip = path.getPointAtLength(path.getTotalLength()).matrixTransform(path.getScreenCTM());
-                      return [tip.x, tip.y];
-                    }""")
-                    assert abs(end[0] - bounds["x"] - bounds["width"] / 2) < 1.5
-                    assert abs(end[1] - bounds["y"]) < 1.5
+            page.locator(".lg__subject").wait_for()
+            page.locator(".wire[data-rel=comparison]").first.wait_for(state="attached")
+            if page.locator(".dock__more[aria-expanded=false]").count():
+                page.locator(".dock__more").click()
+            page.locator(".lg__card[data-side=beside]:not([data-compare])").first.wait_for()
+            attached()
             print("connected graph", {"width": width, "height": height, "motion": motion})
         finally:
             page.close()
@@ -121,6 +191,8 @@ def check_sentence_marks(browser):
         page.goto(URL + "/#/read/amodei/september-plan.s02")
         sentence = '.s[data-s="september-plan.s02"]'
         page.locator(sentence + "[data-follow]").wait_for()
+        # The glossary's underlines arrive after the essay's text.
+        page.locator(sentence + " .term").first.wait_for()
         page.evaluate("document.fonts.ready")
         check = """s => {
             const css = getComputedStyle(s), mark = getComputedStyle(s, "::before");
@@ -241,9 +313,10 @@ def check_reading_space(browser):
     phone = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True, reduced_motion="reduce")
     try:
         phone.goto(URL + "/#/read/amodei")
-        phone.locator(".context__lead").wait_for()
+        phone.locator(".essay .s").first.wait_for()
         phone.evaluate("document.fonts.ready")
-        summary = phone.get_by_role("button", name="In short", exact=False)
+        assert not phone.locator(".pane").count(), "An essay opens on a phone with its notes shut"
+        summary = phone.get_by_role("button", name="-point summary", exact=False)
         assert summary.get_attribute("aria-expanded") == "false"
         summary.tap()
         phone.locator(".inshort__list a").first.wait_for()
@@ -253,6 +326,9 @@ def check_reading_space(browser):
             if url:
                 phone.goto(url)
                 phone.locator(".ask[data-open]").wait_for()
+            else:
+                phone.locator(".essay .s").first.tap()
+                phone.locator(".context__lead").wait_for()
             phone.wait_for_function("""() => {
               const s = document.querySelector(".s[data-pin], .s[data-follow]");
               if (!s) return false;
@@ -274,6 +350,62 @@ def check_reading_space(browser):
         phone.locator(".pane__map").tap()
         phone.wait_for_selector('.map-card[data-selected][data-claim="review-time"]')
         print("reading space", "explanation, answer, return, Graph tab and phone selection")
+    finally:
+        phone.close()
+
+
+def check_phone_back(browser):
+    """On a phone Back closes what was opened last, then goes to the page before, then leaves the site."""
+    phone = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True, reduced_motion="reduce")
+    try:
+        def back():
+            phone.evaluate("history.back()")
+
+        def shut(selector):
+            phone.wait_for_function("s => !document.querySelector(s)", arg=selector)
+
+        phone.goto(URL + "/#/read/amodei/recursive-speed-limit.s07")
+        phone.wait_for_selector(".pane .context__lead")
+        phone.wait_for_function("history.state && history.state.layers === 's'")
+        first = phone.evaluate("history.length")
+        # Another sentence, with the notes open, takes the entry in hand.
+        phone.locator('.essay .s[data-s="recursive-speed-limit.s06"]').first.tap()
+        phone.wait_for_selector('.s[data-pin][data-s="recursive-speed-limit.s06"]')
+        assert phone.evaluate("history.length") == first
+        at = phone.evaluate("scrollY")
+        back()
+        shut(".pane")
+        assert phone.evaluate("scrollY") == at, "Closing the notes leaves the essay where it was"
+        # The tap that closes the menu does not reach the sentence under it.
+        phone.evaluate("scrollTo(0, 0)")
+        phone.locator(".topbar__more").tap()
+        phone.wait_for_selector(".topbar-menu")
+        phone.touchscreen.tap(60, 700)
+        shut(".topbar-menu")
+        phone.wait_for_timeout(300)
+        assert not phone.locator(".pane").count(), "The first tap outside a menu only closes it"
+        # The map, a claim, its sentence in the essay, and all the way back.
+        phone.locator('.topbar__view[data-view="map"]').tap()
+        phone.locator('.map-card[data-claim="risk-shapeable"]').tap()
+        phone.wait_for_selector(".map-panel--claim")
+        phone.wait_for_function("history.state && history.state.layers === 's'")
+        assert not phone.locator(".essay-switch:visible").count(), "One switch between the essays on the map"
+        phone.locator(".map-panel__quote").first.tap()
+        phone.wait_for_selector(".pane .context__lead")
+        assert phone.locator(".wayback").get_attribute("aria-label") == "Back to the Reasoning map"
+        phone.wait_for_function("history.state && history.state.layers === 's'")
+        back()
+        shut(".pane")
+        assert phone.evaluate("location.hash").startswith("#/read/amodei")
+        back()
+        phone.wait_for_selector(".map-panel--claim")
+        back()
+        shut(".map-panel")
+        assert phone.evaluate("location.hash") == "#/map"
+        back()
+        phone.wait_for_selector(".essay .s")
+        assert not phone.locator(".pane").count()
+        print("phone        Back closes, then goes back; the menu's tap; the way from the map")
     finally:
         phone.close()
 
@@ -301,7 +433,7 @@ def check_loading_answer(browser):
 
         page.route(data + index["oa-benefits.s02"]["path"], before_reply)
         page.goto(URL + "/#/read/openai/oa-benefits.s02?q=6")
-        answer = page.locator(".ask[data-open]", has_text="Could a change in teaching")
+        answer = page.locator(".ask[data-open]", has_text="Does the way pupils use an AI tutor")
         answer.wait_for()
         assert observations == [(0, 1)], "The loading pane must not show an answer from the previous sentence"
         assert answer.locator(".snote__source").count() == 2
@@ -311,6 +443,14 @@ def check_loading_answer(browser):
         print("slow answer  correct sentence and both sources")
     finally:
         page.close()
+
+
+def show_all(page):
+    """Open everything there is on the open question of the Compare page, unless it is shown already."""
+    page.locator(".opened__rest button").wait_for()
+    closed = page.locator(".opened__rest button[aria-expanded=false]")
+    if closed.count():
+        closed.click()
 
 
 def open_records(scope):
@@ -354,77 +494,71 @@ def check_passage_retry(browser):
 
 
 def check_folded_map(browser):
-    """The map opens folded, a card and the switch unfold it, and a link to a deep claim shows it."""
+    """The map opens on each conclusion and its reasons; opening a claim keeps its place, crosses no words and closes exactly."""
     page = browser.new_page(viewport={"width": 1600, "height": 900}, reduced_motion="reduce")
     try:
-        cards = page.locator(".map-world .map-card")
+        titles = page.locator(".map-world .map-card")
         page.goto(URL + "/#/map")
-        page.locator(".map-tree-head").first.wait_for()
-        opening = cards.count()
+        page.evaluate("localStorage.removeItem('fer-map-esc')")
+        page.reload()
+        titles.first.wait_for()
+        opening = titles.count()
         assert opening < 25, opening
-        cut = page.evaluate("""() => [...document.querySelectorAll('.map-world .map-card .claim__title')]
-          .filter(t => t.scrollWidth > t.clientWidth + 1).length""")
-        assert cut == 0, cut
-        # Each essay is a tree: every claim hangs from one claim, so the counts on the folded cards
-        # and the cards on show add up to every claim, and each group of claims has its heading.
-        folded = page.evaluate("""() => [...document.querySelectorAll('.map-card[data-fold=closed] .map-card__fold')]
-          .reduce((sum, m) => sum + Number(m.textContent), 0)""")
-        assert opening + folded == 74, (opening, folded)
+        # With nothing open every claim is on the page once: a title, or a short line beside the title it is folded under.
+        counted = "() => document.querySelectorAll('.map-world .map-card').length + document.querySelectorAll('.map-world .map-mark').length"
+        assert page.evaluate(counted) == 74, page.evaluate(counted)
         headings = set(page.locator(".map-group").all_text_contents())
-        assert headings and headings <= {"Supported by", "Motivated by", "Caveats", "Examples", "Answered by", "Goes with"}, headings
-        tidy = """() => { const over = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
-          const cards = [...document.querySelectorAll('.map-world .map-card')].map(c => c.getBoundingClientRect());
-          const heads = [...document.querySelectorAll('.map-group')].map(c => c.getBoundingClientRect());
-          let bad = 0; cards.forEach((c, i) => { cards.forEach((d, j) => { if (j > i && over(c, d) > 1) bad++; }); heads.forEach(h => { if (over(c, h) > 1) bad++; }); });
-          return bad; }"""
-        assert page.evaluate(tidy) == 0
-        # A marker unfolds the claims under its card without selecting it, and folds them again.
-        marker = page.locator(".map-world .map-card[data-fold=closed] .map-card__fold").first
-        claim = marker.locator("xpath=..").get_attribute("data-claim")
-        marker.click()
-        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length > n", arg=opening)
-        assert page.url.endswith("#/map") and not page.locator(".map-panel").count()
-        page.locator(f'.map-card[data-claim="{claim}"] .map-card__fold').click()
-        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length === n", arg=opening)
+        assert headings and headings <= {"Supported by", "Motivated by", "Motivates", "Ways to do it", "Parts of it", "Limited by", "Examples"}, headings
+        # Faults: text on text, text cut at a side, or a line through a word.
+        faults = """() => { const cv = document.querySelector('.map-canvas'), view = cv.getBoundingClientRect(), text = [], bad = [];
+          for (const el of document.querySelectorAll('.map-card__t > span, .map-word > span, .map-group, .map-essay, .map-meet > *')) {
+            const range = document.createRange(); range.selectNodeContents(el);
+            for (const r of range.getClientRects()) if (r.width > 1) text.push({ says: el.textContent, l: r.left, r: r.right, t: r.top + 3, b: r.bottom - 3 }); }
+          text.forEach((a, i) => { if (a.l < view.left - 1 || a.r > view.left + cv.clientWidth + 1) bad.push('cut: ' + a.says);
+            text.forEach((b, j) => { if (j > i && a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1) bad.push(a.says + ' / ' + b.says); }); });
+          const from = document.querySelector('.map-lines').getBoundingClientRect();
+          for (const path of document.querySelectorAll('.map-lines path')) for (let d = 0, n = path.getTotalLength(); d <= n; d += 4) {
+            const p = path.getPointAtLength(d), x = p.x + from.left, y = p.y + from.top;
+            for (const t of text) if (x > t.l - 1 && x < t.r + 1 && y > t.t && y < t.b) bad.push('line through ' + t.says); }
+          return [...new Set(bad)]; }"""
+        assert not page.evaluate(faults), page.evaluate(faults)
+        where = """() => [...document.querySelectorAll('.map-world .map-card')].map(c => { const r = c.getBoundingClientRect(); return [c.dataset.claim, Math.round(r.left), Math.round(r.top)]; })"""
+        rest = page.evaluate(where)
         # The switch shows every claim of both essays, and folds the map back.
         switch = page.get_by_role("switch", name="All claims")
         switch.click()
         page.wait_for_function("document.querySelectorAll('.map-world .map-card').length === 74")
-        assert switch.get_attribute("aria-checked") == "true"
-        assert page.evaluate(tidy) == 0 and not page.locator(".map-card[data-fold=closed]").count()
+        assert switch.get_attribute("aria-checked") == "true" and not page.evaluate(faults)
         switch.click()
         page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length === n", arg=opening)
-        # A link to a claim far down the argument opens on it, with every claim it links to on show.
+        assert page.evaluate(where) == rest, [each for each in zip(rest, page.evaluate(where)) if each[0] != each[1]]
+        # A link to a claim far down the argument opens on it, with the words of every link it has.
         page.goto(URL + "/#/map?c=oa-monitorability&v=links")
         page.locator('.map-card[data-selected][data-claim="oa-monitorability"]').wait_for()
-        rows = page.locator(".map-conn").count()
-        assert rows and page.locator(".map-word").count() == rows, (rows, page.locator(".map-word").count())
-        # What a selected claim puts on show lasts only while it is selected. Selecting a claim
-        # adds the claims under it and the claims it links to, each with only the chain it hangs
-        # from; the whole drawing stays inside the canvas beside the panel; the counts still add
-        # up; and Esc, Close or a click on the ground leaves the map as it was.
+        # Every link in the panel is on the map: over a line of its own, or under a heading that says how the claim hangs.
+        named = page.locator(".map-conn__title").all_text_contents()
+        shown = page.evaluate("[...document.querySelectorAll('.map-world .map-card, .map-world .map-word__name')].map(e => e.innerText.replace(/\\s+/g, ' ').trim())")
+        shown_text = " | ".join(shown)
+        assert named and all(name in shown_text for name in named), (named, shown)
+        # What a selected claim puts on show lasts only while it is selected: Esc, Close or a click on
+        # the ground puts every claim back where it stood.
         page.goto(URL + "/#/map")
-        page.evaluate("localStorage.removeItem('fer-map-esc')")
-        page.reload()
-        page.locator(".map-tree-head").first.wait_for()
+        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length === n", arg=opening)
         say = page.locator(".map-head__say")
+        page.mouse.move(5, 5)
         guide = say.inner_text()
-        assert not guide.startswith("Press") and not page.locator(".map-head__fold").count(), guide
-        whole = """() => { const cv = document.querySelector('.map-canvas').getBoundingClientRect();
-          return [...document.querySelectorAll('.map-world .map-card')].map(c => c.getBoundingClientRect())
-            .filter(r => r.left < cv.left - 1 || r.right > cv.right + 1 || r.top < cv.top - 1 || r.bottom > cv.bottom + 1).length; }"""
-        counted = """() => document.querySelectorAll('.map-world .map-card').length + [...document.querySelectorAll('.map-card[data-fold=closed] .map-card__fold')]
-          .reduce((sum, m) => sum + Number(m.textContent), 0)"""
+        assert not guide.startswith("Press"), guide
         seen = []
         for claim, leave in [("speed-pressure", "key"), ("risk-shapeable", "close"), ("prototypes-provisional", "ground")]:
+            before = [each[0] for each in rest]
             page.locator(f'.map-world .map-card[data-claim="{claim}"]').click()
             page.locator(f'.map-card[data-selected][data-claim="{claim}"]').wait_for()
-            page.wait_for_timeout(700)
-            during = cards.count()
-            assert opening < during < 40, (claim, during)
-            assert page.evaluate(counted) == 74, (claim, page.evaluate(counted))
-            assert page.evaluate(whole) == 0 and page.evaluate(tidy) == 0, claim
-            seen.append((claim, during, say.inner_text()[:26]))
+            page.mouse.move(5, 5)
+            page.wait_for_timeout(200)
+            assert not page.evaluate(faults), (claim, page.evaluate(faults))
+            order = [each[0] for each in page.evaluate(where) if each[0] in before]
+            assert order == [each for each in before if each in order], claim
+            seen.append((claim, titles.count(), say.inner_text()[:26]))
             if leave == "key":
                 page.keyboard.press("Escape")
             elif leave == "close":
@@ -432,48 +566,36 @@ def check_folded_map(browser):
             else:
                 box = page.locator(".map-canvas").bounding_box()
                 page.mouse.click(box["x"] + box["width"] - 6, box["y"] + box["height"] - 6)
-            page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length === n", arg=opening)
-            assert page.url.endswith("#/map") and not page.locator(".map-panel").count()
+            page.locator(".map-panel").wait_for(state="detached")
+            assert page.url.endswith("#/map"), page.url
+            assert page.evaluate(where) == rest, (claim, [each for each in zip(rest, page.evaluate(where)) if each[0] != each[1]])
+        # The line about Esc is there until the key has been used twice.
+        assert seen[0][2].startswith("Press Esc to close this"), seen
         # Stepping from a claim to one under it keeps the claims beside that one on show.
         page.locator('.map-world .map-card[data-claim="common-rules"]').click()
         page.locator('.map-card[data-selected][data-claim="common-rules"]').wait_for()
         page.locator('.map-world .map-card[data-claim="voluntary-coordination"]').click()
         page.locator('.map-card[data-selected][data-claim="voluntary-coordination"]').wait_for()
-        page.wait_for_timeout(500)
         for claim in ("liability-retained", "state-federal-floor"):
             assert page.locator(f'.map-world .map-card[data-claim="{claim}"]').count() == 1, claim
-        assert page.evaluate(counted) == 74 and page.evaluate(whole) == 0 and page.evaluate(tidy) == 0
+        assert not page.evaluate(faults), page.evaluate(faults)
         page.locator(".map-panel__close").click()
         page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length === n", arg=opening)
-        # The line about Esc is there until the key has been used twice. A card unfolded by hand
-        # stays unfolded when a claim opened after it closes, and Fold back or Esc folds it away.
-        assert seen[0][2].startswith("Press Esc to close this"), seen
-        marker = page.locator(".map-world .map-card[data-fold=closed] .map-card__fold").first
-        marker.click()
-        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length > n", arg=opening)
-        by_hand = cards.count()
-        page.locator(".map-head__fold").wait_for()
-        assert say.inner_text().startswith("Press Esc to fold the map back"), say.inner_text()
-        page.locator('.map-world .map-card[data-claim="speed-pressure"]').click()
-        page.locator('.map-card[data-selected][data-claim="speed-pressure"]').wait_for()
-        page.keyboard.press("Escape")
-        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length === n", arg=by_hand)
-        assert say.inner_text().startswith(guide), say.inner_text()
-        page.keyboard.press("Escape")
-        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card').length === n", arg=opening)
-        assert not page.locator(".map-head__fold").count() and say.inner_text() == guide
-        # The list of points leaves the map folded; pointing at a point lights cards on show.
-        page.get_by_role("switch", name="Links between the essays").click()
+        # The arrow keys go from title to title.
+        page.locator('.map-card[data-claim="common-rules"]').focus()
+        page.keyboard.press("ArrowDown")
+        page.keyboard.press("ArrowUp")
+        assert page.evaluate("document.activeElement.dataset.claim") == "common-rules"
+        # The list of points leaves the map as it is; pointing at a point lights its claims.
+        page.locator(".map-middle button").click()
         page.locator(".map-row").first.wait_for()
-        page.wait_for_timeout(600)
-        assert cards.count() == opening and page.evaluate(whole) == 0, cards.count()
-        greyed = page.locator(".map-world .map-card[data-dimmed]").count()
+        assert titles.count() == opening, titles.count()
         page.locator(".map-row").first.hover()
-        page.wait_for_function("n => document.querySelectorAll('.map-world .map-card[data-dimmed]').length > n", arg=greyed)
-        assert cards.count() == opening and page.locator(".map-world .map-card[data-lit]").count()
+        page.locator(".map-world .map-card[data-lit]").first.wait_for()
+        assert titles.count() == opening and page.locator(".map-world .map-card[data-dimmed]").count()
         page.keyboard.press("Escape")
         page.locator(".map-panel").wait_for(state="detached")
-        print("folded map  opens on", opening, "of 74 claims; marker, switch and a deep link unfold it;", seen, "fold back on Esc, Close and a click on the ground")
+        print("folded map  opens on", opening, "of 74 claims;", seen, "back in place on Esc, Close and a click on the ground")
     finally:
         page.close()
 
@@ -491,11 +613,11 @@ def check_pointed_link(browser):
         left = panel.evaluate("p => p.scrollTop")
         ground = page.locator(".map-canvas").bounding_box()
         seen = []
-        for words, other, says in [
-            ("Motivates · other labs can copy", "A company can encourage rivals to be safer", "Amodei makes this link."),
-            ("They differ: what the observer sees", "Stronger models can be harder to monitor", "What should guide crossing the first capability threshold?"),
+        for to, words, other, says in [
+            ("race-to-top", "Motivates", "A company can encourage rivals to be safer", "Amodei makes this link."),
+            ("oa-monitoring-trend", "They want different things: Amodei wants to look inside models, OpenAI finds that harder", "Models have become harder to monitor", "Must labs be able to monitor a model before going further?"),
         ]:
-            page.locator(".map-word", has_text=words.split(" · ")[-1].split(": ")[-1]).hover()
+            page.locator(f'.map-word[data-to="{to}"]').hover()
             view = page.locator(".map-panel--pointed")
             view.locator(".map-pointed__rel", has_text=words).wait_for()
             # The selected claim keeps its place as the title; the claim at the other end follows as a card.
@@ -505,7 +627,6 @@ def check_pointed_link(browser):
             assert view.locator(".map-panel__quotes .quote").count() and not view.locator(".map-tabs").count()
             # Nothing in the view is a control except Close, and the map says the link once, in the panel.
             assert view.locator("button, a").count() == 1 and view.evaluate("p => p.scrollTop") == 0
-            assert page.locator(".map-caption").inner_text().strip() == ""
             assert page.locator(".map-word[data-hot]").count() == 1
             seen.append(words)
         # The pointer leaves the link: the claim's own panel is back where the reader left it.
@@ -513,15 +634,15 @@ def check_pointed_link(browser):
         page.locator(".map-panel--pointed").wait_for(state="detached")
         panel.locator(".map-tabs").wait_for()
         assert panel.evaluate("p => p.scrollTop") == left, (panel.evaluate("p => p.scrollTop"), left)
-        # The card at a link's other end shows the same link. A row under Links picks the link out
+        # The claim at a link's other end shows the same link. A row under Links picks the link out
         # on the map and leaves the panel on the claim.
-        page.locator('.map-world .map-card[data-claim="race-to-top"]').hover()
-        page.locator(".map-panel--pointed .map-pointed__rel", has_text="Motivates").wait_for()
+        page.locator('.map-world .map-card[data-claim="defensive-work"]').hover()
+        page.locator(".map-panel--pointed .map-pointed__rel", has_text="Is supported by").wait_for()
         page.mouse.move(ground["x"] + ground["width"] - 8, ground["y"] + ground["height"] - 8)
         page.locator(".map-panel--pointed").wait_for(state="detached")
         panel.get_by_role("tab", name="Links").click()
-        panel.locator(".map-conn").first.hover()
-        page.locator(".map-word[data-hot]").wait_for()
+        panel.locator(".map-conn", has_text="A company can encourage rivals to be safer").hover()
+        page.locator('.map-word[data-hot][data-to="race-to-top"]').wait_for()
         page.wait_for_timeout(400)
         assert not page.locator(".map-panel--pointed").count() and panel.locator(".map-conn[data-hot]").count() == 1
         print("pointed link ", seen, "claim panel back at", left)
@@ -538,21 +659,21 @@ def check_linked_views(browser):
                              ("oa-understanding-control", "oa-monitorability")]:
             here = URL + "/#/map?c=" + start + "&v=links"
             page.goto(here)
-            page.locator(".map-word", has_text="what a reviewer can see").click()
+            page.locator(f'.map-word[data-to="{other}"]').first.click()
             page.wait_for_url(here + "&link=" + other)
             panel = page.locator(".map-panel--link")
             panel.locator('[data-basis="reconstructed"]').wait_for()
-            assert page.locator(".map-world .map-card__author").all_text_contents() == ["OpenAI", "OpenAI"]
-            assert page.locator(".map-world .map-card").first.get_attribute("data-claim") == "oa-monitorability"
-            assert page.locator(".map-links .wire-head").count() == 1
-            assert not page.locator(".map-word[data-compare]").count()
+            assert panel.locator(".map-ends > a").all_text_contents() == ["The first threshold should test monitorability", "Even aligned AI may exceed human control"]
+            # The map stays, with both claims on it.
+            for claim in (start, other):
+                page.locator(f'.map-world .map-card[data-claim="{claim}"]').wait_for()
             assert panel.locator(".quote").count() == 2
             panel.locator(".snote__head").click()
             page.reload()
             panel.locator('.snote[data-open] .out[href$="#page=98"]').first.wait_for()
             page.keyboard.press("Escape")
             page.wait_for_url(here)
-            page.locator(".map-conn__read:focus", has_text="what a reviewer can see").wait_for()
+            page.locator(f'.map-conn__read:focus[href$="link={other}"]').wait_for()
         page.goto(URL + "/#/map?c=oa-monitorability&v=links&link=risk-shapeable")
         page.locator(".map-panel--claim").wait_for()
         assert not page.locator(".map-panel--link").count()
@@ -561,40 +682,35 @@ def check_linked_views(browser):
         pair = "safety-review-methods%3Eoa-standard-design"
         point_id = "applying-safety-rules"
         page.goto(URL + f"/#/map?r={point_id}&pair={pair}")
-        page.locator(".map-word[data-compare]").wait_for()
-        assert page.locator(".map-world .map-card__author").all_text_contents() == ["Amodei", "OpenAI"]
-        for width, height in [(2560, 1313), (320, 711), (531, 717)]:
+        # The whole map stays, with the two claims lit and one line between them, also at the old address
+        # that asked for the full map and at the one that asked for the pair alone.
+        ends = ["safety-review-methods", "oa-standard-design"]
+        lit = "[...document.querySelectorAll('.map-world .map-card:not([data-dimmed])')].map(c => c.dataset.claim)"
+        for width, height in [(2560, 1313), (1440, 900)]:
             page.set_viewport_size({"width": width, "height": height})
-            page.wait_for_function("""() => {
-              const bounds = document.querySelector(".map-canvas").getBoundingClientRect();
-              const cards = document.querySelectorAll(".map-world .map-card, .map-word");
-              if (cards.length !== 3) return false;
-              const [a, b, label] = [...cards].map(el => el.getBoundingClientRect());
-              const offset = a.right <= b.left ? a.right + b.left - label.left - label.right
-                                               : a.bottom + b.top - label.top - label.bottom;
-              return Math.abs(offset) < 2 && [...cards].every(el => {
-                const box = el.getBoundingClientRect();
-                return box.left >= bounds.left && box.right <= bounds.right &&
-                  box.top >= bounds.top && box.bottom <= bounds.bottom &&
-                  el.scrollHeight <= el.clientHeight + 2 && el.scrollWidth <= el.clientWidth + 2;
-              });
-            }""")
-        page.get_by_text("Show this link on the full map", exact=True).click()
-        page.locator(".map-tree-head").first.wait_for()
-        assert page.locator(".map-word").count() == 1
-        page.get_by_text("Focus on these two claims", exact=True).click()
-        page.locator(".map-word[data-compare]").click()
+            for extra in ("", "&context=1"):
+                page.goto("about:blank")
+                page.goto(URL + f"/#/map?r={point_id}&pair={pair}{extra}")
+                page.locator(".map-word").first.wait_for()
+                assert page.evaluate(lit) == ends, page.evaluate(lit)
+                assert page.locator(".map-word").count() == 1 and page.locator(".map-line--across").count() == 1
+                assert page.locator(".map-panel .map-panel__quotes").count() == 2
+        for width, height in [(320, 711), (531, 717)]:
+            page.set_viewport_size({"width": width, "height": height})
+            page.locator('.map-world .map-card[data-claim="safety-review-methods"]').wait_for()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator(".map-panel a[href*='compare?r=']").first.click()
         # Keep the editorial question separate from the dated accounts. Its
         # notes must lead to the precise passages and back to this same link.
-        page.locator(".pt .pair-test .dis__head").click()
+        page.locator(".opened .pair-test .dis__head").click()
         test_url = page.url
         assert test_url.endswith("&test=1")
         page.get_by_text("Show on the reasoning map", exact=True).click()
         page.locator(".map-panel .pair-test[data-open]").wait_for()
-        page.locator(".map-word[data-compare]").click()
+        page.locator(".map-panel a[href*='compare?r=']").first.click()
         page.wait_for_url(test_url)
         for i, pdf in enumerate((35, 85)):
-            note = page.locator(".pt .pair-test[data-open] li").nth(i)
+            note = page.locator(".opened .pair-test[data-open] li").nth(i)
             note.locator(f'a.out[href$="#page={pdf}"]').wait_for()
             note.locator('a[href*="/read/"]').click()
             opened = page.locator(".snote[data-open]")
@@ -602,13 +718,13 @@ def check_linked_views(browser):
             opened.get_by_role("link", name="Back to the comparison").click()
             page.wait_for_url(test_url)
         page.reload()
-        page.locator(".pt .pair-test[data-open] .dis__head").click()
-        open_records(page.locator(".pt"))
-        cited = page.locator(".pt .map-records .outside__date").evaluate_all(
+        page.locator(".opened .pair-test[data-open] .dis__head").click()
+        open_records(page.locator(".opened"))
+        cited = page.locator(".opened .map-records .outside__date").evaluate_all(
             "links => links.map(a => 'ev-' + new URLSearchParams(a.hash.split('?')[1]).get('e'))")
         assert {"ev-anthropic-alignment-risk-update-2026-12-10", "ev-openai-astra-instructions-2026-12-11",
                 "ev-anthropic-alignment-evaluations-2026-12-21"} <= set(cited), cited
-        page.locator(".pt .map-records li", has_text="21.57%").locator(".outside__date").click()
+        page.locator(".opened .map-records li", has_text="21.57%").locator(".outside__date").click()
         passage = page.locator(".ev__cited li[data-chosen]")
         passage.locator('a[href$="#page=85"]').wait_for()
         events = page.locator(".tlp__rows .ev").evaluate_all("rows => rows.map(row => row.id)")
@@ -652,9 +768,6 @@ def check_linked_views(browser):
         assert page.locator(".stl .ev").count() > original
         more.click()
         assert page.locator(".stl .ev").count() == original
-        page.locator(".stl__reading button").click()
-        lead = page.locator(".stl .ev[data-open] .ev__connection", has_text=page.locator(".stl__reading p").inner_text())
-        lead.wait_for()
         related.get_by_role("link", name="See all events on this subject").click()
         page.wait_for_url(topic_url)
         # Several links in one paragraph must return to their own sentences with the date open.
@@ -664,34 +777,39 @@ def check_linked_views(browser):
             assert "/" + sid + "?" in page.url
             page.go_back()
             page.wait_for_url(topic_url)
+        # With no event chosen, the one with the reading for the sentence is open in its place.
+        page.goto(URL + "/#/read/amodei/risk-is-shaped.s01?v=timeline")
+        page.locator(".stl .ev[data-open] .ev__connection", has_text="For this sentence.").wait_for()
         page.goto(URL + "/#/sources?s=ref-f9e9a266567f4114")
         page.wait_for_selector("#src-s-63d18346c1[data-open]")
         assert page.locator(".srow[data-open]").count() == 1
         page.goto(URL + "/#/map?c=oa-monitorability")
         page.wait_for_selector(".map-panel--claim")
-        page.get_by_role("switch", name="Links between the essays").click()
+        page.keyboard.press("Escape")
+        page.locator(".map-middle button").click()
         page.locator(".map-row", has_text="What work does each company").click()
         page.wait_for_selector(".map-conn[data-compare=company-pauses]")
         page.get_by_text("Read the comparison", exact=True).click()
-        point = page.locator("#cmp-company-pauses[data-open]")
+        point = page.locator("#cmp-company-pauses-open")
         page.wait_for_function("""() => {
           const top = document.querySelector('#cmp-company-pauses[data-open]')?.getBoundingClientRect().top;
           return top >= document.querySelector('.topbar').offsetHeight && top < innerHeight * 0.6;
         }""")
+        show_all(page)
         open_records(point)
         assert point.locator('a[href$="#page=24"]').count() == 1
         # Five blue links share this question. Only one singles out the footnote.
         links = point.locator(".pt__links")
-        links.get_by_role("link", name="access and workloads").click()
+        links.get_by_role("link", name="Anthropic limited use, OpenAI paused training").click()
         point.locator(".pair-test .dis__head").click()
-        restart = point.get_by_role("link", name="OpenAI reports an October restart", exact=True)
+        restart = point.get_by_role("link", name="OpenAI says it restarted frontier work on 1 October", exact=True)
         restart.wait_for()
         assert restart.evaluate("a => a.getClientRects().length === 1")
-        links.get_by_role("link", name="what kept running").click()
+        links.get_by_role("link", name="Only Amodei says which research continues during a delay").click()
         page.reload()
         assert "smaller-research-continues" in links.locator("a[aria-current]").get_attribute("href")
-        assert point.locator(".pt__quotes .quote").count() == 2
-        point.locator('a.quote[href*="oa-reported-pause.s02"]').click()
+        assert point.locator(".face__quote").count() == 2
+        point.locator('a.face__quote[href*="oa-reported-pause.s02"]').click()
         page.locator('.compare__row:first-child a.quote[href*="fn-8.s01"]').wait_for()
         page.keyboard.press("e")
         page.wait_for_url("**/read/amodei/fn-8.s01?v=compare&r=company-pauses&pair=*")
@@ -699,6 +817,7 @@ def check_linked_views(browser):
         page.locator('.essay-switch__option[data-essay="openai"][href*="pair="]').click()
         page.wait_for_url("**/read/openai/oa-reported-pause.s02?v=sources&r=company-pauses&pair=*")
         page.goto(URL + "/#/compare?r=company-pauses&pair=unknown")
+        show_all(page)
         assert "pair=" not in point.locator(".pt__links a[aria-current]").get_attribute("href")
         open_records(point)
         assert point.locator('a[href$="#page=24"]').count() == 1
@@ -707,9 +826,11 @@ def check_linked_views(browser):
         field.fill("Astra")
         page.wait_for_selector(".search__hit mark")
         assert page.locator(".search__hit").evaluate_all("rows => rows.every(row => row.querySelector('mark'))")
-        field.fill("same time as prediction")
+        field.fill("Did AI agents improve faster at the same time")
+        # The index arrives in parts; Enter opens the first match, so wait for the one meant.
+        page.locator('.search__hit[aria-selected="true"]', has_text="Did AI agents improve faster at the same time").wait_for()
         field.press("Enter")
-        page.locator(".ask[data-open]", has_text="METR researchers").wait_for()
+        page.locator(".ask[data-open]", has_text="METR’s researchers").wait_for()
         page.keyboard.press("/")
         field.fill("GPT-6.3 Astra System Card")
         page.locator(".search__hit", has_text="deploymentsafety.openai.com").first.click()
@@ -719,17 +840,17 @@ def check_linked_views(browser):
         # Follow each type of source occurrence, including the return path and a reload.
         source.locator(".srcnotes__filter input").fill("21.57")
         source.locator(".srcnotes__excerpt mark").first.wait_for()
-        source.locator(".srcnotes__filter input").fill("owns a process")
-        source.get_by_role("link", name="Checking who owns a process", exact=True).click()
+        source.locator(".srcnotes__filter input").fill("checking whose it was")
+        source.get_by_role("link", name="GPT-6.3 Astra checked who owned a program before stopping it", exact=True).click()
         note = page.locator(".snote[data-open]", has_text="AgentReplay")
         note.wait_for()
         assert "risk-is-shaped.s01%23astra-scope" in page.url
         page.reload()
         note.locator('a[href*="sources?s="]').click()
-        assert "Checking who owns" in source.locator("li[data-origin]").inner_text()
-        source.locator(".srcnotes__filter input").fill("simulated user")
+        assert "checked who owned a program" in source.locator("li[data-origin]").inner_text()
+        source.locator(".srcnotes__filter input").fill("Excel program")
         source.locator('a[href*="cite="]').first.click()
-        assert "GPT-5.6 Sol" in page.locator(".src__where[data-target]").inner_text()
+        assert "Excel program" in page.locator(".src__where[data-target]").inner_text()
         page.goto(URL + "/#/timeline?e=openai-astra-assessment-2026-12-11&s=oa-competition.s06")
         record = page.locator(".ev[data-open] .ev__sources")
         record.wait_for()
@@ -740,7 +861,7 @@ def check_linked_views(browser):
         field.fill("AI Act Article 51 classification")
         page.locator(".search__hit", has_text="Article 51").first.click()
         page.locator('.srow--cited[data-open] a[href*="q=4"]').click()
-        page.locator(".ask[data-open]", has_text="Can legislation allow technical thresholds to change?").wait_for()
+        page.locator(".ask[data-open]", has_text="Can an AI law let its technical thresholds change over time?").wait_for()
 
         # Two positions come from the very same article. Preserve which one
         # the reader followed across the source catalogue and a reload.
@@ -754,7 +875,7 @@ def check_linked_views(browser):
         page.reload()
         origin.locator('a[href*="map?c=oa-publish-loss"]').click()
         published.wait_for()
-        assert "no METR consensus" in published.inner_text()
+        assert "METR has no agreed view" in published.inner_text()
         # The panel changes height when entering the map. A selected row
         # can exist in the DOM and still be below the phone screen.
         assert published.evaluate("""el => {
@@ -767,20 +888,21 @@ def check_linked_views(browser):
         page.wait_for_selector(".map-reading a:focus")
         assert reading.nth(1).evaluate("a => document.activeElement === a")
         reading.nth(2).click()
-        page.locator(".map-panel .snote[data-open]", has_text="same internal code").wait_for()
+        page.locator(".map-panel .snote[data-open]", has_text="own internal code").wait_for()
 
         # A reading on one passage must not inherit the other links from the same PDF.
         page.goto(URL + "/#/timeline?later=1")
-        page.locator("input.tlp__filter, .tlp__filter input").fill("missing parentheses")
+        page.locator("input.tlp__filter, .tlp__filter input").fill("some parentheses")
         page.locator(".tlp .ev__head").click()
         later = page.locator(".tlp__year--later .ev[data-open]")
         later.locator('a[href$="#page=98"]').wait_for()
         assert later.locator(".ev__pair").count() == 1
         later.locator('.ev__pair a[href*="map?"]').click()
-        page.wait_for_selector('.map-card[data-claim="oa-monitoring-trend"]')
+        # A narrow window shows one essay, with the other essay's claim under its line.
+        page.wait_for_selector('.map-canvas :is([data-claim="oa-monitoring-trend"], .map-word[data-to="oa-monitoring-trend"])')
         page.go_back()
         later.locator(".ev__quote a").wait_for()
-        assert page.locator("input.tlp__filter, .tlp__filter input").input_value() == "missing parentheses"
+        assert page.locator("input.tlp__filter, .tlp__filter input").input_value() == "some parentheses"
         later.locator(".ev__quote a").click()
         page.locator('.stl .ev[data-open] a[href*="later=1"]').click()
         later.locator('.ev__more a[href*="timeline?e="]').click()
@@ -794,7 +916,8 @@ def check_linked_views(browser):
         page.locator('.map-records a[href*="timeline?e=anthropic-institute"]').click()
         page.locator('.ev[data-open] .ev__more a[href*="recursive-speed-limit.s08"]').first.click()
         page.locator('.stl .ev[data-open] .ev__comparisons a[href*="waiting-versus"]').click()
-        page.locator('.pt[data-open] a[href*="oa-safeguards.s01?v=compare"]').first.click()
+        show_all(page)
+        page.locator('.opened a[href*="oa-safeguards.s01?v=compare"]').first.click()
         title = page.locator(".compare__title").first
         assert title.inner_text().startswith("Should new models wait")
         assert page.locator('.tabs__tab[aria-selected="true"]').inner_text() == "Compare"
@@ -817,14 +940,14 @@ def check_linked_views(browser):
         group = page.locator(".srcs--answers .src", has_text="Excessive Agency")
         # Each source is one row; the questions it answers open on request.
         assert not group.locator(".src__answer").count()
-        group.get_by_role("button", name="Show the questions it answers").click()
+        group.get_by_role("button", name="The questions it answers").click()
         assert group.locator(".src__answer").first.inner_text()
         assert group.locator(".src__answer").count() == 2
         assert "Complete mediation" in group.inner_text()
         group.locator('a[href$="q=4"]').click()
-        page.locator(".ask[data-open]", has_text="Why enforce permissions").wait_for()
+        page.locator(".ask[data-open]", has_text="decide for itself whether it has permission").wait_for()
         page.keyboard.press("/")
-        field.fill("who owned the process")
+        field.fill("who owned a program")
         page.locator(".search__hit", has_text="Research note").first.click()
         page.locator('.snote[data-open] a[href*="map?c=risk-shapeable"]').click()
         page.locator(".map-panel .snote[data-open]", has_text="Excel").wait_for()
@@ -878,7 +1001,7 @@ def check_linked_views(browser):
             assert page.locator(".tlp .ev").count() == 1
         field.fill("")
         scope.locator('a[href="#/compare?r=company-pauses"]').click()
-        point.wait_for()
+        show_all(page)
         open_records(point)
         point.locator('a[href*="timeline?e=e-2026-09-20-b"][href$="ref=5"]').click()
         selected = page.locator(".ev__cited li[data-chosen]")
@@ -894,10 +1017,10 @@ def check_linked_views(browser):
         assert not scope.count()
         page.goto(URL + "/#/questions?checks=1&e=openai&find=first%20mistake")
         page.locator('.qsp__row[href$="oa-measurement.s02?q=check"]').click()
-        check = page.locator(".ask[data-open]", has_text="Would a warning arrive")
+        check = page.locator(".ask[data-open]", has_text="Is a monitor good enough")
         check.locator('a[href*="astra-edits"]').click()
         page.reload()
-        note = page.locator(".snote[data-open]", has_text="What the monitor missed")
+        note = page.locator(".snote[data-open]", has_text="An OpenAI monitor missed 19 of 30")
         note.locator('a[href$="#page=98"]').wait_for()
         note.get_by_role("link", name="Back to the question", exact=False).click()
         check.locator('a[href*="astra-edits"]').wait_for()
@@ -946,8 +1069,6 @@ def check_recording(browser):
         assert source.inner_text().count("Douthat asks about a final limit") == 1
         for width in [1440, 390]:
             page.set_viewport_size({"width": width, "height": 820})
-            a, b = source.locator(".strip").evaluate_all("els => els.map(el => el.getBoundingClientRect().width)")
-            assert 1 <= a / b <= 1.15
             assert source.locator(".sdetail a").evaluate_all(
                 "els => els.every(el => !getComputedStyle(el).textDecorationLine.includes('underline'))")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
@@ -966,16 +1087,16 @@ def check_recording(browser):
         page.go_back()
         page.locator(".qsp__clip .qsp__answer").first.wait_for()
         assert query.input_value() == "lobbying"
-        page.goto(URL + "/#/read/openai")
-        page.locator('.essay__by a[href*="a16z-altman"]').click()
+        page.goto(URL + "/#/questions?s=a16z-altman-dec-2026")
         page.locator(".qsp__clip").first.wait_for()
-        guides = page.get_by_role("button", name="Reading guides", exact=True)
+        guides = page.get_by_role("button", name="Questions about one interview or report", exact=True)
         assert guides.get_attribute("aria-expanded") == "false"
         guides.click()
         page.locator('.qsp__guides a[href*="ackman-master-investor"]').click()
         page.locator('.qsp__clip a[href*="DDNt5vKpK9Y"]').first.wait_for()
         assert guides.get_attribute("aria-expanded") == "false"
         page.set_viewport_size({"width": 1440, "height": 820})
+        guides.click()
         page.locator('.qsp__guides a[href*="anthropic-scaling-agents-pdf"]').click()
         page.locator('.qsp__clip a[href$=".pdf#page=3"]').first.wait_for()
         page.set_viewport_size({"width": 390, "height": 820})
@@ -1020,7 +1141,7 @@ def check_recording(browser):
         assert len(pages) >= 37 and pages == sorted(pages) and 1 <= min(pages) <= max(pages) <= 17
         assert page.locator('.qsp__status a[href*="anthropic.com/research/economic-index-december-2026-report"]').count() == 1
         query.fill("2.5 percentage points")
-        item = page.locator(".qsp__clip").filter(has_text="Where did workers’ share")
+        item = page.locator(".qsp__clip").filter(has_text="Is AI the reason US workers’ share")
         # Note 28 is on page 19 of the appendix. The main PDF has only 17 pages.
         main = item.locator('a[href$=".pdf#page=7"]').get_attribute("href")
         appendix = item.get_by_role("link", name="Appendix p. 19").get_attribute("href")
@@ -1050,21 +1171,21 @@ def check_recording(browser):
         assert len(pages) >= 27 and pages == sorted(pages) and 1 <= min(pages) <= max(pages) <= 53
         assert places.count(terms) >= 8 and all(url == terms for url in places[len(pages):])
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
-        query.fill("grantee publishing")
+        query.fill("lab it funds from publishing")
         page.locator('.qsp__clip a[href$="oa-benefits.s04?q=15"]').click()
         answer.locator(f'a[href="{terms}"]').first.wait_for()
         page.go_back()
         page.locator(".qsp__answer").first.wait_for()
-        assert query.input_value() == "grantee publishing"
-        query.fill("four out of 270")
+        assert query.input_value() == "lab it funds from publishing"
+        query.fill("270 conjectures")
         page.locator('.qsp__clip a[href$="personal-motivation.s02?q=14"]').click()
         for end in (".pdf#page=8", ".pdf#page=19", "anthropic.com/conjectures"):
             answer.locator(f'a[href$="{end}"]').first.wait_for()
         for source, fragment, phrase, groups in (
-            ("anthropic-alignment-evaluations", "automated-auditing", "Why does one report say 27%", 10),
+            ("anthropic-alignment-evaluations", "automated-auditing", "Why does Anthropic give both 27%", 10),
             ("openai-eim1", "internet-access-and-safeguards", "Had OpenAI considered", 5),
-            ("openai-staying-in-the-loop", "oversight-of-agent-driven-decisions", "51% figure", 5),
-            ("anthropic-expanding-safeguards", "what-about-our-own-work", "Who gets to keep", 4),
+            ("openai-staying-in-the-loop", "oversight-of-agent-driven-decisions", "most important decisions", 5),
+            ("anthropic-expanding-safeguards", "what-about-our-own-work", "Does Anthropic keep a more capable", 4),
         ):
             page.goto(URL + "/#/sources?s=" + source)
             page.get_by_role("link", name="Report guide", exact=True).click()
@@ -1100,17 +1221,22 @@ def check_recording(browser):
         pages = page.locator(".qsp__clip > a").evaluate_all(
             "els => els.map(el => Number(new URL(el.href).hash.slice(6)))")
         assert len(pages) >= 66 and pages == sorted(pages) and 1 <= min(pages) <= max(pages) <= 49
-        print("reading guides", "balanced strips, clip, section and page order, grants, answers, search and return")
+        print("reading guides", "clip, section and page order, grants, answers, search and return")
     finally:
         page.close()
 
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
+    check_picture(browser)
+    if "--picture-only" in sys.argv:
+        browser.close()
+        sys.exit(0)
     check_recording(browser)
     check_sentence_marks(browser)
     check_reading_space(browser)
     check_loading_answer(browser)
+    check_phone_back(browser)
     check_passage_retry(browser)
     check_folded_map(browser)
     check_pointed_link(browser)
@@ -1175,12 +1301,15 @@ with sync_playwright() as p:
     page.click(".tlp .ev__head")
     print("timeline    ", page.evaluate("""({rows: document.querySelectorAll('.tlp .ev').length,
       open: document.querySelector('.tlp .ev[data-open] .ev__title')?.textContent, hash: location.hash})"""))
-    page.click(".tlp .ev[data-open] .ev__more a")
+    page.click(".tlp .ev[data-open] .ev__sentences a")
     show("to sentence ")
     page.goto(URL + "/#/questions")
-    page.wait_for_selector(".qsp__row")
-    print("questions   ", page.evaluate("document.querySelectorAll('.qsp__row').length"))
-    page.click(".qsp__row >> nth=40")
+    page.wait_for_selector(".fold__head")
+    parts = page.locator(".fold").count()
+    page.click(".fold__head >> nth=1")
+    page.click(".qsp__para .fold__head >> nth=1")
+    print("questions   ", {"parts": parts, "shown": page.evaluate("document.querySelectorAll('.qsp__row').length")})
+    page.click(".qsp__row >> nth=4")
     show("to answer   ")
     page.hover(".essay .term")
     page.wait_for_timeout(400)
@@ -1235,12 +1364,14 @@ with sync_playwright() as p:
               foot: Math.round(box('.pane__bar').top - box('.dock').bottom), share: +(box('.dock').height / box('.pane').height).toFixed(2)};
     })()"""))
     # A card is a way into the essay: the pointer marks where its claim is made, selecting it opens
-    # the claim with a Back button and brings a marked sentence into view, and Back returns.
+    # the claim with a Back button and leaves the essay where it is, and Back returns.
     page.goto(URL + "/#/read/amodei/risk-assessments.s04?v=graph")
     page.wait_for_selector(".lg .lg__group .claim")
     page.wait_for_timeout(500)
+    if page.locator(".dock__more").count():
+        page.click(".dock__more")
     start = page.evaluate("scrollY")
-    marks = "({point: document.querySelectorAll('.s[data-claim-point]').length, open: document.querySelectorAll('.s[data-claim]').length, back: document.querySelector('.pane__back')?.innerText ?? null, home: document.querySelectorAll('.lg__card[data-home]').length, moved: Math.abs(scrollY - %d) > 400})" % start
+    marks = "({point: document.querySelectorAll('.s[data-claim-point]').length, open: document.querySelectorAll('.s[data-claim]').length, back: document.querySelector('.pane__back')?.innerText ?? null, home: document.querySelectorAll('.lg__card[data-home]').length, moved: Math.abs(scrollY - %d) > 4})" % start
     page.hover(".lg .claim:has-text('Unreleased models')")
     page.wait_for_timeout(250)
     print("card pointed", page.evaluate(marks))
@@ -1265,7 +1396,7 @@ with sync_playwright() as p:
     arrived = page.evaluate("({hash: location.hash, open: document.querySelector('.gl__row[data-open] .gl__label')?.textContent ?? null})")
     page.click(".gl__head >> nth=3")
     print("glossary    ", arrived, page.evaluate("""({terms: document.querySelectorAll('.gl__row').length, open: document.querySelector('.gl__row[data-open] .gl__label')?.textContent,
-      places: document.querySelectorAll('.gl__row[data-open] .where-line a').length, filter: getComputedStyle(document.querySelector('.glp__filter input')).borderTopLeftRadius, hash: location.hash,
+      places: document.querySelectorAll('.gl__row[data-open] .where-line a').length, filter: getComputedStyle(document.querySelector('input.find')).borderTopLeftRadius, hash: location.hash,
       menu: document.querySelector('.topbar__more')?.textContent})"""))
     page.click(".topbar__more")
     page.click(".topbar-menu [role=menuitem]:has-text('About this site')")
@@ -1291,51 +1422,21 @@ with sync_playwright() as p:
                            "definition": page.evaluate("document.querySelector('.term-tip .term-tip__label')?.textContent ?? null"),
                            "author_links": page.evaluate("getComputedStyle(document.querySelector('.essay .cite')).textDecorationStyle")})
     page.mouse.move(5, 300)
-    # On the map each link of the selected claim is its own line, and its words stand directly over
-    # the card at its other end, whichever end is selected; no two links' words overlap.
-    # Pointing at the card at a link's other end picks that link out.
+    # A link along the outline is named by the heading of its group, whichever of the two claims is
+    # open, and pointing at the claim at the other end picks the link out.
     places = {}
-    for end, other in (("prototypes-provisional", "fourteen-days-example"), ("fourteen-days-example", "prototypes-provisional")):
+    for end, other in (("common-rules", "voluntary-coordination"), ("voluntary-coordination", "common-rules")):
         page.goto(URL + "/#/map?c=" + end)
-        page.wait_for_selector(".map-word")
+        page.locator(f'.map-card[data-selected][data-claim="{end}"]').wait_for()
         page.wait_for_timeout(900)
-        page.mouse.move(5, 400)
-        page.wait_for_timeout(200)
-        places[end] = page.evaluate("""() => { const box = s => document.querySelector(s).getBoundingClientRect();
-          const all = [...document.querySelectorAll('.map-word')].map(s => s.getBoundingClientRect());
-          const word = [...document.querySelectorAll('.map-word')].find(s => s.textContent.endsWith('a trial for lawmakers'))?.getBoundingClientRect();
-          const far = box('.map-card[data-claim="%s"]');
-          let overlaps = 0; for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) if (all[i].left < all[j].right - 1 && all[j].left < all[i].right - 1 && all[i].top < all[j].bottom - 1 && all[j].top < all[i].bottom - 1) overlaps++;
-          return {lines: document.querySelectorAll('.map-links g').length, words: all.length, overlaps,
-            over_its_card: !!word && word.bottom <= far.top + 1 && far.top - word.bottom < 8 && Math.abs(word.left - far.left) < 2}; }""" % other)
-        assert places[end]["over_its_card"] and not places[end]["overlaps"], places[end]
-        # A chosen card opens at reading size with the linked cards that fit beside it, so the far end
-        # can be off screen; a reader then presses Fit to see the whole map before pointing at it.
-        if not page.evaluate(f"""(() => {{ const r = document.querySelector(".map-card[data-claim='{other}']").getBoundingClientRect();
-          return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; }})()"""):
-            page.get_by_role("button", name="Fit", exact=True).click()
-            page.wait_for_timeout(900)
-            places[end]["fit"] = True
-        page.hover(f".map-card[data-claim='{other}']")
-        page.wait_for_timeout(300)
-        places[end]["pointed"] = page.evaluate("document.querySelector('.map-word[data-hot]')?.textContent ?? null")
+        page.hover(f".map-card[data-claim='{other}'] .map-card__t")
+        page.locator(".map-pointed__rel").wait_for()
+        places[end] = page.locator(".map-pointed__rel").inner_text()
     print("map links   ", places)
-    # The claim hangs from another claim on the tree, so the words of this link begin with its kind.
-    assert all(place["pointed"] == "Example · a trial for lawmakers" for place in places.values()), places
-    covered = page.evaluate("""async () => {
-      const over = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
-      const back = location.hash; const bad = []; let words = 0;
-      for (const id of [...document.querySelectorAll('.map-card')].map(c => c.dataset.claim)) {
-        location.hash = '#/map?c=' + id; await new Promise(r => setTimeout(r, 140));
-        const cards = [...document.querySelectorAll('.map-card')].map(c => c.getBoundingClientRect());
-        const boxes = [...document.querySelectorAll('.map-word')].map(w => w.getBoundingClientRect()); words += boxes.length;
-        if (boxes.some((w, i) => cards.some(c => over(w, c) > 2) || boxes.some((v, j) => j > i && over(w, v) > 2))) bad.push(id);
-      }
-      location.hash = back; await new Promise(r => setTimeout(r, 300));
-      return { words, claims_with_words_on_a_card_or_on_other_words: bad };
-    }""")
-    print("map words   ", covered)
-    assert not covered["claims_with_words_on_a_card_or_on_other_words"], covered
+    assert places == {"common-rules": "Is limited by", "voluntary-coordination": "Limits"}, places
+    # Off the link, the panel is back on the claim.
+    page.mouse.move(5, 5)
+    page.locator(".map-tabs__tab").first.wait_for()
     # The panel beside the map: three tabs with counts, and a row under Links picks its line out on the map.
     tabs = page.evaluate("[...document.querySelectorAll('.map-tabs__tab')].map(t => t.textContent)")
     page.locator(".map-tabs__tab", has_text="Links").click()
@@ -1344,30 +1445,22 @@ with sync_playwright() as p:
     page.wait_for_timeout(300)
     print("map panel   ", {"tabs": tabs, "rows": page.evaluate("document.querySelectorAll('.map-conn').length"),
                            "row": page.evaluate("document.querySelector('.map-conn[data-hot] .map-conn__title')?.textContent ?? null"),
-                           "card": page.evaluate("document.querySelector('.map-card[data-hot] .claim__title')?.textContent ?? null")})
+                           "card": page.evaluate("document.querySelector('.map-word[data-hot]')?.dataset.to ?? null")})
     page.locator(".map-tabs__tab").first.click()
     page.mouse.move(5, 400)
     # A blue link compares passages from two essays. Follow it both ways.
     page.goto(URL + "/#/map?c=oa-monitorability")
     bridge = page.locator('.map-word[data-compare="monitoring-control"]').first
     bridge.wait_for()
-    strokes = page.locator(".map-links .wire").evaluate_all(
+    strokes = page.locator(".map-line[data-lit], .map-line--across").evaluate_all(
         "els => [...new Set(els.map(el => getComputedStyle(el).stroke))]")
     assert len(strokes) == 2, strokes
-    # The words stand over the claim in the other essay, which the open panel can leave off the
-    # canvas: Fit shows the whole map. Focusing the words brings their card in without scrolling the canvas.
-    bridge.focus()
-    page.wait_for_timeout(900)
-    assert page.evaluate("document.querySelector('.map-canvas').scrollTop + document.querySelector('.map-canvas').scrollLeft") == 0
-    page.get_by_role("button", name="Fit", exact=True).click()
-    page.wait_for_timeout(900)
     bridge.click()
-    point = page.locator("#cmp-monitoring-control[data-open]")
+    point = page.locator("#cmp-monitoring-control-open")
     selected = point.locator(".pt__links a[aria-current]").get_attribute("href")
-    assert "pair=" in selected and point.locator(".pt__quotes").count() == 2
+    assert "pair=" in selected and point.locator(".face__quote").count() >= 2
     point.locator('a[href^="#/map?r=monitoring-control&pair="]').click()
-    page.wait_for_selector('.map-word[data-compare="monitoring-control"]')
-    assert page.locator(".map-word").count() == 1
+    page.wait_for_function("document.querySelectorAll('.map-word[data-compare=monitoring-control]').length === 1")
     page.locator(".map-panel a[href*='compare?r=monitoring-control&pair=']").click()
     assert point.locator(".pt__links a[aria-current]").get_attribute("href") == selected
     point.locator('a[href^="#/map?r=monitoring-control&pair="]').click()
@@ -1411,22 +1504,20 @@ with sync_playwright() as p:
     assert linked == {"mode": "following", "on": "fourteen-day-experiment.s01", "hash": "#/read/amodei/fourteen-day-experiment.s01"}, linked
     assert after["on"] != "fourteen-day-experiment.s01" and after["hash"] == "#/read/amodei", after
     print("link opens  ", {**linked, "after_scroll": after})
-    # Compare: a chosen topic shows only its points, and Escape or a click elsewhere brings the rest back.
+    # Compare: a chosen topic keeps only its questions lit, and Escape lights every one again.
     page.goto(URL + "/#/compare")
-    page.wait_for_selector(".pt")
-    rows = "document.querySelectorAll('.pt').length"
-    every = page.evaluate(rows)
-    page.click(".cmp__topic >> nth=3")
-    chosen = page.evaluate("({topic: document.querySelector('.cmp__topic[aria-pressed=true]').dataset.tone, rows: [...document.querySelectorAll('.pt')].map(p => p.dataset.tone)})")
+    page.wait_for_selector(".thread[data-point]")
+    lit = "[...document.querySelectorAll('.answers tr[data-point]')].filter(row => getComputedStyle(row.cells[0]).opacity === '1').length"
+    every = page.evaluate(lit)
+    page.mouse.move(700, 5)
+    page.select_option(".face__topics select", "competition")
+    chosen = page.evaluate(lit)
+    threads = page.locator(".thread[data-lit]").count()
     page.keyboard.press("Escape")
-    after_escape = page.evaluate(rows)
-    page.click(".cmp__topic >> nth=0")
-    one = page.evaluate(rows)
-    page.click(".page__title")
-    print("compare     ", {"all": every, "topic": chosen["topic"], "shown": len(chosen["rows"]), "only_that_topic": set(chosen["rows"]) == {chosen["topic"]},
-                           "after_escape": after_escape, "second_topic": one, "after_click_elsewhere": page.evaluate(rows)})
+    assert (every, chosen, threads, page.evaluate(lit)) == (18, 2, 4, 18), (every, chosen, threads, page.evaluate(lit))
+    print("compare     ", {"all": every, "one_topic": chosen, "its_threads": threads, "after_escape": page.evaluate(lit)})
     # The guided tour, from the "?" key. It plays by itself, and each step shows what its thing does
-    # on the page: a sentence is selected, its sources opened, a card of the graph opened, a point
+    # on the page: a sentence is selected, its questions opened, a card of the graph opened, a point
     # opened; on the map a claim is opened, the pointer rests on two of its links and the panel shows
     # each, and Close folds the map back; then the More menu is opened. It ends where it began.
     page.goto(URL + "/#/read/amodei/risk-assessments.s04")
@@ -1440,8 +1531,8 @@ with sync_playwright() as p:
         title = page.evaluate("document.querySelector('.tour:not([data-waiting]) .tour__title')?.textContent ?? null")
         if not title:
             continue
-        now = page.evaluate("""({pin: document.querySelector('.s[data-pin]')?.dataset.s ?? null, sources: document.querySelectorAll('.pane[data-view="sources"]').length,
-          marked: document.querySelectorAll('.s[data-claim]').length, row: document.querySelectorAll('.pt[data-open]').length,
+        now = page.evaluate("""({pin: document.querySelector('.s[data-pin]')?.dataset.s ?? null, asked: document.querySelectorAll('.askcard .askcard__row').length,
+          marked: document.querySelectorAll('.s[data-claim]').length, row: document.querySelectorAll('.answers tr[data-open]').length,
           claim: document.querySelectorAll('.map-card[data-selected]').length, menu: document.querySelectorAll('.topbar-menu').length,
           page: location.hash.split('/')[1].split('?')[0]})""")
         if title not in did:
@@ -1456,12 +1547,12 @@ with sync_playwright() as p:
               const whole = lit.some((r) => r.width > innerWidth * 0.6 && r.height > innerHeight * 0.6);
               const over = (r) => r.left < card.right - 4 && card.left < r.right - 4 && r.top < card.bottom - 4 && card.top < r.bottom - 4;
               // While the whole map is lit the card may cover none of its claims; else none of the few lit things.
-              const things = whole ? [...document.querySelectorAll('.map-world .map-card, .map-world .map-word')].map((e) => e.getBoundingClientRect()) : lit;
+              const things = whole ? [...document.querySelectorAll('.map-world .map-card__t, .map-world .map-word')].map((e) => e.getBoundingClientRect()) : lit;
               return {link: document.querySelector('.map-pointed__rel')?.textContent ?? null, hot: document.querySelector('.map-word[data-hot]')?.textContent ?? null,
                 cards: document.querySelectorAll('.map-world .map-card').length, panel: !!document.querySelector('.map-panel--claim'),
                 still: getComputedStyle(document.querySelector('.tour')).left === document.querySelector('.tour').style.left, covers: things.filter(over).length};
             })()""")
-            if title == "Hover over a link" and on_map["link"] and on_map["link"] == on_map["hot"] and on_map["link"] not in links:
+            if title == "Hover over a link" and on_map["link"] and (on_map["hot"] or "").startswith(on_map["link"]) and on_map["link"] not in links:
                 links.append(on_map["link"])
             if title == "Fold the map back":
                 folded.append((on_map["cards"], on_map["panel"]))
@@ -1475,20 +1566,20 @@ with sync_playwright() as p:
     page.wait_for_timeout(600)
     page.keyboard.press("Escape")
     page.wait_for_timeout(900)
-    assert seen == ["Click any sentence", "Open its sources", "Follow the argument", "Auto select or Manual", "Compare the essays",
+    assert seen == ["Click any sentence", "Ask about a sentence", "Follow the argument", "Auto select or Manual", "Compare the essays",
                     "See both arguments", "Hover over a link", "Fold the map back", "New to this?"], seen
-    print("tour        ", {"steps": seen, "selected": did["Click any sentence"]["pin"] != "risk-assessments.s04", "sources": did["Open its sources"]["sources"],
+    print("tour        ", {"steps": seen, "selected": did["Click any sentence"]["pin"] != "risk-assessments.s04", "questions": did["Ask about a sentence"]["asked"],
                            "marked": did["Follow the argument"]["marked"] > 0, "row": did["Compare the essays"]["row"], "claim": did["See both arguments"]["claim"],
                            "links": links, "folded": [folded[0], folded[-1]], "card_over_lit": covered[:4],
                            "menu": did["New to this?"]["menu"], "menu_closed": page.evaluate("!document.querySelector('.topbar-menu')"),
                            "pages": [did[title]["page"] for title in seen], "back_at": page.evaluate("location.hash"), "open": page.evaluate("!!document.querySelector('.tour')"),
                            "views": page.evaluate("[...document.querySelectorAll('.topbar__views > *')].map(e => e.textContent)")})
-    assert did["Open its sources"]["sources"] and did["Follow the argument"]["marked"] > 0
+    assert did["Ask about a sentence"]["asked"] and did["Follow the argument"]["marked"] > 0
     assert did["Compare the essays"]["row"] and did["See both arguments"]["claim"] and did["New to this?"]["menu"]
     # The pointer rested on a link inside the essay and on one to the other essay, and the panel showed each.
-    assert len(links) == 2 and links[0].startswith("Motivates") and links[1].startswith("They differ"), links
+    assert len(links) == 2 and links[0].startswith("Motivates") and links[1].startswith("They want different things"), links
     # Close folded the map back to its opening claims, with no panel.
-    assert folded[0][1] and folded[-1] == (19, False), (folded[0], folded[-1])
+    assert folded[0][1] and folded[-1] == (20, False), (folded[0], folded[-1])
     assert not covered, f"The tour's card sat over something lit: {covered[:6]}"
     assert page.evaluate("localStorage.getItem('fer-map-esc')") == esc_uses, "The tour's own Close must not count as the reader's use of Esc"
     page.wait_for_timeout(1200)

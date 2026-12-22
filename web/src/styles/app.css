@@ -16,8 +16,10 @@ html {
   --measure: 37rem;
   --col-contents: 13.5rem;
   /* Wide enough for a paragraph number on the essay's left and the other essay's name on its right. */
-  --col-gap: 3.9rem;
+  --col-gap: 4.8rem;
   --topbar-h: 3.5rem;
+  /* What the bar covers of a scrolled page: its own height, or nothing where it scrolls away. */
+  --bar-over: var(--topbar-h);
   --read-fs: 1.125rem;
   --note-fs: 1rem;
 }
@@ -34,12 +36,45 @@ main:focus {
   outline: none;
 }
 
+/* As tall as the page it stands for, and spaced from inside: a margin here moves the whole page down
+   and back as it loads. */
 .app-state {
-  margin: 20vh auto;
+  min-height: calc(100dvh - var(--topbar-h));
+  margin: 0 auto;
   max-width: 30rem;
-  padding: 0 var(--space-5);
+  padding: 20vh var(--space-5) 0;
   color: var(--ink-2);
   text-align: center;
+}
+
+#skips {
+  display: contents;
+}
+
+/* An address that names something this site doesn't have (lost.ts): one line above the page. */
+.lost {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: min(96rem, 100%);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5) 0;
+  color: var(--ink);
+  font: var(--fs-base)/1.45 var(--font-sans);
+}
+
+.read__column > .lost,
+.page > .lost {
+  margin-bottom: var(--space-4);
+  padding: 0;
+}
+
+html[data-view="map"] main:has(> .lost) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+html[data-view="map"] main > .lost {
+  padding-block: var(--space-2);
 }
 
 /* ---- Top bar ------------------------------------------------------------------------- */
@@ -118,9 +153,10 @@ a.essay-switch__option:active {
 }
 
 /* Each essay's name is in its publisher's colour, read or not. The one being read also has the
-   tint, the weight and a rule of that colour. */
+   tint, the weight and a rule of that colour. Amodei's orange takes a little of the ink, which keeps
+   the name at 4.5:1 on the tint, day and night. */
 .essay-switch__option[data-essay="amodei"] {
-  --essay: var(--essay-amodei);
+  --essay: color-mix(in oklab, var(--essay-amodei) 84%, var(--ink));
 }
 
 .essay-switch__option[data-essay="openai"] {
@@ -536,16 +572,20 @@ a.quote:hover {
 }
 
 .count {
+  color: var(--ink-2);
   font-variant-numeric: tabular-nums;
   font-weight: 400;
-  opacity: 0.75;
 }
 
 /* A page that is not the reading view: one centred column. */
 .page {
-  max-width: min(110rem, 100%);
+  /* Everything on these pages is read, so nothing is smaller than 16px. */
+  --fs-xs: 1rem;
+  --fs-sm: 1rem;
+  --fs-ui: 1rem;
+  max-width: min(96rem, 100%);
   margin: 0 auto;
-  padding: var(--space-7) var(--space-5) var(--space-8);
+  padding: var(--space-6) var(--space-5) var(--space-8);
 }
 
 .page__title {
@@ -681,12 +721,22 @@ a.quote:hover {
   overflow: hidden;
 }
 
+.search__top {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+}
+
+.search__close {
+  flex: none;
+  margin-right: 0.6rem;
+}
+
 .search__field {
-  display: block;
-  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
   padding: 0.9rem 1.1rem;
   border: 0;
-  border-bottom: 1px solid var(--rule);
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -740,9 +790,13 @@ a.quote:hover {
 .search__text {
   display: block;
   margin-top: 2px;
-  font-family: var(--font-serif);
   font-size: 1rem;
   line-height: 1.45;
+}
+
+/* The authors' own words are in the essays' type. The site's are not. */
+.search__text[data-essay] {
+  font-family: var(--font-serif);
 }
 
 /* Where a hit was found, when it was not in the author's words. */
@@ -808,16 +862,6 @@ a.quote:hover {
   opacity: 0.42;
 }
 
-.claim__lead {
-  display: flex;
-  align-items: center;
-  gap: 0.4em;
-  min-height: 1rem;
-  color: var(--ink-2);
-  font-size: var(--fs-xs);
-  line-height: 1.25;
-}
-
 .claim__title {
   font-size: 0.9375rem;
   font-weight: 600;
@@ -826,16 +870,9 @@ a.quote:hover {
   text-wrap: balance;
 }
 
-.claim__text {
-  margin-top: 2px;
-  color: var(--ink-2);
-  font-size: var(--fs-sm);
-  line-height: 1.4;
-  text-wrap: pretty;
-}
-
-/* A relation between two claims is a line pattern and a word; hue belongs to topics.
-   Drawn lines: `.wire[data-rel]` on an SVG path. Samples in keys and lists: `.rel-line[data-rel]`. */
+/* A relation between two claims is a line and a word; hue belongs to topics. One pattern means one
+   thing wherever it is drawn: a dashed line is a link the author does not state.
+   Drawn lines: `.wire` on an SVG path. Samples in keys and lists: `.rel-line`. */
 .wire {
   fill: none;
   stroke: var(--rel-supports);
@@ -844,22 +881,9 @@ a.quote:hover {
   vector-effect: non-scaling-stroke;
 }
 
-.wire[data-rel="qualifies"] {
-  stroke-dasharray: 6 4;
-}
-
-.wire[data-rel="illustrates"] {
-  stroke-dasharray: 0.1 4.5;
-  stroke-width: 2.2;
-}
-
-.wire[data-rel="addresses"] {
-  stroke-dasharray: 16 6;
-}
-
-.wire[data-rel="complements"] {
-  stroke-dasharray: 2.5 3;
-  stroke-width: 1.2;
+.wire[data-ours] {
+  stroke-dasharray: 5 4;
+  stroke-linecap: butt;
 }
 
 .wire[data-lit] {
@@ -878,7 +902,6 @@ a.quote:hover {
 /* A comparison runs between essays, without an arrowhead. */
 .wire[data-rel="comparison"] {
   stroke: var(--comparison);
-  stroke-dasharray: 9 4 2 4;
   stroke-width: 2.5;
 }
 
@@ -910,24 +933,28 @@ a.textlink.comparison-link, .comparison-link {
 
 .rel-line[data-rel="comparison"] {
   color: var(--comparison);
-  background: repeating-linear-gradient(to right, currentColor 0 9px, transparent 9px 13px, currentColor 13px 15px, transparent 15px 19px);
 }
 
-.rel-line[data-rel="qualifies"] {
-  background: repeating-linear-gradient(to right, currentColor 0 6px, transparent 6px 10px);
+.rel-line[data-ours],
+.map-key::before,
+.dock__key::before,
+.map-conn__basis[data-basis]::before {
+  background: repeating-linear-gradient(to right, currentColor 0 5px, transparent 5px 9px);
 }
 
-.rel-line[data-rel="illustrates"] {
-  height: 2.5px;
-  background: radial-gradient(circle, currentColor 1.1px, transparent 1.4px) 0 50% / 5px 2.5px repeat-x;
+.map-key::before,
+.dock__key::before,
+.map-conn__basis[data-basis]::before {
+  content: "";
+  display: inline-block;
+  width: 23px;
+  height: 2px;
+  margin-right: 0.5rem;
+  vertical-align: 0.28em;
 }
 
-.rel-line[data-rel="addresses"] {
-  background: repeating-linear-gradient(to right, currentColor 0 16px, transparent 16px 22px);
-}
-
-.rel-line[data-rel="complements"] {
-  background: repeating-linear-gradient(to right, currentColor 0 2.5px, transparent 2.5px 5.5px);
+.map-conn__basis[data-basis="stated"]::before {
+  background: currentColor;
 }
 
 /* How the essays stand on a point: a sign and words. A disagreement is filled so it is the first
@@ -937,31 +964,15 @@ a.textlink.comparison-link, .comparison-link {
   vertical-align: -0.1em;
 }
 
+/* How the essays stand on a point, over its question in the map's panel: the blue of the line between them. */
 .stance-tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.35em;
-  padding: 0.05em 0.6em 0.1em;
-  border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
+  gap: 0.4em;
+  color: var(--comparison);
+  font-size: var(--fs-ui);
   font-weight: 600;
   line-height: 1.5;
-  white-space: nowrap;
-}
-
-.stance-tag[data-stance="disagree"] {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--ground);
-}
-
-.stance-tag[data-stance="agree"] {
-  border-color: transparent;
-  padding-left: 0;
-  color: var(--ink-2);
 }
 
 /* What a company said outside its essay: beside the comparison, never inside a position. */
@@ -1173,6 +1184,14 @@ a.textlink.comparison-link, .comparison-link {
 
 /* A link, row or control that stands by itself carries no line at rest; it gets one on hover and
    focus. Only a word or short phrase inside a running sentence is underlined at rest. */
+html .pane .compare__more a,
+html .pane .src__title,
+html .pane .src__answer a,
+html .pane .src > a,
+html .pane .srcrow__body > a,
+html .pane .stl__related,
+html .pane .view__foot a,
+html .pane .view__foot .textlink,
 html .comparison-link,
 html .pane__map,
 html .tlp__mode a,
@@ -1181,13 +1200,20 @@ html .ev__more a,
 html .tlp__point a,
 html .link__place,
 html .context__side,
-html .howto .textlink,
 html .context__whole .textlink,
 html .context__other-foot .textlink,
-html .essay__by a {
+html .essay__byline :is(a, .textlink) {
   text-decoration-line: none;
 }
 
+html .pane .compare__more a:is(:hover, :focus-visible),
+html .pane .src__title:is(:hover, :focus-visible),
+html .pane .src__answer a:is(:hover, :focus-visible),
+html .pane .src > a:is(:hover, :focus-visible),
+html .pane .srcrow__body > a:is(:hover, :focus-visible),
+html .pane .stl__related:is(:hover, :focus-visible),
+html .pane .view__foot a:is(:hover, :focus-visible),
+html .pane .view__foot .textlink:is(:hover, :focus-visible),
 html .comparison-link:is(:hover, :focus-visible),
 html .pane__map:is(:hover, :focus-visible),
 html .tlp__mode a:is(:hover, :focus-visible),
@@ -1196,9 +1222,125 @@ html .ev__more a:is(:hover, :focus-visible),
 html .tlp__point a:is(:hover, :focus-visible),
 html .link__place:is(:hover, :focus-visible),
 html .context__side:is(:hover, :focus-visible),
-html .howto .textlink:is(:hover, :focus-visible),
 html .context__whole .textlink:is(:hover, :focus-visible),
 html .context__other-foot .textlink:is(:hover, :focus-visible),
-html .essay__by a:is(:hover, :focus-visible) {
+html .essay__byline :is(a, .textlink):is(:hover, :focus-visible) {
   text-decoration-line: underline;
+}
+
+/* The keys, in the About sheet. */
+.about__keys {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The map's switch (map/map.css), drawn on a checkbox. */
+.about__switch {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.about__switch input {
+  appearance: none;
+  position: relative;
+  align-self: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1rem;
+  margin: 0;
+  border: 1px solid var(--rule-control);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color var(--t-press) var(--ease-out), border-color var(--t-press) var(--ease-out);
+}
+
+.about__switch input::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(1rem - 6px);
+  height: calc(1rem - 6px);
+  border-radius: 50%;
+  background: var(--ink-3);
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-press) var(--ease-out);
+}
+
+.about__switch input:checked {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.about__switch input:checked::before {
+  background: var(--ground);
+  transform: translateX(0.75rem);
+}
+
+.about__switch input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* One stop for the keyboard over an essay's strokes (SentenceStop.tsx). The pointer goes through it to the drawing. */
+.sentence-stop {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---- A very short window, and an ordinary one at 200% zoom or more ------------------------- */
+
+/* Under about 500px of height the bar scrolls away with the page, so the words have the window.
+   bar.ts holds the same measure for the scripts. The map never scrolls, so there the bar stays. */
+@media (max-height: 31.25em) {
+  :root {
+    --bar-over: 0px;
+  }
+
+  .topbar {
+    position: relative;
+  }
+}
+
+/* ---- Forced colours (Windows high contrast) -------------------------------------------------- */
+
+/* Tints and inset shadows are not drawn there. What is chosen takes the system's own selection pair. */
+@media (forced-colors: active) {
+  .essay-switch__option[aria-current="page"],
+  .topbar__view[aria-current="page"],
+  html .picks button[aria-pressed="true"],
+  .search__hit[aria-selected="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .about__switch input {
+    border-color: ButtonText;
+  }
+
+  .about__switch input::before {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  .about__switch input:checked {
+    background: Highlight;
+    border-color: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .about__switch input:checked::before {
+    background: HighlightText;
+  }
+
+  .search__hit[aria-selected="true"] :is(.search__where, .search__where strong, .search__found, .topic, mark) {
+    background: none;
+    color: HighlightText;
+  }
 }

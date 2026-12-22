@@ -10,7 +10,7 @@ Each statement response keeps four pieces available together.
 
 | Field | What the reader can inspect |
 | --- | --- |
-| `original_text`, `source_check`, `span` | Literal text and offsets checked against the pinned source capture |
+| `original_text`, `span` | Literal text and offsets checked against the pinned source capture; the record and the command line also carry the `source_check` itself |
 | `annotation`, `terms`, `topic_ids` | A short explanation, context for a newcomer, and stable topic labels |
 | `references`, `checks` | The author’s reference occurrences and separate editorial findings with scoped source locators |
 | `argument`, `comparisons` | A bounded typed graph and explicit peer sentences from the other edition |
@@ -23,7 +23,9 @@ Argument arrows identify a relationship and its rationale. All directed links fo
 
 ## Comparisons
 
-`comparisons` records the two essays’ positions on shared questions. A comparison has a `title`, a `stance`, each author’s position in one line in `short` and in a few sentences in `positions`, a `crux` explaining what the proposals have in common or where they diverge, a `topic_id` and the sentences on each side in `sides`. Use `disagree` for conflicting positions and `differently` for proposals that take distinct approaches. The two `_only` stances mark proposals made by one essay while the other is silent on that point. A sentence’s marks carry `comparison_stance`, the strongest stance among its comparisons.
+`comparisons` records the two essays’ positions on shared questions. A comparison has a `title`, a `stance`, each author’s position in one line in `short` and in up to 30 characters in `answer`, a `crux` that says in one or two sentences what each essay says and where they part or meet, a `topic_id` and the sentences on each side in `sides`, the one that says most first. Use `disagree` when each essay asks for something the other doesn’t, and `differently` when each gives its own answer. The two `_only` stances mark a question that one essay answers and the other doesn’t. The other’s `answer` is then “Not in this essay”, its `short` says what the essay doesn’t mention, and its side can be empty.
+
+`said_elsewhere` is optional, one entry for each company: what it has said on the question outside its essay, where the row would mislead without it. An entry has a `text` of one sentence that starts with the speaker, the `event_id` of the timeline entry that records it, the `source_index` of the document when it isn’t the first, and, where a word or two answers the question, an `answer`. The build takes the date and the address from that source. `comparisons_added`, `comparisons_merged` and `comparison_order` in `editorial.json` add, merge and order the rows. A merged row’s map links and theme entries move to the row that took it in, and `web/src/compare/merged.ts` sends its old address there. A sentence’s marks carry `comparison_stance`, the strongest stance among its comparisons.
 
 ## What the reading interface needs first
 
@@ -69,6 +71,7 @@ Run `frontier-reader build DIRECTORY`. The first file is `manifest.json` and the
 | Open a source and its uses | Resolve the `source_index` and look up the shared source ID |
 | Explore at essay or corpus scale | `graph`, `comparison`, `synthesis`, `glossary`, `sources`, or `search` from the manifest |
 | Read the complete captured original | `originals[edition_id]` |
+| Download the argument of one essay as an [Argdown](https://argdown.org) file | `argdown[edition_id]` |
 
 The build derives each Context record from its full statement. The record carries the explanation, questions, cited phrases, footnotes, related sentences, comparison stances and the titles of the claims in the map chooser. For an evidence question it includes the heading, publisher and date of every note that question cites. The full text of the notes and the edges of the local graph stay in the statement.
 
@@ -79,6 +82,12 @@ The exported statement stores `event_positions.direct` and `event_positions.cont
 Verification reconstructs the bibliographies and Context records from the full data and checks event positions, section indexes and content hashes. Older v1 bundles may have a shared `bibliography` and inline event IDs. The reader also supports editions that use the full statements and catalogue for these views.
 
 The statement payload includes compact citation cards. A source shard additionally returns the other citation occurrences and finding IDs. Whole-essay graph, synthesis and search are separate requests. The local server binds to IPv4 loopback and serves the manifest and its verified objects. It returns ETags and conditional responses. Restart it after building a new manifest to serve that revision.
+
+## The map as an Argdown file
+
+`src/frontier_reader/argdown.py` writes each essay’s claims and links as one Argdown file, from the same catalogue, graph and sentences as the map. Verification writes the file again from the bundle and compares every byte. A v1 bundle without `argdown` still verifies.
+
+Each claim is an Argdown statement with its topics as tags. Its data block holds `closeness` (how closely the claim follows the essay), `sentences` (each with its `quote` and `address`), `links`, and `compared-with` for the claims of the other essay. Every link is in `links` with its `relation`, its label, whether the author states it, and the passages behind it. `supports` means the same in Argdown, so that link is also written with `+>`. Argdown has no sign for `motivates`, `qualifies`, `illustrates`, `addresses` or `complements`, so those stay in the data under their own names. A line named `site-comment` is this site’s comment.
 
 ## Internal editorial views
 

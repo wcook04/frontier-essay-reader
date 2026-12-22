@@ -2,7 +2,7 @@
 // on a click. The pane and the Timeline page both use it, so an event reads the same in both.
 
 import type { ReactNode } from "react";
-import type { DatedEvent, EventPoint, Followup, TimelineDoc } from "../api";
+import type { DatedEvent, EventPoint, Followup } from "../api";
 import { OutGlyph } from "../read/glyphs";
 import { Disclosure } from "../compare/Disclosure";
 import { useCorpus, useTimeline } from "../corpus";
@@ -26,6 +26,8 @@ interface Props {
   id?: string;
   /** Shown beside the head whether or not the row is open, for example where the event bears on the essay. */
   aside?: ReactNode;
+  /** Shown in that place while the row is open. */
+  close?: ReactNode;
   /** Shown last in the open row. */
   children?: ReactNode;
 }
@@ -39,27 +41,7 @@ function span(event: DatedEvent, underYear: boolean): string {
   return `${from}–\u200b${dayShort(event.end, !sameYear)}`;
 }
 
-/** The same event can have a different bearing on two sentences. Keep its date and sources on the row. */
-export function SentenceReading({ doc, sentence, events, onJump }: {
-  doc: TimelineDoc; sentence: string; events: DatedEvent[]; onJump(id: string): void;
-}) {
-  const note = doc.sentence_readings?.[sentence];
-  const event = note && events.find((row) => row.id === note.event_id);
-  if (!note || !event) return null;
-  return (
-    <div className="ev__quote stl__reading">
-      <div className="stl__lead">
-        <h3>{event.planned ? TIMELINE.targetDate(span(event, false)) : TIMELINE.reading(span(event, false))}</h3>
-        <button type="button" className="textlink" onClick={() => onJump(event.id)} title={event.title}>
-          {TIMELINE.seeEvent}<span aria-hidden="true"> ↓</span>
-        </button>
-      </div>
-      <p>{note.text}</p>
-    </div>
-  );
-}
-
-export function EventRow({ event, contextual, sentence, followup, point, pair, passage, open, onOpen, underYear = false, id, aside, children }: Props) {
+export function EventRow({ event, contextual, sentence, followup, point, pair, passage, open, onOpen, underYear = false, id, aside, close, children }: Props) {
   const range = event.end && event.end !== event.start ? `${dayWords(event.start)} to ${dayWords(event.end)}` : dayWords(event.start);
   return (
     <article id={id} className="ev" data-open={open ? "" : undefined} data-planned={event.planned ? "" : undefined}>
@@ -69,34 +51,40 @@ export function EventRow({ event, contextual, sentence, followup, point, pair, p
           <span className="ev__title">
             {contextual && <span className="ev__whose">{TIMELINE.related}: </span>}{followup?.title ?? event.title}
           </span>
-          <span className="ev__kind">{event.planned ? TIMELINE.planned : EVENT_KIND[event.kind]}</span>
+          {event.planned && !followup && <span className="ev__kind">{TIMELINE.planned}</span>}
         </button>
-        {aside}
+        {/* Open, the row lists every sentence it bears on, so the short list beside the title goes. */}
+        {open ? close : aside}
       </div>
       {open && (
         <div className="ev__body">
-          {sentence && <Connection event={event} sentence={sentence} contextual={contextual} />}
-          {followup ? (
-            <LaterReading event={event} note={followup} sentence={sentence} range={range} />
-          ) : (
-            <>
-              <p className="ev__text">{event.text}</p>
-              {event.limit && (
-                <p className="ev__limit">
-                  <strong>Caveat.</strong> {event.limit}
+          <div className="ev__account">
+            {sentence && <Connection event={event} sentence={sentence} contextual={contextual} />}
+            {followup ? (
+              <LaterReading event={event} note={followup} sentence={sentence} range={range} />
+            ) : (
+              <>
+                <p className="ev__text">{event.text}</p>
+                {event.limit && (
+                  <p className="ev__limit">
+                    <strong>Caveat.</strong> {event.limit}
+                  </p>
+                )}
+                <p className="ev__when">
+                  <span>{range}</span>
+                  {event.actor && <span>{event.actor}</span>}
+                  <span>{EVENT_KIND[event.kind]}</span>
+                  {event.public && event.public !== event.start && <span>{TIMELINE.publicFrom(dayWords(event.public))}</span>}
                 </p>
-              )}
-              <p className="ev__when">
-                <span>{range}</span>
-                {event.actor && <span>{event.actor}</span>}
-                {event.public && event.public !== event.start && <span>{TIMELINE.publicFrom(dayWords(event.public))}</span>}
-              </p>
-              <EventSources event={event} point={point} pair={pair} passage={passage} />
-              <LaterLink event={event} sentence={sentence} />
-              <EventComparisons event={event} />
-              {children}
-            </>
-          )}
+                <LaterLink event={event} sentence={sentence} />
+                <EventComparisons event={event} />
+              </>
+            )}
+          </div>
+          <div className="ev__evidence">
+            <EventSources event={event} point={point} pair={pair} passage={passage} followup={followup} />
+            {followup ? <SharedPassages event={event} note={followup} /> : children}
+          </div>
         </div>
       )}
     </article>
@@ -134,8 +122,6 @@ function LaterReading({ event, note, sentence, range }: Pick<Props, "event" | "s
           </a>
         </p>
       )}
-      <EventSources event={event} followup={note} />
-      <SharedPassages event={event} note={note} />
       <p className="ev__more">
         <a href={href({ view: "timeline", event: event.id, sentence })}>
           {TIMELINE.eventOn(event.planned ? TIMELINE.target : TIMELINE.event, range, event.title)}
@@ -226,7 +212,7 @@ function EventSources({ event, point, pair, passage, followup }: Pick<Props, "ev
                 </a>
                 {source.locator && <>{" "}{source.locator}</>}
               </span>
-              {id && <a href={href({ view: "sources", source: id, event: event.id, ref: index + 1, row: point?.id, pair })}>{EVIDENCE.open}</a>}
+              {id && <a href={href({ view: "sources", source: id, event: event.id, ref: index + 1, row: point?.id, pair })} aria-label={EVIDENCE.openOf(source.title || host(source.url))}>{EVIDENCE.open}</a>}
               {timeline && pair_ids?.filter((link) => !pair || link === pair).map((link) => (
                 <a className="comparison-link" key={link} href={href({ view: "compare", row: point?.id, pair: link })}>
                   {EVIDENCE.compareLink(timeline.pair_labels[link])}
@@ -251,38 +237,62 @@ interface SourceGroup {
   entries: DatedEvent["sources"];
 }
 
+/** An event can cite one report at sixteen places. The first few are shown and the rest open. */
+const PLACES = 3;
+const DOCUMENTS = 4;
+
+/** All of a list that is only just over the limit, otherwise the first few and what is left. */
+function firstFew<T>(items: T[], few: number): [T[], T[]] {
+  return items.length <= few + 1 ? [items, []] : [items.slice(0, few), items.slice(few)];
+}
+
 function SourceGroups({ groups }: { groups: Map<string, SourceGroup> }) {
+  const [shown, rest] = firstFew([...groups], DOCUMENTS);
   return (
-    <ul className="ev__sources">
-      {[...groups].map(([key, { id, date, entries }]) => {
-        const first = entries[0];
-        const title = first.title || host(first.url);
-        return (
-          <li key={key}>
-            {date && <span className="num">{first.revised_on ? TIMELINE.revised(dayWords(date)) : dayWords(date)}</span>}
-            {entries.length === 1 ? (
-              <>
-                <a className="out" href={passageUrl(id, first.url, first.locator)} target="_blank" rel="noopener">{title} <OutGlyph /></a>
-                {first.locator && <span>{first.locator}</span>}
-              </>
-            ) : (
-              <>
-                <strong>{title}</strong>
-                {entries.map((source, index) => (
-                  <a className="out ev__passage" key={index} href={passageUrl(id, source.url, source.locator)} target="_blank" rel="noopener">
-                    {source.locator || source.title || EVIDENCE.linked}{"\u00a0"}<OutGlyph />
-                  </a>
-                ))}
-              </>
-            )}
-            {id && <a href={href({
-              view: "sources", source: id,
-              page: entries.length === 1 ? first.pdf_page : undefined,
-              second: entries.length === 1 ? first.clip?.start : undefined,
-            })}>{EVIDENCE.open}</a>}
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <ul className="ev__sources">{shown.map(([key, group]) => <SourceItem key={key} group={group} />)}</ul>
+      {rest.length > 0 && (
+        <Disclosure className="ev__others" label={TIMELINE.moreSources(rest.length)}>
+          <ul className="ev__sources">{rest.map(([key, group]) => <SourceItem key={key} group={group} />)}</ul>
+        </Disclosure>
+      )}
+    </>
+  );
+}
+
+function SourceItem({ group: { id, date, entries } }: { group: SourceGroup }) {
+  const first = entries[0];
+  const title = first.title || host(first.url);
+  const [near, more] = firstFew(entries, PLACES);
+  const place = (source: DatedEvent["sources"][number], index: number) => (
+    <a className="out ev__passage" key={index} href={passageUrl(id, source.url, source.locator)} target="_blank" rel="noopener">
+      {source.locator || source.title || EVIDENCE.linked}{"\u00a0"}<OutGlyph />
+    </a>
+  );
+  return (
+    <li>
+      {entries.length === 1 ? (
+        <>
+          <a className="out" href={passageUrl(id, first.url, first.locator)} target="_blank" rel="noopener">{title} <OutGlyph /></a>
+          {first.locator && <span className="ev__at">{first.locator}</span>}
+        </>
+      ) : (
+        <>
+          <strong>{title}</strong>
+          {near.map(place)}
+          {more.length > 0 && (
+            <Disclosure className="ev__places-more" label={TIMELINE.morePlaces(more.length)}>{more.map(place)}</Disclosure>
+          )}
+        </>
+      )}
+      <span className="ev__from">
+        {date && <span className="num">{first.revised_on ? TIMELINE.revised(dayWords(date)) : dayWords(date)}</span>}
+        {id && <a href={href({
+          view: "sources", source: id,
+          page: entries.length === 1 ? first.pdf_page : undefined,
+          second: entries.length === 1 ? first.clip?.start : undefined,
+        })} aria-label={EVIDENCE.openOf(title)}>{EVIDENCE.open}</a>}
+      </span>
+    </li>
   );
 }

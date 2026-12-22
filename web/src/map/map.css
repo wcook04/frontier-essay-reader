@@ -11,6 +11,10 @@ html[data-view="map"] .app {
 
 .map {
   --map-panel-w: clamp(24rem, 25vw, 26rem);
+  /* One text scale for the page: nothing in the row or the panel is smaller than its running text. */
+  --fs-xs: 1rem;
+  --fs-sm: 1rem;
+  --fs-ui: 1rem;
   grid-template-columns: minmax(0, 1fr);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -45,12 +49,47 @@ html[data-view="map"] .app {
   color: var(--ink);
 }
 
-/* Shown once the reader has unfolded cards by hand: back to the view the map opens on. */
-/* Beside the sentence, and on a phone, where the sentence is not shown, first in the row. */
-.map-head__fold {
-  margin-left: -0.75rem;
-  border-color: var(--rule-strong);
-  color: var(--ink);
+/* The sentence of the claim under the pointer takes the place of the row's own words, on one line. */
+.map-head__say:has(.map-head__said) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.map-head__said {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Which essay a phone shows. */
+.map-sides {
+  display: none;
+  margin-right: auto;
+}
+
+.map-sides button {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rule-control);
+  background: none;
+  color: var(--ink-2);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.map-sides button:first-child {
+  border-radius: var(--radius-m) 0 0 var(--radius-m);
+}
+
+.map-sides button:last-child {
+  margin-left: -1px;
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+}
+
+.map-sides button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--ground);
 }
 
 .map-head__tools {
@@ -66,20 +105,6 @@ html[data-view="map"] .app {
   padding: 0 0.7rem;
   font-size: var(--fs-ui);
   white-space: nowrap;
-}
-
-.map-head__btn--icon {
-  min-width: 1.9rem;
-  justify-content: center;
-  padding: 0 0.4rem;
-  font-size: 1.05rem;
-  line-height: 1;
-}
-
-.map-head__zoom {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
 }
 
 /* A two-state switch: a small track whose knob moves across, then the words. No border round the
@@ -143,16 +168,6 @@ html[data-view="map"] .app {
   transform: translateX(0.75rem);
 }
 
-/* The blue dash-dot sample inside the switch for the links between the essays: it is also the
-   key for the blue line. */
-.map-switch__line {
-  display: inline-flex;
-}
-
-.map-switch__line .rel-line {
-  width: 22px;
-}
-
 /* The topic key, on request: one quiet strip under the row, each family's name in grey before its
    topics. Pointing at a topic lights its claims. */
 .map-topics {
@@ -198,199 +213,6 @@ html[data-view="map"] .app {
   display: flex;
   min-height: 0;
   min-width: 0;
-}
-
-.map-canvas {
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-  position: relative;
-  overflow: hidden;
-  background-color: var(--ground);
-  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-
-.map-canvas:focus-visible {
-  outline: 2px solid var(--lit);
-  outline-offset: -2px;
-}
-
-.map-canvas.is-panning,
-.map-canvas.is-panning .claim {
-  cursor: grabbing;
-}
-
-.map-world {
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform-origin: 0 0;
-}
-
-.map-wires {
-  position: absolute;
-  top: 0;
-  left: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.map-divider {
-  stroke: var(--rule-strong);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.map-world .wire,
-.map-world .wire-head {
-  transition: opacity var(--t-state) var(--ease-out);
-}
-
-.map-world .wire-head[data-dimmed] {
-  opacity: 0.3;
-}
-
-.map-tree-head {
-  position: absolute;
-  top: 0;
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.6em;
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--fs-h3);
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.map-tree-head__count {
-  color: var(--ink-2);
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  font-weight: 400;
-}
-
-/* A card: the topic colour bar and the title, as in the small graph beside the essay. */
-.map-card {
-  justify-content: center;
-  padding: 0.32rem 0.55rem 0.36rem 0.8rem;
-}
-
-.map-world .map-card {
-  position: absolute;
-}
-
-.map-card .claim__title {
-  font-size: 0.9375rem;
-  line-height: 1.22;
-}
-
-/* Only a word of sixteen letters or more ("superintelligence") breaks, at a syllable and with a hyphen. */
-@supports (hyphenate-limit-chars: 16 6 6) {
-  .map-card .claim__title {
-    hyphens: auto;
-    hyphenate-limit-chars: 16 6 6;
-  }
-}
-
-/* Cards grey out and come back smoothly as the pointer moves between cards. */
-.map-world .map-card {
-  transition: opacity var(--t-state) var(--ease-out);
-}
-
-.map-card__author {
-  font-size: var(--fs-sm);
-  line-height: 1.25rem;
-  font-weight: 600;
-  color: var(--essay-amodei);
-}
-
-.map-card__author[data-essay="openai"] {
-  color: var(--essay-openai);
-}
-
-.map-card__peer {
-  position: absolute;
-  top: 3px;
-  right: 4px;
-  display: inline-flex;
-  color: var(--comparison);
-}
-
-.map-card[data-dimmed] {
-  opacity: 0.38;
-}
-
-/* On the map a greyed card stays solid, so a link that passes behind it never shows through its
-   title: the card takes a colour near the ground and its bar, title and marks fade. */
-.map-world .map-card {
-  transition:
-    opacity var(--t-state) var(--ease-out),
-    background-color var(--t-state) var(--ease-out),
-    border-color var(--t-state) var(--ease-out);
-}
-
-.map-world .map-card::before,
-.map-world .map-card > * {
-  transition: opacity var(--t-state) var(--ease-out);
-}
-
-.map-world .map-card[data-dimmed] {
-  opacity: 1;
-  background: color-mix(in srgb, var(--card) 38%, var(--ground));
-  border-color: color-mix(in srgb, var(--card-border) 38%, var(--ground));
-  box-shadow: none;
-}
-
-.map-world .map-card[data-dimmed]::before,
-.map-world .map-card[data-dimmed] > * {
-  opacity: 0.38;
-}
-
-.map-world .map-card[data-dimmed] > .map-card__fold {
-  opacity: 1;
-  background: color-mix(in srgb, var(--card) 38%, var(--ground));
-  border-color: color-mix(in srgb, var(--ink-3) 38%, var(--ground));
-  color: color-mix(in srgb, var(--ink-2) 38%, var(--ground));
-}
-
-.map-measurer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.map-measurer > div {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-/* The claim under the pointer, in one fixed strip: two lines are always kept, so nothing moves. */
-.map-caption {
-  position: absolute;
-  left: 12px;
-  bottom: 8px;
-  max-width: 46rem;
-  min-height: calc(2 * 1.4 * var(--fs-sm));
-  margin: 0;
-  color: var(--ink-2);
-  font-size: var(--fs-sm);
-  line-height: 1.4;
-  pointer-events: none;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 /* ---- Panel -------------------------------------------------------------------------------- */
@@ -461,6 +283,10 @@ html[data-view="map"] .app {
   border-top: 1px solid var(--rule);
 }
 
+.map-panel__stance {
+  margin: 0 0 var(--space-2);
+}
+
 .map-panel__h {
   margin: 0 0 var(--space-3);
   color: var(--ink);
@@ -528,93 +354,10 @@ html[data-view="map"] .app {
   text-wrap: pretty;
 }
 
-/* The words on an arrow, over the claim at its far end from the claim in hand. */
-/* The links of the selected claim, each drawn as its own line over the dimmed map (links.ts). The
-   lines lie over the dimmed cards and under the lit ones, so a line is whole from card to card. */
-.map-links {
-  position: absolute;
-  top: 0;
-  left: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.map-world .map-card[data-lit],
-.map-world .map-card[data-selected] {
-  z-index: 3;
-}
-
-.map-links [data-hot] .wire {
-  stroke-width: 3.25;
-}
-
-.map-links [data-quiet] {
-  opacity: 0.4;
-}
-
-/* A link's words, in the middle of its line: the line runs into one side of them and out of the
-   other. The arrow after them points the way the line runs there. Selecting the label opens the passages behind the link. */
-.map-word {
-  position: absolute;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3em;
-  padding: 0;
-  border: 1.5px solid var(--lit-line);
-  border-radius: 7px;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-/* Pointing at a card shows its blue lines with their words. The words are read there, and chosen after
-   the card or its point is selected, so they never take the pointer away from the card. */
-.map-word[data-preview] {
-  pointer-events: none;
-}
-
-.map-word svg {
-  flex: none;
-  color: var(--lit);
-}
-
-.map-word[data-hot] {
-  background: var(--lit-wash);
-}
-
-.map-word[data-quiet] {
-  opacity: 0.45;
-}
-
-/* Two claims that go with each other: the link has no direction, so its words have no arrow. */
-.map-word[data-plain] {
-  border-style: dashed;
-  font-weight: 500;
-}
-
 /* The colour belongs to the relationship. The topic bar still belongs to the claim. */
-.map-word[data-compare], .map-conn[data-compare], .map-card[data-compare] {
+.map-conn[data-compare] {
   --lit-line: var(--comparison);
   --lit-wash: color-mix(in oklab, var(--comparison) 12%, var(--surface));
-  --lit-glow: color-mix(in oklab, var(--comparison) 25%, transparent);
-}
-
-.map-word[data-compare] {
-  border-style: solid;
-  color: var(--comparison);
-  font-weight: 600;
-}
-
-.map-world .map-card[data-compare][data-lit] {
-  outline: 2px solid var(--comparison);
-  outline-offset: 2px;
 }
 
 .map-conn[data-compare] {
@@ -629,7 +372,7 @@ html[data-view="map"] .app {
 .map-link__reads {
   margin: 0.15rem 0 0;
   color: var(--ink);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.45;
   text-wrap: pretty;
 }
@@ -683,7 +426,7 @@ html[data-view="map"] .app {
 
 .map-voice__who strong {
   color: var(--ink);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 
@@ -691,7 +434,7 @@ html[data-view="map"] .app {
 .map-searched li {
   margin: 0.15rem 0 0;
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.45;
   text-wrap: pretty;
 }
@@ -765,6 +508,15 @@ html[data-view="map"] .app {
     display: none;
   }
 
+  .map-sides {
+    display: inline-flex;
+  }
+
+  .map-head__tools {
+    flex: 1;
+    margin-left: 0;
+  }
+
   .map-body .map-panel {
     width: 100%;
     height: 52%;
@@ -793,14 +545,6 @@ html[data-view="map"] .app {
     gap: 0.3rem;
   }
 
-  .map-head__fold {
-    margin-left: 0;
-  }
-
-  .map-head__btn {
-    padding-inline: 0.45rem;
-  }
-
   .map-head {
     gap: var(--space-1) var(--space-3);
     padding: var(--space-1) var(--space-3);
@@ -811,24 +555,6 @@ html[data-view="map"] .app {
   margin-top: var(--space-1);
   color: var(--ink-2);
   font-size: var(--fs-ui);
-}
-
-/* The link under the pointer, once a claim is selected: the pointer on the words or on the card at
-   the link's other end. Its line is heavier, its words are washed, the card is ringed, and the
-   other links stand back. */
-.map-links [data-hot] .wire {
-  stroke-width: 3.75;
-}
-
-.map-word[data-hot] {
-  border-width: 2px;
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--lit-line) 26%, transparent);
-}
-
-.map-world .map-card[data-hot] {
-  outline: 2px solid var(--lit-line);
-  outline-offset: 2px;
-  box-shadow: var(--card-shadow-lift), 0 0 14px var(--lit-glow);
 }
 
 /* ---- A claim in the panel ---------------------------------------------------------------
@@ -842,7 +568,7 @@ html[data-view="map"] .app {
 .map-panel--claim .map-panel__text {
   margin-top: var(--space-3);
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -905,6 +631,10 @@ html[data-view="map"] .app {
 }
 
 .map-panel__sub,
+.map-records + .map-conns {
+  margin-top: var(--space-4);
+}
+
 .map-conns + .map-conns {
   margin-top: var(--space-5);
 }
@@ -916,7 +646,7 @@ html[data-view="map"] .app {
 
 .map-panel--link .map-panel__text {
   clear: both;
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 .map-panel--link .map-panel__section {
@@ -987,7 +717,7 @@ html[data-view="map"] .app {
 }
 
 .map-conn__title {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.3;
   text-wrap: balance;
@@ -1107,7 +837,7 @@ html[data-view="map"] .app {
 .map-pointed__point {
   margin: 0;
   color: var(--ink);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.35;
   text-wrap: balance;
@@ -1127,119 +857,100 @@ html[data-view="map"] .app {
 }
 
 
-/* ---- Folding ------------------------------------------------------------------------------ */
-
-/* A claim with claims under it carries a marker on its lower edge, clear of the title: "+N" for
-   the claims under it that are not on show, "−" to fold them away again. */
-.map-card__fold {
-  position: absolute;
-  left: var(--stem, 1.25rem);
-  /* The marker reaches no further into the card than the space under the title's last line. */
-  bottom: -0.72rem;
-  transform: translateX(-50%);
-  z-index: 1;
-  min-width: 1.15rem;
-  padding: 0 0.3rem;
-  border: 1px solid var(--ink-3);
-  border-radius: 999px;
-  background: var(--card);
+/* ---- Whose words, whose link ----------------------------------------------------------------
+   The claim's title and paragraph are this site's; one line under them says how far they stand from
+   the essay, and the phrases they come from are washed in the author's sentences below. */
+.map-panel--claim .map-panel__whose {
+  margin: var(--space-2) 0 0;
   color: var(--ink-2);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.map-panel__whose strong {
+  color: var(--ink);
   font-weight: 600;
-  line-height: 0.95rem;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
 }
 
-.map-card[data-fold="closed"] .map-card__fold {
-  color: var(--ink);
+::highlight(claim-phrase) {
+  background-color: color-mix(in oklab, var(--lit-line) 26%, transparent);
 }
 
-.map-card__fold:hover {
-  border-color: var(--lit-line);
-  color: var(--ink);
-}
-
-.map-tree-head__fold {
-  padding: 0;
-  border: 0;
-  background: none;
+.map-key {
   color: var(--ink-2);
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  cursor: pointer;
+  white-space: nowrap;
 }
 
-.map-tree-head__fold:hover,
-.map-tree-head__fold:focus-visible {
+.map-head__say > * + .map-key {
+  margin-left: 1.6rem;
+}
+
+/* The branch of each essay at the top of the page, while its main claim is out of sight. */
+.map-head__at {
+  color: var(--ink-2);
+}
+
+.map-head__at b {
   color: var(--ink);
+  font-weight: 600;
+}
+
+.map-head__at + .map-head__at {
+  margin-left: 2.4rem;
+}
+
+/* The two claims of a link and the words between them, at the top of the panel. */
+.map-ends {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: var(--space-3);
+}
+
+.map-ends > a {
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+.map-ends > a:hover {
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
-.map-caption__basis {
-  color: var(--ink-3);
-}
-
-/* ---- The tree ----------------------------------------------------------------------------- */
-
-/* The tree's own lines: one down from each open claim and a short branch to each claim under it.
-   They say only "hangs from"; the heading over a group says how. */
-.map-line {
-  fill: none;
-  stroke: var(--ink-3);
-  stroke-width: 1.25;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  transition: opacity var(--t-state) var(--ease-out);
-}
-
-.map-line[data-dimmed] {
-  opacity: 0.45;
-}
-
-/* The heading over a group of claims: how they bear on the claim they hang from. */
-.map-group {
-  position: absolute;
+.map-ends > span {
   display: flex;
   align-items: center;
-  padding-left: 1px;
-  color: var(--ink-2);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1;
-  white-space: nowrap;
-  pointer-events: none;
+  gap: 0.6rem;
+  color: var(--lit);
 }
 
-/* The heading's words stand on the ground's own colour, so a link that passes behind never strikes through them. */
-.map-group > span {
-  padding: 2px 5px 2px 0;
-  border-radius: 3px;
-  background: var(--ground);
+.map-ends .rel-line {
+  color: var(--lit-line);
 }
 
-/* An essay's main claim. */
-.map-world .map-card[data-main] {
-  border-color: var(--ink-3);
-}
+/* With the system's own colours forced on, a switch shows that it is on by its filled track. */
+@media (forced-colors: active) {
+  .map-switch__track {
+    border-color: ButtonText;
+  }
 
-.map-card[data-main] .claim__title {
-  font-weight: 700;
-}
+  .map-switch__knob {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
 
-/* A link's words over the card at its far end, in the room the drawing keeps there: they lie on
-   no line and no card. */
-.map-word[data-over] {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-  padding: 0 0.45rem;
-  border-width: 1px;
-  border-radius: 6px;
-  line-height: 1.25;
-  text-align: left;
+  .map-switch[aria-checked="true"] .map-switch__track {
+    background: Highlight;
+    border-color: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .map-switch[aria-checked="true"] .map-switch__knob {
+    background: HighlightText;
+  }
 }

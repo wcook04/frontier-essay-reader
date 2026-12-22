@@ -29,7 +29,8 @@ NOTE_STATUSES = {"on_record", "stated", "caveat", "open", "background"}
 NOTE_DATE = re.compile(r"(\d{4}(-\d{2}(-\d{2})?)?)?\Z")
 EVENT_KINDS = {"law", "policy", "publication", "statement", "test", "release", "agreement", "action"}
 EVENT_DATE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?\Z")
-RELATIONS = {"supports", "motivates", "addresses", "qualifies", "illustrates", "complements"}
+# How one claim bears on another. `carries_out` is a way of doing what the other claim calls for, `part_of` one of the things it names.
+RELATIONS = {"supports", "motivates", "carries_out", "part_of", "addresses", "qualifies", "illustrates", "complements"}
 # What a sentence is doing, how a note bears on it, and whose document a note cites (Round 8).
 SENTENCE_KINDS = {"fact", "own_report", "forecast", "proposal", "argument", "value", "definition", "transition"}
 NOTE_BEARS = {"supports", "complicates", "against", "background"}
@@ -38,6 +39,9 @@ PARTIES = {"author", "company", "government", "independent", "academic", "press"
 LINK_BASES = {"stated", "reconstructed"}
 # The kind of reader a question under a sentence is for; empty is any reader.
 QUESTION_READERS = {"", "economics", "law", "technical", "security", "history", "policy", "international", "business"}
+# How far a claim's title and text stand from the essay: said in one sentence in much the same words,
+# said there in other words, put together from several sentences, or partly this site's own reading.
+WORDING = ("stated", "reworded", "gathered", "supplied")
 REFERENCE = {"who": ("name", "what"), "numbers": ("quantity", "context"), "precedents": ("name", "how_it_works"),
              "terms": ("term", "definition")}
 # How the two essays stand on a point, strongest difference first: the positions conflict; both
@@ -88,15 +92,16 @@ def _nonempty_text(value: object, field: str) -> None:
     require(isinstance(value, str) and bool(value.strip()), f"{field}: expected text")
 
 
-def _bullets(rows: object, field: str, *, most: int = 5, point_words: int = 5) -> None:
-    """A short version is a few bullets, each led by its point in bold and short enough to take in at a glance."""
+def _bullets(rows: object, field: str, *, most: int = 5, point_words: int = 6) -> None:
+    """A short version is a few whole sentences, each opening in bold with who or what it is about."""
     require(isinstance(rows, list) and 1 <= len(rows) <= most, f"{field}: expected one to {most} bullets")
     for index, row in enumerate(rows):
         label = f"{field}[{index}]"
         _nonempty_text(row.get("point"), f"{label}.point")
         _nonempty_text(row.get("text"), f"{label}.text")
         require(len(row["point"].split()) <= point_words, f"{label}: the bold part runs past {point_words} words")
-        require(len(f"{row['point']} {row['text']}".split()) <= 18, f"{label}: more than 18 words")
+        require(len(f"{row['point']} {row['text']}".split()) <= 24, f"{label}: more than 24 words")
+        require(not row["point"].endswith(":"), f"{label}: the bold part opens the sentence, it is no heading")
         require("—" not in row["point"] + row["text"], f"{label}: em dash")
 
 
@@ -286,6 +291,9 @@ def stored(data_dir: Path | None = None, *, revised: bool = True) -> dict[str, d
             if len(match) != 1 or not isinstance(text, str) or not text.strip():
                 raise ValueError(f"editorial.primer_text: expected one known title and text for {title!r}")
             match[0]["text"] = text
+    # Which questions lead at each sentence, and how closely each claim on the map follows the essay.
+    record["leads"] = read("leads") if revised else None
+    record["wording"] = read("wording") if revised else None
     if revised:
         _resolve_named_references(record)
     return record
@@ -312,7 +320,7 @@ class Corpus:
                 snapshots[key] = (path / filename).read_bytes()
             intake = json.loads((path / "intake.json").read_bytes())
             return cls(payload, snapshots, intake, record["notes"], record["events"], record["research"],
-                       record["commentary"], record["revision"], record["editorial"])
+                       record["commentary"], record["revision"], record["editorial"], record["leads"], record["wording"])
         except CorpusError:
             raise
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
@@ -320,8 +328,11 @@ class Corpus:
 
     def __init__(self, payload: dict, snapshots: dict[str, bytes], intake: dict, notes: dict | None = None,
                  events: dict | None = None, research: dict | None = None, commentary: dict | None = None,
-                 revision: dict | None = None, editorial: dict | None = None):
+                 revision: dict | None = None, editorial: dict | None = None, leads: dict | None = None,
+                 wording: dict | None = None):
         self._data = payload
+        self._leads: dict[str, list[int]] = leads or {}
+        self._wording: dict[str, dict] = wording or {}
         self._revision = revision or {}
         self._primer: list[dict] = self._revision.get("primer", [])
         self._primer_by_sentence: dict[str, list[int]] = defaultdict(list)
@@ -392,12 +403,18 @@ class Corpus:
         self._validate_research()
         self._validate_commentary()
         self._validate_in_short()
+        self._validate_leads()
+        self._validate_wording()
         self._validate_revision()
         self.sentence_ids = tuple(key for values in self._edition_sentences.values() for key in values)
         self._sentence_readings = self._resolve_sentence_readings((editorial or {}).get("sentence_readings", {}))
         self._event_readings = self._resolve_event_readings((editorial or {}).get("event_readings"))
         self._prepare_cases((editorial or {}).get("argument", {}).get("assessments", {}))
         self._prepare_source_uses()
+        for key, comparison in self._comparisons.items():
+            for said in comparison.get("said_elsewhere", {}).values():
+                require(len(self._event_source_date(said["event_id"], said.get("source_index", 0))) == 10,
+                        f"{key}: what a company said elsewhere needs a source dated to the day")
         self._followups = self._resolve_followups((editorial or {}).get("followups", {}))
         self.source_ids = (*self._sources, *self._supplemental_sources, *self._additional_sources)
         self._prepare_search()
@@ -644,12 +661,15 @@ class Corpus:
                     "titles": {side: nodes[k]["title"] for side, k in claims.items()},
                     "label": edge.get("label"), "reading": edge.get("reads_as"),
                 })
-            provenance = {"basis", "stated_in", "label", "reads_as"}
+            provenance = {"basis", "stated_in", "reads_as"}
             if provenance.intersection(edge):
                 require(provenance <= edge.keys(), f"{start} to {target}: incomplete edge provenance")
-                # The words on the arrow, the link read aloud, and whether the author makes it in the text.
-                _nonempty_text(edge["label"], "argument edge label")
-                require(len(edge["label"]) <= 28 and edge["reads_as"].endswith(".") and edge["basis"] in LINK_BASES,
+                # The link in one sentence, and whether the author makes it in the text. A comparison also
+                # has a short statement of what it finds, which stands on its line on the map.
+                if "label" in edge or "comparison_id" in edge:
+                    _nonempty_text(edge.get("label"), "argument edge label")
+                    require(len(edge["label"]) <= 64, f"{start} to {target}: label too long for its line")
+                require(edge["reads_as"].endswith(".") and edge["basis"] in LINK_BASES,
                         f"{start} to {target}: invalid words or basis")
                 known(edge["stated_in"], self._sentences, "argument edge", empty=True)
                 require((edge["basis"] == "stated") == bool(edge["stated_in"]), f"{start} to {target}: stated links name their sentences")
@@ -700,9 +720,15 @@ class Corpus:
                     require(isinstance(ids, list) and all(isinstance(i, str) for i in ids),
                             f"{key}: expected a list of comparison links")
                     known(ids, pair_ids, f"{key}: outside citation links")
-            require(comparison["sides"].keys() == self._editions.keys() == comparison["positions"].keys()
-                    == comparison["short"].keys(), f"{key}: missing comparison side")
-            texts = [comparison["title"], comparison["crux"], *comparison["positions"].values(), *comparison["short"].values()]
+            require(comparison["sides"].keys() == self._editions.keys() == comparison["short"].keys(),
+                    f"{key}: missing comparison side")
+            # A few words that answer the question, set beside it in the picture of the two essays. They come
+            # with the editorial layer, so the record beneath it has none.
+            answer = comparison.get("answer", {})
+            require(not answer or answer.keys() == self._editions.keys(), f"{key}: missing one essay's short answer")
+            require(all(len(line) <= 30 for line in answer.values()), f"{key}: an answer is too long for the picture")
+            texts = [comparison["title"], comparison["crux"], *comparison["short"].values(),
+                     *answer.values()]
             require(max(len(line) for line in comparison["short"].values()) <= 90, f"{key}: a one-line position is too long")
             for edition, words in comparison.get("key", {}).items():
                 require(edition in self._editions and bool(words) and words in comparison["short"][edition], f"{key}: the words in bold are not in the position")
@@ -712,7 +738,9 @@ class Corpus:
                     f"{key}: comparison title too long or punctuated, or an em dash")
             for edition in self._editions:
                 values = comparison["sides"][edition]
-                known(values, self._sentences, key)
+                # An essay that doesn’t mention the question may have no sentence near it.
+                absent = comparison["stance"].endswith("_only") and comparison["stance"] != f"{edition}_only"
+                known(values, self._sentences, key, empty=absent)
                 require(set(values) <= set(self._edition_sentences[edition]), f"{key}: crossed editions")
                 for sid in values:
                     self._comparisons_by_sentence[sid].append(key)
@@ -775,7 +803,7 @@ class Corpus:
             for field in ("title", "text"):
                 _nonempty_text(event[field], f"{key}.{field}")
             require(isinstance(event["actor"], str) and isinstance(event["limit"], str), f"{key}: actor and limit are text")
-            require(len(event["title"]) <= 72 and not re.search(r"[.?:]$", event["title"]), f"{key}: title too long or punctuated")
+            require(len(event["title"]) <= 80 and not re.search(r"[.?:]$", event["title"]), f"{key}: title too long or punctuated")
             require("—" not in event["text"] + event["limit"] + event["title"], f"{key}: em dash")
             require(isinstance(event["sources"], list) and bool(event["sources"]), f"{key}: event has no source")
             for ref in event["sources"]:
@@ -930,13 +958,14 @@ class Corpus:
     def _validate_link_notes(self) -> None:
         """A research note bears on a quoted passage, not on the arrow as a whole."""
         for edge in self._argument["edges"]:
-            if not {"note_id", "inferred_from", "commentary"}.intersection(edge):
-                continue
             start, end = edge["from"], edge["to"]
-            _nonempty_text(edge.get("commentary"), f"{start} to {end}: link commentary")
+            if "commentary" in edge:
+                _nonempty_text(edge["commentary"], f"{start} to {end}: link commentary")
+            if "note_id" not in edge:
+                continue
             passages = edge.get("inferred_from") or edge.get("stated_in")
             require(passages and "comparison_id" not in edge and any(
-                note["id"] == edge.get("note_id") and note["sentence_id"] in passages
+                note["id"] == edge["note_id"] and note["sentence_id"] in passages
                 for key in (start, end) for note in self._evidence_by_claim.get(key, [])
             ), f"{start} to {end}: expected a research note on a quoted passage of this link")
 
@@ -984,7 +1013,7 @@ class Corpus:
                     _nonempty_text(note[field], f"{key}.{field}")
                 _https(note["url"], key)
                 require(note["status"] in NOTE_STATUSES and bool(NOTE_DATE.match(note["date"])), f"{key}: invalid status or date")
-                require(len(note["heading"]) <= 64 and "—" not in note["text"], f"{key}: heading too long or an em dash in the text")
+                require(len(note["heading"]) <= 80 and "—" not in note["text"], f"{key}: heading too long or an em dash in the text")
                 require(note["bears"] in NOTE_BEARS and set(note["lens"]) <= NOTE_LENSES and note["party"] in PARTIES,
                         f"{key}: invalid bearing, lens or party")
                 for field in ("source_title", "publisher"):
@@ -1006,6 +1035,17 @@ class Corpus:
                 address = (row["event_id"], index, row["edition"])
                 require(address not in seen, f"{key}: duplicate outside citation on the same side")
                 seen.add(address)
+            # What a company has said on the question outside an essay that doesn’t say it. It is dated from
+            # the source it cites. `answer` stands beside "Not in this essay" in the picture.
+            for edition, said in comparison.get("said_elsewhere", {}).items():
+                where = f"{key}: what {edition} said elsewhere"
+                require(edition in self._editions and {"text", "event_id"} <= said.keys() <= {"text", "event_id", "source_index", "answer"},
+                        f"{where} has unknown or missing fields")
+                event = self._events_by_id.get(said["event_id"])
+                index = said.get("source_index", 0)
+                require(event is not None and type(index) is int and 0 <= index < len(event["sources"]), f"{where} cites an unknown source")
+                _nonempty_text(said["text"], where)
+                require(len(said["text"]) <= 150 and "—" not in said["text"] and len(said.get("answer", "")) <= 8, f"{where} is too long, or has an em dash")
         if not self._research:
             return
         require(self._research_source == {key: edition["snapshot"]["sha256"] for key, edition in self._editions.items()},
@@ -1056,6 +1096,32 @@ class Corpus:
                 sid = row.get("sentence_id")
                 require(sid in self._sentences and self._blocks[self._sentences[sid]["anchor"]]["edition"] == key,
                         f"{key}.in_short[{index}]: expected a sentence of this essay")
+
+    def _validate_leads(self) -> None:
+        """Up to three questions to show first at a sentence, by their number in the stored order."""
+        for sid, numbers in self._leads.items():
+            count = len(self._commentary.get(sid, {}).get("questions", []))
+            require(isinstance(numbers, list) and 1 <= len(numbers) <= 3 and len(set(numbers)) == len(numbers)
+                    and all(type(n) is int and 1 <= n <= count for n in numbers),
+                    f"leads.{sid}: expected one to three different questions numbered 1 to {count}")
+
+    def _validate_wording(self) -> None:
+        """How far a claim's title and text stand from the essay, and the author's words that carry it."""
+        nodes = self._argument["nodes"]
+        require(not self._wording or self._wording.keys() == nodes.keys(), "wording must cover every claim once")
+        for key, row in self._wording.items():
+            require(row.keys() <= {"grade", "phrases", "note"} and row.get("grade") in WORDING, f"wording.{key}: unknown grade or field")
+            phrases = row.get("phrases")
+            require(isinstance(phrases, list) and 1 <= len(phrases) <= 4, f"wording.{key}: expected one to four phrases")
+            for phrase in phrases:
+                sid = phrase["sentence_id"]
+                require(sid in nodes[key]["sentence_ids"], f"wording.{key}: {sid} is not a sentence of the claim")
+                require(bool(phrase["text"].strip()) and phrase["text"] in self._sentences[sid]["original_text"],
+                        f"wording.{key}: {phrase['text']!r} is not in {sid}")
+            require(row["grade"] != "gathered" or len({phrase["sentence_id"] for phrase in phrases}) > 1,
+                    f"wording.{key}: a claim put together from the essay needs two sentences")
+            if row["grade"] == "supplied" or "note" in row:
+                _nonempty_text(row.get("note"), f"wording.{key}.note")
 
     def _validate_commentary(self) -> None:
         """Each sentence has the paragraph a reader sees first, questions with answers, and links to other sentences."""
@@ -1719,7 +1785,9 @@ class Corpus:
                       for index in self._primer_by_sentence.get(key, [])]
         return {**{field: row[field] for field in ("kind", "open", "searched", "other_essay")},
                 "commentary": lead["commentary"], "cites": cites, "questions": questions, "connects": links, "caveat": lead["caveat"],
-                "background": background, **({"check": lead["check"]} if "check" in lead else {}),
+                "background": background, "plain": self._sentences[key]["annotation"]["plain_language"],
+                **({"leads": self._leads[key]} if key in self._leads else {}),
+                **({"check": lead["check"]} if "check" in lead else {}),
                 **({"bullets": lead["bullets"]} if "bullets" in lead else {})}
 
     def _comparison(self, key: str, *, details: bool = False) -> dict:
@@ -1736,6 +1804,11 @@ class Corpus:
                             public=event["public"], source_id=self._catalog_ids[self._event_pages[event["id"]][index]])
             outside.append(link)
         result = {"id": key, **row, "elsewhere": outside}
+        if "said_elsewhere" in row:
+            result["said_elsewhere"] = {
+                edition: {**said, "date": self._event_source_date(said["event_id"], said.get("source_index", 0)),
+                          "url": self._events_by_id[said["event_id"]]["sources"][said.get("source_index", 0)]["url"]}
+                for edition, said in row["said_elsewhere"].items()}
         if details:
             result["pairs"] = self._pairs_by_point.get(key, [])
         return result
@@ -1748,7 +1821,8 @@ class Corpus:
         """Return the shared argument graph with distinct comparison relations."""
         nodes = {}
         for key, node in self._argument["nodes"].items():
-            result = {**node, **self._cases[key], "evidence": self._evidence_by_claim.get(key, [])}
+            result = {**node, **self._cases[key], "evidence": self._evidence_by_claim.get(key, []),
+                      **({"wording": self._wording[key]} if key in self._wording else {})}
             for side in ("case_for", "case_against"):
                 if side in result:
                     result[side] = [{**v, "catalog_id": self._catalog_ids.get(_same_page(v["url"]))}

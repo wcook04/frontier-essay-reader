@@ -53,9 +53,10 @@ export const useGlossary = () => useObject<GlossaryDoc>(useCorpus().manifest.glo
 
 /**
  * A function that marks defined terms in a text. `seen` holds the terms already marked in the
- * passage, so each is marked once; pass one set for a whole paragraph.
+ * passage, so each is marked once; pass one set for a whole paragraph. `tabIndex` is -1 in the
+ * essays, where only the terms of the sentence in hand are in the tab order (read/stops.ts).
  */
-export function useGloss(): (text: string, seen: Set<string>, key: string, where?: string) => ReactNode {
+export function useGloss(tabIndex = 0): (text: string, seen: Set<string>, key: string, where?: string) => ReactNode {
   const doc = useGlossary();
   return useMemo(() => {
     if (!doc) return (text: string) => text;
@@ -69,7 +70,7 @@ export function useGloss(): (text: string, seen: Set<string>, key: string, where
         seen.add(id);
         out.push(text.slice(at, found.index));
         out.push(
-          <span key={`${key}:${found.index}`} className="term" data-term={id} data-at={where && doc[id].local?.[where] ? where : undefined} tabIndex={0}>
+          <span key={`${key}:${found.index}`} className="term" data-term={id} data-at={where && doc[id].local?.[where] ? where : undefined} tabIndex={tabIndex}>
             {found[0]}
           </span>,
         );
@@ -79,7 +80,7 @@ export function useGloss(): (text: string, seen: Set<string>, key: string, where
       out.push(text.slice(at));
       return out;
     };
-  }, [doc]);
+  }, [doc, tabIndex]);
 }
 
 /** A passage of this site's own text with its defined terms marked. */

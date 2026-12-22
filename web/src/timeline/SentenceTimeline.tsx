@@ -7,7 +7,7 @@ import type { DatedEvent, Edition } from "../api";
 import { useTimeline } from "../corpus";
 import { href } from "../router";
 import { dayKey, dayShort, TIMELINE } from "../words";
-import { EventRow, SentenceReading } from "./EventRow";
+import { EventRow } from "./EventRow";
 import "./timeline.css";
 
 type Item = { essay: true; day: string } | { essay?: false; event: DatedEvent };
@@ -22,7 +22,9 @@ export function SentenceTimeline({ edition, sentence, selected }: { selected?: s
     }
     return { direct, context };
   }, [doc, sentence]);
-  // With three events or fewer there is room to show each in full, so they start open.
+  // The event this sentence's note is about starts open in its place in the list, with that note
+  // first. With three events or fewer there is room to show each in full, so they all start open.
+  const lead = doc?.sentence_readings?.[sentence]?.event_id;
   const [open, setOpen] = useState<Set<string>>(new Set());
   // Preserve the exact event on a return from the wider topic timeline. Only
   // the requested background event joins the usual list of direct evidence.
@@ -32,8 +34,8 @@ export function SentenceTimeline({ edition, sentence, selected }: { selected?: s
   const target = selected && direct.includes(selected) ? selected : related;
   const view = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    setOpen(new Set(target ? [target] : direct.length <= 3 ? direct : []));
-  }, [target, direct]);
+    setOpen(new Set(target ? [target] : direct.length <= 3 ? direct : lead ? [lead] : []));
+  }, [target, direct, lead]);
   const pending = useRef<string | undefined>(undefined);
   useEffect(() => { pending.current = target; setExpanded(undefined); }, [target, sentence]);
   useEffect(() => {
@@ -42,7 +44,6 @@ export function SentenceTimeline({ edition, sentence, selected }: { selected?: s
     const event = view.current?.querySelector<HTMLElement>("#" + CSS.escape("timeline-" + id) + "[data-open]");
     const body = event?.closest<HTMLElement>(".pane__body");
     if (event && body) {
-      if (id !== target) event.querySelector<HTMLButtonElement>(".ev__head")?.focus({ preventScroll: true });
       body.scrollTop += event.getBoundingClientRect().top - body.getBoundingClientRect().top;
       pending.current = undefined;
     }
@@ -75,10 +76,6 @@ export function SentenceTimeline({ edition, sentence, selected }: { selected?: s
   const loose = context.length - (related ? 1 : 0);
   return (
     <div className="view stl" ref={view}>
-      <SentenceReading doc={doc} sentence={sentence} events={doc.events} onJump={(id) => {
-        pending.current = id;
-        setOpen((was) => new Set(was).add(id));
-      }} />
       {loose > 0 && (
         <button className="textlink stl__related" type="button" aria-expanded={showAll}
           onClick={() => setExpanded(showAll ? undefined : sentence)}>

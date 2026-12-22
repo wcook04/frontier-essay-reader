@@ -4,12 +4,19 @@
 
 import { useSyncExternalStore } from "react";
 import type { EditionId } from "../api";
+import { cramped } from "../bar";
 
 export const place: {
   edition: EditionId;
   last: Partial<Record<EditionId, string>>;
   peer: string | null;
-} = { edition: "amodei", last: {}, peer: null };
+  /** The essay switch, just pressed: the sentence left behind, and the one it landed on. Until the
+   *  reader moves on from there, pressing the switch again goes back to the sentence left. */
+  crossed: { from: EditionId; left: string; landed: string | null } | null;
+  /** The pane is put away and the essay is read alone, for as long as this page is open. It starts
+   *  so in a window too short to show the essay above the notes. */
+  alone: boolean;
+} = { edition: "amodei", last: {}, peer: null, crossed: null, alone: cramped() };
 
 const listeners = new Set<() => void>();
 

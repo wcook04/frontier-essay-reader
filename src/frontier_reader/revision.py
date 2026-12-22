@@ -20,7 +20,7 @@ EDITORIAL_SCHEMA = "frontier-reader.editorial.v1"
 NOTE_FIELDS = ("heading", "text", "locator", "bears", "tells", "source_id", "url", "source_title", "publisher", "party", "date")
 EDITORIAL_FIELDS = {
     "schema", "snapshots", "as_of", "sources", "sentences", "notes", "notes_revised", "events", "events_revised", "argument",
-    "comparisons", "primer_text", "followups", "in_short", "sentence_readings", "event_readings",
+    "comparisons", "comparisons_added", "comparisons_merged", "comparison_order", "threads", "primer_text", "followups", "in_short", "sentence_readings", "event_readings", "moved",
 }
 READING_FIELDS = {"commentary", "cites", "questions", "questions_add", "connects", "caveat", "other_essay", "notes_first", "check", "bullets"}
 CITE_FIELDS = {"start", "end", "quote", "source_id", "locator", "clip", "pdf_page"}
@@ -42,7 +42,7 @@ COMPARISON_ORDER = (
 )
 EVENT_FIELDS = {"start", "end", "public", "planned", "kind", "actor", "title", "text", "limit", "sources", "sentences", "context", "essay"}
 NODE_FIELDS = {"title", "text", "sentence_ids", "topic_ids", "case_for", "case_against", "case_searched", "kind"}
-COMPARISON_FIELDS = {"title", "stance", "short", "positions", "crux", "sides", "topic_id", "key", "elsewhere"}
+COMPARISON_FIELDS = {"title", "stance", "answer", "short", "crux", "sides", "topic_id", "key", "elsewhere", "said_elsewhere"}
 
 
 def _day_key(day: str) -> str:
@@ -126,6 +126,61 @@ def _updates(rows: dict, changes: dict, fields: set[str], path: str) -> None:
             raise ValueError(f"{path}: unknown ID {key}")
         _fields(row, fields, f"{path}.{key}")
         rows[key].update(row)
+
+
+def _follow(rows: object, moved: dict[str, dict]) -> None:
+    """Give a page that moved its working address wherever the record cites it, keeping any place inside the page."""
+    if isinstance(rows, dict):
+        page, mark, place = rows["url"].partition("#") if isinstance(rows.get("url"), str) else ("", "", "")
+        if page in moved:
+            rows["url"] = moved[page]["url"] + mark + place
+            if "locator" in moved[page] and "locator" in rows:
+                rows["locator"] = moved[page]["locator"]
+        for row in rows.values():
+            _follow(row, moved)
+    elif isinstance(rows, list):
+        for row in rows:
+            _follow(row, moved)
+
+
+def _comparisons(payload: dict, editorial: dict) -> None:
+    """The questions as they now stand: reworded, added, merged into a neighbour and put in order.
+
+    A question merged into another keeps its links between claims and its place under a theme, both
+    of which now name the question that took it in. The page sends an old address there too
+    (web/src/compare/merged.ts).
+    """
+    rows, merged = payload["comparisons"], editorial.get("comparisons_merged", {})
+    for old, into in merged.items():
+        if old not in rows:
+            raise ValueError(f"editorial.comparisons_merged: unknown ID {old}")
+        if into in merged:
+            raise ValueError(f"editorial.comparisons_merged.{old}: {into} is itself merged")
+        del rows[old]
+    for key, row in editorial.get("comparisons_added", {}).items():
+        _fields(row, COMPARISON_FIELDS, f"editorial.comparisons_added.{key}")
+        if key in rows or key in merged:
+            raise ValueError(f"editorial.comparisons_added.{key}: comparison already exists")
+        if missing := COMPARISON_FIELDS - {"key", "elsewhere", "said_elsewhere"} - row.keys():
+            raise ValueError(f"editorial.comparisons_added.{key}: missing fields {', '.join(sorted(missing))}")
+        rows[key] = row
+    _updates(rows, editorial.get("comparisons", {}), COMPARISON_FIELDS, "editorial.comparisons")
+    if unknown := set(merged.values()) - rows.keys():
+        raise ValueError(f"editorial.comparisons_merged: unknown ID {', '.join(sorted(unknown))}")
+    for edge in payload["argument"]["edges"]:
+        if edge.get("comparison_id") in merged:
+            edge["comparison_id"] = merged[edge["comparison_id"]]
+    added = editorial.get("threads", {})
+    for thread in payload["synthesis"]["threads"]:
+        ids = [merged.get(key, key) for key in thread["comparison_ids"]] + added.get(thread["id"], [])
+        thread["comparison_ids"] = list(dict.fromkeys(ids))
+    order = editorial.get("comparison_order", list(rows))
+    if sorted(order) != sorted(rows):
+        raise ValueError(f"editorial.comparison_order must name every comparison once: {sorted(set(order) ^ set(rows))}")
+    payload["comparisons"] = {key: rows[key] for key in order}
+    # The paragraph on each position said again what the short answer and the author's sentence say.
+    for row in rows.values():
+        row.pop("positions", None)
 
 
 def apply_editorial(payload: dict, notes: dict, events: dict, research: dict, commentary: dict,
@@ -231,6 +286,20 @@ def apply_editorial(payload: dict, notes: dict, events: dict, research: dict, co
     _updates(inherited, changes.get("edges_revised", {}),
              {"label", "reads_as", "why", "commentary", "stated_in", "basis", "inferred_from", "note_id"},
              "editorial.argument.edges_revised")
+    # A field set to null is taken off the inherited link.
+    for edge in argument["edges"]:
+        for field in [name for name, value in edge.items() if value is None]:
+            del edge[field]
     argument["edges"].extend(changes.get("edges", []))
-    _updates(payload["comparisons"], editorial.get("comparisons", {}), COMPARISON_FIELDS, "editorial.comparisons")
+    _comparisons(payload, editorial)
+
+    # The record names many pages in several places, and each place keeps its own copy of the address.
+    moved = editorial.get("moved", {})
+    for page, row in moved.items():
+        _fields(row, {"url", "locator"}, f"editorial.moved.{page}")
+        if "#" in page or not str(row.get("url", "")).startswith("https://"):
+            raise ValueError(f"editorial.moved.{page}: expected a page and its working https address")
+    if moved:
+        for part in (payload, notes, events, research, commentary):
+            _follow(part, moved)
     return payload, notes, events, research, commentary

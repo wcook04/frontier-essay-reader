@@ -9,22 +9,25 @@ import "@fontsource-variable/source-sans-3/wght-italic.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/app.css";
+import "./styles/phone.css";
 import { App } from "./App";
 import { CorpusProvider } from "./corpus";
+import { markOf, takeUp } from "./kept";
 import { watchLongLines } from "./longLines";
-import { parse } from "./router";
+import { markPhone } from "./phone";
+import { pageOf, parse } from "./router";
 import { installWay } from "./way/way";
 import { PLACE } from "./words";
 
+markPhone();
 installWay({
-  page: (hash) => {
-    const route = parse(hash);
-    return route.view === "read" ? `read:${route.edition}` : route.view;
-  },
+  page: pageOf,
   label: (hash) => {
     const route = parse(hash);
     return route.view === "read" ? PLACE[route.edition] : PLACE[route.view];
   },
+  markOf,
+  takeUp,
 });
 
 createRoot(document.getElementById("root")!).render(

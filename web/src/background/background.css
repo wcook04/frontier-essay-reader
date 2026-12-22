@@ -1,4 +1,4 @@
-/* The Background page: three short lists. A row is a piece's title and its first sentence, and
+/* The Background page: three short lists. A row is a piece's title and its first sentence or two, and
    opens to the rest of the piece and the places in the essays where it matters. */
 
 .bg__h {
@@ -12,18 +12,13 @@
   line-height: var(--lh-snug);
 }
 
-.bg__h .count {
-  font-family: var(--font-sans);
-  font-size: var(--fs-ui);
-}
-
 .page__lede + .bg__h {
   margin-top: var(--space-5);
 }
 
 .bg__list {
   /* The width of the title column: every title is on one line at a laptop's width. */
-  --bg-title: 26rem;
+  --bg-title: 25rem;
   margin: var(--space-2) 0 0;
   padding: 0;
   list-style: none;
@@ -32,7 +27,7 @@
 
 .bg__row {
   border-bottom: 1px solid var(--rule);
-  scroll-margin-top: calc(var(--topbar-h) + 2rem);
+  scroll-margin-top: calc(var(--bar-over) + 2rem);
 }
 
 /* Title, first sentence, and the mark that says the row opens. A tagged list has the field's or
@@ -68,9 +63,16 @@
 }
 
 .bg__first {
+  max-width: 46rem;
   color: var(--ink-2);
   line-height: 1.5;
   text-wrap: pretty;
+}
+
+/* The piece an address names. */
+.bg__row[data-linked] {
+  box-shadow: inset 3px 0 var(--lit-line);
+  background: color-mix(in oklab, var(--lit-line) 9%, transparent);
 }
 
 .bg__row[data-open] .bg__first {
@@ -173,7 +175,7 @@
   }
 
   .bg__body {
-    margin-left: 0.5rem;
+    margin-inline: 0.5rem;
   }
 
   .bg__row[data-open] .bg__first[data-numbered]::before {

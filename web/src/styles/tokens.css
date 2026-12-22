@@ -141,7 +141,7 @@
 
   /* The two essays' names in the switch, each in its publisher's own colour: Anthropic's orange
      (deepened on paper to keep 4.5:1) and OpenAI's black, which is white on the night ground. */
-  --essay-amodei: #ae5630;
+  --essay-amodei: #aa532e;
   --essay-openai: #000000;
 
   /* Connectors. Each relation type has its own colour, at rest and lit, and its

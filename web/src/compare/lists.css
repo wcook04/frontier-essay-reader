@@ -1,0 +1,161 @@
+/* What the Timeline, Sources, Questions, Glossary and Compare pages share: a search field, a row of
+   words to choose from, and a group of rows folded to one line. */
+
+.page__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-4);
+}
+
+input.find {
+  flex: 0 1 24rem;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--rule-control);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+input.find::placeholder {
+  color: var(--ink-3);
+}
+
+/* Words in a row, the chosen one in ink and bold. */
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.2rem;
+  margin-left: -0.45rem;
+}
+
+.picks button {
+  min-height: 1.9rem;
+  padding: 0.15rem 0.45rem;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.picks button:hover {
+  color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+}
+
+.picks button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  background: color-mix(in oklab, var(--ink) 8%, transparent);
+}
+
+@media (max-width: 40em) {
+  input.find {
+    flex-basis: 100%;
+  }
+}
+
+/* A group of rows folded to one line (Fold.tsx). */
+.fold {
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 0.5rem;
+}
+
+.fold:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.fold__h {
+  margin: 0;
+  font: inherit;
+}
+
+.fold__head {
+  display: grid;
+  grid-template-columns: 0.7rem minmax(0, 20rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 var(--space-4);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.fold__head[data-plain] {
+  grid-template-columns: 0.7rem minmax(0, 1fr);
+}
+
+.fold__head:hover {
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+}
+
+.fold__title {
+  font-weight: 600;
+}
+
+.fold__sample {
+  color: var(--ink-2);
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+
+.fold__h .dis__mark {
+  align-self: start;
+  margin-top: 0.37em;
+}
+
+/* Open, the group shows the things themselves. */
+.fold[data-open] > .fold__h .fold__sample {
+  display: none;
+}
+
+.fold[data-open] > .fold__h .dis__mark::after {
+  transform: rotate(0deg);
+}
+
+.fold__body {
+  padding-bottom: var(--space-5);
+}
+
+@media (max-width: 52em) {
+  .fold__head {
+    grid-template-columns: 0.7rem minmax(0, 1fr);
+  }
+
+  .fold__sample {
+    grid-column: 2;
+  }
+}
+
+/* The essay's name in its publisher's colour, as in the top bar and Compare's column heads. */
+.ev__essay[data-essay="amodei"] {
+  color: var(--essay-amodei);
+  font-weight: 600;
+}
+
+.ev__essay[data-essay="openai"] {
+  color: var(--essay-openai);
+  font-weight: 600;
+}
+
+.ev__side {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.4em;
+}

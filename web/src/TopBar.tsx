@@ -9,9 +9,11 @@ import { href, type Route } from "./router";
 import { setScheme, useScheme } from "./theme";
 import { place, usePeer } from "./read/place";
 import { SiteMark } from "./SiteMark";
-import { MAP_SHORT } from "./words";
+import { HOW_TO, MAP_SHORT } from "./words";
 import { tour, useTour } from "./tourState";
 import { warmTour } from "./tour/preload";
+import { swallowTap, usePhone } from "./phone";
+import { useLayer } from "./way/layers";
 import { WayBack } from "./way/WayBack";
 
 /** Will Cook's home page and his reading library, as every one of his reader sites links them. */
@@ -53,9 +55,12 @@ const Chevron = () => (
  */
 function More({ route, to, onSearch, onAbout }: { route: Route; to(view: Route["view"]): string; onSearch(): void; onAbout(): void }) {
   const [open, setOpen] = useState(false);
+  const small = usePhone();
+  const scheme = useScheme();
   const [at, setAt] = useState<{ top: number; left: number } | null>(null);
   const button = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
+  useLayer(open, () => setOpen(false), { modal: true });
   const here = MORE.find((each) => each.view === route.view);
 
   useLayoutEffect(() => {
@@ -69,7 +74,10 @@ function More({ route, to, onSearch, onAbout }: { route: Route; to(view: Route["
     if (!open) return;
     const close = () => setOpen(false);
     const outside = (event: PointerEvent) => {
-      if (!menu.current?.contains(event.target as Node) && !button.current?.contains(event.target as Node)) close();
+      if (menu.current?.contains(event.target as Node) || button.current?.contains(event.target as Node)) return;
+      close();
+      // The tour's own card goes on with the tour.
+      if (event.pointerType === "touch" && !(event.target as Element).closest?.(".tour, .tour-dim")) swallowTap();
     };
     const key = (event: KeyboardEvent) => {
       const items = [...(menu.current?.querySelectorAll<HTMLElement>("[role=menuitem]") ?? [])];
@@ -96,7 +104,9 @@ function More({ route, to, onSearch, onAbout }: { route: Route; to(view: Route["
     };
   }, [open]);
 
+  // The button takes the focus back first, so the sheet that opens returns it there when it closes.
   const run = (action: () => void) => () => {
+    button.current?.focus({ preventScroll: true });
     setOpen(false);
     action();
   };
@@ -123,6 +133,17 @@ function More({ route, to, onSearch, onAbout }: { route: Route; to(view: Route["
             <span className="topbar-menu__label">About this site</span>
             <span className="topbar-menu__says">Who wrote what, and how the notes were made</span>
           </button>
+          {/* On an essay a phone's bar has no room for the two buttons that do this elsewhere. */}
+          {small && route.view === "read" && (
+            <>
+              <button type="button" role="menuitem" className="topbar-menu__item" onClick={run(tour.start)}>
+                <span className="topbar-menu__label">{HOW_TO}</span>
+              </button>
+              <button type="button" role="menuitem" className="topbar-menu__item" onClick={run(() => setScheme(scheme === "dark" ? "light" : "dark"))}>
+                <span className="topbar-menu__label">{scheme === "dark" ? "Day scheme" : "Night scheme"}</span>
+              </button>
+            </>
+          )}
           <a role="menuitem" className="topbar-menu__item" href={LIBRARY} onClick={() => setOpen(false)}>
             <span className="topbar-menu__label">Reading library</span>
             <span className="topbar-menu__says">Every paper and essay of Will Cook’s that has a reader like this one</span>
@@ -152,7 +173,7 @@ export function TopBar({ route, onSearch, onAbout }: { route: Route; onSearch():
           <span className="fam-lockup__owner" translate="no">Will Cook</span>
         </a>
         <span className="fam-lockup__rule topbar__rule" aria-hidden="true" />
-        <a className="fam-lockup__site topbar__mark" href={href({ view: "read", edition: reading, pane: "notes" })} translate="no" aria-label="Frontier Essay Reader">
+        <a className="fam-lockup__site topbar__mark" href={href({ view: "compare" })} translate="no" aria-label="Frontier Essay Reader">
           <SiteMark />
           <span className="fam-lockup__name topbar__name">Frontier Essay Reader</span>
         </a>

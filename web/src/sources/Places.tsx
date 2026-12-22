@@ -4,7 +4,7 @@
 import type { Edition, EditionId } from "../api";
 import { useCorpus } from "../corpus";
 import { href } from "../router";
-import { placeLabels } from "./where";
+import { placeLabels, placeName } from "./where";
 import "./places.css";
 
 export const SIDES: EditionId[] = ["amodei", "openai"];
@@ -29,7 +29,7 @@ export function Where({ ids }: { ids: readonly string[] }) {
           <span key={id} className="where-line__essay">
             <span className="where-line__name">{corpus.short(id)}</span>
             {places.map(([label, sid]) => (
-              <a key={sid} href={href({ view: "read", edition: id, sentence: sid, pane: "notes" })} title={edition.text(sid)}>
+              <a key={sid} href={href({ view: "read", edition: id, sentence: sid, pane: "notes" })} aria-label={placeName(corpus.short(id), edition, sid)} title={edition.text(sid)}>
                 {label}
               </a>
             ))}

@@ -1,12 +1,11 @@
 // What the argument map draws, derived once from the graph: each claim with its essay, the
 // comparisons it takes part in and the claims it works alongside; and each essay as a tree, every
-// claim hanging from one claim it bears on. The tree is what folds and what is drawn (tree.ts);
-// a claim's other links are drawn when the claim is selected (links.ts).
+// claim hanging from one claim it bears on. facing.ts sets the trees on the page.
 
 import { edgeKey } from "../api";
-import type { ClaimEdge, ClaimNode, Comparison, EditionId, Graph, Relation } from "../api";
+import type { ClaimEdge, ClaimNode, Comparison, EditionId, Graph } from "../api";
 import type { Corpus } from "../corpus";
-import type { Rect } from "./engine/types";
+import { RELATION_ORDER } from "../words";
 
 export const EDITIONS: EditionId[] = ["amodei", "openai"];
 
@@ -32,8 +31,8 @@ export interface MapModel {
   pairs: Map<string, ClaimEdge[]>;
   /** Comparison id → the claims on both sides that take part in it. */
   members: Map<string, Set<string>>;
-  /** On a folded copy: the map it was folded from. */
-  whole?: MapModel;
+  /** On a map opened from a file: its own kinds of link in order, and those that read the same from both ends. */
+  file?: { kinds: readonly string[]; plain: ReadonlySet<string> };
 }
 
 export { edgeKey };
@@ -42,7 +41,7 @@ export function buildModel(graph: Graph, corpus: Corpus): MapModel {
   const claims = new Map<string, MapClaim>();
   const byEdition: Record<EditionId, string[]> = { amodei: [], openai: [] };
   const place = new Map<string, number>();
-  for (const edition of EDITIONS) for (const sid of corpus.editions[edition].marks.keys()) place.set(sid, place.size);
+  for (const edition of EDITIONS) for (const sid of corpus.editions[edition].order) place.set(sid, place.size);
   for (const [id, node] of Object.entries(graph.nodes)) {
     const edition = corpus.editionOf(node.sentence_ids[0]) ?? "amodei";
     const at = Math.min(...node.sentence_ids.map((sid) => place.get(sid) ?? Infinity));
@@ -73,100 +72,10 @@ export function buildModel(graph: Graph, corpus: Corpus): MapModel {
       claims.get(e.from)!.alongside.push(e.to);
       claims.get(e.to)!.alongside.push(e.from);
     }
-  // A root is a thesis of the essay that bears on no other claim.
-  const bearsOn = new Set(drawn.map((e) => e.from));
+  // The root is the essay's first thesis. Claims can lead to it, and it can lead to claims of its own.
   const roots = {} as Record<EditionId, string>;
-  for (const edition of EDITIONS) {
-    const theses = graph.theses.filter((t) => claims.get(t)?.edition === edition && !bearsOn.has(t));
-    const sinks = byEdition[edition].filter((id) => !bearsOn.has(id));
-    roots[edition] = theses[0] ?? sinks[0] ?? byEdition[edition][0];
-  }
+  for (const edition of EDITIONS) roots[edition] = graph.theses.find((t) => claims.get(t)?.edition === edition) ?? byEdition[edition][0];
   return { claims, edges: graph.edges, drawn, byEdition, roots, pairs, comparisons: graph.comparisons, members };
-}
-
-/** A line of the tree lit for one link: the way from a claim up to the claim it hangs from. */
-export interface Wire {
-  key: string;
-  rel: Relation;
-  /** The claims at the two ends, in the data's direction: `from` bears on `to`. */
-  from: string;
-  to: string;
-  d: string;
-}
-
-/** The heading over a group of claims: how they bear on the claim they hang from. */
-export interface Label {
-  key: string;
-  rel: Relation;
-  x: number;
-  y: number;
-  h: number;
-}
-
-export interface Tree {
-  edition: EditionId;
-  root: string;
-  /** The tree's frame in world coordinates. */
-  frame: Rect;
-  count: number;
-}
-
-export interface Scene {
-  cardW: number;
-  boxes: Map<string, Rect>;
-  /** The tree's lines as they stand: one path for each claim with claims on show under it. */
-  lines: { key: string; d: string }[];
-  /** The same lines link by link, to light one. */
-  wires: Wire[];
-  labels: Label[];
-  /** The room kept above a card for the words of its links to the selected claim. */
-  rooms: Map<string, Rect>;
-  /** For each card, the left and right edge of the column it stands in. */
-  lanes: Map<string, { x0: number; x1: number }>;
-  /** Where the line under an open card leaves it, from the card's left edge. */
-  stems: Map<string, number>;
-  trees: Tree[];
-  /** The essays one above the other, on a canvas taller than it is wide. */
-  stacked: boolean;
-  /** The space above each tree for its heading, and the gap between the trees. */
-  headH: number;
-  treeGap: number;
-  bounds: { x0: number; y0: number; x1: number; y1: number };
-  /** The scale at which the scene fits the canvas it was chosen for. */
-  fitK: number;
-  /** The largest scale this drawing opens at, when it is not the whole map's. */
-  cap?: number;
-}
-
-/** The card width of the two-card view, in rem: one of the widths the cards are measured at. */
-export const PAIR_REM = 13;
-
-/** Use the overview's measured cards to show one connection.
- * Keep the direction of a link within an essay. Across essays, show Amodei first. */
-export function focusPair(model: MapModel, pair: ClaimEdge, heights: Map<number, Map<string, number>>,
-  canvas: { w: number; h: number }, unit: number): Scene {
-  const cardW = heights.has(Math.round(PAIR_REM * unit)) ? Math.round(PAIR_REM * unit) : Math.max(...heights.keys());
-  const measured = heights.get(cardW)!;
-  const ids = pair.comparison_id && model.claims.get(pair.from)!.edition === "openai"
-    ? [pair.to, pair.from] : [pair.from, pair.to];
-  // One line for the author plus the gap on .claim.
-  const [a, b] = ids.map((id) => measured.get(id)! + Math.ceil(1.25 * unit) + 2);
-  const space = 19 * unit;
-  const gap = 3.75 * unit;
-  const h = Math.max(a, b);
-  const k = (width: number, height: number) => Math.min(canvas.w / width, canvas.h / height);
-  const row = k(2 * cardW + space, h);
-  const column = k(Math.max(cardW, space), a + b + gap);
-  const stacked = row < 1 && column > row;
-  const width = stacked ? Math.max(cardW, space) : 2 * cardW + space;
-  const x = (width - cardW) / 2;
-  const boxes = new Map<string, Rect>([
-    [ids[0], { x: stacked ? x : 0, y: stacked ? 0 : (h - a) / 2, w: cardW, h: a }],
-    [ids[1], { x: stacked ? x : cardW + space, y: stacked ? a + gap : (h - b) / 2, w: cardW, h: b }],
-  ]);
-  return { cardW, boxes, lines: [], wires: [], labels: [], rooms: new Map(), lanes: new Map(), stems: new Map(), trees: [],
-    stacked: false, headH: 0, treeGap: 0, bounds: { x0: 0, y0: 0, x1: width, y1: stacked ? a + b + gap : h },
-    fitK: stacked ? column : row };
 }
 
 /** One model for each graph, so the map and whatever prepares it ahead work on the same one. */
@@ -177,17 +86,13 @@ export function modelFor(graph: Graph, corpus: Corpus): MapModel {
   return model;
 }
 
-/** The largest scale a fitted map opens at: past this a map with room to spare stays near reading size. */
-export const FIT_MAX = 1.35;
-/** A folded map has few cards: on a large monitor it may open larger, so the canvas is not left empty. */
-export const FOLD_MAX = 1.8;
-
 // ---- The tree and its folding ---------------------------------------------------------------
 // Each essay is drawn as a tree: its main claim on top, and every other claim under one claim it
 // bears on. A claim that bears on several hangs from the one nearest the main claim, then by the
 // kind of link (a reason before a caveat, an example or an answer), then by a link the author
-// states before one this site reads in. The map opens on each main claim and the claims directly
-// under it; a claim's card unfolds the claims under it.
+// states before one this site reads in. A claim the main claim itself leads to stands under it as
+// well, in a group whose heading says so ("Motivates" beside "Motivated by"). The map opens on
+// each main claim and the claims directly under it; selecting a claim opens the claims under it.
 
 interface Under {
   /** Claim → the claims directly under it, kind by kind and in the essay's order within a kind. */
@@ -195,24 +100,34 @@ interface Under {
   /** Claim → the claim it hangs from. */
   above: Map<string, string>;
   /** Claim → how it bears on the claim it hangs from, and the link that says so. */
-  by: Map<string, { rel: Relation; edge?: ClaimEdge }>;
+  by: Map<string, { rel: string; edge?: ClaimEdge }>;
   /** Claim → how many claims are under it at any depth. */
   total: Map<string, number>;
 }
 
-/** The kinds of link in the order their groups stand under a claim. */
-export const KINDS: Relation[] = ["supports", "motivates", "qualifies", "illustrates", "addresses", "complements"];
+/** Ends the kind of a link that runs the other way: from the claim above to the one under it. */
+export const UP = ":up";
+/** The kind of a link without its direction. */
+export const kindOf = (rel: string) => (rel.endsWith(UP) ? rel.slice(0, -UP.length) : rel);
+/** The kinds of link in the order their groups stand under a claim: what bears on it, then what it leads to. */
+export const KINDS: readonly string[] = [...RELATION_ORDER, ...RELATION_ORDER.map((rel) => rel + UP)];
+/** The last group of a map opened from a file: cards the main claim does not reach. */
+export const APART = "apart";
+
+/** The essays this map draws: both, or one tree for a map opened from a file. */
+export const treesOf = (model: MapModel) => EDITIONS.filter((edition) => model.roots[edition]);
 
 const unders = new WeakMap<MapModel, Under>();
-export function underOf(folded: MapModel): Under {
-  const model = folded.whole ?? folded;
+export function underOf(model: MapModel): Under {
   let u = unders.get(model);
   if (u) return u;
   const kids = new Map<string, string[]>();
   const above = new Map<string, string>();
-  const by = new Map<string, { rel: Relation; edge?: ClaimEdge }>();
-  const rank = (rel: Relation) => KINDS.indexOf(rel);
-  for (const edition of EDITIONS) {
+  const by = new Map<string, { rel: string; edge?: ClaimEdge }>();
+  const kinds = model.file?.kinds ?? KINDS;
+  const rank = (rel: string) => kinds.indexOf(rel);
+  const upward = (rel: string) => (model.file?.plain.has(rel) ? rel : rel + UP);
+  for (const edition of treesOf(model)) {
     const ids = model.byEdition[edition];
     const mine = new Set(ids);
     const root = model.roots[edition];
@@ -233,8 +148,12 @@ export function underOf(folded: MapModel): Under {
         row = next;
       }
     };
-    spread([root]);
-    const hang = (id: string, to: string, rel: Relation, edge?: ClaimEdge) => {
+    // The claims the main claim leads to stand with those that lead to it.
+    const led = new Map((out.get(root) ?? []).map((e) => [e.to, e]));
+    for (const e of into.get(root) ?? []) (led.delete(e.from), depth.set(e.from, 1));
+    for (const id of led.keys()) depth.set(id, 1);
+    spread(ids.filter((id) => depth.get(id) === 1));
+    const hang = (id: string, to: string, rel: string, edge?: ClaimEdge) => {
       above.set(id, to);
       by.set(id, { rel, edge });
       kids.set(to, [...(kids.get(to) ?? []), id]);
@@ -249,25 +168,26 @@ export function underOf(folded: MapModel): Under {
       return (out.get(id) ?? []).filter((e) => depth.has(e.to) && depth.get(e.to)! < depth.get(id)!)
         .sort((a, b) => depth.get(a.to)! - depth.get(b.to)! || rank(a.relation) - rank(b.relation) || stated(a) - stated(b) || apart(a) - apart(b) || far(a) - far(b))[0];
     };
-    for (const id of ids) {
-      if (id === root || !depth.has(id)) continue;
+    const place = (id: string) => {
+      const up = led.get(id);
+      if (up) return hang(id, root, upward(up.relation), up);
       const edge = choose(id);
       hang(id, edge.to, edge.relation, edge);
-    }
-    // A part of the essay joined to the rest only by "goes with" hangs from the claim it goes with.
+    };
+    for (const id of ids) if (id !== root && depth.has(id)) place(id);
+    // A part the links do not lead from hangs from a claim that leads to it, or else from one it goes with.
     for (let guard = 0; guard < ids.length; guard++) {
       const loose = ids.filter((id) => !depth.has(id));
       if (!loose.length) break;
-      const top = loose.find((id) => !(out.get(id) ?? []).length) ?? loose[0];
-      const partner = model.claims.get(top)!.alongside.find((p) => depth.has(p)) ?? root;
+      const up = model.drawn.find((e) => depth.has(e.from) && mine.has(e.to) && !depth.has(e.to));
+      const ends = [...loose].sort((a, b) => Number(!!out.get(a)) - Number(!!out.get(b)));
+      const beside = ends.find((id) => model.claims.get(id)!.alongside.some((p) => depth.has(p)));
+      const top = up?.to ?? beside ?? ends[0];
+      const partner = up?.from ?? model.claims.get(top)!.alongside.find((p) => depth.has(p)) ?? root;
       depth.set(top, depth.get(partner)! + 1);
-      hang(top, partner, "complements");
+      hang(top, partner, up ? upward(up.relation) : beside || !model.file ? "complements" : APART, up);
       spread([top]);
-      for (const id of ids)
-        if (depth.has(id) && !above.has(id) && id !== root) {
-          const edge = choose(id);
-          hang(id, edge.to, edge.relation, edge);
-        }
+      for (const id of ids) if (depth.has(id) && !above.has(id) && id !== root) place(id);
     }
   }
   for (const [id, row] of kids)
@@ -289,49 +209,3 @@ function below(kids: Map<string, string[]>, id: string): Set<string> {
   }
   return seen;
 }
-
-/** Every claim under this one, at any depth. */
-export const claimsUnder = (model: MapModel, id: string) => below(underOf(model).kids, id);
-
-/** Every claim with claims under it: opening them all shows the whole map. */
-export const allOpen = (model: MapModel) => new Set(underOf(model).kids.keys());
-
-/**
- * The claims on show when these cards are open: the main claims and the claims under each open
- * card on show. Each claim in `also` is on show too, with only the chain it hangs from: the other
- * claims beside it stay folded, counted on the card above them.
- */
-export function shownFor(model: MapModel, open: ReadonlySet<string>, also: Iterable<string> = []): Set<string> {
-  const { kids, above } = underOf(model);
-  const shown = new Set<string>();
-  const stack = Object.values(model.roots);
-  for (const id of also)
-    for (let at: string | undefined = id, guard = 0; at && guard <= model.claims.size; at = above.get(at), guard++) stack.push(at);
-  while (stack.length) {
-    const id = stack.pop()!;
-    if (shown.has(id)) continue;
-    shown.add(id);
-    if (open.has(id)) stack.push(...(kids.get(id) ?? []));
-  }
-  return shown;
-}
-
-/** The same map with only these claims to lay out. One object for each set, so its drawing is kept. */
-const folds = new WeakMap<MapModel, Map<string, MapModel>>();
-export function foldModel(model: MapModel, shown: ReadonlySet<string>): MapModel {
-  if (shown.size >= model.claims.size) return model;
-  const key = [...shown].sort().join();
-  let kept = folds.get(model);
-  if (!kept) folds.set(model, (kept = new Map()));
-  let made = kept.get(key);
-  if (!made) {
-    const byEdition = {} as Record<EditionId, string[]>;
-    for (const edition of EDITIONS) byEdition[edition] = model.byEdition[edition].filter((id) => shown.has(id));
-    made = { ...model, byEdition, drawn: model.drawn.filter((e) => shown.has(e.from) && shown.has(e.to)), whole: model };
-    kept.set(key, made);
-  }
-  return made;
-}
-
-/** The map as it opens: each essay's main claim and the claims directly under it. */
-export const openingModel = (model: MapModel) => foldModel(model, shownFor(model, new Set(Object.values(model.roots))));

@@ -1,4 +1,5 @@
 // The address names the view and what is selected in it, so every state can be linked and Back works.
+//   (no address, or #/)               the two essays compared: the same page as #/compare
 //   #/read/amodei                     an essay, following the reading position
 //   #/read/amodei/<sentence>          a selected sentence (?v=graph|timeline|sources|compare)
 //                                     (?v=graph&c=<claim> opens a claim in the graph; a c= with no v opens the graph too)
@@ -14,13 +15,18 @@
 //   #/sources?s=<source>&e=<event>&r=<comparison>&ref=<n>   return to this dated citation
 //   #/timeline?e=<event>&r=<comparison>&ref=<n>  the nth source of that event
 //   #/read/<essay>/<sentence>?q=check  the evidence question, also retained on its source notes
+//   #/read/<essay>/<sentence>?q=plain  the sentence in simpler words, over its explanation
 //   #/questions?s=<source>&answers=1  follow the questions by page or playback time
 //   #/questions?checks=1              questions about weighing the evidence
 //   #/questions?for=<kind of reader>&e=<essay>&find=<words>
 //   #/background?p=<piece>            what to know before reading; p opens one piece
 //   #/glossary?t=<term>               every defined term; t opens one
+//   #/argdown?c=<claim>               an Argdown file the reader opened; the file itself is never in the address
 
+import { nowIn } from "./compare/merged";
 import { useSyncExternalStore } from "react";
+import { phone } from "./phone";
+import { overPage } from "./way/layers";
 import { wayState } from "./way/way";
 import type { EditionId, EventKind, NoteRef, ReaderKind } from "./api";
 import { EVENT_KIND, READER } from "./words";
@@ -29,13 +35,15 @@ import { EVENT_KIND, READER } from "./words";
 export type PaneView = "notes" | "graph" | "timeline" | "sources" | "compare";
 export const PANES: readonly PaneView[] = ["notes", "graph", "timeline", "sources", "compare"];
 
-export type QuestionKey = number | "check";
+/** "check" is the question on weighing the evidence; "plain" is the sentence in simpler words. */
+export type QuestionKey = number | "check" | "plain";
 
 export type Route =
   | { view: "read"; edition: EditionId; sentence?: string; pane: PaneView; claim?: string; ask?: QuestionKey; note?: string; cite?: number; row?: string; pair?: string; event?: string }
   | { view: "questions"; source?: string; answers?: boolean; reader?: ReaderKind; checks?: boolean; edition?: EditionId; find?: string }
   | { view: "background"; piece?: number }
   | { view: "glossary"; term?: string }
+  | { view: "argdown"; claim?: string }
   | { view: "compare"; row?: string; pair?: string; test?: boolean }
   | { view: "map"; claim?: string; row?: string; pair?: string; test?: boolean; context?: boolean; panel?: "links" | "evidence"; voice?: string; link?: string; note?: string }
   | { view: "sources"; voice?: string; source?: string; page?: number; second?: number; from?: string; event?: string; row?: string; ref?: number; pair?: string }
@@ -60,10 +68,12 @@ export function parse(hash: string): Route {
   });
   const params = new URLSearchParams(query);
   const voice = params.get("case") || undefined;
-  const point = params.get("r") || undefined;
+  // A question that was merged into another opens the one that took it in.
+  const asked = params.get("r") || undefined;
+  const point = asked && nowIn(asked);
   const pair = point ? params.get("pair") || undefined : undefined;
   const test = pair && params.get("test") === "1" ? true : undefined;
-  if (parts[0] === "compare") return { view: "compare", row: point, pair, test };
+  if (!parts[0] || parts[0] === "compare") return { view: "compare", row: point, pair, test };
   if (parts[0] === "map") {
     const claim = params.get("c") || undefined;
     const panel = claim && params.get("v");
@@ -75,6 +85,7 @@ export function parse(hash: string): Route {
       voice: panel === "evidence" && !params.get("n") ? voice : undefined,
       link, note: panel === "evidence" || link ? params.get("n") || undefined : undefined };
   }
+  if (parts[0] === "argdown") return { view: "argdown", claim: params.get("c") || undefined };
   if (parts[0] === "glossary") return { view: "glossary", term: params.get("t") ?? undefined };
   // The glossary was once the foot of the Background page: an older link to a term there opens the glossary.
   if (parts[0] === "background" && params.get("t")) return { view: "glossary", term: params.get("t")! };
@@ -105,7 +116,7 @@ export function parse(hash: string): Route {
   if (parts[0] === "timeline") {
     const event = params.get("e") || undefined;
     const sentence = params.get("s") || undefined;
-    const row = sentence ? undefined : params.get("r") || undefined;
+    const row = sentence ? undefined : point;
     const kind = params.get("kind");
     return { view: "timeline", event, sentence, row,
       later: !row && params.get("later") === "1" ? true : undefined,
@@ -121,7 +132,7 @@ export function parse(hash: string): Route {
     // under every tab, so a link to a claim with no tab named opens the Graph tab, which shows it.
     pane: PANES.find((pane) => pane === params.get("v")) ?? (params.get("v") === "evidence" ? "sources" : params.get("c") ? "graph" : "notes"),
     claim: params.get("c") ?? undefined,
-    ask: params.get("q") === "check" ? "check" : ordinal(params.get("q")),
+    ask: params.get("q") === "check" || params.get("q") === "plain" ? params.get("q") as QuestionKey : ordinal(params.get("q")),
     note: params.get("n") || undefined,
     cite: ordinal(params.get("cite")),
     // A question belongs to the sentence, including while its sources are open.
@@ -177,6 +188,7 @@ export function href(route: Route): string {
       if (route.event && route.ref) params.set("ref", String(route.ref));
     }
     if (route.view === "background" && route.piece !== undefined) params.set("p", String(route.piece));
+    if (route.view === "argdown" && route.claim) params.set("c", route.claim);
     if (route.view === "glossary" && route.term) params.set("t", route.term);
     if (route.view === "questions" && route.source && !route.checks) {
       params.set("s", route.source);
@@ -195,10 +207,19 @@ export function href(route: Route): string {
   return `#/${path}${query ? `?${query}` : ""}`;
 }
 
+/** The page an address is on, without what is selected in it. */
+export function pageOf(hash: string): string {
+  const route = parse(hash);
+  return route.view === "read" ? `read:${route.edition}` : route.view;
+}
+
+/** On a phone, what is chosen on a page changes the entry in hand, and what is open there has an entry of its own (way/layers.ts). */
 export function navigate(route: Route, options: { replace?: boolean; fromQuestion?: boolean } = {}): void {
   const next = href(route);
   if (next === window.location.hash) return;
-  if (options.replace) window.history.replaceState(wayState(), "", next);
+  const same = phone() && pageOf(next) === pageOf(window.location.hash);
+  if (options.replace || same) window.history.replaceState(wayState(), "", next);
+  else if (overPage()) window.history.replaceState(null, "", next);
   else window.history.pushState(options.fromQuestion ? { questionOrigin: window.location.hash } : null, "", next);
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }

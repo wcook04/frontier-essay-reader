@@ -16,6 +16,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import type { Edition } from "../api";
+import { focusByKeys } from "../keys";
 import { useCorpus } from "../corpus";
 import { READING } from "../words";
 import { reducedMotion } from "../theme";
@@ -84,7 +85,13 @@ function useColumn(): boolean {
   );
 }
 
-const go = (id: string) => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
+/** Go to a part of the essay. From the keyboard, the focus goes with it to the part's first sentence. */
+const go = (id: string) => {
+  const at = document.getElementById(id);
+  if (!at) return;
+  at.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
+  if (focusByKeys()) at.querySelector<HTMLElement>(".s[data-s]")?.focus({ preventScroll: true });
+};
 
 /** The part of the essay a sentence is in, and the item of a list within it when the item has a printed name. */
 export function useWhere(edition: Edition, subject: string | null, spot: string | null) {
@@ -232,7 +239,12 @@ export function Contents({ edition, subject, spot, onSpot, onTopic, open, onOpen
       onPointerEnter={(event) => event.pointerType === "mouse" && setInside(true)}
       onPointerLeave={() => setInside(false)}
       onFocus={(event) => event.target.matches(":focus-visible") && setFocused(true)}
-      onBlur={(event) => !nav.current?.contains(event.relatedTarget as Node) && setFocused(false)}
+      onBlur={(event) => {
+        if (nav.current?.contains(event.relatedTarget as Node)) return;
+        setFocused(false);
+        // The drawer lies over the essay: it closes when the keyboard goes on to something else.
+        if (open && event.relatedTarget) onClose();
+      }}
     >
       <div className="contents__scroll">
         <button type="button" className="control contents__close" onClick={onClose}>

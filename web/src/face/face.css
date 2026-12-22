@@ -1,0 +1,884 @@
+/* The picture of the two essays. The site's channels hold: amber is
+   what is in hand, blue is a link between the essays, serif is the authors' words and sans this site's.
+   A thread's pattern says how the essays stand, so it reads without colour: a thick line where they
+   want different things, a thin one where each gives its own answer, a broken one where only one of
+   them speaks, two lines where they agree. */
+
+.face {
+  display: flex;
+  flex-direction: column;
+  --lines: color-mix(in oklab, var(--ink) 43%, var(--ground));
+  --lines-compared: color-mix(in oklab, var(--ink) 88%, var(--ground));
+  --quiet: color-mix(in oklab, var(--ink-3) 88%, var(--ground));
+  padding: 1.35rem var(--space-5) 0;
+  font-family: var(--font-sans);
+}
+
+/* The page's own heading comes first in the document and stands under the two titles. */
+.face__essays {
+  display: grid;
+  order: -1;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  gap: 0 2.5rem;
+}
+
+.face__essay[data-essay="openai"]:not([data-narrow] *) {
+  text-align: right;
+}
+
+.face__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 0.5rem + 1.78vw, 3.3rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+}
+
+.face__title a {
+  text-decoration: none;
+}
+
+.face__title a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+
+.face__by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.9rem;
+  margin-top: 0.45rem;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.face__essay[data-essay="openai"]:not([data-narrow] *) .face__by {
+  flex-direction: row-reverse;
+}
+
+html .face__summary {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-control);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+html .face__summary:hover {
+  color: var(--ink);
+}
+
+/* The way into each essay: the one filled control on the page, the same for both. */
+html .face__read {
+  min-height: 2rem;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+html .face__read:hover {
+  border-color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 86%, var(--ground));
+}
+
+.face__how {
+  margin-top: 0.7rem;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.face__how h1,
+.face__how p {
+  display: inline;
+  font: inherit;
+}
+
+.face__how h1 {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-height: 800px) and (min-width: 1100px) {
+  .face {
+    padding-top: 0.8rem;
+  }
+
+  .face__by {
+    margin-top: 0.25rem;
+  }
+
+  .face__how {
+    margin-top: 0.35rem;
+  }
+}
+
+/* ---- The sheet: the drawing under the table ---- */
+
+.face__sheet {
+  position: relative;
+}
+
+.face__drawing {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.strokes rect {
+  fill: var(--lines);
+}
+
+.strokes rect[data-compared] {
+  fill: var(--lines-compared);
+}
+
+.strokes rect[data-lit] {
+  fill: var(--lit-line);
+}
+
+.thread path,
+.fan path {
+  fill: none;
+}
+
+.thread {
+  --thread: var(--comparison);
+}
+
+.thread[data-kind="agree"],
+.thread[data-kind="one"] {
+  --thread: var(--quiet);
+}
+
+/* Where two threads cross, the one on top leaves a gap in the other. */
+.thread__gap {
+  stroke: var(--ground);
+  stroke-width: 5;
+}
+
+.thread__ink {
+  stroke: var(--thread);
+  stroke-width: 1.5;
+}
+
+.thread[data-kind="want"] .thread__ink {
+  stroke-width: 2.75;
+}
+
+.thread[data-kind="want"] .thread__gap {
+  stroke-width: 6;
+}
+
+.thread[data-kind="one"] .thread__ink {
+  stroke-dasharray: 7 4;
+}
+
+.thread[data-kind="agree"] .thread__gap {
+  stroke-width: 8;
+}
+
+.thread[data-kind="agree"] .thread__ink {
+  stroke-width: 5;
+}
+
+.thread__split {
+  stroke: var(--ground);
+  stroke-width: 2.75;
+}
+
+[data-lit] > .face__drawing .thread {
+  opacity: 0.2;
+}
+
+/* One question in hand: its own lines are drawn in amber by the fan. Several: each lit thread stays. */
+[data-lit] > .face__drawing .thread[data-lit] {
+  --thread: var(--lit-line);
+  opacity: 1;
+}
+
+.fan path {
+  stroke: var(--lit-line);
+  stroke-width: 1;
+}
+
+.fan path[data-lead] {
+  stroke-width: 2.25;
+}
+
+.thread__reach {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 11;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+/* ---- The table ---- */
+
+/* One topic's questions stay lit. The control stands on the heads' line, over the questions. */
+.face__topics {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  height: var(--shut, var(--row));
+  align-items: center;
+  translate: -50% 0;
+}
+
+.face__topics select {
+  field-sizing: content;
+  max-width: 100%;
+  padding: 0.1em 1.4em 0.1em 0.5em;
+  border: 0;
+  border-radius: var(--radius-s);
+  appearance: none;
+  background: linear-gradient(45deg, transparent 50%, currentColor 50% 62%, transparent 62%) right 0.72em top 52% / 0.36em 0.36em no-repeat,
+    linear-gradient(-45deg, transparent 50%, currentColor 50% 62%, transparent 62%) right 0.44em top 52% / 0.36em 0.36em no-repeat;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--type);
+  text-align: center;
+  cursor: pointer;
+}
+
+.face__topics select:hover,
+.face__topics select[data-on] {
+  color: var(--ink);
+}
+
+.face__topics select[data-on] {
+  background-color: var(--lit-wash);
+}
+
+.face__topics option {
+  background: var(--ground);
+  color: var(--ink);
+}
+
+[data-topic] .answers tr[data-point]:not([data-lit], [data-open], :hover) :is(td, th),
+[data-topic] .answers__group {
+  opacity: 0.35;
+}
+
+.answers {
+  position: relative;
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: var(--type);
+  line-height: 1.25;
+}
+
+.face__sheet:not([data-narrow] *) .answers {
+  pointer-events: none;
+}
+
+.answers tr {
+  height: var(--shut, var(--row));
+  pointer-events: auto;
+}
+
+/* The rows are measured in the frame that sets their heights, and base.css gives everything a 1ms
+   transition where the reader has asked for less motion. */
+.answers,
+.answers :is(tr, td, th, span, button, div) {
+  transition-property: none !important;
+}
+
+.answers :is(td, th) {
+  position: relative;
+  padding: 0;
+  font-weight: 400;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.answers thead th {
+  font-weight: 650;
+}
+
+.answers thead th[data-essay="amodei"] {
+  color: var(--essay-amodei);
+  text-align: right;
+}
+
+.answers thead th[data-essay="openai"] {
+  color: var(--essay-openai);
+  text-align: left;
+}
+
+.answers__group th {
+  display: flex;
+  height: var(--shut, var(--row));
+  align-items: center;
+  gap: 0.7em;
+  margin: 0 calc(var(--type) * 1.5);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* The name of a group stands on a length of its own thread. */
+.sample {
+  flex: 1;
+  height: 0;
+  border-top: 1.5px solid var(--comparison);
+}
+
+.sample[data-kind="want"] {
+  border-top-width: 2.75px;
+}
+
+.sample[data-kind="one"] {
+  height: 1.75px;
+  border: 0;
+  background: repeating-linear-gradient(90deg, var(--quiet) 0 7px, transparent 7px 11px);
+}
+
+.sample[data-kind="agree"] {
+  height: 5px;
+  border: 1.1px solid var(--quiet);
+  border-width: 1.1px 0;
+}
+
+.answer__says {
+  font-size: 1.12em;
+  font-weight: 600;
+  letter-spacing: -0.004em;
+}
+
+.answer[data-essay="amodei"] {
+  text-align: right;
+}
+
+/* What the essay doesn't say, and what the company said on another day. */
+.answer[data-absent] .answer__says,
+.answer__elsewhere {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.answer__elsewhere {
+  font-size: calc(1em / 1.12);
+}
+
+.answers .ask-of {
+  padding: 0 calc(var(--type) * 1.5);
+  text-align: center;
+}
+
+.ask-of button {
+  max-width: 100%;
+  padding: 0.05em 0.5em;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.answers tr[data-point] {
+  cursor: pointer;
+}
+
+.answers tr[data-lit] .ask-of button {
+  color: var(--ink);
+  background: var(--lit-wash);
+}
+
+.answers tr[data-point]:hover .ask-of button {
+  color: var(--ink);
+}
+
+/* ---- What a chosen question opens: the authors' sentences, and this site's reading between them ---- */
+
+.answers tr[data-point] {
+  scroll-margin-top: 1.5rem;
+}
+
+.answers tr.answers__open {
+  height: auto;
+}
+
+.answers__open > td {
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+}
+
+/* Three columns under the row's own, the outer two reaching towards the essays. What is opened has no
+   say in how wide the table is. */
+.opened {
+  display: grid;
+  grid-template-columns: var(--col-amodei) minmax(0, 1fr) var(--col-openai);
+  align-items: start;
+  margin: 0 calc(-1 * var(--reach));
+  padding: 0.1em 0 0.9em;
+  contain: inline-size;
+  line-height: 1.4;
+  animation: shown 250ms var(--ease-move);
+}
+
+.opened > * {
+  min-width: 0;
+}
+
+.opened > :is(.fold-out--ours, .opened__links) {
+  grid-column: 2;
+  padding: 0 calc(var(--type) * 1.9);
+}
+
+.opened > [data-essay="amodei"] {
+  grid-column: 1;
+}
+
+.opened > [data-essay="openai"] {
+  grid-column: 3;
+}
+
+.opened > .fold-out {
+  grid-row: 1;
+}
+
+.opened > :is(.opened__more, .opened__links) {
+  grid-row: 2;
+  margin-top: 0.9em;
+}
+
+[data-chosen] .fan {
+  animation: shown 250ms var(--ease-move);
+}
+
+/* The threads come back as the rows do. */
+.threads {
+  transition: opacity 250ms var(--ease-move);
+}
+
+[data-chosen] .threads {
+  opacity: 0;
+}
+
+@keyframes shown {
+  from {
+    opacity: 0;
+  }
+}
+
+.fold-out--ours {
+  line-height: 1.45;
+}
+
+.fold-out--ours strong {
+  font-weight: 650;
+}
+
+.opened__rest {
+  margin-top: 0.5em;
+}
+
+.opened .dis__head {
+  font-size: 1em;
+}
+
+/* The claim of the essay's that the chosen link starts or ends at: our words over the author's. */
+.opened__claim,
+.opened__near {
+  margin-bottom: 0.35em;
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.opened__near {
+  color: var(--ink-2);
+}
+
+.face__passage + .opened__said {
+  margin-top: 0.8em;
+}
+
+.opened__more > * + *,
+.opened__links > * + * {
+  margin-top: 1.1em;
+}
+
+.opened .pt__links,
+.opened .comparison-link {
+  margin-top: 0;
+  font-size: 1em;
+}
+
+.opened .pt__links-head {
+  font-size: 0.94em;
+}
+
+.opened .comparison-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35em;
+}
+
+.face__quote {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.face__sources {
+  margin-left: 0.6em;
+  color: var(--ink-2);
+  font-size: 1rem;
+}
+
+.face__words {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: max(1.0625rem, 1.1em);
+  font-weight: 400;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.face__quote:hover .face__words {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.face__place {
+  display: inline-block;
+  margin-top: 0.3em;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+
+/* ---- One sentence under the pointer ---- */
+
+.face__marks {
+  position: absolute;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.face__peek {
+  position: absolute;
+  z-index: 4;
+  width: 24rem;
+  padding: 0.7rem 0.9rem 0.6rem;
+  pointer-events: none;
+}
+
+.face__credit {
+  margin-top: 0.4rem;
+  color: var(--ink-3);
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* ---- The first visit: the threads run out from the sentences to the answers, once ---- */
+
+[data-drawing] .threads {
+  animation: threads-out 720ms var(--ease-move) both;
+}
+
+[data-drawing] .threads[data-essay="openai"] {
+  animation-name: threads-out-left;
+}
+
+@keyframes threads-out {
+  from {
+    clip-path: inset(-10px 100% -10px 0);
+  }
+  to {
+    clip-path: inset(-10px 0 -10px 0);
+  }
+}
+
+@keyframes threads-out-left {
+  from {
+    clip-path: inset(-10px 0 -10px 100%);
+  }
+  to {
+    clip-path: inset(-10px 0 -10px 0);
+  }
+}
+
+/* ---- A narrow page ---- */
+
+.face[data-narrow] {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1rem var(--space-4) 0;
+}
+
+[data-narrow] .face__essays {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4rem;
+}
+
+[data-narrow] .face__title {
+  font-size: clamp(1.35rem, 6.1vw, 2.1rem);
+}
+
+/* The author's name wraps beside the button, so the two essays are set alike. */
+[data-narrow] .face__by {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+[data-narrow] .face__summary {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 2rem;
+}
+
+[data-narrow] .face__read {
+  flex: none;
+  min-height: 2.5rem;
+}
+
+.face__across {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+[data-narrow] .face__how {
+  margin-top: 1.4rem;
+  text-align: left;
+}
+
+[data-narrow] .answers,
+[data-narrow] .answers tbody {
+  display: block;
+  width: 100%;
+  font-size: 1rem;
+}
+
+[data-narrow] .answers tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.2rem 1rem;
+  height: auto;
+}
+
+[data-narrow] .answers thead {
+  display: none;
+}
+
+[data-narrow] .answers :is(td, th) {
+  padding: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+[data-narrow] .answers__group {
+  margin-top: 1.5rem;
+}
+
+[data-narrow] .answers__group td {
+  display: none;
+}
+
+[data-narrow] .answers__group th {
+  grid-column: 1 / -1;
+  height: auto;
+  margin: 0;
+  padding-bottom: 0.5rem;
+}
+
+[data-narrow] .answers__group .sample:first-child {
+  flex: 0 0 2.2rem;
+}
+
+[data-narrow] .answers tr[data-point] {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+[data-narrow] .answers .ask-of {
+  grid-row: 1;
+  grid-column: 1 / -1;
+}
+
+[data-narrow] .ask-of button {
+  min-height: 1.75rem;
+  margin-left: -0.4em;
+  padding: 0 0.4em;
+  text-align: left;
+  white-space: normal;
+}
+
+[data-narrow] .answer__says {
+  font-size: 1.0625rem;
+}
+
+[data-narrow] .answer__says::before {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+[data-narrow] .answer[data-essay="amodei"] .answer__says::before {
+  content: "Amodei";
+  color: var(--essay-amodei);
+}
+
+[data-narrow] .answer[data-essay="openai"] .answer__says::before {
+  content: "OpenAI";
+  color: var(--essay-openai);
+}
+
+[data-narrow] .answers tr.answers__open {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0.2rem 0 1.4rem;
+}
+
+[data-narrow] .opened {
+  display: block;
+  margin: 0;
+  padding: 0;
+  contain: none;
+}
+
+[data-narrow] .opened > :is(.fold-out--ours, .opened__links) {
+  padding: 0;
+}
+
+[data-narrow] .opened > * + * {
+  margin-top: 1.2rem;
+}
+
+[data-narrow] .fold-out .face__passage {
+  margin-top: 0.5rem;
+}
+
+[data-narrow] .face__topics {
+  position: static;
+  height: auto;
+  margin-top: 0.8rem;
+  translate: none;
+}
+
+[data-narrow] .face__topics select {
+  min-height: 2.5rem;
+  padding-left: 0;
+  font-size: 1rem;
+}
+
+[data-narrow] .face__credit {
+  margin-top: 1.2rem;
+  text-align: left;
+}
+
+/* ---- Forced colours and paper ---- */
+
+@media (forced-colors: active) {
+  .strokes rect {
+    fill: GrayText;
+  }
+
+  .strokes rect[data-compared] {
+    fill: CanvasText;
+  }
+
+  .strokes rect[data-lit] {
+    fill: Highlight;
+  }
+
+  .thread {
+    --thread: CanvasText !important;
+  }
+
+  [data-lit] > .face__drawing .thread[data-lit] {
+    --thread: Highlight !important;
+  }
+
+  [data-lit] > .face__drawing .thread {
+    opacity: 0.35;
+  }
+
+  [data-lit] > .face__drawing .thread[data-lit] {
+    opacity: 1;
+  }
+
+  :is(.thread__gap, .thread__split) {
+    stroke: Canvas;
+  }
+
+  .fan path {
+    stroke: Highlight;
+  }
+
+  /* The pattern beside a group's name is a background, which is not drawn here. */
+  .sample[data-kind="one"] {
+    height: 0;
+    border-top: 2px dashed CanvasText;
+    background: none;
+  }
+
+  .answers tr[data-lit] .ask-of button {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* On paper: the picture alone, on one A4 page on its side. */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 9mm;
+  }
+
+  /* Ink on white paper, whichever scheme is on the screen. */
+  html:root:root:has(.face) {
+    --ground: #fff;
+    --ink: #191520;
+    --ink-2: #544d5d;
+    --ink-3: #6d6473;
+    --comparison: #1558a4;
+    --essay-amodei: #aa532e;
+    --essay-openai: #000;
+    color-scheme: light;
+    background: #fff;
+    font-size: 16px;
+  }
+
+  .face :focus-visible {
+    outline: none;
+  }
+
+  .app:has(.face) .topbar,
+  .face ~ *,
+  .app:has(.face) :is(.tour, .skip-link),
+  .face__read,
+  .face__summary,
+  .face__topics {
+    display: none !important;
+  }
+
+  .face[data-print] {
+    width: 1400px;
+    padding: 0;
+    zoom: 0.75;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

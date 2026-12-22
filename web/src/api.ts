@@ -10,7 +10,7 @@ export interface Descriptor {
 
 export type EditionId = "amodei" | "openai";
 export type Status = "documented" | "attributed" | "qualified" | "open";
-export type Relation = "supports" | "motivates" | "addresses" | "qualifies" | "illustrates" | "complements";
+export type Relation = "supports" | "motivates" | "carries_out" | "part_of" | "addresses" | "qualifies" | "illustrates" | "complements";
 /** How the two essays stand on a point, strongest difference first. */
 export type Stance = "disagree" | "amodei_only" | "openai_only" | "differently" | "agree";
 
@@ -58,6 +58,8 @@ export interface Manifest {
   statement_index: Descriptor;
   source_index: Descriptor;
   originals: Record<EditionId, Descriptor>;
+  /** Each essay's map as an Argdown file. A bundle built before there was one has none. */
+  argdown?: Record<EditionId, Descriptor>;
   graph: Descriptor;
   comparison: Descriptor;
   synthesis: Descriptor;
@@ -191,6 +193,10 @@ export interface Reading {
   commentary?: string;
   /** Questions a reader would ask at this sentence, each with its answer and the source of the answer. */
   questions?: Question[];
+  /** Up to three of them to show first, counted from one in the order above. */
+  leads?: number[];
+  /** The sentence in simpler words, shown when a reader asks for it. */
+  plain?: string;
   /** Other sentences of either essay that this one leads to or depends on, and how. */
   connects?: { sentence_id: string; edition_id: EditionId; how: string }[];
   /** One limit on the commentary a reader should know, or empty. */
@@ -349,6 +355,8 @@ export interface ClaimNode {
   case_against?: Voice[];
   /** What was looked for when no named case was found. */
   case_searched?: string[];
+  /** How far this site's title and text stand from the essay, and the author's words that carry them. */
+  wording?: { grade: "stated" | "reworded" | "gathered" | "supplied"; phrases: { sentence_id: string; text: string }[]; note?: string };
   /** Beside a sentence: how many named cases the whole graph holds for this claim. */
   cases?: number;
 }
@@ -360,8 +368,9 @@ export interface ClaimEdge {
   to: string;
   relation: Relation;
   why: string;
-  /** The words on the arrow, and the link as one sentence. */
-  label: string;
+  /** What a comparison finds, in a few words. A link inside an essay has only its sentence. */
+  label?: string;
+  /** The link as one sentence. */
   reads_as: string;
   /** "stated": the author makes the link in the sentences named. "reconstructed": the link is this site's reading. */
   basis: "stated" | "reconstructed";
@@ -400,15 +409,18 @@ export interface Comparison {
   topic_id: string;
   /** The point at issue, as a short question or label. */
   title: string;
+  /** Each author's answer in a few words, set beside the question in the picture of the two essays. */
+  answer: Record<EditionId, string>;
   /** Each author's position in one line, for a list. */
   short: Record<EditionId, string>;
   /** The words of each one-line position that carry it, printed in bold. */
   key?: Partial<Record<EditionId, string>>;
-  /** Each author's position in a few sentences. */
-  positions: Record<EditionId, string>;
   /** What separates the two positions, or what they share. */
   crux: string;
+  /** The authors' sentences on the point, the one that says most first. Empty where an essay has none near it. */
   sides: Record<EditionId, string[]>;
+  /** One dated thing a company said on the question outside an essay that doesn't say it. `answer` is short enough for the picture. */
+  said_elsewhere?: Partial<Record<EditionId, { text: string; answer?: string; event_id: string; source_index?: number; date: string; url: string }>>;
   /** What a company has said outside its essay, as a dated event. Never part of the essay's position. */
   elsewhere: { pair_ids?: string[]; edition: EditionId; text: string; event_id: string; source_index?: number; source_date?: string; start: string; end?: string; title: string; url: string; source_id?: string; source_title?: string; locator?: string; planned?: boolean; public?: string }[];
 }
@@ -450,8 +462,7 @@ export interface Statement {
     truncated: boolean;
   };
   /** Dated records and individual claim pairs arrive in the shared comparison document. */
-  comparisons: Omit<Comparison, "elsewhere" | "pairs">[];
-  source_check: { snapshot_sha256: string; source_url: string };
+  comparisons: Omit<Comparison, "elsewhere" | "pairs" | "answer">[];
   previous: string | null;
   next: string | null;
 }
@@ -639,6 +650,8 @@ export interface SearchRow {
 }
 
 const DATA = `${import.meta.env.BASE_URL}data/`;
+/** The address of a file in the bundle, for a link that downloads it. */
+export const fileAddress = (descriptor: Descriptor) => DATA + descriptor.path;
 const kept = new Map<string, Promise<unknown>>();
 
 async function get(path: string, immutable: boolean): Promise<unknown> {

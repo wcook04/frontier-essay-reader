@@ -54,6 +54,7 @@ def make_server(output: Path, port: int = 0) -> ThreadingHTTPServer:
                 etag = f'"{descriptor["sha256"]}"'
                 content_type = (
                     "text/markdown; charset=utf-8" if target.endswith(".md")
+                    else "text/plain; charset=utf-8" if target.endswith(".argdown")
                     else "application/json; charset=utf-8"
                 )
                 cache_control = "private, max-age=31536000, immutable"

@@ -2,6 +2,7 @@
 
 import copy
 import json
+import re
 import unittest
 
 from frontier_reader import Corpus, CorpusError
@@ -90,21 +91,28 @@ class ReaderTests(unittest.TestCase):
     def test_a_comparison_states_both_positions_and_how_they_stand(self):
         rows = {row["id"]: row for row in self.reader.comparison()["rows"]}
         stances = [row["stance"] for row in rows.values()]
-        # The research found no point on which the essays contradict each other in so many words.
-        self.assertEqual(stances.count("disagree"), 0)
-        self.assertEqual({row["stance"] for row in rows.values()}, {"amodei_only", "differently", "agree"})
+        # Three questions on which each essay wants something the other doesn't ask for; the rest are answered
+        # apart, by one essay only, or alike.
+        self.assertEqual([row["id"] for row in rows.values() if row["stance"] == "disagree"],
+                         ["law-or-shared-standards", "monitoring-control", "competition-with-leaders"])
+        self.assertEqual(set(stances), {"disagree", "differently", "amodei_only", "openai_only", "agree"})
+        self.assertLessEqual(len(rows), 18)
         # "Only one author proposes this" holds exactly when the other author's line says the subject is not mentioned.
         for row in rows.values():
             for edition, other in (("amodei", "openai"), ("openai", "amodei")):
                 self.assertEqual(row["stance"] == f"{edition}_only", "doesn’t mention" in row["short"][other], row["id"])
+                self.assertEqual(row["stance"] == f"{edition}_only", row["answer"][other] == "Not in this essay", row["id"])
             for edition, words in row.get("key", {}).items():
                 self.assertIn(words, row["short"][edition])
         self.assertEqual(len({row["title"] for row in rows.values()}), len(rows))
         for row in rows.values():
-            self.assertEqual(set(row["positions"]), {"amodei", "openai"})
-            self.assertTrue(row["positions"]["amodei"].startswith("Amodei"), row["id"])
-            self.assertTrue(row["positions"]["openai"].startswith("OpenAI"), row["id"])
+            # "Our reading" names both essays and is one or two sentences: no scene, no question to the reader.
+            self.assertIn("Amodei", row["crux"], row["id"])
+            self.assertIn("OpenAI", row["crux"], row["id"])
+            self.assertLessEqual(len(re.findall(r"[.?!](?: |$)", row["crux"])), 2, row["id"])
+            self.assertNotRegex(row["crux"], r"\?|Suppose|Imagine", row["id"])
             self.assertEqual(set(row["short"]), {"amodei", "openai"})
+            self.assertEqual(set(row["answer"]), {"amodei", "openai"}, row["id"])
             self.assertNotRegex(json.dumps(row), r"(?i)silen", row["id"])
             # What a company said outside its essay is a dated event, kept apart from the essay's position.
             for outside in row["elsewhere"]:
@@ -113,10 +121,10 @@ class ReaderTests(unittest.TestCase):
                 self.assertTrue(outside["url"].startswith("https://"))
         # A sentence carries the strongest stance among the comparisons it is in.
         section = self.reader.section("openai", "two-principles")["sentences"]
-        self.assertEqual(section["oa-limits.s02"]["comparison_stance"], "differently")
-        self.assertEqual(section["oa-safeguards.s01"]["comparison_stance"], "differently")
-        self.assertEqual(section["oa-measurement.s02"]["comparison_stance"], "differently")
-        self.assertEqual(section["oa-safeguards.s02"]["comparison_stance"], "differently")
+        self.assertEqual(section["oa-limits.s02"]["comparison_stance"], "openai_only")
+        self.assertEqual(section["oa-safeguards.s01"]["comparison_stance"], "disagree")
+        self.assertEqual(section["oa-measurement.s02"]["comparison_stance"], "disagree")
+        self.assertEqual(section["oa-measurement.s03"]["comparison_stance"], "differently")
         self.assertEqual(self.reader.section("openai", "purpose-and-competition")["sentences"]["oa-purpose.s01"]["comparison_stance"], "agree")
         # A sentence in no point of the comparison carries no stance.
         for marks in section.values():
@@ -124,9 +132,38 @@ class ReaderTests(unittest.TestCase):
         placed = [key for thread in self.reader.synthesis()["threads"] for key in thread["comparison_ids"]]
         self.assertEqual(sorted(placed), sorted(rows))
         self.assert_rejected(lambda p: p["comparisons"]["safe-or-capped"].update(stance="shared_position"), "invalid comparison label")
-        self.assert_rejected(lambda p: p["comparisons"]["safe-or-capped"]["positions"].pop("openai"), "missing comparison side")
+        self.assert_rejected(lambda p: p["comparisons"]["safe-or-capped"]["short"].pop("openai"), "missing comparison side")
         self.assert_rejected(lambda p: p["comparisons"]["safe-or-capped"].update(crux=""), "comparison text")
         self.assert_rejected(lambda p: p["comparisons"]["safe-or-capped"]["short"].update(openai="x" * 91), "too long")
+
+    def test_a_merged_question_keeps_its_links_and_its_address(self):
+        editorial = json.loads((DATA_DIR / "editorial.json").read_text("utf-8"))
+        merged = editorial["comparisons_merged"]
+        rows = {row["id"]: row for row in self.reader.comparison()["rows"]}
+        self.assertFalse(set(merged) & set(rows))
+        self.assertLessEqual(set(merged.values()), set(rows))
+        self.assertIn("race-to-top>oa-competition-disperses-power", {pair["id"] for pair in rows["competition-with-leaders"]["pairs"]})
+        self.assertIn("public-account>oa-publish-loss", {pair["id"] for pair in rows["outside-checkers"]["pairs"]})
+        # The page sends the old addresses to the same questions.
+        page = (DATA_DIR.parents[2] / "web/src/compare/merged.ts").read_text("utf-8")
+        self.assertEqual(dict(re.findall(r'^  "([\w-]+)": "([\w-]+)",$', page, re.M)), merged)
+
+    def test_what_a_company_said_elsewhere_is_dated_and_sourced(self):
+        rows = {row["id"]: row for row in self.reader.comparison()["rows"]}
+        said = rows["national-and-shared"]["said_elsewhere"]["openai"]
+        self.assertEqual((said["date"], said["answer"], said["url"]),
+                         ("2026-11-20", "Yes", "https://openai.com/index/combatting-adversarial-distillation/"))
+        for row in rows.values():
+            for edition, line in row.get("said_elsewhere", {}).items():
+                self.assertTrue(line["text"].startswith({"amodei": ("Amodei ", "Anthropic "), "openai": "OpenAI "}[edition]), row["id"])
+                self.assertRegex(line["date"], r"^\d{4}-\d\d-\d\d$")
+        # The export row's timeline holds both votes on the bill that combines the acts Amodei names.
+        events = {item["event_id"]: item for item in rows["national-and-shared"]["elsewhere"]}
+        for key in ("senate-passes-export-controls-modernization-2026-12-20", "house-passes-export-controls-modernization-2026-12-21"):
+            self.assertIn(key, events)
+            record = next(event for event in self.reader.timeline()["events"] if event["id"] == key)
+            for name in ("MATCH", "AI OVERWATCH", "Chip Security"):
+                self.assertIn(name, record["text"])
 
     def test_search_and_semantic_topic_are_separate(self):
         matches = self.reader.search("perplexity")

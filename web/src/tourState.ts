@@ -1,6 +1,5 @@
 // Whether the guided tour is running, and whether this browser has been through it. The tour is
-// started from the "?" in the top bar, from the invitation under an essay's title, and by the
-// "?" key, so its state is held here and not in one component.
+// started from the "?" in the top bar and by the "?" key, so its state is held here and not in one component.
 
 import { useSyncExternalStore } from "react";
 
@@ -30,7 +29,7 @@ export const tour = {
     try {
       localStorage.setItem(KEY, "1");
     } catch {
-      /* storage unavailable: the invitation shows again on the next visit */
+      /* storage unavailable: the "?" is marked as new again on the next visit */
     }
     set({ running: false, done: true });
   },

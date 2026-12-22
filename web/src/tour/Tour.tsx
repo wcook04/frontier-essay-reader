@@ -13,14 +13,18 @@
 // page, so the reader sees the result. While a step moves to another page the dimming closes over
 // the page, so the next one is never seen loading in (preload.ts fetches every page beforehand).
 
+import { CLOSE_CARD } from "../ask/AskCard";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useCorpus } from "../corpus";
 import { useRoute } from "../router";
+import { barFoot } from "../bar";
 import { tour } from "../tourState";
 import { TOUR } from "../words";
 import { firstStep, keyAction, lineCrosses, linkPath, overlap, pickTarget, placeCard, stepFrom, type Box } from "./logic";
 import { warmTour } from "./preload";
-import { STEPS } from "./steps";
+import { phone, touch } from "../phone";
+import { useLayer } from "../way/layers";
+import { PHONE_STEPS, STEPS, TOUCH_STEPS } from "./steps";
 import "./tour.css";
 
 
@@ -56,7 +60,7 @@ function go(hash: string) {
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
 
-const topEdge = () => document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0;
+const topEdge = barFoot;
 const drawn = (el: HTMLElement) => {
   const rect = el.getBoundingClientRect();
   return rect.width > 0 && rect.height > 0;
@@ -202,7 +206,7 @@ export function Tour() {
   const latest = useRef(route);
   latest.current = route;
   const { manifest } = useCorpus();
-  const steps = STEPS;
+  const [steps] = useState(() => (phone() ? PHONE_STEPS : touch() ? TOUCH_STEPS : STEPS));
   const [began] = useState<Began>(() => {
     return { hash: window.location.hash, state: window.history.state as unknown, y: window.scrollY };
   });
@@ -248,7 +252,7 @@ export function Tour() {
 
   const [leaving, setLeaving] = useState(false);
   // The tour plays by itself: each step stays for its demo and a moment more, then the next comes.
-  // Going back, or asking for less motion, hands the pace to the reader.
+  // Going on or back by hand, or asking for less motion, hands the pace to the reader.
   const [auto, setAuto] = useState(() => !still());
   const end = () => {
     if (ended.current) return;
@@ -263,9 +267,23 @@ export function Tour() {
     setLeaving(true);
     window.setTimeout(close, 300);
   };
+  // Back on a phone closes the tour, and leaves the page as the tour found it.
+  useLayer(true, () => {
+    if (ended.current) return;
+    ended.current = true;
+    tour.end();
+    restore(began);
+  }, { modal: true, solo: true });
+  /** When the tour last went on by itself. */
+  const wentOn = useRef(-Infinity);
+  /** A press of the reader's. One made as the tour goes on by itself asks for that same step, so it moves nothing more. */
+  const press = (by: 1 | -1) => {
+    setAuto(false);
+    if (by === 1 && performance.now() - wentOn.current < 900) return;
+    move(by);
+  };
   const move = (by: 1 | -1) => {
     way.current = by;
-    if (by === -1) setAuto(false);
     const next = stepFrom(steps, n, by, (each) => skip.has(each.id));
     if (next === null) {
       if (by === 1) end();
@@ -465,6 +483,7 @@ export function Tour() {
     const node = card.current;
     if (!node || !ready) return;
     if (sheet) {
+      delete node.dataset.flat;
       // A sheet at the foot of what the reader can see: the visual viewport, which a page wider than a
       // phone's window would otherwise push part of the card out of.
       const seen = window.visualViewport;
@@ -484,7 +503,8 @@ export function Tour() {
         const height = node.offsetHeight;
         const clear = (y: number) => y >= top0 && y + height <= foot + 1 && lit.every((each) => y >= each.top + each.height + 8 || y + height <= each.top - 8);
         const highest = Math.min(...lit.map((each) => each.top), foot);
-        const y = [foot - height, highest - height - 12, topEdge() + 4, top0].find(clear) ?? foot - height;
+        const under = Math.max(...lit.map((each) => each.top + each.height), 0) + 12;
+        const y = [foot - height, highest - height - 12, under, topEdge() + 4, top0].find(clear) ?? foot - height;
         if (Math.abs(parseFloat(node.style.top) - y) < 2 && node.dataset.side?.startsWith("sheet")) return;
         node.style.top = `${Math.round(y)}px`;
         node.dataset.side = y === foot - height ? "sheet" : "sheet-up";
@@ -523,13 +543,21 @@ export function Tour() {
     if (found === n) stoodFor.current = n;
     node.style.width = "";
     node.style.bottom = "";
+    delete node.dataset.flat;
     let placed = placeCard(subject, { width: node.offsetWidth, height: node.offsetHeight }, view, step.sides, others, kept);
     if (!placed.clear) {
       // It would cover another lit thing: a narrower card may fit beside it (the contents column is narrow).
       node.style.width = "19rem";
       const slim = placeCard(subject, { width: node.offsetWidth, height: node.offsetHeight }, view, step.sides, others, kept);
       if (slim.clear) placed = slim;
-      else node.style.width = "";
+      else {
+        // Or a wide, flat one, its words and its buttons in one row, in a gap between the rows of a map.
+        node.style.width = "";
+        node.dataset.flat = "";
+        const flat = kept.length ? placeCard(subject, { width: node.offsetWidth, height: node.offsetHeight }, view, step.sides, others, kept) : null;
+        if (flat?.clear) placed = flat;
+        else delete node.dataset.flat;
+      }
     }
     // A new step's card opens in its place; only within a step does it glide to a better one.
     const fresh = placedFor.current !== n;
@@ -749,7 +777,12 @@ export function Tour() {
       if (rested === el) return;
       if (rested?.isConnected) rested.dispatchEvent(new PointerEvent("pointerout", { bubbles: true }));
       rested = el;
-      el?.dispatchEvent(new PointerEvent("pointerover", { bubbles: true }));
+      if (!el) return;
+      // The map takes a link as pointed at only once the pointer has moved since its last selection.
+      const { left, top, width, height } = el.getBoundingClientRect();
+      const there = { bubbles: true, clientX: left + width / 2, clientY: top + height / 2 };
+      el.dispatchEvent(new PointerEvent("pointermove", there));
+      el.dispatchEvent(new PointerEvent("pointerover", there));
     };
     const run = async () => {
       await wait(quiet ? 200 : 300);
@@ -759,7 +792,7 @@ export function Tour() {
           if (!live) return;
           if (act.wait) await wait(quiet ? 0 : act.wait);
           if (!live) return;
-          const el = find(act.press ?? act.point ?? []);
+          const el = find(act.press ?? act.ask ?? act.point ?? []);
           if (!el) continue;
           // Never press a thing out of sight or under the card: bring it clear first, and let the page settle.
           const over = card.current?.getBoundingClientRect();
@@ -802,7 +835,10 @@ export function Tour() {
               flash(el);
               demoPress = true;
               try {
-                el.click();
+                if (act.ask) {
+                  const line = el.getClientRects()[0] ?? el.getBoundingClientRect();
+                  el.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, ctrlKey: true, clientX: line.left + Math.min(line.width / 2, 160), clientY: line.top + line.height / 2 }));
+                } else el.click();
               } finally {
                 demoPress = false;
               }
@@ -832,6 +868,7 @@ export function Tour() {
       }
       document.querySelectorAll(".tour-flash").forEach((each) => each.remove());
       // What the demo opened and the page does not close for itself (a menu) is closed again.
+      if (step.demo?.some((act) => act.ask)) window.dispatchEvent(new Event(CLOSE_CARD));
       const open = step.leave && find(step.leave);
       if (open) open.click();
     };
@@ -847,7 +884,10 @@ export function Tour() {
   const playing = auto && showing && !lastStep && !leaving;
   useEffect(() => {
     if (!playing) return;
-    const timer = window.setTimeout(() => move(1), stay);
+    const timer = window.setTimeout(() => {
+      wentOn.current = performance.now();
+      move(1);
+    }, stay);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, n]);
@@ -878,10 +918,12 @@ export function Tour() {
       event.preventDefault();
       if (event.repeat && action !== "close") return;
       if (action === "close") end();
-      else move(action === "next" ? 1 : -1);
+      else press(action === "next" ? 1 : -1);
     };
     // Focus that leaves the card (a click on the dimmed page, a screen reader's jump) comes back to it.
     const back = (event: FocusEvent) => {
+      // Once the tour has ended the focus is the Help button's (restore), not the closing card's.
+      if (ended.current) return;
       const node = card.current;
       if (node && !node.contains(event.target as Node)) node.querySelector<HTMLElement>(".tour__next")?.focus({ preventScroll: true });
     };
@@ -914,7 +956,7 @@ export function Tour() {
       <svg className="tour-dim" aria-hidden="true" data-motion={motion} data-curtain={curtain ? "" : undefined} data-leaving={leaving ? "" : undefined} onPointerDown={(event) => event.preventDefault()}
         onClick={(event) => {
           ripple(event.clientX, event.clientY);
-          move(1);
+          press(1);
         }}
       >
         <defs>
@@ -979,7 +1021,7 @@ export function Tour() {
           // Anywhere on the card but its buttons goes on, like the rest of the page.
           if ((event.target as Element).closest("button")) return;
           ripple(event.clientX, event.clientY);
-          move(1);
+          press(1);
         }}
       >
         <span className="tour__caret" aria-hidden="true" />
@@ -1013,11 +1055,11 @@ export function Tour() {
             )}
           </p>
           {!first && (
-            <button type="button" className="control tour__back" onClick={() => move(-1)}>
+            <button type="button" className="control tour__back" onClick={() => press(-1)}>
               {TOUR.back}
             </button>
           )}
-          <button type="button" className="control tour__next" onClick={() => move(1)}>
+          <button type="button" className="control tour__next" onClick={() => press(1)}>
             {last ? TOUR.done : TOUR.next}
           </button>
         </div>

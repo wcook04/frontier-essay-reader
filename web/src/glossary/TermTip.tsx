@@ -1,13 +1,16 @@
 // The definition of the term under the pointer or the keyboard focus. One card for the whole
 // page, after the Plectis site's term tip (sites/microcosm/assets/docs.js): it opens above the
 // word, over text already read, and below only when there is no room above. It stays while the
-// pointer is on the word or on the card, and Escape closes it.
+// pointer is on the word or on the card, and Escape closes it. From the keyboard, Enter on the word
+// goes to the card's own links, and Escape or Tab comes back to the word.
 //
 // The card is one or two sentences with no label on them. Where a term means something
 // particular in the sentence being read, the card gives that meaning. "More" opens the general
 // definition, the longer account, the source, and a link to every place the term is used.
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { barFoot } from "../bar";
+import { focusByKeys } from "../keys";
 import { OutGlyph } from "../read/glyphs";
 import { href } from "../router";
 import { host } from "../words";
@@ -24,6 +27,13 @@ export function TermTip() {
   const timer = useRef(0);
   const held = useRef(0);
   const [place, setPlace] = useState(0);
+  const word = useRef<HTMLElement | null>(null);
+  // The word is tied to its card, so a screen reader reads the definition with it.
+  useEffect(() => {
+    const el = (word.current = at?.el ?? null);
+    el?.setAttribute("aria-describedby", "term-tip");
+    return () => el?.removeAttribute("aria-describedby");
+  }, [at]);
 
   useEffect(() => {
     const term = (target: EventTarget | null) => (target instanceof Element ? target.closest<HTMLElement>("[data-term]") : null);
@@ -59,8 +69,23 @@ export function TermTip() {
       const el = term(event.target);
       if (el && el.matches(":focus-visible")) show(el, 0);
     };
-    const blur = (event: FocusEvent) => term(event.target) && !card.current?.contains(event.relatedTarget as Node) && hide(0);
-    const key = (event: KeyboardEvent) => event.key === "Escape" && hide(0);
+    const mine = (target: EventTarget | null) => !!term(target) || !!card.current?.contains(target as Node);
+    const blur = (event: FocusEvent) => mine(event.target) && !card.current?.contains(event.relatedTarget as Node) && hide(0);
+    const key = (event: KeyboardEvent) => {
+      if (event.key === "Enter" && term(event.target)) {
+        const first = card.current?.querySelector<HTMLElement>("button, a");
+        if (first) event.preventDefault();
+        first?.focus({ preventScroll: true });
+      }
+      // Back to the word, whose definition then goes with Escape and stays with Tab.
+      else if ((event.key === "Escape" || event.key === "Tab") && card.current?.contains(event.target as Node)) {
+        const stops = [...card.current.querySelectorAll<HTMLElement>("button, a")];
+        const next = event.key === "Tab" ? stops[stops.indexOf(event.target as HTMLElement) + (event.shiftKey ? -1 : 1)] : undefined;
+        event.preventDefault();
+        (next ?? word.current)?.focus({ preventScroll: true });
+      }
+      if (event.key === "Escape") hide(0);
+    };
     // A scroll of the page closes an open card. It does not cancel one about to open: the pointer may have just arrived.
     const away = (event: Event) => {
       if (performance.now() < held.current) return setPlace((n) => n + 1);
@@ -93,7 +118,7 @@ export function TermTip() {
     if (!node || !at) return;
     if (!at.el.isConnected) return setAt(null);
     const word = at.el.getClientRects()[0] ?? at.el.getBoundingClientRect();
-    const top = document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0;
+    const top = barFoot();
     const above = word.top - GAP - node.offsetHeight;
     const y = above >= top + EDGE ? above : Math.min(word.bottom + GAP, window.innerHeight - node.offsetHeight - EDGE);
     const x = Math.min(Math.max(EDGE, word.left - 10), window.innerWidth - node.offsetWidth - EDGE);
@@ -107,7 +132,7 @@ export function TermTip() {
   const here = at.where ? entry.local?.[at.where] : undefined;
   const places = entry.places?.length ?? 0;
   return (
-    <div ref={card} className="term-tip" role="tooltip" data-more={more ? "" : undefined}>
+    <div ref={card} id="term-tip" className="term-tip" role="tooltip" data-more={more ? "" : undefined}>
       <p className="term-tip__label">{entry.label}</p>
       {/* Where the term means something particular in this sentence, that meaning is the definition. The general one waits behind More. */}
       <p className="term-tip__text">{here ?? entry.definition}</p>
@@ -115,7 +140,12 @@ export function TermTip() {
       {more && entry.more && <p className="term-tip__text term-tip__text--more">{entry.more}</p>}
       <p className="term-tip__from">
         {!more && (entry.more || entry.source || here) && (
-          <button type="button" className="textlink" onClick={() => setMore(true)}>
+          <button type="button" className="textlink" onClick={() => {
+            const keys = focusByKeys();
+            setMore(true);
+            // The button goes with what it opened: the keyboard goes on to the card's first link.
+            if (keys) requestAnimationFrame(() => (card.current?.querySelector<HTMLElement>("a") ?? word.current)?.focus({ preventScroll: true }));
+          }}>
             More
           </button>
         )}

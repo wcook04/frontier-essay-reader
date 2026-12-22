@@ -1,0 +1,409 @@
+/* The reasoning map: two arguments facing each other on the page's own ground. Type and lines, no
+   boxes. facing.ts sets every place and every size; this file gives the faces, weights and colours.
+   Amber is the claim in hand and its argument. Blue crosses between the essays. A dashed line is
+   this site's reading: every blue line, and each link inside an essay that its author does not state. */
+
+.map-canvas {
+  position: relative;
+  container: map-canvas / inline-size;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--ground);
+  cursor: default;
+  outline: none;
+}
+
+.map-world {
+  position: relative;
+}
+
+.map-lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.map-line {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.map-canvas[data-hand] .map-line {
+  stroke: color-mix(in srgb, var(--ink-3) 58%, var(--ground));
+}
+
+.map-canvas[data-hand] .map-line[data-lit] {
+  stroke: var(--lit-line);
+  stroke-width: 2;
+}
+
+.map-canvas[data-hand] .map-line--across,
+.map-line--across {
+  stroke: var(--comparison);
+  stroke-width: 1.75;
+  stroke-dasharray: 5 4;
+}
+
+.map-line--across[data-rest] {
+  stroke-width: 1.4;
+}
+
+.map-canvas[data-hand] .map-line--stub {
+  stroke: var(--lit-line);
+  stroke-width: 1.75;
+}
+
+.map-canvas[data-hand] .map-line--stub[data-ours] {
+  stroke-dasharray: 5 4;
+}
+
+.map-canvas[data-hand] .map-line--stub[data-compare],
+.map-line--stub[data-compare] {
+  stroke: var(--comparison);
+  stroke-width: 1.75;
+  stroke-dasharray: 5 4;
+}
+
+.map-canvas[data-hand] .map-line[data-hot] {
+  stroke-width: 3.25;
+}
+
+/* ---- Words round the outline ---------------------------------------------------------------- */
+
+.map-essay {
+  position: absolute;
+  margin: 0;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.map-key--solo {
+  position: absolute;
+  right: 0.875rem;
+  font-size: 1em;
+  line-height: 1.3;
+}
+
+.map-group {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  color: var(--ink-2);
+  font-size: 1em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.map-group[data-right] {
+  translate: -100% 0;
+}
+
+/* ---- A claim -------------------------------------------------------------------------------- */
+
+.map-card {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-card[data-right] {
+  text-align: right;
+}
+
+.map-card__t {
+  position: absolute;
+  display: block;
+  line-height: 1.24;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--t-state) var(--ease-out), text-decoration-color var(--t-hover) var(--ease-out);
+}
+
+.map-card__t > span {
+  display: block;
+}
+
+.map-card[data-main] .map-card__t {
+  font-family: var(--font-serif);
+  line-height: 1.1;
+}
+
+.map-card:hover .map-card__t,
+.map-card:focus-visible .map-card__t {
+  text-decoration-color: currentColor;
+}
+
+.map-card:focus-visible {
+  outline: 0;
+}
+
+.map-card:focus-visible .map-card__t {
+  outline: 2px solid var(--lit);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.map-card[data-mode="quiet"],
+.map-card[data-dimmed] {
+  color: var(--ink-3);
+}
+
+.map-card[data-lit] {
+  color: var(--ink);
+}
+
+/* The claim in hand stands on a wash of its own colour. The spread is drawn outside the text, so its words stay where they were. */
+.map-card[data-selected] .map-card__t {
+  border-radius: 1px;
+  background: color-mix(in oklab, var(--lit-line) 20%, var(--ground));
+  box-shadow: 0 0 0 0.3em color-mix(in oklab, var(--lit-line) 20%, var(--ground)), 0 0 0 calc(0.3em + 1.5px) var(--lit-line);
+}
+
+/* A conclusion is set tight between its essay's name and its rule. */
+.map-card[data-main][data-selected] .map-card__t {
+  box-shadow: 0 0 0 0.1em color-mix(in oklab, var(--lit-line) 20%, var(--ground)), 0 0 0 calc(0.1em + 1.5px) var(--lit-line);
+}
+
+.map-card[data-hot] .map-card__t {
+  background: color-mix(in oklab, var(--lit-line) 16%, var(--ground));
+  box-shadow: 0 0 0 0.22em color-mix(in oklab, var(--lit-line) 16%, var(--ground));
+}
+
+.map-card[data-hot][data-lit="across"] .map-card__t {
+  background: color-mix(in oklab, var(--comparison) 14%, var(--ground));
+  box-shadow: 0 0 0 0.22em color-mix(in oklab, var(--comparison) 14%, var(--ground));
+}
+
+/* ---- A folded claim, as a short line --------------------------------------------------------- */
+
+.map-mark {
+  position: absolute;
+  background: color-mix(in srgb, var(--ink) 80%, var(--ground));
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+.map-canvas[data-hand] .map-mark:not(.map-ghost) {
+  background: color-mix(in srgb, var(--ink-3) 72%, var(--ground));
+}
+
+.map-canvas[data-hand] .map-mark[data-lit="own"] {
+  background: var(--lit-line);
+  outline: 0.5px solid var(--lit-line);
+}
+
+.map-canvas[data-hand] .map-mark[data-lit="across"] {
+  background: var(--comparison);
+  outline: 0.5px solid var(--comparison);
+}
+
+.map-canvas[data-hand] .map-mark[data-hot] {
+  outline-width: 2.5px;
+}
+
+.map-ghost {
+  z-index: 2;
+}
+
+/* Claims closed up to their own short lines: together they answer one press, which brings them back. */
+.map-run {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* ---- Topics: a colour for each short line, and a rule before each title --------------------- */
+
+.map-canvas[data-topics] .map-mark:not(.map-ghost) {
+  background: var(--tone);
+}
+
+.map-canvas[data-topics] .map-card:not([data-main]) .map-card__t::before {
+  content: "";
+  position: absolute;
+  top: 0.22em;
+  bottom: 0.2em;
+  left: -0.42em;
+  width: 0.2em;
+  background: var(--tone);
+}
+
+.map-canvas[data-topics] .map-card[data-right]:not([data-main]) .map-card__t::before {
+  right: -0.42em;
+  left: auto;
+}
+
+.map-canvas[data-topics][data-hand] .map-card[data-dimmed] .map-card__t::before,
+.map-canvas[data-topics][data-hand] .map-mark:not([data-lit]) {
+  opacity: 0.35;
+}
+
+.map-canvas[data-topics][data-hand] .map-mark[data-lit] {
+  background: var(--tone);
+  outline: 1px solid var(--tone);
+}
+
+/* ---- A link's words -------------------------------------------------------------------------- */
+
+.map-word {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lit);
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.map-word[data-right] {
+  text-align: right;
+}
+
+.map-word[data-compare] {
+  color: var(--comparison);
+}
+
+.map-word > span {
+  display: block;
+}
+
+.map-word__name {
+  color: var(--ink);
+}
+
+.map-word:is(:hover, [data-hot], :focus-visible) > span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* Where the essays meet: how they stand, and on what, in the middle of the line. */
+.map-meet {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--comparison);
+  font-size: 1em;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  translate: -50% -0.6em;
+  cursor: pointer;
+}
+
+.map-meet b {
+  font-weight: 600;
+}
+
+.map-meet[data-level="0"] b {
+  font-weight: 400;
+}
+
+.map-meet:is(:hover, :focus-visible) span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.map-middle {
+  position: absolute;
+  font-size: 1em;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.map-middle button {
+  padding: 0.2em 0.3em;
+  border: 0;
+  background: none;
+  color: var(--comparison);
+  font-size: 1em;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.map-middle button:hover {
+  text-decoration-color: currentColor;
+}
+
+/* A map of one tree has room beside its titles for what each claim says. */
+.map-gloss {
+  position: absolute;
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.25;
+  text-wrap: pretty;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.map-gloss > span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+
+/* Under the shorter outline: these maps as files, and the way to open a file of one's own. */
+.map-foot {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+}
+
+.map-foot .argdown-links {
+  justify-content: center;
+  font-size: 1rem;
+}
+
+@media (forced-colors: active) {
+  .map-mark {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .map-card[data-selected] .map-card__t {
+    outline: 2px solid Highlight;
+    outline-offset: 4px;
+  }
+}
+
+/* The site's own rule gives every property a transition of 1ms, which would leave the titles a frame
+   behind their lines. */
+@media (prefers-reduced-motion: reduce) {
+  .map-world,
+  .map-world * {
+    transition-property: none;
+  }
+}

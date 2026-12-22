@@ -1,5 +1,6 @@
-/* Dated events, in the pane's Timeline tab and on the Timeline page. A row is a date, a title and
-   a kind. It opens to its text, caveat and sources. */
+/* Dated events, in the pane's Timeline tab and on the Timeline page. A row is a date and a title.
+   It opens to its text, caveat and sources. The pane sets its own type sizes (--fs-row, --fs-side);
+   the page uses the sizes given after the commas. */
 
 .ev {
   border-top: 1px solid var(--rule);
@@ -22,15 +23,15 @@
   border: 0;
   background: none;
   color: var(--ink);
-  font-size: 0.9375rem;
-  line-height: 1.3;
+  font-size: var(--fs-row, 1.0625rem);
+  line-height: 1.35;
   text-align: left;
   cursor: pointer;
 }
 
 .ev__date {
   color: var(--ink-2);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-side, 1rem);
   line-height: 1.25;
 }
 
@@ -46,7 +47,7 @@
 
 .ev__kind {
   color: var(--ink-3);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-side, 1rem);
   white-space: nowrap;
 }
 
@@ -57,9 +58,12 @@
 
 .ev__body {
   padding: 0 0.1rem 0.75rem calc(4.1rem + var(--space-3) + 0.1rem);
+  font-size: var(--fs-row, 1.0625rem);
+  line-height: 1.5;
 }
 
 .ev__text {
+  max-width: 40rem;
   text-wrap: pretty;
 }
 
@@ -81,7 +85,7 @@
   gap: 0.1rem 0.8rem;
   margin-top: 0.4rem;
   color: var(--ink-2);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-side, 1rem);
   line-height: 1.45;
 }
 
@@ -92,7 +96,7 @@
   padding: 0;
   list-style: none;
   color: var(--ink-2);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-side, 1rem);
   line-height: 1.45;
 }
 
@@ -100,6 +104,28 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.8rem;
+}
+
+.ev__sources strong {
+  flex-basis: 100%;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ev__from {
+  display: flex;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+  gap: 0 0.8rem;
+}
+
+.ev__places-more {
+  flex-basis: 100%;
+  margin-top: 0;
+}
+
+.ev__places-more .ev__passage {
+  display: block;
 }
 
 .ev__sources a,
@@ -128,7 +154,7 @@
   padding-top: 0.5rem;
   color: var(--ink-2);
   font-family: var(--font-sans);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-side, 1rem);
   font-weight: 600;
   text-align: right;
 }
@@ -197,9 +223,17 @@
   gap: 0 var(--space-3);
   padding: 0.5rem 0.1rem;
   color: var(--ink);
-  font-size: 0.9375rem;
+  font-size: var(--fs-row, 1.0625rem);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.35;
+}
+
+.stl .stl__essay {
+  max-width: none;
+}
+
+.stl .view__foot {
+  font-size: var(--fs-side, 1rem);
 }
 
 .stl__essay::before {
@@ -213,87 +247,25 @@
 
 .stl__when {
   color: var(--ink-2);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-side, 1rem);
   font-weight: 400;
 }
 
 /* The same marker on the Timeline page. */
-.stl__essay--page {
-  grid-template-columns: 5.2rem minmax(0, 1fr);
-  padding: 0.55rem 0.1rem;
-  border-top: 1px solid var(--ink-3);
-  border-bottom: 1px solid var(--ink-3);
-  margin-bottom: -1px;
-}
-
 .stl__essay--page::before {
   content: none;
 }
 
 .stl__essay--page .num {
   color: var(--ink-2);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-side, 1rem);
   font-weight: 400;
-}
-
-/* The page. */
-.tlp__mode {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  padding-right: var(--space-4);
-  border-right: 1px solid var(--rule);
-  font-size: var(--fs-ui);
 }
 
 .tlp__mode a[aria-current] {
   color: var(--ink);
   font-weight: 600;
   text-decoration: none;
-}
-
-/* The kinds of event: words in a row, the chosen one in ink and bold. */
-.tlp__kinds {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.1rem 0.2rem;
-  flex: 1 1 auto;
-  font-size: var(--fs-ui);
-}
-
-.tlp__kinds button {
-  padding: 0.15rem 0.45rem;
-  border: 0;
-  border-radius: var(--radius-s, 6px);
-  background: none;
-  color: var(--ink-2);
-  font: inherit;
-  cursor: pointer;
-}
-
-.tlp__kinds button:hover {
-  color: var(--ink);
-  background: color-mix(in oklab, var(--ink) 5%, transparent);
-}
-
-.tlp__kinds button[aria-pressed="true"] {
-  color: var(--ink);
-  font-weight: 600;
-  background: color-mix(in oklab, var(--ink) 8%, transparent);
-}
-
-.tlp__kinds .count {
-  margin-left: 0.2em;
-  color: var(--ink-3);
-  font-weight: 400;
-}
-
-.tlp__year--later .tlp__y {
-  top: calc(var(--topbar-h) + var(--space-3));
-}
-
-.tlp__year--later .ev__places {
-  width: 11rem;
 }
 
 .ev__pair {
@@ -315,28 +287,6 @@
   text-decoration: none;
 }
 
-.stl__reading {
-  max-width: var(--measure);
-  border-color: var(--lit-line);
-  margin-bottom: var(--space-4);
-}
-
-.stl__lead {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.15rem var(--space-3);
-  margin-bottom: var(--space-1);
-  font-family: var(--font-sans);
-  font-size: var(--fs-ui);
-}
-
-.stl__lead h3 {
-  font: inherit;
-  font-weight: 600;
-}
-
-.stl__lead button,
 .stl__related {
   padding: 0;
   border: none;
@@ -347,7 +297,7 @@
 
 .stl .stl__related {
   margin-bottom: var(--space-2);
-  font: var(--fs-ui) var(--font-sans);
+  font: var(--fs-side, 1rem) var(--font-sans);
 }
 
 .ev__connection {
@@ -355,10 +305,6 @@
   border-inline-start: 2px solid var(--lit-line);
   padding-inline-start: var(--space-3);
   text-wrap: pretty;
-}
-
-.stl__reading button:hover {
-  color: var(--ink);
 }
 
 .tlp__scope {
@@ -370,7 +316,18 @@
   padding: var(--space-3);
   border-left: 3px solid var(--lit-line);
   background: var(--pin-wash);
-  font-size: var(--fs-ui);
+  font-size: var(--fs-side, 1rem);
+}
+
+.tlp__scope span,
+.tlp__scope q {
+  flex-basis: 100%;
+}
+
+.tlp__scope q {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.5;
 }
 
 .tlp__scope--comparison {
@@ -386,7 +343,7 @@
 
 .ev__cited {
   margin-block: var(--space-3);
-  font-size: var(--fs-ui);
+  font-size: var(--fs-side, 1rem);
 }
 
 .ev__cited > .ev__sources > li {
@@ -401,7 +358,7 @@
 
 .ev__cited li p {
   color: var(--ink);
-  font-size: var(--fs-ui);
+  font-size: var(--fs-side, 1rem);
 }
 
 .ev__cited .ev__others {
@@ -410,29 +367,13 @@
 
 .ev__src {
   color: var(--ink-3);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-side, 1rem);
 }
 
-.tlp__tools {
+.tlp__mode {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-4);
-  margin-top: var(--space-4);
-}
-
-input.tlp__filter {
-  max-width: 100%;
-  font-size: var(--fs-ui);
-  min-width: 0;
-  width: 14rem;
-  min-height: 2rem;
-  padding: 0 0.6rem;
-  border: 1px solid var(--rule-control);
-  border-radius: var(--radius-m);
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
+  gap: var(--space-2) var(--space-4);
 }
 
 .tlp__empty {
@@ -440,224 +381,21 @@ input.tlp__filter {
   color: var(--ink-2);
 }
 
-.tlp__years {
-  position: sticky;
-  top: var(--topbar-h);
-  z-index: 5;
-  display: flex;
-  align-items: flex-end;
-  gap: var(--space-4);
-  margin-top: var(--space-4);
-  padding: var(--space-3) 0 var(--space-2);
-  border-bottom: 1px solid var(--ink-3);
-  background: var(--ground);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.tlp__years::-webkit-scrollbar {
-  display: none;
-}
-
-.tlp__yr {
-  flex: 1 1 0;
-  display: grid;
-  gap: 3px;
-  min-width: 3.2rem;
-}
-
-.tlp__months {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: end;
-  gap: 2px;
-  height: 40px;
-  border-bottom: 1px solid var(--rule-strong);
-}
-
-.tlp__bar {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: 2px 2px 0 0;
-  background: var(--ink-3);
-  cursor: pointer;
-  transition: background-color var(--t-hover) var(--ease-out);
-}
-
-.tlp__bar:hover,
-.tlp__bar:focus-visible {
-  background: var(--ink);
-}
-
-.tlp__bar--none {
-  height: 0;
-  cursor: default;
-}
-
-.tlp__yrname {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font-size: var(--fs-sm);
-  text-align: left;
-  cursor: pointer;
-}
-
-.tlp__yrname:hover .num:first-child {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.tlp__month {
-  margin: 0;
-  padding: var(--space-3) 0.1rem 0.25rem;
-  border-top: 1px solid var(--rule);
-  color: var(--ink-2);
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  scroll-margin-top: calc(var(--topbar-h) + 5.5rem);
-}
-
-.tlp__year {
-  display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
-  gap: 0 var(--space-4);
-  margin-top: var(--space-5);
-  scroll-margin-top: calc(var(--topbar-h) + 5.5rem);
-}
-
-.tlp__y {
-  position: sticky;
-  top: calc(var(--topbar-h) + 5.6rem);
-  align-self: start;
-  padding-top: 0.3rem;
-  font-family: var(--font-serif);
-  font-size: var(--fs-xl, 1.5rem);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.tlp__y .count {
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-}
-
 .tlp__rows {
   border-bottom: 1px solid var(--rule);
 }
 
-.tlp .ev {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 2.3rem;
-  scroll-margin-top: calc(var(--topbar-h) + 6rem);
-}
-
 .tlp .ev[data-open] {
   border-left: 3px solid var(--lit-line);
-  background: var(--pin-wash);
+  background: color-mix(in oklab, var(--pin-wash) 45%, transparent);
 }
 
 .tlp .ev[data-open] .ev__head {
   padding-left: calc(0.1rem + var(--space-2));
 }
 
-.tlp .ev__head {
-  grid-template-columns: 5.2rem minmax(0, 1fr) 6.5rem;
-  font-size: 1rem;
-}
-
-.tlp .ev__body {
-  max-width: calc(var(--measure) + 5.2rem);
-  padding-left: calc(5.2rem + var(--space-3) + 0.1rem + var(--space-2));
-  font-family: var(--font-sans);
-}
-
-.ev__places {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 2px var(--space-2);
-  width: 17rem;
-  overflow: hidden;
-  white-space: nowrap;
-  padding-right: var(--space-2);
-  color: var(--ink-2);
-  font-size: var(--fs-sm);
-  font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 60em) {
-  .tlp__year {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .tlp__y {
-    position: static;
-  }
-
-  .ev__places {
-    display: none;
-  }
-
-  .tlp .ev__line {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .tlp .ev[data-open] .ev__places {
-    display: flex;
-    width: auto;
-    padding: 0 var(--space-2) var(--space-2);
-  }
-}
-
-@media (max-width: 34em) {
-  .tlp__years {
-    position: static;
-  }
-
-  .tlp .ev {
-    scroll-margin-top: 1.5rem;
-  }
-
-  .tlp .ev__head {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.2rem var(--space-2);
-  }
-
-  .tlp .ev__kind {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .tlp .ev__title {
-    grid-column: 1 / -1;
-  }
-
-  .tlp .ev__body {
-    padding-inline: var(--space-2);
-    overflow-wrap: anywhere;
-  }
-}
-
-/* Places in OpenAI's essay, set apart from Amodei's by a word. */
-.ev__side {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.35em;
-}
-
 .ev__whose {
   color: var(--ink-2);
-}
-
-/* The essay's name in its publisher's colour, as in the top bar and Compare's column heads. */
-.ev__essay[data-essay="openai"] {
-  color: var(--essay-openai);
-  font-weight: 600;
 }
 
 /* Paragraph numbers in a row: quiet until pointed at. */
@@ -686,5 +424,159 @@ input.tlp__filter {
   justify-items: start;
   gap: 0.25rem;
   margin-block: var(--space-2);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-side, 1rem);
+}
+
+/* ---- The page. A month opens to rows of date, title and the paragraphs each event bears on. ---- */
+
+.tlp__list {
+  margin-top: var(--space-5);
+}
+
+/* The rows start under the group's name, past its plus. */
+.tlp .fold .tlp__rows {
+  padding-left: calc(0.5rem + 0.7rem + var(--space-4));
+}
+
+.tlp__year {
+  margin-top: var(--space-5);
+}
+
+.tlp__y {
+  padding: 0 0.5rem 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.stl__essay--page {
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  margin: 0;
+  padding: 0.7rem 0.5rem 0.7rem calc(0.5rem + 0.7rem + var(--space-4));
+  border-block: 1px solid var(--ink-3);
+}
+
+.tlp__rows .stl__essay--page {
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  padding-left: 0.5rem;
+}
+
+.tlp .ev {
+  scroll-margin-top: 0;
+}
+
+.tlp .ev__line {
+  grid-template-columns: minmax(0, 1fr) 19rem;
+}
+
+.tlp .ev[data-open] .ev__line {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.tlp .ev__head {
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  min-height: 2.6rem;
+  padding: 0.5rem;
+}
+
+.tlp .ev__body {
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+  gap: var(--space-4) var(--space-6);
+  padding: 0 0.5rem var(--space-5) calc(0.5rem + 7.5rem + var(--space-3));
+  font-family: var(--font-sans);
+}
+
+.tlp .ev__evidence > :first-child {
+  margin-top: 0.1rem;
+}
+
+.ev__places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  padding-right: 0.5rem;
+  color: var(--ink-2);
+  font-size: var(--fs-side, 1rem);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 75em) {
+  .tlp .ev__line,
+  .tlp .ev__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Without room for a second column, the open event is where the paragraphs are named. */
+  .tlp__year:not(.tlp__year--later) .ev__places,
+  .fold .ev__places {
+    display: none;
+  }
+
+  .tlp__year--later .ev__places {
+    padding: 0 0.5rem 0.5rem calc(0.5rem + 7.5rem + var(--space-3));
+  }
+}
+
+@media (max-width: 40em) {
+  .tlp .fold .tlp__rows {
+    padding-left: 0;
+  }
+
+  .stl__essay--page,
+  .tlp__rows .stl__essay--page {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0.5rem;
+  }
+
+  .tlp .ev__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1rem var(--space-2);
+  }
+
+  .tlp .ev__kind {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .tlp .ev__title {
+    grid-column: 1 / -1;
+  }
+
+  .tlp .ev__body,
+  .tlp__year--later .ev__places {
+    padding-inline: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Close, on an open event's own line, and beside its date in the picture above the list. */
+.ev-close {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ev-close:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.ev-close .kbd {
+  margin-left: 0.3rem;
+}
+
+.ev__line > .ev-close {
+  padding-right: 0.5rem;
+}
+
+@media (hover: none) {
+  .ev-close .kbd {
+    display: none;
+  }
 }

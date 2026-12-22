@@ -16,6 +16,8 @@ export type Side = "below" | "above" | "left" | "right";
 export interface Act {
   press?: string[];
   point?: string[];
+  /** Control-click: opens the questions about the thing. */
+  ask?: string[];
   /** A pause before the act, for a step that opens on something to look at first. */
   wait?: number;
   hold?: number;
@@ -29,7 +31,7 @@ export interface TourStep {
   at(route: Route): string;
   /** The step needs that address as written (a claim selected on the map, or none), not only its page. */
   exact?: boolean;
-  /** The step shows what resting a pointer on a thing does: passed over where there is no pointer to rest. */
+  /** The step rests the pointer on a thing or holds the Control key: passed over on a touch screen, which has neither. */
   hover?: boolean;
   /** Selectors tried in order; the first match on screen wins, else the first match. */
   target: string[];
@@ -69,7 +71,7 @@ const onClaim = () => href({ view: "map", claim: "risk-shapeable" });
 const UNDER = '.map-card[data-claim="defensive-work"]';
 const PANEL = [".map-panel--claim"];
 /** What is drawn on the map: a card over the lit map sits clear of all of it. */
-const ON_MAP = [".map-world .map-card", ".map-world .map-word", ".map-world .map-group", ".map-world .map-tree-head"];
+const ON_MAP = [".map-world .map-card", ".map-world .map-word", ".map-world .map-group", ".map-world .map-meet", ".map-world .map-essay"];
 
 export const STEPS: TourStep[] = [
   {
@@ -85,17 +87,16 @@ export const STEPS: TourStep[] = [
     demo: [{ press: [".essay .s[data-s]:not([data-pin]):not([data-follow])"], hold: 1500 }],
   },
   {
-    id: "notes",
-    ...TOUR.notes,
+    // A press with the Control key held needs a keyboard and a pointer, as the map's hover step does.
+    id: "ask",
+    ...TOUR.ask,
     at: reading,
-    target: [".pane"],
-    sides: ["left", "above", "below"],
+    hover: true,
+    target: [".askcard", ...SENTENCE],
+    follow: true,
+    sides: ["below", "right", "above", "left"],
     also: [SENTENCE.slice(0, 2)],
-    link: true,
-    demo: [
-      { press: ['.pane .tabs__tab[data-tab="sources"][aria-selected="false"]'], hold: 2000 },
-      { press: ['.pane .tabs__tab[data-tab="notes"][aria-selected="false"]'], hold: 500 },
-    ],
+    demo: [{ ask: SENTENCE, wait: 400, hold: 2200 }],
   },
   {
     id: "graph",
@@ -122,11 +123,15 @@ export const STEPS: TourStep[] = [
   {
     id: "compare",
     ...TOUR.compare,
+    // The picture at the top of the page, lit whole: its first question is pressed and a sentence from
+    // each essay opens, with the card clear of them. On a phone, where it is long, the question alone.
     at: () => href({ view: "compare" }),
-    target: [".pt .pt__row"],
-    sides: ["above", "below"],
-    also: [[".pt[data-open] .pt__more"]],
-    demo: [{ press: ['.pt .pt__row[aria-expanded="false"]'], hold: 1700 }],
+    exact: true,
+    target: [".face[data-narrow] tr[data-open]", ".face[data-narrow] tr[data-point]", ".face__sheet"],
+    follow: true,
+    sides: [],
+    clearOf: [".face .fold-out", ".answers tr[data-open]"],
+    demo: [{ press: ['.answers .ask-of button[aria-expanded="false"]'], hold: 1700 }],
   },
   {
     // Opens on the whole map, both essays lit, then closes in on the claim the pointer selects.
@@ -154,8 +159,8 @@ export const STEPS: TourStep[] = [
     follow: true,
     sides: ["above", "below", "left", "right"],
     steady: true,
-    // The claim at the far end is lit before the pointer arrives, so the card never stands on it.
-    also: [PANEL, [".map-card[data-hot]", '.map-card[data-claim="race-to-top"]'], [".map-card[data-selected]"]],
+    // A link's words stand with the name of the claim at its far end.
+    also: [PANEL, [".map-card[data-hot]"], [".map-card[data-selected]"]],
     link: true,
     linkWords: TOUR.link.line,
     demo: [
@@ -187,4 +192,25 @@ export const STEPS: TourStep[] = [
     demo: [{ press: ['.topbar__more[aria-expanded="false"]'], hold: 1800 }],
     leave: ['.topbar__more[aria-expanded="true"]'],
   },
+];
+
+const fingers = TOUR.touch as Partial<Record<string, { title: string; body: string }>>;
+
+/** The steps for a touch screen: the same ones in a finger's words, without those that need a pointer or a key. */
+export const TOUCH_STEPS: TourStep[] = STEPS.filter((step) => !step.hover).map((step) => ({ ...step, ...fingers[step.id] }));
+
+/** On a phone, five: a sentence, its questions, the comparison, the map, and where to start. The notes and the map's
+    panel come up from the foot there, so no line is drawn between things and the card stands clear of both. */
+export const PHONE_STEPS: TourStep[] = [
+  { id: "sentence", ...TOUR.touch.sentence, at: reading, target: SENTENCE, follow: true, sides: ["below", "above"], also: [[".pane"]],
+    demo: [{ press: [".essay .s[data-s]:not([data-pin])"], wait: 500, hold: 1800 }] },
+  { id: "ask", ...TOUR.touch.ask, at: reading, target: [".pane .ask[data-open]:not([data-quiet])", ".pane .ask"], follow: true, sides: ["above", "below"],
+    demo: [{ press: ['.pane .ask__q[aria-expanded="false"]'], wait: 500, hold: 2200 }] },
+  ...TOUCH_STEPS.filter((step) => ["compare", "map", "more"].includes(step.id)).map((step) => ({
+    ...step, also: undefined, link: undefined,
+    // The menu is in sight at the top of a page; on an essay it goes up with the words.
+    // The question is closed again: the reader goes back to the page as they left it.
+    ...(step.id === "compare" ? { leave: ['.answers .ask-of button[aria-expanded="true"]'] } : {}),
+    ...(step.id === "more" ? { at: () => href({ view: "compare" }) } : {}),
+  })),
 ];
