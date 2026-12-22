@@ -112,6 +112,18 @@ test.each([[1440, 800, 16], [1280, 620, 14], [2560, 1325, 16]])("every claim ope
   }
 }, 60000);
 
+test.each([[1280, 690, 14], [1440, 838, 16], [1920, 953, 16], [2000, 978, 16], [2560, 1313, 16]])("at %i by %i the words where the essays meet end above the row of links at the foot", (w, h, floor) => {
+  const FOOT = 44;
+  const scene = layFacing(model, wide, REST, { ...room(w, h, floor, false), foot: FOOT });
+  expect(scene.meets.length).toBe(meetsOf(model).length);
+  for (const meet of scene.meets) {
+    const lines = wrap((t) => wide(t, 16 * scene.u, 400), meet.label, 205 * scene.u).length;
+    expect(meet.y + (1 + lines) * 16 * scene.u * 1.2, meet.label).toBeLessThanOrEqual(scene.h);
+  }
+  // The map scrolls where even its smallest type is too tall for the window, and never lays one thing on another.
+  if (w > 1280) expect(scene.h + FOOT).toBeLessThanOrEqual(h);
+});
+
 test("a claim comes level with the claim it is compared with", () => {
   const scene = layFacing(model, wide, hold("common-rules"), room(1440, 800, 16, true));
   const [here, there] = ["common-rules", linksOf(model, hold("common-rules")).find((link) => link.kind === "across")!.other].map((id) => scene.titles.find((t) => t.id === id)!);

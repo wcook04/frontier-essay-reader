@@ -661,6 +661,8 @@ function fitSide(set: Setting, edition: EditionId, h: number, s: number, rest: R
 const EASE = { selected: null, pairs: [], all: false } as Hand;
 const INSET = 14, FOOT = 7;
 const MIDDLE = { min: 190, max: 300, open: 60 };
+/** The narrowest middle that has room for words. */
+const WORDS = 150;
 
 /** The type's scale, the width of an essay's side and the spacing for a window: one choice, whatever is open in it. */
 function scaleFor(model: MapModel, wide: Wide, room: Room, terms: Terms) {
@@ -679,9 +681,12 @@ function scaleFor(model: MapModel, wide: Wide, room: Room, terms: Terms) {
   // One tree has the page to itself: its longer titles run on, up to a comfortable line.
   const sideAt = (u: number) => (two ? natural(u) : 640 * u);
   const across = (u: number, middle: number) => (two ? 2 * sideAt(u) + middle * u : sideAt(u));
+  // The words where the essays meet count too: the last of them can end lower than either essay's claims.
   const tall = (u: number, s: number, sideW: number) => {
     const sides = restSides({ model, wide, u, sideW, hand: EASE, links: [], terms, solo: false, names: room.names }, s);
-    return Math.max(...sides.map((side) => side.bottom));
+    const gutter = two ? Math.min(MIDDLE.max * u, w - 2 * sideW) : 0;
+    const mid = (id: string) => sides.find((side) => side.mids.has(id))!.mids.get(id)!;
+    return Math.max(...sides.map((side) => side.bottom), ...(gutter >= WORDS * u ? meetsDown(model, u, gutter, wide, mid).map((each) => each.end) : []));
   };
   const ok = (u: number) => {
     const sideW = sideAt(u);
@@ -888,37 +893,43 @@ function pick(model: MapModel, links: FacingLink[]): FacingLink | null {
   return links.filter((link) => above.has(link.other) || !above.has(link.hub)).sort((a, b) => only(a) - only(b) || depth(a.other) - depth(b.other))[0] ?? null;
 }
 
+/** Each pair of claims that meet, from the top down: the height its words stand at, their lines, and where they end. */
+function meetsDown(model: MapModel, u: number, gutter: number, wide: Wide, mid: (id: string) => number) {
+  const small = SMALL * u;
+  let end = 0;
+  return meetsOf(model).map((edge) => ({ edge, ya: mid(edge.from), yb: mid(edge.to) })).sort((p, q) => p.ya + p.yb - q.ya - q.yb).map(({ edge, ya, yb }) => {
+    const y = Math.max(end + 18 * u, Math.abs(ya - yb) < 1 ? ya : (ya + yb) / 2);
+    const lines = wrap((t) => wide(t, small, 400), edge.label ?? "", Math.max(140 * u, Math.min(205 * u, gutter - 96 * u)));
+    end = Math.max(end, y + (1 + lines.length) * small * SMALL_LINE);
+    return { edge, y, lines, end };
+  });
+}
+
 /** At rest: a line from each claim to the claim it meets, with how they stand in the middle of it. */
 function meetings(model: MapModel, out: Facing, from: number, gutter: number, wide: Wide) {
   const { u } = out;
   const middle = from + gutter / 2;
   const small = SMALL * u;
-  const words = gutter >= 150 * u;
-  let foot = 0;
-  const feet: number[] = [], heads: number[] = [];
-  const pairs = meetsOf(model).map((edge) => {
-    const ends = [edge.from, edge.to].map((id) => out.titles.find((t) => t.id === id)!);
-    return { edge, ends: ends[0].edition === "amodei" ? ends : [ends[1], ends[0]] };
-  }).sort((p, q) => p.ends[0].y + p.ends[1].y - q.ends[0].y - q.ends[1].y);
-  for (const { edge, ends: [a, b] } of pairs) {
+  const words = gutter >= WORDS * u;
+  const title = (id: string) => out.titles.find((t) => t.id === id)!;
+  const down = meetsDown(model, u, gutter, wide, (id) => title(id).y + title(id).h / 2);
+  for (const { edge, y, lines } of down) {
+    const [a, b] = title(edge.from).edition === "amodei" ? [title(edge.from), title(edge.to)] : [title(edge.to), title(edge.from)];
     const point = model.comparisons.find((c) => c.id === edge.comparison_id)!;
-    const ya = a.y + a.h / 2, yb = b.y + b.h / 2, y = Math.max(foot + 18 * u, Math.abs(ya - yb) < 1 ? ya : (ya + yb) / 2);
+    const ya = a.y + a.h / 2, yb = b.y + b.h / 2;
     const stance = MAP_COMPARE.stance[point.stance];
-    const label = edge.label ?? "";
-    const lines = wrap((t) => wide(t, small, 400), label, Math.max(140 * u, Math.min(205 * u, gutter - 96 * u)));
     const half = words ? Math.max(wide(stance, small, 600), ...lines.map((t) => wide(t, small, 400))) / 2 + 12 * u : 0;
     const p = 12 * u;
     const key = edgeKey(edge);
     const run = (x: number, y0: number, to: number, y1: number) => (Math.abs(to - x) < 12 * u ? "" : `M${f(x)},${f(y0)}${Math.abs(y0 - y1) < 1 ? "" : `L${f(x + (to - x) * 0.4)},${f(y0)}L${f(x + (to - x) * 0.6)},${f(y1)}`}L${f(to)},${f(y1)}`);
     out.across.push({ key, keys: [key], d: words ? run(a.x + a.w + p, ya, middle - half, y) + run(b.x - p, yb, middle + half, y) : run(a.x + a.w + p, ya, b.x - p, yb) });
-    if (words) out.meets.push({ edge, stance, label, x: middle, y, w: 2 * half - 24 * u, level: a.main ? 0 : 1 });
-    foot = Math.max(foot, y + (1 + lines.length) * small * SMALL_LINE);
-    heads.push(y);
-    feet.push(foot);
+    if (words) out.meets.push({ edge, stance, label: edge.label ?? "", x: middle, y, w: 2 * half - 24 * u, level: a.main ? 0 : 1 });
   }
+  if (!words || !down.length) return;
+  out.h = Math.max(out.h, down[down.length - 1].end + FOOT);
   // Under the conclusions' meeting where the next leaves room for it, or else after the last.
-  const at = feet.findIndex((end, i) => (heads[i + 1] ?? Infinity) - end > 90 * u);
-  if (words && feet.length) out.foot = { x: middle, y: feet[at] + 24 * u };
+  const at = down.findIndex((each, i) => (down[i + 1]?.y ?? Infinity) - each.end > 90 * u);
+  out.foot = { x: middle, y: down[at].end + 24 * u };
 }
 
 /** With a claim in hand: its links to the other essay cross the empty middle from its row to the row of the claim at the other end. */
