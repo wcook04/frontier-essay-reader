@@ -790,6 +790,21 @@ html:not([data-keys]) .s:focus-visible {
   }
 }
 
+/* The narrowest pane beside the essay (windows up to about 1100px): the five tabs and Close stand clear of one another. */
+@container (max-width: 24.5rem) {
+  .tabs {
+    padding-left: 0.45rem;
+  }
+  .tabs .tabs__tab, .tabs .tabs__tab:first-child {
+    padding-inline: 0.29rem;
+  }
+  html:not([data-phone]) .pane__close {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-right: 0.15rem;
+  }
+}
+
 .tabs__tab:first-child {
   margin-left: -0.8rem;
 }

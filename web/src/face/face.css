@@ -842,9 +842,14 @@ html .face__read:hover {
 
 /* On paper: the picture alone, on one A4 page on its side. */
 @media print {
-  @page {
+  /* This file stays loaded once Compare has been open. Its page has a name, so an essay opened next prints upright. */
+  @page picture {
     size: A4 landscape;
     margin: 9mm;
+  }
+
+  .app:not(:has(.read)) {
+    page: picture;
   }
 
   /* Ink on white paper, whichever scheme is on the screen. */

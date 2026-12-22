@@ -1,0 +1,66 @@
+/* On paper: an essay prints alone, with its paragraph numbers and its list of sources, and none
+   of the controls. The colours are the day scheme's (tokens.css). The picture on Compare has its
+   own rules (face/face.css). ":root:root" puts these rules above those for the screen, which load later. */
+
+@media print {
+  @page essay {
+    margin: 12mm;
+  }
+
+  .read {
+    page: essay;
+  }
+
+  .app:has(.read) :is(.topbar, .skip-link, .tour, .topic-tip, .askcard),
+  .read > .pane,
+  .read > .pane-open,
+  .read > .contents,
+  .essay__how,
+  .essay__byline > .textlink,
+  .essay .rail,
+  .essay .signs,
+  .essay .s::before {
+    display: none !important;
+  }
+
+  :root:root :is(.read, .read__column) {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  /* Room for the paragraph numbers, which the list of sources names. */
+  :root:root .essay {
+    padding-left: 3rem;
+  }
+
+  :root:root .blk__n {
+    display: block;
+    right: auto;
+    left: -3rem;
+    color: var(--ink-3) !important;
+    font-weight: 400;
+  }
+
+  :root:root .blk--list_item[data-depth="1"] .blk__n {
+    left: -4.9em;
+  }
+
+  /* The sentence in hand and a topic chosen in the contents are marks for the screen. */
+  :root:root .essay .s {
+    background: none !important;
+    color: inherit !important;
+  }
+
+  :root:root .read__sources {
+    padding: 0 0 0 3rem;
+  }
+
+  :root:root .read :is(h1, h2, h3) {
+    break-after: avoid;
+  }
+
+  .esrc__line {
+    break-inside: avoid;
+  }
+}

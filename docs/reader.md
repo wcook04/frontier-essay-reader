@@ -145,6 +145,8 @@ A phone is a touch screen no wider than 56em (`phone.ts`, written on the page as
 
 Every page prints in the day scheme, whichever scheme is on the screen: the night colours in `styles/tokens.css` and the topics’ night colours in `corpus.tsx` are for screens only.
 
+An essay prints upright and alone: its words, its paragraph numbers and its list of sources, without the notes, the bars or the marks of the sentence in hand (`styles/print.css`). The picture on Compare prints on one page on its side (`face/face.css`).
+
 ## In a very short window
 
 Under about 500px of height, or at the zoom that comes to the same, the top bar scrolls away with the page (`bar.ts`; the measure is in `em`, so a larger browser font counts too). Where the window is also narrow enough for the notes to lie over the essay, they start shut: **Show the notes** opens them over the whole window, and Escape or the close button brings the essay back. The map never scrolls, so its bar stays.
