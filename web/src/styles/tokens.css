@@ -215,59 +215,62 @@
   --fam-accent: var(--lit);
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --ground: #1c1526;
-  --surface: #272132;
-  --raised: #2f2839;
-  --sunk: #150f1e;
-  --rule: #363040;
-  --rule-strong: #484251;
-  --ink: #f2e6d4;
-  --ink-2: #bcb8c6;
-  --ink-3: #a6a2b1;
-  --rule-control: #787383;
-  --lit: #fab250;
-  --lit-wash: #3d290e;
-  --lit-line: #f3a43a;
-  --comparison: #86c7ff;
-  --lit-glow: rgb(243 164 58 / 0.28);
-  --fail: #ea8470;
-  --essay-amodei: #d97757;
-  --essay-openai: #ffffff;
-  --pin-wash: color-mix(in oklab, var(--lit-line) 28%, transparent);
-  --rel-supports: #6a7581;
-  --rel-supports-lit: #f3a43a;
-  --rel-assumes: #7d68b8;
-  --rel-assumes-lit: #b49bff;
-  --rel-formalizes: #3f8698;
-  --rel-formalizes-lit: #55c7df;
-  --edge-strong: #a7b0ba;
-  --card-border: #413b4b;
-  --lean-fill: #2f4b3b;
-  --lean-fill-part: #32393b;
-  --lean-fill-line: #4f7559;
-  --card-shadow: 0 1px 0 rgb(0 0 0 / 0.25), 0 2px 8px -2px rgb(0 0 0 / 0.45);
-  --card-shadow-lift: 0 1px 0 rgb(0 0 0 / 0.3), 0 14px 30px -12px rgb(0 0 0 / 0.75);
-  --grid-dot: rgb(242 230 212 / 0.06);
-  --region-support: #80b0de;
-  --region-scalar: #79bba4;
-  --region-circuit: #ca98c5;
-  --field-support: #101d29;
-  --field-scalar: #0d201a;
-  --field-circuit: #241722;
-  --formal: #a9aed7;
-  --src-1: #3987e5;
-  --src-2: #d55181;
-  --src-3: #008300;
-  --src-0: #6b737c;
-  --mark-mix: 60%;
-  --shadow-sheet: 0 1px 0 rgb(0 0 0 / 0.3), 0 12px 32px -14px rgb(0 0 0 / 0.7);
-  --shadow-panel: -1px 0 0 var(--rule), -24px 0 48px -30px rgb(0 0 0 / 0.8);
-  --scrim: rgb(28 21 38 / 0.86);
+/* Night is for the screen alone. On paper every page prints in the day scheme. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #1c1526;
+    --surface: #272132;
+    --raised: #2f2839;
+    --sunk: #150f1e;
+    --rule: #363040;
+    --rule-strong: #484251;
+    --ink: #f2e6d4;
+    --ink-2: #bcb8c6;
+    --ink-3: #a6a2b1;
+    --rule-control: #787383;
+    --lit: #fab250;
+    --lit-wash: #3d290e;
+    --lit-line: #f3a43a;
+    --comparison: #86c7ff;
+    --lit-glow: rgb(243 164 58 / 0.28);
+    --fail: #ea8470;
+    --essay-amodei: #d97757;
+    --essay-openai: #ffffff;
+    --pin-wash: color-mix(in oklab, var(--lit-line) 28%, transparent);
+    --rel-supports: #6a7581;
+    --rel-supports-lit: #f3a43a;
+    --rel-assumes: #7d68b8;
+    --rel-assumes-lit: #b49bff;
+    --rel-formalizes: #3f8698;
+    --rel-formalizes-lit: #55c7df;
+    --edge-strong: #a7b0ba;
+    --card-border: #413b4b;
+    --lean-fill: #2f4b3b;
+    --lean-fill-part: #32393b;
+    --lean-fill-line: #4f7559;
+    --card-shadow: 0 1px 0 rgb(0 0 0 / 0.25), 0 2px 8px -2px rgb(0 0 0 / 0.45);
+    --card-shadow-lift: 0 1px 0 rgb(0 0 0 / 0.3), 0 14px 30px -12px rgb(0 0 0 / 0.75);
+    --grid-dot: rgb(242 230 212 / 0.06);
+    --region-support: #80b0de;
+    --region-scalar: #79bba4;
+    --region-circuit: #ca98c5;
+    --field-support: #101d29;
+    --field-scalar: #0d201a;
+    --field-circuit: #241722;
+    --formal: #a9aed7;
+    --src-1: #3987e5;
+    --src-2: #d55181;
+    --src-3: #008300;
+    --src-0: #6b737c;
+    --mark-mix: 60%;
+    --shadow-sheet: 0 1px 0 rgb(0 0 0 / 0.3), 0 12px 32px -14px rgb(0 0 0 / 0.7);
+    --shadow-panel: -1px 0 0 var(--rule), -24px 0 48px -30px rgb(0 0 0 / 0.8);
+    --scrim: rgb(28 21 38 / 0.86);
+  }
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --ground: #1c1526;

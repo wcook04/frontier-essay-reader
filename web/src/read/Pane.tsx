@@ -418,12 +418,14 @@ function Context({ edition, statement, focus, ask, onAsk, onSentence, onOther, o
   if (room !== fill) setFill(room);
   const filled = (index: number) => !room.named && !all && leads.indexOf(index) >= 0 && leads.indexOf(index) < room.count && !room.closed.includes(index);
   useLayoutEffect(() => {
-    if (room.named || room.done) return;
+    // What the other essay says stands above the questions, so its room is taken first.
+    if (room.named || room.done || (waits && !rows)) return;
     const body = context.current?.closest<HTMLElement>(".pane__body");
     if (!body || !body.clientHeight) return;
     // A question opens by itself only when the whole of its answer fits above the foot, with room to
-    // spare, and is no wall of text; otherwise it stays closed and the room stays empty.
-    const over = body.scrollHeight > body.clientHeight - 16;
+    // spare, and is no wall of text; otherwise it stays closed and the room stays empty. The notes are
+    // measured themselves: the pane's scrollHeight is never less than its own height.
+    const over = context.current!.offsetHeight > body.clientHeight - 16;
     const wall = [...context.current!.querySelectorAll<HTMLElement>(".ask[data-open] .ask__a p, .ask[data-open] .ask__a")]
       .some((block) => block.getBoundingClientRect().height / (parseFloat(getComputedStyle(block).lineHeight) || 24) > 7.5 && !block.querySelector("p"));
     if (room.count > 0 && (over || wall)) return setFill({ ...room, count: room.count - 1, done: true });

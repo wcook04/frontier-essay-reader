@@ -782,9 +782,11 @@ html:not([data-keys]) .s:focus-visible {
     font-size: 16px;
     margin-left: 0;
   }
+  /* On the Graph tab the bar holds one thing more than a narrow pane has room for: the switch goes to a second line. */
   .pane__bar {
+    flex-wrap: wrap;
     padding-inline: var(--space-3);
-    gap: var(--space-2);
+    gap: 0.3rem var(--space-2);
   }
 }
 

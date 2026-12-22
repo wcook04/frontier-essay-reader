@@ -72,8 +72,8 @@ function topicCss(catalog: Catalog): string {
   const vars = (theme: "light" | "dark") => ids.map((id) => `--tone-${id}: ${catalog.topics[id].color[theme]};`).join(" ");
   return [
     `:root { ${vars("light")} }`,
-    `:root[data-theme="dark"] { ${vars("dark")} }`,
-    `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ${vars("dark")} } }`,
+    `@media screen { :root[data-theme="dark"] { ${vars("dark")} } }`,
+    `@media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ${vars("dark")} } }`,
     ...ids.map((id) => `[data-tone="${id}"] { --tone: var(--tone-${id}); }`),
   ].join("\n");
 }

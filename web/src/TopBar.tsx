@@ -117,7 +117,8 @@ function More({ route, to, onSearch, onAbout }: { route: Route; to(view: Route["
         <Chevron />
       </button>
       {open && (
-        <div ref={menu} className="topbar-menu" role="menu" aria-label="More" style={at ? { top: at.top, left: at.left } : { visibility: "hidden" }}>
+        // Until it has its place it is clear, not hidden: nothing inside a hidden menu can take the focus.
+        <div ref={menu} className="topbar-menu" role="menu" aria-label="More" style={at ? { top: at.top, left: at.left } : { opacity: 0 }}>
           {MORE.map(({ view, label, title }) => (
             <a key={view} role="menuitem" className="topbar-menu__item" href={to(view)} aria-current={route.view === view ? "page" : undefined} onClick={() => setOpen(false)}>
               <span className="topbar-menu__label">{label}</span>

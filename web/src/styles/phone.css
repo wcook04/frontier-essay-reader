@@ -195,6 +195,23 @@ html[data-phone] .search {
   height: calc(100dvh - 2.5rem);
 }
 
+/* The results take all of the sheet under the field. */
+html[data-phone] .search[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+html[data-phone] .search__list {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}
+
+/* The last result can be scrolled clear of the phone's keyboard. */
+html[data-phone] .search:has(.search__field:focus) .search__list {
+  padding-bottom: 44dvh;
+}
+
 /* ---- The essay and its notes ---- */
 
 html[data-phone] .read {
