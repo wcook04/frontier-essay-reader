@@ -228,6 +228,11 @@ a.essay-switch__option[data-essay]:hover {
   transform: rotate(180deg);
 }
 
+/* The menu is inside the bar and can lie over no more than the bar does: a phone's notes and contents stand higher. */
+.topbar:has(> .topbar__views .topbar-menu) {
+  z-index: 25;
+}
+
 .topbar-menu {
   position: fixed;
   z-index: 30;
