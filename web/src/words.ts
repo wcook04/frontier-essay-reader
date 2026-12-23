@@ -236,7 +236,9 @@ export interface ReadingGuide {
   title: string;
   intro?: string;
   parts?: [number, string][];
-  sections?: [heading: string, fragment: string, question: string, number?: number][];
+  // A numbered point can be cited even if the publisher gives the whole post one URL.
+  sections?: [heading: string, fragment: string | null, question: string, number?: number][];
+  post?: boolean;
   article?: string;
   appendix?: string;
   supplement?: { source: string; title: string; label: string };
@@ -322,6 +324,20 @@ const AGENT_REPORT = {
 } satisfies ReadingGuide;
 
 export const REPORTS: ReadingGuide[] = [
+  {
+    source: "altman-federal-agency",
+    title: "Sam Altman’s proposed AI agency",
+    intro: "How much smarter than people should AI be allowed to become? OpenAI’s essay leaves that choice to society. On 23 December 2026 Altman proposed that a US agency eventually set the limit.",
+    post: true,
+    sections: [
+      ["Opening", null, "Why Altman wants the government involved", 0],
+      ["Principle 1", null, "Which labs and models the rules would cover", 1],
+      ["Principle 2", null, "What inspectors could check and who could stop a run", 2],
+      ["Principle 3", null, "Who sets the limit on AI intelligence", 3],
+      ["Principle 4", null, "What states could still decide", 4],
+      ["Principle 5", null, "How other countries would take part", 5],
+    ],
+  },
   {
     source: "anthropic-alignment-evaluations",
     title: "Anthropic’s alignment evaluations",
@@ -447,7 +463,7 @@ export function articleSection(id: string, locator?: string) {
 // Individual passages can open at a named heading. Keep the catalogue URL for the whole article.
 export function passageUrl(id: string | undefined, url: string, locator?: string) {
   const section = id && articleSection(id, locator);
-  return section && !url.includes("#") ? url + "#" + section.fragment : url;
+  return section && section.fragment && !url.includes("#") ? url + "#" + section.fragment : url;
 }
 
 export const QUESTIONS = {
@@ -456,6 +472,10 @@ export const QUESTIONS = {
   allQuestions: "All questions",
   guide: "Reading guides",
   report: "Report guide",
+  postGuide: "Questions about the post",
+  postHelp: "The numbers refer to the five principles in his post. Select a question to read it beside the essay.",
+  post: "Read the post",
+  point: (n: number) => n === 0 ? "Intro" : `Pt. ${n}`,
   sectionHelp: "Select a section number to open the article there or a question to read it beside the essay.",
   section: (n: number) => `§ ${n}`,
   reportHelp: "Select a page number to open the PDF or a question to read it beside the essay.",
@@ -481,7 +501,7 @@ export const QUESTIONS = {
   intro: "Questions you might ask, grouped by the paragraph that prompts them. Select one to read the answer beside the sentence.",
   such: (n: number, q: string) => n === 1 ? q : `${n} questions, such as “${q}”`,
   beside: (name: string) => `on ${name}’s essay`,
-  guides: "Questions about one interview or report",
+  guides: "Questions by source",
   search: "Search questions, answers and sources",
   general: "General",
   generalHint: "Questions that assume no specialist knowledge",

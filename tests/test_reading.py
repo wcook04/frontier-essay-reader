@@ -1080,6 +1080,31 @@ class ReadingTests(unittest.TestCase):
         before = next(piece for piece in original if piece["title"] == title)
         self.assertEqual(revised, {**before, "text": pieces[title]["text"]})
 
+    def test_altman_proposal_is_later_evidence_for_the_november_essays(self):
+        c = self.reader
+        source = c.source("altman-federal-agency")
+        self.assertEqual(source["url"], "https://x.com/sama/status/2135841878721589325")
+        event_id, = source["event_ids"]
+        timeline = c.timeline()
+        followup = timeline["followups"][event_id]
+        self.assertEqual((followup["date"], followup["sentence_id"]), ("2026-12-23", "oa-measurement.s03"))
+        self.assertEqual(set(timeline["source_ids"][event_id]), {source["id"]})
+        self.assertIn(event_id, c.statement("oa-reported-pause.s02")["events"]["context"])
+        locators = {n["locator"].split(",")[0] for n in source["notes"] if n["use"] == "question"}
+        self.assertEqual(locators, {"Opening", *(f"Principle {i}" for i in range(1, 6))})
+        rows = {r["id"]: r for r in c.comparison()["rows"]}
+        who = rows["who-decides-the-limits"]
+        self.assertEqual(who["answer"]["openai"], "Society must decide")
+        self.assertEqual(who["said_elsewhere"]["openai"]["url"], source["url"])
+        self.assertEqual(rows["state-laws"]["sides"]["openai"], [])
+        self.assertEqual(rows["state-laws"]["said_elsewhere"]["openai"]["event_id"], "p02-oai-federal-blueprint")
+        for point, pair in (("who-decides-the-limits", "blocking-authority>oa-society-chooses-limit"),
+                            ("safe-or-capped", "safety-gate-policy>oa-human-relative-limit")):
+            entry = next(item for item in rows[point]["pairs"] if item["id"] == pair)
+            self.assertEqual(entry["test"]["notes"]["openai"]["url"], source["url"])
+            self.assertTrue(any(pair in item.get("pair_ids", []) and item["event_id"] == event_id
+                                for item in rows[point]["elsewhere"]))
+
     def test_alignment_guide_connects_the_two_ways_of_counting_audits(self):
         c = self.reader
         source = c.source("anthropic-alignment-evaluations")

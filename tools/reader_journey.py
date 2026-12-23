@@ -1089,7 +1089,7 @@ def check_recording(browser):
         assert query.input_value() == "lobbying"
         page.goto(URL + "/#/questions?s=a16z-altman-dec-2026")
         page.locator(".qsp__clip").first.wait_for()
-        guides = page.get_by_role("button", name="Questions about one interview or report", exact=True)
+        guides = page.get_by_role("button", name="Questions by source", exact=True)
         assert guides.get_attribute("aria-expanded") == "false"
         guides.click()
         page.locator('.qsp__guides a[href*="ackman-master-investor"]').click()
@@ -1203,6 +1203,18 @@ def check_recording(browser):
                 answer.locator('a[href$=".pdf#page=34"]').wait_for()
             page.go_back()
             item.wait_for()
+        page.goto(URL + "/#/sources?s=altman-federal-agency")
+        page.get_by_role("link", name="Questions about the post", exact=True).click()
+        item = page.locator(".qsp__clip").filter(has_text="If society decides")
+        item.locator(".qsp__answer").wait_for()
+        assert page.locator(".qsp__part").count() == 6
+        post = "https://x.com/sama/status/2135841878721589325"
+        assert page.get_by_role("link", name="Read the post", exact=True).get_attribute("href") == post
+        assert set(page.locator(".qsp__clip > a").evaluate_all("els => els.map(e => e.href)")) == {post}
+        item.locator(".qsp__row").click()
+        answer.locator(f'a[href="{post}"]').first.wait_for()
+        page.go_back()
+        item.wait_for()
         guides.click()
         page.locator('.qsp__guides a[href*="amodei-cleo-abram"]').click()
         page.locator('.qsp__clip a[href$="GZ5yON9Bhpk&t=1656s"]').first.wait_for()

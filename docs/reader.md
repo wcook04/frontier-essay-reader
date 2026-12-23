@@ -177,7 +177,9 @@ and the December account of the change in access. On the reasoning map, open
 On **Timeline**, the incident starts on 17 December. **After the essays** lists
 the preliminary report on 20 December.
 
-Open **Questions about one interview or report**, the last row on **Questions**, for the list of guides. Choose **Staying in the loop** for the questions OpenAI put to its researchers, or **Claude’s research limits** to compare what Anthropic’s own staff and its customers can use. In these guides each section number opens the corresponding heading on the publisher’s page. The question beside it opens the answer in the essay. **Read the article** starts at the top. Both guides also open from **Sources**.
+Open **Questions by source**, the last row on **Questions**, for the list of guides. In [Sam Altman’s proposed AI agency](https://wcook04.github.io/frontier-essay-reader/#/questions?s=altman-federal-agency&answers=1), **Intro** and the five numbered points refer to parts of the same post. Each opens the whole post. Choose a question to see the answer beside the sentence in either essay.
+
+Choose **Staying in the loop** for the questions OpenAI put to its researchers, or **Claude’s research limits** to compare what Anthropic’s own staff and its customers can use. In these guides each section number opens the corresponding heading on the publisher’s page. The question beside it opens the answer in the essay. **Read the article** starts at the top. Both guides also open from **Sources**.
 
 In **Amodei with Cleo Abram**, try `51:09`. The answer links to the recording, page 21 of **Anthropic’s AI R&D risk update** and the 18 December account of the trial. At `27:36` compare Amodei’s estimate with the paper’s four early examples, then open **Inside Anthropic** at `6:35` to hear the follow-up on a lead from an earlier episode.
 

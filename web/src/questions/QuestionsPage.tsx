@@ -14,7 +14,7 @@ import { LostLine } from "../LostLine";
 import { excerpt, includesTerm, words } from "../SearchPalette";
 import { OutGlyph } from "../read/glyphs";
 import { firstWords, placeLabels, sentenceLabel } from "../sources/where";
-import { articleSection, EVIDENCE, INTERVIEWS, type ReadingGuide, QUESTIONS, READER, REPORTS, SEARCH } from "../words";
+import { articleSection, EVIDENCE, INTERVIEWS, passageUrl, type ReadingGuide, QUESTIONS, READER, REPORTS, SEARCH } from "../words";
 import "./questions.css";
 
 const KINDS: ReaderKind[] = ["", ...Object.keys(READER) as ReaderKind[]];
@@ -55,7 +55,7 @@ export function questionIndex(rows: SearchRow[], sources: (SourceRow | CitedRow)
       const text = ["publisher" in source && source.publisher, source.title, checks && note.heading, note.locator].filter(Boolean).join(" · ");
       const list = refs.get(key) ?? [];
       const section = articleSection(source.id, note.locator);
-      const url = section ? source.url + "#" + section.fragment : note.url;
+      const url = section ? passageUrl(source.id, source.url, note.locator) : note.url;
       list.push({ id: note.id, source: source.id, second: note.clip?.start, page: note.pdf_page, section, url, text, terms: words(text).join(" ") });
       refs.set(key, list);
     }
@@ -222,7 +222,7 @@ export function QuestionsPage({ route }: { route: Route }) {
       <p className="page__lede">
         {source ? <>
           {guide?.intro && guide.intro + " "}
-          {guide?.sections ? QUESTIONS.sectionHelp : report ? QUESTIONS.reportHelp : QUESTIONS.guideHelp}
+          {guide?.post ? QUESTIONS.postHelp : guide?.sections ? QUESTIONS.sectionHelp : report ? QUESTIONS.reportHelp : QUESTIONS.guideHelp}
         </> : checks ? QUESTIONS.checkIntro : QUESTIONS.intro}
       </p>
 
@@ -259,7 +259,7 @@ export function QuestionsPage({ route }: { route: Route }) {
           {document && <>
             <a href={href({ view: "sources", source: document.id })}>{QUESTIONS.sourceLink}</a>
             {article && <a className="out" href={article.url} target="_blank" rel="noopener">{QUESTIONS.article}<OutGlyph /></a>}
-            <a className="out" href={document.url} target="_blank" rel="noopener">{guide?.sections ? QUESTIONS.article : report ? QUESTIONS.viewReport : QUESTIONS.play}<OutGlyph /></a>
+            <a className="out" href={document.url} target="_blank" rel="noopener">{guide?.post ? QUESTIONS.post : guide?.sections ? QUESTIONS.article : report ? QUESTIONS.viewReport : QUESTIONS.play}<OutGlyph /></a>
           </>}
           {filtered && <button type="button" className="textlink" onClick={() => go({ reader: undefined, edition: undefined, find: undefined })}>{QUESTIONS.reset}</button>}
           {source && <a href={href({ view: "questions" })}>{QUESTIONS.allQuestions}</a>}
@@ -319,7 +319,7 @@ function GuideQuestions({ guide, shown, answers, tokens }: {
         {items.map((each) => {
           const ref = passage(each);
           const supplement = ref.source === guide?.supplement?.source ? guide.supplement : undefined;
-          const label = ref.section ? QUESTIONS.section(ref.section.number)
+          const label = ref.section ? (guide?.post ? QUESTIONS.point : QUESTIONS.section)(ref.section.number)
             : supplement ? supplement.label : ref.page ? QUESTIONS.page(ref.page) : EVIDENCE.time(position(ref));
           const accessible = supplement || ref.section ? ref.text : ref.page ? EVIDENCE.page(ref.page) : EVIDENCE.playTime(label);
           const edition = corpus.editions[each.edition];

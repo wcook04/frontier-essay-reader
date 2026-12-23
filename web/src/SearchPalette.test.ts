@@ -27,6 +27,19 @@ describe("finding questions and their evidence", () => {
     { id: "a?2", use: "question" as const, sentence_id: "a", number: 2, heading: "Which part?", locator: "37:49 · survey" },
   ] };
   const entries = questionIndex([row], [interview]);
+  it("orders a post by principle and keeps the original URL for every point", () => {
+    const post = { ...source("altman-federal-agency"), notes: [
+      { ...interview.notes[0], locator: "Principle 2, safety cases" },
+      { ...interview.notes[1], locator: "Principle 3, limits relative to people" },
+      { ...interview.notes[1], id: "a?1", number: 1, locator: "Opening, the slowdown" },
+    ] };
+    const guide = guideIndex(questionIndex([row], [post]), post.id);
+    expect(guide.map((each) => each.refs[0].section?.number)).toEqual([0, 3]);
+    const [hit] = filterQuestions(guide, words("safety cases"));
+    expect(hit.ref?.section?.number).toBe(2);
+    expect(guide.flatMap((q) => q.refs.map((r) => r.url))).toEqual([post.url, post.url, post.url]);
+    expect(passageUrl(post.id, post.url, "Principle 3")).toBe(post.url);
+  });
   it("links a named article section once per answer and keeps the second passage searchable", () => {
     const article = { ...source("anthropic-expanding-safeguards"), notes: [
       { ...interview.notes[0], locator: "Overview, exceptions" },

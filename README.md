@@ -27,6 +27,12 @@ While changing the interface, run `npm run dev` in [`web/`](web/package.json) af
 
 Press `/` to search both essays and their annotations, map claims, comparisons, timeline entries, full research notes, source titles and the places cited within each source. On the [Astra system card](https://wcook04.github.io/frontier-essay-reader/#/sources?s=openai-gpt-6-3-astra-system-card), try filtering the passages by “parentheses”. Follow the explanation to see what the monitor missed, or open the linked PDF page. **Where this source is used** takes you back to the same passage in Sources. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
 
+[What would Sam Altman’s proposed AI agency do?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=altman-federal-agency&answers=1)
+Read [the 23 December proposal](https://x.com/sama/status/2135841878721589325) alongside
+[OpenAI’s November sentence about who decides](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s03?q=13).
+Compare [who could stop a training run](https://wcook04.github.io/frontier-essay-reader/#/map?r=who-decides-the-limits&pair=blocking-authority%3Eoa-society-chooses-limit&test=1)
+with [whether a model could pass a safety review and still exceed a limit](https://wcook04.github.io/frontier-essay-reader/#/map?r=safe-or-capped&pair=safety-gate-policy%3Eoa-human-relative-limit&test=1).
+
 [Read Anthropic’s alignment evaluations alongside both essays](https://wcook04.github.io/frontier-essay-reader/#/questions?s=anthropic-alignment-evaluations&answers=1).
 Why does one report say [27% of audits](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/evaluator-access.s01?q=9)
 when the new chart shows 4–11% of attempts? Follow [what the monitor might miss](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s02?q=9)

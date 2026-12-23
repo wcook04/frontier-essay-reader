@@ -331,8 +331,8 @@
  ],
  "safety-thresholds.s04": [
   1,
-  5,
-  8
+  9,
+  5
  ],
  "safety-thresholds.s05": [
   1,
@@ -365,7 +365,7 @@
   2
  ],
  "federal-floor.s03": [
-  6,
+  7,
   4,
   1
  ],
@@ -808,7 +808,7 @@
  ],
  "oa-competition.s05": [
   1,
-  4,
+  9,
   3
  ],
  "oa-competition.s06": [
@@ -823,8 +823,8 @@
  ],
  "oa-limits.s01": [
   2,
-  4,
-  1
+  14,
+  4
  ],
  "oa-limits.s02": [
   1,
@@ -837,9 +837,9 @@
   4
  ],
  "oa-safeguards.s01": [
+  12,
   4,
-  6,
-  7
+  6
  ],
  "oa-safeguards.s02": [
   2,
@@ -862,9 +862,9 @@
   7
  ],
  "oa-measurement.s03": [
+  13,
   1,
-  2,
-  9
+  2
  ],
  "oa-reported-pause.s01": [
   2,
@@ -872,8 +872,8 @@
   7
  ],
  "oa-reported-pause.s02": [
+  9,
   2,
-  5,
   8
  ],
  "oa-reported-pause.s03": [

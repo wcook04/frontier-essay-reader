@@ -477,7 +477,7 @@ function Detail({ row, corpus, synthesis }: { row: SourceRow; corpus: Corpus; sy
       <div className="sdetail__about">
         {report && (
           <a href={href({ view: "questions", source: report.source, answers: true })}>
-            {QUESTIONS.report}<span className="srcnotes__arrow" aria-hidden="true"> →</span>
+            {report.post ? QUESTIONS.postGuide : QUESTIONS.report}<span className="srcnotes__arrow" aria-hidden="true"> →</span>
           </a>
         )}
         <PublishedArguments row={row} />
