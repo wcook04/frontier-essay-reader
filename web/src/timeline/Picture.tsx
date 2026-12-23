@@ -37,13 +37,15 @@ interface Props {
   sentence?: string;
   /** The list shows every event. */
   whole: boolean;
+  /** In the short chronology, show connections from before publication too. */
+  keyOnly: boolean;
   /** Close the event open in the list. */
   onClose(): void;
   /** The list's own address for an event. */
   to(event: string): Route;
 }
 
-export function Picture({ doc, shown, event, featured, sentence, whole, onClose, to }: Props) {
+export function Picture({ doc, shown, event, featured, sentence, whole, keyOnly, onClose, to }: Props) {
   const corpus = useCorpus();
   const { amodei, openai } = corpus.editions;
   const box = useRef<HTMLDivElement>(null);
@@ -69,8 +71,8 @@ export function Picture({ doc, shown, event, featured, sentence, whole, onClose,
   const drawing = useMemo(() => size && compose(doc, amodei, openai, size.w, size.rem), [doc, amodei, openai, size]);
   const on = useMemo(() => new Set(shown.map((each) => each.id)), [shown]);
   const dated = useMemo(() => [...shown].sort((a, b) => dayKey(a.start).localeCompare(dayKey(b.start))), [shown]);
-  const since = useMemo(() => dated.filter((each) => each.sentences.length > 0 && happenedSince(each, doc)), [dated, doc]);
-  const touched = useMemo(() => new Set(since.flatMap((each) => each.sentences)), [since]);
+  const connected = useMemo(() => dated.filter((each) => each.sentences.length > 0 && (keyOnly || happenedSince(each, doc))), [dated, doc, keyOnly]);
+  const touched = useMemo(() => new Set(connected.flatMap((each) => each.sentences)), [connected]);
 
   const hand: Hand | undefined = at ?? (event ? { event } : sentence ? { sentence } : undefined);
   const chosen = hand?.event ? doc.events.find((each) => each.id === hand.event) : undefined;
@@ -80,7 +82,7 @@ export function Picture({ doc, shown, event, featured, sentence, whole, onClose,
   const near = new Set(said ? dated.filter((each) => each.context.includes(said) && !each.sentences.includes(said)).map((each) => each.id) : []);
   const lit = new Set([...tied.map((each) => each.id), ...(said ? [said] : chosen?.sentences ?? [])]);
   // With no editorial lead (including in filtered lists), demonstrate the most connections.
-  const widest = useMemo(() => since.reduce<DatedEvent | undefined>((best, each) => (each.sentences.length > (best?.sentences.length ?? 0) ? each : best), undefined), [since]);
+  const widest = useMemo(() => connected.reduce<DatedEvent | undefined>((best, each) => (each.sentences.length > (best?.sentences.length ?? 0) ? each : best), undefined), [connected]);
   const example = featured ?? (drawing?.narrow ? undefined : widest);
   const threads = drawing ? (hand ? tied : example ? [example] : []).flatMap((each) => (said ? [said] : each.sentences).map((sid) => join(drawing, sid, each.id))) : [];
 
@@ -100,7 +102,7 @@ export function Picture({ doc, shown, event, featured, sentence, whole, onClose,
   // A real link, so the way back in the top bar returns to the picture.
   const open = (what: Hand | undefined) => {
     if (!what) return;
-    link.current!.href = href(what.event ? to(what.event) : { view: "timeline", sentence: what.sentence });
+    link.current!.href = href(what.event ? to(what.event) : { view: "timeline", keyOnly, sentence: what.sentence });
     link.current!.click();
   };
   const place = chosen ? dated.indexOf(chosen) : -1;
@@ -145,11 +147,12 @@ export function Picture({ doc, shown, event, featured, sentence, whole, onClose,
         ) : (
           <>
             <p className="tpic__title">
-              {since.length ? TIME_PICTURE.since(since.length, touched.size, amodei.order.length + openai.order.length, !whole)
+              {keyOnly ? TIME_PICTURE.keyCount(dated.length, touched.size)
+                : connected.length ? TIME_PICTURE.since(connected.length, touched.size, amodei.order.length + openai.order.length, !whole)
                 : dated.some((each) => happenedSince(each, doc)) ? TIME_PICTURE.noneTied : TIME_PICTURE.none}
             </p>
             {featured ? <p className="tpic__when">{TIME_PICTURE.keyEvent(dayWords(featured.start), featured.sentences.length)}</p>
-              : widest && since.length > 1 && !drawing?.narrow && <p className="tpic__when">{TIME_PICTURE.widest(widest.title)}</p>}
+              : widest && connected.length > 1 && !drawing?.narrow && <p className="tpic__when">{TIME_PICTURE.widest(widest.title)}</p>}
           </>
         )}
       </div>

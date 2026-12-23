@@ -700,6 +700,14 @@ export const MAP_EVIDENCE = {
 export const RELATION_ORDER: Relation[] = ["supports", "motivates", "carries_out", "part_of", "qualifies", "illustrates", "addresses", "complements"];
 
 export const TIMELINE = {
+  title: "Timeline",
+  selection: "Which events to show",
+  allEvents: "All events",
+  keyEvents: "Key events",
+  keyLabel: "Key event",
+  keyIntro: "We chose the proposals, decisions and findings that help explain who can slow AI development and how we’d know whether a limit worked.",
+  noKeys: "No key events match these filters.",
+  kindFilter: "Kind of event",
   keyEvent: (date: string) => `A key event · ${date}`,
   axis: "Events in each month or year, newest first. Tap one to read them.",
   close: "Close",
@@ -723,7 +731,7 @@ export const TIMELINE = {
   samePassage: "Comparisons citing the same passage",
   mapLink: "View on map",
   mapTitle: (label: string) => `View on map: ${label}`,
-  allKinds: "All",
+  allKinds: "All kinds",
   search: "Search the events",
   eventOn: (kind: string, range: string, title: string) => `${kind} on ${range}: ${title}`,
   event: "Event",
@@ -762,6 +770,8 @@ export const TIMELINE = {
 
 /** The picture at the top of the Timeline page. */
 export const TIME_PICTURE = {
+  keyCount: (n: number, sentences: number) =>
+    `${n} key ${n === 1 ? "event" : "events"} · ${sentences} ${sentences === 1 ? "sentence" : "sentences"} across the essays`,
   since: (events: number, some: number, all: number, listed: boolean) =>
     `${events} ${listed ? "of the events below" : events === 1 ? "event" : "events"} happened after the essays and ${events === 1 ? "is" : "are"} about ${some} of their ${all} sentences.`,
   keyEvent: (date: string, n: number) => `The lines link the ${date} event to ${n === 1 ? "one sentence" : `${n} sentences`}.`,

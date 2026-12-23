@@ -1080,6 +1080,29 @@ class ReadingTests(unittest.TestCase):
         before = next(piece for piece in original if piece["title"] == title)
         self.assertEqual(revised, {**before, "text": pieces[title]["text"]})
 
+    def test_key_events_use_the_original_chronology_and_cover_both_essays(self):
+        timeline = self.reader.timeline()
+        reasons = timeline["key_events"]
+        selected = [event for event in timeline["events"] if event["id"] in reasons]
+        self.assertEqual(len(selected), len(reasons))
+        self.assertFalse(any(event["planned"] for event in selected))
+        self.assertEqual({e["essay"] for e in selected if e.get("essay")}, {"amodei", "openai"})
+        self.assertIn(timeline["lead"]["event_id"], reasons)
+        self.assertIn("e-2026-09-20-b", reasons)
+        self.assertIn("openai-eim1-2026-12-17", reasons)
+        self.assertTrue(all(note.strip() for note in reasons.values()))
+
+    def test_key_event_selection_rejects_unknown_events_plans_and_missing_reasons(self):
+        timeline = self.reader.timeline()
+        plan = next(event["id"] for event in timeline["events"] if event["planned"])
+        for key, reason, message in [("missing", "No event.", "recorded event"),
+                                     (plan, "Still planned.", "recorded event"),
+                                     (timeline["lead"]["event_id"], " ", "expected text")]:
+            with self.subTest(key=key), self.assertRaisesRegex(CorpusError, message):
+                overlay = copy.deepcopy(self.record["editorial"])
+                overlay["key_events"][key] = reason
+                self._load_edition(overlay)
+
     def test_timeline_lead_uses_a_direct_reading_and_a_comparison_citing_the_event(self):
         for field, value, message in [
             ("sentence_id", "embedded-evaluators.s01", "direct reading"),

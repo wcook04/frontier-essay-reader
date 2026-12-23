@@ -244,6 +244,22 @@ describe("arguments on the map", () => {
 });
 
 describe("timeline citations", () => {
+  it("round trips the key selection with dates, searches, sentences and cited passages", () => {
+    for (const path of ["#/timeline?key=1", "#/timeline?key=1&find=two+dates&kind=action&later=1&e=wait&s=sentence",
+      "#/timeline?key=1&e=september&r=pauses&ref=5&pair=a%3Eb"]) {
+      expect(parse(path)).toHaveProperty("keyOnly", true);
+      expect(href(parse(path))).toBe(path);
+    }
+    expect(href(parse("#/timeline?key=0"))).toBe("#/timeline");
+  });
+
+  it("finds the reason for selecting an event without adding a second result", () => {
+    const event = { id: "day", title: "A lab pauses", text: "The reason.", limit: "" } as DatedEvent;
+    const index = buildSearchIndex([], [], [event], undefined, {}, { day: "A lab paused before release." });
+    expect(findMatches(index, words("lab"))).toHaveLength(1);
+    expect(findMatches(index, words("before release"))[0].entry).toHaveProperty("event.id", "day");
+  });
+
   it("keeps later evidence separate from comparison passages and remembers filters", () => {
     const path = "#/timeline?find=two+dates&kind=action&later=1&e=wait&s=sentence";
     expect(href(parse(path))).toBe(path);

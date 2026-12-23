@@ -412,6 +412,8 @@ class Corpus:
         self._timeline_lead = (editorial or {}).get("timeline_lead")
         if self._timeline_lead is not None:
             self._validate_timeline_lead(self._timeline_lead)
+        self._key_events = (editorial or {}).get("key_events", {})
+        self._validate_key_events(self._key_events)
         self._prepare_cases((editorial or {}).get("argument", {}).get("assessments", {}))
         self._prepare_source_uses()
         for key, comparison in self._comparisons.items():
@@ -879,6 +881,17 @@ class Corpus:
             result[key] = notes
         return result
 
+    def _validate_key_events(self, notes: dict) -> None:
+        """A selection points to dated records. It never adds or reorders events."""
+        require(isinstance(notes, dict), "key_events must be keyed by event")
+        for key, reason in notes.items():
+            event = self._events_by_id.get(key)
+            require(event and not event["planned"] and event["start"] <= self._data["as_of"],
+                    f"{key}: key event needs a recorded event")
+            _nonempty_text(reason, f"{key}: key event reading")
+        if notes and self._timeline_lead:
+            require(self._timeline_lead["event_id"] in notes, "timeline lead must be among the key events")
+
     def _validate_timeline_lead(self, lead: dict) -> None:
         """Feature an existing event and its reading without duplicating either."""
         require(isinstance(lead, dict) and lead.keys() == {"event_id", "sentence_id", "comparison_id"}
@@ -960,6 +973,7 @@ class Corpus:
                 compared_in[event_id].append({"id": key, "title": point["title"], "citations": passages})
         return {"as_of": self._data["as_of"],
                 **({"lead": self._timeline_lead} if self._timeline_lead else {}),
+                **({"key_events": self._key_events} if self._key_events else {}),
                 "compared_in": dict(compared_in),
                 "sentence_readings": self._sentence_readings,
                 "event_readings": self._event_readings,

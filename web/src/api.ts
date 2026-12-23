@@ -554,6 +554,8 @@ export interface Followup {
 }
 
 export interface TimelineDoc {
+  /** Event ID to the editorial reason for including it in the short timeline. */
+  key_events?: Record<string, string>;
   /** The event highlighted on the full timeline, with its existing reading and comparison. */
   lead?: { event_id: string; sentence_id: string; comparison_id: string };
   /** The direct event that best explains each sentence, with a note written for this site. */

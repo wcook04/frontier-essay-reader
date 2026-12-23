@@ -67,7 +67,7 @@ export function excerpt(text: string, tokens: string[], full = false) {
   </>;
 }
 
-export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[] = [], events: DatedEvent[] = [], graph?: Graph, followups: Record<string, Followup> = {}) {
+export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[] = [], events: DatedEvent[] = [], graph?: Graph, followups: Record<string, Followup> = {}, keyEvents: Record<string, string> = {}) {
   // Keep each question and its answer together. Words in two unrelated
   // answers under one sentence must never lead the reader to the first one.
   const entries: Entry[] = [];
@@ -100,7 +100,7 @@ export function buildSearchIndex(rows: SearchRow[] = [], sources: IndexedSource[
   }
   for (const event of [...events].reverse())
     entries.push({ event, fields: [passage(event.title, SEARCH.event, 4), passage(event.text, SEARCH.event, 2),
-      passage(event.limit, SEARCH.event, 2)] });
+      passage(event.limit, SEARCH.event, 2), ...(keyEvents[event.id] ? [passage(keyEvents[event.id], TIMELINE.keyLabel, 2)] : [])] });
   for (const [event, note] of Object.entries(followups)) {
     entries.push({ key: "later-" + event, target: { view: "timeline", later: true, event },
       fields: [passage(note.title, TIMELINE.later, 5), passage(note.text, TIMELINE.later, 3)] });
@@ -196,7 +196,7 @@ export function SearchPalette({ onClose }: { onClose(): void }) {
   const [at, setAt] = useState(0);
   useEffect(() => { dialog.current?.showModal(); }, []);
   useLayer(true, onClose, { modal: true });
-  const index = useMemo(() => buildSearchIndex(rows, [...(sources ?? []), ...(cited ?? [])], timeline?.events, graph, timeline?.followups), [rows, sources, cited, timeline, graph]);
+  const index = useMemo(() => buildSearchIndex(rows, [...(sources ?? []), ...(cited ?? [])], timeline?.events, graph, timeline?.followups, timeline?.key_events), [rows, sources, cited, timeline, graph]);
   const tokens = useMemo(() => words(query), [query]);
   const hits = useMemo(() => findMatches(index, tokens), [index, tokens]);
   const active = hits[at] ? `result-${at}` : undefined;

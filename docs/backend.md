@@ -531,6 +531,18 @@ It names one recorded event, a sentence with a direct reading for that
 event and a comparison that includes the sentence and cites the event.
 The page uses those existing records so the event still counts once.
 
+The optional editorial `key_events` table maps an event ID to a sentence or
+two explaining why it matters to the essays. The validator checks that each
+event has happened by the cutoff, has a reading and is not a planned date.
+Introducing a proposal counts on the date someone made it. A deadline for
+completing the work does not. If there is a selection, it must include
+the lead. The timeline exports the table under the same name without changing
+the event array, its sentence positions or the order of citations.
+
+`#/timeline?key=1` filters both the chart and the list. It works alongside
+`later`, `find`, `kind`, a sentence or a comparison. An explicit event ID
+takes precedence over a filter that would hide the event.
+
 The timeline’s `compared_in` maps event IDs to the comparisons that cite them in
 `elsewhere`. Each comparison occurs once per event. Its `citations` array preserves
 the edition, source index, source date and explanation for each passage. The

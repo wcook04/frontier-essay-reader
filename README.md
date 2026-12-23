@@ -27,6 +27,11 @@ While changing the interface, run `npm run dev` in [`web/`](web/package.json) af
 
 Press `/` to search both essays and their annotations, map claims, comparisons, timeline entries, full research notes, source titles and the places cited within each source. On the [Astra system card](https://wcook04.github.io/frontier-essay-reader/#/sources?s=openai-gpt-6-3-astra-system-card), try filtering the passages by “parentheses”. Follow the explanation to see what the monitor missed, or open the linked PDF page. **Where this source is used** takes you back to the same passage in Sources. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
 
+[Key events](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1) gives a short route through the timeline.
+Compare [the two accounts of OpenAI’s pause](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=e-2026-09-20-b)
+with [the work Anthropic’s wait covers](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=e-2026-11-30-g).
+Choose **All events** to search the wider record.
+
 [What would Sam Altman’s proposed AI agency do?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=altman-federal-agency&answers=1)
 Open [Altman’s 23 December proposal on the timeline](https://wcook04.github.io/frontier-essay-reader/#/timeline?e=altman-federal-agency-2026-12-23)
 beside [Amodei’s proposal to block a training run](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s04?v=timeline).

@@ -38,6 +38,14 @@ find a particular argument by name, wording or the title of the publication.
 
 On **Timeline**, select the headline under **A key event** to read the dated record and its sources.
 The comparison beside it takes you back to the passages in both essays.
+
+**Key events** shows a shorter chronology with a reason for each choice.
+It includes the limits people proposed, occasions when a lab stopped or
+changed its work, and findings that help us judge whether the limits could
+work. Open a row for the record, its caveats and its sources. **All events**
+restores the other rows. Both counts follow the search, kind and date view
+you’ve chosen. You can share the selection with `#/timeline?key=1`.
+
 **By event date** shows when something happened or was due.
 **After the essays** shows what readers could learn from later sources. A
 recording posted on 9 December of a talk on 3 December appears under 9 December.
@@ -57,9 +65,9 @@ Above the list, both essays are drawn as their sentences: one upright stroke eac
 - **The scale.** The distance from the essays’ day is the logarithm of the days between, `ln(1 + days / 4)`, with no break and the same on both sides, so the three weeks since take the same room as the three weeks before. The marks along the line are the real years, months and days, and they close up as they get further away. A line of words says so.
 - **What it counts.** The events this site recorded. The heights show how closely the site has watched a period as well as how much happened, so the picture says “this site recorded” and never that more happened.
 - **Stacks.** Marks stand in columns one mark wide. Where two crowded days share a column, some marks move one column over, so two days are never added into one. No mark is further than one column from its date or on the wrong side of the essays.
-- **Dark and pale.** A dark, thick stroke is a sentence that an event since the essays is about; the others are thin and pale. An event mark that is about no sentence is thin and pale too.
+- **Dark and pale.** The dark strokes show the sentences that events since the essays bear on. In **Key events** they include sentences connected to selected events before publication too. The other strokes are thin and pale.
 - **Planned, long and undated events.** Every event is one mark. A hollow mark is planned. A mark broken in two has only a month or a year, and stands in the middle of it. Something that ran for weeks stands at its first day. Choose one of these and the whole time it covers is drawn along the time line, broken where the day is not known.
-- **At rest** the picture connects the highlighted event to the sentences it bears on. A search or filter hides that heading. The picture then counts the matching events and shows the one with the most direct connections since the essays.
+- **At rest** the picture connects the highlighted event to the sentences it bears on. A search or filter hides that heading. The picture then shows the event with the most direct connections among the events it counts.
 - **Pointing** at a mark names its date and title at the top left and lights its sentences. Pointing at a sentence quotes it and runs a thread to every event that is about it; events that are only related context are dark marks with no thread. The nearest mark counts, and nothing else moves.
 - **Pressing** opens the event in the list at `#/timeline?e=<event>`, or the sentence’s own list at `#/timeline?s=<sentence>`; **Back** in the top bar returns to the picture. An open event has **Close** on its own line in the list and beside its date in the picture, and Esc does the same. On a touch screen the first tap names and the second opens.
 - **Keys.** The picture is three stops for Tab: the events, Amodei’s sentences and OpenAI’s. The arrow keys walk the events by date, or an essay’s sentences in order. Page Up and Page Down go ten at a time, and Home and End to the first and last. Enter opens and Esc lets go. A screen reader hears three controls. The first says the date and title it is on. The other two say the sentence, its place and how many events are about it.

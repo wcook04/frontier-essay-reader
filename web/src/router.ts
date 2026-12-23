@@ -10,6 +10,7 @@
 //   #/map?c=<claim>&v=links&link=<neighbour>  one link within an essay, optionally &n=<note>
 //   &pair=<from>%3E<to>              the two claims behind a blue link in Compare, Map or Read
 //   #/timeline?later=1&e=<event>     a reading by source date, with optional sentence and filters
+//   #/timeline?key=1                 key events only, combinable with the other timeline filters
 //   #/timeline?r=<comparison>&pair=<link>   events cited for these two claims
 //   #/sources?s=<source>&page=<pdf page> or &t=<seconds>  references at that location
 //   #/sources?s=<source>&e=<event>&r=<comparison>&ref=<n>   return to this dated citation
@@ -47,7 +48,7 @@ export type Route =
   | { view: "compare"; row?: string; pair?: string; test?: boolean }
   | { view: "map"; claim?: string; row?: string; pair?: string; test?: boolean; context?: boolean; panel?: "links" | "evidence"; voice?: string; link?: string; note?: string }
   | { view: "sources"; voice?: string; source?: string; page?: number; second?: number; from?: string; event?: string; row?: string; ref?: number; pair?: string }
-  | { view: "timeline"; later?: boolean; find?: string; kind?: EventKind; event?: string; sentence?: string; row?: string; ref?: number; pair?: string };
+  | { view: "timeline"; keyOnly?: boolean; later?: boolean; find?: string; kind?: EventKind; event?: string; sentence?: string; row?: string; ref?: number; pair?: string };
 
 /** A catalogue occurrence names a specific note, answer or quoted phrase. */
 export function evidenceRoute(edition: EditionId, ref: NoteRef): Route {
@@ -119,6 +120,7 @@ export function parse(hash: string): Route {
     const row = sentence ? undefined : point;
     const kind = params.get("kind");
     return { view: "timeline", event, sentence, row,
+      keyOnly: params.get("key") === "1" ? true : undefined,
       later: !row && params.get("later") === "1" ? true : undefined,
       kind: kind && Object.hasOwn(EVENT_KIND, kind) ? kind as EventKind : undefined,
       find: params.get("find") || undefined,
@@ -178,6 +180,7 @@ export function href(route: Route): string {
         params.set("ref", String(route.ref));
       } else if (route.voice) params.set("case", route.voice);
     }
+    if (route.view === "timeline" && route.keyOnly) params.set("key", "1");
     if (route.view === "timeline" && route.find) params.set("find", route.find);
     if (route.view === "timeline" && route.kind) params.set("kind", route.kind);
     if (route.view === "timeline" && route.later && (!route.row || route.sentence)) params.set("later", "1");

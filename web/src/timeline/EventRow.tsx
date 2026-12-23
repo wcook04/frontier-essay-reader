@@ -11,6 +11,8 @@ import { COMPARISON, EVIDENCE, EVENT_KIND, TIMELINE, dayShort, dayWords, host, p
 
 interface Props {
   event: DatedEvent;
+  reason?: string;
+  keyOnly?: boolean;
   /** Only within the timeline for a particular sentence. */
   contextual?: boolean;
   sentence?: string;
@@ -41,16 +43,20 @@ function span(event: DatedEvent, underYear: boolean): string {
   return `${from}–\u200b${dayShort(event.end, !sameYear)}`;
 }
 
-export function EventRow({ event, contextual, sentence, followup, point, pair, passage, open, onOpen, underYear = false, id, aside, close, children }: Props) {
+export function EventRow({ event, reason, keyOnly, contextual, sentence, followup, point, pair, passage, open, onOpen, underYear = false, id, aside, close, children }: Props) {
   const range = event.end && event.end !== event.start ? `${dayWords(event.start)} to ${dayWords(event.end)}` : dayWords(event.start);
   return (
     <article id={id} className="ev" data-open={open ? "" : undefined} data-planned={event.planned ? "" : undefined}>
       <div className="ev__line">
         <button type="button" className="ev__head" aria-expanded={open} onClick={onOpen}>
           <span className="ev__date num">{followup ? dayShort(followup.date, !underYear) : span(event, underYear)}</span>
-          <span className="ev__title">
-            {contextual && <span className="ev__whose">{TIMELINE.related}: </span>}{followup?.title ?? event.title}
+          <span className="ev__heading">
+            <span className="ev__title">
+              {contextual && <span className="ev__whose">{TIMELINE.related}: </span>}{followup?.title ?? event.title}
+            </span>
+            {reason && (keyOnly || open) && <span className="ev__reason">{reason}</span>}
           </span>
+          {reason && !keyOnly && <span className="ev__kind ev__key">{TIMELINE.keyLabel}</span>}
           {event.planned && !followup && <span className="ev__kind">{TIMELINE.planned}</span>}
         </button>
         {/* Open, the row lists every sentence it bears on, so the short list beside the title goes. */}
@@ -61,7 +67,7 @@ export function EventRow({ event, contextual, sentence, followup, point, pair, p
           <div className="ev__account">
             {sentence && <Connection event={event} sentence={sentence} contextual={contextual} />}
             {followup ? (
-              <LaterReading event={event} note={followup} sentence={sentence} range={range} />
+              <LaterReading event={event} note={followup} sentence={sentence} range={range} keyOnly={keyOnly} />
             ) : (
               <>
                 <p className="ev__text">{event.text}</p>
@@ -76,7 +82,7 @@ export function EventRow({ event, contextual, sentence, followup, point, pair, p
                   <span>{EVENT_KIND[event.kind]}</span>
                   {event.public && event.public !== event.start && <span>{TIMELINE.publicFrom(dayWords(event.public))}</span>}
                 </p>
-                <LaterLink event={event} sentence={sentence} />
+                <LaterLink event={event} sentence={sentence} keyOnly={keyOnly} />
                 <EventComparisons event={event} />
               </>
             )}
@@ -97,18 +103,18 @@ function Connection({ event, sentence, contextual }: { event: DatedEvent; senten
   return <p className="ev__connection"><strong>{contextual ? TIMELINE.related : TIMELINE.bearing}.</strong> {note}</p>;
 }
 
-function LaterLink({ event, sentence }: Pick<Props, "event" | "sentence">) {
+function LaterLink({ event, sentence, keyOnly }: Pick<Props, "event" | "sentence" | "keyOnly">) {
   const note = useTimeline()?.followups?.[event.id];
   return note ? (
     <p className="ev__more">
-      <a href={href({ view: "timeline", later: true, event: event.id, sentence })}>
+      <a href={href({ view: "timeline", keyOnly, later: true, event: event.id, sentence })}>
         {TIMELINE.laterLink(dayWords(note.date), note.title)}
       </a>
     </p>
   ) : null;
 }
 
-function LaterReading({ event, note, sentence, range }: Pick<Props, "event" | "sentence"> & { note: Followup; range: string }) {
+function LaterReading({ event, note, sentence, range, keyOnly }: Pick<Props, "event" | "sentence" | "keyOnly"> & { note: Followup; range: string }) {
   const corpus = useCorpus();
   const sid = sentence ?? note.sentence_id;
   const side = sid && corpus.editionOf(sid);
@@ -123,7 +129,7 @@ function LaterReading({ event, note, sentence, range }: Pick<Props, "event" | "s
         </p>
       )}
       <p className="ev__more">
-        <a href={href({ view: "timeline", event: event.id, sentence })}>
+        <a href={href({ view: "timeline", keyOnly, event: event.id, sentence })}>
           {TIMELINE.eventOn(event.planned ? TIMELINE.target : TIMELINE.event, range, event.title)}
         </a>
       </p>

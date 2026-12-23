@@ -89,6 +89,8 @@ export function TimelinePage({ route }: { route: Route }) {
   const later = !!(route.view === "timeline" && route.later && !point && accounts.length &&
     (!chosen || notes?.[chosen.id]));
   const scope = later ? accounts : eventsInScope;
+  const keys = doc?.key_events;
+  const keyOnly = !!(route.view === "timeline" && route.keyOnly && keys);
 
   // Keep dates, recording locations and PDF page labels searchable. The
   // buttons count matches within this sentence or comparison, before kind.
@@ -100,20 +102,24 @@ export function TimelinePage({ route }: { route: Route }) {
       const note = sentence && !later && doc?.event_readings?.[event.id]?.[sentence];
       let text = searchable(event, doc?.source_dates?.[event.id] ?? [], points.get(event.id), later ? notes?.[event.id] : undefined);
       if (note) text += " " + normalize(note);
+      if (keys?.[event.id]) text += " " + normalize(keys[event.id]);
       return precise ? ` ${text} `.includes(` ${phrase} `) : text.includes(phrase);
     });
-  }, [scope, points, query, doc, later, notes, sentence]);
-  const shown = useMemo(() => matches.filter((event) => !kind || event.kind === kind).reverse(), [matches, kind]);
+  }, [scope, points, query, doc, later, notes, sentence, keys]);
+  // Both totals describe the same search, kind and date order.
+  const allMatches = useMemo(() => matches.filter((event) => !kind || event.kind === kind).reverse(), [matches, kind]);
+  const keyMatches = useMemo(() => allMatches.filter((event) => keys?.[event.id]), [allMatches, keys]);
+  const shown = keyOnly ? keyMatches : allMatches;
 
   const counts = useMemo(() => {
     const out = new Set<EventKind>();
-    for (const event of matches) out.add(event.kind);
+    for (const event of matches) if (!keyOnly || keys?.[event.id]) out.add(event.kind);
     return out;
-  }, [matches]);
+  }, [matches, keys, keyOnly]);
 
   // The whole list is folded. A sentence, a comparison, a search or a kind makes a short list, and
   // that is shown open.
-  const whole = !later && !sentence && !point && !query.trim() && !kind;
+  const whole = !keyOnly && !later && !sentence && !point && !query.trim() && !kind;
   const spans = useMemo(() => doc ? spansOf(shown, doc.as_of, {
     gather: whole,
     dateOf: later ? (event) => notes![event.id].date : undefined,
@@ -133,16 +139,17 @@ export function TimelinePage({ route }: { route: Route }) {
   // A linked event is always in the list: drop a filter that hides it, then bring it into view.
   useEffect(() => {
     if (!selected || !doc) return;
-    if (!shown.some((event) => event.id === selected)) {
-      if (route.view === "timeline") navigate({ ...route, kind: undefined, find: undefined }, { replace: true });
+    if (chosen && route.view === "timeline" && !shown.includes(chosen)) {
+      navigate({ ...route, keyOnly: keyOnly && !!keys?.[selected],
+        kind: kind === chosen.kind ? kind : undefined, find: matches.includes(chosen) ? query : undefined }, { replace: true });
     }
     // A filter edited after opening an event should still be able to hide it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected, doc, later]);
+  }, [selected, doc, later, keyOnly]);
   const span = spanWith(spans, selected);
   const visible = spans.some((each) => each.key === span && inOpenSpan(each));
   // An address brings its event into view once. An event opened by hand is already where the reader is looking.
-  const address = [selected, ref, row, pair, later].join();
+  const address = [selected, ref, row, pair, later, keyOnly].join();
   const settled = useRef<string>(undefined);
   useEffect(() => {
     if (!selected || !span || settled.current === address) return;
@@ -156,10 +163,11 @@ export function TimelinePage({ route }: { route: Route }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected, span, visible, address]);
 
+  const listRoute = { view: "timeline", keyOnly, later, find: query, kind, sentence, row: point?.id, pair } as const;
   const show = (id: string | undefined) => {
-    settled.current = [id, undefined, point?.id, pair, later].join();
+    settled.current = [id, undefined, point?.id, pair, later, keyOnly].join();
     if (sentence) setLeft(sentence);
-    navigate({ view: "timeline", later, find: query, kind, sentence, row: point?.id, pair, event: id }, { replace: true });
+    navigate({ ...listRoute, event: id }, { replace: true });
   };
   const press = (id: string) => (opened === id ? closeRow(`ev-${id}`, () => show(undefined)) : holdPlace(document.getElementById(`ev-${id}`), () => show(id)));
   const lastFold = whole && folds.last && spans.some((each) => each.key === folds.last) ? folds.last : undefined;
@@ -184,6 +192,7 @@ export function TimelinePage({ route }: { route: Route }) {
     const isOpen = opened === event.id;
     const common = {
       id: `ev-${event.id}`, event, sentence, underYear, open: isOpen, onOpen: () => press(event.id),
+      reason: keys?.[event.id], keyOnly,
       contextual: !!sentence && event.context.includes(sentence),
       close: <Close onClose={() => press(event.id)} />,
     };
@@ -256,7 +265,19 @@ export function TimelinePage({ route }: { route: Route }) {
 
   return (
     <div className="page tlp">
-      <h1 className="page__title">Timeline</h1>
+      <div className="tlp__heading">
+        <h1 className="page__title">{TIMELINE.title}</h1>
+        {keys && (
+          <nav className="tlp__mode tlp__selection" aria-label={TIMELINE.selection}>
+            <a href={href({ ...listRoute, keyOnly: false })} aria-current={!keyOnly ? "page" : undefined}>
+              {TIMELINE.allEvents} <span className="num">{allMatches.length}</span>
+            </a>
+            <a href={href({ ...listRoute, keyOnly: true })} aria-current={keyOnly ? "page" : undefined}>
+              {TIMELINE.keyEvents} <span className="num">{keyMatches.length}</span>
+            </a>
+          </nav>
+        )}
+      </div>
       {point ? (
         <div className="tlp__scope tlp__scope--comparison">
           <strong>{point.title}{pair && `: ${doc.pair_labels[pair]}`}</strong>
@@ -284,7 +305,7 @@ export function TimelinePage({ route }: { route: Route }) {
           </p>
         </div>
       ) : <p className="page__lede">
-        {later ? TIMELINE.afterIntro(dayWords(essayDay), dayWords(doc.as_of)) : TIMELINE.intro(dayWords(doc.as_of))}
+        {later ? TIMELINE.afterIntro(dayWords(essayDay), dayWords(doc.as_of)) : keyOnly ? TIMELINE.keyIntro : TIMELINE.intro(dayWords(doc.as_of))}
       </p>}
 
       {/* One line: which dates the list follows, the kind of event, and a search. */}
@@ -292,17 +313,17 @@ export function TimelinePage({ route }: { route: Route }) {
         <input className="tlp__filter find" type="search" aria-label={TIMELINE.search} value={query} onChange={(e) => filterBy(e.target.value, kind)} placeholder={later ? TIMELINE.laterFilter : TIMELINE.filter} />
         {!point && accounts.length > 0 && (
           <nav className="tlp__mode" aria-label={TIMELINE.choose}>
-            <a aria-current={!later ? "page" : undefined} href={href({ view: "timeline", sentence, event: selected })}>
+            <a aria-current={!later ? "page" : undefined} href={href({ ...listRoute, later: false, event: selected })}>
               {TIMELINE.byEvent}
             </a>
             <a aria-current={later ? "page" : undefined}
-              href={href({ view: "timeline", later: true, sentence, event: selected && notes?.[selected] ? selected : undefined })}>
+              href={href({ ...listRoute, later: true, event: selected && notes?.[selected] ? selected : undefined })}>
               {TIMELINE.later}
             </a>
           </nav>
         )}
         {(counts.size > 1 || kind) && (
-          <div className="picks" role="group" aria-label="Kind of event">
+          <div className="picks" role="group" aria-label={TIMELINE.kindFilter}>
             <button type="button" aria-pressed={!kind} onClick={() => filterBy(query)}>{TIMELINE.allKinds}</button>
             {KINDS.filter((each) => each === kind || counts.has(each)).map((each) => (
               <button key={each} type="button" aria-pressed={kind === each} onClick={() => filterBy(query, kind === each ? undefined : each)}>
@@ -313,10 +334,10 @@ export function TimelinePage({ route }: { route: Route }) {
         )}
       </div>
 
-      {small ? whole && <p className="tlp__axis">{TIMELINE.axis}</p> : <Picture doc={doc} shown={shown} event={selected} featured={featured} sentence={sentence} whole={shown.length === doc.events.length} onClose={() => show(undefined)}
-        to={(id) => ({ view: "timeline", later, find: query, kind, sentence, row: point?.id, pair, event: id })} />}
+      {small ? whole && <p className="tlp__axis">{TIMELINE.axis}</p> : shown.length > 0 && <Picture doc={doc} shown={shown} event={selected} featured={featured} sentence={sentence} whole={shown.length === doc.events.length} onClose={() => show(undefined)}
+        keyOnly={keyOnly} to={(id) => ({ ...listRoute, event: id })} />}
 
-      {shown.length === 0 && <p className="tlp__empty">{later ? TIMELINE.emptyLater : TIMELINE.empty}</p>}
+      {shown.length === 0 && <p className="tlp__empty" role="status">{keyOnly ? TIMELINE.noKeys : later ? TIMELINE.emptyLater : TIMELINE.empty}</p>}
 
       <div className="tlp__list">
         {spans.map((span) => {

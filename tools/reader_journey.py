@@ -1265,6 +1265,44 @@ def check_timeline_lead(browser):
         page.locator(".tlp__lead").wait_for(state="detached")
         page.locator(".tlp__filter").clear()
         title.wait_for()
+        # The selection is a filter on the same chronology, including on touch screens.
+        toggle = page.locator(".tlp__selection a")
+        total, selected = [int(text) for text in toggle.locator(".num").all_text_contents()]
+        assert 0 < selected < total
+        if phone:
+            toggle.last.tap()
+        else:
+            toggle.last.press("Enter")
+        page.wait_for_url("**/#/timeline?key=1")
+        page.locator(".ev__reason").first.wait_for()
+        assert page.locator(".tlp .ev").count() == page.locator(".ev__reason").count() == selected
+        assert not page.locator(".tlp__lead, .ev[data-planned]").count()
+        if not phone:
+            assert page.locator("#tpic-events").get_attribute("aria-valuemax") == str(selected)
+        page.get_by_role("button", name="Actions", exact=True).click()
+        search = page.locator(".tlp__filter")
+        search.fill("eleven days")
+        pause = page.locator("#ev-e-2026-09-20-b")
+        pause.locator(".ev__head").click()
+        assert "key=1" in page.url and "kind=action" in page.url and "find=eleven+days" in page.url
+        page.reload()
+        pause.locator(".ev__body").wait_for()
+        assert toggle.last.get_attribute("aria-current") == "page"
+        search.fill("no matches for these words")
+        page.locator(".tlp__empty").wait_for()
+        assert toggle.last.locator(".num").inner_text() == "0"
+        search.clear()
+        page.get_by_role("button", name="All kinds", exact=True).click()
+        page.locator('.page__tools a[href*="later=1"]').click()
+        assert "key=1" in page.url
+        page.locator(".tlp__year--later .ev__reason").first.wait_for()
+        assert page.locator(".ev").count() == int(toggle.last.locator(".num").inner_text())
+        toggle.first.click()
+        assert "key=1" not in page.url and "later=1" in page.url
+        # A shared link to an unselected event must still show that event.
+        page.goto(URL + "/#/timeline?key=1&e=openai-gpt-ada-preview-2026-12-21")
+        page.locator("#ev-openai-gpt-ada-preview-2026-12-21[data-open]").wait_for()
+        assert "key=1" not in page.url
         page.close()
 
 

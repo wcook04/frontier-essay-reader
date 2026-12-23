@@ -19,7 +19,7 @@ SCHEMA = "frontier-reader.revision.v1"
 EDITORIAL_SCHEMA = "frontier-reader.editorial.v1"
 NOTE_FIELDS = ("heading", "text", "locator", "bears", "tells", "source_id", "url", "source_title", "publisher", "party", "date")
 EDITORIAL_FIELDS = {
-    "timeline_lead",
+    "timeline_lead", "key_events",
     "schema", "snapshots", "as_of", "sources", "sentences", "notes", "notes_revised", "events", "events_revised", "argument",
     "comparisons", "comparisons_added", "comparisons_merged", "comparison_order", "threads", "primer_text", "followups", "in_short", "sentence_readings", "event_readings", "moved",
 }
