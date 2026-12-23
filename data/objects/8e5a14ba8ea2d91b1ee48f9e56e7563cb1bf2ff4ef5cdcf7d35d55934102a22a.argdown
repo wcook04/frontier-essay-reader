@@ -1,0 +1,788 @@
+===
+title: "The argument of “People must remain in control of the future”"
+source:
+  essay: "People must remain in control of the future"
+  authors:
+    - "Sam Altman"
+    - "Greg Brockman"
+    - "OpenAI"
+  published: "2026-11-30"
+  address: "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+made-by:
+  site: "Frontier Essay Reader"
+  address: "https://wcook04.github.io/frontier-essay-reader/#/map"
+  date: "2026-12-23"
+  claims-and-arrows: "The claims, their titles and the arrows were written for this site with AI assistance."
+  sentences: "Every line marked quote is copied word for word from the essay, without the raised footnote numbers."
+  comments: "Every line marked site-comment is the site’s own comment and is not in the essay."
+main-claim: "People must stay in control of the future"
+relations:
+  supports: "This claim is a reason to believe the one it links to. Written +>."
+  motivates: "This claim is why the author wants what the other one proposes. Written +>."
+  carries_out: "This claim is a way of doing what the other one calls for. Written <+, because the other claim is a reason for this one."
+  part_of: "This claim is one part of what the other one proposes or names. Written <+, because accepting the other claim means accepting this one."
+  qualifies: "This claim limits the other one or adds a condition to it. The author holds both. Written _>, or -> where it is an objection the author reports."
+  illustrates: "This claim is an example of the other one. Written +>."
+  addresses: "This claim answers a concern that the other one raises. Written -> where the concern is itself a caveat or an objection. Elsewhere it is written <+, because the concern is a reason for the answer."
+  complements: "The two claims go together, and the link has no direction. Argdown has no sign for it."
+model:
+  removeTagsFromText: true
+selection:
+  excludeDisconnected: false
+===
+
+[People must stay in control of the future]: OpenAI’s core belief is that AI should maximise human empowerment and make sure people stay in control of the future. It gives this as both the reason to keep building AI and the reason to limit how far superintelligence gets ahead of people. #(Human agency and control) #(AI benefits and risk)
+{
+closeness: "The site’s summary of several passages in OpenAI’s essay."
+sentences:
+  - quote: "Our core belief is that AI should maximize human empowerment and ensure that people remain in control of the future."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-purpose.s01"
+  - quote: "This is both the reason to keep building AI and the reason to place limits on how capable superintelligence becomes relative to people."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-purpose.s02"
+  - quote: "We must preserve individual agency, freedom, and humanity’s control over its own future."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-benefits.s04"
+links:
+  - relation: "motivates"
+    to: "It is imperative to keep building smarter AI"
+    stated-by-author: true
+    reads: "OpenAI says its core belief, that AI should empower people and leave them in control, is the reason to keep building AI."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-purpose.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-purpose.s02"
+  - relation: "motivates"
+    to: "AI’s lead over people should be limited"
+    stated-by-author: true
+    reads: "OpenAI believes AI should empower people and leave them in control of the future. It gives that belief as the reason to limit how capable superintelligence becomes relative to people."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-purpose.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-purpose.s02"
+  - relation: "motivates"
+    to: "Human control comes before superintelligence"
+    stated-by-author: false
+    reads: "OpenAI believes people must stay in control of the future. So it says it would rather never build superintelligence than build it by giving up that control."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-purpose.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-commitment.s01"
+  - relation: "motivates"
+    to: "Labs should compete under shared standards"
+    stated-by-author: false
+    reads: "OpenAI wants people to stay in control. Having many competing companies and common standards could both help with that, though OpenAI doesn’t say so itself."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s05"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-purpose.s01"
+  - relation: "motivates"
+    to: "Each threshold needs proof of safeguards"
+    stated-by-author: false
+    reads: "OpenAI wants people to stay in control, and wants proof of safeguards at each threshold. The proof would serve that aim, though OpenAI doesn’t say so itself."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-purpose.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s01"
+compared-with:
+  - essay: "Amodei"
+    claim: "AI should slow down enough to be built safely"
+    how: "They agree: Keep building AI, within limits"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=benefit-and-control&pair=pace-frontier%3Eoa-human-control"
+  - essay: "Amodei"
+    claim: "Choices can reduce AI risk"
+    how: "They agree: People’s choices should shape AI"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=benefit-and-control&pair=risk-shapeable%3Eoa-human-control"
+}
+  +> [It is imperative to keep building smarter AI]
+  +> [AI’s lead over people should be limited]
+  +> [Human control comes before superintelligence]
+  +> [Labs should compete under shared standards]
+  +> [Each threshold needs proof of safeguards]
+
+[It is imperative to keep building smarter AI]: OpenAI says AI is already speeding up science, helping people start new businesses and find treatments, and strengthening national security. It believes it’s imperative to keep building smarter AI. One reason it gives is that AI should maximise human empowerment. #(Human agency and control) #(AI benefits and risk)
+{
+closeness: "The site’s summary of several passages in OpenAI’s essay."
+sentences:
+  - quote: "AI is already accelerating scientific discovery, enabling new businesses, helping us find treatments for diseases, and strengthening our national security—including our ability to defend against cyber threats."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-benefits.s01"
+  - quote: "We believe it is imperative to continue building smarter AI."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-benefits.s02"
+  - quote: "This is both the reason to keep building AI and the reason to place limits on how capable superintelligence becomes relative to people."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-purpose.s02"
+  - quote: "Our core belief is that AI should maximize human empowerment and ensure that people remain in control of the future."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-purpose.s01"
+compared-with:
+  - essay: "Amodei"
+    claim: "AI’s benefits are worth pursuing with care"
+    how: "They agree: AI’s benefits are a reason to continue"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=benefit-and-control&pair=ai-benefits%3Eoa-ai-benefits"
+}
+
+[AI’s lead over people should be limited]: OpenAI says there should be evolving limits on how smart superintelligence becomes relative to people. #(Human agency and control) #(Capability, thresholds and measurement) #(Testing and intervention)
+{
+closeness: "The site’s wording of one passage in OpenAI’s essay."
+site-comment: "OpenAI doesn’t say so outright, but a rule for the gap would need to say whose abilities count and how to compare them with an AI’s."
+sentences:
+  - quote: "First, there should be evolving limits on how smart superintelligence becomes relative to people."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s01"
+  - quote: "This is both the reason to keep building AI and the reason to place limits on how capable superintelligence becomes relative to people."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-purpose.s02"
+links:
+  - relation: "part_of"
+    to: "OpenAI proposes a limit and a safeguard test"
+    stated-by-author: true
+    reads: "The limit on AI’s lead over people is the first of OpenAI’s two principles."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-principles.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s02"
+compared-with:
+  - essay: "Amodei"
+    claim: "Models without safeguards could be blocked"
+    how: "Both want safeguards, OpenAI also wants a limit"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=safe-or-capped&pair=safety-gate-policy%3Eoa-human-relative-limit"
+  - essay: "Amodei"
+    claim: "People can gain time to test and secure AI"
+    how: "Only Amodei wants a wait so people have time to test"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=waiting-versus-capability&pair=review-time%3Eoa-human-relative-limit"
+}
+  <+ [OpenAI proposes a limit and a safeguard test]
+
+[Society must decide how far AI exceeds people]: OpenAI says that how far superintelligence should exceed human intelligence is one of the most consequential questions of our time. It says society must answer it. #(Human agency and control) #(Capability, thresholds and measurement)
+{
+closeness: "OpenAI says this almost word for word."
+site-comment: "OpenAI doesn’t say who would represent the people affected or how a lab would be made to follow the decision."
+sentences:
+  - quote: "Ultimately, determining how far superintelligence should exceed human intelligence is one of the most consequential questions of our time, and one that society must answer."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s03"
+  - quote: "But as we look ahead to superintelligence, we must make deliberate choices about the kind of world we want to build."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-benefits.s03"
+links:
+  - relation: "qualifies"
+    to: "AI’s lead over people should be limited"
+    stated-by-author: true
+    reads: "OpenAI proposes limits on how far AI gets ahead of people. It says society must decide how far superintelligence should exceed human intelligence."
+    site-comment: "The essay doesn’t mention a vote or a consultation through which society would decide."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s03"
+  - relation: "complements"
+    to: "Use perplexity alongside other tests"
+    stated-by-author: false
+    reads: "OpenAI says perplexity could help measure how capable a model is. It says society must answer the separate question of how far AI should exceed people."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s01"
+compared-with:
+  - essay: "Amodei"
+    claim: "Officials could halt unacceptably risky work"
+    how: "Each gives its own answer: Amodei names government, OpenAI says society"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=who-decides-the-limits&pair=blocking-authority%3Eoa-society-chooses-limit"
+}
+  _> [AI’s lead over people should be limited]
+
+[OpenAI uses three lenses on AI development]: OpenAI looks at AI development through commercial, national and human lenses. It says competition leads to progress, countries have a growing stake in the most capable systems, and people share an interest in developing superintelligence responsibly. #(Competition and common standards) #(Countries and coordination) #(Human agency and control)
+{
+closeness: "The site’s wording of one passage in OpenAI’s essay."
+site-comment: "OpenAI calls the lenses overlapping. One person can have an interest in all three."
+sentences:
+  - quote: "We look at AI development through three overlapping lenses: commercial, national, and human."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s01"
+  - quote: "From a commercial perspective, competition drives progress, gives people choice, and helps prevent a concentration of power."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s02"
+  - quote: "From a national perspective, countries have a growing stake in developing the most capable systems as vital to their security and competitiveness."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s03"
+  - quote: "And as we approach superintelligence, we have a shared interest in ensuring its responsible development."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s04"
+links:
+  - relation: "supports"
+    to: "Labs should compete under shared standards"
+    stated-by-author: true
+    reads: "OpenAI says developers must continue to compete commercially and nationally while working together to establish common standards for superintelligence."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s05"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s06"
+compared-with:
+  - essay: "Amodei"
+    claim: "Part of the lead can buy time for safety"
+    how: "They agree: Nations compete and share an interest in safety"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=compete-and-coordinate&pair=spend-a-lead%3Eoa-three-interests"
+}
+  +> [Labs should compete under shared standards]
+
+[Competition helps prevent concentrated power]: OpenAI argues that competition leads to progress, gives people choice and helps stop power becoming concentrated. It wants an industry in which many companies can succeed. #(Competition and common standards)
+{
+closeness: "The site’s wording of one passage in OpenAI’s essay."
+sentences:
+  - quote: "From a commercial perspective, competition drives progress, gives people choice, and helps prevent a concentration of power."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s02"
+  - quote: "We believe in a competitive AI ecosystem in which many companies can succeed, rather than a race in which one company should emerge as the sole winner."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s06"
+links:
+  - relation: "complements"
+    to: "Society must decide how far AI exceeds people"
+    stated-by-author: false
+    reads: "OpenAI says competition gives people a choice between companies. It says the question of how far AI should exceed people is one for society to answer."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s06"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s03"
+  - relation: "part_of"
+    to: "OpenAI uses three lenses on AI development"
+    stated-by-author: true
+    reads: "OpenAI says it looks at AI development through three lenses. Competition between companies is what it sees through the first, the commercial one."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s02"
+compared-with:
+  - essay: "Amodei"
+    claim: "Leading adds influence but speeds up AI"
+    how: "They want different things: Amodei values a lead, OpenAI wants many companies to succeed"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=competition-with-leaders&pair=leadership-tradeoff%3Eoa-competition-disperses-power"
+  - essay: "Amodei"
+    claim: "A company can encourage rivals to be safer"
+    how: "They want different things: Amodei uses competition for safety, OpenAI for choice"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=competition-with-leaders&pair=race-to-top%3Eoa-competition-disperses-power"
+}
+  <+ [OpenAI uses three lenses on AI development]
+
+[Countries have a growing stake in capable AI]: OpenAI says countries have a growing stake in developing the most capable systems, which it describes as vital to their security and competitiveness. #(Countries and coordination) #(Competition and common standards)
+{
+closeness: "OpenAI says this almost word for word."
+sentences:
+  - quote: "From a national perspective, countries have a growing stake in developing the most capable systems as vital to their security and competitiveness."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s03"
+links:
+  - relation: "part_of"
+    to: "OpenAI uses three lenses on AI development"
+    stated-by-author: true
+    reads: "OpenAI says it looks at AI development through three lenses. Countries’ growing stake in capable AI is what it sees through the second, the national one."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s03"
+compared-with:
+  - essay: "Amodei"
+    claim: "Controls and security will widen the lead"
+    how: "Only Amodei proposes export controls to widen a national lead"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=national-and-shared&pair=export-buffer%3Eoa-national-stakes"
+  - essay: "Amodei"
+    claim: "Domestic rules could help rivals catch up"
+    how: "They agree: Countries have reasons to stay ahead in AI"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=compete-and-coordinate&pair=geopolitical-objection%3Eoa-national-stakes"
+}
+  <+ [OpenAI uses three lenses on AI development]
+
+[Responsible development concerns everyone]: OpenAI says that as superintelligence gets closer, people share an interest in making sure it’s developed responsibly. #(Human agency and control) #(Countries and coordination)
+{
+closeness: "The site’s wording of one passage in OpenAI’s essay."
+site-comment: "OpenAI doesn’t say so outright, but people can share this interest even when their countries and companies want different competitors to win."
+sentences:
+  - quote: "And as we approach superintelligence, we have a shared interest in ensuring its responsible development."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s04"
+links:
+  - relation: "part_of"
+    to: "OpenAI uses three lenses on AI development"
+    stated-by-author: false
+    reads: "OpenAI names a human lens and doesn’t say which sentence describes it. We take it to be the shared interest in responsible development."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s04"
+compared-with:
+  - essay: "Amodei"
+    claim: "The US should pair China talks with controls"
+    how: "They agree: Rivals should still cooperate on safety"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=compete-and-coordinate&pair=coordinate-with-controls%3Eoa-shared-interest"
+}
+  <+ [OpenAI uses three lenses on AI development]
+
+[Labs should compete under shared standards]: OpenAI says AI developers must continue to compete commercially and nationally while working together to establish common standards for superintelligence. It believes in a competitive AI ecosystem in which many companies can succeed. #(Competition and common standards) #(Countries and coordination)
+{
+closeness: "The site’s wording of one passage in OpenAI’s essay."
+sentences:
+  - quote: "AI developers must continue to compete commercially and nationally while also working together to establish common standards for superintelligence."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s05"
+  - quote: "We believe in a competitive AI ecosystem in which many companies can succeed, rather than a race in which one company should emerge as the sole winner."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s06"
+compared-with:
+  - essay: "Amodei"
+    claim: "Law should bind every frontier developer"
+    how: "They want different things: Amodei wants a law, OpenAI shared standards"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=law-or-shared-standards&pair=common-rules%3Eoa-compete-coordinate"
+  - essay: "Amodei"
+    claim: "The industry can take safety steps voluntarily"
+    how: "They want different things: OpenAI asks labs to cooperate, Amodei wants law as well"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=law-or-shared-standards&pair=voluntary-coordination%3Eoa-compete-coordinate"
+}
+
+[OpenAI proposes a limit and a safeguard test]: OpenAI proposes two principles for shared standards. The first is that there should be evolving limits on how smart superintelligence becomes relative to people. The second is that labs should have to demonstrate sufficient safeguards before AI goes beyond each new capability threshold. #(Capability, thresholds and measurement) #(Human agency and control)
+{
+closeness: "The site’s summary of several passages in OpenAI’s essay."
+site-comment: "OpenAI doesn’t say so outright, but a lab could pass the safeguard check and still be stopped by the limit relative to people."
+sentences:
+  - quote: "We propose two principles for shaping such standards:"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-principles.s01"
+  - quote: "First, there should be evolving limits on how smart superintelligence becomes relative to people."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s01"
+  - quote: "Second, progress beyond successive capability thresholds should require demonstrating that sufficient safeguards are in place."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s01"
+links:
+  - relation: "carries_out"
+    to: "Labs should compete under shared standards"
+    stated-by-author: true
+    reads: "OpenAI proposes the two principles to shape the common standards it wants competing developers to establish."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s05"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-principles.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s01"
+compared-with:
+  - essay: "Amodei"
+    claim: "A research compute cap is another option"
+    how: "Amodei considers a compute cap, OpenAI a capability limit"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=safe-or-capped&pair=plain-cap-alternative%3Eoa-two-principles"
+  - essay: "Amodei"
+    claim: "Safety law needs at least five elements"
+    how: "They want different things: Amodei lists five principles, OpenAI two"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=law-or-shared-standards&pair=five-principles%3Eoa-two-principles"
+}
+  <+ [Labs should compete under shared standards]
+
+[Even aligned AI may exceed human control]: OpenAI warns that AI far beyond human understanding may also be beyond human control. It says this could happen even if developers succeed in building perfectly aligned AI. #(Human agency and control) #(Capability, thresholds and measurement)
+{
+closeness: "OpenAI says this almost word for word."
+sentences:
+  - quote: "Even if we succeed in building perfectly aligned AI, something vastly beyond our understanding may also be beyond our control."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s02"
+links:
+  - relation: "supports"
+    to: "AI’s lead over people should be limited"
+    stated-by-author: true
+    reads: "OpenAI says even perfectly aligned AI may be beyond our control if it is vastly beyond our understanding. So it proposes limiting how far AI gets ahead of people."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s02"
+compared-with:
+  - essay: "Amodei"
+    claim: "AI models can help improve their successors"
+    how: "Amodei warns of self-improving AI, OpenAI of AI we can’t follow"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=safe-or-capped&pair=research-feedback%3Eoa-understanding-control"
+}
+  +> [AI’s lead over people should be limited]
+
+[The limit on AI’s lead could change over time]: OpenAI says the limits on how far AI gets ahead of people can change over time. They could move as confidence in safety, security and alignment techniques increases and as human capabilities grow. #(Human agency and control) #(Capability, thresholds and measurement)
+{
+closeness: "The site’s wording of one passage in OpenAI’s essay."
+site-comment: "OpenAI doesn’t say how to tell whether human capabilities have grown enough."
+sentences:
+  - quote: "These limits can evolve as confidence in safety, security, and alignment techniques increases and as human capabilities grow."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s03"
+links:
+  - relation: "qualifies"
+    to: "AI’s lead over people should be limited"
+    stated-by-author: true
+    reads: "OpenAI wants limits on how far AI gets ahead of people. It says those limits can change as people’s abilities grow and confidence in safety techniques increases."
+    site-comment: "The essay gives no formula for when the limit should move."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s03"
+compared-with:
+  - essay: "Amodei"
+    claim: "Company trials can help shape lasting rules"
+    how: "Amodei expects Anthropic’s steps to change, OpenAI its limits"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=safe-or-capped&pair=prototypes-provisional%3Eoa-moving-limit"
+}
+  _> [AI’s lead over people should be limited]
+
+[Each threshold needs proof of safeguards]: OpenAI says labs should have to demonstrate that they have sufficient safeguards before AI goes beyond each new capability threshold. #(Capability, thresholds and measurement) #(Competition and common standards)
+{
+closeness: "The site’s wording of one passage in OpenAI’s essay."
+site-comment: "OpenAI doesn’t say what evidence would count as sufficient."
+sentences:
+  - quote: "Second, progress beyond successive capability thresholds should require demonstrating that sufficient safeguards are in place."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s01"
+links:
+  - relation: "complements"
+    to: "AI’s lead over people should be limited"
+    stated-by-author: true
+    reads: "OpenAI proposes two principles for shared standards. One is a limit on how far AI gets ahead of people. The other is proof of safeguards at each capability threshold."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-principles.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s01"
+  - relation: "part_of"
+    to: "OpenAI proposes a limit and a safeguard test"
+    stated-by-author: true
+    reads: "Proof of safeguards at each threshold is the second of OpenAI’s two principles."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-principles.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s01"
+compared-with:
+  - essay: "Amodei"
+    claim: "Labs should wait before new models improve AI"
+    how: "Only Amodei asks for a fixed wait as well as safeguards"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=waiting-versus-capability&pair=waiting-period-policy%3Eoa-safeguards-first"
+  - essay: "Amodei"
+    claim: "Models without safeguards could be blocked"
+    how: "They agree: Safeguards must be in place at each threshold"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=conditioning-progress&pair=safety-gate-policy%3Eoa-safeguards-first"
+  - essay: "Amodei"
+    claim: "Sensitive evidence should go to reviewers"
+    how: "Only Amodei says who would see the sensitive details"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=outside-checkers&pair=sensitive-review%3Eoa-safeguards-first"
+  - essay: "Amodei"
+    claim: "Anthropic will try a 14-day research wait"
+    how: "Only Amodei describes a 14-day wait after training"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=waiting-versus-capability&pair=fourteen-days-example%3Eoa-safeguards-first"
+  - essay: "Amodei"
+    claim: "Safety work could be exempt from the wait"
+    how: "Only Amodei allows safety work during the wait"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=waiting-versus-capability&pair=safety-work-exception%3Eoa-safeguards-first"
+  - essay: "Amodei"
+    claim: "An officer approves Anthropic’s risk reports"
+    how: "Only Amodei names who approves the risk reports"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=outside-checkers&pair=internal-assessment-example%3Eoa-safeguards-first"
+  - essay: "Amodei"
+    claim: "Unreleased models can still create risks"
+    how: "They agree: Safety checks come before further progress"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=conditioning-progress&pair=internal-exposure%3Eoa-safeguards-first"
+}
+  <+ [OpenAI proposes a limit and a safeguard test]
+
+[Caution can carry a competitive cost]: OpenAI says shared safety standards are essential if progress is to continue without putting more cautious developers at a competitive disadvantage. It says pausing some of its own training in September came at a real competitive cost. #(Capability, thresholds and measurement) #(Competition and common standards) #(Company actions and what followed)
+{
+closeness: "The site’s summary of several passages in OpenAI’s essay."
+site-comment: "OpenAI doesn’t spell out how this happens. A lab can lose ground while it checks a safeguard if a rival skips the check."
+sentences:
+  - quote: "Shared safety standards are essential to ensuring that progress can continue without putting those who exercise greater caution at a competitive disadvantage."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s02"
+  - quote: "That’s why shared standards are so important."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s03"
+  - quote: "For example, in September, we paused training and evaluation of our most capable models to undertake safety and security work, at a real competitive cost to OpenAI."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s02"
+links:
+  - relation: "supports"
+    to: "Labs should compete under shared standards"
+    stated-by-author: true
+    reads: "OpenAI wants common standards so a lab that takes precautions faces less risk of losing ground to rivals."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s05"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s03"
+compared-with:
+  - essay: "Amodei"
+    claim: "Applicants can reward a responsible practice"
+    how: "They want different things: Amodei says caution attracts staff, OpenAI says it loses ground"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=competition-with-leaders&pair=hiring-pressure%3Eoa-competitive-pressure"
+  - essay: "Amodei"
+    claim: "One unsafe company can endanger the public"
+    how: "They agree: One company’s caution isn’t enough"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=cautious-companies&pair=single-company-defection%3Eoa-competitive-pressure"
+  - essay: "Amodei"
+    claim: "Anthropic says it postponed a training run"
+    how: "They agree: Waiting has a competitive cost"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=cautious-companies&pair=six-week-delay-example%3Eoa-competitive-pressure"
+}
+  +> [Labs should compete under shared standards]
+
+[Standards must allow for different approaches]: OpenAI says shared standards must allow for different technical approaches, give third parties as little chance as possible to misuse them, and be applied consistently. It accepts that interpreting them will always take some judgement. #(Testing and intervention) #(Capability, thresholds and measurement)
+{
+closeness: "OpenAI says this almost word for word."
+site-comment: "OpenAI doesn’t say so outright, but a reviewer would have to consider how much protection each approach offers."
+sentences:
+  - quote: "These standards must be designed to accommodate different technical approaches, minimize opportunities for misuse by third parties, and promote consistent application, while recognizing that their interpretation will inevitably require some degree of judgment."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s03"
+links:
+  - relation: "qualifies"
+    to: "Each threshold needs proof of safeguards"
+    stated-by-author: true
+    reads: "OpenAI wants labs to demonstrate their safeguards at each threshold. It says the shared standards must accommodate different technical approaches and minimise misuse by third parties."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s03"
+compared-with:
+  - essay: "Amodei"
+    claim: "Safety law needs at least five elements"
+    how: "They want different things: Amodei lists legal duties, OpenAI says how standards should work"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=law-or-shared-standards&pair=five-principles%3Eoa-standard-design"
+  - essay: "Amodei"
+    claim: "Government or licensed bodies should test AI"
+    how: "Amodei says who would test models, OpenAI doesn’t"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=applying-safety-rules&pair=independent-audit-policy%3Eoa-standard-design"
+  - essay: "Amodei"
+    claim: "Officials could halt unacceptably risky work"
+    how: "Amodei wants a clear process, OpenAI expects judgement calls"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=applying-safety-rules&pair=blocking-authority%3Eoa-standard-design"
+  - essay: "Amodei"
+    claim: "Anthropic has begun algorithm safety reviews"
+    how: "Anthropic reviews algorithms, OpenAI allows varied methods"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=applying-safety-rules&pair=safety-review-methods%3Eoa-standard-design"
+}
+  _> [Each threshold needs proof of safeguards]
+
+[Use perplexity alongside other tests]: OpenAI calls perplexity its closest approximation of model IQ. It currently believes that perplexity, used alongside other evaluations, offers the most promising basis for shared standards based on capability thresholds. #(Capability, thresholds and measurement) #(Testing and intervention) #(Company actions and what followed) #(Competition and common standards)
+{
+closeness: "OpenAI says this almost word for word."
+site-comment: "OpenAI doesn’t explain the term here. Perplexity measures how well a model predicts text, and the score alone can’t show that the next step is safe."
+sentences:
+  - quote: "We currently believe that perplexity—our closest approximation of model IQ—used alongside other evaluations offers the most promising basis for establishing shared standards based on capability thresholds."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s01"
+links:
+  - relation: "complements"
+    to: "The first threshold should test monitorability"
+    stated-by-author: false
+    reads: "OpenAI would use perplexity with other tests to help set capability thresholds. It wants the check at the first threshold to focus on how well a model can be monitored."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s02"
+  - relation: "carries_out"
+    to: "Each threshold needs proof of safeguards"
+    stated-by-author: true
+    reads: "OpenAI wants proof of safeguards at each capability threshold. It currently believes perplexity, used alongside other tests, is the most promising basis for standards built on those thresholds."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s01"
+compared-with:
+  - essay: "Amodei"
+    claim: "Capability measures could guide pacing rules"
+    how: "Each gives its own answer: OpenAI proposes a perplexity score, Amodei calls it one step"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=perplexity-as-input&pair=measurement-open%3Eoa-perplexity-plus"
+  - essay: "Amodei"
+    claim: "AI models can help improve their successors"
+    how: "Each gives its own answer: Amodei describes AI helping to build AI, OpenAI a test score"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=perplexity-as-input&pair=research-feedback%3Eoa-perplexity-plus"
+}
+  <+ [Each threshold needs proof of safeguards]
+
+[Models have become harder to monitor]: OpenAI says models have become increasingly difficult to monitor as they have grown more capable. #(Testing and intervention) #(Human agency and control)
+{
+closeness: "OpenAI says this almost word for word."
+site-comment: "OpenAI doesn’t say so here, but whether a monitor can catch a mistake depends partly on what evidence it can inspect."
+sentences:
+  - quote: "Because models have become increasingly difficult to monitor as they have grown more capable, we believe the criteria for proceeding beyond the first threshold should focus on monitorability."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s02"
+links:
+  - relation: "motivates"
+    to: "The first threshold should test monitorability"
+    stated-by-author: true
+    reads: "OpenAI says models have become harder to monitor as they have grown more capable. It gives that as its reason for focusing the first threshold on monitorability."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s02"
+compared-with:
+  - essay: "Amodei"
+    claim: "Anthropic limited one model’s internal use"
+    how: "They want different things: Anthropic limited one model, OpenAI says monitoring got harder"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control&pair=internal-rollout%3Eoa-monitoring-trend"
+  - essay: "Amodei"
+    claim: "Choices can reduce AI risk"
+    how: "They want different things: Amodei wants to look inside models, OpenAI finds that harder"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control&pair=risk-shapeable%3Eoa-monitoring-trend"
+}
+  +> [The first threshold should test monitorability]
+
+[The first threshold should test monitorability]: OpenAI believes the criteria for going beyond the first capability threshold should focus on how well a model can be monitored. Its reason is that models have become harder to monitor as they’ve grown more capable. #(Capability, thresholds and measurement) #(Testing and intervention)
+{
+closeness: "OpenAI says this almost word for word."
+site-comment: "OpenAI doesn’t say which monitor to use, which tasks to test it on or how many errors would be acceptable."
+sentences:
+  - quote: "Because models have become increasingly difficult to monitor as they have grown more capable, we believe the criteria for proceeding beyond the first threshold should focus on monitorability."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s02"
+links:
+  - relation: "addresses"
+    to: "Even aligned AI may exceed human control"
+    stated-by-author: false
+    reads: "OpenAI says AI vastly beyond our understanding may be beyond our control. Monitoring is one way for people to see what a system is doing when they can’t fully understand it."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s02"
+  - relation: "part_of"
+    to: "Each threshold needs proof of safeguards"
+    stated-by-author: true
+    reads: "OpenAI wants proof of safeguards at each capability threshold. It wants the criteria for passing the first one to focus on monitorability."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-safeguards.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s02"
+compared-with:
+  - essay: "Amodei"
+    claim: "Outside evaluators should see internal work"
+    how: "Only Amodei asks for evaluators inside each company"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=outside-checkers&pair=evaluator-policy%3Eoa-monitorability"
+  - essay: "Amodei"
+    claim: "Anthropic has begun algorithm safety reviews"
+    how: "They want different things: Anthropic reviews algorithms, OpenAI sets a threshold check"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control&pair=safety-review-methods%3Eoa-monitorability"
+  - essay: "Amodei"
+    claim: "Labs should assess risk and report incidents"
+    how: "They want different things: Amodei requires a report, OpenAI a monitoring check"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control&pair=risk-assessment-policy%3Eoa-monitorability"
+  - essay: "Amodei"
+    claim: "Models without safeguards could be blocked"
+    how: "They agree: A model must meet requirements at a threshold"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=conditioning-progress&pair=safety-gate-policy%3Eoa-monitorability"
+}
+  <+ [Even aligned AI may exceed human control]
+  <+ [Each threshold needs proof of safeguards]
+
+[OpenAI decides without knowing rival standards]: OpenAI says it increasingly makes important safety decisions without knowing whether other labs work to comparable standards. It gives this as a reason why shared standards matter so much. #(Competition and common standards) #(Testing and intervention)
+{
+closeness: "The site’s wording of one passage in OpenAI’s essay."
+site-comment: "OpenAI doesn’t say so outright, but a lab’s published policy wouldn’t show what the lab actually decided under it."
+sentences:
+  - quote: "Increasingly, we find ourselves making consequential safety decisions without knowing whether other labs are operating according to comparable standards."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s01"
+  - quote: "That’s why shared standards are so important."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s03"
+links:
+  - relation: "motivates"
+    to: "Labs should compete under shared standards"
+    stated-by-author: true
+    reads: "OpenAI says it increasingly makes safety decisions without knowing whether other labs operate to comparable standards. It gives that as a reason why shared standards are important."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s05"
+  - relation: "complements"
+    to: "OpenAI decided to publish its perplexity trend"
+    stated-by-author: false
+    reads: "OpenAI doesn’t know whether other labs operate to comparable standards. Its published perplexity scores let labs compare progress, and don’t show which safety standards each lab follows."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s04"
+compared-with:
+  - essay: "Amodei"
+    claim: "Safety claims need outside scrutiny"
+    how: "Only Amodei wants outsiders to check safety claims"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=outside-checkers&pair=public-trust%3Eoa-comparable-practice"
+  - essay: "Amodei"
+    claim: "Anthropic says evaluator access has begun"
+    how: "Only Amodei reports giving outside evaluators access"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=outside-checkers&pair=embedded-access-example%3Eoa-comparable-practice"
+  - essay: "Amodei"
+    claim: "Sensitive evidence should go to reviewers"
+    how: "Amodei wants details shared, OpenAI can’t see rivals’ standards"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=outside-checkers&pair=sensitive-review%3Eoa-comparable-practice"
+}
+  +> [Labs should compete under shared standards]
+
+[OpenAI says it paused training in September]: OpenAI says it paused training and evaluation of its most capable models in September to do safety and security work. It says this came at a real competitive cost. #(Company actions and what followed) #(Competition and common standards)
+{
+closeness: "OpenAI says this almost word for word."
+site-comment: "OpenAI doesn’t estimate how much ground it lost to rivals."
+sentences:
+  - quote: "For example, in September, we paused training and evaluation of our most capable models to undertake safety and security work, at a real competitive cost to OpenAI."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s02"
+links:
+  - relation: "illustrates"
+    to: "Caution can carry a competitive cost"
+    stated-by-author: true
+    reads: "OpenAI says its September pause came at a real competitive cost."
+    site-comment: "OpenAI gives no estimate of the cost."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s03"
+  - relation: "illustrates"
+    to: "OpenAI decides without knowing rival standards"
+    stated-by-author: true
+    reads: "OpenAI gives its costly September pause as an example of a safety decision made without knowing whether other labs operate to comparable standards."
+    site-comment: "The essay doesn’t say whether other labs were more or less cautious."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s02"
+compared-with:
+  - essay: "Amodei"
+    claim: "Anthropic limited one model’s internal use"
+    how: "Each gives its own answer: Anthropic limited use, OpenAI paused training"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses&pair=internal-rollout%3Eoa-september-pause"
+  - essay: "Amodei"
+    claim: "Anthropic says it postponed a training run"
+    how: "Each gives its own answer: Anthropic delayed a start, OpenAI paused training"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses&pair=six-week-delay-example%3Eoa-september-pause"
+  - essay: "Amodei"
+    claim: "Anthropic will try a 14-day research wait"
+    how: "Each gives its own answer: Anthropic will wait after every model, OpenAI paused once"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses&pair=fourteen-days-example%3Eoa-september-pause"
+  - essay: "Amodei"
+    claim: "Anthropic says it held back public launches"
+    how: "Each gives its own answer: Anthropic held back launches, OpenAI paused training"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses&pair=release-delay-example%3Eoa-september-pause"
+  - essay: "Amodei"
+    claim: "Smaller research continues during the delay"
+    how: "Each gives its own answer: Only Amodei says which research continues during a delay"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses&pair=smaller-research-continues%3Eoa-september-pause"
+}
+  +> [Caution can carry a competitive cost]
+  +> [OpenAI decides without knowing rival standards]
+
+[OpenAI decided to publish its perplexity trend]: OpenAI says it decided to publish its perplexity progress over time, despite its competitive sensitivity. It calls this a concrete step to help establish a shared measure of AI progress. #(Company actions and what followed) #(Testing and intervention)
+{
+closeness: "OpenAI says this almost word for word."
+site-comment: "OpenAI doesn’t say so outright, but other labs can study the figures as they work out how to measure progress together."
+sentences:
+  - quote: "We decided to publish our perplexity progress over time, despite its competitive sensitivity, as a concrete step to help establish a shared measure of AI progress."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s04"
+links:
+  - relation: "carries_out"
+    to: "Use perplexity alongside other tests"
+    stated-by-author: true
+    reads: "OpenAI calls publishing its perplexity progress a concrete step to help establish a shared measure of AI progress."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s04"
+compared-with:
+  - essay: "Amodei"
+    claim: "Capability measures could guide pacing rules"
+    how: "Each gives its own answer: OpenAI publishes a measure, Anthropic may release its own"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=perplexity-as-input&pair=measurement-open%3Eoa-publish-loss"
+  - essay: "Amodei"
+    claim: "The public should see what Anthropic decides"
+    how: "Amodei promises updates, OpenAI publishes a measure"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=outside-checkers&pair=public-account%3Eoa-publish-loss"
+  - essay: "Amodei"
+    claim: "Faster progress makes trade-offs more acute"
+    how: "Each gives its own answer: Amodei describes faster progress, OpenAI publishes a measure"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=perplexity-as-input&pair=speed-pressure%3Eoa-publish-loss"
+}
+  <+ [Use perplexity alongside other tests]
+
+[Frontier labs should commit to human control]: OpenAI says it would rather never build superintelligence than build it in a way that surrenders human control of the future. It says every frontier lab should be willing to make this commitment. #(Human agency and control) #(Competition and common standards)
+{
+closeness: "The site’s wording of one passage in OpenAI’s essay."
+site-comment: "OpenAI doesn’t say who would make labs keep this commitment."
+sentences:
+  - quote: "This is a commitment every frontier lab should be willing to make."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-commitment.s02"
+  - quote: "We would rather never build superintelligence than build it in a way that surrenders humanity’s control over its own future."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-commitment.s01"
+compared-with:
+  - essay: "Amodei"
+    claim: "One unsafe company can endanger the public"
+    how: "They want different things: Amodei wants law, OpenAI asks every lab to commit"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=law-or-shared-standards&pair=single-company-defection%3Eoa-shared-pledge"
+}
+
+[Human control comes before superintelligence]: OpenAI says it would rather never build superintelligence than build it in a way that surrenders humanity’s control over its own future. #(Human agency and control)
+{
+closeness: "The site’s wording of one passage in OpenAI’s essay."
+site-comment: "OpenAI doesn’t draw this line itself, but pausing for a while to fix a particular problem is a different decision from never building superintelligence."
+sentences:
+  - quote: "We would rather never build superintelligence than build it in a way that surrenders humanity’s control over its own future."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-commitment.s01"
+links:
+  - relation: "qualifies"
+    to: "It is imperative to keep building smarter AI"
+    stated-by-author: false
+    reads: "OpenAI says it’s imperative to keep building smarter AI. It also says it would rather never build superintelligence than give up human control."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-benefits.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-commitment.s01"
+  - relation: "illustrates"
+    to: "Frontier labs should commit to human control"
+    stated-by-author: true
+    reads: "OpenAI says it would rather never build superintelligence than give up human control. It says every frontier lab should be willing to make the same commitment."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-commitment.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-commitment.s02"
+compared-with:
+  - essay: "Amodei"
+    claim: "Anthropic would stop if it saw no safe path"
+    how: "Each gives its own answer: Amodei would stop if AI can’t be safe, OpenAI if control is lost"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=when-to-stop&pair=conditional-stop%3Eoa-conditional-stop"
+}
+  _> [It is imperative to keep building smarter AI]
+  +> [Frontier labs should commit to human control]

@@ -1,0 +1,1777 @@
+===
+title: "The argument of “We Must Pace the Frontier, Part 2”"
+source:
+  essay: "We Must Pace the Frontier, Part 2"
+  authors:
+    - "Dario Amodei"
+  published: "2026-11-30"
+  address: "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+made-by:
+  site: "Frontier Essay Reader"
+  address: "https://wcook04.github.io/frontier-essay-reader/#/map"
+  date: "2026-12-23"
+  claims-and-arrows: "The claims, their titles and the arrows were written for this site with AI assistance."
+  sentences: "Every line marked quote is copied word for word from the essay, without the raised footnote numbers."
+  comments: "Every line marked site-comment is the site’s own comment and is not in the essay."
+main-claim: "AI should slow down enough to be built safely"
+relations:
+  supports: "This claim is a reason to believe the one it links to. Written +>."
+  motivates: "This claim is why the author wants what the other one proposes. Written +>."
+  carries_out: "This claim is a way of doing what the other one calls for. Written <+, because the other claim is a reason for this one."
+  part_of: "This claim is one part of what the other one proposes or names. Written <+, because accepting the other claim means accepting this one."
+  qualifies: "This claim limits the other one or adds a condition to it. The author holds both. Written _>, or -> where it is an objection the author reports."
+  illustrates: "This claim is an example of the other one. Written +>."
+  addresses: "This claim answers a concern that the other one raises. Written -> where the concern is itself a caveat or an objection. Elsewhere it is written <+, because the concern is a reason for the answer."
+  complements: "The two claims go together, and the link has no direction. Argdown has no sign for it."
+model:
+  removeTagsFromText: true
+selection:
+  excludeDisconnected: false
+===
+
+[AI should slow down enough to be built safely]: Amodei wants AI development to continue, but slowly enough to be done safely. He proposes waiting periods, and blocks on training or deployment until the required safeguards are in place. #(AI benefits and risk)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "I am, however, convinced that at this most treacherous stretch of the journey, we need to not only steer in the right direction, but also slow down enough to navigate it safely."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s04"
+  - quote: "I continue to think that stopping or pausing AI development is both infeasible and undesirable — we must not allow authoritarian states to build AI first, there are great benefits to AI, and I believe it is possible to build AI safely (if we ever came to believe differently, we would stop)."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s03"
+  - quote: "A promising proposal for doing so is to impose a “waiting period” — set at perhaps 60 to 90 days initially, with discretion for a qualified agency (see below) to increase it substantially — during which a frontier AI model with significantly greater capabilities cannot be used to enhance the capabilities of future frontier AI models."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s07"
+  - quote: "To implement (b), legislation could direct a qualified agency (such as CAISSI) to implement a set of capability thresholds and safety/security requirements, and block the training or deployment of models which don’t meet these requirements."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s04"
+compared-with:
+  - essay: "OpenAI"
+    claim: "People must stay in control of the future"
+    how: "They agree: Keep building AI, within limits"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=benefit-and-control&pair=pace-frontier%3Eoa-human-control"
+}
+
+[AI’s benefits are worth pursuing with care]: Amodei expects AI to improve medicine, science and people’s lives. He wants to keep developing it for those benefits, and says that takes extraordinary care. #(AI benefits and risk)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "But I quickly came to understand that while these benefits were going to be at least as incredible as I imagined — in medicine, science, poverty reduction, and the quality of human life — AI would also bring serious risks."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/personal-motivation.s03"
+  - quote: "We remain committed to a future of abundance, empowerment, and medical and scientific wonders, and believe this future can be achieved with AI."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/public-updates.s02"
+  - quote: "I continue to think that stopping or pausing AI development is both infeasible and undesirable — we must not allow authoritarian states to build AI first, there are great benefits to AI, and I believe it is possible to build AI safely (if we ever came to believe differently, we would stop)."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s03"
+  - quote: "But in order to achieve that future, we must build with extraordinary care."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/public-updates.s03"
+  - quote: "I started my career as a biologist, hoping to find better treatments for major diseases, including those which had affected my family and me."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/personal-motivation.s01"
+  - quote: "I joined the field of AI in 2014 because progress I had seen at the time convinced me that AI would eventually be the most effective way to accelerate these biomedical efforts."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/personal-motivation.s02"
+  - quote: "I realized that AI would, by capturing the incredible power of cognition, be capable of bringing about great good and great ill (much like the human mind itself)."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/personal-motivation.s04"
+links:
+  - relation: "motivates"
+    to: "AI should slow down enough to be built safely"
+    stated-by-author: true
+    reads: "Amodei wants AI’s benefits and says achieving them requires building with extraordinary care."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/personal-motivation.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/public-updates.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/public-updates.s03"
+compared-with:
+  - essay: "OpenAI"
+    claim: "It is imperative to keep building smarter AI"
+    how: "They agree: AI’s benefits are a reason to continue"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=benefit-and-control&pair=ai-benefits%3Eoa-ai-benefits"
+}
+  +> [AI should slow down enough to be built safely]
+
+[Choices can reduce AI risk]: Amodei argues that AI risk depends on how developers build models and how societies govern them. He says developers can reduce the danger through better safeguards, better testing and decisions about when to go ahead. #(AI benefits and risk)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "Part of the answer I came to is: the risks of AI depend heavily on the choices made by the people who build it, and the societies that govern it."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-is-shaped.s01"
+  - quote: "The size of the risks was instead something we could change with our actions, so the question was not just whether to build AI, but also how we should do so."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-is-shaped.s04"
+  - quote: "Whether an AI system can be misused to carry out a cyberattack or build a biological weapon depends on what safeguards its developers put in place, and how they test them."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-levers.s02"
+  - quote: "Whether we lose control of a model depends on how carefully it is trained, how well we can look inside it to see what it is actually doing, and whether its developers are willing (or required) to hold it back when something looks wrong."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-levers.s03"
+  - quote: "As is the case today, people back then sometimes asked whether AI’s benefits were worth its risks, or imagined that building AI was like rolling a set of grim cosmic dice, with some fixed, random probability of disaster."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-is-shaped.s02"
+  - quote: "As early as 2016, long before Anthropic was founded, I got involved in work trying to understand and address AI’s risks — but the lack of easy answers made more urgent the basic, haunting question of whether to work in the field at all."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/personal-motivation.s05"
+  - quote: "I believed this was fundamentally the wrong way to look at the situation."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-is-shaped.s03"
+  - quote: "In a world with a sizable number of actors that can build powerful AI, the “how” matters enormously."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-levers.s01"
+links:
+  - relation: "supports"
+    to: "AI should slow down enough to be built safely"
+    stated-by-author: false
+    reads: "Amodei says AI’s risks depend heavily on the choices people make. Slowing down enough to build AI safely is one of the choices he asks for."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-is-shaped.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-levers.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s04"
+  - relation: "motivates"
+    to: "A company can encourage rivals to be safer"
+    stated-by-author: true
+    reads: "Amodei believes people’s choices can reduce AI’s risks. So he wants companies to show that safer practices work, so that others adopt them."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-is-shaped.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-levers.s06"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s03"
+compared-with:
+  - essay: "OpenAI"
+    claim: "People must stay in control of the future"
+    how: "They agree: People’s choices should shape AI"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=benefit-and-control&pair=risk-shapeable%3Eoa-human-control"
+  - essay: "OpenAI"
+    claim: "Models have become harder to monitor"
+    how: "They want different things: Amodei wants to look inside models, OpenAI finds that harder"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control&pair=risk-shapeable%3Eoa-monitoring-trend"
+}
+  +> [AI should slow down enough to be built safely]
+  +> [A company can encourage rivals to be safer]
+
+[AI can help people find and fix faults]: Amodei expects AI to help defend against AI that’s built carelessly or used maliciously. He says Anthropic has found and fixed over 18,000 security issues in its own systems. It’s also working to replace as much third-party software as it can with software it builds itself. #(AI benefits and risk) #(Risk assessments and disclosure)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "Not only that, but the same AI systems, pointed in the right direction, are likely to be among our best tools for defending against AI that’s built carelessly or used maliciously."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-levers.s04"
+  - quote: "We have found and fixed over 18,000 security issues in Anthropic’s internal systems."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/defensive-security-fixes.s01"
+  - quote: "This may sound like a lot, or like we were unusually insecure before, but this is in fact representative of what AI-driven vulnerability discovery is finding across the industry, and we are determined to rapidly use our best models to find and fix vulnerabilities."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/defensive-security-fixes.s02"
+  - quote: "We are currently working to replace as many third-party dependencies as we can with internally built software, the secure construction of which has been sped up by Claude."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/software-dependencies.s01"
+links:
+  - relation: "supports"
+    to: "Choices can reduce AI risk"
+    stated-by-author: true
+    reads: "Amodei says AI pointed in the right direction is likely to be among our best tools for defending against careless or malicious AI. Using it that way is one choice that reduces risk."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-is-shaped.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-levers.s04"
+}
+  +> [Choices can reduce AI risk]
+
+[Right choices can make AI risks very small]: Amodei believes the right development and governance choices can make AI risks very small. He also says risk can never be reduced to precisely zero. #(AI benefits and risk)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "But with the right choices, we can make them very small."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-levers.s06"
+  - quote: "As with anything in life, we can never reduce risks to precisely zero."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-levers.s05"
+links:
+  - relation: "motivates"
+    to: "AI should slow down enough to be built safely"
+    stated-by-author: false
+    reads: "Amodei believes the right choices can make AI’s risks very small. That is part of why he wants to keep building it, with care."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-levers.s06"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s04"
+}
+  +> [AI should slow down enough to be built safely]
+
+[A company can encourage rivals to be safer]: Amodei argues that a company can encourage rivals to adopt safer practices by publishing its methods and attracting people who value safety. Rivals may follow because they’re recruiting staff, competing for customers or facing public scrutiny. #(Competition and common standards)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "This view suggested to me a theory of change which ultimately led to the founding of Anthropic: that we could help the world realize AI’s extraordinary benefits and greatly reduce the risk, not just for the models built by our company but for everyone in the industry."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s01"
+  - quote: "We’d do so by building the technology carefully and making the right choices along the way — developing strong technical methods for shaping the AI’s behavior and strong safeguards for preventing its misuse, making thoughtful governance decisions to ensure we build it at the pace needed to get it right, and advocating carefully for appropriate societal guardrails."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s02"
+  - quote: "This would lead to what I’ve called a “Race to the Top” on safety: technical safety innovations, once published, could be adopted by other companies; responsible practices would inspire the best talent and encourage other companies to match us; and the sharing of detailed analyses of risks with the public would improve the quality of societal oversight."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s03"
+  - quote: "To be clear, the Race to the Top does not mean rushing to build safe AI faster than others can build unsafe AI."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/competition-mechanism.s01"
+  - quote: "It means showing by example that responsible practices are possible, and using market-like forces to induce them in the rest of the industry as well."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/competition-mechanism.s02"
+  - quote: "Somewhat like Adam Smith’s invisible hand, these effects often happen implicitly and in a decentralized manner (and thus people underestimate them), but they are in fact very strong."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/competition-mechanism.s07"
+  - quote: "Although commercial competition driving a race to the bottom is very real, the Race to the Top is a powerful way to counteract it."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/competition-mechanism.s08"
+  - quote: "Sometimes there is also a similar dynamic for customers, or for media."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/competition-mechanism.s06"
+links:
+  - relation: "supports"
+    to: "Anthropic could reduce overall risk from AI"
+    stated-by-author: true
+    reads: "Amodei says a company that encourages rivals to be safer could reduce the overall risk from AI."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s04"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Competition helps prevent concentrated power"
+    how: "They want different things: Amodei uses competition for safety, OpenAI for choice"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=competition-with-leaders&pair=race-to-top%3Eoa-competition-disperses-power"
+}
+  +> [Anthropic could reduce overall risk from AI]
+
+[Anthropic could reduce overall risk from AI]: Amodei argues that AI could be less risky overall with Anthropic than if Anthropic didn’t exist. It would follow responsible practices and share its safety methods and risk analyses, and other companies could copy them. He also says that being ahead speeds up the field. #(AI benefits and risk) #(Competition and common standards)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+site-comment: "Amodei doesn’t put it this way, but the safeguards other companies adopt would have to outweigh any extra speed."
+sentences:
+  - quote: "If our company operated in this way, we could reduce the overall risk from AI compared to what it would be if we didn’t exist."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s04"
+  - quote: "There is a real tension here: the Race to the Top works better if you are the leading company, because you can pull others upward with more force — but being ahead also accelerates the field."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s01"
+  - quote: "This would lead to what I’ve called a “Race to the Top” on safety: technical safety innovations, once published, could be adopted by other companies; responsible practices would inspire the best talent and encourage other companies to match us; and the sharing of detailed analyses of risks with the public would improve the quality of societal oversight."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s03"
+links:
+  - relation: "motivates"
+    to: "AI should slow down enough to be built safely"
+    stated-by-author: false
+    reads: "Amodei wants Anthropic to reduce the overall risk from AI. A slower pace would give other companies time to adopt the same safeguards."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s04"
+}
+  +> [AI should slow down enough to be built safely]
+
+[Applicants can reward a responsible practice]: When someone joins Anthropic because of a responsible or positive practice, Amodei asks them to tell the companies they turned down. He says that once a few have done so, other companies almost always become much more interested in the practice. #(Competition and common standards)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+site-comment: "Amodei doesn’t say so outright, but a rival would still have to adopt the practice for it to spread."
+sentences:
+  - quote: "Since founding Anthropic, we have recruited thousands of candidates, and many joined because we were known for some responsible or positive practice X."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/competition-mechanism.s03"
+  - quote: "Whenever any such candidate accepts, I tell them “please tell the companies you turned down that you chose Anthropic because of X”."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/competition-mechanism.s04"
+  - quote: "Almost without fail, once a few candidates have said this, other companies become much more interested in X."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/competition-mechanism.s05"
+  - quote: "Sometimes there is also a similar dynamic for customers, or for media."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/competition-mechanism.s06"
+links:
+  - relation: "illustrates"
+    to: "A company can encourage rivals to be safer"
+    stated-by-author: true
+    reads: "Amodei says other companies become much more interested in a responsible practice once a few candidates say it is why they chose Anthropic."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/competition-mechanism.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/competition-mechanism.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/competition-mechanism.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/competition-mechanism.s05"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Caution can carry a competitive cost"
+    how: "They want different things: Amodei says caution attracts staff, OpenAI says it loses ground"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=competition-with-leaders&pair=hiring-pressure%3Eoa-competitive-pressure"
+}
+  +> [A company can encourage rivals to be safer]
+
+[Leading adds influence but speeds up AI]: Amodei says a leading company can press rivals harder to improve safety, but that being ahead also speeds up AI development. He says a company that isn’t in the lead can still have some influence on safety. #(Competition and common standards)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "There is a real tension here: the Race to the Top works better if you are the leading company, because you can pull others upward with more force — but being ahead also accelerates the field."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s01"
+  - quote: "Contrary to a common assumption, the Race to the Top still works to some extent if you are not the leading company — it just doesn’t work quite as powerfully."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-1.s01"
+  - quote: "For six years Anthropic has tried as best it can to navigate this tension."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s02"
+  - quote: "We’ve surely done so imperfectly and made many mistakes, but in my view our track record validates the overall strategy."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s03"
+  - quote: "At many points we have given up revenue or substantial chunks of our commercial lead in order to make a choice aligned with our mission."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s04"
+links:
+  - relation: "motivates"
+    to: "Company trials can help shape lasting rules"
+    stated-by-author: false
+    reads: "Amodei says a leading company has more influence on its rivals. That gives a company in the lead a reason to try safety steps first."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/provisional-experiments.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/provisional-experiments.s02"
+  - relation: "qualifies"
+    to: "Anthropic could reduce overall risk from AI"
+    stated-by-author: false
+    reads: "Amodei says being in the lead gives a company more influence on rivals and also speeds up AI. Anthropic’s effect on overall risk depends on both."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s04"
+  - relation: "qualifies"
+    to: "A company can encourage rivals to be safer"
+    stated-by-author: true
+    reads: "Amodei says a leading company has more influence on rivals’ safety practices, and that being ahead also speeds up AI. He says a company without a lead can still have some influence."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-1.s01"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Competition helps prevent concentrated power"
+    how: "They want different things: Amodei values a lead, OpenAI wants many companies to succeed"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=competition-with-leaders&pair=leadership-tradeoff%3Eoa-competition-disperses-power"
+}
+  +> [Company trials can help shape lasting rules]
+  _> [Anthropic could reduce overall risk from AI]
+  _> [A company can encourage rivals to be safer]
+
+[Faster progress makes trade-offs more acute]: Amodei says everything is happening faster and AI is surpassing human abilities in one domain after another. He says this makes the main trade-offs sharper and the path harder to follow. He also says it would be dangerous for any AI company to let models build their own successors without human intervention or understanding. #(AI benefits and risk) #(Research speed and waiting periods)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "Our theory of change remains the same today, but now everything is happening faster, and AI is surpassing human capabilities in domain after domain."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s01"
+  - quote: "At the other extreme, one could imagine future AI models that autonomously build their successor, which in turn builds its successor, all without any human intervention and understanding."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s04"
+  - quote: "AI isn’t yet capable of this latter feat (which we might call “full RSI”), but it may be capable of it in the near future, and I believe it would be dangerous and ill-advised for any AI company to do it."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s05"
+  - quote: "This makes the central tradeoffs more acute and the path more tortuous."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s02"
+links:
+  - relation: "motivates"
+    to: "AI should slow down enough to be built safely"
+    stated-by-author: true
+    reads: "Amodei says AI is moving faster and the trade-offs are getting harder. He gives these as reasons to slow down enough to get through this stretch safely."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s04"
+compared-with:
+  - essay: "OpenAI"
+    claim: "OpenAI decided to publish its perplexity trend"
+    how: "Each gives its own answer: Amodei describes faster progress, OpenAI publishes a measure"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=perplexity-as-input&pair=speed-pressure%3Eoa-publish-loss"
+}
+  +> [AI should slow down enough to be built safely]
+
+[Anthropic would stop if it saw no safe path]: Amodei’s case for continuing to develop AI depends on his belief that it can be done safely. He says Anthropic would stop if it came to believe otherwise. #(AI benefits and risk)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "I continue to think that stopping or pausing AI development is both infeasible and undesirable — we must not allow authoritarian states to build AI first, there are great benefits to AI, and I believe it is possible to build AI safely (if we ever came to believe differently, we would stop)."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s03"
+links:
+  - relation: "qualifies"
+    to: "AI should slow down enough to be built safely"
+    stated-by-author: true
+    reads: "Amodei supports continuing AI development partly because he believes AI can be built safely. He says Anthropic would stop if it came to believe otherwise."
+    site-comment: "In one sentence, Amodei gives his view of AI development as a whole and makes a promise about Anthropic alone."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s03"
+  - relation: "qualifies"
+    to: "Right choices can make AI risks very small"
+    stated-by-author: false
+    reads: "Amodei believes AI risks can be made very small, and says Anthropic would stop if it came to believe AI couldn’t be built safely."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-levers.s06"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Human control comes before superintelligence"
+    how: "Each gives its own answer: Amodei would stop if AI can’t be safe, OpenAI if control is lost"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=when-to-stop&pair=conditional-stop%3Eoa-conditional-stop"
+}
+  _> [AI should slow down enough to be built safely]
+  _> [Right choices can make AI risks very small]
+
+[The US should pair China talks with controls]: Amodei wants the United States to work with China on AI safety while keeping its export controls. He expects a larger technological lead to strengthen the US position in talks about reducing risks. #(Countries and coordination)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "It was in this spirit that I wrote my essay We Must Pace the Frontier earlier this fall, suggesting a three-step plan for building AI more carefully across the world: (1) that companies institute embedded evaluators with employee-like access; (2) that democratic governments and industry work together to govern the pace of AI; and (3) that the United States pursue international coordination with China on AI safety while also holding the line on export controls."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/september-plan.s01"
+  - quote: "Export controls and improved security will increase the lead of the US and its democratic allies, giving us a larger “buffer” that we can partially spend on building more slowly and carefully, and strengthening our hand in negotiations on reducing risks."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s05"
+  - quote: "We applaud the steps taken by the White House to establish an incident reporting hotline with China and to encourage further cooperation."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-2.s01"
+links:
+  - relation: "addresses"
+    to: "Domestic rules could help rivals catch up"
+    stated-by-author: false
+    reads: "Amodei wants the US to hold safety talks with China while keeping its export controls. That would answer part of the worry that domestic rules help rivals catch up."
+    site-comment: "Amodei applauds the White House’s incident reporting hotline with China."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/september-plan.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-2.s01"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Responsible development concerns everyone"
+    how: "They agree: Rivals should still cooperate on safety"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=compete-and-coordinate&pair=coordinate-with-controls%3Eoa-shared-interest"
+}
+  -> [Domestic rules could help rivals catch up]
+
+[Anthropic says evaluator access has begun]: Amodei says Anthropic has begun giving embedded evaluators employee-like access. He plans to bring in evaluators with a wider range of expertise and deepen existing collaborations. #(Independent evaluators)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "Anthropic has already begun the work of granting embedded evaluators employee-like access."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/evaluator-access.s01"
+  - quote: "We will continue to add a wider set of embedded evaluators with complementary expertise, as well as deepening our collaborations with existing evaluators."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/evaluator-access.s02"
+  - quote: "We encourage other frontier AI companies to also adopt embedded evaluators with employee-like access."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/evaluator-access.s03"
+  - quote: "Anthropic voluntarily and unilaterally committed to step (1); we have since begun working with embedded evaluators, and the White House Accord on Super Intelligence advocated similar steps across the industry."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/september-plan.s02"
+links:
+  - relation: "carries_out"
+    to: "Safety claims need outside scrutiny"
+    stated-by-author: false
+    reads: "Amodei says Anthropic has begun giving outside evaluators roughly an employee’s access. That gives outsiders one way to check the company’s safety claims."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/evaluator-access.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s02"
+  - relation: "complements"
+    to: "An officer approves Anthropic’s risk reports"
+    stated-by-author: false
+    reads: "Amodei says Anthropic will share its risk reports with outside evaluators. Evaluators with access inside the company could check the reports that its officer approves."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/evaluator-access.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/internal-risk-reports.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/internal-risk-reports.s04"
+  - relation: "complements"
+    to: "Sensitive evidence should go to reviewers"
+    stated-by-author: false
+    reads: "Amodei wants sensitive risk details shared with independent evaluators. Evaluators with access inside a company could see details that its public report doesn’t include."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/evaluator-access.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s05"
+  - relation: "illustrates"
+    to: "Outside evaluators should see internal work"
+    stated-by-author: true
+    reads: "Amodei wants every frontier company to be required to give outside evaluators roughly an employee’s access. He says Anthropic has already begun to do so."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/evaluator-access.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/voluntary-action-rationale.s05"
+compared-with:
+  - essay: "OpenAI"
+    claim: "OpenAI decides without knowing rival standards"
+    how: "Only Amodei reports giving outside evaluators access"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=outside-checkers&pair=embedded-access-example%3Eoa-comparable-practice"
+}
+  <+ [Safety claims need outside scrutiny]
+  +> [Outside evaluators should see internal work]
+
+[Safety law needs at least five elements]: Amodei’s five principles are risk assessments, testing and auditing, embedded evaluators, speed limits to prevent full recursive self-improvement, and pacing the frontier. The fourth would delay using a much more capable model to improve later ones. For the fifth, an agency could block models that don’t meet safety and security requirements. #(Legal scope and liability) #(AI benefits and risk)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+site-comment: "Amodei doesn’t say so outright, but a lab could pass an audit and still have to wait before using a new model for research."
+sentences:
+  - quote: "In this essay, I suggest an early outline of possible frontier AI legislation focused on five principles: risk assessment requirements, testing and auditing, embedded evaluators, speed limits to prevent full recursive self-improvement, and pacing the frontier of AI."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/five-part-framework.s02"
+  - quote: "I believe that effective AI safety legislation should have at least 5 central elements:"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/legislation-intro.s01"
+  - quote: "A promising proposal for doing so is to impose a “waiting period” — set at perhaps 60 to 90 days initially, with discretion for a qualified agency (see below) to increase it substantially — during which a frontier AI model with significantly greater capabilities cannot be used to enhance the capabilities of future frontier AI models."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s07"
+  - quote: "To implement (b), legislation could direct a qualified agency (such as CAISSI) to implement a set of capability thresholds and safety/security requirements, and block the training or deployment of models which don’t meet these requirements."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s04"
+links:
+  - relation: "part_of"
+    to: "Law should bind every frontier developer"
+    stated-by-author: true
+    reads: "Amodei’s five elements are what he wants the law to require of every frontier company."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/five-part-framework.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/legislation-intro.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/legislative-commitment.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/voluntary-action-rationale.s01"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Standards must allow for different approaches"
+    how: "They want different things: Amodei lists legal duties, OpenAI says how standards should work"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=law-or-shared-standards&pair=five-principles%3Eoa-standard-design"
+  - essay: "OpenAI"
+    claim: "OpenAI proposes a limit and a safeguard test"
+    how: "They want different things: Amodei lists five principles, OpenAI two"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=law-or-shared-standards&pair=five-principles%3Eoa-two-principles"
+}
+  <+ [Law should bind every frontier developer]
+
+[Company trials can help shape lasting rules]: Amodei says most of Anthropic’s new steps are experiments or individual actions. He hopes that trying them out will help lawmakers refine legislation. He also plans to add some aspects of them to Anthropic’s Responsible Scaling Policy. #(Company actions and what followed)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "To be clear, most of these steps are experiments or individual actions rather than permanent commitments; we are iterating rapidly to see how effective they are in practice, and to figure out how best to formalize them."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/provisional-experiments.s01"
+  - quote: "It is also our hope that prototyping them can be of use to policymakers in refining legislative proposals."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/provisional-experiments.s02"
+  - quote: "We will continue to expand, evolve, and iterate on all of these steps, and will share more details on their formalization, implementation, and strengthening, as well as adding some aspects of them into our Responsible Scaling Policy and its updates over time."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/formalizing-commitments.s01"
+  - quote: "As a demonstration of our belief in these principles, we have taken a number of actions that constitute first steps towards voluntarily following this framework, steps which we hope to formalize over time."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/policy-and-practice.s01"
+  - quote: "Again, we hope that our experience and rapid iteration can help to demonstrate to lawmakers how safety-based pacing might work in practice."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/delay-as-prototype.s02"
+  - quote: "We will also use what we learn to refine our policy recommendations, and share updates as we do so."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/formalizing-commitments.s02"
+  - quote: "But we don’t know when or if legislation will pass, even if we do everything we can to support its enactment."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/voluntary-action-rationale.s02"
+links:
+  - relation: "carries_out"
+    to: "AI should slow down enough to be built safely"
+    stated-by-author: true
+    reads: "Amodei calls Anthropic’s voluntary actions first steps towards following his framework, and hopes lawmakers can learn from them."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/policy-and-practice.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/provisional-experiments.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/provisional-experiments.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/delay-as-prototype.s02"
+  - relation: "complements"
+    to: "Law should bind every frontier developer"
+    stated-by-author: true
+    reads: "Amodei hopes lawmakers will use experience from company trials to design the safety duties he wants applied to every frontier company."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/voluntary-action-rationale.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/provisional-experiments.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/delay-as-prototype.s02"
+compared-with:
+  - essay: "OpenAI"
+    claim: "The limit on AI’s lead could change over time"
+    how: "Amodei expects Anthropic’s steps to change, OpenAI its limits"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=safe-or-capped&pair=prototypes-provisional%3Eoa-moving-limit"
+}
+  <+ [AI should slow down enough to be built safely]
+
+[Labs should assess risk and report incidents]: Amodei wants companies to have to assess the risks afresh each time they start training a new frontier model or using it internally. They’d have to disclose serious incidents publicly. They’d share sensitive details of the assessments with independent evaluators or regulators. #(Risk assessments and disclosure)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "These requirements should be strengthened and should also cover deployment and training of models within AI companies, since internal models can cause alignment incidents — or be stolen and misused — just as easily as externally released ones."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s03"
+  - quote: "Companies should be required to complete risk assessments (including for alignment, monitoring, and security risks) each time they commence training or internal deployment of a new frontier model, and publicly disclose serious incidents attributed to that model."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s04"
+  - quote: "While not everything in a risk assessment should be published (for example, due to security considerations), key sensitive information should be shared with independent evaluators and/or regulators."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s05"
+  - quote: "Anthropic has long advocated for risk assessment requirements on commercially released models."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s01"
+  - quote: "Some of these have been implemented in state laws in 2025 and 2026."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s02"
+links:
+  - relation: "complements"
+    to: "Government or licensed bodies should test AI"
+    stated-by-author: true
+    reads: "Amodei would add mandatory government or licensed outside tests to the risk assessments that companies produce themselves."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s01"
+  - relation: "part_of"
+    to: "Safety law needs at least five elements"
+    stated-by-author: true
+    reads: "Risk assessment is the first of Amodei’s five principles."
+    site-comment: "Amodei wants an assessment each time a company starts training or internal use of a new frontier model. He wants serious incidents disclosed to the public."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/five-part-framework.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s04"
+compared-with:
+  - essay: "OpenAI"
+    claim: "The first threshold should test monitorability"
+    how: "They want different things: Amodei requires a report, OpenAI a monitoring check"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control&pair=risk-assessment-policy%3Eoa-monitorability"
+}
+  <+ [Safety law needs at least five elements]
+
+[Unreleased models can still create risks]: Amodei says models used only inside a company can act against their developers’ intentions, or be stolen and misused, just as easily as released ones. So he wants risk assessments to cover training and use inside AI companies. #(Risk assessments and disclosure)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "These requirements should be strengthened and should also cover deployment and training of models within AI companies, since internal models can cause alignment incidents — or be stolen and misused — just as easily as externally released ones."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s03"
+links:
+  - relation: "motivates"
+    to: "Labs should assess risk and report incidents"
+    stated-by-author: true
+    reads: "Amodei says models can cause harm or be stolen before they’re released. So he wants companies to assess risks when they train frontier models and when staff start using them."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s04"
+  - relation: "motivates"
+    to: "Labs should wait before new models improve AI"
+    stated-by-author: false
+    reads: "Amodei says models can cause incidents or be stolen before they’re released. A waiting period would limit one use of them inside the company, which is helping to improve the next model."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s07"
+  - relation: "motivates"
+    to: "Officials could halt unacceptably risky work"
+    stated-by-author: false
+    reads: "Amodei says unreleased models can cause harm just as easily as released ones. He wants the government to be able to block training and internal use as well as public releases."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s03"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Each threshold needs proof of safeguards"
+    how: "They agree: Safety checks come before further progress"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=conditioning-progress&pair=internal-exposure%3Eoa-safeguards-first"
+}
+  +> [Labs should assess risk and report incidents]
+  +> [Labs should wait before new models improve AI]
+  +> [Officials could halt unacceptably risky work]
+
+[Sensitive evidence should go to reviewers]: Amodei wants companies to share the most important sensitive information from their risk assessments with independent evaluators or regulators. He says security concerns could justify keeping some of those details out of public reports. #(Risk assessments and disclosure)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "While not everything in a risk assessment should be published (for example, due to security considerations), key sensitive information should be shared with independent evaluators and/or regulators."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s05"
+links:
+  - relation: "qualifies"
+    to: "Labs should assess risk and report incidents"
+    stated-by-author: true
+    reads: "Amodei accepts that a company may keep parts of a risk assessment from the public. He wants the key sensitive details shared with evaluators or regulators."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s05"
+  - relation: "qualifies"
+    to: "Safety claims need outside scrutiny"
+    stated-by-author: false
+    reads: "Amodei says some risk findings shouldn’t be published. The public would then have to trust the evaluators or regulators who are allowed to see them."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s05"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s02"
+  - relation: "complements"
+    to: "Outside evaluators should see internal work"
+    stated-by-author: false
+    reads: "Amodei wants companies to share key sensitive parts of their risk assessments with evaluators. Evaluators working inside the company could check those assessments for themselves."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s05"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s01"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Each threshold needs proof of safeguards"
+    how: "Only Amodei says who would see the sensitive details"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=outside-checkers&pair=sensitive-review%3Eoa-safeguards-first"
+  - essay: "OpenAI"
+    claim: "OpenAI decides without knowing rival standards"
+    how: "Amodei wants details shared, OpenAI can’t see rivals’ standards"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=outside-checkers&pair=sensitive-review%3Eoa-comparable-practice"
+}
+  _> [Labs should assess risk and report incidents]
+  _> [Safety claims need outside scrutiny]
+
+[Government or licensed bodies should test AI]: Amodei wants government agencies, or organisations they license, to run mandatory tests alongside companies’ own risk assessments. Tests would cover biological and cyber threats and loss of control. Testers would also try to defeat the protections against theft of model weights and confidential methods. #(Testing and intervention)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "In addition to risk assessments by the company itself, frontier AI models should go through rigorous, mandatory testing by government agencies and/or third-party organizations they license."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s01"
+  - quote: "This would be aimed at risks related to biology, cybersecurity, loss of control, and other key national security risks."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s02"
+  - quote: "Included in this testing and auditing should be red teaming (that is, strong adversarial testing) of companies’ protection of model weights and algorithmic secrets, since theft of these poses national security risks."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s04"
+links:
+  - relation: "complements"
+    to: "Officials could halt unacceptably risky work"
+    stated-by-author: false
+    reads: "Amodei wants government or licensed bodies to test frontier models. The results could help officials decide whether to block work that poses an unacceptable risk."
+    site-comment: "Amodei wants decisions to block a model to follow a well-defined process, and doesn’t set out its rules."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s03"
+  - relation: "carries_out"
+    to: "Safety claims need outside scrutiny"
+    stated-by-author: false
+    reads: "Amodei wants government or licensed bodies to test AI models. That would give outsiders one way to check a company’s safety claims."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s02"
+  - relation: "part_of"
+    to: "Safety law needs at least five elements"
+    stated-by-author: true
+    reads: "Testing and auditing is the second of Amodei’s five principles."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/five-part-framework.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s01"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Standards must allow for different approaches"
+    how: "Amodei says who would test models, OpenAI doesn’t"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=applying-safety-rules&pair=independent-audit-policy%3Eoa-standard-design"
+}
+  <+ [Safety claims need outside scrutiny]
+  <+ [Safety law needs at least five elements]
+
+[Officials could halt unacceptably risky work]: Amodei wants officials to be able to stop a commercial release, a training run or a model’s use inside a company. The test would be whether it poses an unacceptable risk to the public. He also wants a defined process that limits how officials use that power. #(Testing and intervention)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "The government should have the ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public, although such decisions should be subject to a well-defined administrative process to avoid arbitrary, secretive judgement calls."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s03"
+links:
+  - relation: "part_of"
+    to: "Law should bind every frontier developer"
+    stated-by-author: true
+    reads: "Amodei wants the law to let government block releases, training or internal deployment that present an unacceptable risk."
+    site-comment: "He says decisions to block should follow a well-defined process, so that they aren’t arbitrary or secretive."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/voluntary-action-rationale.s01"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Society must decide how far AI exceeds people"
+    how: "Each gives its own answer: Amodei names government, OpenAI says society"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=who-decides-the-limits&pair=blocking-authority%3Eoa-society-chooses-limit"
+  - essay: "OpenAI"
+    claim: "Standards must allow for different approaches"
+    how: "Amodei wants a clear process, OpenAI expects judgement calls"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=applying-safety-rules&pair=blocking-authority%3Eoa-standard-design"
+}
+  <+ [Law should bind every frontier developer]
+
+[Outside evaluators should see internal work]: Amodei wants the law to make frontier companies give embedded evaluators roughly the access their employees have. The evaluators would check whether safeguards are adequate and work as described. They could be government staff or licensed private organisations. #(Independent evaluators)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "All frontier AI companies should be required to grant roughly employee-like access to embedded evaluators who can independently assess whether the company’s safety practices and risk controls are adequate, and verify that they operate as described."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s01"
+  - quote: "Embedded evaluators could come directly from the government, or could be private organizations licensed by governments."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s03"
+links:
+  - relation: "complements"
+    to: "Government or licensed bodies should test AI"
+    stated-by-author: false
+    reads: "Amodei wants two separate checks on each company. Government or licensed bodies would test its models, and outside evaluators would work inside it."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s01"
+  - relation: "complements"
+    to: "Safety work could be exempt from the wait"
+    stated-by-author: true
+    reads: "Amodei says an outside evaluator could help decide which work counts as safety work during Anthropic’s 14-day wait."
+    site-comment: "The essay doesn’t say who would have the final word on what counts as safety work."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-7.s02"
+  - relation: "complements"
+    to: "Models without safeguards could be blocked"
+    stated-by-author: false
+    reads: "Amodei wants outside evaluators to check whether a company’s safety controls are adequate. They could also check whether the safeguards required at a capability threshold are in place."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s04"
+  - relation: "part_of"
+    to: "Safety law needs at least five elements"
+    stated-by-author: true
+    reads: "Outside evaluators who work inside the company are the third of Amodei’s five principles."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/five-part-framework.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s01"
+compared-with:
+  - essay: "OpenAI"
+    claim: "The first threshold should test monitorability"
+    how: "Only Amodei asks for evaluators inside each company"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=outside-checkers&pair=evaluator-policy%3Eoa-monitorability"
+}
+  <+ [Safety law needs at least five elements]
+
+[Safety claims need outside scrutiny]: Amodei says the public will struggle to trust what an AI company says about safety if outside evaluators can’t inspect its internal work. The evaluators would check whether safeguards are adequate and work as the company describes. #(Independent evaluators)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "Without this measure, it is difficult for the public to trust what AI companies say about their safety."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s02"
+  - quote: "All frontier AI companies should be required to grant roughly employee-like access to embedded evaluators who can independently assess whether the company’s safety practices and risk controls are adequate, and verify that they operate as described."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s01"
+links:
+  - relation: "motivates"
+    to: "Outside evaluators should see internal work"
+    stated-by-author: true
+    reads: "Amodei says it’s hard for the public to trust what AI companies say about safety without independent checks. So he wants outside evaluators to have roughly the access an employee has."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s02"
+compared-with:
+  - essay: "OpenAI"
+    claim: "OpenAI decides without knowing rival standards"
+    how: "Only Amodei wants outsiders to check safety claims"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=outside-checkers&pair=public-trust%3Eoa-comparable-practice"
+}
+  +> [Outside evaluators should see internal work]
+
+[Bank supervision could guide AI oversight]: Amodei suggests that rules for embedded evaluators, outside experts who work inside an AI company, could borrow from bank supervision. He says bank supervisors already do similar work that the law requires. #(Independent evaluators)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "In drafting regulations related to embedded evaluators, policymakers could take inspiration from bank supervision, which has similar legally mandated functions."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s04"
+links:
+  - relation: "carries_out"
+    to: "Outside evaluators should see internal work"
+    stated-by-author: true
+    reads: "Amodei says bank supervision has similar functions that the law requires. He suggests policymakers take inspiration from it when drafting rules for outside evaluators."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s04"
+}
+  <+ [Outside evaluators should see internal work]
+
+[AI models can help improve their successors]: Amodei describes recursive self-improvement, using AI models to improve the next generation of models, as a broad spectrum. At one end, companies have for years used models for tasks such as speeding up calculations and writing code to filter data. At the other, future models might build their own successors without human intervention or understanding. #(Research speed and waiting periods)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+site-comment: "A stronger successor could then help with the next round of research, which is how the gains could build on each other."
+sentences:
+  - quote: "Recursive self-improvement (RSI) — the process of using AI models to improve the next generation of AI models — has quickly gained attention in AI policy."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s01"
+  - quote: "However, it is often treated as a binary when in fact it is a broad spectrum of activities."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s02"
+  - quote: "At one end, Anthropic and other AI companies have for years used AI models to improve the efficiency of mathematical operations performed by our chips, to write code for filtering data, and for many other mundane and unremarkable activities within our companies."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s03"
+  - quote: "At the other extreme, one could imagine future AI models that autonomously build their successor, which in turn builds its successor, all without any human intervention and understanding."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s04"
+  - quote: "What we need is a principled way to draw a line somewhere between these extremes."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s06"
+links:
+  - relation: "motivates"
+    to: "Labs should wait before new models improve AI"
+    stated-by-author: true
+    reads: "Amodei says AI models already help to improve their successors. He proposes the waiting period as a way to draw a line on how far that goes."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s06"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s07"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s08"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Even aligned AI may exceed human control"
+    how: "Amodei warns of self-improving AI, OpenAI of AI we can’t follow"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=safe-or-capped&pair=research-feedback%3Eoa-understanding-control"
+  - essay: "OpenAI"
+    claim: "Use perplexity alongside other tests"
+    how: "Each gives its own answer: Amodei describes AI helping to build AI, OpenAI a test score"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=perplexity-as-input&pair=research-feedback%3Eoa-perplexity-plus"
+}
+  +> [Labs should wait before new models improve AI]
+
+[Labs should wait before new models improve AI]: Amodei proposes that labs wait, perhaps 60 to 90 days at first, before using a significantly more capable frontier model to improve later ones. A qualified agency could lengthen the wait. He suggests narrow exceptions for safety work. #(Research speed and waiting periods)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "A promising proposal for doing so is to impose a “waiting period” — set at perhaps 60 to 90 days initially, with discretion for a qualified agency (see below) to increase it substantially — during which a frontier AI model with significantly greater capabilities cannot be used to enhance the capabilities of future frontier AI models."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s07"
+  - quote: "There should likely be exceptions for AI alignment, security, and safety testing, because these help to accelerate our defenses against risks without accelerating model capabilities."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-3.s01"
+  - quote: "However, any such exceptions would need to be very narrowly scoped so that they cannot be gamed."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-3.s02"
+  - quote: "This waiting period would function as a control rod that limits the speed of the AI automation loop and prevents it from accelerating out of control."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s08"
+links:
+  - relation: "addresses"
+    to: "Faster progress makes trade-offs more acute"
+    stated-by-author: true
+    reads: "Amodei proposes a waiting period to keep AI that improves AI from accelerating out of control."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s05"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s07"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s08"
+  - relation: "complements"
+    to: "Models without safeguards could be blocked"
+    stated-by-author: false
+    reads: "Amodei proposes both rules. One would make a new model wait before it helps to improve AI. The other would block training or deployment of models that lack the required safeguards."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s07"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s04"
+  - relation: "part_of"
+    to: "Safety law needs at least five elements"
+    stated-by-author: true
+    reads: "A speed limit on AI that improves AI, set by a waiting period, is the fourth of Amodei’s five principles."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/five-part-framework.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s07"
+  - relation: "carries_out"
+    to: "People can gain time to test and secure AI"
+    stated-by-author: true
+    reads: "Amodei says a waiting period would keep humans in the loop and allow more safety testing and better security."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s07"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s09"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Each threshold needs proof of safeguards"
+    how: "Only Amodei asks for a fixed wait as well as safeguards"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=waiting-versus-capability&pair=waiting-period-policy%3Eoa-safeguards-first"
+}
+  <+ [Faster progress makes trade-offs more acute]
+  <+ [Safety law needs at least five elements]
+  <+ [People can gain time to test and secure AI]
+
+[People can gain time to test and secure AI]: Amodei expects a waiting period to keep people involved in AI development and give them time for safety tests and security work. He says even Anthropic’s shorter 14-day trial would let researchers study a new model before it helps improve the next one. #(Research speed and waiting periods)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "This period would also be a mechanism to allow humans to remain in the loop of AI development, to conduct more extensive safety testing, and to improve security."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s09"
+  - quote: "But even a limited delay is enough to prevent the tightest version of the RSI loop (where a new model immediately starts improving the next) and give human researchers more time to study a new model before it contributes to the next one."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s04"
+  - quote: "For the first 14 days after training each model that advances the frontier of capabilities, we will not apply that model to research aimed at improving the capabilities of future AI models."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s02"
+links:
+  - relation: "supports"
+    to: "AI should slow down enough to be built safely"
+    stated-by-author: false
+    reads: "Amodei wants AI to slow down enough to be built safely. He says a waiting period would give people time for more safety testing and better security."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s09"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s04"
+compared-with:
+  - essay: "OpenAI"
+    claim: "AI’s lead over people should be limited"
+    how: "Only Amodei wants a wait so people have time to test"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=waiting-versus-capability&pair=review-time%3Eoa-human-relative-limit"
+}
+  +> [AI should slow down enough to be built safely]
+
+[Models without safeguards could be blocked]: Amodei’s fifth proposal would let an agency require particular safeguards once a model reaches a certain level of capability. The agency could block work that failed those requirements, even before it had found a particular imminent danger. #(Capability, thresholds and measurement)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "The methods I mentioned include (a) limiting the amount of compute that can be used for AI capabilities R&D and (b) blocking the training or deployment of models that reach certain capability thresholds without corresponding improvements in safety and security."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s02"
+  - quote: "Although I remain open to both, I am currently more enthusiastic about (b), because it more directly incentivizes making models safer, rather than merely slowing the development of models that may or may not be safe."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s03"
+  - quote: "To implement (b), legislation could direct a qualified agency (such as CAISSI) to implement a set of capability thresholds and safety/security requirements, and block the training or deployment of models which don’t meet these requirements."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s04"
+  - quote: "This process could be an extension of the testing and auditing process described in point 2, with the new element being that models can be blocked for being too capable and lacking safety requirements in the abstract, rather than just for presenting an imminent risk."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s05"
+  - quote: "In my September essay on pacing the frontier, I suggested that legislation should moderate the rate at which AI capabilities advance across the industry."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s01"
+links:
+  - relation: "complements"
+    to: "Officials could halt unacceptably risky work"
+    stated-by-author: true
+    reads: "Amodei wants the government to be able to stop work that poses an unacceptable risk to the public. He would also let it block models that reach a capability threshold without the required safeguards."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s05"
+  - relation: "complements"
+    to: "Safety rules should work alongside liability"
+    stated-by-author: false
+    reads: "Amodei wants both safety rules and liability. The safeguard rules apply before a model is trained or deployed, and liability applies after harm is done."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/civil-liability.s04"
+  - relation: "part_of"
+    to: "Safety law needs at least five elements"
+    stated-by-author: true
+    reads: "Pacing the frontier is the fifth of Amodei’s five principles. He would do it by blocking models that lack the required safeguards."
+    site-comment: "Amodei names CAISSI, which has tested Anthropic’s models before release, as one agency that could set the requirements."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/five-part-framework.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s04"
+  - relation: "carries_out"
+    to: "AI should slow down enough to be built safely"
+    stated-by-author: true
+    reads: "Amodei names blocking models that lack the required safeguards as one way to moderate the pace of AI. He prefers it to a cap on computing power."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s04"
+compared-with:
+  - essay: "OpenAI"
+    claim: "AI’s lead over people should be limited"
+    how: "Both want safeguards, OpenAI also wants a limit"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=safe-or-capped&pair=safety-gate-policy%3Eoa-human-relative-limit"
+  - essay: "OpenAI"
+    claim: "Each threshold needs proof of safeguards"
+    how: "They agree: Safeguards must be in place at each threshold"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=conditioning-progress&pair=safety-gate-policy%3Eoa-safeguards-first"
+  - essay: "OpenAI"
+    claim: "The first threshold should test monitorability"
+    how: "They agree: A model must meet requirements at a threshold"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=conditioning-progress&pair=safety-gate-policy%3Eoa-monitorability"
+}
+  <+ [Safety law needs at least five elements]
+  <+ [AI should slow down enough to be built safely]
+
+[A research compute cap is another option]: Amodei remains open to limiting the computing power used to improve AI capabilities. He prefers requiring stronger safeguards when a model reaches a capability threshold, because that gives developers a direct reason to make models safer. #(Capability, thresholds and measurement)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "The methods I mentioned include (a) limiting the amount of compute that can be used for AI capabilities R&D and (b) blocking the training or deployment of models that reach certain capability thresholds without corresponding improvements in safety and security."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s02"
+  - quote: "Although I remain open to both, I am currently more enthusiastic about (b), because it more directly incentivizes making models safer, rather than merely slowing the development of models that may or may not be safe."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s03"
+links:
+  - relation: "carries_out"
+    to: "AI should slow down enough to be built safely"
+    stated-by-author: true
+    reads: "Amodei names a cap on computing power as one way to moderate the pace of AI. He prefers blocking models that lack the required safeguards."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s03"
+compared-with:
+  - essay: "OpenAI"
+    claim: "OpenAI proposes a limit and a safeguard test"
+    how: "Amodei considers a compute cap, OpenAI a capability limit"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=safe-or-capped&pair=plain-cap-alternative%3Eoa-two-principles"
+}
+  <+ [AI should slow down enough to be built safely]
+
+[Rules should only cover near-frontier firms]: Amodei thinks the rules should only apply to companies at, or relatively close to, the frontier of AI capabilities. Some people worry that AI regulation may hold back smaller companies, and he says that has never been the intent. #(Legal scope and liability)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "First, I’ve used “frontier model” and “frontier AI company” throughout the above list, because I think these rules should only apply to companies which are at, or at least relatively close to, the frontier of AI capabilities."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/frontier-scope.s02"
+  - quote: "This has never been our intent; the AI regulation that we have supported applies entirely or disproportionately to frontier companies, and our current advocacy is no exception."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/frontier-scope.s04"
+  - quote: "Some worry that AI regulation may hamper smaller companies."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/frontier-scope.s03"
+links:
+  - relation: "qualifies"
+    to: "Models without safeguards could be blocked"
+    stated-by-author: true
+    reads: "Amodei says all his proposed rules, including the safeguard requirements, should only apply to companies at or near the frontier."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/frontier-scope.s02"
+  - relation: "qualifies"
+    to: "Law should bind every frontier developer"
+    stated-by-author: true
+    reads: "Amodei would apply the proposed legal duties only to companies at or relatively close to the most advanced level of AI capability."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/frontier-scope.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/voluntary-action-rationale.s01"
+}
+  _> [Models without safeguards could be blocked]
+  _> [Law should bind every frontier developer]
+
+[States should usually be able to go further]: Amodei wants federal AI legislation to set a minimum level of protection. States would remain free to demand stronger safeguards in most areas. #(Legal scope and liability)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "Given the urgency of the situation today, any federal bill should primarily be a floor rather than a ceiling on the strength of safety regulation, and states should be free to go further in most areas."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/federal-floor.s03"
+  - quote: "I do not yet know what will ultimately turn out to be politically feasible, but I intend to make it one of my top priorities as Anthropic’s CEO to advocate for passing as much of items 1-5 as possible, ideally at the federal level, with states largely free to adopt stronger protections."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/legislative-commitment.s01"
+  - quote: "Second, a hotly debated issue is whether a US federal AI bill that includes items 1-5 should also include “preemption”, preventing states from implementing their own laws in these areas."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/federal-floor.s01"
+  - quote: "Preemption was attempted in 2025 to try to prevent state regulation of AI without instituting any federal legislation (something I publicly fought against)."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/federal-floor.s02"
+  - quote: "To be clear, the principles laid out above are intended to be applicable to not only US federal legislation, but also state legislation and legislation outside the US — and all of these forms of legislation should be pursued."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-4.s01"
+  - quote: "Preemption is one specific question that arises for US federal legislation in particular."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-4.s02"
+links:
+  - relation: "qualifies"
+    to: "Law should bind every frontier developer"
+    stated-by-author: true
+    reads: "Amodei wants federal safety law mainly to set minimum protection, with states free to require more in most areas."
+    site-comment: "Amodei doesn’t say which areas should follow one national rule."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/legislative-commitment.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/federal-floor.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/federal-floor.s03"
+}
+  _> [Law should bind every frontier developer]
+
+[Compliance should not remove civil liability]: Amodei wants AI regulation to leave people’s existing rights to sue for harm in place. A company that complied with AI legislation could still be held liable. #(Legal scope and liability)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "Third, AI regulation should not be a substitute for, and should not weaken, existing tort liability."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/civil-liability.s01"
+  - quote: "Simply complying with AI legislation should not protect AI companies from liability."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/civil-liability.s03"
+links:
+  - relation: "qualifies"
+    to: "Law should bind every frontier developer"
+    stated-by-author: true
+    reads: "Amodei wants safety law to bind every frontier company. He says a company that obeys it should still be liable for harm it causes by failing to take reasonable care."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/legislative-commitment.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/civil-liability.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/civil-liability.s03"
+}
+  _> [Law should bind every frontier developer]
+
+[Liability should follow failures of care]: Amodei says AI companies should be responsible for harm they cause by failing to take reasonable care. He wants responsibility divided according to fault. #(Legal scope and liability)
+{
+closeness: "Amodei says this almost word for word."
+sentences:
+  - quote: "In line with those existing liability regimes, AI companies should be responsible for harms they cause when they fail to exercise reasonable care, and responsibility should be apportioned based on fault."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/civil-liability.s02"
+links:
+  - relation: "qualifies"
+    to: "Compliance should not remove civil liability"
+    stated-by-author: true
+    reads: "Amodei wants AI companies to stay liable for harm they cause by failing to take reasonable care. He would divide the responsibility according to who was at fault."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/civil-liability.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/civil-liability.s02"
+}
+  _> [Compliance should not remove civil liability]
+
+[Safety rules should work alongside liability]: Amodei wants AI regulation in addition to existing product liability rules. He says neither would be enough alone. #(Legal scope and liability)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+site-comment: "Amodei doesn’t spell out the difference in timing. Regulation can require precautions before harm occurs, while liability claims come after it."
+sentences:
+  - quote: "Conversely, I disagree with those who claim that liability is enough alone to ensure safety: what we need is regulation in addition to existing product liability rules, not either alone."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/civil-liability.s04"
+links:
+  - relation: "supports"
+    to: "Compliance should not remove civil liability"
+    stated-by-author: true
+    reads: "Amodei argues that AI regulation and existing liability rules are both needed, and that neither is enough alone."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/civil-liability.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/civil-liability.s04"
+}
+  +> [Compliance should not remove civil liability]
+
+[Domestic rules could help rivals catch up]: Amodei accepts the concern that AI rules at home could help authoritarian rivals catch up with democracies. He says the need to stay ahead must be balanced with building AI safely. #(Countries and coordination)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "Fourth, some have raised serious and legitimate concerns about domestic regulation of AI allowing autocratic regimes like that of the Chinese Communist Party to catch up to democracies."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s01"
+  - quote: "I share these concerns and have long emphasized the importance of the United States staying ahead of its autocratic adversaries."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s02"
+  - quote: "But this imperative must be balanced with ensuring that we build the technology safely within democracies."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s03"
+links:
+  - relation: "qualifies"
+    to: "AI should slow down enough to be built safely"
+    stated-by-author: true
+    reads: "Amodei accepts that domestic safety rules could help authoritarian rivals catch up. He says democracies must balance that concern with building AI safely."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s03"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Countries have a growing stake in capable AI"
+    how: "They agree: Countries have reasons to stay ahead in AI"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=compete-and-coordinate&pair=geopolitical-objection%3Eoa-national-stakes"
+}
+  -> [AI should slow down enough to be built safely]
+
+[Controls and security will widen the lead]: Amodei expects stronger export controls and security to widen the AI lead of the United States and its democratic allies. He wants to restrict China’s access to chips, chip-making equipment and remote computing, and to protect model weights and research from theft. #(Countries and coordination)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "We can get the best of both worlds by combining carefully designed domestic regulation of AI with strong export controls blocking the shipment of chips and semiconductor equipment to China, blocks on remote access to datacenters by China, and strong security to protect model weights and algorithmic secrets and crack down on distillation."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s04"
+  - quote: "Export controls and improved security will increase the lead of the US and its democratic allies, giving us a larger “buffer” that we can partially spend on building more slowly and carefully, and strengthening our hand in negotiations on reducing risks."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s05"
+  - quote: "I urge Congress to pass the bipartisan MATCH, AI OVERWATCH, and Chip Security acts as part of the National Defense Authorization Act, which would strengthen chip and semiconductor equipment controls."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s06"
+  - quote: "Anthropic has made significant efforts on the parts of this that are within our control: we’ve developed measures against distillation attacks and, as described later in this essay, are rapidly fortifying our internal security."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-5.s01"
+links:
+  - relation: "addresses"
+    to: "Domestic rules could help rivals catch up"
+    stated-by-author: true
+    reads: "Amodei proposes stronger export controls and security to widen democracies’ lead so they can adopt domestic safety rules while staying ahead."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s05"
+  - relation: "supports"
+    to: "Part of the lead can buy time for safety"
+    stated-by-author: true
+    reads: "Amodei expects export controls and stronger security to widen the lead of democracies. He says they could spend part of it on building AI more slowly and carefully."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s05"
+  - relation: "supports"
+    to: "The US should pair China talks with controls"
+    stated-by-author: true
+    reads: "Amodei expects export controls and stronger security to widen the US lead. He says that would strengthen its hand in talks on reducing AI risks."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/september-plan.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s05"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Countries have a growing stake in capable AI"
+    how: "Only Amodei proposes export controls to widen a national lead"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=national-and-shared&pair=export-buffer%3Eoa-national-stakes"
+}
+  -> [Domestic rules could help rivals catch up]
+  +> [Part of the lead can buy time for safety]
+  +> [The US should pair China talks with controls]
+
+[Part of the lead can buy time for safety]: Amodei says export controls and improved security will increase the lead of the US and its democratic allies. He says part of this larger lead can be spent on building more slowly and carefully. #(Countries and coordination)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "Export controls and improved security will increase the lead of the US and its democratic allies, giving us a larger “buffer” that we can partially spend on building more slowly and carefully, and strengthening our hand in negotiations on reducing risks."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s05"
+links:
+  - relation: "carries_out"
+    to: "AI should slow down enough to be built safely"
+    stated-by-author: true
+    reads: "Amodei wants AI to slow down enough to be built safely. He says democracies could spend part of a larger lead on building more slowly and carefully."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s05"
+compared-with:
+  - essay: "OpenAI"
+    claim: "OpenAI uses three lenses on AI development"
+    how: "They agree: Nations compete and share an interest in safety"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=compete-and-coordinate&pair=spend-a-lead%3Eoa-three-interests"
+}
+  <+ [AI should slow down enough to be built safely]
+
+[The industry can take safety steps voluntarily]: Amodei agrees that voluntary company action can play an important role. He says the industry as a whole can also take important voluntary steps, as announced in the White House Accord on Super Intelligence. #(Competition and common standards) #(Legal scope and liability)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+site-comment: "Amodei doesn’t say so outright, but developers would still need to know whether everyone else is taking the same precautions."
+sentences:
+  - quote: "Fifth, some argue that individual frontier AI companies should simply pace their progress voluntarily without any common rules of the road from government or external review, and that there’s no need for regulation."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s01"
+  - quote: "I agree voluntary company action can play an important role, and Anthropic has done and continues to do a great deal voluntarily and unilaterally to pace its progress (as will be described in the next section)."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s02"
+  - quote: "The industry as a whole can also voluntarily take important steps to strengthen safety, as was announced in the recent White House Accord on Super Intelligence."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s03"
+  - quote: "Anthropic has a long history of implementing costly safety practices ahead of the rest of the industry or what the law requires."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/voluntary-action-rationale.s03"
+  - quote: "That is true here as well."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/voluntary-action-rationale.s04"
+  - quote: "In recent months, Anthropic has begun taking voluntary steps towards these principles, and I will go through some of these steps in this section."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/voluntary-action-rationale.s05"
+links:
+  - relation: "qualifies"
+    to: "Law should bind every frontier developer"
+    stated-by-author: true
+    reads: "Amodei agrees that voluntary company action can play an important role, and says no one should trust it as a complete solution."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s05"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s06"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Labs should compete under shared standards"
+    how: "They want different things: OpenAI asks labs to cooperate, Amodei wants law as well"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=law-or-shared-standards&pair=voluntary-coordination%3Eoa-compete-coordinate"
+}
+  _> [Law should bind every frontier developer]
+
+[Law should bind every frontier developer]: Amodei says voluntary action by companies can play an important role. But he says his five principles will only work in the long run if the law enforces them on every frontier AI company. He says only a law can make sure they all comply. #(Competition and common standards)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "But no one should trust self-regulation by large tech companies as a complete solution."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s04"
+  - quote: "The only way to ensure universal compliance is to mandate it in law."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s06"
+  - quote: "This is exactly what we do with other high-stakes industries such as aviation or pharmaceuticals, and AI should be no different."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s07"
+  - quote: "I do not yet know what will ultimately turn out to be politically feasible, but I intend to make it one of my top priorities as Anthropic’s CEO to advocate for passing as much of items 1-5 as possible, ideally at the federal level, with states largely free to adopt stronger protections."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/legislative-commitment.s01"
+  - quote: "Ultimately the five principles above will only be effective in the long run if they are enforced by law on every frontier AI company."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/voluntary-action-rationale.s01"
+  - quote: "I agree voluntary company action can play an important role, and Anthropic has done and continues to do a great deal voluntarily and unilaterally to pace its progress (as will be described in the next section)."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s02"
+links:
+  - relation: "addresses"
+    to: "Leading adds influence but speeds up AI"
+    stated-by-author: false
+    reads: "Amodei says a leading company can pull rivals towards safety with more force. If the law bound every frontier company, safety would depend less on who is in the lead."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s06"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/voluntary-action-rationale.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s01"
+  - relation: "carries_out"
+    to: "AI should slow down enough to be built safely"
+    stated-by-author: true
+    reads: "Amodei says legislation should moderate the pace across the industry, because only law can ensure that every company complies."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/case-for-pacing.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s05"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s06"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Labs should compete under shared standards"
+    how: "They want different things: Amodei wants a law, OpenAI shared standards"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=law-or-shared-standards&pair=common-rules%3Eoa-compete-coordinate"
+}
+  -> [Leading adds influence but speeds up AI]
+  <+ [AI should slow down enough to be built safely]
+
+[One unsafe company can endanger the public]: Amodei says one company that departs from safe practice can put the public at risk even if its rivals operate safely. For that reason, he wants every frontier company to follow common rules. #(Competition and common standards)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "Even if Anthropic and most other frontier companies operate completely safely, all it takes is the defection of one company to put the public at risk."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s05"
+  - quote: "The only way to ensure universal compliance is to mandate it in law."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s06"
+links:
+  - relation: "supports"
+    to: "Law should bind every frontier developer"
+    stated-by-author: true
+    reads: "Because one unsafe company could put the public at risk, Amodei wants safety duties enforced by law on every frontier developer."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s05"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/collective-action.s06"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Frontier labs should commit to human control"
+    how: "They want different things: Amodei wants law, OpenAI asks every lab to commit"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=law-or-shared-standards&pair=single-company-defection%3Eoa-shared-pledge"
+  - essay: "OpenAI"
+    claim: "Caution can carry a competitive cost"
+    how: "They agree: One company’s caution isn’t enough"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=cautious-companies&pair=single-company-defection%3Eoa-competitive-pressure"
+}
+  +> [Law should bind every frontier developer]
+
+[An officer approves Anthropic’s risk reports]: Amodei says Anthropic has begun assessing the risks of training frontier models and using them inside the company. Its Responsible Scaling Officer must approve the reports before substantially more powerful models are trained or deployed. Anthropic also aims to have the reports independently audited before it goes ahead. #(Risk assessments and disclosure)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "As a further step in this direction, we recently began doing risk assessments for internal training and internal deployment, and we will continue to do so for frontier runs going forward."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/internal-risk-reports.s02"
+  - quote: "Currently, approval of these reports by our Responsible Scaling Officer acts as a gate on substantially more powerful training runs or deployments; our aim is ultimately for the reports to also be independently audited before we proceed."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/internal-risk-reports.s04"
+  - quote: "We will share these risk assessments with our board, Long-Term Benefit Trust, and external evaluators; we will also work toward sharing the key content with the public, balancing the goal of transparency with the goal of not giving potentially dangerous details to threat actors."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/internal-risk-reports.s03"
+  - quote: "OpenAI began doing this over the summer."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-6.s01"
+  - quote: "Anthropic has led the way in risk assessment on model releases, releasing system cards and risk reports that often run to hundreds of pages."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/internal-risk-reports.s01"
+  - quote: "We’re very glad to join them."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-6.s02"
+links:
+  - relation: "complements"
+    to: "Anthropic says it held back public launches"
+    stated-by-author: false
+    reads: "Amodei describes two controls at Anthropic. An officer must approve risk reports before some training and deployment. Separately, the company has paused public launches of new frontier models."
+    site-comment: "The essay doesn’t say whether that officer also made the decision to pause launches."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/internal-risk-reports.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/release-and-use-delays.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/release-and-use-delays.s04"
+  - relation: "complements"
+    to: "Officials could halt unacceptably risky work"
+    stated-by-author: false
+    reads: "Anthropic’s officer can hold back a training run inside the company. Amodei wants government to be able to block one too."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/internal-risk-reports.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s03"
+  - relation: "illustrates"
+    to: "Labs should assess risk and report incidents"
+    stated-by-author: true
+    reads: "Amodei wants the law to require risk assessments. He says Anthropic has begun assessing its own training and internal use, and an officer must approve the reports."
+    site-comment: "Amodei says the officer’s approval is already required. Having the reports independently audited before work goes ahead is still an aim."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-assessments.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/internal-risk-reports.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/internal-risk-reports.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/voluntary-action-rationale.s05"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Each threshold needs proof of safeguards"
+    how: "Only Amodei names who approves the risk reports"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=outside-checkers&pair=internal-assessment-example%3Eoa-safeguards-first"
+}
+  +> [Labs should assess risk and report incidents]
+
+[Anthropic limited one model’s internal use]: Amodei says Anthropic delayed full internal deployment of a frontier model. It limited the model’s use while it continued testing and strengthened its monitoring and controls. #(Risk assessments and disclosure) #(Company actions and what followed)
+{
+closeness: "Amodei says this almost word for word."
+site-comment: "Amodei doesn’t say which staff could use the model or in which settings."
+sentences:
+  - quote: "We also delayed full internal deployment of a frontier model, limiting its use while we continued testing and strengthened our monitoring and controls."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/release-and-use-delays.s05"
+  - quote: "Currently, approval of these reports by our Responsible Scaling Officer acts as a gate on substantially more powerful training runs or deployments; our aim is ultimately for the reports to also be independently audited before we proceed."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/internal-risk-reports.s04"
+links:
+  - relation: "illustrates"
+    to: "An officer approves Anthropic’s risk reports"
+    stated-by-author: false
+    reads: "Amodei says Anthropic limited staff use of one model while it kept testing it. That is an example of holding work back until safety checks are done."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/release-and-use-delays.s05"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/internal-risk-reports.s04"
+  - relation: "complements"
+    to: "Anthropic says it held back public launches"
+    stated-by-author: true
+    reads: "Amodei describes two delays. Anthropic paused public releases until it could improve the filters that catch misuse. It also limited staff use of one model while it kept testing and strengthened its monitoring and controls."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/release-and-use-delays.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/release-and-use-delays.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/release-and-use-delays.s05"
+compared-with:
+  - essay: "OpenAI"
+    claim: "OpenAI says it paused training in September"
+    how: "Each gives its own answer: Anthropic limited use, OpenAI paused training"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses&pair=internal-rollout%3Eoa-september-pause"
+  - essay: "OpenAI"
+    claim: "Models have become harder to monitor"
+    how: "They want different things: Anthropic limited one model, OpenAI says monitoring got harder"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control&pair=internal-rollout%3Eoa-monitoring-trend"
+}
+  +> [An officer approves Anthropic’s risk reports]
+
+[Anthropic says it held back public launches]: Amodei says Anthropic paused the general release of new frontier models, pushing back some launches, until it can improve the systems that flag possible misuse. He also says its models are tested inside and outside the company before release. #(Testing and intervention)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "We have long done testing of our AI models before release, both internally and with third-party organizations and governments (including METR, UK AISI, and CAISSI)."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/release-and-use-delays.s01"
+  - quote: "But as the capabilities of our models have continued to advance, we’ve been raising our safety standards for model release and for internal deployment."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/release-and-use-delays.s02"
+  - quote: "Our approach has led us to accept costly delays to both commercial release and internal deployment."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/release-and-use-delays.s03"
+  - quote: "For example, we recently paused the general release of new frontier models (pushing back some model launches) until we can improve our misuse classifiers — we found they were not yet at the standard that we believe more capable models require."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/release-and-use-delays.s04"
+links:
+  - relation: "illustrates"
+    to: "Company trials can help shape lasting rules"
+    stated-by-author: true
+    reads: "Amodei says most of the steps he lists are experiments or individual actions. The paused public launches are one of those steps."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/provisional-experiments.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/release-and-use-delays.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/release-and-use-delays.s04"
+compared-with:
+  - essay: "OpenAI"
+    claim: "OpenAI says it paused training in September"
+    how: "Each gives its own answer: Anthropic held back launches, OpenAI paused training"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses&pair=release-delay-example%3Eoa-september-pause"
+}
+  +> [Company trials can help shape lasting rules]
+
+[Anthropic will try a 14-day research wait]: Amodei says that for 14 days after training each model that advances the frontier, Anthropic won’t use it for research meant to make future models more capable. Clearly protective uses are allowed once the model is judged safe. #(Research speed and waiting periods)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "As a first small step towards a speed limit to prevent full RSI, Anthropic will adopt, as an experiment, a short waiting period of the type we proposed in the previous section."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s01"
+  - quote: "For the first 14 days after training each model that advances the frontier of capabilities, we will not apply that model to research aimed at improving the capabilities of future AI models."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s02"
+  - quote: "This is much shorter than the 60+ day period I refer to above."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s03"
+  - quote: "But even a limited delay is enough to prevent the tightest version of the RSI loop (where a new model immediately starts improving the next) and give human researchers more time to study a new model before it contributes to the next one."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s04"
+  - quote: "We may increase the number of days over time."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s05"
+  - quote: "We will publish updates as we adjust the waiting period."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s06"
+  - quote: "Once we have determined a model is safe for any internal use, we do think it should be swiftly deployed for security, alignment, and other squarely safety-targeted work — the prohibition only rules out capabilities work."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-7.s01"
+links:
+  - relation: "illustrates"
+    to: "Labs should wait before new models improve AI"
+    stated-by-author: true
+    reads: "Amodei calls Anthropic’s 14-day wait a first small step, of the same type as the 60 to 90 days he proposes for the law."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s07"
+  - relation: "illustrates"
+    to: "Company trials can help shape lasting rules"
+    stated-by-author: true
+    reads: "Amodei calls Anthropic’s 14-day wait an experiment. He hopes that trying out steps like this will help lawmakers improve their proposals."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/provisional-experiments.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/provisional-experiments.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s01"
+  - relation: "complements"
+    to: "Anthropic says it postponed a training run"
+    stated-by-author: false
+    reads: "Amodei describes two waits at Anthropic. The delay of at least six weeks comes before training one model. The 14-day wait comes after training each new frontier model."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s05"
+  - relation: "carries_out"
+    to: "People can gain time to test and secure AI"
+    stated-by-author: true
+    reads: "Amodei says even a short wait gives researchers more time to study a new model before it contributes to the next one."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-7.s01"
+compared-with:
+  - essay: "OpenAI"
+    claim: "OpenAI says it paused training in September"
+    how: "Each gives its own answer: Anthropic will wait after every model, OpenAI paused once"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses&pair=fourteen-days-example%3Eoa-september-pause"
+  - essay: "OpenAI"
+    claim: "Each threshold needs proof of safeguards"
+    how: "Only Amodei describes a 14-day wait after training"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=waiting-versus-capability&pair=fourteen-days-example%3Eoa-safeguards-first"
+}
+  +> [Labs should wait before new models improve AI]
+  +> [Company trials can help shape lasting rules]
+  <+ [People can gain time to test and secure AI]
+
+[Anthropic says it postponed a training run]: Amodei says Anthropic postponed the start of its next large pretraining run from November to January, a delay of at least six weeks. He says it will extend the delay if it isn’t satisfied with its safety and security progress by January. Smaller-scale internal research continues. #(Company actions and what followed)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "We therefore delayed the pretraining of our next model by at least six weeks, from November to January, primarily in order to give us time to improve the security guarding its model weights and the quality of its alignment."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s02"
+  - quote: "We will extend the delay if we are not satisfied with our safety and security progress by January."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s05"
+  - quote: "These actions constitute an early form of the blocking-based pacing that I described in the previous section — we blocked the pretraining of the next generation of frontier models until we could meet desired safety and security goals."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/delay-as-prototype.s01"
+  - quote: "We have not paused smaller-scale internal R&D, which will allow us to make up some (but far from all) of the delay."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-8.s01"
+  - quote: "We recently decided that, to train the next generation of models, we would require a higher standard of alignment and security than we had at that time."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s01"
+  - quote: "The delay allows us time to advance the following goals in the period before we train a new and more powerful class of models:"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s06"
+  - quote: "A six-week delay is very substantial in a race where US frontier AI companies are rarely more than a few months apart (and rarely more than 6-12 months ahead of Chinese models)."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s03"
+  - quote: "This delay was not due to any safety or security incidents or a credible concern that such an incident had occurred — we undertook it proactively, to hold ourselves to a higher standard of safety."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s04"
+links:
+  - relation: "illustrates"
+    to: "Company trials can help shape lasting rules"
+    stated-by-author: true
+    reads: "Amodei hopes lawmakers can learn from Anthropic’s training delay how a safety-based limit on pace might work in practice."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/provisional-experiments.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s05"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/delay-as-prototype.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/delay-as-prototype.s02"
+  - relation: "illustrates"
+    to: "Leading adds influence but speeds up AI"
+    stated-by-author: false
+    reads: "Amodei says Anthropic has at times given up part of its lead for the sake of its mission. Its training delay of at least six weeks is an example."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s03"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s04"
+  - relation: "illustrates"
+    to: "Models without safeguards could be blocked"
+    stated-by-author: true
+    reads: "Amodei calls Anthropic’s training delay an early form of the blocking he wants in law. He says the company held back its next training run until it could meet its own safety and security goals."
+    site-comment: "Amodei says Anthropic will extend the delay if it isn’t satisfied with its progress by January."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s05"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/delay-as-prototype.s01"
+compared-with:
+  - essay: "OpenAI"
+    claim: "OpenAI says it paused training in September"
+    how: "Each gives its own answer: Anthropic delayed a start, OpenAI paused training"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses&pair=six-week-delay-example%3Eoa-september-pause"
+  - essay: "OpenAI"
+    claim: "Caution can carry a competitive cost"
+    how: "They agree: Waiting has a competitive cost"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=cautious-companies&pair=six-week-delay-example%3Eoa-competitive-pressure"
+}
+  +> [Company trials can help shape lasting rules]
+  +> [Leading adds influence but speeds up AI]
+  +> [Models without safeguards could be blocked]
+
+[Anthropic shifted staff towards safety]: Amodei says Anthropic moved dozens of technical employees to alignment, security, monitoring and safeguards projects. They came mainly from the teams that make its models more capable. He says it’s now moving over 100 more. #(Company actions and what followed)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "In recent months we moved dozens of technical employees, primarily from RL, pretraining, and inference (the key capability teams) to alignment, security, monitoring, and safeguards projects for the indefinite future, and we are now moving over 100 more."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/staffing-shift.s01"
+  - quote: "This constitutes a substantial fraction of those teams and includes several of our most senior capabilities team leads."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/staffing-shift.s02"
+links:
+  - relation: "motivates"
+    to: "Anthropic says it postponed a training run"
+    stated-by-author: true
+    reads: "Amodei says the training delay gives Anthropic time to work on several goals. Moving staff to safety work is one of them."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s06"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/staffing-shift.s01"
+}
+  +> [Anthropic says it postponed a training run]
+
+[Anthropic says it is securing model weights]: Amodei says Anthropic has set up highly restricted computing clusters to make model weights, the files that make up a trained model, much harder to steal. It has begun requiring them for its most sensitive frontier models. It plans to move research to similar environments to protect its algorithmic secrets. #(Risk assessments and disclosure) #(Company actions and what followed)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "We have set up highly restricted computing clusters, and begun requiring them for inference and training of our most sensitive frontier models."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/restricted-computing.s01"
+  - quote: "They are designed to make model weights much harder to steal."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/restricted-computing.s02"
+  - quote: "This is an early stage of a larger weight-security program, which we will keep strengthening before we train our next model."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/restricted-computing.s03"
+  - quote: "We are also planning to move research to similar environments, to make algorithmic secrets harder to steal."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/restricted-computing.s04"
+links:
+  - relation: "motivates"
+    to: "Anthropic says it postponed a training run"
+    stated-by-author: true
+    reads: "Amodei says Anthropic delayed training mainly to gain time for two things. They are protecting its model weights from theft and improving how well the model is aligned."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s06"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/restricted-computing.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/restricted-computing.s02"
+}
+  +> [Anthropic says it postponed a training run]
+
+[Anthropic has begun algorithm safety reviews]: Amodei says Anthropic has started efforts to assess every significant new algorithmic advance before using it in training. The checks cover the model’s alignment and how well it can be monitored. Anthropic is also cleaning up the exercises and data it trains models on, to improve alignment. #(Risk assessments and disclosure) #(Testing and intervention)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "We have started efforts to make alignment and monitorability safety assessments of every new significant algorithmic advance before including it in model training."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/algorithm-safety-review.s01"
+  - quote: "We have a rapidly growing effort dedicated to cleaning up our RL environments and pretraining data to improve the resulting models’ alignment."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-data-review.s01"
+links:
+  - relation: "motivates"
+    to: "Anthropic says it postponed a training run"
+    stated-by-author: true
+    reads: "Amodei says the training delay gives Anthropic time to work on several goals. Safety reviews of new training methods are one of them."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s06"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/algorithm-safety-review.s01"
+compared-with:
+  - essay: "OpenAI"
+    claim: "The first threshold should test monitorability"
+    how: "They want different things: Anthropic reviews algorithms, OpenAI sets a threshold check"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control&pair=safety-review-methods%3Eoa-monitorability"
+  - essay: "OpenAI"
+    claim: "Standards must allow for different approaches"
+    how: "Anthropic reviews algorithms, OpenAI allows varied methods"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=applying-safety-rules&pair=safety-review-methods%3Eoa-standard-design"
+}
+  +> [Anthropic says it postponed a training run]
+
+[Capability measures could guide pacing rules]: Amodei says Anthropic may publish measures of model capability that a law on pacing could use. He welcomes OpenAI’s perplexity measure, which scores how well a model predicts text, as one step towards measuring capability. #(Capability, thresholds and measurement)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "We may also develop and release measures for model capability that could be used as an input to blocking-based pacing in legislation."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/capability-measurement.s01"
+  - quote: "We applaud the release of a perplexity-based measure by OpenAI as one step towards a capabilities yardstick."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/capability-measurement.s02"
+links:
+  - relation: "complements"
+    to: "Government or licensed bodies should test AI"
+    stated-by-author: false
+    reads: "Amodei says Anthropic may publish measures of what a model can do. The government or licensed tests he wants would look for particular dangers."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/capability-measurement.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/capability-measurement.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/testing-and-auditing.s01"
+  - relation: "carries_out"
+    to: "Models without safeguards could be blocked"
+    stated-by-author: true
+    reads: "Amodei says Anthropic may release measures of what a model can do. A law could use them to help decide which models to block."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/capability-measurement.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s04"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Use perplexity alongside other tests"
+    how: "Each gives its own answer: OpenAI proposes a perplexity score, Amodei calls it one step"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=perplexity-as-input&pair=measurement-open%3Eoa-perplexity-plus"
+  - essay: "OpenAI"
+    claim: "OpenAI decided to publish its perplexity trend"
+    how: "Each gives its own answer: OpenAI publishes a measure, Anthropic may release its own"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=perplexity-as-input&pair=measurement-open%3Eoa-publish-loss"
+}
+  <+ [Models without safeguards could be blocked]
+
+[The public should see what Anthropic decides]: Amodei says the public deserves to see Anthropic’s thinking, its actions and what it recommends to lawmakers. He plans to report regularly on changes to the company’s approach. #(Company actions and what followed) #(Testing and intervention)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "Separately, I will aim to regularly release updates on our pacing of the frontier, how we are thinking about safety, and any new commitments we decide to make."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/public-updates.s01"
+  - quote: "The public deserves to see our thinking, our actions, and our policy recommendations."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/public-updates.s04"
+  - quote: "We will also use what we learn to refine our policy recommendations, and share updates as we do so."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/formalizing-commitments.s02"
+links:
+  - relation: "carries_out"
+    to: "Safety claims need outside scrutiny"
+    stated-by-author: false
+    reads: "Amodei says he will aim to publish regular updates on pacing and safety. They give outsiders one way to check what Anthropic says about safety."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/public-updates.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/public-updates.s04"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/embedded-evaluators.s02"
+compared-with:
+  - essay: "OpenAI"
+    claim: "OpenAI decided to publish its perplexity trend"
+    how: "Amodei promises updates, OpenAI publishes a measure"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=outside-checkers&pair=public-account%3Eoa-publish-loss"
+}
+  <+ [Safety claims need outside scrutiny]
+
+[Safety work could be exempt from the wait]: Amodei tentatively proposes narrow legal exceptions to the wait for alignment, security and safety testing. In Anthropic’s trial, clearly safety-focused work could begin once a model was judged safe for internal use. He thinks evaluators could help tell that work apart from research on capabilities. #(Research speed and waiting periods)
+{
+closeness: "The site’s summary of several passages in Amodei’s essay."
+sentences:
+  - quote: "There should likely be exceptions for AI alignment, security, and safety testing, because these help to accelerate our defenses against risks without accelerating model capabilities."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-3.s01"
+  - quote: "However, any such exceptions would need to be very narrowly scoped so that they cannot be gamed."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-3.s02"
+  - quote: "Once we have determined a model is safe for any internal use, we do think it should be swiftly deployed for security, alignment, and other squarely safety-targeted work — the prohibition only rules out capabilities work."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-7.s01"
+  - quote: "While these lines are not always sharp, we think these activities are sufficiently separable that this is the sort of thing an evaluator could help determine."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-7.s02"
+links:
+  - relation: "qualifies"
+    to: "Labs should wait before new models improve AI"
+    stated-by-author: true
+    reads: "Amodei says the legal waiting period should probably have narrow exceptions for alignment, security and safety testing."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/recursive-speed-limit.s07"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-3.s01"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-3.s02"
+  - relation: "qualifies"
+    to: "Anthropic will try a 14-day research wait"
+    stated-by-author: true
+    reads: "Amodei says Anthropic would use a new model for safety work during its 14-day wait, once it had judged the model safe for internal use."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-7.s01"
+compared-with:
+  - essay: "OpenAI"
+    claim: "Each threshold needs proof of safeguards"
+    how: "Only Amodei allows safety work during the wait"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=waiting-versus-capability&pair=safety-work-exception%3Eoa-safeguards-first"
+}
+  _> [Labs should wait before new models improve AI]
+  _> [Anthropic will try a 14-day research wait]
+
+[Smaller research continues during the delay]: Amodei says Anthropic’s smaller internal research continues during the pretraining delay and can recover some, but far from all, of the lost time. He thinks more capable future models might justify pausing all internal research. That would stop a lab building up ways to get more capability from the same computing power. #(Company actions and what followed)
+{
+closeness: "The site’s wording of one passage in Amodei’s essay."
+sentences:
+  - quote: "We have not paused smaller-scale internal R&D, which will allow us to make up some (but far from all) of the delay."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-8.s01"
+  - quote: "For future levels of capability and future required levels of security, it could make sense to pause all internal R&D rather than just frontier training, in order to avoid an overhang of compute multipliers."
+    address: "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-8.s02"
+links:
+  - relation: "qualifies"
+    to: "Anthropic says it postponed a training run"
+    stated-by-author: true
+    reads: "Amodei says Anthropic hasn’t paused its smaller research while its next big training run is delayed. He expects that research to win back some of the lost time."
+    passages:
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/training-delay.s02"
+      - "https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-8.s01"
+compared-with:
+  - essay: "OpenAI"
+    claim: "OpenAI says it paused training in September"
+    how: "Each gives its own answer: Only Amodei says which research continues during a delay"
+    address: "https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses&pair=smaller-research-continues%3Eoa-september-pause"
+}
+  _> [Anthropic says it postponed a training run]
