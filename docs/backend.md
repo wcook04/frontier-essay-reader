@@ -526,6 +526,11 @@ event has direct links the editor chooses a `sentence_id` among them. Events
 with only background links carry no quotation. A test checks coverage across
 all events, including planned events and retrospective accounts.
 
+The optional editorial `timeline_lead` appears as `lead` on the timeline.
+It names one recorded event, a sentence with a direct reading for that
+event and a comparison that includes the sentence and cites the event.
+The page uses those existing records so the event still counts once.
+
 The timeline’s `compared_in` maps event IDs to the comparisons that cite them in
 `elsewhere`. Each comparison occurs once per event. Its `citations` array preserves
 the edition, source index, source date and explanation for each passage. The

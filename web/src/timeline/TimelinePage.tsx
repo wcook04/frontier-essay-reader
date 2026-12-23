@@ -127,8 +127,8 @@ export function TimelinePage({ route }: { route: Route }) {
 
   // A sentence has one event its note is about. It starts open in its place in the list.
   const [left, setLeft] = useState<string>();
-  const lead = sentence && !later && left !== sentence ? doc?.sentence_readings?.[sentence]?.event_id : undefined;
-  const opened = selected ?? (shown.some((event) => event.id === lead) ? lead : undefined);
+  const sentenceLead = sentence && !later && left !== sentence ? doc?.sentence_readings?.[sentence]?.event_id : undefined;
+  const opened = selected ?? (shown.some((event) => event.id === sentenceLead) ? sentenceLead : undefined);
 
   // A linked event is always in the list: drop a filter that hides it, then bring it into view.
   useEffect(() => {
@@ -168,6 +168,8 @@ export function TimelinePage({ route }: { route: Route }) {
   if (!doc) return <p className="app-state">{TIMELINE.loading}</p>;
 
   const essayDay = doc.essays.amodei;
+  const lead = whole && !selected ? doc.lead : undefined;
+  const featured = lead && shown.find((event) => event.id === lead.event_id);
   const places = placeLabels(essay);
   // The essays' own date goes before the first event that is not later than it.
   const firstBefore = later || kind || query.trim() ? undefined
@@ -271,6 +273,16 @@ export function TimelinePage({ route }: { route: Route }) {
           <a href={href({ view: "read", edition: home, sentence, pane: "timeline", event: chosen ? selected : undefined })}>{TIMELINE.back}</a>
           <a href={href({ view: "timeline" })}>{TIMELINE.all}</a>
         </div>
+      ) : lead && featured ? (
+        <div className="tlp__scope tlp__lead">
+          <a className="tlp__headline" href={href({ view: "timeline", event: featured.id })}>
+            <time className="num" dateTime={featured.start}>{TIMELINE.keyEvent(dayWords(featured.start))}</time>
+            <strong>{featured.title} <span aria-hidden="true">→</span></strong>
+          </a>
+          <p>{doc.event_readings?.[featured.id]?.[lead.sentence_id]}{" "}
+            <a className="comparison-link" href={href({ view: "compare", row: lead.comparison_id })}>{MAP_COMPARE.open}</a>
+          </p>
+        </div>
       ) : <p className="page__lede">
         {later ? TIMELINE.afterIntro(dayWords(essayDay), dayWords(doc.as_of)) : TIMELINE.intro(dayWords(doc.as_of))}
       </p>}
@@ -301,7 +313,7 @@ export function TimelinePage({ route }: { route: Route }) {
         )}
       </div>
 
-      {small ? whole && <p className="tlp__axis">{TIMELINE.axis}</p> : <Picture doc={doc} shown={shown} event={selected} sentence={sentence} whole={shown.length === doc.events.length} onClose={() => show(undefined)}
+      {small ? whole && <p className="tlp__axis">{TIMELINE.axis}</p> : <Picture doc={doc} shown={shown} event={selected} featured={featured} sentence={sentence} whole={shown.length === doc.events.length} onClose={() => show(undefined)}
         to={(id) => ({ view: "timeline", later, find: query, kind, sentence, row: point?.id, pair, event: id })} />}
 
       {shown.length === 0 && <p className="tlp__empty">{later ? TIMELINE.emptyLater : TIMELINE.empty}</p>}

@@ -1080,12 +1080,29 @@ class ReadingTests(unittest.TestCase):
         before = next(piece for piece in original if piece["title"] == title)
         self.assertEqual(revised, {**before, "text": pieces[title]["text"]})
 
+    def test_timeline_lead_uses_a_direct_reading_and_a_comparison_citing_the_event(self):
+        for field, value, message in [
+            ("sentence_id", "embedded-evaluators.s01", "direct reading"),
+            ("comparison_id", "company-pauses", "comparison citing"),
+            ("event_id", "missing", "recorded event"),
+        ]:
+            with self.subTest(field=field), self.assertRaisesRegex(CorpusError, message):
+                overlay = copy.deepcopy(self.record["editorial"])
+                overlay["timeline_lead"][field] = value
+                self._load_edition(overlay)
+
     def test_altman_proposal_is_later_evidence_for_the_november_essays(self):
         c = self.reader
         source = c.source("altman-federal-agency")
         self.assertEqual(source["url"], "https://x.com/sama/status/2135841878721589325")
         event_id, = source["event_ids"]
         timeline = c.timeline()
+        self.assertEqual(timeline["lead"], {"event_id": event_id, "sentence_id": "safety-thresholds.s04",
+                                            "comparison_id": "who-decides-the-limits"})
+        for sid in ("safety-thresholds.s04", "oa-measurement.s03"):
+            self.assertEqual(timeline["sentence_readings"][sid]["event_id"], event_id)
+            self.assertIn(event_id, c.statement(sid)["events"]["direct"])
+        self.assertIn("safety-thresholds.s04", timeline["event_readings"]["e-2026-11-18-f"])
         followup = timeline["followups"][event_id]
         self.assertEqual((followup["date"], followup["sentence_id"]), ("2026-12-23", "oa-measurement.s03"))
         self.assertEqual(set(timeline["source_ids"][event_id]), {source["id"]})

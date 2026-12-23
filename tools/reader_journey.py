@@ -1238,8 +1238,37 @@ def check_recording(browser):
         page.close()
 
 
+def check_timeline_lead(browser):
+    """The key event is reachable without unfolding a month or selecting a chart mark."""
+    for phone in (False, True):
+        page = browser.new_page(viewport={"width": 375 if phone else 1440, "height": 812},
+                                has_touch=phone, is_mobile=phone, reduced_motion="reduce")
+        page.goto(URL + "/#/timeline")
+        title = page.locator(".tlp__headline")
+        title.wait_for()
+        assert title.bounding_box()["y"] < 812 and "Sam Altman" in title.inner_text()
+        assert page.locator(".tlp__lead .comparison-link").get_attribute("href") == "#/compare?r=who-decides-the-limits"
+        if phone:
+            assert not page.locator(".tlp .ev").count()
+            title.tap()
+        else:
+            page.wait_for_function("""() => document.querySelector(".tpic__thread")?.getAttribute("d").split("M").length === 8""")
+            title.press("Enter")
+        entry = page.locator("#ev-altman-federal-agency-2026-12-23[data-open]")
+        entry.wait_for()
+        assert 0 <= entry.bounding_box()["y"] < 812
+        for sid in ("safety-thresholds.s04", "oa-measurement.s03"):
+            assert entry.locator(f'.ev__sentences a[href*="{sid}"]').count()
+        page.locator(".tlp__filter").fill("Astra")
+        page.locator(".tlp__lead").wait_for(state="detached")
+        page.locator(".tlp__filter").clear()
+        title.wait_for()
+        page.close()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
+    check_timeline_lead(browser)
     check_picture(browser)
     if "--picture-only" in sys.argv:
         browser.close()

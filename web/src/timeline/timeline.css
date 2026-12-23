@@ -319,6 +319,27 @@
   font-size: var(--fs-side, 1rem);
 }
 
+.tlp__lead {
+  max-width: 68rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.tlp__headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem var(--space-4);
+  color: inherit;
+}
+
+.tlp__headline strong {
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
 .tlp__scope span,
 .tlp__scope q {
   flex-basis: 100%;

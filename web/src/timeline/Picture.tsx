@@ -31,6 +31,8 @@ interface Props {
   shown: readonly DatedEvent[];
   /** The event open in the list. */
   event?: string;
+  /** The key event named above the full chart, until the reader picks another. */
+  featured?: DatedEvent;
   /** The sentence the list is about. */
   sentence?: string;
   /** The list shows every event. */
@@ -41,7 +43,7 @@ interface Props {
   to(event: string): Route;
 }
 
-export function Picture({ doc, shown, event, sentence, whole, onClose, to }: Props) {
+export function Picture({ doc, shown, event, featured, sentence, whole, onClose, to }: Props) {
   const corpus = useCorpus();
   const { amodei, openai } = corpus.editions;
   const box = useRef<HTMLDivElement>(null);
@@ -77,9 +79,10 @@ export function Picture({ doc, shown, event, sentence, whole, onClose, to }: Pro
   // Related to the sentence, and in the list under it, but not about it: marked, with no thread.
   const near = new Set(said ? dated.filter((each) => each.context.includes(said) && !each.sentences.includes(said)).map((each) => each.id) : []);
   const lit = new Set([...tied.map((each) => each.id), ...(said ? [said] : chosen?.sentences ?? [])]);
-  // At rest, the one event since the essays that bears on the most sentences shows what a thread is.
+  // With no editorial lead (including in filtered lists), demonstrate the most connections.
   const widest = useMemo(() => since.reduce<DatedEvent | undefined>((best, each) => (each.sentences.length > (best?.sentences.length ?? 0) ? each : best), undefined), [since]);
-  const threads = drawing ? (hand ? tied : widest && !drawing.narrow ? [widest] : []).flatMap((each) => (said ? [said] : each.sentences).map((sid) => join(drawing, sid, each.id))) : [];
+  const example = featured ?? (drawing?.narrow ? undefined : widest);
+  const threads = drawing ? (hand ? tied : example ? [example] : []).flatMap((each) => (said ? [said] : each.sentences).map((sid) => join(drawing, sid, each.id))) : [];
 
   const under = (x: number, y: number): Hand | undefined => {
     if (!drawing || !size) return;
@@ -145,7 +148,8 @@ export function Picture({ doc, shown, event, sentence, whole, onClose, to }: Pro
               {since.length ? TIME_PICTURE.since(since.length, touched.size, amodei.order.length + openai.order.length, !whole)
                 : dated.some((each) => happenedSince(each, doc)) ? TIME_PICTURE.noneTied : TIME_PICTURE.none}
             </p>
-            {widest && since.length > 1 && !drawing?.narrow && <p className="tpic__when">{TIME_PICTURE.widest(widest.title)}</p>}
+            {featured ? <p className="tpic__when">{TIME_PICTURE.keyEvent(dayWords(featured.start), featured.sentences.length)}</p>
+              : widest && since.length > 1 && !drawing?.narrow && <p className="tpic__when">{TIME_PICTURE.widest(widest.title)}</p>}
           </>
         )}
       </div>

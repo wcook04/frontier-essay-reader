@@ -409,6 +409,9 @@ class Corpus:
         self.sentence_ids = tuple(key for values in self._edition_sentences.values() for key in values)
         self._sentence_readings = self._resolve_sentence_readings((editorial or {}).get("sentence_readings", {}))
         self._event_readings = self._resolve_event_readings((editorial or {}).get("event_readings"))
+        self._timeline_lead = (editorial or {}).get("timeline_lead")
+        if self._timeline_lead is not None:
+            self._validate_timeline_lead(self._timeline_lead)
         self._prepare_cases((editorial or {}).get("argument", {}).get("assessments", {}))
         self._prepare_source_uses()
         for key, comparison in self._comparisons.items():
@@ -876,6 +879,20 @@ class Corpus:
             result[key] = notes
         return result
 
+    def _validate_timeline_lead(self, lead: dict) -> None:
+        """Feature an existing event and its reading without duplicating either."""
+        require(isinstance(lead, dict) and lead.keys() == {"event_id", "sentence_id", "comparison_id"}
+                and all(isinstance(value, str) for value in lead.values()), "invalid timeline lead")
+        key, sid = lead["event_id"], lead["sentence_id"]
+        event = self._events_by_id.get(key)
+        require(event and not event["planned"] and event["start"] <= self._data["as_of"]
+                and sid in event["sentences"] and sid in self._event_readings.get(key, {}),
+                "timeline lead needs a recorded event and direct reading")
+        point = self._comparisons.get(lead["comparison_id"])
+        require(point and any(sid in side for side in point["sides"].values())
+                and any(item["event_id"] == key for item in point.get("elsewhere", [])),
+                "timeline lead needs a comparison citing the event and sentence")
+
     def _event_source_date(self, event_id: str, index: int) -> str:
         """Date of this account, which may differ from the event and its first public mention."""
         revision = self._events_by_id[event_id]["sources"][index].get("revised_on")
@@ -942,6 +959,7 @@ class Corpus:
             for event_id, passages in citations.items():
                 compared_in[event_id].append({"id": key, "title": point["title"], "citations": passages})
         return {"as_of": self._data["as_of"],
+                **({"lead": self._timeline_lead} if self._timeline_lead else {}),
                 "compared_in": dict(compared_in),
                 "sentence_readings": self._sentence_readings,
                 "event_readings": self._event_readings,

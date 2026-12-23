@@ -34607,6 +34607,11 @@
       }
     ]
   },
+  "timeline_lead": {
+    "event_id": "altman-federal-agency-2026-12-23",
+    "sentence_id": "safety-thresholds.s04",
+    "comparison_id": "who-decides-the-limits"
+  },
   "events": [
     {
       "id": "amodei-time-interview-2026-11-30",
@@ -41867,7 +41872,7 @@
       "planned": false,
       "kind": "statement",
       "actor": "Sam Altman",
-      "title": "Altman proposes a US agency to set limits on frontier AI",
+      "title": "Sam Altman proposes a US agency to set limits on frontier AI",
       "text": "Sam Altman wants a federal agency to protect people from serious harm and widen access to AI. It would set common limits, require a safety case from a lab that wanted to go further and inspect development. Eventually it would also limit how far AI could exceed people.",
       "limit": "The post describes a proposal. It gives no test for the gap between AI and people and no procedure for stopping a disputed training run.",
       "sources": [
@@ -41910,14 +41915,14 @@
         "oa-safeguards.s01",
         "oa-limits.s01",
         "oa-purpose.s01",
-        "oa-competition.s04"
+        "oa-competition.s04",
+        "safety-thresholds.s04"
       ],
       "context": [
         "oa-reported-pause.s02",
         "oa-purpose.s02",
         "oa-reported-pause.s03",
         "oa-measurement.s01",
-        "safety-thresholds.s04",
         "embedded-evaluators.s01",
         "federal-floor.s03",
         "frontier-scope.s02"
@@ -54533,8 +54538,8 @@
       "text": "Anthropic said its earlier thresholds had pushed teams to improve safeguards, as Amodei expects of (b). Judging when a model crossed one was hard."
     },
     "safety-thresholds.s04": {
-      "event_id": "e-2026-11-18-f",
-      "text": "These MPs proposed a regulator with two steps. A capability threshold triggers scrutiny, and the risk left after safeguards decides whether it intervenes."
+      "event_id": "altman-federal-agency-2026-12-23",
+      "text": "Amodei would let the agency block a training run. Altman proposes inspections but leaves open how the agency would stop a run."
     },
     "safety-thresholds.s05": {
       "event_id": "e-2026-07-23-b",
@@ -56580,7 +56585,7 @@
       "sentence_id": "geopolitical-buffer.s06"
     },
     "altman-federal-agency-2026-12-23": {
-      "title": "Who would set the limit that OpenAI left to society?",
+      "title": "How does Altman propose to set the limit that OpenAI left to society?",
       "text": "Altman now proposes a federal agency. It would require labs to show why crossing a capability threshold was safe. He also wants it eventually to set a limit on how much smarter AI can be than people. The post leaves open whether a lab could ever cross that second limit by making a safety case.",
       "sentence_id": "oa-measurement.s03",
       "citations": [
@@ -58507,6 +58512,7 @@
     },
     "e-2026-11-18-f": {
       "testing-and-auditing.s03": "These MPs recommended a power to block models in the UK. A regulator could restrict testing, training or deployment when the remaining risk is unacceptable.",
+      "safety-thresholds.s04": "These MPs proposed a regulator with two steps. A capability threshold triggers scrutiny, and the risk left after safeguards decides whether it intervenes.",
       "embedded-evaluators.s03": "These MPs suggested another split. AISI would do technical assessments, and a separate regulator would have the legal power to step in.",
       "safety-thresholds.s05": "These MPs would ask for more before blocking a model. Passing a threshold starts an assessment, and restrictions need a finding that the remaining risk is unacceptable.",
       "delay-as-prototype.s02": "Anthropic’s voluntary delay doesn’t tell lawmakers how much risk should stop a model. The regulator these MPs propose would need a law that says.",
@@ -59712,7 +59718,6 @@
       "oa-purpose.s02": "Altman says models already surpass people in some respects. That is his reason for asking government to act now, even though he leaves the acceptable gap undecided.",
       "oa-reported-pause.s03": "Altman says OpenAI would pursue safety with or without regulation. He argues that common rules would help each lab anticipate what others will do.",
       "oa-measurement.s01": "Altman lists a general measure of intelligence among several possible checks. He doesn’t name perplexity or specify a passing score.",
-      "safety-thresholds.s04": "Amodei specifies who could block a run if the safeguards fell short. Altman proposes inspections and safety requirements but leaves the procedure for stopping a run open.",
       "embedded-evaluators.s01": "Amodei asks for continuing access comparable to an employee’s. Altman asks for a right to inspect development without specifying how often inspectors could use it.",
       "federal-floor.s03": "OpenAI still wants national rules. Altman says it will work with California and other states in the meantime. Amodei wants states to retain power to go further afterwards.",
       "frontier-scope.s02": "Amodei would cover companies at or near the frontier. Altman also asks whether a particular system could plausibly cause catastrophic harm."
