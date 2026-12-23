@@ -42,14 +42,14 @@ The comparison beside it takes you back to the passages in both essays.
 **Key events** shows a shorter chronology with a reason for each choice.
 It includes the limits people proposed, occasions when a lab stopped or
 changed its work, and findings that help us judge whether the limits could
-work. Open a row for the record, its caveats and its sources. **All events**
-restores the other rows. Both counts follow the search, kind and date view
+work. Open a row for the account, its caveats and its sources. **All events**
+restores the other rows without clearing your filters. Both counts follow the search, kind and date view
 you’ve chosen. You can share the selection with `#/timeline?key=1`.
 
 **By event date** shows when something happened or was due.
 **After the essays** shows what readers could learn from later sources. A
 recording posted on 9 December of a talk on 3 December appears under 9 December.
-The event link takes you back to 3 December. Follow the quotation to open the
+The chart still marks the event on 3 December. The event link takes you back to that date. Follow the quotation to open the
 event beside the original sentence. A blue link appears here only when a
 comparison cites the same passage for that pair of claims.
 
@@ -63,7 +63,7 @@ filters so Back restores the list. From a sentence’s **Timeline** tab, the
 Above the list, both essays are drawn as their sentences: one upright stroke each, as tall as the sentence is long, in order and at one scale. They stand on a line that drops to 30 November 2026 on the time line below, where every dated event is a level mark at its own date. A thread joins an event to a sentence it is about.
 
 - **The scale.** The distance from the essays’ day is the logarithm of the days between, `ln(1 + days / 4)`, with no break and the same on both sides, so the three weeks since take the same room as the three weeks before. The marks along the line are the real years, months and days, and they close up as they get further away. A line of words says so.
-- **What it counts.** The events this site recorded. The heights show how closely the site has watched a period as well as how much happened, so the picture says “this site recorded” and never that more happened.
+- **What it counts.** The events this site recorded. The heights show how closely the site has watched a period as well as how much happened, so the chart counts only the events recorded on this site. When you filter the list, the chart highlights the matches and keeps the other events in pale grey.
 - **Stacks.** Marks stand in columns one mark wide. Where two crowded days share a column, some marks move one column over, so two days are never added into one. No mark is further than one column from its date or on the wrong side of the essays.
 - **Dark and pale.** The dark strokes show the sentences that events since the essays bear on. In **Key events** they include sentences connected to selected events before publication too. The other strokes are thin and pale.
 - **Planned, long and undated events.** Every event is one mark. A hollow mark is planned. A mark broken in two has only a month or a year, and stands in the middle of it. Something that ran for weeks stands at its first day. Choose one of these and the whole time it covers is drawn along the time line, broken where the day is not known.

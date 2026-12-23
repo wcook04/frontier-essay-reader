@@ -305,7 +305,7 @@ export function TimelinePage({ route }: { route: Route }) {
           </p>
         </div>
       ) : <p className="page__lede">
-        {later ? TIMELINE.afterIntro(dayWords(essayDay), dayWords(doc.as_of)) : keyOnly ? TIMELINE.keyIntro : TIMELINE.intro(dayWords(doc.as_of))}
+        {later ? TIMELINE.afterIntro(dayWords(essayDay), dayWords(doc.as_of), !small && shown.length > 0) : keyOnly ? TIMELINE.keyIntro : TIMELINE.intro(dayWords(doc.as_of))}
       </p>}
 
       {/* One line: which dates the list follows, the kind of event, and a search. */}

@@ -705,7 +705,7 @@ export const TIMELINE = {
   allEvents: "All events",
   keyEvents: "Key events",
   keyLabel: "Key event",
-  keyIntro: "We chose the proposals, decisions and findings that help explain who can slow AI development and how we’d know whether a limit worked.",
+  keyIntro: "Who can slow AI development, and when have labs actually stopped work? Open an event to see the evidence and the passages it helps explain.",
   noKeys: "No key events match these filters.",
   kindFilter: "Kind of event",
   keyEvent: (date: string) => `A key event · ${date}`,
@@ -723,8 +723,8 @@ export const TIMELINE = {
   loading: "Loading the timeline",
   byEvent: "By event date",
   choose: "Browse the timeline",
-  afterIntro: (publication: string, cutoff: string) =>
-    `Notes written for this site on what was learned after ${publication}, each under the date of its latest source up to ${cutoff}.`,
+  afterIntro: (publication: string, cutoff: string, chart: boolean) =>
+    `What we learned after ${publication}, up to ${cutoff}. The list gives the date of the latest source for each event.${chart ? " The chart shows when the event happened." : ""}`,
   laterLink: (day: string, title: string) => `Later evidence from ${day}: ${title}`,
   contextOnly: "Background to the essays",
   read: (essay: string, place: string) => `Read ${essay} ${place}`,
@@ -775,16 +775,18 @@ export const TIME_PICTURE = {
   since: (events: number, some: number, all: number, listed: boolean) =>
     `${events} ${listed ? "of the events below" : events === 1 ? "event" : "events"} happened after the essays and ${events === 1 ? "is" : "are"} about ${some} of their ${all} sentences.`,
   keyEvent: (date: string, n: number) => `The lines link the ${date} event to ${n === 1 ? "one sentence" : `${n} sentences`}.`,
-  widest: (title: string) => `These lines join one of them to its sentences: ${title}.`,
+  widest: (title: string) => `Follow the lines from “${title}” to the text.`,
   none: "None of these events has happened since the essays.",
   noneTied: "None of the events after the essays is about one of their sentences.",
-  scale: "Dates are spaced wider near the essays",
+  scale: "Dates spread out near 30 November",
   day: (iso: string) => `${dayWords(iso)}, both essays`,
   ahead: "Planned",
   planned: "planned",
   /** After an author's name. */
   own: "’s sentences",
-  events: (n: number) => `${n} events this site recorded`,
+  events: (total: number, shown: number) => shown === total
+    ? `${total} events recorded on this site`
+    : `${shown} of ${total} events highlighted`,
   untied: "It isn’t about any one sentence.",
   walk: "Events by date",
   unchosen: "No event chosen. Use the arrow keys.",

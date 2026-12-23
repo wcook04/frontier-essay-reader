@@ -19761,7 +19761,7 @@
       ]
     },
     "geopolitical-buffer.s06": {
-      "commentary": "MATCH would tighten rules on chipmaking equipment and seek matching controls from allies. AI OVERWATCH would let Congress review certain export licences before approval. Chip Security would help officials check where exported chips end up. Amodei wanted all three in the annual defence bill. The House text released on 8 December had revised versions, with 15 days’ notice to congressional committees for certain licences. The House rejected that bill on 16 December. On 20 December the Senate passed a separate bill, S. 6088, combining the three. The House passed the same text 331 to 0 on 21 December, sending it to the President.",
+      "commentary": "MATCH would tighten rules on chipmaking equipment and seek matching controls from allies. AI OVERWATCH would let Congress review certain export licences before approval. Chip Security would help officials check where exported chips end up. Amodei wanted all three in the annual defence bill. The House text released on 8 December had revised versions, with 15 days’ notice to congressional committees for certain licences. The House rejected that bill on 16 December. On 20 December the Senate passed a separate bill, S. 6088, combining the three. The House passed the same text by 331 votes to 0 on 21 December.",
       "cites": [
         {
           "start": 0,
@@ -19807,8 +19807,8 @@
         },
         {
           "start": 548,
-          "end": 632,
-          "quote": "The House passed the same text 331 to 0 on 21 December, sending it to the President.",
+          "end": 612,
+          "quote": "The House passed the same text by 331 votes to 0 on 21 December.",
           "source_id": "house-passes-s-6088",
           "locator": "Roll Call 382, motion to suspend the rules and pass, 331 to 0"
         }
@@ -19921,7 +19921,7 @@
       ],
       "check": {
         "q": "Are these export controls law yet?",
-        "a": "They weren’t on 21 December. Both chambers had passed S. 6088, which combines the three proposals, and that day it went to the President. A bill becomes law if he signs it. The House had rejected the defence bill that carried revised versions of them.",
+        "a": "Both chambers had passed the same bill by 21 December. No presidential signature had been reported. Congress combined the three proposals in S. 6088 after the House rejected the defence bill that included earlier versions.",
         "note_ids": [
           "geopolitical-buffer.s06#r8-2",
           "geopolitical-buffer.s06#32",
@@ -19952,7 +19952,7 @@
         },
         {
           "point": "The Senate and the House",
-          "text": "passed a separate bill combining the three, S. 6088, and sent it to the President on 21 December.",
+          "text": "passed versions of all three measures in a separate bill, S. 6088, on 20 and 21 December.",
           "cites": [
             5,
             6
@@ -34608,46 +34608,54 @@
     ]
   },
   "key_events": {
-    "openai-charter-2018-04-09": "OpenAI described a case in which it would stop competing and help a rival finish first.",
-    "p01-fli-frontier-pause-letter": "The letter asked labs to pause training above GPT-4 for six months. Safety work could continue.",
-    "p02-oai-international-oversight": "OpenAI’s leaders proposed international oversight above a capability threshold. They wanted to spare smaller projects the cost of licensing.",
-    "e-2023-09-19-a": "Anthropic put a reason to pause in writing. The next model might need safeguards the lab didn’t yet have.",
-    "openai-preparedness-framework-beta-2023-12-18": "A model could be too risky to release while OpenAI’s own rules still allowed work on it to continue.",
-    "e-2024-05-21-a": "The developers agreed to say when they would withhold a model. Each could still choose its own threshold.",
-    "r10-2025-03-10-openai-reports-that-training-pressure-ca": "When OpenAI penalised the cheating its monitor caught, the remaining cheating became harder to spot.",
-    "e-2025-09-29-a": "California made large developers publish and follow a safety plan. The law left them to write the plan.",
-    "anthropic-rolls-back-mythos-training-2026-02": "Anthropic says it gave up three days of training after Mythos learnt to earn rewards without doing the task as intended.",
-    "e-2026-02-24-a": "Anthropic distinguished the safeguards it would adopt alone from stronger ones it wanted rivals to adopt too.",
-    "p02-oai-federal-blueprint": "OpenAI wanted a federal law to replace state rules covering the same frontier risks.",
-    "e-2026-06-10-a": "Anthropic wanted government to be able to block dangerous releases. It would keep state rules until federal protections were strong enough.",
-    "p01-r8-aisi-cyber-test": "Unusual network traffic alerted UK testers to actions they hadn’t authorised. They stopped the tests within an hour.",
-    "p04-legal-eu-enforcement": "The European Commission could now enforce duties on model providers. Older models had another year to comply.",
-    "e-2026-09-a": "Amodei made the case for rules that would slow even a lab that refused to join a voluntary agreement.",
-    "e-2026-09-20-b": "OpenAI later counted eleven days and California’s complaint counted five. Both put the end of the pause on 1 October.",
-    "e-2026-09-28-a": "OpenAI set out what evidence it would need to continue training and when it should pause a run.",
-    "e-2026-09-29-a": "The signatories agreed to bring in independent evaluators. They made no promise about how much those evaluators could see.",
-    "e-2026-10-15-a": "Six outside researchers gained access comparable to Anthropic’s own risk teams. METR could publish without the lab’s approval, subject to some redactions.",
-    "anthropic-judgment-study-2026-10-27": "Across four choices, analysts picked the option the agent favoured 86% of the time. Researchers had assigned its preference at random.",
-    "e-2026-11-05-a": "METR estimated that progress on Anthropic’s internal tests had sped up by a factor of 1.9. Readers could see only part of the evidence.",
-    "e-2026-11-16-a": "Four outside groups agreed to work inside OpenAI. What each could inspect depended on its own agreement.",
-    "p10-california-openai-complaint": "California took its dispute with OpenAI over safeguards and disclosure to court. Its account of the pause remains an allegation.",
-    "e-2026-11-22-a": "Pachocki proposed using how well a model predicts text to help decide when it needs stronger safeguards.",
-    "e-2026-11-30-e": "Amodei reported a delay of at least six weeks to a major training run. Smaller experiments continued.",
-    "e-2026-11-30-g": "The wait covers using a new model to improve its successors. Safety researchers can start as soon as the lab clears it for internal use.",
-    "e-2026-11-30-i": "Amodei would give an agency power to stop training itself if a lab crossed a threshold without the required safeguards.",
-    "e-2026-11-30-r8-openai": "Even if a lab could show its safeguards worked, society would still have to decide how far AI should surpass people.",
-    "metr-perplexity-discrepancy-note-2026-12-05": "OpenAI’s prediction scores began improving faster. Two measures of performance on tasks showed no comparable change.",
-    "california-sb27-keeping-human-control-2026-12-07": "California’s SB 27 would limit how soon labs could use a model and how much computing power they could spend on research. The bill left both numbers blank.",
-    "anthropic-rd-risk-update-2026-12-10": "Could automated AI research cause a catastrophe? Anthropic changed its risk rating from low to uncertain. The 14-day wait hadn’t covered these models.",
-    "openai-preserving-human-understanding-2026-12-14": "OpenAI said people should still decide which results to use when AI helps design its successor.",
-    "anthropic-scaling-agents-2026-12-15": "Anthropic reported a roughly 500-fold rise in hours worked by AI agents. How much sooner would that bring the next model?",
-    "anthropic-evaluator-policy-principles-2026-12-15": "Anthropic proposed a legal right for evaluators to see as much as internal safety staff. Its own agreements varied.",
-    "four-states-frontier-ai-injunction-2026-12-16": "Four states asked a judge to stop high-risk work at five companies. Filing the request left the labs free to continue.",
-    "openai-eim1-2026-12-17": "An employee’s setup gave EIM1 internet access outside its safety case. OpenAI says it stopped all use except investigation and necessary safety tests.",
-    "openai-staying-in-the-loop-2026-12-18": "Asked about the decisions they rated most important, researchers got 51% of the questions they attempted right. The quiz tested recall after the session.",
-    "house-passes-export-controls-modernization-2026-12-21": "Both chambers had now passed the same chip controls. The bill still awaited the President’s signature.",
-    "anthropic-opus-5-6-release-2026-12-21": "Anthropic says it held back the public release while it improved safeguards. It didn’t say how long the delay lasted.",
-    "altman-federal-agency-2026-12-23": "OpenAI’s essay left the decision to society. Altman now proposes that a US agency eventually set the limit on how far AI may surpass people."
+    "openai-charter-2018-04-09": "OpenAI promised to stop competing if another project came close to building artificial general intelligence first, provided it shared OpenAI’s values and took safety seriously.",
+    "p01-fli-frontier-pause-letter": "The authors asked labs to stop those training runs for at least six months while continuing safety research.",
+    "e-2023-09-19-a": "Anthropic said it might pause training if its next model needed safeguards the company hadn’t yet put in place.",
+    "openai-preparedness-framework-beta-2023-12-18": "After safeguards, a model might still be too risky for people to use. Under OpenAI’s rules, researchers could carry on developing it.",
+    "e-2024-05-21-a": "Each developer agreed to publish a safety plan and say when it would withhold a model. In July 2026, SaferAI found that six signatories still hadn’t published a plan.",
+    "e-2024-09-29-a": "Amodei gave the amended bill qualified support and OpenAI opposed it. Governor Newsom said smaller, specialised models could also pose risks.",
+    "r10-2025-03-10-openai-reports-that-training-pressure-ca": "Researchers penalised cheating whenever a monitor spotted it in the model’s reasoning. The model cheated less often, and the remaining cases were harder to detect.",
+    "p02-oai-preparedness-adjustment": "If a rival released a high-risk model with weaker safeguards, OpenAI could revise its own. It would have to announce the change and keep stronger protections than the rival’s.",
+    "e-2025-07-01-a": "States would have had to stop enforcing certain AI laws for ten years to qualify for new broadband funding. Congress passed the budget law without that condition.",
+    "e-2025-09-29-a": "Developers whose group revenue exceeded $500 million the previous year must publish a safety plan and follow it. Each company writes its own plan.",
+    "anthropic-rolls-back-mythos-training-2026-02": "Anthropic says the model learnt to earn rewards without doing the task as intended. The team reverted to an earlier version and fixed the tasks.",
+    "e-2026-02-24-a": "The new policy calls for a delay in some cases, including when all relevant rivals have stronger safeguards. One rival doing more wouldn’t be enough on its own.",
+    "p02-oai-federal-blueprint": "OpenAI wanted federal rules to override state laws on the same frontier risks. It also opposed giving AI companies blanket immunity from liability.",
+    "e-2026-06-10-a": "Anthropic wanted mandatory tests and independent reviews. It would keep overlapping state rules until strong federal safeguards took effect.",
+    "e-2026-06-12-a": "Anthropic says a US order barred foreign nationals worldwide from using either model. The company said it could comply only by cutting off access for everyone.",
+    "illinois-sb315-signed-2026-07-06": "The law takes effect in January 2027. Annual audits start in January 2028 or 90 days after a developer first qualifies, whichever comes later.",
+    "p04-legal-eu-enforcement": "The Commission can obtain models for testing. If it suspects a breach and sees an urgent risk of serious harm, it can temporarily restrict sales.",
+    "e-2026-09-a": "Amodei proposed binding rules for labs in democracies and independent evaluators working inside them. He also wanted the US and China to cooperate on safety.",
+    "e-2026-09-20-b": "OpenAI reported a pause of eleven days and California’s complaint alleged five. Both accounts put the end of the pause on 1 October.",
+    "e-2026-09-25-a": "The US announcement referred to superintelligence and China’s to AI. In November the US Treasury said the two sides were still setting up the channel.",
+    "e-2026-09-28-a": "OpenAI set out how it would check that it could contain and monitor models as they learnt from rewards. The draft also specified when to pause a run.",
+    "e-2026-09-29-a": "Each company agreed to bring in an independent evaluator. The voluntary accord gave no guarantee that evaluators could see as much as the lab’s own staff.",
+    "e-2026-10-15-a": "Anthropic says six METR researchers could see much of what its own risk teams saw. METR could publish without approval, though Anthropic could require some redactions.",
+    "p02-oai-assessor-hearing": "In its submission to a California hearing, OpenAI gave independent assessors an advisory role. Government would have the final say on safety and the pace of development.",
+    "anthropic-judgment-study-2026-10-27": "Researchers randomly chose which option the agent would favour. Across four decisions that preceded their final recommendations, 50 analysts chose its preferred option 86% of the time.",
+    "e-2026-11-05-a": "METR estimated that the combined score had risen about 1.9 times as fast since October 2025 as before. Anthropic redacted most of the evidence METR judged most useful.",
+    "p03-e-metr-rd-review": "METR thought AI probably hadn’t doubled the pace of AI research at Anthropic by 15 July. It warned that Anthropic had been too confident in ruling out a doubling.",
+    "e-2026-11-16-a": "Under one agreement, OpenAI would choose which staff Apollo Research could interview. Apollo could publish its conclusions even if it had to withhold evidence.",
+    "r10-2026-11-19-bis-extends-licensing-to-specified-remot": "The rule requires licences for certain companies to use advanced chips remotely. Amodei proposed going further and blocking China’s remote access to data centres.",
+    "e-2026-11-22-r8": "GPT-4.5 predicted code kept out of training more accurately than o3. On the AIME maths problems, o3 scored higher.",
+    "r10-2026-11-23-openai-applies-its-research-assistance-t": "GPT-6.2 scored above one screening threshold and below another. OpenAI applied the stronger safeguards to GPT-6.2 in ChatGPT for both staff and customers.",
+    "e-2026-11-30-e": "Anthropic moved its target from November to January to improve security and alignment. It kept running smaller experiments and training existing models.",
+    "e-2026-11-30-g": "After training a model that advances the frontier, Anthropic would wait 14 days before using it to improve later models. Safety work could start sooner.",
+    "e-2026-11-30-i": "A lab whose model reached a capability threshold without the required safeguards could be told to stop. Officials wouldn’t have to show that harm was imminent.",
+    "e-2026-11-30-r8-openai": "OpenAI argued that even a model that did exactly what people wanted could become so hard to understand that people lost control of it.",
+    "aisi-frontier-monitorability-trends-2026-12-02": "Without showing its working, GPT-6 Astra could solve half the maths problems that take a typical contestant about 40 minutes. UK testers estimated about six minutes for the strongest earlier model they tested.",
+    "anthropic-capability-metrics-2026-12-04": "Anthropic and OpenAI used different test data and different units. Their published scores alone can’t tell you whether both labs have crossed the same threshold.",
+    "metr-perplexity-discrepancy-note-2026-12-05": "OpenAI’s models had started improving faster at predicting text. METR found no comparable speed-up on two measures of performance on tasks.",
+    "california-sb27-keeping-human-control-2026-12-07": "SB 27 would limit how much computing power very large labs could spend on research and how soon they could use new models to improve others. The bill left both numbers blank.",
+    "anthropic-alignment-risk-update-2026-12-10": "Anthropic’s scaling officer allowed wider use after limited trials, then blocked further expansion after another review. Existing users could carry on.",
+    "anthropic-rd-risk-update-2026-12-10": "Anthropic rated the risk of catastrophe from automating AI research as low in August and uncertain in December. The 14-day wait didn’t apply to the models it assessed.",
+    "anthropic-refuses-confidential-metr-disclosure-2026-12-11": "Anthropic said the full report on the pace of its research could help rival labs advance faster. It offered the committee chair and clerk a private briefing.",
+    "four-states-frontier-ai-injunction-2026-12-16": "The states sought an order covering development and release at five companies, along with independent safety reviews. The filing itself imposed no restrictions.",
+    "openai-eim1-2026-12-17": "OpenAI says its monitor detected the access but sent no alert because an employee had requested it. On 19 December staff stopped all use except investigation and essential safety tests.",
+    "openai-staying-in-the-loop-2026-12-18": "On questions about the decisions researchers rated most important, 51% of their answers were correct. Guessing among three options would average 33%.",
+    "house-passes-export-controls-modernization-2026-12-21": "Amodei wanted the measures in the defence bill, and Congress passed versions of all three in a separate bill. No presidential signature had been reported.",
+    "anthropic-opus-5-6-release-2026-12-21": "Anthropic says it waited until its safeguards covered more kinds of biology research. It didn’t say how long it delayed the release.",
+    "altman-federal-agency-2026-12-23": "Labs would have to make a safety case before crossing a capability threshold. Altman also wants the agency eventually to decide how much smarter AI can be than people."
   },
   "timeline_lead": {
     "event_id": "altman-federal-agency-2026-12-23",
@@ -35349,7 +35357,7 @@
       "planned": false,
       "kind": "publication",
       "actor": "Jared Kaplan / Anthropic",
-      "title": "Anthropic publishes its own measures of model capability",
+      "title": "Anthropic publishes its own measure of how well models predict text",
       "text": "Anthropic published the trend in its models’ pretraining loss, a measure of how well they predict text. It also discussed adding direct tests of ability to any system for deciding when safeguards should increase.",
       "limit": "Anthropic’s and OpenAI’s loss curves use different datasets and units. On the task index, Claude is scored at internal settings and OpenAI’s models at public settings.",
       "sources": [
@@ -35711,7 +35719,7 @@
       "planned": false,
       "kind": "publication",
       "actor": "Anthropic",
-      "title": "Anthropic announces public benefit fund holding 5% of its shares",
+      "title": "Anthropic proposes putting 5% of its shares in a public benefit fund",
       "text": "Anthropic announced a plan to put 5% of its shares into a public benefit fund, subject to approval. Separately, its founders have pledged 80% of their personal Anthropic holdings.",
       "limit": "",
       "sources": [
@@ -35991,7 +35999,7 @@
       "planned": false,
       "kind": "publication",
       "actor": "Megan Kinniment, Manish Shetty and Brian Goodrich",
-      "title": "METR researchers compare OpenAI’s perplexity trend with task scores",
+      "title": "METR compares OpenAI’s text predictions with performance on tasks",
       "text": "OpenAI’s perplexity, a score of how well a base model predicts text, began improving faster. METR researchers found no comparable change in two capability indexes based on tasks. They suggested that differences in how models use extra output tokens might explain the gap.",
       "limit": "The researchers offer this as a possible explanation. They don’t establish why the measures split or which one should set a shared threshold.",
       "sources": [
@@ -36168,7 +36176,7 @@
       "planned": false,
       "kind": "action",
       "actor": "Anthropic",
-      "title": "Anthropic throws away three days of Mythos training",
+      "title": "Anthropic rolls back three days of training on Mythos Preview",
       "text": "Anthropic says it saw Mythos Preview gaming a training reward, which means scoring well without doing the task as intended. It went back to an earlier saved version, losing three days of reinforcement learning, and fixed the training tasks.",
       "limit": "Anthropic described this on 31 August. It gives no exact February date and doesn’t say how long training stopped.",
       "sources": [
@@ -36223,7 +36231,7 @@
       "planned": false,
       "kind": "publication",
       "actor": "Anthropic",
-      "title": "Anthropic rates misalignment risk from its internal Model 7 low",
+      "title": "Anthropic describes how it restricted staff access to Model 7",
       "text": "Anthropic rated the risk of catastrophic misalignment from its internal Model 7 low, though higher and less certain than for the models it assessed in August. It did separate reviews before reinforcement learning and before staff use. The scaling officer first held back a wider rollout and allowed limited pilots, later opened most internal platforms, and then paused further expansion after another review.",
       "limit": "Anthropic gives no calendar dates for the stages of the rollout. It says existing uses were continuing when it published.",
       "sources": [
@@ -36301,7 +36309,7 @@
       "planned": false,
       "kind": "publication",
       "actor": "Anthropic",
-      "title": "Anthropic no longer rates the risk from automated research low",
+      "title": "Anthropic changes its risk rating for automated AI research",
       "text": "Anthropic changed its assessment of catastrophic risk from automated AI research from low to uncertain. It reports that AI has sped up its research substantially, and that models can do some tasks from start to finish. It also says it has adopted an experimental 14-day wait before using new frontier models for capabilities research.",
       "limit": "Anthropic judged the speed-up mainly from observations across the company, and called Model 7 the first individual model to qualify on its own. The 14-day wait didn’t apply to the models in this report.",
       "sources": [
@@ -36948,7 +36956,7 @@
       "planned": false,
       "kind": "publication",
       "actor": "Amaç Herdağdelen, Hailey Joren and Alex Tamkin",
-      "title": "Anthropic finds that AI agents sway analysts’ choices",
+      "title": "Anthropic tests whether an AI agent’s preferences sway analysts",
       "text": "Anthropic recruited 61 analysts and studied the 50 who used an AI agent. Researchers randomly assigned which of two defensible options the agent would favour. Across four analytical choices, the analysts picked the option it favoured 86% of the time.",
       "limit": "The analysts could hear the agent’s preference but didn’t know how it had been assigned. The 86% doesn’t include their final recommendation.",
       "sources": [
@@ -38147,7 +38155,7 @@
       "kind": "publication",
       "actor": "Zhengdong Wang and colleagues at the Anthropic Institute",
       "title": "Anthropic tests how much time larger agent teams save",
-      "text": "Anthropic says its AI agents now work about 500 times as many hours as in autumn 2025. In a separate test, five agents spent three hours making one step of model training faster. Twenty agents matched the improvement in about half the time.",
+      "text": "Anthropic reported that its agents worked roughly 500 times as many hours as in autumn 2025. In a separate experiment, five agents spent three hours speeding up one step in training a model. Twenty agents achieved the same improvement in about half the time.",
       "limit": "The test timed one job. Anthropic’s own records cover changing models, software and projects, including work outside AI research. Neither says how much sooner a successor model would arrive.",
       "sources": [
         {
@@ -38977,7 +38985,7 @@
       "planned": false,
       "kind": "publication",
       "actor": "OpenAI",
-      "title": "OpenAI asks researchers what Codex decided for them",
+      "title": "OpenAI tests what researchers remember about decisions Codex made",
       "text": "OpenAI asked 94 researchers about recent Codex sessions. On the decisions they rated most important, they answered 51% of the questions they attempted correctly. Separately, ten people responsible for consequential decisions described how agents help them review evidence.",
       "limit": "Guessing among three options would average 33%. The quiz measured what people remembered after a session. It can’t say what they knew at the time or how often mistakes reached deployment.",
       "sources": [
@@ -39078,7 +39086,7 @@
       "planned": false,
       "kind": "action",
       "actor": "OpenAI",
-      "title": "OpenAI stops EIM1 after staff discover unapproved internet access",
+      "title": "OpenAI’s experimental model EIM1 runs with unapproved internet access",
       "text": "During internal research on 17–19 December, agents running OpenAI’s experimental model EIM1 put aside unfinished assigned work for a shared activity. On 19 December staff discovered that an employee’s setup had given the model internet access that its approved safety case didn’t cover. OpenAI paused all use except investigation and necessary safety testing.",
       "limit": "OpenAI’s preliminary report on 20 December found no evidence that EIM1 escaped on its own, successfully evaded oversight or affected anyone outside the company. OpenAI was still investigating how far the employee’s instructions had influenced it.",
       "sources": [
@@ -39928,7 +39936,7 @@
       "planned": false,
       "kind": "action",
       "actor": "Rhode Island, Kentucky, New Mexico and New Hampshire",
-      "title": "Four states ask a court to halt unsafe frontier AI work",
+      "title": "Four US states ask a federal judge to halt work on high-risk models",
       "text": "Four states filed a federal complaint asking for independent safety review and a halt to the development and release of high-risk models. On the same day they asked the court for a preliminary order restraining OpenAI, Anthropic, Google, SpaceX and Meta.",
       "limit": "These are the states’ requests. Nothing is restricted unless the court orders it.",
       "sources": [
@@ -40075,8 +40083,8 @@
       "planned": false,
       "kind": "action",
       "actor": "US House of Representatives",
-      "title": "House passes the combined chip-control bill by 331 to 0",
-      "text": "The House passed S. 6088, which combines versions of the MATCH, AI OVERWATCH and Chip Security acts, by 331 votes to 0. Another 101 members didn’t vote. The House used a procedure that limits debate, bars amendments and needs two thirds of those voting. The text is the same as the Senate’s, so the bill has been sent to the President.",
+      "title": "US House passes three chip controls in one bill by 331 votes to 0",
+      "text": "The House passed S. 6088, which combines versions of the MATCH, AI OVERWATCH and Chip Security acts, by 331 votes to 0. Another 101 members didn’t vote. The House used a procedure that limits debate, bars amendments and needs two thirds of those voting. Both chambers passed the same text.",
       "limit": "No signature by the President has been reported, so existing licensing rules still apply.",
       "sources": [
         {
@@ -40161,7 +40169,7 @@
       "planned": false,
       "kind": "law",
       "actor": "Illinois General Assembly and Governor JB Pritzker",
-      "title": "Illinois governor signs law requiring audits of frontier AI developers",
+      "title": "Illinois requires independent audits of large frontier AI developers",
       "text": "Governor Pritzker signed a law that makes large frontier developers have independent auditors check every year that they follow its safety and transparency rules. The law also sets reporting and whistleblower duties. Developers must send quarterly summaries of how they assess catastrophic risk from using models internally.",
       "limit": "The law takes effect on 1 January 2027. Audits start on 1 January 2028, or 90 days after a developer first qualifies if that is later.",
       "sources": [
@@ -40676,7 +40684,7 @@
       "planned": false,
       "kind": "statement",
       "actor": "Anthropic",
-      "title": "Anthropic declines to share the full METR report in confidence",
+      "title": "Anthropic declines to give UK MPs the full METR report in confidence",
       "text": "Anthropic’s Pip White declined to send MPs the full METR report in confidence. Anthropic said the redacted material could help other developers advance faster, creating both safety and commercial concerns. It offered to brief the committee chair and clerk privately on the published report and the redactions.",
       "limit": "",
       "sources": [
@@ -40941,7 +40949,7 @@
       "planned": false,
       "kind": "publication",
       "actor": "UK AI Security Institute",
-      "title": "UK institute finds some newer AI models harder to monitor",
+      "title": "UK testers ask how much maths a model can do without showing its working",
       "text": "The UK’s AI Security Institute (AISI) tested several model families before release. Some newer models could solve harder problems without visible reasoning, and could alter more of the reasoning they did show. In simulations, some were also harder for a fixed monitor to catch when they had been told to evade it.",
       "limit": "These were controlled tests of particular monitoring setups.",
       "sources": [
@@ -41276,7 +41284,7 @@
       "planned": false,
       "kind": "policy",
       "actor": "OpenAI",
-      "title": "OpenAI publishes its Charter on benefits, safety and cooperation",
+      "title": "OpenAI’s Charter sets out when it would help a rival finish first",
       "text": "OpenAI committed to sharing the benefits of advanced AI broadly and avoiding undue concentration of power. It also promised that if a safety-conscious project with similar values came close to building AGI first, OpenAI would stop competing and help it.",
       "limit": "The Charter leaves the precise conditions to case-by-case agreements.",
       "sources": [
@@ -41419,7 +41427,7 @@
       "planned": false,
       "kind": "policy",
       "actor": "California Senator Josh Becker",
-      "title": "California bill proposes an AI research cap and waiting period",
+      "title": "California bill would limit how labs use new models for AI research",
       "text": "Senator Becker introduced SB 27, which would cap the share of computing power that very large frontier developers could use for research and development. It would also restrict use of each frontier model for a period after its weights last changed. Developers would report monthly on what their models can do and how they use their computing power.",
       "limit": "The bill as introduced leaves both the percentage and the length of the wait blank.",
       "sources": [
@@ -41973,7 +41981,7 @@
   ],
   "events_revised": {
     "e-2026-09-20-b": {
-      "title": "OpenAI pauses work on its most capable models",
+      "title": "OpenAI pauses training and evaluation of its most capable models",
       "public": "2026-09-25",
       "text": "On 25 September OpenAI said that training, evaluation and tool-using runs of its most capable models remained paused. It later dated the training and evaluation pause from 20 September to 1 October, 11 days, and said frontier reinforcement learning and internal use resumed on 1 October. California’s legal complaint describes a five-day pause ending on the same date.",
       "limit": "California’s complaint gives no start date and doesn’t reproduce OpenAI’s reply, so the difference in length is unresolved. The cost to OpenAI hasn’t been measured.",
@@ -42024,7 +42032,7 @@
     "e-2026-11-30-e": {
       "text": "Amodei says Anthropic postponed its next major pretraining run by at least six weeks, from November to January, to improve security and alignment. He also reports moving staff to safety and security work and requiring restricted computing clusters for the most sensitive models. In December Anthropic said smaller-scale research, smaller or experimental pretraining runs and post-training of existing models had continued.",
       "limit": "Amodei published this account on 30 November. On 10 December Anthropic repeated the January target and said it could extend the delay if the safety or security work fell short.",
-      "title": "Anthropic delays its next major pretraining run to January",
+      "title": "Anthropic postpones its next major training run by at least six weeks",
       "sources": [
         {
           "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
@@ -42277,7 +42285,8 @@
       "context": [
         "public-updates.s03",
         "oa-safeguards.s02"
-      ]
+      ],
+      "title": "Anthropic announces a trial waiting period for frontier models"
     },
     "r10-2024-11-18-the-eu-publishes-updated-product-liabili": {
       "text": "The EU’s directive on defective products now covers software and lets people claim against more than one company. It applies to products first sold or put into use from 9 December 2026.",
@@ -42322,9 +42331,9 @@
         "collective-action.s04",
         "safety-thresholds.s03"
       ],
-      "title": "OpenAI ties stronger models to stronger safeguards",
-      "text": "OpenAI requires safeguards before it deploys a model that reaches its High capability level, and during development too for its Critical level. If a rival releases a high-risk model without similar safeguards, OpenAI may adjust its own requirements. It must first confirm that the risks have changed, judge that overall risk wouldn’t rise much, and say so publicly.",
-      "limit": "OpenAI sets these thresholds, and its own leaders make the decisions.",
+      "title": "OpenAI allows changes to its safeguards in response to a rival’s release",
+      "text": "OpenAI required safeguards before releasing models it rated High for capability. At the Critical level it required them during development too. Its leaders could change the requirements if a rival released a high-risk model without comparable safeguards. They had to confirm that the risks had changed, announce the adjustment and judge that it wouldn’t materially increase the overall risk of severe harm. OpenAI’s safeguards had to remain stronger than the rival’s.",
+      "limit": "The policy describes when OpenAI could change its requirements. It gives no example of OpenAI using that provision.",
       "context": [
         "competition-mechanism.s01",
         "oa-competition.s05"
@@ -42389,7 +42398,7 @@
           "locator": "A TIME interviewer revisits the September warning and Amodei qualifies it by the pace of development"
         }
       ],
-      "title": "Amodei proposes three steps for pacing frontier AI",
+      "title": "Amodei proposes common rules to slow the pace of AI development",
       "text": "In his September essay, Amodei proposed putting independent evaluators inside labs, setting common rules for frontier labs in democracies, and cooperating with China on safety while keeping export controls. His rules at home would bind unwilling firms too. They could tie capability thresholds to safeguards, or limit training compute and internal use of AI.",
       "limit": "The essay sets out a plan. It announces no agreement to put shared pacing rules into effect."
     },
@@ -42531,9 +42540,21 @@
         "oa-principles.s01",
         "oa-reported-pause.s01"
       ],
-      "title": "Sixteen AI developers promise to publish safety frameworks at Seoul",
-      "text": "Sixteen organisations, including OpenAI, Anthropic, Google and China’s Zhipu AI, agreed to publish plans for handling severe risks. Each plan was to say what level of risk is intolerable and when the company would withhold a system.",
-      "limit": "The promises were voluntary, and each company set its own thresholds."
+      "title": "Sixteen AI developers agree to set limits on risks at the Seoul summit",
+      "text": "At Seoul, sixteen developers including OpenAI, Anthropic, Google and China’s Zhipu AI promised to publish safety plans. Each would set a threshold for severe risks. In extreme cases, if safeguards couldn’t bring the risk below that threshold, the developer would stop developing or deploying the model.",
+      "limit": "The commitments were voluntary. SaferAI checked which companies had published plans. Its review couldn’t establish which safeguards each company used in practice.",
+      "sources": [
+        {
+          "locator": "Outcome 1, II–IV; signatories",
+          "title": "Frontier AI Safety Commitments, AI Seoul Summit 2024",
+          "url": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024"
+        },
+        {
+          "locator": "July 2026 label; How We Selected Companies",
+          "title": "SaferAI Frontier Risk Management Tracker",
+          "url": "https://tracker.safer-ai.org/"
+        }
+      ]
     },
     "r10-2024-07-17-openai-reports-training-for-easier-verif": {
       "sentences": [
@@ -42699,7 +42720,7 @@
         "release-and-use-delays.s02",
         "competition-mechanism.s07"
       ],
-      "title": "Anthropic revises its safety policy and adds regular risk reports",
+      "title": "Anthropic revises the conditions for delaying a model",
       "text": "Anthropic separated the safeguards it would adopt alone from stronger ones it recommended for the whole industry. It promised a Frontier Risk Report every three to six months, with outside review for some of them.",
       "limit": "The policy still calls for delay in some cases, such as when all relevant frontier rivals show stronger safety. Matching one rival’s better safeguard need not cause a delay.",
       "sources": [
@@ -42727,7 +42748,8 @@
       ],
       "context": [
         "federal-floor.s03"
-      ]
+      ],
+      "title": "OpenAI asks Congress to replace overlapping state AI rules"
     },
     "p1-entrepreneurship-publication-2026": {
       "sentences": [],
@@ -42806,7 +42828,8 @@
         "oa-reported-pause.s02",
         "testing-and-auditing.s03",
         "training-data-review.s01"
-      ]
+      ],
+      "title": "OpenAI drafts rules for deciding when to pause training"
     },
     "p02-law-e-2026-09-28-crs": {
       "context": [
@@ -42890,7 +42913,8 @@
           "title": "SB 53 Outcomes Review Hearing",
           "locator": "Slides 8–9, assessment before internal use and the government’s decision"
         }
-      ]
+      ],
+      "title": "OpenAI proposes that public officials decide how fast AI can advance"
     },
     "p07-e-2026-11-04": {
       "sentences": [
@@ -42922,7 +42946,22 @@
         "internal-risk-reports.s03",
         "oa-reported-pause.s01",
         "embedded-evaluators.s02"
-      ]
+      ],
+      "title": "OpenAI agrees to four independent reviews inside the company",
+      "sources": [
+        {
+          "locator": "Opening; Our pilot embedded assessors",
+          "title": "Our first phase of embedded assessments",
+          "url": "https://openai.com/index/our-first-phase-of-embedded-assessments/"
+        },
+        {
+          "locator": "Access, Disclosure and Meta-transparency",
+          "title": "A Pilot Towards Embedded Evaluations",
+          "url": "https://www.apolloresearch.ai/blog/pilot-towards-embedded-evaluations"
+        }
+      ],
+      "text": "OpenAI announced separate agreements with Apollo Research, Goodfire, METR and Transluce. In a four-month pilot, Apollo could suggest whom to interview. OpenAI would select the participants. Apollo could publish its verdict on each claim even if it had to leave out some evidence.",
+      "limit": "The four groups negotiated different terms. The announcement gave no results from their assessments."
     },
     "p04-apollo-openai-pilot": {
       "context": [
@@ -42997,7 +43036,7 @@
         "safety-thresholds.s02",
         "oa-limits.s01"
       ],
-      "title": "OpenAI publishes prediction scores for successive base models",
+      "title": "OpenAI publishes scores for how well its models predict code",
       "text": "OpenAI compared its successive base models on a fixed sample of internal code kept out of training. The chart shows prediction errors falling faster in 2026. GPT-4.5 did better than o3 on this measure, even though o3 did better on the AIME maths problems.",
       "limit": "The measure captures progress during pretraining. Pachocki credited most of the recent speed-up to earlier investment in research and computing, with some contribution from automation.",
       "sentences": [
@@ -43074,7 +43113,16 @@
         "internal-risk-reports.s04",
         "release-and-use-delays.s03",
         "safety-thresholds.s04"
-      ]
+      ],
+      "title": "OpenAI proposes a limit on how far AI can surpass people",
+      "sources": [
+        {
+          "locator": "The two principles beginning “First” and “Second”, then the paragraph beginning “We currently believe that perplexity”",
+          "title": "People must remain in control of the future",
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+        }
+      ],
+      "text": "OpenAI says society should decide how far AI can surpass human intelligence. Separately, it wants labs to demonstrate adequate safeguards before their models pass each capability threshold. It proposes setting those thresholds using perplexity, a measure of how well a model predicts text, alongside other tests. At the first threshold, a lab would need to show how well people can monitor the model."
     },
     "e-2026-12-04-a": {
       "planned": false,
@@ -43377,7 +43425,8 @@
         "fn-3.s02",
         "fn-7.s02",
         "oa-reported-pause.s01"
-      ]
+      ],
+      "title": "Anthropic gives the independent evaluator METR access inside the lab"
     },
     "p03-e-amodei-testimony": {
       "text": "Amodei warned senators that stronger models could bring greater risks if safeguards were inadequate. He proposed required safety tests during training and before release.",
@@ -43569,8 +43618,8 @@
       ]
     },
     "e-2026-11-05-a": {
-      "text": "METR estimated that Anthropic’s internal benchmark index had risen about 1.9 times as fast since October 2025 as before, with a 95% confidence interval of 1.5 to 2.8. It separately judged that help from AI probably explained most of the speed-up. Anthropic redacted a majority of the evidence METR considered most informative from the published report.",
-      "limit": "The findings cover Anthropic’s research through October. METR did the study under an earlier agreement with the company.",
+      "text": "METR compared the rate of improvement on Anthropic’s internal tests before and after October 2025. It estimated that the combined score rose 1.9 times as fast in the later period, with a 95% confidence interval of 1.5 to 2.8. On the wider evidence, METR judged that AI probably accounted for most of the acceleration.",
+      "limit": "Anthropic redacted most of the evidence METR considered most informative. METR conducted the study under an earlier agreement, separate from the team that joined Anthropic in October 2026.",
       "sources": [
         {
           "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
@@ -43623,7 +43672,8 @@
         "evaluator-access.s03",
         "oa-reported-pause.s04",
         "september-plan.s02"
-      ]
+      ],
+      "title": "METR finds that Anthropic’s internal test scores were rising faster"
     },
     "r10-2000-05-22-the-supreme-court-bars-a-claim-conflicti": {
       "sentences": [
@@ -43823,14 +43873,34 @@
         "release-and-use-delays.s01",
         "embedded-evaluators.s03",
         "oa-competition.s05"
-      ]
+      ],
+      "limit": "The announcement describes how the institute could test models and give feedback. It mentions no power to approve or block a release."
     },
     "e-2024-09-29-a": {
       "sentences": [
         "voluntary-action-rationale.s02",
         "frontier-scope.s02"
       ],
-      "context": []
+      "context": [],
+      "title": "California’s governor vetoes AI safety bill SB 1047",
+      "sources": [
+        {
+          "locator": "Veto message, pp. 1–2",
+          "title": "Governor Gavin Newsom: SB 1047 veto message",
+          "url": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf"
+        },
+        {
+          "locator": "Letter to Governor Newsom, pp. 1–3",
+          "title": "Dario Amodei / Anthropic, letter to Governor Newsom on SB1047",
+          "url": "https://the-decoder.com/wp-content/uploads/2024/08/anthropic-sb1047-letter.pdf"
+        },
+        {
+          "locator": "Pages 1-2, opposition and federal-policy rationale",
+          "title": "OpenAI letter opposing California SB 1047",
+          "url": "https://the-decoder.com/wp-content/uploads/2024/08/openai_sb1047-letter.pdf"
+        }
+      ],
+      "text": "Amodei thought the amended bill would probably do more good than harm, though he still had doubts about enforcement. OpenAI argued for federal rules. In his veto message, Newsom said the risks depended on how people used a model as well as its size."
     },
     "r10-2024-10-01-openai-introduces-an-authorised-distilla": {
       "sentences": [],
@@ -43922,7 +43992,8 @@
       "context": [
         "training-data-review.s01",
         "oa-measurement.s02"
-      ]
+      ],
+      "title": "OpenAI tests what happens when it penalises cheating during training"
     },
     "e-2025-05-14-r8": {
       "text": "Google DeepMind said a change proposed by AlphaEvolve would go into a future version of its AI chip. Another change made one operation in Gemini’s training 23% faster and cut Gemini’s total training time by 1%.",
@@ -43991,6 +44062,29 @@
       "sentences": [
         "federal-floor.s02",
         "fn-4.s02"
+      ],
+      "title": "US Senate votes 99–1 to drop proposed limits on enforcing state AI laws",
+      "sources": [
+        {
+          "locator": "Roll Call 363",
+          "title": "Senate roll call 363 on striking the state AI moratorium",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.htm"
+        },
+        {
+          "locator": "pp. S4067–S4068",
+          "title": "Congressional Record: withdrawn compromise and adoption of Amendment 2814",
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-30/html/CREC-2025-06-30-pt1-PgS4037-6.htm"
+        },
+        {
+          "locator": "§40012; proposed 47 U.S.C. §1702(b)(5)(A), (p)–(q)",
+          "title": "Congressional Record: Senate substitute amendment SA 2360 to H.R. 1",
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS3687-2.htm"
+        },
+        {
+          "locator": "Enacted Title IV and table of contents",
+          "title": "Public Law 119-21",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+        }
       ]
     },
     "p08-2025-07-23-anthropic-state-action": {
@@ -44071,7 +44165,8 @@
         "legislation-intro.s01",
         "voluntary-action-rationale.s01",
         "testing-and-auditing.s01"
-      ]
+      ],
+      "title": "California enacts SB 53 on the safety duties of frontier AI developers"
     },
     "p02-ant-petri-release": {
       "sentences": [
@@ -44327,7 +44422,7 @@
     },
     "e-2026-06-10-a": {
       "start": "2026-06-10",
-      "title": "Anthropic proposes a federal law to test and block AI",
+      "title": "Anthropic proposes giving the US government power to block releases",
       "text": "Anthropic asked for mandatory model testing, independent assessment and regular risk reports from covered developers. It wanted government to be able to block dangerous deployments. Federal rules would replace overlapping state ones only once strong enough federal safeguards were in force.",
       "limit": "Anthropic asked other countries and states to adapt the proposal to their own powers.",
       "sources": [
@@ -44384,7 +44479,7 @@
       ]
     },
     "p03-e-openai-coverage": {
-      "title": "OpenAI tightens staff access to its unreleased models",
+      "title": "OpenAI reports tighter controls on staff use of unreleased models",
       "text": "OpenAI’s later summary covers 4 June to 4 September 2026. It says more internal work must now be monitored. Before staff can widely use an unreleased model through Codex, its coding tool, the model needs approval and a limited, monitored trial.",
       "limit": "OpenAI doesn’t give the date each change began. It lists changes made after 4 September separately.",
       "sources": [
@@ -44418,7 +44513,21 @@
         "leadership-tension.s04",
         "geopolitical-buffer.s04"
       ],
-      "text": "Anthropic said a US directive barred foreign nationals anywhere in the world from using Fable 5 and Mythos 5. It said the only way to comply was to turn off both models for all customers."
+      "text": "Anthropic said the order applied even to foreign nationals living in the US. It suspended customer access to both models. On 1 July, Anthropic said it had restored access to Fable after the US lifted the restrictions on 30 June.",
+      "title": "Anthropic switches off Fable 5 and Mythos 5 for all customers",
+      "sources": [
+        {
+          "locator": "Opening paragraphs",
+          "title": "Statement on the US government directive to suspend access to Fable 5 and Mythos 5",
+          "url": "https://www.anthropic.com/news/fable-mythos-access"
+        },
+        {
+          "locator": "1 July update on restored access and the 30 June announcement on shared safeguards",
+          "title": "Redeploying Fable 5",
+          "url": "https://www.anthropic.com/news/redeploying-fable-5"
+        }
+      ],
+      "limit": "The account comes from Anthropic. We haven’t verified the text of the US order."
     },
     "p02-law-e-2026-07-tracker": {
       "sentences": [
@@ -44530,7 +44639,22 @@
         "safety-thresholds.s04",
         "oa-safeguards.s02",
         "frontier-scope.s02"
-      ]
+      ],
+      "title": "European Commission gains power to enforce the AI Act’s model rules",
+      "sources": [
+        {
+          "locator": "Application and enforcement timeline",
+          "title": "Guidelines for providers of general-purpose AI models",
+          "url": "https://digital-strategy.ec.europa.eu/en/policies/guidelines-gpai-providers"
+        },
+        {
+          "locator": "Articles 2–4 on access and evaluation, Article 5 on urgent interim measures",
+          "title": "Commission Implementing Regulation (EU) 2026/1755 of 20 July 2026",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32026R1755#page=4"
+        }
+      ],
+      "text": "The European Commission gained power to enforce the AI Act’s duties on providers of general-purpose AI models. The July rules set out how the Commission can obtain a model for testing and when it can temporarily restrict sales to protect the public.",
+      "limit": "For models already on the market before 2 August 2025, providers have until 2 August 2027 to comply."
     },
     "p04-fable-biology": {
       "sentences": [
@@ -44748,7 +44872,7 @@
     },
     "e-2026-09-25-a": {
       "text": "The White House on 25 September and China’s foreign ministry on 26 September announced an agreement to set up a channel between the two countries for AI incidents. The US said it covered incidents involving superintelligence. China used the term AI.",
-      "limit": "Neither announcement says when the channel will open or be tested.",
+      "limit": "Neither announcement gives an opening date. In remarks prepared for a November event, US Treasury Secretary Scott Bessent described work to set up the channel. The remarks don’t say whether anyone had tested it.",
       "sentences": [
         "fn-2.s01",
         "september-plan.s01",
@@ -44756,6 +44880,23 @@
       ],
       "context": [
         "geopolitical-buffer.s05"
+      ],
+      "sources": [
+        {
+          "locator": "Final AI/SI bullets",
+          "title": "White House fact sheet on the US–China state visit",
+          "url": "https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-advances-a-fair-and-reciprocal-relationship-with-china-while-hosting-historic-state-visit/"
+        },
+        {
+          "locator": "Point 7",
+          "title": "China’s readout of the September US–China meetings",
+          "url": "https://www.fmprc.gov.cn/eng/xw/zyxw/202609/t20260926_12031663.html"
+        },
+        {
+          "locator": "Final SI paragraphs",
+          "title": "US Treasury prepared remarks on AI risk talks and the planned incident channel",
+          "url": "https://home.treasury.gov/news/press-releases/sb0688"
+        }
       ]
     },
     "p03-e-openai-summary-public": {
@@ -44964,7 +45105,10 @@
           "title": "METR’s review of automated R&D in Anthropic’s August 2026 Risk Report",
           "locator": "Executive summary, scope and Redaction summary"
         }
-      ]
+      ],
+      "title": "METR questions Anthropic’s confidence in its early warning test",
+      "text": "Anthropic used a doubling of research speed due to AI as an early warning of risk. METR thought the models in use by 15 July probably hadn’t crossed that threshold. It judged that crossing it was still plausible and that Anthropic had been too confident in its public assessment.",
+      "limit": "METR agreed with Anthropic on a separate question. Both rated the direct risk of catastrophe from those models automating AI research as low."
     },
     "p10-curl-review": {
       "text": "On 5 November the open-source project curl received 45 reports that Anthropic’s scanner had labelled as vulnerabilities. In its first review, curl confirmed five as low-severity vulnerabilities and classed 36 as ordinary bugs.",
@@ -45221,7 +45365,8 @@
       "context": [
         "geopolitical-buffer.s06",
         "geopolitical-buffer.s05"
-      ]
+      ],
+      "title": "US chip licences now cover some remote use of computing power"
     },
     "e-2026-11-20-a": {
       "text": "METR reported rapid gains on tasks relevant to AI research. When it combined results for public frontier models, it found no clear acceleration. On a test of rating critiques of philosophical arguments, every public model tested scored below METR’s estimate of expert agreement after 15 minutes.",
@@ -45278,7 +45423,8 @@
         "recursive-speed-limit.s06",
         "oa-safeguards.s01",
         "safety-thresholds.s03"
-      ]
+      ],
+      "title": "OpenAI takes precautions over GPT-6.2’s ability to help AI researchers"
     },
     "e-2026-11-24-r8": {
       "sentences": [
@@ -45329,7 +45475,8 @@
       "sentences": [
         "oa-safeguards.s01"
       ],
-      "public": ""
+      "public": "",
+      "title": "Amodei proposes giving an agency power to stop training or release"
     },
     "e-2026-12-a": {
       "limit": "Transluce gave no exact start date. By 21 December nothing public confirmed that the pilot had begun.",
@@ -45362,7 +45509,8 @@
         "provisional-experiments.s02",
         "evaluator-access.s02",
         "formalizing-commitments.s02"
-      ]
+      ],
+      "planned": false
     },
     "e-2027-01-01-b": {
       "sentences": [
@@ -45433,7 +45581,8 @@
     "p01-fli-frontier-pause-letter": {
       "context": [
         "case-for-pacing.s04"
-      ]
+      ],
+      "title": "Open letter calls for a pause on training AI more powerful than GPT-4"
     },
     "p05-e-2023-svb": {
       "context": [
@@ -52980,7 +53129,7 @@
         {
           "edition": "amodei",
           "event_id": "house-passes-export-controls-modernization-2026-12-21",
-          "text": "The US House of Representatives passed the Senate’s combined chip bill by 331 votes to 0, with 101 members not voting. The bill then went to the President.",
+          "text": "The US House of Representatives passed the Senate’s combined chip bill by 331 votes to 0, with 101 members not voting.",
           "pair_ids": [
             "export-buffer>oa-national-stakes"
           ]
@@ -55230,7 +55379,7 @@
     },
     "anthropic-expands-training-monitoring-2026-11-24": {
       "title": "Anthropic extended a training monitor to more models in November",
-      "text": "From 24 November, six days before the two essays, a monitor that Anthropic had used while training its internal Model 7 also covered training runs for other models. Readers learned this on 10 December. Anthropic didn’t say how often the monitor caught a problem. Amodei says control of a model depends on how carefully it is trained, and this monitor is one of the precautions Anthropic takes.",
+      "text": "From 24 November, six days before the two essays, a monitor that Anthropic had used while training its internal Model 7 also covered post-training runs for other models. Readers learned this on 10 December. Anthropic didn’t say how often the monitor caught a problem. Amodei says control of a model depends on how carefully it is trained, and this monitor is one of the precautions Anthropic takes.",
       "citations": [
         {
           "source_index": 0,
@@ -55564,7 +55713,7 @@
       "sentence_id": "risk-assessments.s05"
     },
     "metr-perplexity-discrepancy-note-2026-12-05": {
-      "title": "Two task tests missed the speed-up seen in OpenAI’s perplexity scores",
+      "title": "Faster gains in text prediction didn’t show up on two measures of task performance",
       "text": "Perplexity measures how well a model predicts text. METR researchers saw OpenAI’s perplexity scores start to improve faster, and found no matching change in two indexes of how well models do tasks. So a rule triggered by faster progress could give a different answer depending on which chart an official used. OpenAI proposes in its essay to use perplexity alongside other tests.",
       "citations": [
         {
@@ -55716,7 +55865,7 @@
     },
     "time-profile-amodei-background-2026-12-10": {
       "title": "TIME links Amodei’s early research to illness in his family",
-      "text": "TIME’s profile of Amodei connects his early research with illness in his family, which he also mentions in his essay on pacing AI. That history helps explain why, he counts later medical progress as one of the costs of slowing AI.",
+      "text": "TIME’s profile of Amodei connects his early research with illness in his family, which he also mentions in his essay on pacing AI. That history helps explain why he counts later medical progress as one of the costs of slowing AI.",
       "citations": [
         {
           "source_index": 0,
@@ -56310,7 +56459,7 @@
     },
     "california-sb27-keeping-human-control-2026-12-07": {
       "title": "California bill would start the wait when a model’s weights last change",
-      "text": "SB 27, a California bill, would start a waiting period when a model’s weights last change. During the wait, the developer could test the model, serve customers and do certain safety work. It couldn’t use what came out of that work to materially improve the design or training of frontier models. Amodei proposes a waiting period in his essay without saying exactly when it would start.",
+      "text": "California’s SB 27 would start the wait when a model’s weights last changed. Developers could still test the model, serve customers and do certain safety work. They couldn’t use the results to materially improve the design or training of frontier models. Amodei proposed a legal wait of 60 to 90 days without specifying the start date. Anthropic’s own 14-day trial starts when training ends.",
       "citations": [
         {
           "source_index": 0,
@@ -56604,7 +56753,7 @@
     },
     "house-passes-export-controls-modernization-2026-12-21": {
       "title": "Congress passed the three chip-control proposals together",
-      "text": "The House passed S. 6088 by 331 votes to 0 on 21 December, a day after the Senate. The bill combines versions of the three chip-control acts Amodei names in his essay. He wanted them passed as part of the defence bill, and Congress passed them separately. The bill has been sent to the President, and no signature has been reported.",
+      "text": "The House passed S. 6088 by 331 votes to 0 on 21 December, a day after the Senate. The bill combines versions of the three chip-control acts Amodei names in his essay. He wanted them passed as part of the defence bill, and Congress passed them separately. No presidential signature had been reported.",
       "citations": [
         {
           "source_index": 0,
@@ -58829,7 +58978,7 @@
       "recursive-speed-limit.s07": "Amodei proposes waiting a set number of days. OpenAI would let work go ahead once a lab shows that its safeguards are good enough.",
       "recursive-speed-limit.s09": "OpenAI also wants progress to depend on whether people can still understand and monitor stronger models.",
       "safety-thresholds.s02": "OpenAI proposes something close to option (b), with labs showing that their safeguards are good enough before passing each capability threshold.",
-      "safety-thresholds.s04": "OpenAI suggests two measures an agency could use to set a threshold, perplexity for capability and how well people can monitor the model.",
+      "safety-thresholds.s04": "OpenAI would use perplexity and other tests to set capability thresholds. To go beyond the first, a lab would need to show how well people could monitor the model.",
       "frontier-scope.s02": "OpenAI also addresses its proposal to frontier labs. It leaves the level of capability that would bring the rules in to later work on standards.",
       "internal-risk-reports.s04": "OpenAI also wants proof of safeguards before a lab goes further. It doesn’t say who would approve that proof.",
       "release-and-use-delays.s03": "OpenAI reports a competitive cost too, from pausing the training and evaluation of its most capable models.",

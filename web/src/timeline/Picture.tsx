@@ -191,7 +191,7 @@ export function Picture({ doc, shown, event, featured, sentence, whole, keyOnly,
                 <b data-essay={each}>{corpus.short(each)}</b>{TIME_PICTURE.own}
               </p>
             ))}
-            <p className="tpic__who" style={drawing.count}>{TIME_PICTURE.events(doc.events.length)}<br />{TIME_PICTURE.scale}</p>
+            <p className="tpic__who" style={drawing.count}>{TIME_PICTURE.events(doc.events.length, dated.length)}<br />{TIME_PICTURE.scale}</p>
             {drawing.dates.map(({ x, label, main, end }) => (
               <span key={label} className="tpic__date num" data-main={main ? "" : undefined} data-end={end} style={{ left: x, top: drawing.axis + 8 }}>{label}</span>
             ))}

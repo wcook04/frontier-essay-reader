@@ -30,7 +30,9 @@ Press `/` to search both essays and their annotations, map claims, comparisons, 
 [Key events](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1) gives a short route through the timeline.
 Compare [the two accounts of OpenAI’s pause](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=e-2026-09-20-b)
 with [the work Anthropic’s wait covers](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=e-2026-11-30-g).
-Choose **All events** to search the wider record.
+Compare [how fast Anthropic’s test scores improved](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=e-2026-11-05-a)
+with [whether AI doubled the pace of its research](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=p03-e-metr-rd-review).
+Choose **All events** to keep the same filters and search the wider record.
 
 [What would Sam Altman’s proposed AI agency do?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=altman-federal-agency&answers=1)
 Open [Altman’s 23 December proposal on the timeline](https://wcook04.github.io/frontier-essay-reader/#/timeline?e=altman-federal-agency-2026-12-23)
