@@ -1239,7 +1239,7 @@ def check_recording(browser):
 
 
 def check_timeline_lead(browser):
-    """The key event is reachable without unfolding a month or selecting a chart mark."""
+    """The highlighted event is reachable without unfolding a month or selecting a chart mark."""
     for phone in (False, True):
         page = browser.new_page(viewport={"width": 375 if phone else 1440, "height": 812},
                                 has_touch=phone, is_mobile=phone, reduced_motion="reduce")
@@ -1247,6 +1247,8 @@ def check_timeline_lead(browser):
         title = page.locator(".tlp__headline")
         title.wait_for()
         assert title.bounding_box()["y"] < 812 and "Sam Altman" in title.inner_text()
+        assert title.locator("time").inner_text() == "A key event · 23 December 2026"
+        assert "the key event" not in page.locator(".tlp").inner_text().lower()
         assert page.locator(".tlp__lead .comparison-link").get_attribute("href") == "#/compare?r=who-decides-the-limits"
         if phone:
             assert not page.locator(".tlp .ev").count()

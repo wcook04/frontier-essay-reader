@@ -700,7 +700,7 @@ export const MAP_EVIDENCE = {
 export const RELATION_ORDER: Relation[] = ["supports", "motivates", "carries_out", "part_of", "qualifies", "illustrates", "addresses", "complements"];
 
 export const TIMELINE = {
-  keyEvent: (date: string) => `Key event · ${date}`,
+  keyEvent: (date: string) => `A key event · ${date}`,
   axis: "Events in each month or year, newest first. Tap one to read them.",
   close: "Close",
   bearing: "For this sentence",
@@ -764,7 +764,7 @@ export const TIMELINE = {
 export const TIME_PICTURE = {
   since: (events: number, some: number, all: number, listed: boolean) =>
     `${events} ${listed ? "of the events below" : events === 1 ? "event" : "events"} happened after the essays and ${events === 1 ? "is" : "are"} about ${some} of their ${all} sentences.`,
-  keyEvent: (date: string, n: number) => `The lines link the key event on ${date} to ${n === 1 ? "one sentence" : `${n} sentences`}.`,
+  keyEvent: (date: string, n: number) => `The lines link the ${date} event to ${n === 1 ? "one sentence" : `${n} sentences`}.`,
   widest: (title: string) => `These lines join one of them to its sentences: ${title}.`,
   none: "None of these events has happened since the essays.",
   noneTied: "None of the events after the essays is about one of their sentences.",

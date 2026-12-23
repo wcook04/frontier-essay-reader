@@ -31,7 +31,7 @@ interface Props {
   shown: readonly DatedEvent[];
   /** The event open in the list. */
   event?: string;
-  /** The key event named above the full chart, until the reader picks another. */
+  /** The event highlighted above the full chart, until the reader picks another. */
   featured?: DatedEvent;
   /** The sentence the list is about. */
   sentence?: string;
