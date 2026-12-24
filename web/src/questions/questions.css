@@ -63,7 +63,7 @@
 
 .qsp__clip {
   display: grid;
-  grid-template-columns: 4.9rem minmax(0, 1fr);
+  grid-template-columns: minmax(4.9rem, max-content) minmax(0, 1fr);
   align-items: baseline;
 }
 
@@ -93,7 +93,7 @@
 
 @media (max-width: 42em) {
   .qsp__clip {
-    grid-template-columns: 4rem minmax(0, 1fr);
+    grid-template-columns: minmax(4rem, max-content) minmax(0, 1fr);
   }
   .qsp__clip .qsp__row {
     grid-template-columns: minmax(0, 1fr);

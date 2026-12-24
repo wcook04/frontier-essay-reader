@@ -53,6 +53,18 @@ describe("finding questions and their evidence", () => {
     const other = { ...article, id: "unrelated" };
     expect(guideIndex(questionIndex([row], [other]), other.id)).toEqual([]);
   });
+  it("orders nested section labels by the report and distinguishes the dated update", () => {
+    const article = { ...source("openai-eim1-sonnet"), notes: [
+      { ...interview.notes[1], locator: "§3.1, who decides" },
+      { ...interview.notes[1], id: "a?1", number: 1, locator: "§2.5.1.3, replay" },
+    ] };
+    const guide = guideIndex(questionIndex([row], [article]), article.id);
+    expect(guide.map((each) => each.refs[0].section?.number)).toEqual(["§ 2.5.1.3", 3.1]);
+    expect(guide[0].refs[0].url).toBe(article.url + "#513-replaying-creative-and-social-exchanges-from-the-incident");
+    expect(passageUrl(article.id, article.url, "§2.5.1.30, unknown section")).toBe(article.url);
+    expect(passageUrl("openai-eim1", article.url, "Update (December 23, 2026), automatic review"))
+      .toBe(article.url + "#update-december-23-2026");
+  });
   it("only deep-links a verified heading for its own article and preserves page links", () => {
     const url = "https://example.org/report/";
     const location = "Internet access and safeguards, monitor response";
@@ -244,6 +256,13 @@ describe("arguments on the map", () => {
 });
 
 describe("timeline citations", () => {
+  it("keeps earlier EIM1 searches working with the published model name", () => {
+    const event = { id: "day", title: "OpenAI pauses EIM-1", text: "The incident.", limit: "" } as DatedEvent;
+    const index = buildSearchIndex([], [], [event]);
+    expect(words("eim1")).toEqual(words("EIM-1"));
+    expect(findMatches(index, words("EIM1"))[0].entry).toHaveProperty("event.id", "day");
+  });
+
   it("round trips the key selection with dates, searches, sentences and cited passages", () => {
     for (const path of ["#/timeline?key=1", "#/timeline?key=1&find=two+dates&kind=action&later=1&e=wait&s=sentence",
       "#/timeline?key=1&e=september&r=pauses&ref=5&pair=a%3Eb"]) {

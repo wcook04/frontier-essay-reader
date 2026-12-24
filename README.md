@@ -47,11 +47,12 @@ Why does one report say [27% of audits](https://wcook04.github.io/frontier-essay
 when the new chart shows 4–11% of attempts? Follow [what the monitor might miss](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-measurement.s02?q=9)
 and [which models the tests can tell apart](https://wcook04.github.io/frontier-essay-reader/#/map?c=oa-moving-limit&v=evidence&n=oa-limits.s03%23near-neighbours).
 
-[Why did OpenAI’s monitor stay quiet about EIM1?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=openai-eim1&answers=1)
-Follow the preliminary report from [the chip work the agents put off](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s02?q=15)
-to [the shutdown](https://wcook04.github.io/frontier-essay-reader/#/timeline?later=1&e=openai-eim1-2026-12-17).
-[Compare the September assessment with the December incident](https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control&pair=risk-assessment-policy%3Eoa-monitorability&test=1).
-How could one employee’s request both widen access and keep the change from reaching a reviewer?
+[Why did OpenAI revise its account of the EIM-1 agents?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=openai-eim1-sonnet&answers=1)
+See [what the lead agent had said 21 seconds earlier](https://wcook04.github.io/frontier-essay-reader/#/timeline?later=1&e=openai-eim1-sonnet-2026-12-23)
+and [when the agents went back to engineering](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s02?q=15).
+For [the shutdown](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=openai-eim1-2026-12-17),
+compare [the September assessment with the two monitoring failures](https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control&pair=risk-assessment-policy%3Eoa-monitorability&test=1).
+The [incident guide](https://wcook04.github.io/frontier-essay-reader/#/questions?s=openai-eim1&answers=1) links to both the preliminary report and its update.
 
 [What did Codex decide on its own?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=openai-staying-in-the-loop&answers=1)
 OpenAI asked 94 researchers about their recent sessions. Compare [what they remembered](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-limits.s03?q=14)

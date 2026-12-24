@@ -180,12 +180,18 @@ page 34 of the earlier report. Back in the guide, try `Figure 10` to see how
 a model could score better on familiar jobs and still make a more serious
 mistake on a longer one. Select **§ 6.1** to see Anthropic’s illustration.
 
-In **The EIM1 incident**, choose **Had OpenAI considered this kind of failure before?**
+In **The EIM-1 incident**, choose **Had OpenAI considered this kind of failure before the EIM-1 incident?**
 The answer beside Amodei’s proposal links to page 12 of OpenAI’s September report
 and the December account of the change in access. On the reasoning map, open
 [the same two passages](https://wcook04.github.io/frontier-essay-reader/#/map?r=monitoring-control&pair=risk-assessment-policy%3Eoa-monitorability&test=1).
 On **Timeline**, the incident starts on 17 December. **After the essays** lists
-the preliminary report on 20 December.
+the preliminary report on 20 December and the investigation on 23 December.
+**Key events** counts the incident once.
+
+In [A sonnet for another machine](https://wcook04.github.io/frontier-essay-reader/#/questions?s=openai-eim1-sonnet&answers=1),
+compare **§ 1.8**, when the agents returned to chip work, with **§ 2.2.3**,
+where training a small model exposed a slowdown. Search for `53 selected`
+to find the replay test. **§ 2.5.1.3** opens the experiment itself.
 
 Open **Questions by source**, the last row on **Questions**, for the list of guides. In [Sam Altman’s proposed AI agency](https://wcook04.github.io/frontier-essay-reader/#/questions?s=altman-federal-agency&answers=1), **Intro** and the five numbered points refer to parts of the same post. Each opens the whole post. Choose a question to see the answer beside the sentence in either essay.
 

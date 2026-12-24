@@ -12,7 +12,8 @@ const fold = (text: string) => text.toLowerCase().normalize("NFD").replace(/\p{M
 // A time or decimal score is one search term. Retain the original text for display.
 const term = /[\p{L}\p{N}]+(?:[.:]\p{N}+)*×?/gu;
 const splitTerms = new RegExp(`(${term.source})`, "gu");
-export const words = (text: string) => (text.match(term) ?? []).map(fold);
+// Keep saved searches for the spelling used before OpenAI’s follow-up.
+export const words = (text: string) => (text.replace(/\bEIM1\b/gi, "EIM-1").match(term) ?? []).map(fold);
 
 export function includesTerm(terms: string, token: string) {
   return /^\d+(?:[.:]\d+)+$/.test(token) ? ` ${terms} `.includes(` ${token} `) : terms.includes(token);

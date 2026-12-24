@@ -1170,7 +1170,13 @@ class ReadingTests(unittest.TestCase):
         reader = self.reader
         report = reader.source("openai-eim1")
         timeline = reader.timeline()
-        event_id, = report["event_ids"]
+        study = reader.source("openai-eim1-sonnet")
+        publication, = study["event_ids"]
+        event_id = "openai-eim1-2026-12-17"
+        self.assertEqual(set(report["event_ids"]), {event_id, publication})
+        self.assertEqual((report["date"], study["date"]), ("2026-12-20", "2026-12-23"))
+        self.assertIn(event_id, timeline["key_events"])
+        self.assertNotIn(publication, timeline["key_events"])
         event = next(row for row in timeline["events"] if row["id"] == event_id)
         self.assertEqual((event["start"], event["end"], event["public"]),
                          ("2026-12-17", "2026-12-19", "2026-12-20"))
@@ -1181,10 +1187,29 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(notes["amodei"]["url"], reader.source("openai-internal-risk")["url"] + "#page=12")
         self.assertEqual(notes["openai"]["source_id"], report["id"])
         self.assertEqual(notes["openai"]["url"], report["url"])
-        self.assertTrue(notes["openai"]["locator"].startswith("Internet access and safeguards,"))
-        account = next(row for row in point["elsewhere"] if row["event_id"] == event_id)
-        self.assertEqual(account["locator"], notes["openai"]["locator"])
-        self.assertEqual(account["pair_ids"], [pair["id"]])
+        initial, revised = [item for item in point["elsewhere"] if item["event_id"] in report["event_ids"]]
+        self.assertEqual((initial["source_date"], revised["source_date"]), (report["date"], study["date"]))
+        self.assertTrue(initial["locator"].startswith("Internet access and safeguards,"))
+        self.assertTrue(revised["locator"].startswith("Update (December 23, 2026),"))
+        self.assertEqual(revised["locator"], notes["openai"]["locator"])
+        for account in (initial, revised):
+            self.assertEqual(account["pair_ids"], [pair["id"]])
+
+    def test_sonnet_links_the_correction_to_both_essays_and_the_work_the_agents_did(self):
+        reader = self.reader
+        study = reader.source("openai-eim1-sonnet")
+        publication, = study["event_ids"]
+        timeline = reader.timeline()
+        followup = timeline["followups"][publication]
+        self.assertEqual((followup["date"], followup["sentence_id"]), ("2026-12-23", "safety-levers.s03"))
+        self.assertEqual({timeline["source_ids"][publication][i] for i in followup["source_indices"]},
+                         {"openai-eim1", study["id"]})
+        for sid in ("safety-levers.s03", "oa-limits.s02"):
+            self.assertIn(publication, reader.statement(sid)["events"]["direct"])
+        sections = {n["locator"].split(",")[0] for n in study["notes"] if n["use"] == "question"}
+        self.assertTrue({"Overview", "§1.8", "§2.2.3", "§2.4", "§2.5.1.3", "§3.1", "§3.4"} <= sections)
+        claims = {claim["id"] for note in study["notes"] for claim in note.get("claims", [])}
+        self.assertTrue({"research-feedback", "oa-understanding-control", "risk-shapeable"} <= claims)
 
     def test_system_card_links_retain_the_page_at_each_use(self):
         c = self.reader

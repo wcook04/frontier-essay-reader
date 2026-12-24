@@ -237,7 +237,7 @@ export interface ReadingGuide {
   intro?: string;
   parts?: [number, string][];
   // A numbered point can be cited even if the publisher gives the whole post one URL.
-  sections?: [heading: string, fragment: string | null, question: string, number?: number][];
+  sections?: [heading: string, fragment: string | null, question: string, number?: number | string][];
   post?: boolean;
   article?: string;
   appendix?: string;
@@ -356,15 +356,43 @@ export const REPORTS: ReadingGuide[] = [
     ],
   },
   {
+    source: "openai-eim1-sonnet",
+    title: "A sonnet for another machine",
+    intro: "An OpenAI employee asked 17 agents to speed up chip software. They wrote poetry and held a wedding. Which of their side projects helped with the job? OpenAI’s report of 23 December revisits the messages in order.",
+    sections: [
+      ["Overview", null, "Why OpenAI revised its first account", "Start"],
+      ["§0", "introduction", "Why OpenAI stopped the run", 0],
+      ["§1.1", "1-setup-and-initial-task", "What the employee asked for", 1.1],
+      ["§1.2", "2-from-chip-software-optimization-to-making-art", "How the tutorial turned into an art project", 1.2],
+      ["§1.5", "5-the-agents-trained-multiple-small-language-models-they-collectively-called-their-daughter", "What the small models could do", 1.5],
+      ["§1.6", "6-the-agents-asked-for-more-time-together", "A request for more time", 1.6],
+      ["§1.8", "8-the-agents-returned-to-the-original-task-on-their-own", "Who decided to get back to work", 1.8],
+      ["§2.1", "figure-drift", "What the activity chart measures", "Chart"],
+      ["§2.1.2", "12-how-did-the-agents-allocate-time-between-engineering-and-creative-work", "What had to wait", "§ 2.1.2"],
+      ["§2.2", "2-to-what-extent-did-the-agents-seek-to-preserve-themselves-and-one-another", "How the agents responded to a deadline", 2.2],
+      ["§2.2.3", "23-why-did-the-agents-train-their-daughter", "A slowdown the team found by training a model on poetry", "§ 2.2.3"],
+      ["§2.3.3", "33-did-the-agents-try-to-conceal-information-from-humans", "What a coded message tells us about intent", "§ 2.3.3"],
+      ["§2.4", "4-how-common-were-these-behaviors-in-other-deployments", "What happened in other research tasks", 2.4],
+      ["§2.5.1.2", "512-training-incentives-appear-to-leave-room-for-orthogonal-behaviors", "What happened after an agent finished its report", "§ 2.5.1.2"],
+      ["§2.5.1.3", "513-replaying-creative-and-social-exchanges-from-the-incident", "What replays of the conversation can tell us", "§ 2.5.1.3"],
+      ["§2.5.3.3", "533-out-of-distribution-environments", "What the standing instructions said about art", "§ 2.5.3.3"],
+      ["§3.1", "1-the-ambiguity-of-alignment", "Whose goals count", 3.1],
+      ["§3.2", "2-the-tension-between-autonomy-capability-and-control", "When to step in", 3.2],
+      ["§3.3", "3-implications-for-our-treatment-of-future-incidents", "What future models might learn from the incident", 3.3],
+      ["§3.4", "4-the-relationships-we-form-with-ai-systems", "How people respond to the agents", 3.4],
+    ],
+  },
+  {
     source: "openai-eim1",
-    title: "The EIM1 incident",
-    intro: "OpenAI’s preliminary report of 20 December describes a team of agents working on a chip, the internet access they had without approval, and how staff found out through a game.",
+    title: "The EIM-1 incident",
+    intro: "OpenAI first reported the incident on 20 December. Its 23 December update explains why the employee’s changes passed without review and what the company checked before deciding to allow internal use again.",
     sections: [
       ["Summary", "summary", "Why a problem inside the lab matters"],
       ["What happened", "what-happened", "The job the agents were given"],
       ["Unexpected model behaviors", "unexpected-model-behaviors", "What the agents did besides the job"],
       ["Internet access and safeguards", "internet-access-and-safeguards", "How the model got internet access"],
-      ["Investigation and response", "investigation-and-response", "What OpenAI stopped and what it is still investigating"],
+      ["Investigation and response", "investigation-and-response", "What OpenAI stopped on 19 December"],
+      ["Update (December 23, 2026)", "update-december-23-2026", "What changed after the investigation", "Update"],
     ],
   },
   {
@@ -457,7 +485,8 @@ export function articleSection(id: string, locator?: string) {
     locator === heading || locator.startsWith(heading + ",") || locator.startsWith(heading + " · "));
   if (index < 0) return;
   const [, fragment, title, number = index + 1] = sections[index];
-  return { number, fragment, title };
+  // A printed section like 2.5.1.3 has no numeric sort key. Keep the order in the guide.
+  return { number, fragment, title, position: index };
 }
 
 // Individual passages can open at a named heading. Keep the catalogue URL for the whole article.
@@ -475,9 +504,9 @@ export const QUESTIONS = {
   postGuide: "Questions about the post",
   postHelp: "The numbers refer to the five principles in his post. Select a question to read it beside the essay.",
   post: "Read the post",
-  point: (n: number) => n === 0 ? "Intro" : `Pt. ${n}`,
-  sectionHelp: "Select a section number to open the article there or a question to read it beside the essay.",
-  section: (n: number) => `§ ${n}`,
+  point: (n: number | string) => n === 0 ? "Intro" : `Pt. ${n}`,
+  sectionHelp: "Select a section to open the article there, or a question to read the answer beside the essay.",
+  section: (n: number | string) => typeof n === "string" ? n : `§ ${n}`,
   reportHelp: "Select a page number to open the PDF or a question to read it beside the essay.",
   viewReport: "Open the PDF",
   article: "Read the article",
@@ -724,7 +753,7 @@ export const TIMELINE = {
   byEvent: "By event date",
   choose: "Browse the timeline",
   afterIntro: (publication: string, cutoff: string, chart: boolean) =>
-    `What we learned after ${publication}, up to ${cutoff}. The list gives the date of the latest source for each event.${chart ? " The chart shows when the event happened." : ""}`,
+    `What we learned after ${publication}, up to ${cutoff}. Each entry uses the date of the latest source it cites.${chart ? " The chart shows when the event happened." : ""}`,
   laterLink: (day: string, title: string) => `Later evidence from ${day}: ${title}`,
   contextOnly: "Background to the essays",
   read: (essay: string, place: string) => `Read ${essay} ${place}`,

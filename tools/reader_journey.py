@@ -1183,7 +1183,8 @@ def check_recording(browser):
             answer.locator(f'a[href$="{end}"]').first.wait_for()
         for source, fragment, phrase, groups in (
             ("anthropic-alignment-evaluations", "automated-auditing", "Why does Anthropic give both 27%", 10),
-            ("openai-eim1", "internet-access-and-safeguards", "Had OpenAI considered", 5),
+            ("openai-eim1", "internet-access-and-safeguards", "Had OpenAI considered", 6),
+            ("openai-eim1-sonnet", "8-the-agents-returned-to-the-original-task-on-their-own", "Did the wedding", 17),
             ("openai-staying-in-the-loop", "oversight-of-agent-driven-decisions", "most important decisions", 5),
             ("anthropic-expanding-safeguards", "what-about-our-own-work", "Does Anthropic keep a more capable", 4),
         ):

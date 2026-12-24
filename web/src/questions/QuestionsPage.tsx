@@ -79,7 +79,7 @@ export function questionIndex(rows: SearchRow[], sources: (SourceRow | CitedRow)
 // Count each answer once per document. Its primary citation sets the order,
 // even when an earlier page or clip supplies supporting evidence.
 // A linked document without pages or timestamps follows the numbered passages.
-const position = (ref: Reference) => ref.page ?? ref.second ?? ref.section?.number ?? Number.MAX_SAFE_INTEGER;
+const position = (ref: Reference) => ref.page ?? ref.second ?? ref.section?.position ?? Number.MAX_SAFE_INTEGER;
 
 export function guideIndex(index: Asked[], source: string, appendixId?: string, supplementId?: string) {
   return index.flatMap((each) => {
