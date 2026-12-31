@@ -40,6 +40,20 @@ describe("finding questions and their evidence", () => {
     expect(guide.flatMap((q) => q.refs.map((r) => r.url))).toEqual([post.url, post.url, post.url]);
     expect(passageUrl(post.id, post.url, "Principle 3")).toBe(post.url);
   });
+  it("separates the Desktop FAQ from the earlier Claude Code investigation", () => {
+    const desktop = { ...source("claude-umber-finch"), notes: [
+      { ...interview.notes[1], locator: "What this means for you, device settings" },
+      { ...interview.notes[0], locator: "About this update, account abuse" },
+    ] };
+    const terminal = { ...source("claude-code-markers"), url: "https://example.com/june", notes: [
+      { ...interview.notes[1], id: "a?1", number: 1, locator: "Opening", url: "https://example.com/june" },
+    ] };
+    const guide = guideIndex(questionIndex([row], [terminal, desktop]), desktop.id, undefined, terminal.id);
+    expect(guide.map((each) => each.refs[0].url)).toEqual([desktop.url + "#h_d7cbb09671", terminal.url]);
+    expect(filterQuestions(guide, words("account abuse"))[0].ref?.url).toBe(desktop.url + "#h_51ea3572a2");
+    expect(passageUrl("openai-safety-cases-december", desktop.url, "Pausing experiments with large teams of agents, dates"))
+      .toBe(desktop.url + "#pausing-experiments-with-large-teams-of-agents");
+  });
   it("uses paragraph numbers for Amodei and preserves the pilot’s own section links", () => {
     const post = { ...source("amodei-security"), notes: [
       { ...interview.notes[1], locator: "Paragraph 2, security milestones" },

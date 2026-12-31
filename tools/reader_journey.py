@@ -245,6 +245,11 @@ def check_reading_space(browser):
         # no full record, no shared graph, no other sentence and no catalogue.
         assert not page.locator(".lg").count(), "Context has the whole pane; the graph is a tab"
         assert data + contexts[sid]["path"] in requests
+        parts = manifest.get("bibliography_pages", {}).get("amodei", [])
+        if parts:
+            assert all(data + ref["path"] in requests for ref in parts)
+            if len(parts) > 1:
+                assert data + manifest["bibliographies"]["amodei"]["path"] not in requests
         assert not full.intersection(requests), full.intersection(requests)
         assert not heavy.intersection(requests), "Context must not load the shared graph or the catalogue"
         page.wait_for_function("""() => {
@@ -1182,6 +1187,8 @@ def check_recording(browser):
         for end in (".pdf#page=8", ".pdf#page=19", "anthropic.com/conjectures"):
             answer.locator(f'a[href$="{end}"]').first.wait_for()
         for source, fragment, phrase, groups in (
+            ("claude-umber-finch", "h_51ea3572a2", "Why did people call Umber Finch spyware?", 7),
+            ("openai-safety-cases-december", "pausing-experiments-with-large-teams-of-agents", "Why go from about 10,000 agents to 64?", 5),
             ("anthropic-model-8-pilot", "results-from-the-pilot", "What went into the 0.3%", 6),
             ("anthropic-alignment-evaluations", "automated-auditing", "Why does Anthropic give both 27%", 10),
             ("openai-eim1", "internet-access-and-safeguards", "Had OpenAI considered", 6),

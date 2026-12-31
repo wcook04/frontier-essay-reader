@@ -2,7 +2,7 @@
 // author placed in the text, and the sources added in research for this site.
 
 import type { EditionId, SourceRow } from "../api";
-import { useCorpus, useObject } from "../corpus";
+import { useBibliography, useCorpus } from "../corpus";
 import { OutGlyph } from "../read/glyphs";
 import { href } from "../router";
 import { EVIDENCE, host } from "../words";
@@ -17,8 +17,7 @@ type Entry = Pick<SourceRow, "id" | "title" | "url" | "kind" | "party" | "essay_
 
 export function EssaySources({ edition }: { edition: EditionId }) {
   const corpus = useCorpus();
-  const { manifest } = corpus;
-  const sources = useObject<{ sources: Entry[] }>(manifest.bibliographies?.[edition] ?? manifest.bibliography ?? manifest.sources)?.sources;
+  const sources = useBibliography<Entry>(edition);
   if (!sources) return null;
   const essay = corpus.editions[edition];
   const position = (sid: string) => essay.position.get(sid) ?? Infinity;

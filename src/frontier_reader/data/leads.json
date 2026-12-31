@@ -79,14 +79,14 @@
   1
  ],
  "race-to-the-top.s02": [
+  6,
   1,
-  4,
-  5
+  4
  ],
  "race-to-the-top.s03": [
+  11,
   10,
-  9,
-  4
+  9
  ],
  "race-to-the-top.s04": [
   2,
@@ -217,9 +217,9 @@
   6
  ],
  "risk-assessments.s03": [
+  9,
   2,
-  1,
-  3
+  1
  ],
  "risk-assessments.s04": [
   3,
@@ -247,9 +247,9 @@
   6
  ],
  "testing-and-auditing.s04": [
+  5,
   1,
-  3,
-  4
+  3
  ],
  "embedded-evaluators.s01": [
   2,
@@ -257,9 +257,9 @@
   9
  ],
  "embedded-evaluators.s02": [
+  10,
   2,
-  4,
-  9
+  4
  ],
  "embedded-evaluators.s03": [
   1,
@@ -267,9 +267,9 @@
   4
  ],
  "embedded-evaluators.s04": [
+  8,
   3,
-  5,
-  6
+  5
  ],
  "recursive-speed-limit.s01": [
   1,
@@ -365,18 +365,19 @@
   2
  ],
  "federal-floor.s03": [
+  8,
   7,
-  4,
-  1
+  4
  ],
  "civil-liability.s01": [
+  4,
   1,
   3
  ],
  "civil-liability.s02": [
+  7,
   1,
-  4,
-  6
+  4
  ],
  "civil-liability.s03": [
   3,
@@ -434,9 +435,9 @@
   2
  ],
  "collective-action.s04": [
+  7,
   5,
-  2,
-  4
+  2
  ],
  "collective-action.s05": [
   1,
@@ -477,9 +478,9 @@
   2
  ],
  "fn-5.s01": [
-  3,
-  1,
-  5
+  9,
+  8,
+  3
  ],
  "voluntary-action-rationale.s01": [
   2,
@@ -503,9 +504,9 @@
   4
  ],
  "provisional-experiments.s01": [
+  6,
   3,
-  2,
-  4
+  2
  ],
  "provisional-experiments.s02": [
   3,
@@ -544,9 +545,9 @@
   4
  ],
  "release-and-use-delays.s03": [
+  4,
   1,
-  3,
-  2
+  3
  ],
  "release-and-use-delays.s04": [
   1,
@@ -554,9 +555,9 @@
   4
  ],
  "release-and-use-delays.s05": [
+  10,
   8,
-  7,
-  1
+  7
  ],
  "evaluator-access.s01": [
   10,
@@ -564,9 +565,9 @@
   7
  ],
  "evaluator-access.s02": [
+  6,
   1,
-  3,
-  4
+  3
  ],
  "evaluator-access.s03": [
   3,
@@ -648,9 +649,9 @@
   3
  ],
  "restricted-computing.s03": [
+  6,
   3,
-  1,
-  2
+  1
  ],
  "restricted-computing.s04": [
   4,
@@ -678,9 +679,9 @@
   3
  ],
  "algorithm-safety-review.s01": [
+  13,
   3,
-  7,
-  1
+  7
  ],
  "delay-as-prototype.s01": [
   1,
@@ -745,9 +746,9 @@
   6
  ],
  "public-updates.s02": [
+  14,
   1,
-  6,
-  2
+  6
  ],
  "public-updates.s03": [
   2,
@@ -760,9 +761,9 @@
   8
  ],
  "oa-purpose.s01": [
+  14,
   2,
-  4,
-  3
+  4
  ],
  "oa-purpose.s02": [
   1,
@@ -790,9 +791,9 @@
   9
  ],
  "oa-competition.s01": [
+  11,
   1,
-  2,
-  8
+  2
  ],
  "oa-competition.s02": [
   2,
@@ -870,19 +871,19 @@
   2
  ],
  "oa-reported-pause.s01": [
+  13,
   12,
-  2,
-  5
+  2
  ],
  "oa-reported-pause.s02": [
+  11,
   9,
-  2,
-  8
+  2
  ],
  "oa-reported-pause.s03": [
+  9,
   1,
-  2,
-  7
+  2
  ],
  "oa-reported-pause.s04": [
   3,

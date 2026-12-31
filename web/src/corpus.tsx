@@ -1,7 +1,7 @@
 // The loaded corpus: both essays (they are small, so both arrive with the first screen) and the
 // shared documents, each fetched when a view first asks for it.
 
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   loadEdition,
   loadManifest,
@@ -114,7 +114,7 @@ export function CorpusProvider({ children }: { children: ReactNode }) {
 const settled = new Map<string, unknown>();
 
 /** A failed request can be retried without losing the selected sentence or scroll position. */
-function useResource<T>(descriptor: Descriptor | null | undefined) {
+function useResource<T>(descriptor: Descriptor | null | undefined, load: (d: Descriptor) => Promise<T> = object<T>) {
   const path = descriptor?.path;
   const value = path ? settled.get(path) as T | undefined : undefined;
   const [failure, setFailure] = useState<string>();
@@ -126,19 +126,33 @@ function useResource<T>(descriptor: Descriptor | null | undefined) {
     let live = true;
     // A prefetch may finish between render and this effect. Subscribe to
     // its shared promise even in that case, so the pane always updates.
-    object<T>(descriptor).then((result) => {
+    load(descriptor).then((result) => {
       settled.set(descriptor.path, result);
       if (live) bump((n) => n + 1);
     }, () => {
       if (live) setFailure(descriptor.path);
     });
     return () => { live = false; };
-  }, [descriptor, attempt, value]);
+  }, [descriptor, attempt, value, load]);
   return { value, failed: !!path && failure === path && value === undefined, retry: () => setAttempt((n) => n + 1) };
 }
 
 export function useObject<T>(descriptor: Descriptor | null | undefined): T | undefined {
   return useResource<T>(descriptor).value;
+}
+
+// The ordered pages reproduce the complete document, so its immutable path is the cache key.
+// An older manifest can still supply a per-essay bibliography, a shared list or the full catalogue.
+export function useBibliography<T>(edition: EditionId) {
+  const { manifest } = useCorpus();
+  const pages = manifest.bibliography_pages?.[edition];
+  const load = useCallback(async (document: Descriptor) => {
+    if (!pages) return object<{ sources: T[] }>(document);
+    const parts = await Promise.all(pages.map((page) => object<{ sources: T[] }>(page)));
+    return { sources: parts.flatMap((part) => part.sources) };
+  }, [pages]);
+  const document = manifest.bibliographies?.[edition] ?? manifest.bibliography ?? manifest.sources;
+  return useResource(document, load).value?.sources;
 }
 
 export function prefetch(descriptor: Descriptor | undefined): void {

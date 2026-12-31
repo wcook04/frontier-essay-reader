@@ -55,6 +55,7 @@ export interface Manifest {
   context_index?: Descriptor;
   bibliography?: Descriptor;
   bibliographies?: Record<EditionId, Descriptor>;
+  bibliography_pages?: Record<EditionId, Descriptor[]>;
   statement_index: Descriptor;
   source_index: Descriptor;
   originals: Record<EditionId, Descriptor>;

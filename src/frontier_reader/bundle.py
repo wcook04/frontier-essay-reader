@@ -320,6 +320,7 @@ def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
             }
             sections = {}
             bibliographies = {}
+            bibliography_pages = {}
             originals = {}
             argdown = {}
             graph = corpus.full_graph()
@@ -346,6 +347,13 @@ def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
                 sections[edition_id] = shards
                 bibliography = _bibliography(source_catalog, edition_shards)
                 bibliographies[edition_id] = _put_object(objects, _json_bytes(bibliography), "json")
+                # Keep the complete v1 document available for older readers and offline tools.
+                # Each browser request covers a bounded slice in the same catalogue order.
+                rows = bibliography["sources"]
+                bibliography_pages[edition_id] = [
+                    _put_object(objects, _json_bytes({"sources": rows[start:start + 200]}), "json")
+                    for start in range(0, len(rows), 200)
+                ] or [bibliographies[edition_id]]
                 originals[edition_id] = _put_object(objects, corpus.source_bytes(edition_id), "md")
                 # The record beneath the revision doesn't say who states a link, so it has no map to download.
                 if all("basis" in edge for edge in graph["edges"]):
@@ -368,6 +376,7 @@ def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
                 "catalog": catalog,
                 "sections": sections,
                 "bibliographies": bibliographies,
+                "bibliography_pages": bibliography_pages,
                 "context_index": _put_object(objects, _json_bytes(contexts), "json"),
                 "statement_index": _put_object(objects, _json_bytes(statements), "json"),
                 "source_index": _put_object(objects, _json_bytes(sources), "json"),
@@ -444,6 +453,11 @@ def _bundle_snapshot(output: Path) -> tuple[dict[str, Any], bytes, dict[str, Des
             contexts = {}
             links = {}
             split = "bibliographies" in manifest
+            pages = None
+            if "bibliography_pages" in manifest:
+                pages = _mapping(manifest["bibliography_pages"], "bibliography_pages")
+                if not split or pages.keys() != editions.keys():
+                    raise BundleError("Bibliography pages differ from catalogue editions")
             if split or "context_index" in manifest or "bibliography" in manifest:
                 catalog = read_json(manifest.get("sources"), "sources")
                 try:
@@ -534,6 +548,20 @@ def _bundle_snapshot(output: Path) -> tuple[dict[str, Any], bytes, dict[str, Des
                     actual = read_json(bibliographies[edition_id], f"bibliography for {edition_id}")
                     if actual != _bibliography(catalog, [edition_shards[key] for key in section_ids]):
                         raise BundleError(f"Bibliography differs from the source catalogue for {edition_id}")
+                    if pages is not None:
+                        refs = pages[edition_id]
+                        if not isinstance(refs, list) or not refs:
+                            raise BundleError(f"Missing bibliography pages for {edition_id}")
+                        offset = 0
+                        for index, ref in enumerate(refs):
+                            page = read_json(ref, f"bibliography page {index} for {edition_id}")
+                            rows = page.get("sources")
+                            if (not isinstance(rows, list) or (not rows and len(refs) > 1)
+                                    or rows != actual["sources"][offset:offset + len(rows)]):
+                                raise BundleError(f"Wrong bibliography page for {edition_id}")
+                            offset += len(rows)
+                        if offset != len(actual["sources"]):
+                            raise BundleError(f"Incomplete bibliography pages for {edition_id}")
                 if maps:
                     order = _essay_order([edition_shards[key] for key in section_ids])
                     written = essay_map(manifest["catalog"], graph, {sid: texts[sid] for sid in order}, edition_id)

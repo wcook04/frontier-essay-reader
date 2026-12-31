@@ -61,8 +61,11 @@ class BundleTests(unittest.TestCase):
         # What a press on a sentence waits for. A cap in bytes, since a share of the full file moves when that file shrinks.
         self.assertLess(sum(size(ref) for ref in contexts.values()) / len(contexts), 4 * 1024)
         self.assertEqual(m["bibliographies"].keys(), m["sections"].keys())
-        for ref in m["bibliographies"].values():
-            self.assertLess(size(ref), 24 * 1024)
+        self.assertEqual(m["bibliography_pages"].keys(), m["sections"].keys())
+        for pages in m["bibliography_pages"].values():
+            self.assertTrue(pages)
+            for ref in pages:
+                self.assertLess(size(ref), 24 * 1024)
         # Every compact row resolves to its full evidence by the same comparison ID.
         rows = json.loads((root / m["comparison"]["path"]).read_bytes())["rows"]
         graph = json.loads((root / m["graph"]["path"]).read_bytes())
@@ -94,6 +97,8 @@ class BundleTests(unittest.TestCase):
         sources = read(manifest["sources"])
         for edition, descriptor in manifest["bibliographies"].items():
             bibliography = read(descriptor)["sources"]
+            pages = manifest["bibliography_pages"][edition]
+            self.assertEqual([row for part in pages for row in read(part)["sources"]], bibliography)
             order = {sid: i for i, sid in enumerate(self.corpus.sentence_ids)
                      if self.corpus.statement(sid)["edition_id"] == edition}
             expected = [row for row in sources["sources"] if edition in row["linked_by"] or
@@ -144,6 +149,24 @@ class BundleTests(unittest.TestCase):
                 self.assertEqual((link["source"], link.get("claims")), (source, ref.get("claims")), key)
             seen.update(uses)
         self.assertEqual(seen, targets.keys())
+
+    def test_bibliography_pages_require_the_exact_order_and_support_earlier_bundles(self):
+        root, m = self.bundle()
+        doc = root / "manifest.json"
+        pages = m["bibliography_pages"]["amodei"]
+        self.assertGreater(len(pages), 1)
+        pages.reverse()
+        doc.write_text(json.dumps(m))
+        with self.assertRaisesRegex(BundleError, "Wrong bibliography page"):
+            verify_bundle(root)
+        pages.reverse()
+        pages.pop()
+        doc.write_text(json.dumps(m))
+        with self.assertRaisesRegex(BundleError, "Incomplete bibliography"):
+            verify_bundle(root)
+        del m["bibliography_pages"]
+        doc.write_text(json.dumps(m))
+        self.assertEqual(verify_bundle(root), m)
 
     def test_context_verification_rejects_a_valid_object_from_another_sentence(self):
         root, manifest = self.bundle()

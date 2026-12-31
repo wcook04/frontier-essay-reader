@@ -27,6 +27,18 @@ While changing the interface, run `npm run dev` in [`web/`](web/package.json) af
 
 Press `/` to search both essays and their annotations, map claims, comparisons, timeline entries, full research notes, source titles and the places cited within each source. On the [Astra system card](https://wcook04.github.io/frontier-essay-reader/#/sources?s=openai-gpt-6-3-astra-system-card), try filtering the passages by “parentheses”. Follow the explanation to see what the monitor missed, or open the linked PDF page. **Where this source is used** takes you back to the same passage in Sources. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
 
+[What did Claude check on your computer?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=claude-umber-finch&answers=1)
+Compare [hidden signals in Claude Code in June](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-5.s01?q=8)
+with [the December report from a Windows computer](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s02?q=10).
+Read [Anthropic’s account of Umber Finch](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)
+alongside [the subscribers’ complaint](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/civil-liability.s02?q=7).
+See [what Amodei’s security post addressed](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s03?q=11).
+
+[When did OpenAI stop a run?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=openai-safety-cases-december&answers=1)
+Separate [a six-week pause for one model’s agent teams](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s02?q=11)
+from [41 interruptions in model output](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-reported-pause.s03?q=9).
+Compare [former researchers’ accounts with both labs’ replies](https://wcook04.github.io/frontier-essay-reader/#/timeline?later=1&e=contested-safety-reviews-2026-12-16).
+
 [Could stronger security earn a lab more computing power?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=amodei-security&answers=1)
 Read [Amodei’s 30 December proposal](https://x.com/DarioAmodei/status/2138418069097906601)
 beside [the two options he set out in November](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s02?q=9).

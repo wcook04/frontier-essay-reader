@@ -2291,6 +2291,237 @@
       "url": "https://arxiv.org/abs/2612.44011",
       "kind": "research_paper",
       "party": "academic"
+    },
+    "claude-umber-finch": {
+      "title": "Removing a fraud prevention test from Claude",
+      "publisher": "Anthropic",
+      "date": "2026-12-29",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "kind": "company_report",
+      "party": "company"
+    },
+    "anthropic-consumer-privacy": {
+      "title": "Privacy Policy, effective 10 December 2026",
+      "publisher": "Anthropic",
+      "date": "2026-12-10",
+      "url": "https://www.anthropic.com/legal/privacy",
+      "kind": "company_policy",
+      "party": "company"
+    },
+    "osmani-device-check": {
+      "title": "An apology for the device check and its rollout",
+      "publisher": "Addy Osmani on X",
+      "date": "2026-12-29",
+      "url": "https://x.com/addyosmani/status/2137782466043654191",
+      "kind": "statement",
+      "party": "company"
+    },
+    "axios-umber-finch": {
+      "title": "Claude users erupt over Anthropic’s hidden tracking tool",
+      "publisher": "Sam Sabin and Andrew Kay, Axios",
+      "date": "2026-12-29",
+      "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+      "kind": "article",
+      "party": "press"
+    },
+    "liteloader-claude": {
+      "title": "What Does Claude Actually See? Desktop, terminal and mobile checks, updated 30 December",
+      "publisher": "LiteLoaderCC",
+      "date": "2026-12-30",
+      "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md",
+      "kind": "independent_analysis",
+      "party": "independent"
+    },
+    "enjoy-device-checks": {
+      "title": "Claude Desktop’s device checks: Umber Finch and Glistening Summit are gone, Sift isn’t",
+      "publisher": "Enjoy",
+      "date": "2026-12-30",
+      "url": "https://enjoy.dev/blog/claude-desktop-umber-finch/",
+      "kind": "independent_analysis",
+      "party": "independent"
+    },
+    "boswell-complaint": {
+      "title": "Boswell and Downey v. Anthropic PBC, proposed class action, Document 1",
+      "publisher": "US District Court for the Northern District of California, case 3:26-cv-17205",
+      "date": "2026-12-30",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.488253/gov.uscourts.cand.488253.1.0.pdf",
+      "kind": "legal_record",
+      "party": "government",
+      "pdf_pages": 56
+    },
+    "claude-code-markers": {
+      "title": "Claude Code Is Steganographically Marking Requests",
+      "publisher": "Thereallo",
+      "date": "2026-06-30",
+      "url": "https://thereallo.dev/blog/claude-code-prompt-steganography",
+      "kind": "independent_analysis",
+      "party": "independent"
+    },
+    "shihipar-resellers": {
+      "title": "Why Claude Code marked some requests and the planned rollback",
+      "publisher": "Thariq Shihipar on X",
+      "date": "2026-06-30",
+      "url": "https://x.com/trq212/status/2072079729331777817",
+      "kind": "statement",
+      "party": "company"
+    },
+    "ars-claude-code": {
+      "title": "Secret Claude tracker shocks users after Anthropic’s anti-surveillance stance",
+      "publisher": "Ashley Belanger, Ars Technica",
+      "date": "2026-07-06",
+      "url": "https://arstechnica.com/tech-policy/2026/07/anthropic-outed-for-claude-tracker-that-secretly-monitored-chinese-users/",
+      "kind": "article",
+      "party": "press"
+    },
+    "schiff-blackburn-privacy": {
+      "title": "Bipartisan inquiry to leading AI labs on protecting user privacy",
+      "publisher": "US Senators Adam Schiff and Marsha Blackburn",
+      "date": "2026-12-17",
+      "url": "https://www.schiff.senate.gov/news/press-releases/news-sens-schiff-blackburn-issue-bipartisan-inquiry-to-leading-ai-labs-on-protecting-user-privacy/",
+      "kind": "letter",
+      "party": "government"
+    },
+    "ico-dots": {
+      "title": "Statement on the UK launch of OpenAI Dots",
+      "publisher": "UK Information Commissioner’s Office",
+      "date": "2026-12-02",
+      "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/12/statement-on-uk-launch-of-openai-dots/",
+      "kind": "statement",
+      "party": "government"
+    },
+    "openai-safety-cases-december": {
+      "title": "An update on OpenAI’s approach to safety cases",
+      "publisher": "OpenAI",
+      "date": "2026-12-22",
+      "url": "https://openai.com/index/openai-safety-cases-update/",
+      "kind": "company_report",
+      "party": "company"
+    },
+    "im2-rl-safety-case": {
+      "title": "Internal Model 2 Reinforcement Learning Safety Case, redacted version",
+      "publisher": "OpenAI",
+      "date": "2026-12-22",
+      "url": "https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf",
+      "kind": "company_report",
+      "party": "company",
+      "pdf_pages": 11
+    },
+    "wang-declaration": {
+      "title": "Jasmine Wang’s declaration, Rhode Island v. OpenAI Foundation, Document 4-15",
+      "publisher": "US District Court for the District of Rhode Island, case 1:26-cv-00944",
+      "date": "2026-12-16",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.rid.63685/gov.uscourts.rid.63685.4.15.pdf",
+      "kind": "legal_record",
+      "party": "government",
+      "pdf_pages": 13
+    },
+    "balesni-declaration": {
+      "title": "Mikita Balesni’s declaration, Rhode Island v. OpenAI Foundation, Document 4-9",
+      "publisher": "US District Court for the District of Rhode Island, case 1:26-cv-00944",
+      "date": "2026-12-16",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.rid.63685/gov.uscourts.rid.63685.4.9.pdf",
+      "kind": "legal_record",
+      "party": "government",
+      "pdf_pages": 16
+    },
+    "sharma-declaration": {
+      "title": "Mrinank Sharma’s declaration, Rhode Island v. OpenAI Foundation, Document 4-14",
+      "publisher": "US District Court for the District of Rhode Island, case 1:26-cv-00944",
+      "date": "2026-12-16",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.rid.63685/gov.uscourts.rid.63685.4.14.pdf",
+      "kind": "legal_record",
+      "party": "government",
+      "pdf_pages": 24
+    },
+    "reuters-safety-standards": {
+      "title": "Former OpenAI, Anthropic researchers detail effort to lower safety standards, court documents show",
+      "publisher": "Reuters, via Investing.com",
+      "date": "2026-12-28",
+      "url": "https://www.investing.com/news/stock-market-news/formeropenai-anthropic-researchers-detail-effort-to-lower-safety-standards-court-documents-show-5104903",
+      "kind": "article",
+      "party": "press"
+    },
+    "execsafe-benchmark": {
+      "title": "ExecSafe: Benchmarking and Verifying Code Interpreter Agent Safety Beyond Harmless Outcomes",
+      "publisher": "Zhiyu Shen and colleagues",
+      "date": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.46545",
+      "kind": "research_paper",
+      "party": "academic"
+    },
+    "hkma-agent-oversight": {
+      "title": "Practice Guide for Addressing A.I.-driven Cyber Risks",
+      "publisher": "Hong Kong Monetary Authority, joint task force",
+      "date": "2026-12-30",
+      "url": "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20261230e3a1.pdf",
+      "kind": "government_publication",
+      "party": "government",
+      "pdf_pages": 89
+    },
+    "virginia-compute-proposal": {
+      "title": "Virginia proposes emergency restrictions on computing power for dangerous models",
+      "publisher": "Office of the Governor of Virginia",
+      "date": "2026-12-10",
+      "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131019-en.html",
+      "kind": "announcement",
+      "party": "government"
+    },
+    "ltse-ai-notice": {
+      "title": "Proposed voluntary listing segment for AI companies, SR-LTSE-2026-33",
+      "publisher": "US Securities and Exchange Commission",
+      "date": "2026-12-02",
+      "url": "https://www.sec.gov/rules-regulations/self-regulatory-organization-rulemaking/sr-ltse-2026-33",
+      "kind": "filing",
+      "party": "government"
+    },
+    "ltse-ai-rules": {
+      "title": "Proposed Long-Term AI Leaders listing rules, Exhibit 5",
+      "publisher": "Long-Term Stock Exchange",
+      "date": "2026-12-02",
+      "url": "https://www.sec.gov/files/rules/sro/ltse/2026/34-107036-ex5.pdf",
+      "kind": "filing",
+      "party": "independent",
+      "pdf_pages": 9
+    },
+    "google-simulation-engines": {
+      "title": "Accelerating simulation engines with Gemini",
+      "publisher": "Google Antigravity",
+      "date": "2026-12-15",
+      "url": "https://antigravity.google/blog/accelerating-simulation-engines-with-gemini/",
+      "kind": "company_report",
+      "party": "company"
+    },
+    "cp2k-simulation-changes": {
+      "title": "CP2K contribution record for the simulation project",
+      "publisher": "CP2K maintainers on GitHub",
+      "date": "2026-12-15",
+      "url": "https://github.com/cp2k/cp2k/pulls?q=is%3Apr+author%3Ag8j39",
+      "kind": "repository",
+      "party": "independent"
+    },
+    "claude-windows-capture": {
+      "title": "Umber Finch in Claude Desktop for Windows, live observation and offline test",
+      "publisher": "LiteLoaderCC",
+      "date": "2026-12-25",
+      "url": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+      "kind": "independent_analysis",
+      "party": "independent"
+    },
+    "umber-finch-discussion": {
+      "title": "The Windows device check in Claude Desktop",
+      "publisher": "Wild Variable on X",
+      "date": "2026-12-27",
+      "url": "https://x.com/WildVariable01/status/2137028909870858703",
+      "kind": "statement",
+      "party": "independent"
+    },
+    "osmani-fraud-test": {
+      "title": "Account farms, resale and the end of the Claude Desktop test",
+      "publisher": "Addy Osmani on X",
+      "date": "2026-12-27",
+      "url": "https://x.com/addyosmani/status/2137276318526148657",
+      "kind": "statement",
+      "party": "company"
     }
   },
   "sentences": {
@@ -6835,6 +7066,19 @@
               "locator": "p. 2, Figure 1, real value added per hour in 63 US industries through June 2026"
             }
           ]
+        },
+        {
+          "q": "Did scientists accept any of the changes Gemini helped write?",
+          "a": "Yes. Google reported 63 contributions accepted across eight families of simulation software. The public CP2K record shows 19 merges. That is stronger evidence of use than a suggested change, though an accepted change alone cannot tell us how much faster an entire experiment became.",
+          "for": "",
+          "source_id": "google-simulation-engines",
+          "locator": "Opening and CP2K results, accepted changes and timing comparisons",
+          "also": [
+            {
+              "source_id": "cp2k-simulation-changes",
+              "locator": "Project contributions listed as merged by the maintainers, including pull request 6526"
+            }
+          ]
         }
       ],
       "notes_first": [
@@ -7594,7 +7838,60 @@
           "oa-limits.s03"
         ],
         "text": "OpenAI says developers should show that their safeguards are good enough before AI passes each new level of capability. It says limits on AI can change as confidence in safety, security and alignment grows."
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Why was Anthropic checking customers’ computers?",
+          "a": "Anthropic says people were creating accounts in bulk for resale, including to people it had banned. A machine identifier can help link many accounts to one computer. It cannot tell you by itself why they share a machine.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "About this update, account resale and the gap between code and collection"
+        },
+        {
+          "q": "What did Claude Desktop actually report?",
+          "a": "Anthropic lists hardware details and device identifiers, whether the disk was encrypted, whether a VPN or proxy was in use, regional settings and signs of remote access or management by an employer. The details varied by machine.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "What this means for you, device identifiers, security and network settings"
+        },
+        {
+          "q": "Were the device identifiers sent as plain text?",
+          "a": "Anthropic says it transformed identifiers into codes on the device, with one exception. It transformed a public key created by the app before storing it. A code that repeats can still let a company recognise the same machine.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "What this means for you, device identifiers, security and network settings"
+        },
+        {
+          "q": "Could customers refuse this particular check?",
+          "a": "Enjoy found no setting to refuse Umber Finch. The app could ask Anthropic’s servers whether to proceed. That exchange between the app and the company did not ask the person at the keyboard for permission.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "If I see a file named Umber Finch, is that a sign that my data has been collected?, request for permission",
+          "also": [
+            {
+              "source_id": "enjoy-device-checks",
+              "locator": "Was it a trojan?, absence of a setting to refuse the test"
+            }
+          ]
+        },
+        {
+          "q": "Did anyone actually see Claude send a report?",
+          "a": "Yes. On 25 December a researcher saw Claude Desktop 20.3155.1 send a report after signing in on Windows. The record shows 20 readable fields alongside a separate encoded report. One observed transmission cannot establish what every account sent or what the company retained.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "What this means for you, device identifiers, security and network settings",
+          "also": [
+            {
+              "source_id": "claude-windows-capture",
+              "locator": "§4, 25 December Windows session, 20 readable fields and a separate encoded report. §6, offline test"
+            },
+            {
+              "source_id": "axios-umber-finch",
+              "locator": "What the Mac and Windows code could check and what Axios could not establish"
+            }
+          ]
+        }
+      ]
     },
     "race-to-the-top.s03": {
       "commentary": "Amodei describes three ways a safety practice can spread, and there is some evidence on each. Google DeepMind says that when it tested Gemini 4 Neon, it drew on Anthropic’s method for judging how serious a safeguard failure was. That is one competitor using another’s method. On hiring, Anthropic told investors that a gap between its promises and its conduct could cost it staff. On public warnings, Anthropic’s Jack Clark says that after one company warns of a risk, people ask what its competitors have found.",
@@ -7742,6 +8039,23 @@
             {
               "source_id": "amodei-security",
               "locator": "Paragraph 1, staff transfers over the past few months and plans for January"
+            }
+          ]
+        },
+        {
+          "q": "Did Amodei’s security announcement address the device checks?",
+          "a": "His 30 December post concerns theft of AI research and models. It does not mention Umber Finch. Three days earlier an Anthropic engineer had said the company turned off its check for account resale. Protecting the lab’s work and respecting customers’ privacy are separate tests of the company’s conduct.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "About this update, account resale and the gap between code and collection",
+          "also": [
+            {
+              "source_id": "osmani-fraud-test",
+              "locator": "27 December, explanation and confirmation that the test had ended"
+            },
+            {
+              "source_id": "amodei-security",
+              "locator": "Paragraph 2, protection of intellectual property and models"
             }
           ]
         }
@@ -9403,6 +9717,13 @@
           "source_id": "fmf-accord-committee-dec-2026",
           "locator": "Announcement of the committee, participation, and the four working groups",
           "for": ""
+        },
+        {
+          "q": "What did two senators ask the labs to disclose about agents?",
+          "a": "What could an agent observe on your device beyond the job you gave it, and what would it keep? Schiff and Blackburn asked this before the public accounts of Umber Finch appeared.",
+          "for": "",
+          "source_id": "schiff-blackburn-privacy",
+          "locator": "Questions 13 and 14, observation beyond the task and proactive disclosures"
         }
       ],
       "connects": [
@@ -9552,6 +9873,60 @@
             "start": 2196,
             "end": 2243
           }
+        },
+        {
+          "q": "Why did people call Umber Finch spyware?",
+          "a": "Claude Desktop ran a device check without making clear to users what it was checking. Anthropic acknowledged sending device information. Its engineer Addy Osmani apologised for the lack of notice and the breadth of the software. The word describes the objection to covert collection. It does not establish that the app recorded everything a person typed.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "About this update, account resale and the gap between code and collection",
+          "also": [
+            {
+              "source_id": "osmani-device-check",
+              "locator": "29 December, responsibility for shipping the code, disclosure and review"
+            },
+            {
+              "source_id": "axios-umber-finch",
+              "locator": "What the Mac and Windows code could check and what Axios could not establish"
+            }
+          ]
+        },
+        {
+          "q": "Did Anthropic’s privacy policy mention device data?",
+          "a": "Its policy already listed device and connection information and fraud prevention. That general notice left users to discover which checks this particular update could run. Osmani said users should have been told more.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "About this update, account resale and the gap between code and collection",
+          "also": [
+            {
+              "source_id": "anthropic-consumer-privacy",
+              "locator": "§§1–2, Device and Connection Information and purposes including fraud prevention"
+            },
+            {
+              "source_id": "osmani-device-check",
+              "locator": "29 December, responsibility for shipping the code, disclosure and review"
+            }
+          ]
+        },
+        {
+          "q": "Which accounts took part?",
+          "a": "Anthropic says fewer than one in ten Free, Pro, Max and Ultra accounts using Desktop took part between 15 and 27 December. It gives no headcount. The percentage applies to that group of accounts.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "Was my account included?, dates and share of personal accounts"
+        },
+        {
+          "q": "Did the test cause account bans?",
+          "a": "The company has not said which decisions, if any, relied on these reports. A check meant to detect abuse can run without leading to a suspension. The timing alone cannot establish a link.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "About this update, account resale and the gap between code and collection",
+          "also": [
+            {
+              "source_id": "enjoy-device-checks",
+              "locator": "Did it get accounts banned?, lack of a confirmed link"
+            }
+          ]
         }
       ],
       "check": {
@@ -9584,6 +9959,9 @@
             1
           ]
         }
+      ],
+      "notes_first": [
+        "collective-action.s04#device-check"
       ]
     },
     "collective-action.s05": {
@@ -10492,6 +10870,20 @@
               "locator": "Update (December 23, 2026), the employee’s changes and the limits of the internet connection"
             }
           ]
+        },
+        {
+          "q": "Does each new experiment need a fresh safety case?",
+          "a": "OpenAI says a researcher first checks whether a current case covers the work. A change beyond its scope needs an amendment or a new case. Research and safety leads review the evidence.",
+          "for": "",
+          "source_id": "openai-safety-cases-december",
+          "locator": "Safety cases as part of everyday research workloads, amendments and the review process"
+        },
+        {
+          "q": "What does OpenAI’s approval clock leave out?",
+          "a": "The chart starts at the request for review and stops at research leadership’s sign-off. It includes revisions. It leaves out the first draft and any later committee review.",
+          "for": "",
+          "source_id": "openai-safety-cases-december",
+          "locator": "Safety cases as part of everyday research workloads, chart on approval times and its exclusions"
         }
       ],
       "connects": [
@@ -12115,6 +12507,14 @@
             "start": 2358,
             "end": 2408
           }
+        },
+        {
+          "q": "How could someone check whether a person was just clicking Approve?",
+          "a": "A financial task force suggests looking for repeated approvals without challenge and checking what the agent did against records it could not change. An approval count alone cannot show how much anyone read.",
+          "for": "",
+          "source_id": "hkma-agent-oversight",
+          "locator": "p. 48, §4.3.9, monitoring and overseeing agent behaviour",
+          "pdf_page": 48
         }
       ],
       "check": {
@@ -12448,7 +12848,27 @@
           "oa-reported-pause.s02"
         ],
         "text": "OpenAI says it paused training and evaluation of its most capable models in September to work on safety and security, at a real competitive cost."
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Who disputed the reasons for resuming work with teams of agents?",
+          "a": "Jasmine Wang said she understood an internal discussion to be aimed at clearing the work quickly. OpenAI told Reuters the group did serious technical work. The public chronology gives dates and limits. It cannot establish motives or which runs the group discussed.",
+          "for": "",
+          "source_id": "openai-safety-cases-december",
+          "locator": "Pausing experiments with large teams of agents, dates, simultaneous agents and monitoring",
+          "also": [
+            {
+              "source_id": "wang-declaration",
+              "locator": "p. 6, ¶¶18–21, the internal channel and outside review",
+              "pdf_page": 6
+            },
+            {
+              "source_id": "reuters-safety-standards",
+              "locator": "Responses by OpenAI and Anthropic to the declarations and Reuters’ limits on verification"
+            }
+          ]
+        }
+      ]
     },
     "release-and-use-delays.s04": {
       "commentary": "A misuse classifier is a separate system that flags requests or answers involving dangerous help. It can fail in two ways, by letting dangerous help through or by flagging ordinary work. Amodei says Anthropic kept some launches on hold while it worked on protections for more capable models. If Anthropic makes a classifier stricter, it has to check how much dangerous help still gets through and how often ordinary work is interrupted.",
@@ -12652,9 +13072,24 @@
           "for": "",
           "source_id": "anthropic-alignment-evaluations",
           "locator": "Simulating the deployment environment, Figure 1 and footnote 1"
+        },
+        {
+          "q": "What happened if nobody cleared a serious alert?",
+          "a": "For the run called IM2, an unresolved alert of the highest severity had to stop model output automatically within 30 minutes. An authorised reviewer could clear it within that window. This was a rule for the run.",
+          "for": "",
+          "source_id": "openai-safety-cases-december",
+          "locator": "Sharing a redacted safety case for our frontier reinforcement learning training run, Pausing runs, highest-priority alerts",
+          "also": [
+            {
+              "source_id": "im2-rl-safety-case",
+              "locator": "p. 11, unresolved highest-priority alerts and authority to clear them",
+              "pdf_page": 11
+            }
+          ]
         }
       ],
       "notes_first": [
+        "release-and-use-delays.s05#swarm-review",
         "release-and-use-delays.s05#replay-tools",
         "release-and-use-delays.s05#reports",
         "release-and-use-delays.s05#stage-three",
@@ -13016,9 +13451,44 @@
           "source_id": "metr-acceleration-report-pdf-2026",
           "pdf_page": 40,
           "locator": "p. 40, Adversarial robustness, reliance on two contacts, the other interviews and Claude’s role in the analysis"
+        },
+        {
+          "q": "Did the test record what people typed?",
+          "a": "Anthropic says it did not read typed content, chats or documents. Researchers found code capable of counting input events such as key presses. A count does not reveal which keys someone pressed. Whether that count featured in live reports remains unclear.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "Did you read my chats or documents?, limits on the check and typed content under What this means for you",
+          "also": [
+            {
+              "source_id": "axios-umber-finch",
+              "locator": "What the Mac and Windows code could check and what Axios could not establish"
+            },
+            {
+              "source_id": "enjoy-device-checks",
+              "locator": "Desktop release table and questions about Claude Code, input counts and account bans"
+            }
+          ]
+        },
+        {
+          "q": "Did every computer send 136 fields?",
+          "a": "That number comes from a Windows test run offline. The researcher saw 153 system queries and a report with 136 fields. A separate live request asked for 26 checks. The numbers count different things and do not reveal the contents of every report Anthropic received.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "If I see a file named Umber Finch, is that a sign that my data has been collected?, request for permission",
+          "also": [
+            {
+              "source_id": "liteloader-claude",
+              "locator": "Windows test of 20.3155.1, live capture and separate offline run of the device check"
+            },
+            {
+              "source_id": "axios-umber-finch",
+              "locator": "What the Mac and Windows code could check and what Axios could not establish"
+            }
+          ]
         }
       ],
       "notes_first": [
+        "embedded-evaluators.s02#offline-checks",
         "embedded-evaluators.s02#shared-tool",
         "embedded-evaluators.s02#briefing"
       ],
@@ -13211,6 +13681,9 @@
             3
           ]
         }
+      ],
+      "notes_first": [
+        "embedded-evaluators.s03#transcript-sample"
       ]
     },
     "embedded-evaluators.s04": {
@@ -13317,6 +13790,22 @@
           "cites": [
             2
           ]
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Could a stock exchange require an evaluator inside a company?",
+          "a": "The Long-Term Stock Exchange proposed an optional listing category. To join, companies would have to arrange for an embedded independent evaluator to examine their practices every year. The December deadline was for comments on that proposal.",
+          "for": "",
+          "source_id": "ltse-ai-rules",
+          "locator": "p. 3, proposed pacing policy, and pp. 4–6 on the evaluator and incident notification",
+          "also": [
+            {
+              "source_id": "ltse-ai-notice",
+              "locator": "Notice dated 2 December, file number and public comment deadline"
+            }
+          ],
+          "pdf_page": 3
         }
       ]
     },
@@ -13592,6 +14081,24 @@
           "for": "",
           "source_id": "anthropic-flashprove-december",
           "locator": "§9, research prototype and independent review"
+        },
+        {
+          "q": "What might outside assessors want to check in the original records?",
+          "a": "One example is which transcripts investigators used. Mikita Balesni estimated that most analysis in one internal report used roughly 10% of the relevant transcripts. OpenAI disputed the claim of a narrow investigation. The estimate concerns the report’s analysis, not all work on the incident.",
+          "for": "",
+          "source_id": "openai-safety-cases-december",
+          "locator": "Conclusion and recommendations, independent review of safety cases",
+          "also": [
+            {
+              "source_id": "balesni-declaration",
+              "locator": "p. 7, ¶20, transcripts used for most of the analysis in the internal report",
+              "pdf_page": 7
+            },
+            {
+              "source_id": "reuters-safety-standards",
+              "locator": "Responses by OpenAI and Anthropic to the declarations and Reuters’ limits on verification"
+            }
+          ]
         }
       ],
       "bullets": [
@@ -18677,6 +19184,13 @@
               "locator": "Printed p. 5, end of § 1, federal pre-emption and remaining state roles"
             }
           ]
+        },
+        {
+          "q": "What power did Virginia’s governor ask for?",
+          "a": "During a declared state of emergency she wanted the state to be able to restrict computing power for dangerous models. A company that ignored the restriction could face a proposed fine of one million dollars a day.",
+          "for": "",
+          "source_id": "virginia-compute-proposal",
+          "locator": "Opening, proposed emergency power and daily fine"
         }
       ],
       "notes_first": [
@@ -18770,7 +19284,23 @@
         "relation": "does_not_mention",
         "sentence_ids": [],
         "text": "OpenAI’s essay doesn’t discuss people’s right to sue over harm from AI, or how safety rules should affect it."
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Does the Desktop lawsuit also cover people who only used Claude Code in a terminal?",
+          "a": "The proposed groups exclude people whose only use was through the terminal, browser, mobile app or API. The allegation concerns particular desktop software. Anthropic separately acknowledged a mobile test.",
+          "for": "",
+          "source_id": "boswell-complaint",
+          "locator": "p. 34, ¶¶159–170 on pp. 34–36, proposed classes and exclusions",
+          "also": [
+            {
+              "source_id": "claude-umber-finch",
+              "locator": "Does this affect the Claude app on my phone?, separate tests and forthcoming updates"
+            }
+          ],
+          "pdf_page": 34
+        }
+      ]
     },
     "civil-liability.s02": {
       "commentary": "For example, the supplier of a model might know of a danger and fail to warn anyone, and an app maker might later ignore evidence of the same danger. Under California’s standard jury instructions, a court would ask what precautions each of them should reasonably have taken in the circumstances. The court would also ask how far each failure contributed, and several companies could share responsibility for the same injury. Amodei wants AI companies treated in the same way, with each one answering for its own carelessness and the harm it caused.",
@@ -18862,6 +19392,58 @@
           "text": "treated in the same way, with each one answering for its own carelessness and the harm it caused.",
           "cites": []
         }
+      ],
+      "questions_add": [
+        {
+          "q": "What do the subscribers suing Anthropic say happened?",
+          "a": "Ryan Boswell and James Downey say the company examined selected computers without permission. Their proposed class action distinguishes people who paid for affected software and suffered a loss, those whose devices were inspected and those whose results reached Anthropic. The court would need evidence at each step.",
+          "for": "",
+          "source_id": "boswell-complaint",
+          "locator": "p. 34, ¶¶159–170 on pp. 34–36, proposed classes and exclusions",
+          "also": [
+            {
+              "source_id": "boswell-complaint",
+              "locator": "p. 2, introduction and allegations of collection without permission",
+              "pdf_page": 2
+            }
+          ],
+          "pdf_page": 34
+        },
+        {
+          "q": "Does the promise to delete the data settle the dispute?",
+          "a": "Anthropic says it is deleting data except where it has a legal duty to retain them. The subscribers want a court to require verified deletion once preservation duties end. They also seek damages. These are requests in their complaint.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "How do I make sure my data is deleted?, legal retention exception",
+          "also": [
+            {
+              "source_id": "boswell-complaint",
+              "locator": "p. 55, prayer for relief, preservation and verified deletion",
+              "pdf_page": 55
+            }
+          ]
+        },
+        {
+          "q": "What would a court have to decide about permission?",
+          "a": "The subscribers say that accepting routine software updates did not authorise inspection of their computers. Anthropic’s policy listed device information and fraud prevention. The complaint asks the court to decide what disclosure and permission the law required in these circumstances.",
+          "for": "",
+          "source_id": "boswell-complaint",
+          "locator": "p. 2, introduction and allegations of collection without permission",
+          "also": [
+            {
+              "source_id": "anthropic-consumer-privacy",
+              "locator": "§§1–2, Device and Connection Information and purposes including fraud prevention"
+            },
+            {
+              "source_id": "claude-umber-finch",
+              "locator": "About this update, account resale and the gap between code and collection"
+            }
+          ],
+          "pdf_page": 2
+        }
+      ],
+      "notes_first": [
+        "civil-liability.s02#boswell"
       ]
     },
     "civil-liability.s03": {
@@ -20768,6 +21350,71 @@
             2
           ]
         }
+      ],
+      "questions_add": [
+        {
+          "q": "Did Anthropic hide tracking signals in Claude Code requests?",
+          "a": "Yes. In June a developer found hidden markers in requests from Claude Code. They used clues such as a time zone to flag possible links to China. An Anthropic engineer attributed the experiment to efforts to stop unauthorised resale and model copying. Ars Technica reported that Anthropic removed it.",
+          "for": "",
+          "source_id": "claude-code-markers",
+          "locator": "Opening, Claude Code 2.1.196 and signals hidden in requests",
+          "also": [
+            {
+              "source_id": "shihipar-resellers",
+              "locator": "30 June reply, purpose of the March experiment and announced rollback"
+            },
+            {
+              "source_id": "ars-claude-code",
+              "locator": "Opening paragraphs, removal and the developer’s response"
+            }
+          ]
+        },
+        {
+          "q": "Was Umber Finch in Claude Code?",
+          "a": "Anthropic says its December test ran in Claude Desktop and excluded Claude Code in the terminal. Enjoy also checked the Mac terminal release 2.1.358. The June finding about the terminal was real and concerned a different mechanism.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "What this means for you, exclusions including Claude Code in the terminal",
+          "also": [
+            {
+              "source_id": "enjoy-device-checks",
+              "locator": "Desktop release table and questions about Claude Code, input counts and account bans"
+            },
+            {
+              "source_id": "claude-code-markers",
+              "locator": "Opening, Claude Code 2.1.196 and signals hidden in requests"
+            }
+          ]
+        },
+        {
+          "q": "Would a regional signal prove that someone was copying Claude?",
+          "a": "A legitimate developer can share a time zone or use the same intermediary as a reseller. To estimate how often the check was wrong we would need to see which requests it flagged and what those customers were doing.",
+          "for": "",
+          "source_id": "claude-code-markers",
+          "locator": "Opening, Claude Code 2.1.196 and signals hidden in requests",
+          "also": [
+            {
+              "source_id": "shihipar-resellers",
+              "locator": "30 June reply, purpose of the March experiment and announced rollback"
+            }
+          ]
+        },
+        {
+          "q": "What could the terminal version still send in December?",
+          "a": "In a check of Claude Code 2.1.358, LiteLoaderCC reported device, account and session identifiers alongside ordinary model requests. The context could include the working directory and Git details. Those observations concern the terminal’s normal traffic. They supply no evidence that Umber Finch ran there.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "What this means for you, exclusions including Claude Code in the terminal",
+          "also": [
+            {
+              "source_id": "liteloader-claude",
+              "locator": "Claude Code CLI, request metadata, context and observations on version 2.1.358"
+            }
+          ]
+        }
+      ],
+      "notes_first": [
+        "fn-5.s01#hidden-markers"
       ]
     },
     "voluntary-action-rationale.s01": {
@@ -21254,6 +21901,57 @@
                 "start": 1841,
                 "end": 1912
               }
+            }
+          ]
+        },
+        {
+          "q": "Could you tell from the Umber Finch file alone if your computer was checked?",
+          "a": "No. The app created that file when it asked Anthropic’s servers for permission to run the check. It could exist even if the servers said no.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "If I see a file named Umber Finch, is that a sign that my data has been collected?, request for permission",
+          "also": [
+            {
+              "source_id": "boswell-complaint",
+              "locator": "p. 34, ¶¶159–170 on pp. 34–36, proposed classes and exclusions",
+              "pdf_page": 34
+            }
+          ]
+        },
+        {
+          "q": "Did the update remove every way of recognising a device?",
+          "a": "No. Independent checks found Umber Finch absent in the updated desktop software. On 30 December LiteLoaderCC observed a separate fraud service called Sift receiving device information from one Mac. That tells us about one session.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "What version of Claude Desktop includes the reversal of the test code?, three release channels",
+          "also": [
+            {
+              "source_id": "enjoy-device-checks",
+              "locator": "Desktop release table and questions about Claude Code, input counts and account bans"
+            },
+            {
+              "source_id": "liteloader-claude",
+              "locator": "Follow-up check: Desktop Sift browser beacon (2026-12-30), one Mac before and after sign-in"
+            }
+          ]
+        },
+        {
+          "q": "What about the phone apps?",
+          "a": "Anthropic says it turned off a similar test on iOS and Android and was deleting the data. At the time of its update it said removal of the code would follow. The Desktop percentage tells us nothing about how many phones were involved.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "Does this affect the Claude app on my phone?, separate tests and forthcoming updates"
+        },
+        {
+          "q": "Was Glistening Summit another name for Umber Finch?",
+          "a": "No. The researchers found a different check in web code inside the app. It appeared disabled in one version they examined and absent in a later one. Those observations leave open whether it sent data from other installations.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "What version of Claude Desktop includes the reversal of the test code?, three release channels",
+          "also": [
+            {
+              "source_id": "enjoy-device-checks",
+              "locator": "Glistening Summit, the checks in different releases and limits of the evidence"
             }
           ]
         }
@@ -22732,7 +23430,23 @@
         "relation": "does_not_mention",
         "sentence_ids": [],
         "text": "OpenAI’s essay doesn’t describe a programme for protecting model weights."
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Which insiders did Anthropic plan to defend against?",
+          "a": "Former researcher Mrinank Sharma said the rules before Opus 4 narrowed the threat the company had to address. He said the definition of basic insider risk left out people with persistent access to model weights and insiders compromised by a state. Anthropic disputed allegations of rushed development and security lapses.",
+          "for": "",
+          "source_id": "sharma-declaration",
+          "locator": "p. 12, ¶¶29–30, the definition of an insider threat before the release of Opus 4",
+          "also": [
+            {
+              "source_id": "reuters-safety-standards",
+              "locator": "Responses by OpenAI and Anthropic to the declarations and Reuters’ limits on verification"
+            }
+          ],
+          "pdf_page": 12
+        }
+      ]
     },
     "restricted-computing.s04": {
       "commentary": "Algorithmic secrets are the methods a lab uses to build its models. Anthropic said in December that it had tightened access to its most sensitive intellectual property and planned to move sensitive research into restricted environments. Researchers at RAND say a technique that makes training more efficient can be recorded in source code or documents, or passed on in conversation. Protecting it means controlling who can learn it, and tighter access can make it harder for colleagues to work together.",
@@ -23472,6 +24186,13 @@
           "for": "technical",
           "source_id": "anthropic-alignment-evaluations",
           "locator": "Simulating the deployment environment, Figure 2 and footnotes 2 and 3"
+        },
+        {
+          "q": "What if training rewarded the wrong behaviour?",
+          "a": "Under the IM2 case a researcher had 24 hours to inspect each flagged training environment. If it systematically rewarded misbehaviour the team had to take it and others with the same problem out of use until the fix was verified.",
+          "for": "",
+          "source_id": "openai-safety-cases-december",
+          "locator": "Sharing a redacted safety case for our frontier reinforcement learning training run, Data auditing for IM2, 24-hour review"
         }
       ],
       "notes_first": [
@@ -24408,6 +25129,13 @@
           "for": "",
           "source_id": "altman-federal-agency",
           "locator": "Opening, paragraph 3 on protecting people and widening access"
+        },
+        {
+          "q": "Can an agent finish without harm and still go beyond its instructions?",
+          "a": "Yes. In ExecSafe, 28.5% of runs that finished without measured harm included actions outside the task’s permissions. The researchers checked the steps in a simulated environment. They could count an attempt even when the system blocked it.",
+          "for": "",
+          "source_id": "execsafe-benchmark",
+          "locator": "Abstract, task completion, compliance and harm in 400 sandbox tasks"
         }
       ],
       "connects": [
@@ -24441,6 +25169,7 @@
         }
       ],
       "notes_first": [
+        "oa-purpose.s01#permissions",
         "oa-purpose.s01#agency-score",
         "oa-purpose.s01#r10-1",
         "oa-purpose.s01#physics",
@@ -25645,6 +26374,7 @@
         }
       ],
       "notes_first": [
+        "oa-benefits.s04#desktop-consent",
         "oa-benefits.s04#promise",
         "oa-benefits.s04#advice",
         "oa-benefits.s04#astra-resume",
@@ -25999,6 +26729,20 @@
           "for": "",
           "source_id": "anthropic-expanding-safeguards",
           "locator": "What we’re doing, Blocks with fallback"
+        },
+        {
+          "q": "Could a work computer be included?",
+          "a": "Yes. Anthropic says the account mattered. A personal account on a company laptop could be selected even though Team and Enterprise accounts were excluded.",
+          "for": "",
+          "source_id": "claude-umber-finch",
+          "locator": "Were Team or Enterprise accounts included?, personal plans on work devices"
+        },
+        {
+          "q": "Could someone who never bought Dots still have a stake in its privacy settings?",
+          "a": "Yes. The UK regulator asked OpenAI how people outside its customer base could understand and control the use of their personal information. OpenAI agreed to voluntary monitoring and reporting.",
+          "for": "",
+          "source_id": "ico-dots",
+          "locator": "Statement on Dots, control for the wider public and voluntary reporting"
         }
       ],
       "check": {
@@ -26039,7 +26783,10 @@
           "collective-action.s05"
         ],
         "text": "Amodei also writes about all three. He discusses commercial competition, the US staying ahead of its autocratic adversaries, and how one company acting unsafely can put the public at risk."
-      }
+      },
+      "notes_first": [
+        "oa-competition.s01#bystanders"
+      ]
     },
     "oa-competition.s02": {
       "commentary": "The UK’s Competition and Markets Authority says a customer with a real alternative can leave when a supplier raises prices or imposes unwanted conditions. Rivals then have a reason to improve their products, and each supplier has less control. For example, a school can switch between three AI tutors, and would have none if all three stopped serving its country. Anthropic’s Jack Clark expects people to run some models privately on their own devices. He leaves open which capabilities they’ll get that way. A school with its own copy has another option when a contract ends.",
@@ -29683,6 +30430,13 @@
               "locator": "Overview, primary assessment window, models studied and summary of findings"
             }
           ]
+        },
+        {
+          "q": "What must a research team show before it runs a job?",
+          "a": "OpenAI says every research job that asks a model for outputs needs an approved safety case. Control Room checks for coverage. The case addresses behaviour, containment and monitoring. A job can fall within an existing approval.",
+          "for": "",
+          "source_id": "openai-safety-cases-december",
+          "locator": "Introduction, Control Room and approval before a research job can run"
         }
       ],
       "connects": [
@@ -29712,6 +30466,7 @@
         }
       ],
       "notes_first": [
+        "oa-reported-pause.s01#control-room",
         "oa-reported-pause.s01#whose-errors",
         "oa-reported-pause.s01#future-access",
         "oa-reported-pause.s01#withheld",
@@ -29950,9 +30705,30 @@
               "locator": "September pause, penultimate paragraph"
             }
           ]
+        },
+        {
+          "q": "Was research with teams of agents on hold for nearly six weeks?",
+          "a": "Yes, for one model. OpenAI dates this pause from 10 September to 20 October. The essay’s example concerns training and evaluation. Adding the lengths would count overlapping days twice.",
+          "for": "",
+          "source_id": "openai-safety-cases-december",
+          "locator": "Pausing experiments with large teams of agents, dates, simultaneous agents and monitoring"
+        },
+        {
+          "q": "Why go from about 10,000 agents to 64?",
+          "a": "After a mathematics project let about 10,000 agents share ideas, OpenAI wanted evidence that monitors could follow teams. It resumed with a limit of 64 simultaneous agents, then 2,048 on 28 October under stricter checks. The first number describes participation in the project.",
+          "for": "",
+          "source_id": "openai-safety-cases-december",
+          "locator": "Pausing experiments with large teams of agents, the shared board and September decision",
+          "also": [
+            {
+              "source_id": "openai-safety-cases-december",
+              "locator": "Pausing experiments with large teams of agents, dates, simultaneous agents and monitoring"
+            }
+          ]
         }
       ],
       "notes_first": [
+        "oa-reported-pause.s02#agent-teams",
         "oa-reported-pause.s02#rate"
       ]
     },
@@ -30115,6 +30891,13 @@
               "locator": "Opening, paragraph 3 on protecting people and widening access"
             }
           ]
+        },
+        {
+          "q": "What did OpenAI count 41 times?",
+          "a": "Interruptions of model output in major reinforcement learning and post-training runs from September to November. OpenAI says 33 followed failures in monitoring or other controls. Seven investigations of model behaviour led to eight more stops. The total was at least 41.",
+          "for": "",
+          "source_id": "openai-safety-cases-december",
+          "locator": "Sharing a redacted safety case for our frontier reinforcement learning training run, Pausing runs, September through November"
         }
       ]
     },
@@ -30714,6 +31497,24 @@
                 "start": 4751,
                 "end": 4855
               }
+            }
+          ]
+        },
+        {
+          "q": "Would the same written safety rule produce the same decision at two labs?",
+          "a": "Reviewers could disagree about the evidence. OpenAI calls for independent assessments of safety cases. The December declarations show why a reviewer might ask for the records behind one, including the risks that a team left out.",
+          "for": "",
+          "source_id": "openai-safety-cases-december",
+          "locator": "Conclusion and recommendations, independent review of safety cases",
+          "also": [
+            {
+              "source_id": "wang-declaration",
+              "locator": "p. 6, ¶¶18–21, the internal channel and outside review",
+              "pdf_page": 6
+            },
+            {
+              "source_id": "reuters-safety-standards",
+              "locator": "Responses by OpenAI and Anthropic to the declarations and Reuters’ limits on verification"
             }
           ]
         }
@@ -31689,6 +32490,19 @@
         ],
         "source_id": "anthropic-conjectures-terms",
         "locator": "§6.2 and Exhibit A §3, ownership, research decisions and publication"
+      },
+      {
+        "id": "oa-benefits.s04#desktop-consent",
+        "heading": "Personal accounts on work computers",
+        "text": "A personal Claude account could bring a work computer into the trial. Anthropic excluded Team and Enterprise accounts.",
+        "tells": "The person choosing a task for an agent may know little about other checks the app runs.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "claude-umber-finch",
+        "locator": "Were Team or Enterprise accounts included?, personal plans on work devices"
       }
     ],
     "oa-competition.s02": [
@@ -32564,6 +33378,19 @@
         "source_id": "anthropic-undercurrents-pdf",
         "pdf_page": 9,
         "locator": "p. 9, Figure 11, fall computing enrolment and spring changes by major"
+      },
+      {
+        "id": "oa-purpose.s01#permissions",
+        "heading": "A successful task can exceed the user’s permission",
+        "text": "In ExecSafe, agents sometimes tried unauthorised actions even on tasks they finished without causing measurable harm.",
+        "tells": "Measuring the outcome alone can miss a loss of control during the task.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "execsafe-benchmark",
+        "locator": "Abstract, task completion, compliance and harm in 400 sandbox tasks"
       }
     ],
     "oa-benefits.s02": [
@@ -32917,6 +33744,19 @@
         "lens": [],
         "source_id": "anthropic-alignment-evaluations",
         "locator": "Potential sources of bias in replay evaluations, Figure 3 and the comparison below it"
+      },
+      {
+        "id": "oa-reported-pause.s01#control-room",
+        "heading": "An approval check before a research job starts",
+        "text": "OpenAI says Control Room checks whether an approved safety case covers each research job that calls a model.",
+        "tells": "A reviewer can ask which approval covered a given job and whether its conditions held during the run.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "openai-safety-cases-december",
+        "locator": "Introduction, Control Room and approval before a research job can run"
       }
     ],
     "risk-is-shaped.s01": [
@@ -33506,6 +34346,19 @@
         "lens": [],
         "source_id": "anthropic-alignment-evaluations",
         "locator": "Simulating the deployment environment, Figure 1 and footnote 1"
+      },
+      {
+        "id": "release-and-use-delays.s05#swarm-review",
+        "heading": "One researcher’s account of pressure to resume work",
+        "text": "Jasmine Wang described her understanding of a discussion about obtaining approval quickly. OpenAI disputed that interpretation in its response to Reuters.",
+        "tells": "The dates of an interruption alone cannot establish the quality of the review.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "reuters-safety-standards",
+        "locator": "Responses by OpenAI and Anthropic to the declarations and Reuters’ limits on verification"
       }
     ],
     "internal-risk-reports.s04": [
@@ -34316,6 +35169,19 @@
         ],
         "source_id": "openai-staying-in-the-loop",
         "locator": "A qualitative study of consequential decision-making, selecting examples and the risk of omissions"
+      },
+      {
+        "id": "embedded-evaluators.s02#offline-checks",
+        "heading": "What an independent inspection can miss",
+        "text": "Axios reviewed the Mac and Windows code. Its reporters could identify checks the app could make but could not establish what information Anthropic received or kept.",
+        "tells": "An outside inspection of a product and a review of company records answer different questions.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "axios-umber-finch",
+        "locator": "What the Mac and Windows code could check and what Axios could not establish"
       }
     ],
     "testing-and-auditing.s01": [
@@ -34784,6 +35650,19 @@
         ],
         "source_id": "anthropic-expanding-safeguards",
         "locator": "What we’re doing, Blocks with fallback"
+      },
+      {
+        "id": "oa-competition.s01#bystanders",
+        "heading": "People outside a product’s customer base",
+        "text": "The UK privacy regulator asked how the public could understand and control uses of their data in Dots. OpenAI committed to voluntary reporting.",
+        "tells": "A person can be affected by a service without having chosen to use it.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "ico-dots",
+        "locator": "Statement on Dots, control for the wider public and voluntary reporting"
       }
     ],
     "geopolitical-buffer.s02": [
@@ -35175,6 +36054,19 @@
         ],
         "source_id": "anthropic-flashprove-december",
         "locator": "§9, proving what did not run and choices about which requests to cover"
+      },
+      {
+        "id": "embedded-evaluators.s03#transcript-sample",
+        "heading": "The sample behind an investigation",
+        "text": "Balesni put the share of transcripts used for most of the analysis in an internal report at about a tenth. OpenAI rejected the description of its investigation as narrow.",
+        "tells": "The analysis behind a particular report and the full investigation may have covered different records.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "reuters-safety-standards",
+        "locator": "Responses by OpenAI and Anthropic to the declarations and Reuters’ limits on verification"
       }
     ],
     "oa-benefits.s03": [
@@ -35424,6 +36316,19 @@
           "start": 2196,
           "end": 2243
         }
+      },
+      {
+        "id": "collective-action.s04#device-check",
+        "heading": "What outsiders could verify",
+        "text": "Anthropic said its code could reach information beyond what its fraud test collected. It confirmed collecting device identifiers and details of the computer’s setup.",
+        "tells": "Checking which data actually reached the company would require evidence beyond a copy of the software.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "claude-umber-finch",
+        "locator": "About this update, account resale and the gap between code and collection"
       }
     ],
     "provisional-experiments.s02": [
@@ -35647,6 +36552,19 @@
         ],
         "source_id": "altman-federal-agency",
         "locator": "Opening, paragraphs 1 and 2 on the pace of progress at OpenAI"
+      },
+      {
+        "id": "oa-reported-pause.s02#agent-teams",
+        "heading": "A different pause with a different end date",
+        "text": "OpenAI dates the hold on further research with teams of a particular model to 10 September through 20 October. It gives separate limits for two stages of the restart.",
+        "tells": "A restriction on one use can last longer than an interruption of training.",
+        "status": "on_record",
+        "bears": "background",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "openai-safety-cases-december",
+        "locator": "Pausing experiments with large teams of agents, dates, simultaneous agents and monitoring"
       }
     ],
     "federal-floor.s03": [
@@ -35708,6 +36626,37 @@
         "source_id": "fmf-progress-december",
         "locator": "Advancing Commitments 2 – 4, internal assurance teams, outside assessments and board review"
       }
+    ],
+    "fn-5.s01": [
+      {
+        "id": "fn-5.s01#hidden-markers",
+        "heading": "A defence against copying that users could not see",
+        "text": "A developer found hidden signals in Claude Code requests in June. Thariq Shihipar said Anthropic had introduced the experiment in March to counter resale and model copying. He said a rollback was coming.",
+        "tells": "Knowing that a signal was present tells us little about how reliably it identified abuse.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "shihipar-resellers",
+        "locator": "30 June reply, purpose of the March experiment and announced rollback"
+      }
+    ],
+    "civil-liability.s02": [
+      {
+        "id": "civil-liability.s02#boswell",
+        "heading": "Three different claims about a device",
+        "text": "The proposed groups in Boswell distinguish loss following installation, inspection of a computer and receipt of information by the company.",
+        "tells": "The filing identifies questions of proof without resolving them.",
+        "status": "on_record",
+        "bears": "supports",
+        "lens": [
+          "law"
+        ],
+        "source_id": "boswell-complaint",
+        "locator": "p. 34, ¶¶159–170 on pp. 34–36, proposed classes and exclusions",
+        "pdf_page": 34
+      }
     ]
   },
   "key_events": {
@@ -35762,7 +36711,13 @@
     "amodei-security-2026-12-30": "Amodei joins two ideas he discussed separately in November. A lab’s security record could determine how much computing power it can use to develop AI.",
     "gemini-intrusion-2026-12-24": "The case puts a question to both essays. What can a competitor reproduce if code leaves a lab? The public account leaves the most consequential detail, whether the weights went with it, open.",
     "model-8-wait-2026-12-03": "Anthropic put a name and a measurement to the wait it had announced. Model 8 did much less of the restricted work than its predecessor, while other models remained available.",
-    "metr-controls-2026-12-22": "METR separates the chance that an agent would try to cause harm from the chance that someone would stop it in time."
+    "metr-controls-2026-12-22": "METR separates the chance that an agent would try to cause harm from the chance that someone would stop it in time.",
+    "claude-code-markers-2026-06-30": "An earlier defence against model copying put information about developers’ setups into requests without telling them.",
+    "claude-umber-finch-2026-12-15": "What can an outsider establish from a copy of the app, and what would require access to the company’s records?",
+    "boswell-claude-2026-12-30": "The proposed classes turn three technical questions about the same update into different claims about who was affected.",
+    "openai-fleets-2026-09-10": "The company put a number on the return to a particular kind of research. It first allowed 64 agents at once, then 2,048.",
+    "openai-safety-cases-2026-12-22": "The company reports separate counts for suspected problems with a model and failures of its safeguards.",
+    "contested-safety-reviews-2026-12-16": "The declarations give outside reviewers specific questions to check against records. The companies contest the accounts."
   },
   "timeline_lead": {
     "event_id": "amodei-security-2026-12-30",
@@ -43654,6 +44609,465 @@
         "capability-measurement.s01"
       ],
       "context": []
+    },
+    {
+      "id": "claude-code-markers-2026-06-30",
+      "start": "2026-06-30",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Thereallo and Anthropic",
+      "title": "A developer finds hidden signals in Claude Code requests",
+      "text": "Thereallo reported that Claude Code marked some requests based on the computer’s time zone and the service it connected to. Anthropic engineer Thariq Shihipar said the experiment began in March to detect unauthorised resellers and attempts to copy a model by collecting its answers. He announced a rollback. Ars Technica subsequently reported removal.",
+      "limit": "A setting can suggest a region without identifying where a person is. The disclosure gives no count of accounts marked or suspended. December’s Umber Finch test involved a different app.",
+      "sources": [
+        {
+          "source_id": "claude-code-markers",
+          "locator": "Opening, Claude Code 2.1.196 and signals hidden in requests"
+        },
+        {
+          "source_id": "shihipar-resellers",
+          "locator": "30 June reply, purpose of the March experiment and announced rollback"
+        },
+        {
+          "source_id": "ars-claude-code",
+          "locator": "Opening paragraphs, removal and the developer’s response"
+        }
+      ],
+      "sentences": [
+        "fn-5.s01"
+      ],
+      "context": [
+        "oa-benefits.s04"
+      ]
+    },
+    {
+      "id": "senate-device-privacy-2026-12-16",
+      "start": "2026-12-16",
+      "end": "",
+      "public": "2026-12-17",
+      "planned": false,
+      "kind": "action",
+      "actor": "Adam Schiff and Marsha Blackburn",
+      "title": "Two senators ask what agents observe beyond the task",
+      "text": "Schiff and Blackburn wrote to the heads of Anthropic, OpenAI and three other companies. They asked what agents observe on a device beyond the immediate job, what they keep and when the company volunteers information to law enforcement.",
+      "limit": "The letter preceded public reporting on Umber Finch. It asks about the companies’ practices and makes no finding about that test.",
+      "sources": [
+        {
+          "source_id": "schiff-blackburn-privacy",
+          "locator": "Questions 13 and 14, observation beyond the task and proactive disclosures"
+        }
+      ],
+      "sentences": [
+        "oa-purpose.s01"
+      ],
+      "context": [
+        "collective-action.s04"
+      ]
+    },
+    {
+      "id": "claude-umber-finch-2026-12-15",
+      "start": "2026-12-15",
+      "end": "2026-12-27",
+      "public": "2026-12-27",
+      "planned": false,
+      "kind": "test",
+      "actor": "Anthropic",
+      "title": "Claude Desktop checks personal devices without explaining the test to users",
+      "text": "Anthropic says Umber Finch checked fewer than 10% of Free, Pro, Max and Ultra accounts using Claude Desktop between 15 and 27 December. It collected device identifiers, mostly hashed before transmission, and facts such as disk encryption, VPN use and employer management. Anthropic said it was looking for people creating accounts in bulk for resale.",
+      "limit": "Anthropic says it excluded Team, Enterprise, API and terminal Claude Code. It says the check did not read chats, documents or typed content. The code could reach more information than the test required. Axios could not establish what Anthropic received or kept for each user.",
+      "sources": [
+        {
+          "source_id": "claude-umber-finch",
+          "locator": "What this means for you, device identifiers, security and network settings"
+        },
+        {
+          "source_id": "claude-umber-finch",
+          "locator": "About this update, account resale and the gap between code and collection"
+        },
+        {
+          "source_id": "axios-umber-finch",
+          "locator": "What the Mac and Windows code could check and what Axios could not establish"
+        },
+        {
+          "source_id": "osmani-device-check",
+          "locator": "29 December, responsibility for shipping the code, disclosure and review"
+        },
+        {
+          "source_id": "liteloader-claude",
+          "locator": "Windows test of 20.3155.1, live capture and separate offline run of the device check"
+        },
+        {
+          "source_id": "claude-windows-capture",
+          "locator": "§4, 25 December Windows session, 20 readable fields and a separate encoded report. §6, offline test"
+        },
+        {
+          "source_id": "umber-finch-discussion",
+          "locator": "27 December, opening account of the Windows offline test"
+        },
+        {
+          "source_id": "osmani-fraud-test",
+          "locator": "27 December, explanation and confirmation that the test had ended"
+        }
+      ],
+      "sentences": [
+        "collective-action.s04",
+        "oa-benefits.s04",
+        "race-to-the-top.s02"
+      ],
+      "context": [
+        "fn-5.s01",
+        "oa-competition.s01",
+        "embedded-evaluators.s02"
+      ]
+    },
+    {
+      "id": "claude-device-check-removal-2026-12-28",
+      "start": "2026-12-28",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "release",
+      "actor": "Anthropic",
+      "title": "Anthropic removes Umber Finch from updated desktop apps",
+      "text": "After stopping the check on 27 December, Anthropic shipped updates without the module. On 29 December Addy Osmani apologised for the scope of the code and the lack of notice. Anthropic said it was deleting the test data except where the law required it to keep them.",
+      "limit": "Removing code and deleting earlier reports are separate steps. Researchers later observed a different fraud service, Sift, in a newer release. That observation cannot tell us what happened to the earlier reports.",
+      "sources": [
+        {
+          "source_id": "claude-umber-finch",
+          "locator": "What version of Claude Desktop includes the reversal of the test code?, three release channels"
+        },
+        {
+          "source_id": "osmani-device-check",
+          "locator": "29 December, responsibility for shipping the code, disclosure and review"
+        },
+        {
+          "source_id": "claude-umber-finch",
+          "locator": "How do I make sure my data is deleted?, legal retention exception"
+        },
+        {
+          "source_id": "liteloader-claude",
+          "locator": "Follow-up check: Desktop Sift browser beacon (2026-12-30), one Mac before and after sign-in"
+        },
+        {
+          "source_id": "enjoy-device-checks",
+          "locator": "Desktop release table and questions about Claude Code, input counts and account bans"
+        }
+      ],
+      "sentences": [
+        "provisional-experiments.s01"
+      ],
+      "context": [
+        "collective-action.s04"
+      ]
+    },
+    {
+      "id": "boswell-claude-2026-12-30",
+      "start": "2026-12-30",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "Ryan Boswell and James Downey",
+      "title": "Two subscribers sue Anthropic over the Claude Desktop checks",
+      "text": "Boswell and Downey filed a proposed class action in federal court in California. They allege that Anthropic inspected selected computers without permission. They seek damages and verified deletion of data once any duty to preserve it ends.",
+      "limit": "The complaint distinguishes installation, inspection and receipt of a report. The proposed groups have different conditions for membership. The filing establishes neither class certification nor liability.",
+      "sources": [
+        {
+          "source_id": "boswell-complaint",
+          "locator": "p. 2, introduction and allegations of collection without permission",
+          "pdf_page": 2
+        },
+        {
+          "source_id": "boswell-complaint",
+          "locator": "p. 34, ¶¶159–170 on pp. 34–36, proposed classes and exclusions",
+          "pdf_page": 34
+        },
+        {
+          "source_id": "boswell-complaint",
+          "locator": "p. 55, prayer for relief, preservation and verified deletion",
+          "pdf_page": 55
+        },
+        {
+          "source_id": "claude-umber-finch",
+          "locator": "How do I make sure my data is deleted?, legal retention exception"
+        }
+      ],
+      "sentences": [
+        "civil-liability.s02",
+        "civil-liability.s01"
+      ],
+      "context": [
+        "oa-benefits.s04"
+      ]
+    },
+    {
+      "id": "ico-dots-2026-12-02",
+      "start": "2026-12-02",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "UK Information Commissioner’s Office",
+      "title": "OpenAI agrees to voluntary reporting on Dots in the UK",
+      "text": "The UK privacy regulator said OpenAI had agreed to monitoring and reporting on Dots. It wanted to examine the technology, user experience and feedback as the service reached paying customers in the UK.",
+      "limit": "The regulator raised the interests of the wider public as well as users. Its statement records a commitment to scrutiny and gives no finding of compliance.",
+      "sources": [
+        {
+          "source_id": "ico-dots",
+          "locator": "Statement on Dots, control for the wider public and voluntary reporting"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s01"
+      ],
+      "context": [
+        "collective-action.s04"
+      ]
+    },
+    {
+      "id": "openai-fleets-2026-09-10",
+      "start": "2026-09-10",
+      "end": "2026-10-20",
+      "public": "2026-12-22",
+      "planned": false,
+      "kind": "action",
+      "actor": "OpenAI",
+      "title": "OpenAI pauses experiments with teams of agents using one model",
+      "text": "OpenAI says roughly 10,000 agents exchanged ideas on a shared board in a mathematics project. It stopped further research with teams of that model on 10 September to review how it could monitor them. On 20 October it allowed up to 64 agents at once. On 28 October it raised that limit to 2,048 with stricter monitoring.",
+      "limit": "These dates concern one way of using a model. The September interruption of training and evaluation described elsewhere covered different work. The size of a team alone tells us little about the quality of the review.",
+      "sources": [
+        {
+          "source_id": "openai-safety-cases-december",
+          "locator": "Pausing experiments with large teams of agents, dates, simultaneous agents and monitoring"
+        },
+        {
+          "source_id": "openai-safety-cases-december",
+          "locator": "Pausing experiments with large teams of agents, the shared board and September decision"
+        }
+      ],
+      "sentences": [
+        "oa-reported-pause.s02",
+        "release-and-use-delays.s03"
+      ],
+      "context": [
+        "oa-measurement.s02"
+      ]
+    },
+    {
+      "id": "openai-safety-cases-2026-12-22",
+      "start": "2026-12-22",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "OpenAI",
+      "title": "OpenAI explains why it stopped model output at least 41 times",
+      "text": "OpenAI says its central system now checks for an approved safety case before research using model outputs can run. From September to November it recorded at least 41 stops in output during its main frontier reinforcement learning and post-training runs. Monitoring or other controls failed in 33 instances. Seven investigations into model behaviour accounted for eight more stops.",
+      "limit": "Several stops can belong to one investigation. Neither the count of stops nor the published rules measure how many failures escaped detection.",
+      "sources": [
+        {
+          "source_id": "openai-safety-cases-december",
+          "locator": "Sharing a redacted safety case for our frontier reinforcement learning training run, Pausing runs, September through November"
+        },
+        {
+          "source_id": "openai-safety-cases-december",
+          "locator": "Introduction, Control Room and approval before a research job can run"
+        },
+        {
+          "source_id": "im2-rl-safety-case",
+          "locator": "p. 11, unresolved highest-priority alerts and authority to clear them",
+          "pdf_page": 11
+        },
+        {
+          "source_id": "openai-safety-cases-december",
+          "locator": "Safety cases as part of everyday research workloads, amendments and the review process"
+        }
+      ],
+      "sentences": [
+        "oa-reported-pause.s01",
+        "risk-assessments.s03",
+        "release-and-use-delays.s05"
+      ],
+      "context": [
+        "oa-reported-pause.s03"
+      ]
+    },
+    {
+      "id": "contested-safety-reviews-2026-12-16",
+      "start": "2026-12-16",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "Former OpenAI and Anthropic researchers",
+      "title": "Former researchers challenge how the labs reviewed safety",
+      "text": "In statements filed with four states’ request for a court order, Jasmine Wang questioned how thoroughly OpenAI examined the risks of using groups of agents. Mikita Balesni questioned the scope of one internal analysis. Mrinank Sharma described changes to Anthropic’s rules for protecting model weights before Opus 4.",
+      "limit": "OpenAI disputed Wang’s interpretation of the discussion and denied that the incident investigation was narrow. Anthropic disputed claims of rushed development and security lapses. Reuters reported those replies on 28 December and could not verify the researchers’ claims independently.",
+      "sources": [
+        {
+          "source_id": "wang-declaration",
+          "locator": "p. 6, ¶¶18–21, the internal channel and outside review",
+          "pdf_page": 6
+        },
+        {
+          "source_id": "balesni-declaration",
+          "locator": "p. 7, ¶20, transcripts used for most of the analysis in the internal report",
+          "pdf_page": 7
+        },
+        {
+          "source_id": "sharma-declaration",
+          "locator": "p. 12, ¶¶29–30, the definition of an insider threat before the release of Opus 4",
+          "pdf_page": 12
+        },
+        {
+          "source_id": "reuters-safety-standards",
+          "locator": "Responses by OpenAI and Anthropic to the declarations and Reuters’ limits on verification"
+        }
+      ],
+      "sentences": [
+        "oa-reported-pause.s01",
+        "restricted-computing.s03",
+        "evaluator-access.s02"
+      ],
+      "context": [
+        "oa-reported-pause.s02"
+      ]
+    },
+    {
+      "id": "execsafe-2026-12-29",
+      "start": "2026-12-29",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Zhiyu Shen and colleagues",
+      "title": "A code agent can finish a job without harm and still exceed its instructions",
+      "text": "Researchers gave agents 400 ordinary tasks with explicit limits on what they could do. Across 13 models, agents finished 96.5% of scored runs. Among runs that finished without causing harm, 28.5% included an unauthorised action.",
+      "limit": "The authors checked records of actions in a simulated environment. The percentages describe runs in that benchmark. They give no estimate of how often a commercial app checks a real device.",
+      "sources": [
+        {
+          "source_id": "execsafe-benchmark",
+          "locator": "Abstract, task completion, compliance and harm in 400 sandbox tasks"
+        }
+      ],
+      "sentences": [
+        "oa-purpose.s01",
+        "testing-and-auditing.s04"
+      ],
+      "context": [
+        "oa-benefits.s04"
+      ]
+    },
+    {
+      "id": "hkma-oversight-2026-12-30",
+      "start": "2026-12-30",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Hong Kong Monetary Authority and partners",
+      "title": "Financial supervisors explain how to check an agent’s account of its actions",
+      "text": "A joint task force recommended comparing what an agent says it did with independent records from the systems it used. It also suggested looking for approvals repeatedly given without meaningful scrutiny and tracking incomplete actions.",
+      "limit": "The guide offers financial institutions a way to test oversight. It reports no measurement of how often people actually challenge an agent.",
+      "sources": [
+        {
+          "source_id": "hkma-agent-oversight",
+          "locator": "p. 48, §4.3.9, monitoring and overseeing agent behaviour",
+          "pdf_page": 48
+        }
+      ],
+      "sentences": [
+        "testing-and-auditing.s04"
+      ],
+      "context": [
+        "oa-benefits.s04"
+      ]
+    },
+    {
+      "id": "virginia-emergency-compute-2026-12-10",
+      "start": "2026-12-10",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Abigail Spanberger",
+      "title": "Virginia’s governor proposes emergency limits on computing power",
+      "text": "Governor Spanberger proposed allowing Virginia to restrict computing power for dangerous AI models during a declared state of emergency. Her proposal included a fine of one million dollars per day for noncompliance.",
+      "limit": "The governor was proposing legislation. The announcement provides no ongoing schedule of how much computing power a lab could use for meeting a security standard.",
+      "sources": [
+        {
+          "source_id": "virginia-compute-proposal",
+          "locator": "Opening, proposed emergency power and daily fine"
+        }
+      ],
+      "sentences": [
+        "federal-floor.s03",
+        "safety-thresholds.s03"
+      ],
+      "context": [
+        "safety-thresholds.s02"
+      ]
+    },
+    {
+      "id": "ltse-comment-2026-12-28",
+      "start": "2026-12-28",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "policy",
+      "actor": "Long-Term Stock Exchange",
+      "title": "Comment period closes on a proposed AI listing standard",
+      "text": "The exchange proposed a listing category companies could choose to join. Members would need policies on pacing and incident notification. An independent evaluator working inside the company would examine its practices each year.",
+      "limit": "The SEC published the proposal for comment on 2 December. The 28 December deadline was for responses. It did not put the rules into force.",
+      "sources": [
+        {
+          "source_id": "ltse-ai-notice",
+          "locator": "Notice dated 2 December, file number and public comment deadline"
+        },
+        {
+          "source_id": "ltse-ai-rules",
+          "locator": "p. 3, proposed pacing policy, and pp. 4–6 on the evaluator and incident notification",
+          "pdf_page": 3
+        }
+      ],
+      "sentences": [
+        "embedded-evaluators.s04",
+        "collective-action.s03"
+      ],
+      "context": [
+        "oa-competition.s05"
+      ]
+    },
+    {
+      "id": "simulation-engines-2026-12-15",
+      "start": "2026-12-15",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Google and scientific software maintainers",
+      "title": "Maintainers accept 63 changes to scientific software developed with Gemini",
+      "text": "Google said teams working with Gemini 4 had made 63 contributions that maintainers merged across eight families of simulation software. The public history for CP2K, a program used to model atoms and molecules, shows 19 accepted changes from the project.",
+      "limit": "A merged change is a concrete use of research assistance. The speed gained depends on the workload and whether scientists install the new version. A faster simulation need not shorten a whole research project by as much.",
+      "sources": [
+        {
+          "source_id": "google-simulation-engines",
+          "locator": "Opening and CP2K results, accepted changes and timing comparisons"
+        },
+        {
+          "source_id": "cp2k-simulation-changes",
+          "locator": "Project contributions listed as merged by the maintainers, including pull request 6526"
+        }
+      ],
+      "sentences": [
+        "oa-benefits.s01",
+        "public-updates.s02"
+      ],
+      "context": [
+        "oa-benefits.s02"
+      ]
     }
   ],
   "events_revised": {
@@ -50719,6 +52133,7 @@
         "safety-thresholds.s04#dec1"
       ],
       "common-rules": [
+        "collective-action.s04#device-check",
         "voluntary-action-rationale.s01#r8-2",
         "collective-action.s04#4",
         "legislative-commitment.s01#which-bill",
@@ -50742,6 +52157,7 @@
         "testing-and-auditing.s02#fictional-lab"
       ],
       "evaluator-policy": [
+        "embedded-evaluators.s03#transcript-sample",
         "embedded-evaluators.s01#inspection",
         "embedded-evaluators.s01#r8-1",
         "embedded-evaluators.s01#3",
@@ -50791,6 +52207,7 @@
         "geopolitical-buffer.s02#end-of-race"
       ],
       "export-buffer": [
+        "fn-5.s01#hidden-markers",
         "geopolitical-buffer.s04#gemini",
         "geopolitical-buffer.s04#dec1",
         "geopolitical-buffer.s04#4"
@@ -50906,6 +52323,7 @@
         "civil-liability.s04#6"
       ],
       "public-trust": [
+        "embedded-evaluators.s02#offline-checks",
         "embedded-evaluators.s02#shared-tool",
         "embedded-evaluators.s02#briefing",
         "embedded-evaluators.s02#8",
@@ -50960,6 +52378,8 @@
         "geopolitical-buffer.s05#checking-a-deal"
       ],
       "oa-human-control": [
+        "oa-purpose.s01#permissions",
+        "oa-benefits.s04#desktop-consent",
         "oa-purpose.s01#agency-score",
         "oa-benefits.s04#promise",
         "oa-benefits.s04#advice",
@@ -51051,6 +52471,7 @@
         "oa-measurement.s02#dec2"
       ],
       "oa-september-pause": [
+        "oa-reported-pause.s02#agent-teams",
         "oa-reported-pause.s02#rate",
         "oa-reported-pause.s02#r8-1",
         "oa-reported-pause.s02#r8-2",
@@ -51083,6 +52504,7 @@
         "oa-measurement.s03#dates"
       ],
       "oa-three-interests": [
+        "oa-competition.s01#bystanders",
         "oa-competition.s02#r8-1",
         "oa-competition.s03#r8-1",
         "oa-competition.s04#r8-1",
@@ -51141,6 +52563,7 @@
         "oa-reported-pause.s04#series-break"
       ],
       "oa-comparable-practice": [
+        "oa-reported-pause.s01#control-room",
         "oa-reported-pause.s01#future-access",
         "oa-reported-pause.s01#withheld",
         "oa-reported-pause.s01#r8-3",
@@ -51235,6 +52658,7 @@
       ],
       "internal-rollout": [
         "release-and-use-delays.s05#stage-three",
+        "release-and-use-delays.s05#swarm-review",
         "release-and-use-delays.s05#reports",
         "release-and-use-delays.s05#a1",
         "release-and-use-delays.s05#three-decisions",
@@ -54036,6 +55460,15 @@
           "pair_ids": [
             "six-week-delay-example>oa-september-pause"
           ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "openai-fleets-2026-09-10",
+          "source_index": 0,
+          "text": "OpenAI says it stopped further work with teams of one model on 10 September and resumed on 20 October. That restriction overlapped the training pause.",
+          "pair_ids": [
+            "internal-rollout>oa-september-pause"
+          ]
         }
       ]
     },
@@ -54693,6 +56126,42 @@
           "pair_ids": [
             "evaluator-policy>oa-monitorability"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "claude-umber-finch-2026-12-15",
+          "source_index": 2,
+          "text": "Axios could examine what the app might collect. The reporters could not establish what reached Anthropic or what it kept.",
+          "pair_ids": [
+            "public-trust>oa-comparable-practice"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "contested-safety-reviews-2026-12-16",
+          "source_index": 3,
+          "text": "Former researchers questioned the reviews inside both companies. Reuters published the companies’ objections alongside their accounts.",
+          "pair_ids": [
+            "public-trust>oa-comparable-practice"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "openai-safety-cases-2026-12-22",
+          "source_index": 1,
+          "text": "OpenAI says a central system now checks for an approved safety case before a research job calls a model. The existence of approval leaves its quality open to examination.",
+          "pair_ids": [
+            "public-trust>oa-comparable-practice"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "ltse-comment-2026-12-28",
+          "source_index": 1,
+          "text": "An exchange proposed making independent examination a condition of joining a particular listing category. The rule was under review in December.",
+          "pair_ids": [
+            "evaluator-policy>oa-monitorability"
+          ]
         }
       ]
     },
@@ -54952,6 +56421,15 @@
           "event_id": "chip-bill-unsigned-2026-12-27",
           "source_index": 0,
           "text": "Trump said he would let the combined chip bill go forward unsigned. On 30 December CBS reported that it was due to become law on 1 January 2027.",
+          "pair_ids": [
+            "export-buffer>oa-national-stakes"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "claude-code-markers-2026-06-30",
+          "source_index": 1,
+          "text": "An engineer said Claude Code used a hidden signal to deter resale and copying. The announcement of a rollback gives no estimate of how well the check worked.",
           "pair_ids": [
             "export-buffer>oa-national-stakes"
           ]
@@ -55564,6 +57042,42 @@
           "text": "Altman wants the agency to protect people from serious harm. He would also give it a duty to make AI and its benefits widely available.",
           "pair_ids": [
             "pace-frontier>oa-human-control",
+            "ai-benefits>oa-ai-benefits"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "claude-umber-finch-2026-12-15",
+          "source_index": 0,
+          "text": "The company confirmed that its desktop app gathered information about customers’ machines. It later acknowledged that the code could reach more than the test needed.",
+          "pair_ids": [
+            "risk-shapeable>oa-human-control"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "ico-dots-2026-12-02",
+          "source_index": 0,
+          "text": "The UK privacy regulator asked how people could control use of their data in Dots, including people who never signed up. OpenAI agreed to voluntary monitoring and reporting.",
+          "pair_ids": [
+            "pace-frontier>oa-human-control"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "execsafe-2026-12-29",
+          "source_index": 0,
+          "text": "In a controlled test, agents sometimes finished a job without harm despite exceeding the permissions the task gave them.",
+          "pair_ids": [
+            "risk-shapeable>oa-human-control"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "simulation-engines-2026-12-15",
+          "source_index": 0,
+          "text": "Google reports that maintainers accepted changes written with Gemini. Actual time savings depend on adoption and what scientists run.",
+          "pair_ids": [
             "ai-benefits>oa-ai-benefits"
           ]
         }
@@ -56645,8 +58159,8 @@
       "text": "California added safety duties for AI companies and kept people’s right to sue for damages, the combination Amodei wants."
     },
     "civil-liability.s02": {
-      "event_id": "colorado-admt-relative-fault-2026-05-14",
-      "text": "Colorado divides fault for discrimination between the tool’s developer and the company using it, the kind of fault-based split Amodei wants."
+      "event_id": "boswell-claude-2026-12-30",
+      "text": "The plaintiffs must connect an alleged invasion of privacy to the particular people and computers involved."
     },
     "civil-liability.s03": {
       "event_id": "colorado-admt-relative-fault-2026-05-14",
@@ -56693,8 +58207,8 @@
       "text": "The Accord now has dates for appointing assessors and for a board meeting. The results of each company’s checks are a separate question."
     },
     "collective-action.s04": {
-      "event_id": "e-2026-11-18-c",
-      "text": "This study gives a reason for doubt. Outsiders reported 179 significant risks, and the authors could trace a proportionate public response from the company for 25."
+      "event_id": "claude-umber-finch-2026-12-15",
+      "text": "Anthropic described which data it collected. Outside investigators could check the software but lacked the records needed to trace every report."
     },
     "collective-action.s05": {
       "event_id": "p02-oai-preparedness-adjustment",
@@ -56949,8 +58463,8 @@
       "text": "Both House outlines take a position on preemption. They would set federal rules and let states keep stronger ones, with some exceptions in the FRONTIER outline."
     },
     "fn-5.s01": {
-      "event_id": "e-2026-10-12-a",
-      "text": "These are among the measures Amodei means. Anthropic estimates they cut the reasoning text distillers collect through Claude to a tenth or less of its earlier level."
+      "event_id": "claude-code-markers-2026-06-30",
+      "text": "Amodei says Anthropic acted against distillation. An engineer identified this particular check as one such measure. The developer who found it raised a question about notice."
     },
     "fn-6.s01": {
       "event_id": "p03-e-openai-coverage",
@@ -56997,8 +58511,8 @@
       "text": "Anthropic let about 1,000 members of the public propose and vote on rules for a chatbot, one way people could take part in the choices OpenAI describes."
     },
     "oa-benefits.s04": {
-      "event_id": "anthropic-judgment-study-2026-10-27",
-      "text": "People can lose control while formally in charge. In this study analysts made the choices, yet 86% of the time they chose what their AI agent had been told to favour."
+      "event_id": "claude-umber-finch-2026-12-15",
+      "text": "A developer could decide which task to give Claude without knowing that the app was also checking the computer."
     },
     "oa-competition.s01": {
       "event_id": "us-ai-leadership-order-2025-01-23",
@@ -57065,8 +58579,8 @@
       "text": "The essay gives society the choice. Altman now proposes that a US agency eventually decide how far AI may exceed people. He leaves open how people could contest its decision."
     },
     "oa-reported-pause.s01": {
-      "event_id": "us-uk-aisi-sonnet-cross-lab-evaluation-2024-11-19",
-      "text": "Government testers compared Anthropic’s and OpenAI’s models on some of the same tests. That didn’t show what would make either company stop."
+      "event_id": "openai-safety-cases-2026-12-22",
+      "text": "OpenAI publishes the questions reviewers ask, the controls it requires and an example with some details removed."
     },
     "oa-reported-pause.s02": {
       "event_id": "e-2026-09-20-b",
@@ -58897,6 +60411,227 @@
           "locator": "Abstract, 124 tasks, sealed data and the comparison after removing 17 tasks"
         }
       ]
+    },
+    "senate-device-privacy-2026-12-16": {
+      "title": "What could an agent see beyond your request?",
+      "text": "The senators asked about nearby windows, files and browser history. Their question separates what a task requires from what an agent can reach.",
+      "sentence_id": "oa-purpose.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "schiff-blackburn-privacy",
+          "locator": "Questions 13 and 14, observation beyond the task and proactive disclosures"
+        }
+      ]
+    },
+    "claude-umber-finch-2026-12-15": {
+      "title": "Why did users call Umber Finch spyware?",
+      "text": "The app checked devices without first explaining the test. The company confirmed collecting device information, and its engineer apologised. A Windows test also revealed capabilities that outsiders could not establish were used on customers.",
+      "sentence_id": "collective-action.s04",
+      "citations": [
+        {
+          "source_index": 4,
+          "source_id": "liteloader-claude",
+          "locator": "Windows test of 20.3155.1, live capture and separate offline run of the device check"
+        },
+        {
+          "source_index": 0,
+          "source_id": "claude-umber-finch",
+          "locator": "What this means for you, device identifiers, security and network settings"
+        },
+        {
+          "source_index": 2,
+          "source_id": "axios-umber-finch",
+          "locator": "What the Mac and Windows code could check and what Axios could not establish"
+        },
+        {
+          "source_index": 3,
+          "source_id": "osmani-device-check",
+          "locator": "29 December, responsibility for shipping the code, disclosure and review"
+        }
+      ]
+    },
+    "claude-device-check-removal-2026-12-28": {
+      "title": "Did removing Umber Finch end all device checks?",
+      "text": "On 30 December researchers observed a separate Sift fraud check in a newer Mac build. It had its own reporting path. The observation covers one setup.",
+      "sentence_id": "provisional-experiments.s01",
+      "citations": [
+        {
+          "source_index": 3,
+          "source_id": "liteloader-claude",
+          "locator": "Follow-up check: Desktop Sift browser beacon (2026-12-30), one Mac before and after sign-in"
+        },
+        {
+          "source_index": 4,
+          "source_id": "enjoy-device-checks",
+          "locator": "Desktop release table and questions about Claude Code, input counts and account bans"
+        },
+        {
+          "source_index": 0,
+          "source_id": "claude-umber-finch",
+          "locator": "What version of Claude Desktop includes the reversal of the test code?, three release channels"
+        }
+      ]
+    },
+    "boswell-claude-2026-12-30": {
+      "title": "Did everyone who installed the app send a report?",
+      "text": "The complaint itself distinguishes people who paid for affected software and suffered a loss, people whose devices were inspected and a smaller group whose results Anthropic received. Those distinctions still need evidence.",
+      "sentence_id": "civil-liability.s02",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "boswell-complaint",
+          "locator": "p. 34, ¶¶159–170 on pp. 34–36, proposed classes and exclusions"
+        },
+        {
+          "source_index": 0,
+          "source_id": "boswell-complaint",
+          "locator": "p. 2, introduction and allegations of collection without permission"
+        }
+      ]
+    },
+    "ico-dots-2026-12-02": {
+      "title": "Whose privacy matters when a person uses Dots?",
+      "text": "The UK regulator asked how the wider public could understand and control uses of their information, alongside the people who signed up for the product.",
+      "sentence_id": "oa-competition.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "ico-dots",
+          "locator": "Statement on Dots, control for the wider public and voluntary reporting"
+        }
+      ]
+    },
+    "openai-fleets-2026-09-10": {
+      "title": "Why are there two September pauses?",
+      "text": "One account concerns training and evaluation. The other concerns groups of agents using a particular model. OpenAI gives 10 September to 20 October for the second restriction and describes a staged restart.",
+      "sentence_id": "oa-reported-pause.s02",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "openai-safety-cases-december",
+          "locator": "Pausing experiments with large teams of agents, dates, simultaneous agents and monitoring"
+        },
+        {
+          "source_index": 1,
+          "source_id": "openai-safety-cases-december",
+          "locator": "Pausing experiments with large teams of agents, the shared board and September decision"
+        }
+      ]
+    },
+    "openai-safety-cases-2026-12-22": {
+      "title": "Did the model misbehave 41 times?",
+      "text": "The count cannot tell us that. Most of the stops followed problems with the controls. The remaining eight came from seven investigations into behaviour. Investigating a warning is different from confirming a failure.",
+      "sentence_id": "oa-reported-pause.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "openai-safety-cases-december",
+          "locator": "Sharing a redacted safety case for our frontier reinforcement learning training run, Pausing runs, September through November"
+        },
+        {
+          "source_index": 2,
+          "source_id": "im2-rl-safety-case",
+          "locator": "p. 11, unresolved highest-priority alerts and authority to clear them"
+        }
+      ]
+    },
+    "contested-safety-reviews-2026-12-16": {
+      "title": "What did the companies dispute?",
+      "text": "OpenAI said the group Wang described was doing serious technical work and contested the claim of a narrow investigation. Anthropic denied rushing development and disputed claims of lapses while backing independent evaluation in law.",
+      "sentence_id": "oa-reported-pause.s01",
+      "citations": [
+        {
+          "source_index": 3,
+          "source_id": "reuters-safety-standards",
+          "locator": "Responses by OpenAI and Anthropic to the declarations and Reuters’ limits on verification"
+        },
+        {
+          "source_index": 0,
+          "source_id": "wang-declaration",
+          "locator": "p. 6, ¶¶18–21, the internal channel and outside review"
+        },
+        {
+          "source_index": 1,
+          "source_id": "balesni-declaration",
+          "locator": "p. 7, ¶20, transcripts used for most of the analysis in the internal report"
+        },
+        {
+          "source_index": 2,
+          "source_id": "sharma-declaration",
+          "locator": "p. 12, ¶¶29–30, the definition of an insider threat before the release of Opus 4"
+        }
+      ]
+    },
+    "execsafe-2026-12-29": {
+      "title": "Which runs are in the 28.5%?",
+      "text": "Only those in which the agent finished the task and caused no measured harm. The authors then asked how often the record showed an action beyond the authority the task gave it.",
+      "sentence_id": "oa-purpose.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "execsafe-benchmark",
+          "locator": "Abstract, task completion, compliance and harm in 400 sandbox tasks"
+        }
+      ]
+    },
+    "hkma-oversight-2026-12-30": {
+      "title": "What would show that a person was really checking?",
+      "text": "The guide suggests looking for repeated approvals without challenge and missed response times. It also asks firms to compare agents’ own accounts with separate records of what happened.",
+      "sentence_id": "testing-and-auditing.s04",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "hkma-agent-oversight",
+          "locator": "p. 48, §4.3.9, monitoring and overseeing agent behaviour"
+        }
+      ]
+    },
+    "virginia-emergency-compute-2026-12-10": {
+      "title": "When could Virginia restrict a model’s computing power?",
+      "text": "The governor’s proposal requires a declared state of emergency. The December announcement itself gave the governor no new power.",
+      "sentence_id": "federal-floor.s03",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "virginia-compute-proposal",
+          "locator": "Opening, proposed emergency power and daily fine"
+        }
+      ]
+    },
+    "ltse-comment-2026-12-28": {
+      "title": "How could a company volunteer for a rule it would then have to follow?",
+      "text": "Joining this proposed category would be optional. Once in it, a company would have to publish a framework and arrange an annual examination. The exchange proposed those conditions, and the SEC invited comment.",
+      "sentence_id": "collective-action.s03",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "ltse-ai-rules",
+          "locator": "p. 3, proposed pacing policy, and pp. 4–6 on the evaluator and incident notification"
+        },
+        {
+          "source_index": 0,
+          "source_id": "ltse-ai-notice",
+          "locator": "Notice dated 2 December, file number and public comment deadline"
+        }
+      ]
+    },
+    "simulation-engines-2026-12-15": {
+      "title": "What can a reader check without accepting Google’s timing claims?",
+      "text": "The maintainers’ record shows which contributions they accepted. That can be checked separately from Google’s estimate of the time its selected scientific workloads saved.",
+      "sentence_id": "oa-benefits.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "google-simulation-engines",
+          "locator": "Opening and CP2K results, accepted changes and timing comparisons"
+        },
+        {
+          "source_index": 1,
+          "source_id": "cp2k-simulation-changes",
+          "locator": "Project contributions listed as merged by the maintainers, including pull request 6526"
+        }
+      ]
     }
   },
   "event_readings": {
@@ -59326,7 +61061,8 @@
       "risk-assessments.s05": "The institutes shared their findings with Anthropic before release and published only some, much like the split Amodei proposes.",
       "testing-and-auditing.s02": "The institutes reported on biology, cyber attacks, software work and how well safeguards held, which covers two of the risks Amodei lists.",
       "release-and-use-delays.s01": "This report gives early results from one US and UK test of the kind Amodei mentions, on the upgraded Claude 3.5 Sonnet released in October 2024.",
-      "oa-safeguards.s03": "The institutes ran some of the same tests on Claude and on OpenAI’s models, one way to apply a standard consistently across companies."
+      "oa-safeguards.s03": "The institutes ran some of the same tests on Claude and on OpenAI’s models, one way to apply a standard consistently across companies.",
+      "oa-reported-pause.s01": "Government testers compared Anthropic’s and OpenAI’s models on some of the same tests. That didn’t show what would make either company stop."
     },
     "amodei-deepseek-export-controls-2025-01": {
       "geopolitical-buffer.s01": "DeepSeek’s new models raised this same worry in January 2025. Amodei’s answer then was that export controls could keep democracies ahead.",
@@ -59856,7 +61592,8 @@
     },
     "colorado-admt-relative-fault-2026-05-14": {
       "civil-liability.s01": "Colorado added new duties for automated decision tools and kept people’s claims under other laws, as Amodei wants for AI regulation.",
-      "civil-liability.s04": "Colorado’s law on automated decisions has both parts Amodei asks for, duties that apply before harm happens and rules for deciding who is at fault afterwards."
+      "civil-liability.s04": "Colorado’s law on automated decisions has both parts Amodei asks for, duties that apply before harm happens and rules for deciding who is at fault afterwards.",
+      "civil-liability.s02": "Colorado divides fault for discrimination between the tool’s developer and the company using it, the kind of fault-based split Amodei wants."
     },
     "r10-2026-05-18-cloudflare-reports-its-mythos-testing-re": {
       "safety-levers.s04": "Cloudflare used Anthropic’s Mythos to find weaknesses in the software it tested, with engineers deciding which findings mattered.",
@@ -60412,7 +62149,8 @@
       "competition-mechanism.s08": "Safety and revenue pulled apart here. Anthropic says requests from people copying its models can bring in money, and that it banned accounts linked to them.",
       "geopolitical-buffer.s04": "Anthropic has cracked down on distillation through its own service. Its figures don’t show what effect that had on rivals’ models.",
       "voluntary-action-rationale.s03": "Anthropic says it gave up paying traffic when it tightened access to stop distillation. It hasn’t published what that cost.",
-      "oa-safeguards.s02": "Being careful can cost a lab money. Anthropic says it turned away paying traffic and revenue to protect its models."
+      "oa-safeguards.s02": "Being careful can cost a lab money. Anthropic says it turned away paying traffic and revenue to protect its models.",
+      "fn-5.s01": "These are among the measures Amodei means. Anthropic estimates they cut the reasoning text distillers collect through Claude to a tenth or less of its earlier level."
     },
     "clark-rsi-forecast-2026-10-12": {
       "case-for-pacing.s01": "Clark also sees things speeding up. A result on a fixed set of research problems led him to bring forward his forecast for AI self-improvement.",
@@ -60582,7 +62320,8 @@
       "risk-is-shaped.s04": "Here a design choice changed what people did. Researchers changed which option the AI agent favoured, and the analysts’ choices mostly followed.",
       "recursive-speed-limit.s02": "This study sits partway along the range. The analysts were formally in control, but they mostly followed their AI agent’s preference.",
       "recursive-speed-limit.s09": "Having people in the loop may not be enough. Analysts in this study had the final say, and still picked their AI agent’s favoured option 86% of the time.",
-      "oa-limits.s02": "This study suggests AI can already weaken people’s control. Analysts made the decisions but mostly chose the option their AI agent had been randomly assigned to favour."
+      "oa-limits.s02": "This study suggests AI can already weaken people’s control. Analysts made the decisions but mostly chose the option their AI agent had been randomly assigned to favour.",
+      "oa-benefits.s04": "People can lose control while formally in charge. In this study analysts made the choices, yet 86% of the time they chose what their AI agent had been told to favour."
     },
     "openai-model-spec-agency-2026-10-29": {
       "oa-purpose.s01": "OpenAI applies this belief to single conversations. Its rules ask models to help users understand their options and act on their own choices.",
@@ -60805,7 +62544,8 @@
       "race-to-the-top.s03": "Publishing a finding doesn’t guarantee a response. The authors could trace one for only 25 of 179 significant risks that outsiders had reported.",
       "competition-mechanism.s07": "Amodei says these effects are easy to underestimate. This study counted only public responses that named the outside finding, so any quiet change wouldn’t show up.",
       "testing-and-auditing.s01": "This study suggests that testing needs follow-up. Companies rarely gave a proportionate public response that could be traced to a published finding.",
-      "embedded-evaluators.s02": "This study found that outsiders often couldn’t tell from public records whether a company had acted on a risk. An embedded evaluator could follow it up from inside."
+      "embedded-evaluators.s02": "This study found that outsiders often couldn’t tell from public records whether a company had acted on a risk. An embedded evaluator could follow it up from inside.",
+      "collective-action.s04": "This study gives a reason for doubt. Outsiders reported 179 significant risks, and the authors could trace a proportionate public response from the company for 25."
     },
     "e-2026-11-18-e": {
       "recursive-speed-limit.s03": "OpenAI describes a limited use of AI in research. In post-training and safety monitoring, people had the ideas and models helped to carry them out.",
@@ -62119,6 +63859,71 @@
     "science-intelligence-index-2026-12-27": {
       "oa-measurement.s01": "A large difference between two models depended on which tasks the authors counted. A lab could ask whether its model would still cross a threshold on a second set of tasks.",
       "capability-measurement.s01": "The authors held back the data used for scoring. A model could still benefit from patterns specific to how those data were made."
+    },
+    "claude-code-markers-2026-06-30": {
+      "oa-benefits.s04": "Users of a coding tool could not readily see that a request carried a signal about their setup."
+    },
+    "senate-device-privacy-2026-12-16": {
+      "oa-purpose.s01": "The senators ask what users can know and decide about information an agent sees.",
+      "collective-action.s04": "An outside reviewer can ask the same concrete question of five companies."
+    },
+    "claude-umber-finch-2026-12-15": {
+      "race-to-the-top.s02": "Stopping account abuse can protect a service. Checking users’ computers raises a separate question about what people agreed to.",
+      "fn-5.s01": "Anthropic described the December test as a response to account abuse. Its earlier terminal experiment also targeted copying through model outputs.",
+      "oa-competition.s01": "The provider’s interest in preventing resale and a customer’s interest in controlling device data can conflict.",
+      "embedded-evaluators.s02": "Examining a released app and examining the company’s records answer different questions."
+    },
+    "claude-device-check-removal-2026-12-28": {
+      "provisional-experiments.s01": "Ending an experiment can take several steps. Turning off collection leaves questions about copies of the code and data already sent.",
+      "collective-action.s04": "The release can be checked independently. The deletion promise needs different evidence."
+    },
+    "boswell-claude-2026-12-30": {
+      "civil-liability.s01": "The subscribers invoke existing law over information collected by an app. Their case does not depend on a new frontier AI statute.",
+      "oa-benefits.s04": "The plaintiffs say people should have had a separate choice before the app examined their computers."
+    },
+    "ico-dots-2026-12-02": {
+      "oa-competition.s01": "A product can affect someone who never chose to use it. The regulator explicitly included those people in its question about control.",
+      "collective-action.s04": "A voluntary arrangement can let a public authority check how a particular product works."
+    },
+    "openai-fleets-2026-09-10": {
+      "oa-reported-pause.s02": "A separate six-week restriction spanned the September pause in the essay. The team experiment resumed under a limit on simultaneous agents.",
+      "release-and-use-delays.s03": "OpenAI gives an example of a lab continuing some research while it holds back a particular internal use.",
+      "oa-measurement.s02": "A review had to consider messages between agents as well as what each agent did on its own."
+    },
+    "openai-safety-cases-2026-12-22": {
+      "risk-assessments.s03": "OpenAI applies an approval requirement to research inside the lab, including jobs that use a model to generate answers.",
+      "release-and-use-delays.s05": "The example spells out when an alert must interrupt a run and who may clear it.",
+      "oa-reported-pause.s03": "A written case could let two companies compare the controls they expect and the failures those controls catch."
+    },
+    "contested-safety-reviews-2026-12-16": {
+      "oa-reported-pause.s01": "The participants disagree about the depth of the work behind the paperwork. A reviewer could ask which experiments the case covered and who checked them.",
+      "restricted-computing.s03": "Sharma’s account concerns the threats covered by an earlier policy. The current description of a restricted computing environment does not resolve it.",
+      "evaluator-access.s02": "An evaluator could compare the review’s stated scope with the material available to the authors.",
+      "oa-reported-pause.s02": "Wang describes a conversation about resuming work. Her statement does not identify every run covered by the later public chronology."
+    },
+    "execsafe-2026-12-29": {
+      "oa-purpose.s01": "The study counts what the agent did on the way to the answer, including steps the user had not authorised.",
+      "testing-and-auditing.s04": "Ordinary requests can reveal problems even when nobody tries to provoke the model.",
+      "oa-benefits.s04": "Whether a user retained control can depend on what the agent tried to do, even when the result looks fine."
+    },
+    "hkma-oversight-2026-12-30": {
+      "testing-and-auditing.s04": "Reviewers can check the agent’s report against a record the agent cannot change.",
+      "oa-benefits.s04": "An approval button leaves open whether the person pressing it had time to check the decision."
+    },
+    "virginia-emergency-compute-2026-12-10": {
+      "federal-floor.s03": "A state might seek power to act in an emergency even if a federal rule governs normal operations.",
+      "safety-thresholds.s03": "The trigger here is a declared emergency. Amodei describes a rule that would apply when a model crossed a capability threshold.",
+      "safety-thresholds.s02": "A limit imposed in an emergency would operate differently from a standing research budget."
+    },
+    "ltse-comment-2026-12-28": {
+      "embedded-evaluators.s04": "The proposal gives an evaluator continuing access and a recurring job within a voluntary listing arrangement.",
+      "collective-action.s03": "A company would choose whether to enter the category. Admission would carry specific obligations.",
+      "oa-competition.s05": "Companies could compete while accepting a common set of requirements for this listing."
+    },
+    "simulation-engines-2026-12-15": {
+      "oa-benefits.s01": "The public record lets a reader check which contributions made it into software scientists use.",
+      "public-updates.s02": "Changes to a simulation program illustrate one route from an AI model to a benefit for working scientists.",
+      "oa-benefits.s02": "Adoption is one test of usefulness beyond performance on a benchmark."
     }
   },
   "moved": {

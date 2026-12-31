@@ -325,6 +325,35 @@ const AGENT_REPORT = {
 
 export const REPORTS: ReadingGuide[] = [
   {
+    source: "claude-umber-finch",
+    title: "What did Claude check on your computer?",
+    intro: "Anthropic said it was trying to stop account resale. Users called the hidden check spyware. Compare what Claude Desktop sent, what the code could read and what an earlier experiment in Claude Code did.",
+    sections: [
+      ["About this update", "h_51ea3572a2", "Why Anthropic ran the check and what it told users", "§ 1"],
+      ["What this means for you", "h_d7cbb09671", "What left the computer", "§ 2"],
+      ["Was my account included?", "h_0f40fe63b6", "Which accounts took part", "FAQ"],
+      ["Were Team or Enterprise accounts included?", "h_b6edb4202e", "Which accounts took part", "FAQ"],
+      ["Did you read my chats or documents?", "h_e183a8ffbb", "What independent checks could establish", "FAQ"],
+      ["If I see a file named Umber Finch, is that a sign that my data has been collected?", "h_b5ecdc2b91", "What independent checks could establish", "FAQ"],
+      ["What version of Claude Desktop includes the reversal of the test code?", "h_aced00771d", "What changed after the update", "FAQ"],
+      ["Does this affect the Claude app on my phone?", "h_be834254e9", "Phones and data deletion", "FAQ"],
+      ["How do I make sure my data is deleted?", "h_182d76351b", "Phones and data deletion", "FAQ"],
+    ],
+    supplement: { source: "claude-code-markers", title: "The earlier experiment in Claude Code", label: "June" },
+  },
+  {
+    source: "openai-safety-cases-december",
+    title: "When did OpenAI stop a run?",
+    intro: "OpenAI says it stopped model output at least 41 times in three months. Which stops followed a warning about a model, and which followed a failure of the safeguards?",
+    sections: [
+      ["Introduction", null, "What a research team must show", "Intro"],
+      ["Safety cases as part of everyday research workloads", "safety-cases-as-part-of-everyday-research-workloads", "When a new review is needed", 1],
+      ["Pausing experiments with large teams of agents", "pausing-experiments-with-large-teams-of-agents", "A six-week pause for teams using one model", 2],
+      ["Sharing a redacted safety case for our frontier reinforcement learning training run", "sharing-a-redacted-safety-case-for-our-frontier-reinforcement-learning-training-run", "Who could interrupt a run and why", 3],
+      ["Conclusion and recommendations", "conclusion-and-recommendations", "What an independent reviewer could check", 5],
+    ],
+  },
+  {
     source: "amodei-security",
     title: "Amodei on security and AI research",
     intro: "Could a lab earn more computing power by protecting its work better? On 30 December 2026 Dario Amodei responded to Kelsey Piper’s doubts about the value of a lead in AI.",

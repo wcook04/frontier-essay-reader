@@ -65,7 +65,7 @@ Run `frontier-reader build DIRECTORY`. The first file is `manifest.json` and the
 | --- | --- |
 | Open an essay section | `sections[edition_id][section_id]` in the manifest |
 | Read an explanation or a linked answer | `contexts[sentence_id]` in the section, or `context_index` for a direct lookup |
-| List the documents at the end of each essay | `bibliographies[edition_id]` in the manifest |
+| List the documents at the end of each essay | `bibliography_pages[edition_id]` in order, or the complete `bibliographies[edition_id]` |
 | Retrieve the full sentence record | `statements[sentence_id]` in that section, including its attached footnotes |
 | Open a sentence from a cross-link | Resolve the `statement_index` once and look up the target ID |
 | Open a source and its uses | Resolve the `source_index` and look up the shared source ID |
@@ -78,6 +78,11 @@ The build derives each Context record from its full statement. The record carrie
 The build resolves each entry in `citation_links` from the document that lists that occurrence in the source catalogue. For example, `oa-benefits.s02?6` and `oa-benefits.s02?6.2` both lead back to answer 6. Each `source` holds the public bookmark for its own study, which can differ from the ID in the research notes. Use the original occurrence ID as `from` in the Sources link. For notes used on the reasoning map, `claims` also gives their claim IDs and titles.
 
 The exported statement stores `event_positions.direct` and `event_positions.context` as zero-based positions in the same manifest’s `timeline.events`. Use the event ID for bookmarks and across builds. Context loads separately, so the reader can open the timeline using just the sentence ID. Each essay’s bibliography records the first use of each source as `first_sentence_id` and keeps the authors’ citation locations. The source catalogue retains the complete lists of uses.
+
+The browser loads the ordered bibliography pages in parallel and caches the combined list under
+the complete document’s path. Each page contains at most 200 entries with the same fields as the complete list.
+The verifier checks each slice against the full document and rejects missing, repeated or reordered entries.
+A v1 client can continue to fetch the complete document. For short lists a single page and the full document share a path.
 
 Verification reconstructs the bibliographies and Context records from the full data and checks event positions, section indexes and content hashes. Older v1 bundles may have a shared `bibliography` and inline event IDs. The reader also supports editions that use the full statements and catalogue for these views.
 
@@ -110,7 +115,7 @@ Review staged notes and public source locators before editing the corpus. The ad
 
 ## Build measurements
 
-The tests measure each JSON file separately with gzip. The manifest plus each essay’s first section must fit in 25 KiB. A Context record must fit in 7 KiB, a full statement in 12.5 KiB and each essay’s bibliography in 24 KiB. The mean size of a Context record must be below 4 KiB. The catalogue groups source URLs by sorting them before export so repeated addresses compress together. The reader orders the bibliography by first use. These are file budgets. The website also loads the other sections and the glossary. `tools/reader_journey.py` checks which files the browser requests when opening a question, showing a graph and following a citation.
+The tests measure each JSON file separately with gzip. The manifest plus each essay’s first section must fit in 25 KiB. A Context record must fit in 7 KiB, a full statement in 12.5 KiB and each requested bibliography page in 24 KiB. The mean size of a Context record must be below 4 KiB. The catalogue groups source URLs by sorting them before export so repeated addresses compress together. The reader orders the bibliography by first use. These are file budgets. The website also loads the other sections and the glossary. `tools/reader_journey.py` checks which files the browser requests when opening a question, showing a graph and following a citation.
 
 ## Round 8 returns
 
@@ -386,6 +391,17 @@ starts on 3 December, the day the company began counting. Footnote 1 gives
 and [controls](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
 have separate publication entries on 22 December. The first asks what agents
 did. The second asks what could stop a motivated agent.
+
+The June terminal disclosure and December Desktop trial have separate event IDs.
+The Windows capture dated 25 December, public discussion on 27 December, and
+the Help Center revision dated 29 December are distinct. Follow-up citations
+use the dates of the specific sources they cite. The Desktop complaint opens
+at PDF pages 2, 34 and 55 for allegations, proposed classes and requested relief.
+
+The account of OpenAI’s agent teams opens in September and returns under 22 December
+in the later readings. The declarations in the four states’ case are dated by their
+16 December filing. The replies that Reuters published on 28 December appear beside
+the declarations, with a separate citation for each document.
 
 ### Map and comparison links
 

@@ -1114,6 +1114,48 @@ class ReadingTests(unittest.TestCase):
                 overlay["timeline_lead"][field] = value
                 self._load_edition(overlay)
 
+    def test_which_claude_client_and_what_the_records_show(self):
+        c = self.reader
+        timeline = c.timeline()
+        events = {event["id"]: event for event in timeline["events"]}
+        cli = "claude-code-markers-2026-06-30"
+        trial = "claude-umber-finch-2026-12-15"
+        complaint = "boswell-claude-2026-12-30"
+        self.assertNotIn(cli, timeline["followups"])
+        self.assertIn(cli, c.statement("fn-5.s01")["events"]["direct"])
+        self.assertIn(trial, c.statement("fn-5.s01")["events"]["context"])
+        self.assertEqual([events[trial][k] for k in ("start", "end", "public")],
+                         ["2026-12-15", "2026-12-27", "2026-12-27"])
+        self.assertIn("terminal", events[trial]["limit"])
+        self.assertIn("claude-windows-capture", timeline["source_ids"][trial])
+        self.assertIn("liteloader-claude", timeline["source_ids"][trial])
+        self.assertIn("osmani-fraud-test", timeline["source_ids"][trial])
+        self.assertEqual(timeline["source_ids"][complaint][:3], ["boswell-complaint"] * 3)
+        self.assertEqual([ref["pdf_page"] for ref in events[complaint]["sources"][:3]], [2, 34, 55])
+        self.assertEqual(events[complaint]["start"], "2026-12-30")
+        self.assertEqual(timeline["lead"]["event_id"], "amodei-security-2026-12-30")
+        for source, key in (("claude-code-markers", "fn-5.s01?8"),
+                            ("claude-umber-finch", "collective-action.s04?7"),
+                            ("claude-windows-capture", "race-to-the-top.s02?10.2")):
+            self.assertIn(key, {n["id"] for n in c.source(source)["notes"]})
+
+    def test_openai_agent_team_pause_and_contested_reviews(self):
+        c = self.reader
+        timeline = c.timeline()
+        fleets = "openai-fleets-2026-09-10"
+        declarations = "contested-safety-reviews-2026-12-16"
+        events = {event["id"]: event for event in timeline["events"]}
+        self.assertEqual(events[fleets]["end"], "2026-10-20")
+        self.assertEqual(timeline["followups"][fleets]["date"], "2026-12-22")
+        self.assertIn(fleets, c.statement("oa-reported-pause.s02")["events"]["direct"])
+        self.assertEqual(timeline["source_dates"][declarations], ["2026-12-16"] * 3 + ["2026-12-28"])
+        self.assertEqual(timeline["followups"][declarations]["date"], "2026-12-28")
+        self.assertEqual([ref["url"].split("#")[-1] for ref in events[declarations]["sources"][:3]],
+                         ["page=6", "page=7", "page=12"])
+        question = c.statement("oa-reported-pause.s03")["reading"]["questions"][8]
+        self.assertIn("33", question["a"])
+        self.assertEqual(question["source"]["id"], "openai-safety-cases-december")
+
     def test_security_post_keeps_the_original_proposals_and_later_evidence_separate(self):
         c = self.reader
         post = c.source("amodei-security")

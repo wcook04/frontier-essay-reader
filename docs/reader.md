@@ -173,6 +173,18 @@ On **Questions**, open **Scaling agents at Anthropic** for the 15 December repor
 
 Choose **Undercurrents** and **Read all answers**. Search for `2.5 percentage points`. The page number on the left opens the main report. **Appendix p. 19** beside the answer opens the calculation in the separate PDF. Open the question beside the essay to see all the supporting pages. When an answer uses several pages or clips from one source, the heading appears once. Each passage has its own external link and its own **In Sources** link.
 
+In [What did Claude check on your computer?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=claude-umber-finch&answers=1),
+search for `136 fields` to compare a live request with a separate offline test.
+Follow **June** to the original terminal investigation. Select the question
+beside it to see why Amodei’s footnote about copying models matters here.
+On the [map](https://wcook04.github.io/frontier-essay-reader/#/map?c=oa-human-control&v=evidence&n=oa-benefits.s04%23desktop-consent),
+the same question of consent appears beside OpenAI’s claim about individual agency.
+
+In [When did OpenAI stop a run?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=openai-safety-cases-december&answers=1),
+search for `Jasmine Wang` and open the question beside the essay.
+The links lead to OpenAI’s chronology, page 6 of Wang’s declaration and
+the account of OpenAI’s response. Back returns to the filtered guide.
+
 In [**Anthropic’s alignment evaluations**](https://wcook04.github.io/frontier-essay-reader/#/questions?s=anthropic-alignment-evaluations&answers=1),
 search for `27%`. Open the question beside Amodei’s passage on embedded
 evaluators. The first link opens Figure 6’s section and the second goes to
