@@ -4,6 +4,7 @@ import copy
 import json
 import re
 import unittest
+from pathlib import Path
 
 from frontier_reader import Corpus, CorpusError
 from frontier_reader.corpus import DATA_DIR, span
@@ -145,7 +146,7 @@ class ReaderTests(unittest.TestCase):
         self.assertIn("race-to-top>oa-competition-disperses-power", {pair["id"] for pair in rows["competition-with-leaders"]["pairs"]})
         self.assertIn("public-account>oa-publish-loss", {pair["id"] for pair in rows["outside-checkers"]["pairs"]})
         # The page sends the old addresses to the same questions.
-        page = (DATA_DIR.parents[2] / "web/src/compare/merged.ts").read_text("utf-8")
+        page = (Path(__file__).resolve().parents[1] / "web/src/compare/merged.ts").read_text("utf-8")
         self.assertEqual(dict(re.findall(r'^  "([\w-]+)": "([\w-]+)",$', page, re.M)), merged)
 
     def test_what_a_company_said_elsewhere_is_dated_and_sourced(self):

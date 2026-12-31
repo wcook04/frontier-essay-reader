@@ -504,7 +504,7 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(set(stored["sentences"]), set(c.sentence_ids))
         self.assertEqual(sum(row["sentences"] for row in stored["returns"]), len(c.sentence_ids))
         # The notes added by hand are listed beside the import scripts, which the public repository does not hold.
-        additions = DATA_DIR.parents[2] / "tools" / "round8_additions.json"
+        additions = Path(__file__).resolve().parents[1] / "tools" / "round8_additions.json"
         hand = json.loads(additions.read_bytes())["notes"] if additions.is_file() else {}
         for sid, row in stored["sentences"].items():
             reading = c.statement(sid)["reading"]
@@ -554,7 +554,7 @@ class ReadingTests(unittest.TestCase):
         gone = set(revision["notes"]["dropped"])
         self.assertEqual(set(shown), (set(held) - gone) | {note["id"] for rows in revision["notes"]["added"].values() for note in rows})
         self.assertGreater(sum("tells" in note for note in shown.values()) / len(shown), 0.95)
-        additions = DATA_DIR.parents[2] / "tools" / "round8_additions.json"
+        additions = Path(__file__).resolve().parents[1] / "tools" / "round8_additions.json"
         if additions.is_file():
             self.assertFalse(gone & {note["id"] for rows in json.loads(additions.read_bytes())["notes"].values() for note in rows})
         # The earlier files are untouched: laying the revision over them changes a copy.

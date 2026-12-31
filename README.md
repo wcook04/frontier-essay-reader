@@ -123,6 +123,7 @@ For a question with two sources, open [the comparison of two teaching experiment
 .venv/bin/frontier-reader verify build/reader
 .venv/bin/python -m unittest discover -s tests
 python3 tools/check_layout.py
+.venv/bin/python tools/site.py
 npm --prefix web test
 ```
 
