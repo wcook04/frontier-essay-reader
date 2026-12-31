@@ -29,6 +29,7 @@ interface Reference {
   second?: number;
   page?: number;
   section?: ReturnType<typeof articleSection>;
+  entry?: { title: string; label: string; position: number };
   url?: string;
 }
 
@@ -79,9 +80,23 @@ export function questionIndex(rows: SearchRow[], sources: (SourceRow | CitedRow)
 // Count each answer once per document. Its primary citation sets the order,
 // even when an earlier page or clip supplies supporting evidence.
 // A linked document without pages or timestamps follows the numbered passages.
-const position = (ref: Reference) => ref.page ?? ref.second ?? ref.section?.position ?? Number.MAX_SAFE_INTEGER;
+const position = (ref: Reference) => ref.entry?.position ?? ref.page ?? ref.second ?? ref.section?.position ?? Number.MAX_SAFE_INTEGER;
 
 export function guideIndex(index: Asked[], source: string, appendixId?: string, supplementId?: string) {
+  const collection = REPORTS.find((item) => item.source === source)?.collection;
+  if (collection) {
+    const order = collection.flatMap(([title, entries]) =>
+      entries.map(([document, label, sid]) => ({ title, document, label, sid })));
+    return index.flatMap((each) => {
+      // A secondary citation must not move or duplicate an answer in another group.
+      const ref = each.refs.find((item) => item.id === each.sid + "?" + each.n);
+      if (!ref?.url) return [];
+      const i = order.findIndex(({ document, sid }) => ref.source === document && (!sid || sid === each.sid));
+      if (i < 0) return [];
+      const { title, label } = order[i];
+      return [{ ...each, refs: [{ ...ref, entry: { title, label, position: i } }] }];
+    }).sort((a, b) => position(a.refs[0]) - position(b.refs[0]));
+  }
   return index.flatMap((each) => {
     const refs = each.refs.filter((r) => r.url && (
       (r.source === source && (r.page !== undefined || r.second !== undefined || r.section)) || r.source === supplementId
@@ -222,7 +237,7 @@ export function QuestionsPage({ route }: { route: Route }) {
       <p className="page__lede">
         {source ? <>
           {guide?.intro && guide.intro + " "}
-          {guide?.post ? QUESTIONS.postHelp[guide.post] : guide?.sections ? QUESTIONS.sectionHelp : report ? QUESTIONS.reportHelp : QUESTIONS.guideHelp}
+          {guide?.collection ? QUESTIONS.collectionHelp : guide?.post ? QUESTIONS.postHelp[guide.post] : guide?.sections ? QUESTIONS.sectionHelp : report ? QUESTIONS.reportHelp : QUESTIONS.guideHelp}
         </> : checks ? QUESTIONS.checkIntro : QUESTIONS.intro}
       </p>
 
@@ -307,7 +322,7 @@ function GuideQuestions({ guide, shown, answers, tokens }: {
   const passage = (each: typeof shown[number]) => each.ref ?? each.refs[0];
   for (const each of [...shown].sort((a, b) => position(passage(a)) - position(passage(b)))) {
     const ref = passage(each);
-    const part = ref.source === guide?.supplement?.source ? guide.supplement.title
+    const part = ref.entry ? ref.entry.title : ref.source === guide?.supplement?.source ? guide.supplement.title
       : ref.section?.title ?? parts.find(([start]) => start <= position(ref))?.[1] ?? (ref.page ? QUESTIONS.pageOrder : QUESTIONS.inOrder);
     if (!groups.has(part)) groups.set(part, []);
     groups.get(part)!.push(each);
@@ -319,9 +334,9 @@ function GuideQuestions({ guide, shown, answers, tokens }: {
         {items.map((each) => {
           const ref = passage(each);
           const supplement = ref.source === guide?.supplement?.source ? guide.supplement : undefined;
-          const label = ref.section ? (guide?.post === "principles" ? QUESTIONS.point : QUESTIONS.section)(ref.section.number)
+          const label = ref.entry ? ref.entry.label : ref.section ? (guide?.post === "principles" ? QUESTIONS.point : QUESTIONS.section)(ref.section.number)
             : supplement ? supplement.label : ref.page ? QUESTIONS.page(ref.page) : EVIDENCE.time(position(ref));
-          const accessible = supplement || ref.section ? ref.text : ref.page ? EVIDENCE.page(ref.page) : EVIDENCE.playTime(label);
+          const accessible = ref.entry || supplement || ref.section ? ref.text : ref.page ? EVIDENCE.page(ref.page) : EVIDENCE.playTime(label);
           const edition = corpus.editions[each.edition];
           return (
             <li key={each.sid + "?" + each.n} className="qsp__clip">

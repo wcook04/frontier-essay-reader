@@ -204,11 +204,23 @@ def _put_object(directory: int, data: bytes, suffix: str) -> Descriptor:
     return {"path": f"objects/{filename}", "sha256": digest, "bytes": len(data)}
 
 
-def _context(statement: dict[str, Any], links: dict[str, Any]) -> dict[str, Any]:
+def _context(statement: dict[str, Any], links: dict[str, Any], *, inline: bool = True) -> dict[str, Any]:
     """Project the explanation and its controls without copying the panel's other tabs."""
     reading = statement["reading"]
     check = (reading or {}).get("check", {})
     roots = statement["argument"]["roots"]
+    if inline and reading:
+        # Answers and phrases already carry source IDs. Preserve overrides for
+        # aliases and map claims, and all note links (the full notes load later).
+        embedded = {}
+        for i, answer in enumerate(reading.get("questions", ()), 1):
+            for j, ref in enumerate([answer, *answer.get("also", ())], 1):
+                if ref.get("source"):
+                    key = f"{statement['id']}?{i}" + (f".{j}" if j > 1 else "")
+                    embedded[key] = {"source": ref["source"]["id"]}
+        for i, cite in enumerate(reading.get("cites", ()), 1):
+            embedded[f"{statement['id']}~{i}"] = {"source": cite["source"]["id"]}
+        links = {key: value for key, value in links.items() if embedded.get(key) != value}
     return {
         "id": statement["id"],
         "citation_links": links,
@@ -377,6 +389,7 @@ def export_bundle(corpus: ReaderCorpus, output: Path) -> dict[str, Any]:
                 "sections": sections,
                 "bibliographies": bibliographies,
                 "bibliography_pages": bibliography_pages,
+                "inline_citations": True,
                 "context_index": _put_object(objects, _json_bytes(contexts), "json"),
                 "statement_index": _put_object(objects, _json_bytes(statements), "json"),
                 "source_index": _put_object(objects, _json_bytes(sources), "json"),
@@ -452,6 +465,9 @@ def _bundle_snapshot(output: Path) -> tuple[dict[str, Any], bytes, dict[str, Des
             # each context must be the exact projection of its matching statement.
             contexts = {}
             links = {}
+            inline = manifest.get("inline_citations", False)
+            if not isinstance(inline, bool) or (inline and "context_index" not in manifest):
+                raise BundleError("Invalid inline citation setting")
             split = "bibliographies" in manifest
             pages = None
             if "bibliography_pages" in manifest:
@@ -490,7 +506,7 @@ def _bundle_snapshot(output: Path) -> tuple[dict[str, Any], bytes, dict[str, Des
                     raise BundleError(f"Timeline differs from statement for {key}")
                 if key in contexts:
                     try:
-                        context = _context(row, links.get(key, {}))
+                        context = _context(row, links.get(key, {}), inline=inline)
                         # Older compact bundles carried the event IDs in each Context as well.
                         if not split:
                             context["events"] = row["events"]

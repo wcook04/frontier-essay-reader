@@ -1,23 +1,23 @@
 {
  "personal-motivation.s01": [
+  12,
   2,
-  3,
-  10
+  3
  ],
  "personal-motivation.s02": [
-  2,
-  4,
-  10
+  17,
+  16,
+  2
  ],
  "personal-motivation.s03": [
-  7,
-  2,
-  8
+  16,
+  15,
+  7
  ],
  "personal-motivation.s04": [
+  9,
   1,
-  4,
-  3
+  4
  ],
  "personal-motivation.s05": [
   5,
@@ -30,9 +30,9 @@
   7
  ],
  "risk-is-shaped.s02": [
-  2,
-  1,
-  5
+  12,
+  11,
+  2
  ],
  "risk-is-shaped.s03": [
   1,
@@ -40,18 +40,18 @@
   2
  ],
  "risk-is-shaped.s04": [
+  10,
   5,
-  7,
-  3
+  7
  ],
  "safety-levers.s01": [
   2,
   1
  ],
  "safety-levers.s02": [
+  10,
   3,
-  7,
-  8
+  7
  ],
  "safety-levers.s03": [
   1,
@@ -123,29 +123,29 @@
   1
  ],
  "competition-mechanism.s08": [
-  1,
-  2,
-  3
- ],
- "leadership-tension.s01": [
-  8,
+  6,
   1,
   2
  ],
- "leadership-tension.s02": [
-  1,
-  4,
-  6
+ "leadership-tension.s01": [
+  11,
+  9,
+  8
  ],
- "leadership-tension.s03": [
-  2,
-  6,
+ "leadership-tension.s02": [
+  7,
+  1,
   4
  ],
+ "leadership-tension.s03": [
+  7,
+  2,
+  6
+ ],
  "leadership-tension.s04": [
+  11,
   6,
-  10,
-  8
+  10
  ],
  "case-for-pacing.s01": [
   1,
@@ -272,9 +272,9 @@
   5
  ],
  "recursive-speed-limit.s01": [
+  10,
   1,
-  9,
-  4
+  9
  ],
  "recursive-speed-limit.s02": [
   1,
@@ -317,6 +317,7 @@
   6
  ],
  "safety-thresholds.s01": [
+  4,
   3,
   1
  ],
@@ -342,11 +343,12 @@
   1
  ],
  "frontier-scope.s02": [
+  10,
   5,
-  7,
-  1
+  7
  ],
  "frontier-scope.s03": [
+  5,
   4,
   3
  ],
@@ -356,9 +358,9 @@
   4
  ],
  "federal-floor.s01": [
+  4,
   1,
-  3,
-  2
+  3
  ],
  "federal-floor.s02": [
   1,
@@ -370,9 +372,9 @@
   4
  ],
  "civil-liability.s01": [
+  5,
   4,
-  1,
-  3
+  1
  ],
  "civil-liability.s02": [
   7,
@@ -390,14 +392,14 @@
   4
  ],
  "geopolitical-buffer.s01": [
+  5,
   2,
-  4,
-  1
+  4
  ],
  "geopolitical-buffer.s02": [
+  10,
   9,
-  7,
-  3
+  7
  ],
  "geopolitical-buffer.s03": [
   2,
@@ -410,9 +412,9 @@
   1
  ],
  "geopolitical-buffer.s05": [
-  10,
-  2,
-  4
+  12,
+  11,
+  10
  ],
  "geopolitical-buffer.s06": [
   2,
@@ -430,14 +432,14 @@
   3
  ],
  "collective-action.s03": [
+  7,
   4,
-  3,
-  2
+  3
  ],
  "collective-action.s04": [
+  11,
   7,
-  5,
-  2
+  5
  ],
  "collective-action.s05": [
   1,
@@ -478,9 +480,9 @@
   2
  ],
  "fn-5.s01": [
+  12,
   9,
-  8,
-  3
+  8
  ],
  "voluntary-action-rationale.s01": [
   2,
@@ -536,9 +538,9 @@
   8
  ],
  "release-and-use-delays.s01": [
+  7,
   5,
-  1,
-  3
+  1
  ],
  "release-and-use-delays.s02": [
   1,
@@ -560,9 +562,9 @@
   7
  ],
  "evaluator-access.s01": [
+  11,
   10,
-  5,
-  7
+  5
  ],
  "evaluator-access.s02": [
   6,
@@ -613,11 +615,12 @@
   4
  ],
  "training-delay.s03": [
+  6,
   3,
-  5,
-  4
+  5
  ],
  "training-delay.s04": [
+  4,
   1,
   2
  ],
@@ -669,9 +672,9 @@
   6
  ],
  "software-dependencies.s01": [
+  6,
   2,
-  1,
-  3
+  1
  ],
  "training-data-review.s01": [
   1,
@@ -694,9 +697,9 @@
   4
  ],
  "capability-measurement.s01": [
+  11,
   4,
-  9,
-  10
+  9
  ],
  "capability-measurement.s02": [
   1,
@@ -791,14 +794,14 @@
   9
  ],
  "oa-competition.s01": [
+  13,
   11,
-  1,
-  2
+  1
  ],
  "oa-competition.s02": [
-  2,
-  3,
-  5
+  12,
+  11,
+  2
  ],
  "oa-competition.s03": [
   8,
@@ -806,9 +809,9 @@
   3
  ],
  "oa-competition.s04": [
+  12,
   2,
-  3,
-  1
+  3
  ],
  "oa-competition.s05": [
   1,
@@ -816,9 +819,9 @@
   3
  ],
  "oa-competition.s06": [
-  1,
-  7,
-  2
+  15,
+  14,
+  1
  ],
  "oa-principles.s01": [
   4,
@@ -871,9 +874,9 @@
   2
  ],
  "oa-reported-pause.s01": [
+  14,
   13,
-  12,
-  2
+  12
  ],
  "oa-reported-pause.s02": [
   11,

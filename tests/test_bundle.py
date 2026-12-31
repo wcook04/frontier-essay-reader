@@ -141,11 +141,23 @@ class BundleTests(unittest.TestCase):
                         uses[f"{sid}?{i}" + (f".{j}" if j > 1 else "")] = ref["source"]["url"]
             for i, cite in enumerate(reading["cites"], 1):
                 uses[f"{sid}~{i}"] = cite["source"]["url"]
-            self.assertEqual(context["citation_links"].keys(), uses.keys(), sid)
+            self.assertIs(manifest["inline_citations"], True)
+            resolved = {}
+            for i, answer in enumerate(context["reading"]["questions"], 1):
+                for j, ref in enumerate([answer, *answer.get("also", [])], 1):
+                    if ref["source"]:
+                        key = f"{sid}?{i}" + (f".{j}" if j > 1 else "")
+                        resolved[key] = {"source": ref["source"]["id"]}
+            for i, cite in enumerate(context["reading"]["cites"], 1):
+                resolved[f"{sid}~{i}"] = {"source": cite["source"]["id"]}
+            for key, explicit in context["citation_links"].items():
+                self.assertNotEqual(resolved.get(key), explicit, key)
+                resolved[key] = explicit
+            self.assertEqual(resolved.keys(), uses.keys(), sid)
             for key, url in uses.items():
                 source, ref = targets[key]
                 self.assertEqual((ref["sentence_id"], ref["url"]), (sid, url), key)
-                link = context["citation_links"][key]
+                link = resolved[key]
                 self.assertEqual((link["source"], link.get("claims")), (source, ref.get("claims")), key)
             seen.update(uses)
         self.assertEqual(seen, targets.keys())
@@ -167,6 +179,15 @@ class BundleTests(unittest.TestCase):
         del m["bibliography_pages"]
         doc.write_text(json.dumps(m))
         self.assertEqual(verify_bundle(root), m)
+
+    def test_context_verification_checks_the_citation_format(self):
+        root, manifest = self.bundle()
+        doc = root / "manifest.json"
+        for flag, error in (("true", "Invalid inline citation"), (False, "Context differs")):
+            manifest["inline_citations"] = flag
+            doc.write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(BundleError, error):
+                verify_bundle(root)
 
     def test_context_verification_rejects_a_valid_object_from_another_sentence(self):
         root, manifest = self.bundle()

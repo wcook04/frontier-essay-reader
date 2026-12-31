@@ -2522,6 +2522,539 @@
       "url": "https://x.com/addyosmani/status/2137276318526148657",
       "kind": "statement",
       "party": "company"
+    },
+    "spacex-grok-report": {
+      "title": "How Elon Musk Copied Anthropic’s AI and Got Caught",
+      "publisher": "Grace Kay and Cory Weinberg, The New York Times via GV Wire",
+      "date": "2026-12-30",
+      "url": "https://gvwire.com/2026/12/30/how-elon-musk-copied-anthropics-ai-and-got-caught/",
+      "kind": "article",
+      "party": "press"
+    },
+    "spacex-grok-original": {
+      "title": "The use of Claude to train Grok at SpaceX",
+      "publisher": "Grace Kay and Cory Weinberg, The New York Times",
+      "date": "2026-12-30",
+      "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+      "kind": "article",
+      "party": "press"
+    },
+    "kay-grok-clarification": {
+      "title": "Who disabled Claude and who got it back",
+      "publisher": "Grace Kay on X",
+      "date": "2026-12-30",
+      "url": "https://x.com/graceihle/status/2138356077297385792",
+      "kind": "statement",
+      "party": "press"
+    },
+    "musk-grok-reply": {
+      "title": "Musk’s account of the dispute over coding examples and data rights",
+      "publisher": "Elon Musk on X",
+      "date": "2026-12-30",
+      "url": "https://x.com/elonmusk/status/2138338069463912780",
+      "kind": "company_statement",
+      "party": "company"
+    },
+    "musk-xai-access": {
+      "title": "Musk says Anthropic cut off xAI",
+      "publisher": "Elon Musk on X",
+      "date": "2026-01-15",
+      "url": "https://x.com/elonmusk/status/2011699395717447749",
+      "kind": "company_statement",
+      "party": "company"
+    },
+    "brown-cursor": {
+      "title": "Claude capacity for Cursor after the SpaceX acquisition",
+      "publisher": "Tom Brown on X",
+      "date": "2026-08-29",
+      "url": "https://x.com/NotTomBrown/status/2093541294027280657",
+      "kind": "company_statement",
+      "party": "company"
+    },
+    "windsurf-access": {
+      "title": "Jared Kaplan on cutting Windsurf’s direct access to Claude",
+      "publisher": "TechCrunch",
+      "date": "2025-06-05",
+      "url": "https://techcrunch.com/2025/06/05/anthropic-co-founder-on-cutting-access-to-windsurf-it-would-be-odd-for-us-to-sell-claude-to-openai/",
+      "kind": "article",
+      "party": "press"
+    },
+    "openai-claude-access": {
+      "title": "Anthropic cuts off OpenAI’s access to its Claude models",
+      "publisher": "TechCrunch",
+      "date": "2025-08-02",
+      "url": "https://techcrunch.com/2025/08/02/anthropic-cuts-off-openais-access-to-its-claude-models/",
+      "kind": "article",
+      "party": "press"
+    },
+    "musk-openai-testimony": {
+      "title": "Musk on whether xAI used OpenAI models to develop Grok",
+      "publisher": "WIRED",
+      "date": "2026-04-30",
+      "url": "https://www.wired.com/story/elon-musk-distill-openai-models-partly-xai/",
+      "kind": "article",
+      "party": "press"
+    },
+    "anthropic-commercial-terms": {
+      "title": "Commercial Terms of Service",
+      "publisher": "Anthropic",
+      "date": "2025-06-17",
+      "url": "https://www.anthropic.com/legal/commercial-terms",
+      "kind": "company_policy",
+      "party": "company"
+    },
+    "grok-use-policy": {
+      "title": "Acceptable Use Policy",
+      "publisher": "SpaceX Super Intelligence",
+      "date": "2026-08-14",
+      "url": "https://x.ai/legal/acceptable-use-policy",
+      "kind": "company_policy",
+      "party": "company"
+    },
+    "openai-training-policy": {
+      "title": "Usage policies, 17 December edition",
+      "publisher": "OpenAI",
+      "date": "2026-12-17",
+      "url": "https://openai.com/policies/usage-policies/",
+      "kind": "company_policy",
+      "party": "company"
+    },
+    "openai-cursor-terms": {
+      "title": "Our decision on Cursor following its acquisition by SpaceX, updated 2 December",
+      "publisher": "OpenAI",
+      "date": "2026-12-02",
+      "url": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/",
+      "kind": "company_statement",
+      "party": "company"
+    },
+    "spacex-compute": {
+      "title": "Higher usage limits for Claude and a compute deal with SpaceX",
+      "publisher": "Anthropic",
+      "date": "2026-05-06",
+      "url": "https://www.anthropic.com/news/higher-limits-spacex",
+      "kind": "company_statement",
+      "party": "company"
+    },
+    "anthropic-ipo-prospectus": {
+      "title": "Final prospectus, Anthropic PBC",
+      "publisher": "Anthropic",
+      "date": "2026-11-18",
+      "url": "https://s2.q4cdn.com/500980920/files/doc_downloads/Anthropic-PBC-424B4.pdf",
+      "kind": "filing",
+      "party": "company",
+      "pdf_pages": 429
+    },
+    "buist-docket": {
+      "title": "Buist v. Anthropic PBC, No. 5:26-cv-10693-NC, docket",
+      "publisher": "US District Court, Northern District of California via CourtListener",
+      "date": "2026-09-18",
+      "url": "https://www.courtlistener.com/docket/74816200/buist-v-anthropic-pbc/",
+      "kind": "legal_record",
+      "party": "government"
+    },
+    "buist-dismissal": {
+      "title": "Buist v. Anthropic, motion to dismiss, document 58",
+      "publisher": "Anthropic, filed in the Northern District of California",
+      "date": "2026-12-11",
+      "url": "https://www.law360.com/articles/2566636/attachments/2",
+      "kind": "filing",
+      "party": "company"
+    },
+    "buist-record": {
+      "title": "Buist v. Anthropic, docket entry 68 and case history",
+      "publisher": "AI Lawsuit Tracker",
+      "date": "2026-12-28",
+      "url": "https://ailawsuittracker.com/cases/buist-v-anthropic-pbc-3-26-cv-10693/",
+      "kind": "independent_analysis",
+      "party": "independent"
+    },
+    "china-ai-law-reading": {
+      "title": "China seeks to steer AI development, strengthen safety governance through new legislation",
+      "publisher": "Xinhua",
+      "date": "2026-12-28",
+      "url": "https://english.news.cn/20261228/ebfa38b2af2a49fe80665f24cfbca2f3/c.html",
+      "kind": "article",
+      "party": "press"
+    },
+    "shanghai-ai-plan": {
+      "title": "Implementation plan for Shanghai’s intelligent economy, circular 31 of 2026",
+      "publisher": "Shanghai Municipal Government",
+      "date": "2026-12-29",
+      "url": "https://www.shanghai.gov.cn/nw12344/20261229/05b8f85283d14f2388db7a39b6034ad9.html",
+      "kind": "government_publication",
+      "party": "government"
+    },
+    "hr11406": {
+      "title": "International Artificial Intelligence Safety Act of 2026, H.R. 11406 as introduced",
+      "publisher": "US House of Representatives",
+      "date": "2026-12-14",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11406ih/html/BILLS-119hr11406ih.htm",
+      "kind": "legislation",
+      "party": "government"
+    },
+    "s5953": {
+      "title": "Frontier Model Visibility Act, S. 5953 as introduced",
+      "publisher": "US Senate",
+      "date": "2026-12-14",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5953is/xhtml/BILLS-119s5953is.html",
+      "kind": "legislation",
+      "party": "government"
+    },
+    "california-bills-opening": {
+      "title": "California Senate launches legislation on AI safety",
+      "publisher": "California State Senate, Office of Senator Cabaldon",
+      "date": "2026-12-07",
+      "url": "https://sd03.senate.ca.gov/news/california-senate-launches-urgent-legislation-address-threats-uncontrolled-ai",
+      "kind": "government_publication",
+      "party": "government"
+    },
+    "japan-ai-bill": {
+      "title": "Prime minister’s instruction on the safety and reliability of AI",
+      "publisher": "Cabinet Office of Japan",
+      "date": "2026-12-25",
+      "url": "https://www8.cao.go.jp/cstp/ai/ai_hq/6kai/souri_shiji.pdf",
+      "kind": "government_publication",
+      "party": "government",
+      "pdf_pages": 1
+    },
+    "india-ai-consultation": {
+      "title": "Consultation on India’s regulatory framework for AI",
+      "publisher": "Ministry of Electronics and Information Technology, India",
+      "date": "2026-12-24",
+      "url": "https://innovateindia.mygov.in/ai-consultation/",
+      "kind": "government_publication",
+      "party": "government"
+    },
+    "india-ai-paper": {
+      "title": "Consultation paper on the regulatory framework for AI",
+      "publisher": "Ministry of Electronics and Information Technology, India",
+      "date": "2026-12-24",
+      "url": "https://www.meity.gov.in/static/uploads/2026/12/39be1989d4b9e7bbf5232c02ea4886ee.pdf",
+      "kind": "government_publication",
+      "party": "government",
+      "pdf_pages": 20
+    },
+    "dma-cloud": {
+      "title": "Amazon and Microsoft cloud services designated under the Digital Markets Act",
+      "publisher": "European Commission",
+      "date": "2026-12-08",
+      "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+      "kind": "government_publication",
+      "party": "government"
+    },
+    "cma-whatsapp-access": {
+      "title": "Interim measures on WhatsApp access for third-party AI assistants and agents",
+      "publisher": "UK Competition and Markets Authority",
+      "date": "2026-12-14",
+      "url": "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-by-meta-in-relation-to-its-treatment-of-third-party-ai-assistants-and-agents-on-its-whatsapp-platform-in-the-uk",
+      "kind": "government_publication",
+      "party": "government"
+    },
+    "eu-hugging-face": {
+      "title": "Daily News, Commission to assess the proposed acquisition of Hugging Face by NVIDIA",
+      "publisher": "European Commission",
+      "date": "2026-12-21",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2893",
+      "kind": "government_publication",
+      "party": "government"
+    },
+    "senate-hugging-face": {
+      "title": "Four senators ask the Justice Department to scrutinise NVIDIA’s proposed purchase of Hugging Face",
+      "publisher": "US Senate Committee on Commerce, Science and Transportation",
+      "date": "2026-12-21",
+      "url": "https://www.commerce.senate.gov/press/dem/release/cantwell-warren-schumer-schiff-call-on-doj-to-scrutinize-nvidias-acquisition-of-hugging-face-block-transaction-if-it-finds-violations-of-antitrust-law/",
+      "kind": "government_publication",
+      "party": "government"
+    },
+    "ny-data-centres": {
+      "title": "Responsible Data Center Development Act, S.10642 and A.11560, chapter 595",
+      "publisher": "New York State Senate",
+      "date": "2026-12-23",
+      "url": "https://www.nysenate.gov/legislation/bills/2025/S10642",
+      "kind": "legislation",
+      "party": "government"
+    },
+    "ny-governor-agreement": {
+      "title": "Statement on the signing of the Responsible Data Center Development Act",
+      "publisher": "Senator Kristen Gonzalez, New York State Senate",
+      "date": "2026-12-24",
+      "url": "https://www.nysenate.gov/newsroom/press-releases/2026/kristen-gonzalez/statement-senator-kristen-gonzalez-signing",
+      "kind": "government_publication",
+      "party": "government"
+    },
+    "nvidia-deduction": {
+      "title": "Questions about tax deductions for NVIDIA’s sales to Megaspeed",
+      "publisher": "US Senator Sheldon Whitehouse",
+      "date": "2026-12-23",
+      "url": "https://www.whitehouse.senate.gov/news/release/whitehouse-questions-tax-breaks-for-smuggled-nvidia-chips/",
+      "kind": "government_publication",
+      "party": "government"
+    },
+    "ftc-gemini": {
+      "title": "Google agrees to settle FTC charges over Gemini defaults for children",
+      "publisher": "US Federal Trade Commission",
+      "date": "2026-12-16",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
+      "kind": "government_publication",
+      "party": "government"
+    },
+    "cambodia-scam-compound": {
+      "title": "How a worker in a Cambodian scam compound used ChatGPT to get help",
+      "publisher": "Associated Press and FRONTLINE",
+      "date": "2026-12-31",
+      "url": "https://apnews.com/article/518b7dad9009e992d5f9df55733250d1",
+      "kind": "article",
+      "party": "press"
+    },
+    "scam-drive-evidence": {
+      "title": "We got a copy of a scammer’s computer drive. This is what it revealed",
+      "publisher": "Associated Press and FRONTLINE",
+      "date": "2026-12-31",
+      "url": "https://apnews.com/article/b1d2677a2f4d23a78653bc71b4aebb95",
+      "kind": "article",
+      "party": "press"
+    },
+    "deceptive-recruitment": {
+      "title": "Disrupting a deceptive recruitment operation for Russia’s war in Ukraine",
+      "publisher": "Anthropic",
+      "date": "2026-12-15",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "kind": "company_report",
+      "party": "company"
+    },
+    "mercor-review": {
+      "title": "Update from Mercor on the security incident and project pauses",
+      "publisher": "Brendan Foody, Mercor",
+      "date": "2026-12-17",
+      "url": "https://www.mercor.com/blog/update-from-mercor-december-17/",
+      "kind": "company_statement",
+      "party": "company"
+    },
+    "averi-assessments": {
+      "title": "State of AI Assessment",
+      "publisher": "Carly Tryens, AVERI",
+      "date": "2026-12-21",
+      "url": "https://www.averi.org/ourwork/9c56f63692528c41",
+      "kind": "research_report",
+      "party": "independent"
+    },
+    "epoch-maths-swarms": {
+      "title": "Testing the limits of inference scaling for research mathematics",
+      "publisher": "Epoch AI",
+      "date": "2026-12-16",
+      "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+      "kind": "research_report",
+      "party": "independent"
+    },
+    "epoch-laptop-gap": {
+      "title": "Laptop-sized open models match frontier 11 months later",
+      "publisher": "Epoch AI",
+      "date": "2026-12-22",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "kind": "research_report",
+      "party": "independent"
+    },
+    "arc-astra-harness": {
+      "title": "GPT-6.3 Astra on ARC-AGI-3, results by harness",
+      "publisher": "ARC Prize",
+      "date": "2026-12-11",
+      "url": "https://arcprize.org/results/openai-gpt-6-3-astra",
+      "kind": "independent_analysis",
+      "party": "independent"
+    },
+    "minimax-m4": {
+      "title": "MiniMax M4 and the decision on releasing weights",
+      "publisher": "MiniMax",
+      "date": "2026-12-04",
+      "url": "https://www.minimax.io/blog/m4",
+      "kind": "company_statement",
+      "party": "company"
+    },
+    "deepseek-december": {
+      "title": "Change log, DeepSeek V4.1 Flash 1214",
+      "publisher": "DeepSeek",
+      "date": "2026-12-14",
+      "url": "https://api-docs.deepseek.com/updates/",
+      "kind": "company_report",
+      "party": "company"
+    },
+    "deepseek-december-weights": {
+      "title": "DeepSeek V4.1 Flash 1214, model weights and licence",
+      "publisher": "DeepSeek on Hugging Face",
+      "date": "2026-12-14",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "kind": "company_report",
+      "party": "company"
+    },
+    "cloudflare-deepseek": {
+      "title": "DeepSeek V4.1 Flash 1214 now available on Workers AI",
+      "publisher": "Cloudflare",
+      "date": "2026-12-14",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-14-deepseek-v4.1-flash-1214-workers-ai/",
+      "kind": "company_statement",
+      "party": "company"
+    },
+    "mistral-five-release": {
+      "title": "Mistral 5 Nano and Mistral 5 Flash in public preview",
+      "publisher": "Mistral AI",
+      "date": "2026-12-17",
+      "url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+      "kind": "company_statement",
+      "party": "company"
+    },
+    "minimax-chip-design": {
+      "title": "AI for chip design and the ChipGPT collaboration",
+      "publisher": "MiniMax",
+      "date": "2026-12-22",
+      "url": "https://www.minimax.io/blog/eda-chip-design",
+      "kind": "company_report",
+      "party": "company"
+    },
+    "mistral-credit": {
+      "title": "Financing for Mistral AI’s computing infrastructure at Les Ulis",
+      "publisher": "Linklaters",
+      "date": "2026-12-15",
+      "url": "https://www.linklaters.com/about-us/news-and-deals/deals/2026/december/mistral-ai-229m-financing",
+      "kind": "company_statement",
+      "party": "company"
+    },
+    "nasdaq-100-inclusion": {
+      "title": "Anthropic to join the Nasdaq-100 Index",
+      "publisher": "Nasdaq",
+      "date": "2026-12-03",
+      "url": "https://ir.nasdaq.com/node/111401",
+      "kind": "company_statement",
+      "party": "company"
+    },
+    "index-delay-request": {
+      "title": "Five US state leaders seek a delay to Anthropic’s index entry",
+      "publisher": "Reuters via Investing.com",
+      "date": "2026-12-08",
+      "url": "https://www.investing.com/news/stock-market-news/exclusivefive-us-state-leaders-want-to-delay-anthropicsindex-entry-citing-spacex-volatility-5073100",
+      "kind": "article",
+      "party": "press"
+    },
+    "nscale-construction": {
+      "title": "Nscale to pause West Virginia construction over financing delays",
+      "publisher": "Reuters via Investing.com",
+      "date": "2026-12-09",
+      "url": "https://www.investing.com/news/stock-market-news/nscale-to-temporarily-pause-work-at-west-virginia-ai-campus-over-financing-delays-5077953",
+      "kind": "article",
+      "party": "press"
+    },
+    "terawulf-closing": {
+      "title": "Form 8-K, closing of Raylan Finance secured notes",
+      "publisher": "TeraWulf",
+      "date": "2026-12-28",
+      "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm",
+      "kind": "filing",
+      "party": "company"
+    },
+    "terawulf-pricing": {
+      "title": "Pricing of $5.25 billion of notes for the Kentucky campus",
+      "publisher": "TeraWulf",
+      "date": "2026-12-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/tectonic-exx991pressreleas.htm",
+      "kind": "filing",
+      "party": "company"
+    },
+    "oracle-abilene": {
+      "title": "Second quarter FY 2027 results and completion of the Abilene campus",
+      "publisher": "Oracle",
+      "date": "2026-12-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+      "kind": "filing",
+      "party": "company"
+    },
+    "openai-revenue-ft": {
+      "title": "OpenAI revenue growth and the pressure to improve efficiency",
+      "publisher": "Financial Times",
+      "date": "2026-12-28",
+      "url": "https://www.ft.com/content/2041badc-7d50-419d-aa76-fa40c01d530a",
+      "kind": "article",
+      "party": "press"
+    },
+    "openai-revenue-summary": {
+      "title": "Reporting on OpenAI’s growth and Greg Brockman’s message to staff",
+      "publisher": "SiliconANGLE",
+      "date": "2026-12-28",
+      "url": "https://siliconangle.com/2026/12/28/stalled-growth-and-soaring-costs-reportedly-threaten-openais-1t-ipo-plan/",
+      "kind": "article",
+      "party": "press"
+    },
+    "openai-confidential-filing": {
+      "title": "OpenAI confirms confidential submission of draft S-1",
+      "publisher": "OpenAI",
+      "date": "2026-06-08",
+      "url": "https://openai.com/index/openai-submits-confidential-s-1/",
+      "kind": "company_statement",
+      "party": "company"
+    },
+    "openai-ads": {
+      "title": "Ad policies, December edition and history of changes",
+      "publisher": "OpenAI",
+      "date": "2026-12-21",
+      "url": "https://openai.com/policies/ad-policies/",
+      "kind": "company_policy",
+      "party": "company"
+    },
+    "openai-work-usage": {
+      "title": "Enterprise AI use and the gap between firms",
+      "publisher": "OpenAI",
+      "date": "2026-12-15",
+      "url": "https://openai.com/index/enterprise-ai-in-2027/",
+      "kind": "company_report",
+      "party": "company"
+    },
+    "challenger-job-cuts": {
+      "title": "November 2026 job cuts and hiring plans",
+      "publisher": "Challenger, Gray & Christmas",
+      "date": "2026-12-03",
+      "url": "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf",
+      "kind": "company_report",
+      "party": "company",
+      "pdf_pages": 15
+    },
+    "stanford-jobs": {
+      "title": "AI Economic Indicators, December monthly update",
+      "publisher": "Stanford Digital Economy Lab",
+      "date": "2026-12-17",
+      "url": "https://digitaleconomy.stanford.edu/app/uploads/2026/12/AIEI_MU_Dec26.pdf",
+      "kind": "research_paper",
+      "party": "academic",
+      "pdf_pages": 1
+    },
+    "crs-hiring": {
+      "title": "Impacts of AI on Labor Markets As of 2026, IN12772",
+      "publisher": "Congressional Research Service via EveryCRSReport",
+      "date": "2026-12-29",
+      "url": "https://www.everycrsreport.com/reports/IN12772.html",
+      "kind": "government_publication",
+      "party": "government"
+    },
+    "glioma-readers": {
+      "title": "Bidirectional human-AI collaboration in brain tumour assessment",
+      "publisher": "James K. Ruffle and colleagues, Nature Communications",
+      "date": "2026-12-10",
+      "url": "https://www.nature.com/articles/s41467-026-79653-9",
+      "kind": "research_paper",
+      "party": "academic"
+    },
+    "ecmwf-forecast": {
+      "title": "AIFS-SUBS, ECMWF’s first machine-learning model for sub-seasonal forecasts",
+      "publisher": "European Centre for Medium-Range Weather Forecasts",
+      "date": "2026-12-04",
+      "url": "https://www.ecmwf.int/en/about/media-centre/news/2026/aifs-subs-ecmwfs-first-machine-learning-model-sub-seasonal-forecasts",
+      "kind": "research_report",
+      "party": "independent"
+    },
+    "hinton-abc": {
+      "title": "This Week interview with Geoffrey Hinton, aired 27 December",
+      "publisher": "ABC News",
+      "date": "2026-12-30",
+      "url": "https://abcnews.com/Politics/week-transcript-12-27-26-geoffrey-hinton-sen/story?id=139074509",
+      "kind": "article",
+      "party": "press"
     }
   },
   "sentences": {
@@ -2761,6 +3294,13 @@
               "locator": "p. 8, Conjecture verification by experimentation, four early examples"
             }
           ]
+        },
+        {
+          "q": "Did doctors help the model read brain scans too?",
+          "a": "Yes. Doctors’ input raised the model’s balanced accuracy from 82.4% to 84.2%. That measure weights correct predictions equally across scans with and without contrast enhancement.",
+          "for": "",
+          "source_id": "glioma-readers",
+          "locator": "Abstract, Figure 1 and Table 1, randomised crossover reader study"
         }
       ],
       "bullets": [
@@ -3050,6 +3590,20 @@
               "locator": "p. 12, Rederivation, recovering the central claim and the supporting claims"
             }
           ]
+        },
+        {
+          "q": "How good was the cheaper six-week forecast?",
+          "a": "It used about one two-hundredth of the energy per run. In weeks five and six it ran cooler than the physics model. ECMWF blamed drift towards the older climate in the training data.",
+          "for": "",
+          "source_id": "ecmwf-forecast",
+          "locator": "Energy per 46-day run and limitations in weeks five and six"
+        },
+        {
+          "q": "How did 32 agents compare with one on 68 maths problems?",
+          "a": "At the same budget, 32 agents solved 25% against 21% for one agent. The median single run lasted three weeks. The group solved every problem the single agent did. A computer could check the proofs.",
+          "for": "",
+          "source_id": "epoch-maths-swarms",
+          "locator": "Figure 2, equal budgets, and discussion of previously unpublished results"
         }
       ],
       "check": {
@@ -3293,6 +3847,22 @@
           "source_id": "anthropic-conjectures-pdf",
           "pdf_page": 19,
           "locator": "p. 19, Discussion, which models produced the tested and untested examples"
+        },
+        {
+          "q": "Did AI eliminate 20,992 US jobs in November?",
+          "a": "Employers cited AI when announcing that many cuts. The count does not tell us which plans went ahead or what employers would have done without AI.",
+          "for": "",
+          "source_id": "challenger-job-cuts",
+          "locator": "Reasons for announced cuts in November",
+          "pdf_page": 3
+        },
+        {
+          "q": "Which young workers saw the larger fall in employment?",
+          "a": "Among 22- to 25-year-olds, employment fell 4.2% in the most AI-exposed jobs against 1.3% in the least exposed. The comparison cannot isolate how much of the difference AI caused.",
+          "for": "",
+          "source_id": "stanford-jobs",
+          "locator": "Early-career employment, ADP payroll sample",
+          "pdf_page": 1
         }
       ],
       "connects": [
@@ -3448,6 +4018,19 @@
             "start": 177,
             "end": 204
           }
+        },
+        {
+          "q": "How could the same tool help a scam operation and a person trying to escape it?",
+          "a": "A worker forced to take part in fraud also used ChatGPT to look for help. The case shows why it matters whether the person typing can refuse an order.",
+          "for": "",
+          "source_id": "cambodia-scam-compound",
+          "locator": "The worker’s account and exchanges recovered from his drive",
+          "also": [
+            {
+              "source_id": "scam-drive-evidence",
+              "locator": "Forensic analysis of the drive and reporting methods"
+            }
+          ]
         }
       ],
       "connects": [
@@ -4014,6 +4597,20 @@
             "start": 717,
             "end": 777
           }
+        },
+        {
+          "q": "How could employment fall without more layoffs?",
+          "a": "Suppose ten people leave a team and the company replaces only six. Employment falls by four even if nobody was dismissed. The congressional review found evidence of slower hiring in some occupations.",
+          "for": "",
+          "source_id": "crs-hiring",
+          "locator": "Figure 1 and evidence on hiring and early careers"
+        },
+        {
+          "q": "Who should have to show a model does more good than harm?",
+          "a": "Hinton would put that burden on the developer before release. In the same interview he called for a ban on open weights. He left the test for each use open.",
+          "for": "",
+          "source_id": "hinton-abc",
+          "locator": "Interview with George Stephanopoulos, the FDA analogy and open weights"
         }
       ],
       "bullets": [
@@ -4312,6 +4909,13 @@
             "start": 777,
             "end": 844
           }
+        },
+        {
+          "q": "Does 76% of enterprise output mean agents did 76% of the work?",
+          "a": "OpenAI counted units of model output in a sample of its enterprise customers and classified them by product. The study did not measure completed work or hours saved.",
+          "for": "",
+          "source_id": "openai-work-usage",
+          "locator": "Agentic adoption and the product classification used in the sample"
         }
       ],
       "connects": [
@@ -4535,6 +5139,13 @@
             "start": 563,
             "end": 595
           }
+        },
+        {
+          "q": "What happened to jobseekers recruited for Russia’s war?",
+          "a": "Only in part. Anthropic found indications that at least 15 travelled to Russia. It could not confirm that they had joined the armed forces.",
+          "for": "",
+          "source_id": "deceptive-recruitment",
+          "locator": "Overview of the operation and assessment of the outcomes"
         }
       ],
       "bullets": [
@@ -8766,6 +9377,22 @@
             1
           ]
         }
+      ],
+      "questions_add": [
+        {
+          "q": "Is routing a customer’s task to Claude the same as training Grok?",
+          "a": "No. Grok Bot could pay Claude to complete a task and return the answer. To show that Grok learned from it, you would have to trace that answer into a training run.",
+          "for": "",
+          "source_id": "spacex-grok-report",
+          "locator": "October, Grok Bot handing tasks to Claude"
+        },
+        {
+          "q": "Has Anthropic ever said commercial interests affected a cutoff?",
+          "a": "Yes. In June 2025 Jared Kaplan linked Windsurf’s loss of direct access to the prospect of OpenAI buying it. With computing time scarce, he preferred customers likely to stay.",
+          "for": "",
+          "source_id": "windsurf-access",
+          "locator": "Kaplan on scarce capacity and a prospective sale to OpenAI"
+        }
       ]
     },
     "leadership-tension.s01": {
@@ -8885,6 +9512,39 @@
             "start": 531,
             "end": 594
           }
+        },
+        {
+          "q": "Was Anthropic acting in its own interest in the Grok dispute?",
+          "a": "Selective access serves two interests. Selling Claude to SpaceX engineers brings in revenue. Helping Grok compete on coding could cost Anthropic customers. Enforcing an existing rule could also explain the split. The outcome alone cannot establish motive.",
+          "for": "",
+          "source_id": "spacex-grok-report",
+          "locator": "November memo, restoration and reported audit right",
+          "also": [
+            {
+              "source_id": "anthropic-commercial-terms",
+              "locator": "§§B, D.4 and I.3, customer rights, restrictions and suspension"
+            }
+          ]
+        },
+        {
+          "q": "What would show whether Anthropic treated a rival differently?",
+          "a": "Compare two customers collecting similar volumes of answers for the same purpose under the same terms. Did each get the same warning, audit and chance to restore access? Published policies and a few disputes tell us little about customers who received an exception.",
+          "for": "",
+          "source_id": "anthropic-commercial-terms",
+          "locator": "§§B, D.4 and I.3, customer rights, restrictions and suspension",
+          "also": [
+            {
+              "source_id": "spacex-grok-report",
+              "locator": "November memo, restoration and reported audit right"
+            }
+          ]
+        },
+        {
+          "q": "Did joining the Nasdaq-100 raise money for Anthropic?",
+          "a": "The index change gives funds that track it a reason to buy shares. Purchases of existing shares pay the seller. They do not put that purchase price into the company’s bank account.",
+          "for": "",
+          "source_id": "nasdaq-100-inclusion",
+          "locator": "Annual reconstitution and effective trading date"
         }
       ],
       "bullets": [
@@ -8907,6 +9567,9 @@
             1
           ]
         }
+      ],
+      "notes_first": [
+        "leadership-tension.s01#windsurf-sale"
       ]
     },
     "leadership-tension.s02": {
@@ -9010,6 +9673,36 @@
             "start": 3453,
             "end": 3577
           }
+        },
+        {
+          "q": "Who actually cut off access to Claude?",
+          "a": "In January Musk said Anthropic had cut off xAI. In November, Musk says, he ordered the suspension at SpaceX and Tesla. The Times also attributes the November order to company leadership. It says Anthropic complained first.",
+          "for": "",
+          "source_id": "musk-xai-access",
+          "locator": "Musk on coding ability and loss of access at xAI",
+          "also": [
+            {
+              "source_id": "kay-grok-clarification",
+              "locator": "The November decision and who regained access"
+            },
+            {
+              "source_id": "musk-grok-reply",
+              "locator": "Coding examples, data rights and restoration of access"
+            }
+          ]
+        },
+        {
+          "q": "Who got Claude back?",
+          "a": "Musk says he restored access within days and Tesla later signed a long-term deal. The Times says some SpaceX engineers regained access while Grok trainers remained excluded.",
+          "for": "",
+          "source_id": "kay-grok-clarification",
+          "locator": "The November decision and who regained access",
+          "also": [
+            {
+              "source_id": "musk-grok-reply",
+              "locator": "Coding examples, data rights and restoration of access"
+            }
+          ]
         }
       ],
       "connects": [
@@ -9175,6 +9868,32 @@
             "start": 633,
             "end": 717
           }
+        },
+        {
+          "q": "Does Musk’s figure of 130 trillion tokens settle how much Claude mattered?",
+          "a": "No. Musk estimated tokens, or units of text. The Times counted coding examples. One example can contain thousands of tokens. A small dataset could matter for one skill. Compare runs with and without it to find out.",
+          "for": "",
+          "source_id": "musk-grok-reply",
+          "locator": "Coding examples, data rights and restoration of access",
+          "also": [
+            {
+              "source_id": "spacex-grok-report",
+              "locator": "Coding project, target and count attributed to one person"
+            }
+          ]
+        },
+        {
+          "q": "Why did Musk raise the question of who owns the work?",
+          "a": "He said engineers need to be free to reuse their own work after running it through several AI tools. That concern also affects customers who never train a model.",
+          "for": "",
+          "source_id": "musk-grok-reply",
+          "locator": "Coding examples, data rights and restoration of access",
+          "also": [
+            {
+              "source_id": "anthropic-commercial-terms",
+              "locator": "§§B, D.4 and I.3, customer rights, restrictions and suspension"
+            }
+          ]
         }
       ],
       "connects": [
@@ -9358,6 +10077,20 @@
             "start": 594,
             "end": 627
           }
+        },
+        {
+          "q": "How much was Anthropic prepared to pay SpaceX?",
+          "a": "Up to $120.5 billion through 2029 under several computing contracts. Anthropic expected about $3.1 billion a month once all capacity arrived. Its prospectus sets out cancellation rights. A ceiling on future spending tells us neither how much changed hands nor what the companies agreed about training Grok.",
+          "for": "",
+          "source_id": "anthropic-ipo-prospectus",
+          "locator": "Infrastructure Service Arrangements, SpaceXAI",
+          "pdf_page": 191,
+          "also": [
+            {
+              "source_id": "spacex-compute",
+              "locator": "Colossus 1 and use of capacity for Claude"
+            }
+          ]
         }
       ],
       "check": {
@@ -9724,6 +10457,30 @@
           "for": "",
           "source_id": "schiff-blackburn-privacy",
           "locator": "Questions 13 and 14, observation beyond the task and proactive disclosures"
+        },
+        {
+          "q": "Could OpenAI still test Claude after Anthropic cut access?",
+          "a": "Anthropic said it would keep allowing benchmarking and safety evaluations. It objected to OpenAI staff using its coding tools ahead of GPT-5. OpenAI said its use was standard practice.",
+          "for": "",
+          "source_id": "openai-claude-access",
+          "locator": "Company statements about coding tools and the testing exception"
+        },
+        {
+          "q": "Could a safety agreement also hurt paying customers?",
+          "a": "Subscribers in Buist say that if competitors agreed to improve their models more slowly, the same price would buy less. Anthropic disputes both the agreement and the injury. A court would need to distinguish joint restraint from similar decisions made independently.",
+          "for": "",
+          "source_id": "buist-dismissal",
+          "locator": "PDF p. 7, description of the alleged agreement",
+          "also": [
+            {
+              "source_id": "buist-dismissal",
+              "locator": "PDF p. 14, parallel conduct and independent decisions"
+            },
+            {
+              "source_id": "buist-docket",
+              "locator": "Entries 58–61 and 68, motions and consolidated opposition"
+            }
+          ]
         }
       ],
       "connects": [
@@ -9774,6 +10531,7 @@
         }
       ],
       "notes_first": [
+        "collective-action.s03#buist-claim",
         "collective-action.s03#assessors"
       ]
     },
@@ -9925,6 +10683,19 @@
             {
               "source_id": "enjoy-device-checks",
               "locator": "Did it get accounts banned?, lack of a confirmed link"
+            }
+          ]
+        },
+        {
+          "q": "If customers own Claude’s answers, can they use them to train a rival?",
+          "a": "Anthropic’s standard commercial terms give customers rights to inputs and outputs. A separate clause restricts access to build competing products, including training a competing model, unless Anthropic approves. SpaceX’s negotiated terms are private. The public rule alone cannot establish a breach.",
+          "for": "",
+          "source_id": "anthropic-commercial-terms",
+          "locator": "§§B, D.4 and I.3, customer rights, restrictions and suspension",
+          "also": [
+            {
+              "source_id": "musk-grok-reply",
+              "locator": "Coding examples, data rights and restoration of access"
             }
           ]
         }
@@ -12669,6 +13440,15 @@
             3
           ]
         }
+      ],
+      "questions_add": [
+        {
+          "q": "What was MiniMax waiting for before sharing M4 weights?",
+          "a": "It wanted internal and external safety evaluations first. It hoped to finish within weeks.",
+          "for": "",
+          "source_id": "minimax-m4",
+          "locator": "What’s Next, evaluation before publication of weights"
+        }
       ]
     },
     "release-and-use-delays.s02": {
@@ -13880,6 +14660,7 @@
         }
       ],
       "notes_first": [
+        "evaluator-access.s01#assessment-disclosure",
         "evaluator-access.s01#metr-records",
         "evaluator-access.s01#count-audits",
         "evaluator-access.s01#request",
@@ -13963,6 +14744,13 @@
           "for": "",
           "source_id": "metr-anthropic-alignment",
           "locator": "Overview, primary assessment window, models studied and summary of findings"
+        },
+        {
+          "q": "How often did independent assessors publish their own accounts?",
+          "a": "In 35 of 135 cases AVERI found a substantive account from the assessor. The other 100 may include rigorous work that outsiders cannot check.",
+          "for": "",
+          "source_id": "averi-assessments",
+          "locator": "Executive summary, disclosure by assessors and coverage beyond models"
         }
       ],
       "check": {
@@ -14387,6 +15175,13 @@
             "start": 2914,
             "end": 3008
           }
+        },
+        {
+          "q": "Did MiniMax build its own faster processor?",
+          "a": "Engineers chose the architecture. The team reports a layout and tests on programmable hardware. It has yet to show how a manufactured chip would perform or how much time the model saved.",
+          "for": "",
+          "source_id": "minimax-chip-design",
+          "locator": "ChipGPT case study, layout and hardware validation"
         }
       ],
       "connects": [
@@ -17499,7 +18294,16 @@
           "oa-safeguards.s01"
         ],
         "text": "OpenAI proposes limits on how smart superintelligence becomes compared with people. It also wants developers to show their safeguards are good enough before AI passes each new level of capability."
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Could the Commerce Secretary stop the industry under S. 5953?",
+          "a": "No. Section 6 requires written findings about a specific national security risk and likely harm. Each order lasts at most 30 days.",
+          "for": "",
+          "source_id": "s5953",
+          "locator": "§§3 and 6, notification, temporary orders and judicial review"
+        }
+      ]
     },
     "safety-thresholds.s02": {
       "commentary": "A lab that has used up a fixed computing allowance must wait before it can run more experiments. Under Amodei’s other option, it can proceed once it shows that its safeguards match the next model’s abilities. On 30 December he put the two ideas together. Anthropic would support a law tying the amount of computing power available for AI research to the lab’s security standards. The same budget can still produce different results. Chinchilla and Gopher used the same amount of computing power to train, and Chinchilla did better on a range of tasks.",
@@ -18275,6 +19079,13 @@
           "for": "",
           "source_id": "metr-long-tasks-2025",
           "locator": "Opening results and method, timing the human experts and estimating 50% reliability"
+        },
+        {
+          "q": "Can the same Astra model land on both sides of a test threshold?",
+          "a": "On this test a threshold of 90% would separate two configurations of the same Astra model. ARC Prize measured 83% with its standard software and 100% with the provider’s adapter at the same reasoning setting.",
+          "for": "",
+          "source_id": "arc-astra-harness",
+          "locator": "Semi-private scores for version 3 at maximum reasoning effort"
         }
       ],
       "notes_first": [
@@ -18661,6 +19472,14 @@
           "for": "policy",
           "source_id": "altman-federal-agency",
           "locator": "Principle 1, which companies and systems the agency would cover"
+        },
+        {
+          "q": "Could two models with the same test score face different rules?",
+          "a": "Yes, if the rule also counts the people a model can reach. India’s consultation asks about reach alongside capability, scale and compute. It also asks about testing before release or deployment.",
+          "for": "",
+          "source_id": "india-ai-paper",
+          "locator": "Questions 9, 10 and 13 on agency, oversight and frontier models",
+          "pdf_page": 17
         }
       ]
     },
@@ -18765,7 +19584,16 @@
           "oa-competition.s06"
         ],
         "text": "OpenAI wants many companies to succeed and says competition helps prevent a concentration of power. Its essay doesn’t discuss what rules would cost smaller companies."
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Could Mistral customers keep running a model if the hosted service changed?",
+          "a": "Yes, with downloaded weights, suitable hardware and permission under Mistral’s licence. A customer using only the API remains dependent on a supplier.",
+          "for": "",
+          "source_id": "mistral-five-release",
+          "locator": "Public preview, joint pretraining and Ecosystem Open Weight License"
+        }
+      ]
     },
     "frontier-scope.s04": {
       "commentary": "California’s SB 53 asks more of large developers than of smaller ones. Any lab that trains a foundation model above the law’s computing cutoff must report critical safety incidents involving its frontier models. Large developers must also publish and follow a safety framework. They must send state emergency officials summaries of their assessments of catastrophic risk from internal use. Those are due every three months, or on another reasonable schedule the company gives in writing. So a company outside the large group can still have a duty to report incidents.",
@@ -18950,6 +19778,15 @@
           "cites": [
             1
           ]
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Do California’s proposals draw the line in the same place?",
+          "a": "No. SB 11 focuses on systems that build more capable AI without human involvement. SB 21 would also reach some smaller, openly distributed models through requirements on large businesses.",
+          "for": "",
+          "source_id": "california-bills-opening",
+          "locator": "Descriptions of SB 6, SB 11 and SB 21"
         }
       ]
     },
@@ -19299,6 +20136,13 @@
             }
           ],
           "pdf_page": 34
+        },
+        {
+          "q": "What choice would families get under the Gemini settlement?",
+          "a": "The proposed order calls for a version of search without the AI features for children. It also addresses notice and parental consent when children’s information is collected.",
+          "for": "",
+          "source_id": "ftc-gemini",
+          "locator": "Complaint and proposed order, defaults, notice and parental choice"
         }
       ]
     },
@@ -20192,7 +21036,19 @@
           "oa-competition.s04"
         ],
         "text": "OpenAI says countries increasingly see the most capable AI as vital to their security and competitiveness. It also says they share an interest in developing superintelligence responsibly."
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Is China proposing rules for developing models as well as offering them?",
+          "a": "Yes. The first-reading account describes risk management throughout development and use. How the special rules would apply to internal training at a frontier lab remains open.",
+          "for": "",
+          "source_id": "china-ai-law-reading",
+          "locator": "First reading, scope of the six chapters and liability"
+        }
+      ],
+      "notes_first": [
+        "geopolitical-buffer.s01#china-first-reading"
+      ]
     },
     "geopolitical-buffer.s02": {
       "commentary": "In 2024 Amodei proposed that a coalition of democracies protect the most important AI technology and offer its benefits to countries that supported democratic aims. He warned that authoritarian governments could use AI for surveillance and coercion. Nvidia’s chief executive, Jensen Huang, also argued for US leadership in Senate testimony on 3 December. He wanted developers worldwide to build on US technology. He wanted the US to get the most advanced chips first, and in greater numbers than other countries. He also said that open models help researchers examine and improve AI, including its safety.",
@@ -20318,6 +21174,13 @@
               }
             }
           ]
+        },
+        {
+          "q": "Did NVIDIA claim tax relief on sales to Megaspeed?",
+          "a": "Senator Whitehouse asked for records tying particular sales to the deduction. Company-wide figures cannot settle it.",
+          "for": "",
+          "source_id": "nvidia-deduction",
+          "locator": "Letter to Jensen Huang, foreign sales and request for an itemised account"
         }
       ],
       "connects": [
@@ -20843,6 +21706,26 @@
             {
               "source_id": "amodei-security",
               "locator": "Paragraph 2, what happens to a lead if models or research can be stolen"
+            }
+          ]
+        },
+        {
+          "q": "Are laptop models eleven months behind today?",
+          "a": "That is a historical average. Epoch’s fitted gap for December was 16.2 months on its index. The numbers do not date the arrival of any one skill.",
+          "for": "",
+          "source_id": "epoch-laptop-gap",
+          "locator": "Trend estimates, under 40 billion parameters, average and December gaps"
+        },
+        {
+          "q": "Was the new DeepSeek model trained entirely on Chinese hardware?",
+          "a": "DeepSeek says the V4.1 Flash line used both NVIDIA chips and Ascend 950DT processors. It gives no breakdown. The December update also became available through Cloudflare.",
+          "for": "",
+          "source_id": "deepseek-december",
+          "locator": "14 December entry, joint training and update",
+          "also": [
+            {
+              "source_id": "cloudflare-deepseek",
+              "locator": "Availability and 28 December change of default"
             }
           ]
         }
@@ -21411,9 +22294,30 @@
               "locator": "Claude Code CLI, request metadata, context and observations on version 2.1.358"
             }
           ]
+        },
+        {
+          "q": "Did SpaceX use Claude to train Grok?",
+          "a": "The New York Times reports that it did. Staff compared answers, and three people said they sometimes fed Claude’s answers directly into Grok. Musk played down the number of Claude coding examples. Tesla engineers lost access too, but the reporting identifies SpaceX staff as the people training Grok.",
+          "for": "",
+          "source_id": "spacex-grok-report",
+          "locator": "Opening, interviews about Grok training and the November suspension",
+          "also": [
+            {
+              "source_id": "musk-grok-reply",
+              "locator": "Coding examples, data rights and restoration of access"
+            }
+          ]
+        },
+        {
+          "q": "How many examples did the coding project collect?",
+          "a": "One person told the Times the team aimed for a million examples and stopped at 100,000. That count concerns collection. It leaves open how many examples went into training, how often the team used them and whether they improved Grok.",
+          "for": "",
+          "source_id": "spacex-grok-report",
+          "locator": "Coding project, target and count attributed to one person"
         }
       ],
       "notes_first": [
+        "fn-5.s01#grok-examples",
         "fn-5.s01#hidden-markers"
       ]
     },
@@ -22449,6 +23353,19 @@
               "pdf_page": 20
             }
           ]
+        },
+        {
+          "q": "Who borrowed the $5.25 billion for the Kentucky campus?",
+          "a": "A TeraWulf subsidiary issued the debt. Anthropic agreed to bear part of the annual interest. Financing a building years in advance creates an incentive to put it to use, but tells us little about the cost of any one delay.",
+          "for": "",
+          "source_id": "terawulf-closing",
+          "locator": "Item 1.01, completion of the offering and use of proceeds",
+          "also": [
+            {
+              "source_id": "terawulf-pricing",
+              "locator": "Pricing announcement, allocation of the 10.25% coupon"
+            }
+          ]
         }
       ],
       "check": {
@@ -22585,6 +23502,13 @@
               }
             }
           ]
+        },
+        {
+          "q": "Why did Nscale pause construction in West Virginia?",
+          "a": "Nscale cited financing. Amodei describes waiting for safety work. A slowdown alone cannot distinguish the two.",
+          "for": "",
+          "source_id": "nscale-construction",
+          "locator": "Company statement on the financing pause"
         }
       ],
       "bullets": [
@@ -23883,6 +24807,15 @@
           "cites": [
             2
           ]
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Did Mercor admit distilling models?",
+          "a": "No. Mercor acknowledged a security incident and said some customers paused projects. It separately denied distilling models for Chinese labs. Evidence of the breach does not resolve the second claim.",
+          "for": "",
+          "source_id": "mercor-review",
+          "locator": "Separate accounts of the distillation allegation and security incident"
         }
       ]
     },
@@ -26743,6 +27676,19 @@
           "for": "",
           "source_id": "ico-dots",
           "locator": "Statement on Dots, control for the wider public and voluntary reporting"
+        },
+        {
+          "q": "Does Grok let rivals do what SpaceX reportedly did?",
+          "a": "SpaceX’s own published policy bars distilling outputs and using the service to develop products that compete with it. A company can want to learn from rivals while stopping them learning from it.",
+          "for": "",
+          "source_id": "grok-use-policy",
+          "locator": "Restrictions on developing competing products and distilling outputs",
+          "also": [
+            {
+              "source_id": "spacex-grok-report",
+              "locator": "Opening, interviews about Grok training and the November suspension"
+            }
+          ]
         }
       ],
       "check": {
@@ -26785,6 +27731,7 @@
         "text": "Amodei also writes about all three. He discusses commercial competition, the US staying ahead of its autocratic adversaries, and how one company acting unsafely can put the public at risk."
       },
       "notes_first": [
+        "oa-competition.s01#grok-terms",
         "oa-competition.s01#bystanders"
       ]
     },
@@ -26811,6 +27758,7 @@
         }
       ],
       "notes_first": [
+        "oa-competition.s02#whatsapp-rivals",
         "oa-competition.s02#local-copy",
         "oa-competition.s02#dec1",
         "oa-competition.s02#r8-1"
@@ -26888,6 +27836,20 @@
             "start": 2326,
             "end": 2443
           }
+        },
+        {
+          "q": "Can a messaging platform decide which AI assistants reach customers?",
+          "a": "The UK ordered Meta to give rivals terms at least as good as those other WhatsApp Business customers had on 8 December. The interim order still allows fees.",
+          "for": "",
+          "source_id": "cma-whatsapp-access",
+          "locator": "Decision to impose interim measures, 14 December"
+        },
+        {
+          "q": "Can OpenAI decline an ad because it competes with OpenAI?",
+          "a": "Its ad policy reserves that discretion. The change log dates it to September. The December update concerned placement around sensitive topics and destination restrictions. Neither entry identifies an ad it actually refused.",
+          "for": "",
+          "source_id": "openai-ads",
+          "locator": "Change log, versions 1.6 and 1.8"
         }
       ],
       "connects": [
@@ -27246,6 +28208,26 @@
               "locator": "First two paragraphs, the two versions of Gemini 4 and what Google found"
             }
           ]
+        },
+        {
+          "q": "Did a court decide the labs colluded?",
+          "a": "No such ruling appears in the December record. All four labs moved to dismiss. The subscribers filed their response on 28 December.",
+          "for": "",
+          "source_id": "buist-record",
+          "locator": "Docket history, 28 December, entry 68",
+          "also": [
+            {
+              "source_id": "buist-docket",
+              "locator": "Entries 58–61 and 68, motions and consolidated opposition"
+            }
+          ]
+        },
+        {
+          "q": "What could the US and China agree to check?",
+          "a": "H.R. 11406 proposes common tests, independent audits, compliance checks, incident reports and a hotline for emergencies.",
+          "for": "",
+          "source_id": "hr11406",
+          "locator": "§§2–3, proposed talks, common testing and incident notification"
         }
       ],
       "check": {
@@ -27499,6 +28481,19 @@
               "locator": "Advancing Commitment 1, minimum internal standards by 31 January 2027"
             }
           ]
+        },
+        {
+          "q": "Can developers use OpenAI to train a substitute?",
+          "a": "OpenAI restricts that use but permits evaluation and benchmarking within limits. In April Musk answered “partly” when pressed about distilling OpenAI models. The current wording alone cannot tell us which terms applied to that earlier work.",
+          "for": "",
+          "source_id": "openai-training-policy",
+          "locator": "Training and developing models, 21 October change effective 20 November",
+          "also": [
+            {
+              "source_id": "musk-openai-testimony",
+              "locator": "Exchange about validation and distillation under cross-examination"
+            }
+          ]
         }
       ]
     },
@@ -27543,6 +28538,7 @@
         }
       ],
       "notes_first": [
+        "oa-competition.s06#cursor-reversal",
         "oa-competition.s06#uneven-access",
         "oa-competition.s06#dec1",
         "oa-competition.s06#r8-2",
@@ -27728,6 +28724,32 @@
           "for": "",
           "source_id": "anthropic-expanding-safeguards",
           "locator": "What about our own work?, why internal research models are exempt"
+        },
+        {
+          "q": "Did SpaceX ownership mean Cursor had to lose its models?",
+          "a": "Anthropic promised more capacity. OpenAI announced a cutoff, extended access, then agreed in December to keep supplying the product under stronger conditions. The same change of owner produced different decisions. Both companies could still sell models to Cursor’s users.",
+          "for": "",
+          "source_id": "openai-cursor-terms",
+          "locator": "28 August notice and updates of 12 November and 2 December",
+          "also": [
+            {
+              "source_id": "brown-cursor",
+              "locator": "Continuing and expanding support for Cursor"
+            }
+          ]
+        },
+        {
+          "q": "Why would chip ownership matter to a model library?",
+          "a": "NVIDIA could influence which chips work most easily with models on Hugging Face. US senators sought scrutiny. The EU took on the review on 21 December.",
+          "for": "",
+          "source_id": "eu-hugging-face",
+          "locator": "Commission to assess the proposed acquisition of Hugging Face by NVIDIA",
+          "also": [
+            {
+              "source_id": "senate-hugging-face",
+              "locator": "Concerns about hardware, rival models and access to distribution"
+            }
+          ]
         }
       ],
       "other_essay": {
@@ -30437,6 +31459,19 @@
           "for": "",
           "source_id": "openai-safety-cases-december",
           "locator": "Introduction, Control Room and approval before a research job can run"
+        },
+        {
+          "q": "What might OpenAI do with computing time it saved?",
+          "a": "Brockman reportedly urged staff to free capacity for revenue-generating work. This identifies a commercial incentive. The reported message gives no basis for assigning that motive to a particular safety pause.",
+          "for": "",
+          "source_id": "openai-revenue-ft",
+          "locator": "Report on revenue and message to staff",
+          "also": [
+            {
+              "source_id": "openai-revenue-summary",
+              "locator": "Account of the Financial Times reporting on Brockman’s message"
+            }
+          ]
         }
       ],
       "connects": [
@@ -32573,6 +33608,19 @@
           "start": 2326,
           "end": 2443
         }
+      },
+      {
+        "id": "oa-competition.s02#whatsapp-rivals",
+        "heading": "Britain orders interim access for rival assistants",
+        "text": "On 14 December the UK competition authority ordered Meta to offer rival assistants terms at least as favourable as those other WhatsApp Business customers had on 8 December.",
+        "tells": "Even a capable rival can depend on a larger firm for a way to reach customers.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "cma-whatsapp-access",
+        "locator": "Interim measures, access and fees"
       }
     ],
     "oa-competition.s05": [
@@ -32677,6 +33725,19 @@
         ],
         "source_id": "anthropic-expanding-safeguards",
         "locator": "What about our own work?, why internal research models are exempt"
+      },
+      {
+        "id": "oa-competition.s06#cursor-reversal",
+        "heading": "Cursor users kept a choice of OpenAI models after a new agreement",
+        "text": "OpenAI initially planned to end access after SpaceX bought Cursor. It agreed to continue under new protections for model use and outputs.",
+        "tells": "The number of suppliers matters alongside who can negotiate access to them.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "openai-cursor-terms",
+        "locator": "28 August notice and updates of 12 November and 2 December"
       }
     ],
     "oa-limits.s01": [
@@ -34667,6 +35728,19 @@
         ],
         "source_id": "metr-anthropic-alignment",
         "locator": "Overview, primary assessment window, models studied and summary of findings"
+      },
+      {
+        "id": "evaluator-access.s01#assessment-disclosure",
+        "heading": "Many assessors give no public account of their work",
+        "text": "AVERI found no substantive public account by the assessor in 100 of 135 publicly documented assessments.",
+        "tells": "Independent access leaves open whether outsiders can learn how the evaluator reached a conclusion.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "averi-assessments",
+        "locator": "Executive summary, disclosure by assessors and coverage beyond models"
       }
     ],
     "fn-8.s01": [
@@ -35663,6 +36737,19 @@
         ],
         "source_id": "ico-dots",
         "locator": "Statement on Dots, control for the wider public and voluntary reporting"
+      },
+      {
+        "id": "oa-competition.s01#grok-terms",
+        "heading": "SpaceX restricts what competitors may learn from Grok",
+        "text": "The rules bar using Grok to develop competing products and distilling its outputs.",
+        "tells": "A supplier and a buyer can want different rules even when they are the same firm.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "grok-use-policy",
+        "locator": "Restrictions on developing competing products and distilling outputs"
       }
     ],
     "geopolitical-buffer.s02": [
@@ -35975,6 +37062,19 @@
           "start": 531,
           "end": 594
         }
+      },
+      {
+        "id": "leadership-tension.s01#windsurf-sale",
+        "heading": "A potential sale changed whom Anthropic wanted to serve",
+        "text": "Jared Kaplan linked access for Windsurf to scarce computing capacity and the possibility that OpenAI would buy it.",
+        "tells": "Restricting access can cost a sale today while protecting a business advantage tomorrow. Foregone revenue alone cannot show how much a lab sacrificed for safety.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "windsurf-access",
+        "locator": "Kaplan on scarce capacity and a prospective sale to OpenAI"
       }
     ],
     "safety-levers.s05": [
@@ -36625,6 +37725,19 @@
         ],
         "source_id": "fmf-progress-december",
         "locator": "Advancing Commitments 2 – 4, internal assurance teams, outside assessments and board review"
+      },
+      {
+        "id": "collective-action.s03#buist-claim",
+        "heading": "Subscribers allege that coordinated delays hurt them",
+        "text": "The plaintiffs argue that slower improvements would raise the price paid for a given quality of service. Anthropic says public statements on safety do not show an agreement to restrict supply.",
+        "tells": "What firms actually agreed to do matters to the case for voluntary cooperation.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "buist-dismissal",
+        "locator": "PDF p. 7, description of the alleged agreement"
       }
     ],
     "fn-5.s01": [
@@ -36640,6 +37753,19 @@
         ],
         "source_id": "shihipar-resellers",
         "locator": "30 June reply, purpose of the March experiment and announced rollback"
+      },
+      {
+        "id": "fn-5.s01#grok-examples",
+        "heading": "The Times reports that SpaceX trained Grok on Claude answers",
+        "text": "Reporters distinguish comparing two answers from putting Claude’s examples into training. They cite three people for direct use of answers. One source puts the number collected for a coding project at 100,000.",
+        "tells": "Protecting a lead also involves what rivals can learn through ordinary access to a finished model.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "spacex-grok-report",
+        "locator": "Opening, interviews about Grok training and the November suspension"
       }
     ],
     "civil-liability.s02": [
@@ -36656,6 +37782,21 @@
         "source_id": "boswell-complaint",
         "locator": "p. 34, ¶¶159–170 on pp. 34–36, proposed classes and exclusions",
         "pdf_page": 34
+      }
+    ],
+    "geopolitical-buffer.s01": [
+      {
+        "id": "geopolitical-buffer.s01#china-first-reading",
+        "heading": "China is considering a national AI law",
+        "text": "The draft described at first reading would cover risk over the life of an AI system. The summary leaves its special thresholds unspecified.",
+        "tells": "The comparison between US and Chinese rules can change during the legislative process.",
+        "status": "stated",
+        "bears": "background",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "china-ai-law-reading",
+        "locator": "First reading, scope of the six chapters and liability"
       }
     ]
   },
@@ -36717,7 +37858,13 @@
     "boswell-claude-2026-12-30": "The proposed classes turn three technical questions about the same update into different claims about who was affected.",
     "openai-fleets-2026-09-10": "The company put a number on the return to a particular kind of research. It first allowed 64 agents at once, then 2,048.",
     "openai-safety-cases-2026-12-22": "The company reports separate counts for suspected problems with a model and failures of its safeguards.",
-    "contested-safety-reviews-2026-12-16": "The declarations give outside reviewers specific questions to check against records. The companies contest the accounts."
+    "contested-safety-reviews-2026-12-16": "The declarations give outside reviewers specific questions to check against records. The companies contest the accounts.",
+    "spacex-claude-grok-2026-11": "Musk and the Times agree on who ordered the November pause. The question is why it happened and which work could resume.",
+    "buist-opposition-2026-12-28": "Subscribers and Anthropic give different accounts of what the companies agreed to do.",
+    "china-ai-law-reading-2026-12-28": "China is considering a national law covering development and use. Its account of the bill leaves the thresholds open.",
+    "crs-hiring-2026-12-29": "Firms can shrink a workforce by hiring fewer people. A count of announced redundancies would miss that change.",
+    "cambodia-scam-compound-2026-12-31": "Reporters examined records from a single workplace where AI helped both the operation and a worker escaping it.",
+    "averi-assessments-2026-12-21": "Giving an evaluator access and allowing that evaluator to publish an account are two separate decisions."
   },
   "timeline_lead": {
     "event_id": "amodei-security-2026-12-30",
@@ -45068,6 +46215,1309 @@
       "context": [
         "oa-benefits.s02"
       ]
+    },
+    {
+      "id": "windsurf-claude-2025-06-05",
+      "start": "2025-06-05",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Anthropic and Windsurf",
+      "title": "Jared Kaplan explains why Windsurf lost direct access to two Claude models",
+      "text": "Windsurf said it had to find other providers for two versions of Claude Sonnet. Anthropic cofounder Jared Kaplan said computing capacity was scarce and he wanted lasting customers. He specifically cited reports that OpenAI might buy Windsurf.",
+      "limit": "The sale was a prospect when Kaplan spoke. His explanation concerns this customer and this decision.",
+      "sources": [
+        {
+          "source_id": "windsurf-access",
+          "locator": "Kaplan on scarce capacity and a prospective sale to OpenAI"
+        }
+      ],
+      "sentences": [
+        "leadership-tension.s01"
+      ],
+      "context": [
+        "oa-competition.s02"
+      ]
+    },
+    {
+      "id": "openai-claude-2025-08-02",
+      "start": "2025-08-02",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "policy",
+      "actor": "Anthropic and OpenAI",
+      "title": "Anthropic leaves a testing exception when it cuts OpenAI’s access to Claude",
+      "text": "Anthropic said OpenAI staff used Claude coding tools before the launch of GPT-5 in breach of its terms. OpenAI described its use as standard practice. Anthropic said it would still permit benchmarking and safety evaluations.",
+      "limit": "The public statements give the companies’ positions. They do not settle which particular uses the contract permitted.",
+      "sources": [
+        {
+          "source_id": "openai-claude-access",
+          "locator": "Company statements about coding tools and the testing exception"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s05"
+      ],
+      "context": [
+        "collective-action.s03"
+      ]
+    },
+    {
+      "id": "anthropic-xai-cutoff-2026-01",
+      "start": "2026-01",
+      "end": "",
+      "public": "2026-01-15",
+      "planned": false,
+      "kind": "action",
+      "actor": "Anthropic and xAI",
+      "title": "Musk says Anthropic cut xAI off from Claude",
+      "text": "On 15 January Musk said xAI had lost access and praised Claude’s coding ability. The New York Times later described an internal January memo in which xAI cofounder Tony Wu attributed the cutoff to Anthropic.",
+      "limit": "Neither source gives the precise day access stopped. A separate interruption in November came on orders from Musk’s side.",
+      "sources": [
+        {
+          "source_id": "musk-xai-access",
+          "locator": "Musk on coding ability and loss of access at xAI"
+        },
+        {
+          "source_id": "spacex-grok-report",
+          "locator": "January memo from Tony Wu and restoration in April"
+        }
+      ],
+      "sentences": [
+        "fn-5.s01"
+      ],
+      "context": [
+        "leadership-tension.s02"
+      ]
+    },
+    {
+      "id": "musk-openai-testimony-2026-04-30",
+      "start": "2026-04-30",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Elon Musk",
+      "title": "Musk answers a question under oath about using OpenAI models at xAI",
+      "text": "Under cross-examination Musk described checking one model against another as common practice. Asked about distillation from OpenAI, he said it happened in part.",
+      "limit": "The exchange concerned OpenAI. It cannot establish how xAI used Claude, how much data it kept or what changed in Grok.",
+      "sources": [
+        {
+          "source_id": "musk-openai-testimony",
+          "locator": "Exchange about validation and distillation under cross-examination"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s01"
+      ],
+      "context": [
+        "fn-5.s01"
+      ]
+    },
+    {
+      "id": "claude-colossus-2026-05-06",
+      "start": "2026-05-06",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "agreement",
+      "actor": "Anthropic and SpaceX",
+      "title": "Anthropic buys computing capacity from the company behind Grok",
+      "text": "Anthropic announced it would use SpaceX’s Colossus 1 data centre to increase capacity for Claude. The Times reported that many engineers regained access to Claude in April, around the time of the first lease.",
+      "limit": "The public announcement covers computing capacity. It gives no right to use Claude to train Grok and does not establish that the lease secured renewed access.",
+      "sources": [
+        {
+          "source_id": "spacex-compute",
+          "locator": "Colossus 1 and use of capacity for Claude"
+        },
+        {
+          "source_id": "spacex-grok-report",
+          "locator": "April lease and restoration of access for many engineers"
+        }
+      ],
+      "sentences": [
+        "leadership-tension.s02"
+      ],
+      "context": [
+        "oa-competition.s01"
+      ]
+    },
+    {
+      "id": "cursor-spacex-2026-08-28",
+      "start": "2026-08-28",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "OpenAI and Anthropic",
+      "title": "Two suppliers respond differently to SpaceX buying Cursor",
+      "text": "On 28 August OpenAI proposed ending access on 12 November, citing concerns about contract compliance. Anthropic cofounder Tom Brown said the next day that Anthropic would increase computing support for Cursor.",
+      "limit": "OpenAI proposed a future cutoff. Users still had access. The announcements concern a product for developers, with no public permission to train Grok on its answers.",
+      "sources": [
+        {
+          "source_id": "openai-cursor-terms",
+          "locator": "28 August notice and updates of 12 November and 2 December"
+        },
+        {
+          "source_id": "brown-cursor",
+          "locator": "Continuing and expanding support for Cursor"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s06"
+      ],
+      "context": [
+        "competition-mechanism.s08"
+      ]
+    },
+    {
+      "id": "grok-build-agreement-2026-12-02",
+      "start": "2026-12-02",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "agreement",
+      "actor": "OpenAI and SpaceX",
+      "title": "A new agreement keeps OpenAI models in Grok Build",
+      "text": "After a temporary extension, OpenAI said it had agreed stronger protections for model use and outputs with SpaceX. Developers could keep using OpenAI models in Grok Build, formerly Cursor.",
+      "limit": "OpenAI did not publish the detailed conditions. A deal to serve developers leaves the rules on using their results for training as a separate question.",
+      "sources": [
+        {
+          "source_id": "openai-cursor-terms",
+          "locator": "28 August notice and updates of 12 November and 2 December"
+        },
+        {
+          "source_id": "openai-training-policy",
+          "locator": "Training and developing models, 21 October change effective 20 November"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s05"
+      ],
+      "context": [
+        "leadership-tension.s01"
+      ]
+    },
+    {
+      "id": "spacexai-commitments-2026-11-18",
+      "start": "2026-11-18",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Anthropic",
+      "title": "Anthropic’s final prospectus lists the terms of its SpaceXAI contracts",
+      "text": "Agreements signed or amended from May to October could cost Anthropic up to $120.5 billion through 2029. The prospectus puts monthly fees at about $3.1 billion once all capacity arrives. After initial periods ending in January and March 2027, either side can give 90 days’ notice.",
+      "limit": "The total is a ceiling. Anthropic expected full delivery in December. The prospectus records those terms, without confirming delivery or a particular payment.",
+      "sources": [
+        {
+          "source_id": "anthropic-ipo-prospectus",
+          "locator": "Infrastructure Service Arrangements, SpaceXAI",
+          "pdf_page": 191
+        }
+      ],
+      "sentences": [
+        "leadership-tension.s04"
+      ],
+      "context": [
+        "oa-competition.s01"
+      ]
+    },
+    {
+      "id": "spacex-claude-grok-2026-11",
+      "start": "2026-11",
+      "end": "",
+      "public": "2026-12-30",
+      "planned": false,
+      "kind": "action",
+      "actor": "SpaceX, Tesla and Anthropic",
+      "title": "SpaceX suspends Claude access amid a dispute over training Grok",
+      "text": "The New York Times reports that SpaceX staff used Claude answers to train Grok, sometimes feeding answers directly into the model. It says Anthropic complained and SpaceX leadership suspended access. Tesla engineers lost access too. Musk says he ordered the pause in a dispute over rights to work that AI tools had touched.",
+      "limit": "The Times cites internal messages for the suspension and unnamed people for the training. Musk played down the number of coding examples. The training records, private contracts and any measured effect on Grok remain unavailable.",
+      "sources": [
+        {
+          "source_id": "spacex-grok-report",
+          "locator": "Opening, interviews about Grok training and the November suspension"
+        },
+        {
+          "source_id": "musk-grok-reply",
+          "locator": "Coding examples, data rights and restoration of access"
+        },
+        {
+          "source_id": "kay-grok-clarification",
+          "locator": "The November decision and who regained access"
+        },
+        {
+          "source_id": "spacex-grok-report",
+          "locator": "November memo, restoration and reported audit right"
+        },
+        {
+          "source_id": "anthropic-commercial-terms",
+          "locator": "§§B, D.4 and I.3, customer rights, restrictions and suspension"
+        },
+        {
+          "source_id": "anthropic-ipo-prospectus",
+          "locator": "Infrastructure Service Arrangements, SpaceXAI",
+          "pdf_page": 191
+        },
+        {
+          "source_id": "spacex-grok-original",
+          "locator": "Original publication of the same reporting"
+        }
+      ],
+      "sentences": [
+        "fn-5.s01",
+        "leadership-tension.s01",
+        "collective-action.s04"
+      ],
+      "context": [
+        "oa-competition.s02"
+      ]
+    },
+    {
+      "id": "musk-claude-response-2026-12-30",
+      "start": "2026-12-30",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Elon Musk and Grace Kay",
+      "title": "Musk disputes the account of the cutoff and downplays Claude’s role",
+      "text": "Musk compared the number of Claude coding examples with about 130 trillion tokens used to train Grok. He argued that running company work through an AI tool cannot give its provider ownership of that work. Reporter Grace Kay replied that her story had attributed the November suspension to executive leadership after Anthropic complained.",
+      "limit": "An example can contain many tokens. The figures cannot be divided to get a share of training. Ownership of a document and permission to train a competing model are separate questions.",
+      "sources": [
+        {
+          "source_id": "musk-grok-reply",
+          "locator": "Coding examples, data rights and restoration of access"
+        },
+        {
+          "source_id": "kay-grok-clarification",
+          "locator": "The November decision and who regained access"
+        },
+        {
+          "source_id": "spacex-grok-report",
+          "locator": "Coding project, target and count attributed to one person"
+        },
+        {
+          "source_id": "anthropic-commercial-terms",
+          "locator": "§§B, D.4 and I.3, customer rights, restrictions and suspension"
+        }
+      ],
+      "sentences": [
+        "leadership-tension.s03"
+      ],
+      "context": [
+        "oa-competition.s04"
+      ]
+    },
+    {
+      "id": "buist-opposition-2026-12-28",
+      "start": "2026-12-28",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "Subscribers, Anthropic, OpenAI, Google and SpaceXAI",
+      "title": "Subscribers defend their allegation that four labs agreed to slow development",
+      "text": "Subscribers in Buist v. Anthropic argue that the labs agreed to slow improvements and made subscriptions worse value. They cite responses to Amodei’s September essay. All four defendants moved to dismiss on 11 December. The subscribers filed a joint response to those motions on 28 December.",
+      "limit": "Anthropic says the public comments are consistent with independent decisions and that subscribers failed to show injury. The filings establish a dispute. They do not establish an agreement, an overcharge or a ruling on the merits.",
+      "sources": [
+        {
+          "source_id": "buist-record",
+          "locator": "Docket history, 28 December, entry 68"
+        },
+        {
+          "source_id": "buist-dismissal",
+          "locator": "PDF p. 7, description of the alleged agreement"
+        },
+        {
+          "source_id": "buist-dismissal",
+          "locator": "PDF p. 14, parallel conduct and independent decisions"
+        },
+        {
+          "source_id": "buist-docket",
+          "locator": "Entries 58–61 and 68, motions and consolidated opposition"
+        }
+      ],
+      "sentences": [
+        "collective-action.s03"
+      ],
+      "context": [
+        "oa-competition.s05"
+      ]
+    },
+    {
+      "id": "china-ai-law-reading-2026-12-28",
+      "start": "2026-12-28",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "policy",
+      "actor": "China’s National People’s Congress Standing Committee",
+      "title": "China’s draft AI law reaches its first reading",
+      "text": "The State Council submitted an 81-article bill. Xinhua describes different rules by category and risk, special provisions for key AI, safety duties across the life of a system and liability for violations. The draft also promotes development and international cooperation.",
+      "limit": "First reading leaves the text open to change. The published summary gives no capability cutoff for the special rules.",
+      "sources": [
+        {
+          "source_id": "china-ai-law-reading",
+          "locator": "First reading, scope of the six chapters and liability"
+        }
+      ],
+      "sentences": [
+        "geopolitical-buffer.s01"
+      ],
+      "context": [
+        "oa-competition.s03"
+      ]
+    },
+    {
+      "id": "shanghai-ai-plan-2026-12-29",
+      "start": "2026-12-29",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "policy",
+      "actor": "Shanghai Municipal Government",
+      "title": "Shanghai sets targets for agents and robots",
+      "text": "A municipal plan issued on 14 December and published on 29 December calls for agent adoption in 85% of priority areas and 20,000 robots in real settings by 2028. It also encourages research on larger models and joint design of chips and models.",
+      "limit": "These are city targets. The document does not say that the systems have been deployed.",
+      "sources": [
+        {
+          "source_id": "shanghai-ai-plan",
+          "locator": "General requirements, 2028 targets and foundations for larger models"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s03"
+      ],
+      "context": [
+        "geopolitical-buffer.s02"
+      ]
+    },
+    {
+      "id": "hr11406-2026-12-14",
+      "start": "2026-12-14",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "policy",
+      "actor": "US House of Representatives",
+      "title": "A US bill proposes a hotline and shared testing arrangements with China",
+      "text": "H.R. 11406 would direct the State Department to seek talks with China about tests, independent audits, reports of serious incidents and ways to check compliance. The sponsors also propose a direct line for catastrophic AI incidents.",
+      "limit": "The bill was introduced and referred to committee. A US proposal to negotiate tells us nothing about what China would accept.",
+      "sources": [
+        {
+          "source_id": "hr11406",
+          "locator": "§§2–3, proposed talks, common testing and incident notification"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s04"
+      ],
+      "context": [
+        "geopolitical-buffer.s03"
+      ]
+    },
+    {
+      "id": "s5953-2026-12-14",
+      "start": "2026-12-14",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "policy",
+      "actor": "US Senate",
+      "title": "Senators propose temporary orders to stop specific high-risk work",
+      "text": "S. 5953 would require covered developers to report at least quarterly, including on unreleased models, and give notice of acute risks within 72 hours. On written national security findings the Commerce Secretary could stop specified training, deployment or access for up to 30 days at a time.",
+      "limit": "The bill permits judicial review. Continuing beyond 120 days requires a timely court application that remains pending. It rules out general licensing under this power.",
+      "sources": [
+        {
+          "source_id": "s5953",
+          "locator": "§§3 and 6, notification, temporary orders and judicial review"
+        }
+      ],
+      "sentences": [
+        "safety-thresholds.s01"
+      ],
+      "context": [
+        "testing-and-auditing.s03"
+      ]
+    },
+    {
+      "id": "california-bills-opening-2026-12-07",
+      "start": "2026-12-07",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "policy",
+      "actor": "California state senators",
+      "title": "California senators introduce different tests for when to stop work",
+      "text": "The opening slate includes SB 6 on continuing work despite a foreseeable loss of control, SB 11 on temporarily stopping AI systems from independently building more advanced AI, and SB 21 on outside review of models used by large businesses.",
+      "limit": "The bills are separate proposals. The announcement does not establish passage.",
+      "sources": [
+        {
+          "source_id": "california-bills-opening",
+          "locator": "Descriptions of SB 6, SB 11 and SB 21"
+        }
+      ],
+      "sentences": [
+        "federal-floor.s01"
+      ],
+      "context": [
+        "safety-thresholds.s01"
+      ]
+    },
+    {
+      "id": "india-ai-paper-2026-12-24",
+      "start": "2026-12-24",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "policy",
+      "actor": "India’s Ministry of Electronics and Information Technology",
+      "title": "India asks which models should face mandatory tests",
+      "text": "A consultation asks whether capability, scale, computing power or reach should trigger special duties for frontier and general-purpose models. It also asks when agents should seek confirmation and how users could revoke permission.",
+      "limit": "The questions invite comment. They set no binding threshold.",
+      "sources": [
+        {
+          "source_id": "india-ai-paper",
+          "locator": "Questions 9, 10 and 13 on agency, oversight and frontier models",
+          "pdf_page": 17
+        },
+        {
+          "source_id": "india-ai-consultation",
+          "locator": "Public consultation, closing date"
+        }
+      ],
+      "sentences": [
+        "frontier-scope.s02"
+      ],
+      "context": [
+        "safety-thresholds.s01"
+      ]
+    },
+    {
+      "id": "japan-ai-bill-2026-12-25",
+      "start": "2026-12-25",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "policy",
+      "actor": "Prime Minister of Japan",
+      "title": "Japan’s prime minister calls for a bill on provider duties",
+      "text": "The prime minister asked the responsible minister to accelerate work on amending the AI Act for the next ordinary session of the Diet. The instruction names safety measures and reporting of serious incidents.",
+      "limit": "This is an instruction to prepare legislation. It leaves enforcement powers and the reporting threshold to the legislative process.",
+      "sources": [
+        {
+          "source_id": "japan-ai-bill",
+          "locator": "Final instruction on provider duties and the next Diet session",
+          "pdf_page": 1
+        }
+      ],
+      "sentences": [
+        "legislative-commitment.s01"
+      ],
+      "context": [
+        "oa-competition.s04"
+      ]
+    },
+    {
+      "id": "dma-cloud-2026-12-08",
+      "start": "2026-12-08",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "European Commission",
+      "title": "EU designates Amazon and Microsoft as gatekeepers for AWS and Azure",
+      "text": "The European Commission found that Amazon and Microsoft controlled important routes to cloud customers. It gave them six months to meet the Digital Markets Act obligations for those services, citing barriers to switching providers.",
+      "limit": "The decision covers cloud infrastructure. It does not guarantee that customers can move any particular trained model to another provider.",
+      "sources": [
+        {
+          "source_id": "dma-cloud",
+          "locator": "Findings on switching and next steps for AWS and Azure"
+        }
+      ],
+      "sentences": [
+        "frontier-scope.s03"
+      ],
+      "context": [
+        "oa-competition.s06"
+      ]
+    },
+    {
+      "id": "cma-whatsapp-access-2026-12-14",
+      "start": "2026-12-14",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "UK Competition and Markets Authority",
+      "title": "A UK interim order protects access to WhatsApp for rival AI assistants",
+      "text": "The authority ordered Meta to let rival assistants and agents deliver messages to UK WhatsApp users. Their terms, including fees, must be at least as favourable as the terms other business customers had on 8 December.",
+      "limit": "The order applies during an investigation. The authority has yet to decide whether Meta abused a dominant position.",
+      "sources": [
+        {
+          "source_id": "cma-whatsapp-access",
+          "locator": "Decision to impose interim measures, 14 December"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s02"
+      ],
+      "context": [
+        "frontier-scope.s03"
+      ]
+    },
+    {
+      "id": "eu-hugging-face-2026-12-21",
+      "start": "2026-12-21",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "European Commission and US senators",
+      "title": "The EU and US senators scrutinise NVIDIA’s proposed purchase of Hugging Face",
+      "text": "The European Commission took responsibility for reviewing the acquisition after a referral from NVIDIA. Four US senators asked the Justice Department to investigate whether control over a major site for distributing models could favour NVIDIA’s own hardware and models.",
+      "limit": "European review still requires formal notification and clearance. The senators’ questions establish neither a violation nor a decision by US authorities.",
+      "sources": [
+        {
+          "source_id": "eu-hugging-face",
+          "locator": "Commission to assess the proposed acquisition of Hugging Face by NVIDIA"
+        },
+        {
+          "source_id": "senate-hugging-face",
+          "locator": "Concerns about hardware, rival models and access to distribution"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s06"
+      ],
+      "context": [
+        "frontier-scope.s03"
+      ]
+    },
+    {
+      "id": "ny-data-centres-2026-12-23",
+      "start": "2026-12-23",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "law",
+      "actor": "New York State",
+      "title": "New York signs a data centre law that makes power costs a public question",
+      "text": "New York enacted chapter 595 on permits for large data centres. It provides for a pause on new environmental approvals and a separate utility service class so the costs of supplying these facilities can be identified.",
+      "limit": "The sponsor described the community protections the next day. The law concerns facilities in New York. It does not set a national ceiling on training.",
+      "sources": [
+        {
+          "source_id": "ny-data-centres",
+          "locator": "Chapter 595, actions on A.11560 and provisions on service classification"
+        },
+        {
+          "source_id": "ny-governor-agreement",
+          "locator": "24 December, separate utility rates and community benefits"
+        }
+      ],
+      "sentences": [
+        "federal-floor.s03"
+      ],
+      "context": [
+        "safety-thresholds.s01"
+      ]
+    },
+    {
+      "id": "nvidia-deduction-2026-12-23",
+      "start": "2026-12-23",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "US Senator Sheldon Whitehouse",
+      "title": "A senator asks whether tax relief rewarded sensitive chip sales",
+      "text": "In a letter dated 22 December, Whitehouse asked NVIDIA whether it had claimed deductions for foreign sales to Megaspeed and affiliates. He cited reports that chips reached China despite export restrictions.",
+      "limit": "NVIDIA’s company-wide tax benefit cannot tell us how much, if any, came from those sales. The letter asks for records.",
+      "sources": [
+        {
+          "source_id": "nvidia-deduction",
+          "locator": "Letter to Jensen Huang, foreign sales and request for an itemised account"
+        }
+      ],
+      "sentences": [
+        "geopolitical-buffer.s02"
+      ],
+      "context": [
+        "oa-competition.s03"
+      ]
+    },
+    {
+      "id": "challenger-job-cuts-2026-12-03",
+      "start": "2026-12-03",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Challenger, Gray & Christmas",
+      "title": "US employers cite AI in 28% of November job cuts they announced",
+      "text": "The outplacement firm counted 75,321 announced cuts, including 20,992 attributed to AI. Employers had cited AI for 1,265 in October.",
+      "limit": "An announcement records a plan and the reason an employer gave. Some jobs disappear through reduced hiring, without a redundancy announcement.",
+      "sources": [
+        {
+          "source_id": "challenger-job-cuts",
+          "locator": "Reasons for announced cuts in November",
+          "pdf_page": 3
+        }
+      ],
+      "sentences": [
+        "personal-motivation.s03"
+      ],
+      "context": [
+        "oa-benefits.s01"
+      ]
+    },
+    {
+      "id": "stanford-jobs-2026-12-17",
+      "start": "2026-12-17",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Stanford Digital Economy Lab",
+      "title": "Young workers lose ground faster in occupations more exposed to AI",
+      "text": "Among 22- to 25-year-olds in the payroll sample, employment fell 4.2% over the year to November in the most AI-exposed jobs and 1.3% in the least exposed.",
+      "limit": "The researchers followed a sample of firms in ADP records. The occupations differ in ways besides their exposure to AI.",
+      "sources": [
+        {
+          "source_id": "stanford-jobs",
+          "locator": "Early-career employment, ADP payroll sample",
+          "pdf_page": 1
+        }
+      ],
+      "sentences": [
+        "personal-motivation.s03"
+      ],
+      "context": [
+        "oa-competition.s02"
+      ]
+    },
+    {
+      "id": "crs-hiring-2026-12-29",
+      "start": "2026-12-29",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Congressional Research Service",
+      "title": "US researchers distinguish slower hiring from a surge of layoffs",
+      "text": "The congressional review found a US layoff and discharge rate between 0.9% and 1.2% since early 2021. It identified studies reporting weaker hiring or job finding in some exposed occupations, especially for people starting out.",
+      "limit": "National averages can conceal large effects in individual jobs. The review did not attribute the whole hiring slowdown to AI.",
+      "sources": [
+        {
+          "source_id": "crs-hiring",
+          "locator": "Figure 1 and evidence on hiring and early careers"
+        },
+        {
+          "source_id": "stanford-jobs",
+          "locator": "Early-career employment, ADP payroll sample",
+          "pdf_page": 1
+        },
+        {
+          "source_id": "challenger-job-cuts",
+          "locator": "Reasons for announced cuts in November",
+          "pdf_page": 3
+        }
+      ],
+      "sentences": [
+        "risk-is-shaped.s02"
+      ],
+      "context": [
+        "oa-competition.s02"
+      ]
+    },
+    {
+      "id": "glioma-readers-2026-12-10",
+      "start": "2026-12-10",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "James K. Ruffle and colleagues",
+      "title": "Radiologists and an AI system improve each other’s readings of tumour scans",
+      "text": "Eleven radiologists assessed 564 brain tumour cases. With AI assistance their balanced accuracy in predicting contrast enhancement rose from 69.8% to 74.3%. Time per report fell from 45.6 to 30.6 seconds. Radiologist input also improved the model’s score.",
+      "limit": "The experiment tested a particular image-reading task. It did not measure changes in treatment decisions, recovery or survival.",
+      "sources": [
+        {
+          "source_id": "glioma-readers",
+          "locator": "Abstract, Figure 1 and Table 1, randomised crossover reader study"
+        }
+      ],
+      "sentences": [
+        "personal-motivation.s01"
+      ],
+      "context": [
+        "oa-benefits.s01"
+      ]
+    },
+    {
+      "id": "ecmwf-forecast-2026-12-04",
+      "start": "2026-12-04",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "European Centre for Medium-Range Weather Forecasts",
+      "title": "European forecasters start live experimental AI forecasts six weeks ahead",
+      "text": "ECMWF reports that a 46-day forecast used about one two-hundredth of the energy needed by its comparable physics-based run. It published forecast charts and weights.",
+      "limit": "The AI forecast was cooler than the physics forecast in weeks five and six. The energy comparison covers a forecast run, leaving training out.",
+      "sources": [
+        {
+          "source_id": "ecmwf-forecast",
+          "locator": "Energy per 46-day run and limitations in weeks five and six"
+        }
+      ],
+      "sentences": [
+        "personal-motivation.s02"
+      ],
+      "context": [
+        "oa-benefits.s01"
+      ]
+    },
+    {
+      "id": "hinton-abc-2026-12-27",
+      "start": "2026-12-27",
+      "end": "",
+      "public": "2026-12-30",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Geoffrey Hinton",
+      "title": "Hinton argues for a burden of proof before release",
+      "text": "On ABC, Hinton compared releasing an AI system to marketing a medicine. He wanted large developers to have to show that the benefits outweigh the harms before release. He also advocated banning open weights.",
+      "limit": "This was an interview proposal. Hinton gave no operational test for comparing benefits and harms across users.",
+      "sources": [
+        {
+          "source_id": "hinton-abc",
+          "locator": "Interview with George Stephanopoulos, the FDA analogy and open weights"
+        }
+      ],
+      "sentences": [
+        "risk-is-shaped.s02"
+      ],
+      "context": [
+        "safety-thresholds.s01"
+      ]
+    },
+    {
+      "id": "ftc-gemini-2026-12-16",
+      "start": "2026-12-16",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "agreement",
+      "actor": "US Federal Trade Commission and Google",
+      "title": "Google agrees to a $1 billion settlement over Gemini and children’s privacy",
+      "text": "The FTC alleged that Google enabled Gemini services for children under 13 without adequate notice or parental consent. The proposed order includes a civil penalty and a way for parents and schools to choose search without the chatbot features.",
+      "limit": "The complaint sets out allegations. A settlement agreement does not decide every disputed fact at trial.",
+      "sources": [
+        {
+          "source_id": "ftc-gemini",
+          "locator": "Complaint and proposed order, defaults, notice and parental choice"
+        }
+      ],
+      "sentences": [
+        "civil-liability.s01"
+      ],
+      "context": [
+        "oa-benefits.s04"
+      ]
+    },
+    {
+      "id": "cambodia-scam-compound-2026-12-31",
+      "start": "2026-12-31",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Associated Press and FRONTLINE",
+      "title": "AI helped a scam operation and a worker who escaped it",
+      "text": "Journalists examined a copy of a drive that a worker took when he escaped. The recovered conversations show use of ChatGPT and Gemini in the fraud operation. The worker described turning to ChatGPT for help getting out.",
+      "limit": "The drive held more than 250,000 files, including ordinary files and messages. That figure is neither a count of AI conversations nor a measure of how common such use is.",
+      "sources": [
+        {
+          "source_id": "cambodia-scam-compound",
+          "locator": "The worker’s account and exchanges recovered from his drive"
+        },
+        {
+          "source_id": "scam-drive-evidence",
+          "locator": "Forensic analysis of the drive and reporting methods"
+        }
+      ],
+      "sentences": [
+        "personal-motivation.s04"
+      ],
+      "context": [
+        "oa-benefits.s04"
+      ]
+    },
+    {
+      "id": "deceptive-recruitment-2026-12-15",
+      "start": "2026-12-15",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "Anthropic, OpenAI and Meta",
+      "title": "Three companies disrupt deceptive recruitment for Russia’s war",
+      "text": "Anthropic said it, OpenAI and Meta had each found and disrupted activity targeting foreign jobseekers. Anthropic reported evidence suggesting at least 15 people travelled to Russia.",
+      "limit": "Anthropic could not confirm whether those travellers enlisted. A count of suspended accounts would not tell us how many people were protected.",
+      "sources": [
+        {
+          "source_id": "deceptive-recruitment",
+          "locator": "Overview of the operation and assessment of the outcomes"
+        }
+      ],
+      "sentences": [
+        "safety-levers.s02"
+      ],
+      "context": [
+        "oa-competition.s04"
+      ]
+    },
+    {
+      "id": "mercor-review-2026-12-17",
+      "start": "2026-12-17",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Mercor",
+      "title": "Mercor confirms a breach and temporary pauses in customer projects",
+      "text": "Mercor said it contained unauthorised activity affecting part of its infrastructure within 24 hours. It said it and several customers temporarily paused a small share of projects while reviewing security.",
+      "limit": "The supplier did not name those customers or document completed restarts in this update. It separately denied creating training data for Chinese labs from other labs’ models.",
+      "sources": [
+        {
+          "source_id": "mercor-review",
+          "locator": "Separate accounts of the distillation allegation and security incident"
+        }
+      ],
+      "sentences": [
+        "software-dependencies.s01"
+      ],
+      "context": [
+        "fn-5.s01"
+      ]
+    },
+    {
+      "id": "averi-assessments-2026-12-21",
+      "start": "2026-12-21",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "AVERI",
+      "title": "Outside assessors gave no substantive public account in 100 of 135 cases",
+      "text": "AVERI reviewed publicly documented assessments from April to September. In 74% of them the assessor published no substantive account of its own. Only seven addressed anything beyond a model, such as a lab’s use of agents or its safety case.",
+      "limit": "Work can be rigorous and confidential. The absence of a public account limits what outsiders can check.",
+      "sources": [
+        {
+          "source_id": "averi-assessments",
+          "locator": "Executive summary, disclosure by assessors and coverage beyond models"
+        }
+      ],
+      "sentences": [
+        "evaluator-access.s01"
+      ],
+      "context": [
+        "embedded-evaluators.s02"
+      ]
+    },
+    {
+      "id": "arc-astra-harness-2026-12-11",
+      "start": "2026-12-11",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "test",
+      "actor": "ARC Prize",
+      "title": "The same Astra model scores 83% or 100% with different software around it",
+      "text": "On the semi-private ARC-AGI-3 tasks, GPT-6.3 Astra at maximum reasoning effort scored 83% with the standard setup and 100% with the provider’s adapter.",
+      "limit": "These are scores for two ways to run one model on one set of interactive tasks. They do not give a general measure of human ability.",
+      "sources": [
+        {
+          "source_id": "arc-astra-harness",
+          "locator": "Semi-private scores for version 3 at maximum reasoning effort"
+        }
+      ],
+      "sentences": [
+        "capability-measurement.s01"
+      ],
+      "context": [
+        "oa-measurement.s02"
+      ]
+    },
+    {
+      "id": "epoch-maths-swarms-2026-12-16",
+      "start": "2026-12-16",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "test",
+      "actor": "Epoch AI",
+      "title": "Teams and individual agents tackle the same mathematics problems",
+      "text": "On 68 FrontierMath Erdős problems, a group of 32 GPT-6.2 Astra agents solved 25% and a single agent solved 21% at the same budget. The median single run lasted three weeks. The study also reports six previously unpublished results checked in Lean.",
+      "limit": "The researchers could automatically check proposed proofs. The result cannot tell us whether teams would be as effective on research with slow or ambiguous feedback.",
+      "sources": [
+        {
+          "source_id": "epoch-maths-swarms",
+          "locator": "Figure 2, equal budgets, and discussion of previously unpublished results"
+        }
+      ],
+      "sentences": [
+        "personal-motivation.s02"
+      ],
+      "context": [
+        "oa-reported-pause.s02"
+      ]
+    },
+    {
+      "id": "epoch-laptop-gap-2026-12-22",
+      "start": "2026-12-22",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "test",
+      "actor": "Epoch AI",
+      "title": "Epoch estimates the lag for open models that fit on a laptop",
+      "text": "From January 2024, the fitted trend for open models under 40 billion parameters reached previous frontier scores an average of 11.2 months later. Epoch used a laptop with 48 GB of memory as its reference.",
+      "limit": "This is a historical average on a composite index. The fitted gap for December 2026 was 16.2 months. The gap for any particular risky capability could be different.",
+      "sources": [
+        {
+          "source_id": "epoch-laptop-gap",
+          "locator": "Trend estimates, under 40 billion parameters, average and December gaps"
+        }
+      ],
+      "sentences": [
+        "geopolitical-buffer.s05"
+      ],
+      "context": [
+        "frontier-scope.s03"
+      ]
+    },
+    {
+      "id": "minimax-m4-2026-12-04",
+      "start": "2026-12-04",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "release",
+      "actor": "MiniMax",
+      "title": "MiniMax makes publication of M4 weights conditional on checks",
+      "text": "MiniMax described a model with 2.74 trillion parameters and 66 billion active for each token. It said it intended to release the weights after internal and third-party safety evaluations.",
+      "limit": "The announcement documents a condition and an expected timetable. It does not establish when an evaluator finished or a download became available.",
+      "sources": [
+        {
+          "source_id": "minimax-m4",
+          "locator": "What’s Next, evaluation before publication of weights"
+        }
+      ],
+      "sentences": [
+        "release-and-use-delays.s01"
+      ],
+      "context": [
+        "geopolitical-buffer.s01"
+      ]
+    },
+    {
+      "id": "deepseek-december-2026-12-14",
+      "start": "2026-12-14",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "release",
+      "actor": "DeepSeek and Cloudflare",
+      "title": "DeepSeek publishes an update that a US cloud service can run",
+      "text": "DeepSeek released V4.1 Flash 1214 on its own services and put weights under the MIT licence. Cloudflare offered the model on Workers AI and scheduled requests using the older name to move to this version on 28 December.",
+      "limit": "DeepSeek reports using both NVIDIA and Ascend 950DT hardware for V4.1 Flash. It gives no share for either. Cloudflare’s timetable alone cannot establish when each customer switched.",
+      "sources": [
+        {
+          "source_id": "deepseek-december",
+          "locator": "14 December entry, joint training and update"
+        },
+        {
+          "source_id": "deepseek-december-weights",
+          "locator": "Licence for the repository and weights"
+        },
+        {
+          "source_id": "cloudflare-deepseek",
+          "locator": "Availability and 28 December change of default"
+        }
+      ],
+      "sentences": [
+        "geopolitical-buffer.s05"
+      ],
+      "context": [
+        "oa-competition.s03"
+      ]
+    },
+    {
+      "id": "mistral-five-release-2026-12-17",
+      "start": "2026-12-17",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "release",
+      "actor": "Mistral AI and NVIDIA",
+      "title": "Mistral offers two new models both as downloads and as a service",
+      "text": "Mistral released Nano and Flash in public preview. NVIDIA and Mistral shared the initial training, then Mistral completed post-training. Developers can download the weights under Mistral’s own licence.",
+      "limit": "The licence sets conditions on use. A downloadable model also requires enough hardware to run it. Neither fact determines whether it meets any proposed risk threshold.",
+      "sources": [
+        {
+          "source_id": "mistral-five-release",
+          "locator": "Public preview, joint pretraining and Ecosystem Open Weight License"
+        }
+      ],
+      "sentences": [
+        "frontier-scope.s03"
+      ],
+      "context": [
+        "oa-competition.s06"
+      ]
+    },
+    {
+      "id": "minimax-chip-design-2026-12-22",
+      "start": "2026-12-22",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "MiniMax and the ChipGPT team",
+      "title": "A chip design team uses AI to help turn a model idea into hardware",
+      "text": "MiniMax describes engineers choosing the architecture for an accelerator tailored to an AI calculation. The team used model assistance to produce a physical layout for a 55 nanometre process and tested the design on two programmable hardware platforms.",
+      "limit": "Testing a design on programmable hardware leaves open the performance, energy cost and yield of a manufactured chip.",
+      "sources": [
+        {
+          "source_id": "minimax-chip-design",
+          "locator": "ChipGPT case study, layout and hardware validation"
+        }
+      ],
+      "sentences": [
+        "recursive-speed-limit.s01"
+      ],
+      "context": [
+        "oa-competition.s03"
+      ]
+    },
+    {
+      "id": "mistral-credit-2026-12-15",
+      "start": "2026-12-15",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "agreement",
+      "actor": "Mistral AI, lenders and Bpifrance",
+      "title": "A French public guarantee supports €229 million of financing for Mistral",
+      "text": "Counsel for the lenders says the package will fund computing capacity at Les Ulis near Paris. Bpifrance provided cover through a state guarantee scheme.",
+      "limit": "A guarantee shifts some credit risk. It does not establish that the government paid out the loan value or that the facility had begun serving models.",
+      "sources": [
+        {
+          "source_id": "mistral-credit",
+          "locator": "The financing at Les Ulis and the Strategic Projects Guarantee"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s03"
+      ],
+      "context": [
+        "frontier-scope.s03"
+      ]
+    },
+    {
+      "id": "nasdaq-100-inclusion-2026-12-21",
+      "start": "2026-12-21",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "Nasdaq",
+      "title": "Anthropic enters the Nasdaq-100 after calls to wait",
+      "text": "Nasdaq scheduled Anthropic’s addition for the opening of trading on 21 December. Reuters reported that five state financial officials sought a delay, arguing that funds tracking the index would have to buy shares soon after the company went public.",
+      "limit": "An index change alters what funds tracking it hold. It does not itself raise money for Anthropic or show that investors changed a model decision.",
+      "sources": [
+        {
+          "source_id": "nasdaq-100-inclusion",
+          "locator": "Annual reconstitution and effective trading date"
+        },
+        {
+          "source_id": "index-delay-request",
+          "locator": "Request from five financial officials and concerns about volatility"
+        }
+      ],
+      "sentences": [
+        "leadership-tension.s01"
+      ],
+      "context": [
+        "oa-competition.s02"
+      ]
+    },
+    {
+      "id": "nscale-construction-2026-12-09",
+      "start": "2026-12-09",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "Nscale",
+      "title": "Nscale slows work on a West Virginia campus while seeking financing",
+      "text": "Nscale said construction at its Monarch site would pause while it completed financing. The site was intended to supply Anthropic. Anthropic’s prospectus says charges under its wider Nscale agreements accrue as capacity arrives and is accepted.",
+      "limit": "The contracts cover more than the reported interruption. No public record here ties the construction schedule to a safety decision at Anthropic.",
+      "sources": [
+        {
+          "source_id": "nscale-construction",
+          "locator": "Company statement on the financing pause"
+        },
+        {
+          "source_id": "anthropic-ipo-prospectus",
+          "locator": "Infrastructure Service Arrangements, Nscale",
+          "pdf_page": 191
+        }
+      ],
+      "sentences": [
+        "training-delay.s04"
+      ],
+      "context": [
+        "leadership-tension.s04"
+      ]
+    },
+    {
+      "id": "terawulf-closing-2026-12-28",
+      "start": "2026-12-28",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "agreement",
+      "actor": "TeraWulf and Anthropic",
+      "title": "TeraWulf closes a $5.25 billion financing with Anthropic sharing interest costs",
+      "text": "A TeraWulf subsidiary sold secured notes for three Kentucky data centre buildings under 20-year leases. TeraWulf said Anthropic would cover 1.6875 percentage points of the 10.25% annual interest rate.",
+      "limit": "The subsidiary issued the debt. The financing documents give no estimate of the cost of delaying any particular training run.",
+      "sources": [
+        {
+          "source_id": "terawulf-closing",
+          "locator": "Item 1.01, completion of the offering and use of proceeds"
+        },
+        {
+          "source_id": "terawulf-pricing",
+          "locator": "Pricing announcement, allocation of the 10.25% coupon"
+        }
+      ],
+      "sentences": [
+        "training-delay.s03"
+      ],
+      "context": [
+        "leadership-tension.s04"
+      ]
+    },
+    {
+      "id": "oracle-abilene-2026-12-14",
+      "start": "2026-12-14",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "Oracle",
+      "title": "Oracle finishes a gigawatt-scale computing campus early",
+      "text": "Oracle reported completing its Abilene campus ahead of schedule. It said faster delivery brought forward capital spending and it reported negative free cash flow of $24.4 billion for the quarter.",
+      "limit": "That cash figure covers the whole company. The filing does not attribute it to one facility or one customer.",
+      "sources": [
+        {
+          "source_id": "oracle-abilene",
+          "locator": "Second quarter release, capacity delivery and free cash flow"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s02"
+      ],
+      "context": [
+        "training-delay.s03"
+      ]
+    },
+    {
+      "id": "openai-revenue-ft-2026-12-28",
+      "start": "2026-12-28",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Financial Times",
+      "title": "OpenAI’s president reportedly urges staff to earn more from limited compute",
+      "text": "The Financial Times reported a push for revenue and efficiency at OpenAI. In a staff message described by the paper, Greg Brockman linked more efficient use of computers to the ability to devote more capacity to work that brings in revenue.",
+      "limit": "The message is reported by the newspaper. OpenAI confirmed submitting a confidential draft registration statement in June and left the timing of a listing open.",
+      "sources": [
+        {
+          "source_id": "openai-revenue-ft",
+          "locator": "Report on revenue and message to staff"
+        },
+        {
+          "source_id": "openai-revenue-summary",
+          "locator": "Account of the Financial Times reporting on Brockman’s message"
+        },
+        {
+          "source_id": "openai-confidential-filing",
+          "locator": "June announcement on filing and timing"
+        }
+      ],
+      "sentences": [
+        "oa-reported-pause.s01"
+      ],
+      "context": [
+        "leadership-tension.s04"
+      ]
+    },
+    {
+      "id": "openai-ads-2026-12-21",
+      "start": "2026-12-21",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "policy",
+      "actor": "OpenAI",
+      "title": "OpenAI updates where it will accept and show ads",
+      "text": "OpenAI clarified its rules for placing ads around sensitive health, legal and financial discussions. Its published history also records that in September it reserved the right to decline ads that conflict with its business interests or competitive position.",
+      "limit": "A written power to decline advertising is evidence about the rules for buying attention. It gives no count of rival ads declined and says nothing about the ranking of unpaid answers.",
+      "sources": [
+        {
+          "source_id": "openai-ads",
+          "locator": "Change log, versions 1.6 and 1.8"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s02"
+      ],
+      "context": [
+        "collective-action.s04"
+      ]
+    },
+    {
+      "id": "openai-work-usage-2026-12-15",
+      "start": "2026-12-15",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "OpenAI",
+      "title": "Agent products account for most of the output in OpenAI’s enterprise sample",
+      "text": "OpenAI says the share of output tokens from ChatGPT Work, Codex and Dots rose from 38% to 76% between May and November. Its report groups work by the product used.",
+      "limit": "A token is a unit of text or other model output. The figures cannot tell us the fraction of jobs completed, decisions delegated or hours saved.",
+      "sources": [
+        {
+          "source_id": "openai-work-usage",
+          "locator": "Agentic adoption and the product classification used in the sample"
+        }
+      ],
+      "sentences": [
+        "risk-is-shaped.s04"
+      ],
+      "context": [
+        "oa-benefits.s04"
+      ]
     }
   ],
   "events_revised": {
@@ -52107,6 +54557,7 @@
         "competition-mechanism.s01#steering"
       ],
       "leadership-tradeoff": [
+        "leadership-tension.s01#windsurf-sale",
         "leadership-tension.s01#r8-1",
         "leadership-tension.s01#1",
         "leadership-tension.s01#3",
@@ -52202,11 +54653,13 @@
         "civil-liability.s01#2"
       ],
       "geopolitical-objection": [
+        "geopolitical-buffer.s01#china-first-reading",
         "geopolitical-buffer.s01#r8-1",
         "geopolitical-buffer.s01#r8-2",
         "geopolitical-buffer.s02#end-of-race"
       ],
       "export-buffer": [
+        "fn-5.s01#grok-examples",
         "fn-5.s01#hidden-markers",
         "geopolitical-buffer.s04#gemini",
         "geopolitical-buffer.s04#dec1",
@@ -52236,6 +54689,7 @@
         "release-and-use-delays.s02#replace-test"
       ],
       "embedded-access-example": [
+        "evaluator-access.s01#assessment-disclosure",
         "evaluator-access.s01#metr-records",
         "evaluator-access.s01#request",
         "evaluator-access.s01#access-metr",
@@ -52478,6 +54932,8 @@
         "oa-reported-pause.s02#r8-3"
       ],
       "oa-competition-disperses-power": [
+        "oa-competition.s02#whatsapp-rivals",
+        "oa-competition.s06#cursor-reversal",
         "oa-competition.s02#r8-1",
         "oa-competition.s06#r8-2",
         "oa-competition.s06#r8-3",
@@ -52504,6 +54960,7 @@
         "oa-measurement.s03#dates"
       ],
       "oa-three-interests": [
+        "oa-competition.s01#grok-terms",
         "oa-competition.s01#bystanders",
         "oa-competition.s02#r8-1",
         "oa-competition.s03#r8-1",
@@ -52627,6 +55084,7 @@
         "safety-levers.s04#auditor-team"
       ],
       "voluntary-coordination": [
+        "collective-action.s03#buist-claim",
         "collective-action.s02#first-trial",
         "collective-action.s03#assessors",
         "collective-action.s03#1",
@@ -56162,6 +58620,15 @@
           "pair_ids": [
             "evaluator-policy>oa-monitorability"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "averi-assessments-2026-12-21",
+          "source_index": 0,
+          "text": "AVERI found that in most of the cases it studied the outside assessor published no substantive account. Access and the right to publish are separate questions.",
+          "pair_ids": [
+            "evaluator-policy>oa-monitorability"
+          ]
         }
       ]
     },
@@ -56430,6 +58897,15 @@
           "event_id": "claude-code-markers-2026-06-30",
           "source_index": 1,
           "text": "An engineer said Claude Code used a hidden signal to deter resale and copying. The announcement of a rollback gives no estimate of how well the check worked.",
+          "pair_ids": [
+            "export-buffer>oa-national-stakes"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "china-ai-law-reading-2026-12-28",
+          "source_index": 0,
+          "text": "China’s draft combines support for domestic development with risk controls. The published summary supplies no common threshold to compare with a US proposal.",
           "pair_ids": [
             "export-buffer>oa-national-stakes"
           ]
@@ -57080,6 +59556,24 @@
           "pair_ids": [
             "ai-benefits>oa-ai-benefits"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "cambodia-scam-compound-2026-12-31",
+          "source_index": 0,
+          "text": "A worker in a scam operation turned to the same service for help getting out. The interests of the people using a system can conflict.",
+          "pair_ids": [
+            "risk-shapeable>oa-human-control"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "glioma-readers-2026-12-10",
+          "source_index": 0,
+          "text": "Doctors read scans faster with help. The experiment did not measure patient outcomes.",
+          "pair_ids": [
+            "ai-benefits>oa-ai-benefits"
+          ]
         }
       ]
     },
@@ -57192,6 +59686,42 @@
           "text": "Amodei says a lead is worth little if a rival can take the model or the research. He would accept slower development to protect that lead.",
           "pair_ids": [
             "spend-a-lead>oa-three-interests"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "spacex-claude-grok-2026-11",
+          "source_index": 0,
+          "text": "The Times reports that SpaceX trained Grok on Claude answers. Anthropic could keep selling to engineers while restricting use by a rival’s trainers.",
+          "pair_ids": [
+            "spend-a-lead>oa-three-interests"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "cursor-spacex-2026-08-28",
+          "source_index": 0,
+          "text": "After SpaceX bought Cursor, OpenAI proposed ending access, then negotiated a deal to keep its models available.",
+          "pair_ids": [
+            "spend-a-lead>oa-three-interests"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "buist-opposition-2026-12-28",
+          "source_index": 1,
+          "text": "Subscribers argue that slowing improvements together could leave them paying the same for less. Anthropic contests the allegation.",
+          "pair_ids": [
+            "coordinate-with-controls>oa-shared-interest"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "hr11406-2026-12-14",
+          "source_index": 0,
+          "text": "House sponsors proposed talks with China on common tests, audits and incident reports. The proposal gives neither country a commitment from the other.",
+          "pair_ids": [
+            "coordinate-with-controls>oa-shared-interest"
           ]
         }
       ]
@@ -58203,8 +60733,8 @@
       "text": "This is one voluntary step. Anthropic told investors in October that it had put off a major training run to improve security."
     },
     "collective-action.s03": {
-      "event_id": "fmf-progress-2026-12-23",
-      "text": "The Accord now has dates for appointing assessors and for a board meeting. The results of each company’s checks are a separate question."
+      "event_id": "buist-opposition-2026-12-28",
+      "text": "The case asks whether the companies made a common commitment when they discussed slowing down in public."
     },
     "collective-action.s04": {
       "event_id": "claude-umber-finch-2026-12-15",
@@ -58463,8 +60993,8 @@
       "text": "Both House outlines take a position on preemption. They would set federal rules and let states keep stronger ones, with some exceptions in the FRONTIER outline."
     },
     "fn-5.s01": {
-      "event_id": "claude-code-markers-2026-06-30",
-      "text": "Amodei says Anthropic acted against distillation. An engineer identified this particular check as one such measure. The developer who found it raised a question about notice."
+      "event_id": "spacex-claude-grok-2026-11",
+      "text": "A rival reportedly used answers obtained from Claude to improve Grok. The report concerns outputs rather than a theft of model weights."
     },
     "fn-6.s01": {
       "event_id": "p03-e-openai-coverage",
@@ -60630,6 +63160,606 @@
           "source_index": 1,
           "source_id": "cp2k-simulation-changes",
           "locator": "Project contributions listed as merged by the maintainers, including pull request 6526"
+        }
+      ]
+    },
+    "cursor-spacex-2026-08-28": {
+      "title": "Which supplier changed course?",
+      "text": "OpenAI extended access on 12 November. On 2 December it announced a new agreement with SpaceX to keep its models in the product, by then called Grok Build.",
+      "sentence_id": "oa-competition.s06",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "openai-cursor-terms",
+          "locator": "28 August notice and updates of 12 November and 2 December"
+        }
+      ]
+    },
+    "spacex-claude-grok-2026-11": {
+      "title": "Who got Claude back?",
+      "text": "Musk says he restored access within days and Tesla later signed a long-term deal. The Times says Tesla and some SpaceX engineers regained access while Grok trainers remained excluded. One source described an audit right for Anthropic. The signed terms have not been published.",
+      "sentence_id": "fn-5.s01",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "musk-grok-reply",
+          "locator": "Coding examples, data rights and restoration of access"
+        },
+        {
+          "source_index": 2,
+          "source_id": "kay-grok-clarification",
+          "locator": "The November decision and who regained access"
+        },
+        {
+          "source_index": 3,
+          "source_id": "spacex-grok-report",
+          "locator": "November memo, restoration and reported audit right"
+        }
+      ]
+    },
+    "musk-claude-response-2026-12-30": {
+      "title": "What would show how much the examples mattered?",
+      "text": "A record of which examples entered training, when they entered and the results of comparable runs with and without them. The size of the full training set cannot answer that question.",
+      "sentence_id": "leadership-tension.s03",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "musk-grok-reply",
+          "locator": "Coding examples, data rights and restoration of access"
+        },
+        {
+          "source_index": 2,
+          "source_id": "spacex-grok-report",
+          "locator": "Coding project, target and count attributed to one person"
+        }
+      ]
+    },
+    "buist-opposition-2026-12-28": {
+      "title": "Which essay is at issue?",
+      "text": "The complaint cites reactions to the September essay. Amodei published Part 2, the text in this reader, in November. A reader looking for the alleged offer has to go back to the earlier exchange.",
+      "sentence_id": "collective-action.s03",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "buist-dismissal",
+          "locator": "PDF p. 7, description of the alleged agreement"
+        },
+        {
+          "source_index": 2,
+          "source_id": "buist-dismissal",
+          "locator": "PDF p. 14, parallel conduct and independent decisions"
+        }
+      ]
+    },
+    "anthropic-xai-cutoff-2026-01": {
+      "title": "Which cutoff did Anthropic initiate?",
+      "text": "The Times describes a January memo attributing the loss of access to Anthropic. The November order came from executive leadership at the companies using Claude.",
+      "sentence_id": "fn-5.s01",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "spacex-grok-report",
+          "locator": "January memo from Tony Wu and restoration in April"
+        }
+      ]
+    },
+    "claude-colossus-2026-05-06": {
+      "title": "Did the computing contract settle who could use Claude?",
+      "text": "The Times places the return of access for many engineers around the first lease. Timing alone leaves open whether anyone tied one deal to the other.",
+      "sentence_id": "leadership-tension.s02",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "spacex-grok-report",
+          "locator": "April lease and restoration of access for many engineers"
+        }
+      ]
+    },
+    "grok-build-agreement-2026-12-02": {
+      "title": "What changed between the proposed cutoff and the December deal?",
+      "text": "OpenAI says the agreement gives it stronger protections over what happens to outputs. It discloses neither the enforcement provisions nor an exception for model training.",
+      "sentence_id": "oa-competition.s05",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "openai-cursor-terms",
+          "locator": "28 August notice and updates of 12 November and 2 December"
+        }
+      ]
+    },
+    "china-ai-law-reading-2026-12-28": {
+      "title": "Which Chinese systems would face special restrictions?",
+      "text": "The first-reading account refers to a category of key AI. It gives no threshold we could apply to a named lab’s internal experiments.",
+      "sentence_id": "geopolitical-buffer.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "china-ai-law-reading",
+          "locator": "First reading, scope of the six chapters and liability"
+        }
+      ]
+    },
+    "shanghai-ai-plan-2026-12-29": {
+      "title": "Are 20,000 robots already working in Shanghai?",
+      "text": "That is a city target for 2028. The plan specifies use in real settings, so shipments alone would be a poor test of progress.",
+      "sentence_id": "oa-competition.s03",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "shanghai-ai-plan",
+          "locator": "General requirements, 2028 targets and foundations for larger models"
+        }
+      ]
+    },
+    "hr11406-2026-12-14": {
+      "title": "Does agreement on testing require agreement on a single speed limit?",
+      "text": "The sponsors propose negotiating ways to test models, verify compliance and warn the other country about emergencies. Governments could discuss those questions before settling any common limit.",
+      "sentence_id": "oa-competition.s04",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "hr11406",
+          "locator": "§§2–3, proposed talks, common testing and incident notification"
+        }
+      ]
+    },
+    "s5953-2026-12-14": {
+      "title": "How long could an order last without involving a court?",
+      "text": "Commerce could renew a 30-day order on updated findings. To go beyond 120 days it would have to seek a court injunction in time. A pending application could keep the order in effect.",
+      "sentence_id": "safety-thresholds.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "s5953",
+          "locator": "§§3 and 6, notification, temporary orders and judicial review"
+        }
+      ]
+    },
+    "california-bills-opening-2026-12-07": {
+      "title": "Could a small model still come under review?",
+      "text": "The sponsor’s description of SB 21 includes open models below the frontier when large businesses use them or supply them to customers.",
+      "sentence_id": "federal-floor.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "california-bills-opening",
+          "locator": "Descriptions of SB 6, SB 11 and SB 21"
+        }
+      ]
+    },
+    "india-ai-paper-2026-12-24": {
+      "title": "When might a model need a new test?",
+      "text": "Question 10 asks about monitoring after release and reassessment following major changes. Question 13 asks which measures would bring a model under special duties.",
+      "sentence_id": "frontier-scope.s02",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "india-ai-paper",
+          "locator": "Questions 9, 10 and 13 on agency, oversight and frontier models"
+        }
+      ]
+    },
+    "japan-ai-bill-2026-12-25": {
+      "title": "What did the prime minister ask the government to prepare?",
+      "text": "An amendment for the next ordinary Diet session. It would set duties for companies that provide AI, including an obligation to report serious incidents.",
+      "sentence_id": "legislative-commitment.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "japan-ai-bill",
+          "locator": "Final instruction on provider duties and the next Diet session"
+        }
+      ]
+    },
+    "dma-cloud-2026-12-08": {
+      "title": "What would make competition easier to see?",
+      "text": "The Commission focuses on whether customers can switch providers. A useful measure would be what it costs a customer in money and lost time to move the same workload.",
+      "sentence_id": "frontier-scope.s03",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "dma-cloud",
+          "locator": "Findings on switching and next steps for AWS and Azure"
+        }
+      ]
+    },
+    "cma-whatsapp-access-2026-12-14": {
+      "title": "Did the regulator require free access?",
+      "text": "The UK order uses the terms for other business users on 8 December as its benchmark. The comparison includes prices. A fee can meet that test.",
+      "sentence_id": "oa-competition.s02",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "cma-whatsapp-access",
+          "locator": "Decision to impose interim measures, 14 December"
+        }
+      ]
+    },
+    "eu-hugging-face-2026-12-21": {
+      "title": "Has Europe approved the acquisition?",
+      "text": "The Commission decided which authority would examine the purchase. A formal notification and review of its competitive effects still have to follow.",
+      "sentence_id": "oa-competition.s06",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "eu-hugging-face",
+          "locator": "Commission to assess the proposed acquisition of Hugging Face by NVIDIA"
+        },
+        {
+          "source_index": 1,
+          "source_id": "senate-hugging-face",
+          "locator": "Concerns about hardware, rival models and access to distribution"
+        }
+      ]
+    },
+    "ny-data-centres-2026-12-23": {
+      "title": "Who should pay to expand the electricity network?",
+      "text": "The sponsor says a separate customer class can help keep data centre costs off other customers’ bills. The outcome will depend on how the utility sets its rates.",
+      "sentence_id": "federal-floor.s03",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "ny-governor-agreement",
+          "locator": "24 December, separate utility rates and community benefits"
+        },
+        {
+          "source_index": 0,
+          "source_id": "ny-data-centres",
+          "locator": "Chapter 595, actions on A.11560 and provisions on service classification"
+        }
+      ]
+    },
+    "nvidia-deduction-2026-12-23": {
+      "title": "Which records did the senator want to connect?",
+      "text": "He asked whether a deduction that rewards foreign sales applied to the particular NVIDIA transactions under scrutiny. Public totals for all exports cannot answer that.",
+      "sentence_id": "geopolitical-buffer.s02",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "nvidia-deduction",
+          "locator": "Letter to Jensen Huang, foreign sales and request for an itemised account"
+        }
+      ]
+    },
+    "challenger-job-cuts-2026-12-03": {
+      "title": "What does the 28% count?",
+      "text": "It is the share of job cuts announced in one month for which employers gave AI as the reason. The denominator excludes jobs never offered to new recruits.",
+      "sentence_id": "personal-motivation.s03",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "challenger-job-cuts",
+          "locator": "Reasons for announced cuts in November"
+        }
+      ]
+    },
+    "stanford-jobs-2026-12-17": {
+      "title": "How large was the gap for workers aged 22 to 25?",
+      "text": "The two annual declines differed by 2.9 percentage points. The payroll comparison shows which occupations lost more young workers. It cannot separate AI from other reasons hiring changed.",
+      "sentence_id": "personal-motivation.s03",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "stanford-jobs",
+          "locator": "Early-career employment, ADP payroll sample"
+        }
+      ]
+    },
+    "crs-hiring-2026-12-29": {
+      "title": "Which figures would reveal a quieter change?",
+      "text": "Look at openings, entry-level hires and the chance of finding a job. The review describes studies that found weaker hiring while the rate of layoffs remained fairly stable.",
+      "sentence_id": "risk-is-shaped.s02",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "crs-hiring",
+          "locator": "Figure 1 and evidence on hiring and early careers"
+        },
+        {
+          "source_index": 1,
+          "source_id": "stanford-jobs",
+          "locator": "Early-career employment, ADP payroll sample"
+        }
+      ]
+    },
+    "glioma-readers-2026-12-10": {
+      "title": "Did the study measure the effect of a new treatment?",
+      "text": "The researchers timed image assessments and checked the readings. Establishing a benefit for patients would require following decisions and outcomes after those readings.",
+      "sentence_id": "personal-motivation.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "glioma-readers",
+          "locator": "Abstract, Figure 1 and Table 1, randomised crossover reader study"
+        }
+      ]
+    },
+    "ecmwf-forecast-2026-12-04": {
+      "title": "Does the energy comparison include training the weather model?",
+      "text": "ECMWF compared the energy for running forecasts. Estimating the total cost would also require accounting for training and how often the forecasts run.",
+      "sentence_id": "personal-motivation.s02",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "ecmwf-forecast",
+          "locator": "Energy per 46-day run and limitations in weeks five and six"
+        }
+      ]
+    },
+    "hinton-abc-2026-12-27": {
+      "title": "What happens once the weights are public?",
+      "text": "Hinton would ban releasing them. A provider can change the rules for its own service more easily than it can change copies being run by other people.",
+      "sentence_id": "risk-is-shaped.s02",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "hinton-abc",
+          "locator": "Interview with George Stephanopoulos, the FDA analogy and open weights"
+        }
+      ]
+    },
+    "ftc-gemini-2026-12-16": {
+      "title": "What would a payment alone leave unchanged?",
+      "text": "Parents would still face the same product defaults. The proposed order also addresses notice, consent and the version of search available to children.",
+      "sentence_id": "civil-liability.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "ftc-gemini",
+          "locator": "Complaint and proposed order, defaults, notice and parental choice"
+        }
+      ]
+    },
+    "cambodia-scam-compound-2026-12-31": {
+      "title": "How did the reporters check the worker’s story?",
+      "text": "They compared his account with files on a copy of his drive, including private conversations. The records show how the tools were used at one operation. They cannot measure prevalence across the industry.",
+      "sentence_id": "personal-motivation.s04",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "cambodia-scam-compound",
+          "locator": "The worker’s account and exchanges recovered from his drive"
+        },
+        {
+          "source_index": 1,
+          "source_id": "scam-drive-evidence",
+          "locator": "Forensic analysis of the drive and reporting methods"
+        }
+      ]
+    },
+    "deceptive-recruitment-2026-12-15": {
+      "title": "Could one service have seen the entire recruitment effort?",
+      "text": "Each company had its own records. The joint account connects the activity on several services with evidence about what happened to some jobseekers.",
+      "sentence_id": "safety-levers.s02",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "deceptive-recruitment",
+          "locator": "Overview of the operation and assessment of the outcomes"
+        }
+      ]
+    },
+    "mercor-review-2026-12-17": {
+      "title": "Did all the projects restart?",
+      "text": "Mercor predicted that most could resume soon. Confirmation would require a later account from the company or its customers.",
+      "sentence_id": "software-dependencies.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "mercor-review",
+          "locator": "Separate accounts of the distillation allegation and security incident"
+        }
+      ]
+    },
+    "averi-assessments-2026-12-21": {
+      "title": "What did the outside evaluations cover?",
+      "text": "Only seven of 135 looked beyond a model to matters such as a developer’s safety argument or its internal use of agents. A test of the public product may miss both.",
+      "sentence_id": "evaluator-access.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "averi-assessments",
+          "locator": "Executive summary, disclosure by assessors and coverage beyond models"
+        }
+      ]
+    },
+    "arc-astra-harness-2026-12-11": {
+      "title": "What would a regulator need to specify to reproduce the score?",
+      "text": "At minimum the model, the version of the tasks, the reasoning setting and the software running the model. Here the last choice changed the result by 17 percentage points.",
+      "sentence_id": "capability-measurement.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "arc-astra-harness",
+          "locator": "Semi-private scores for version 3 at maximum reasoning effort"
+        }
+      ]
+    },
+    "epoch-maths-swarms-2026-12-16": {
+      "title": "How could the researchers check an answer?",
+      "text": "Lean checked formal proofs against precise statements. In other fields scientists may have to wait for a laboratory experiment to learn whether an idea works.",
+      "sentence_id": "personal-motivation.s02",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "epoch-maths-swarms",
+          "locator": "Figure 2, equal budgets, and discussion of previously unpublished results"
+        }
+      ]
+    },
+    "epoch-laptop-gap-2026-12-22": {
+      "title": "What counted as small enough for a laptop?",
+      "text": "Epoch used models with fewer than 40 billion parameters and a Mac with 48 GB of memory as a reference. The results say little about performance on a much smaller device.",
+      "sentence_id": "geopolitical-buffer.s05",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "epoch-laptop-gap",
+          "locator": "Trend estimates, under 40 billion parameters, average and December gaps"
+        }
+      ]
+    },
+    "minimax-m4-2026-12-04": {
+      "title": "Why might one release have two dates?",
+      "text": "A developer can first answer requests on its own servers and wait for further reviews before letting other people download the weights.",
+      "sentence_id": "release-and-use-delays.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "minimax-m4",
+          "locator": "What’s Next, evaluation before publication of weights"
+        }
+      ]
+    },
+    "deepseek-december-2026-12-14": {
+      "title": "Could an application change models without changing the name it used?",
+      "text": "Cloudflare said requests under the old name would begin going to the new version on 28 December. An evaluator would need the actual model version and date to compare results.",
+      "sentence_id": "geopolitical-buffer.s05",
+      "citations": [
+        {
+          "source_index": 2,
+          "source_id": "cloudflare-deepseek",
+          "locator": "Availability and 28 December change of default"
+        },
+        {
+          "source_index": 0,
+          "source_id": "deepseek-december",
+          "locator": "14 December entry, joint training and update"
+        }
+      ]
+    },
+    "mistral-five-release-2026-12-17": {
+      "title": "Who did which part of the training?",
+      "text": "Mistral and NVIDIA shared the initial training. Mistral handled the later stage that adapts the model to tasks. The collaboration did not require a single route to customers.",
+      "sentence_id": "frontier-scope.s03",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "mistral-five-release",
+          "locator": "Public preview, joint pretraining and Ecosystem Open Weight License"
+        }
+      ]
+    },
+    "minimax-chip-design-2026-12-22": {
+      "title": "What would a stronger hardware result include?",
+      "text": "Measurements of a manufactured chip on a specified workload would allow a comparison of speed and energy. The team reports testing its design on programmable devices.",
+      "sentence_id": "recursive-speed-limit.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "minimax-chip-design",
+          "locator": "ChipGPT case study, layout and hardware validation"
+        }
+      ]
+    },
+    "mistral-credit-2026-12-15": {
+      "title": "Where did the public support enter?",
+      "text": "Bpifrance provided cover for lenders. The guarantee changes who bears risk if a borrower cannot repay. The company still has to service its financing.",
+      "sentence_id": "oa-competition.s03",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "mistral-credit",
+          "locator": "The financing at Les Ulis and the Strategic Projects Guarantee"
+        }
+      ]
+    },
+    "nasdaq-100-inclusion-2026-12-21": {
+      "title": "Why did some officials want a delay?",
+      "text": "They were concerned that funds following the index would have to buy soon after a volatile listing. That exposes savers to price changes even if they never choose the company individually.",
+      "sentence_id": "leadership-tension.s01",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "index-delay-request",
+          "locator": "Request from five financial officials and concerns about volatility"
+        },
+        {
+          "source_index": 0,
+          "source_id": "nasdaq-100-inclusion",
+          "locator": "Annual reconstitution and effective trading date"
+        }
+      ]
+    },
+    "nscale-construction-2026-12-09": {
+      "title": "How would we know whether financing had arrived?",
+      "text": "Nscale expected a closing in the first quarter of 2027. A financing agreement and evidence that construction restarted would test that expectation.",
+      "sentence_id": "training-delay.s04",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "nscale-construction",
+          "locator": "Company statement on the financing pause"
+        }
+      ]
+    },
+    "terawulf-closing-2026-12-28": {
+      "title": "What share of the annual interest did Anthropic take on?",
+      "text": "The pricing announcement allocates 1.6875 percentage points of the 10.25% rate to Anthropic. At the full principal that comes to about $88.6 million a year. Actual payments depend on the principal outstanding.",
+      "sentence_id": "training-delay.s03",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "terawulf-closing",
+          "locator": "Item 1.01, completion of the offering and use of proceeds"
+        },
+        {
+          "source_index": 1,
+          "source_id": "terawulf-pricing",
+          "locator": "Pricing announcement, allocation of the 10.25% coupon"
+        }
+      ]
+    },
+    "oracle-abilene-2026-12-14": {
+      "title": "Did one Texas site account for the entire cash outflow?",
+      "text": "Oracle gave a company-wide figure and said early delivery had accelerated spending. That leaves the size of the contribution from Abilene open.",
+      "sentence_id": "oa-competition.s02",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "oracle-abilene",
+          "locator": "Second quarter release, capacity delivery and free cash flow"
+        }
+      ]
+    },
+    "openai-revenue-ft-2026-12-28": {
+      "title": "Was a date for going public part of the announcement?",
+      "text": "The December reporting discusses expectations about a listing. A timetable in the press would still leave the company free to decide when to proceed.",
+      "sentence_id": "oa-reported-pause.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "openai-revenue-ft",
+          "locator": "Report on revenue and message to staff"
+        },
+        {
+          "source_index": 1,
+          "source_id": "openai-revenue-summary",
+          "locator": "Account of the Financial Times reporting on Brockman’s message"
+        }
+      ]
+    },
+    "openai-ads-2026-12-21": {
+      "title": "Which part changed in December?",
+      "text": "OpenAI clarified the treatment of sensitive conversations and added a destination restriction. The discretion to turn down advertising for competitive reasons appeared in September.",
+      "sentence_id": "oa-competition.s02",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "openai-ads",
+          "locator": "Change log, versions 1.6 and 1.8"
+        }
+      ]
+    },
+    "openai-work-usage-2026-12-15": {
+      "title": "How far apart were the firms using the most and a typical amount?",
+      "text": "In November the top tenth of firms generated 8.1 times as many output tokens per active user as the middle group. In May the ratio was 4.9. Neither comparison measures work quality.",
+      "sentence_id": "risk-is-shaped.s04",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "openai-work-usage",
+          "locator": "Agentic adoption and the product classification used in the sample"
         }
       ]
     }
@@ -63854,14 +66984,16 @@
     },
     "fmf-progress-2026-12-23": {
       "oa-competition.s05": "Rivals have agreed on the kinds of oversight to arrange. Each still has to put the arrangements into practice.",
-      "oa-reported-pause.s01": "Knowing that another company has an assessor tells a lab little about what would cause that company to pause."
+      "oa-reported-pause.s01": "Knowing that another company has an assessor tells a lab little about what would cause that company to pause.",
+      "collective-action.s03": "The Accord now has dates for appointing assessors and for a board meeting. The results of each company’s checks are a separate question."
     },
     "science-intelligence-index-2026-12-27": {
       "oa-measurement.s01": "A large difference between two models depended on which tasks the authors counted. A lab could ask whether its model would still cross a threshold on a second set of tasks.",
       "capability-measurement.s01": "The authors held back the data used for scoring. A model could still benefit from patterns specific to how those data were made."
     },
     "claude-code-markers-2026-06-30": {
-      "oa-benefits.s04": "Users of a coding tool could not readily see that a request carried a signal about their setup."
+      "oa-benefits.s04": "Users of a coding tool could not readily see that a request carried a signal about their setup.",
+      "fn-5.s01": "Amodei says Anthropic acted against distillation. An engineer identified this particular check as one such measure. The developer who found it raised a question about notice."
     },
     "senate-device-privacy-2026-12-16": {
       "oa-purpose.s01": "The senators ask what users can know and decide about information an agent sees.",
@@ -63924,6 +67056,202 @@
       "oa-benefits.s01": "The public record lets a reader check which contributions made it into software scientists use.",
       "public-updates.s02": "Changes to a simulation program illustrate one route from an AI model to a benefit for working scientists.",
       "oa-benefits.s02": "Adoption is one test of usefulness beyond performance on a benchmark."
+    },
+    "windsurf-claude-2025-06-05": {
+      "leadership-tension.s01": "Kaplan explained how the identity of a possible future owner influenced whom Anthropic would supply.",
+      "oa-competition.s02": "A company selling models also helps decide which coding tools can compete with its own."
+    },
+    "openai-claude-2025-08-02": {
+      "oa-competition.s05": "A lab can agree to let a rival test its model while refusing to let that rival use its coding tools for development.",
+      "collective-action.s03": "The testing exception identifies one activity on which competitors were still willing to cooperate."
+    },
+    "anthropic-xai-cutoff-2026-01": {
+      "fn-5.s01": "This was the earlier occasion on which Musk identified Anthropic as the party that withdrew access.",
+      "leadership-tension.s02": "A rival that wanted to build better coding tools also relied on Claude."
+    },
+    "musk-openai-testimony-2026-04-30": {
+      "oa-competition.s01": "The same company can sell access to one model and use a competitor’s answers in developing another.",
+      "fn-5.s01": "Checking the accuracy of an answer and using it to update a model are different uses."
+    },
+    "claude-colossus-2026-05-06": {
+      "leadership-tension.s02": "Anthropic depended on a rival for computing power while that rival’s engineers depended on Claude.",
+      "oa-competition.s01": "The sale of computing time ran in the opposite direction to the sale of model access."
+    },
+    "cursor-spacex-2026-08-28": {
+      "oa-competition.s06": "A developer using Cursor depended on two suppliers making different decisions about the same new owner.",
+      "competition-mechanism.s08": "Anthropic could attract Cursor users by keeping its service available while a competitor considered withdrawing."
+    },
+    "grok-build-agreement-2026-12-02": {
+      "oa-competition.s05": "The two firms negotiated continued access under conditions while selling rival products.",
+      "leadership-tension.s01": "OpenAI retained a distribution channel and SpaceX kept models its customers wanted."
+    },
+    "spacexai-commitments-2026-11-18": {
+      "leadership-tension.s04": "A pause in training need not pause a bill for computing capacity. The contracts say when the companies can walk away.",
+      "oa-competition.s01": "A single firm appears on both sides of the competition as supplier and rival."
+    },
+    "spacex-claude-grok-2026-11": {
+      "leadership-tension.s01": "Keeping Claude useful to paying engineers while limiting a rival’s training serves two commercial interests at once.",
+      "collective-action.s04": "An independent check would need records from both sides to tell what was collected and what was used.",
+      "oa-competition.s02": "A supplier deciding who can study its outputs can protect its commercial lead as well as enforce its conditions."
+    },
+    "musk-claude-response-2026-12-30": {
+      "leadership-tension.s03": "Musk’s account suggests a different reason for suspending access. A company using several AI tools needs to know what it can do with the resulting work.",
+      "oa-competition.s04": "Common rules would have to distinguish a customer’s own work from answers collected to train another model."
+    },
+    "buist-opposition-2026-12-28": {
+      "oa-competition.s05": "Cooperation on safety can become a competition question if rivals are said to have agreed to restrict output."
+    },
+    "china-ai-law-reading-2026-12-28": {
+      "geopolitical-buffer.s01": "The other side of the comparison is changing too. China is considering a national framework covering both development and use.",
+      "oa-competition.s03": "The draft combines industrial ambitions with national oversight."
+    },
+    "shanghai-ai-plan-2026-12-29": {
+      "oa-competition.s03": "A city can create demand for AI at the same time as the national government considers safety duties.",
+      "geopolitical-buffer.s02": "Deployment in factories and offices is a different measure of a lead from a score on a model test."
+    },
+    "hr11406-2026-12-14": {
+      "oa-competition.s04": "The proposal names a channel for countries to warn one another even while they compete.",
+      "geopolitical-buffer.s03": "Each country would need grounds for believing the other had run the agreed tests."
+    },
+    "s5953-2026-12-14": {
+      "safety-thresholds.s01": "This proposal starts with evidence of a particular risk. A standing limit on capability would apply before any such finding.",
+      "testing-and-auditing.s03": "An order with a time limit gives a concrete example of how a regulator could halt activity."
+    },
+    "california-bills-opening-2026-12-07": {
+      "federal-floor.s01": "A national minimum could leave room for a state to restrict particular activities.",
+      "safety-thresholds.s01": "The proposals use different triggers for intervention."
+    },
+    "india-ai-paper-2026-12-24": {
+      "frontier-scope.s02": "Counting users could put a widely used small model inside a rule aimed at larger ones.",
+      "safety-thresholds.s01": "The consultation compares capability and computing power as triggers."
+    },
+    "japan-ai-bill-2026-12-25": {
+      "legislative-commitment.s01": "The instruction puts government responsibility for drafting a law on the record.",
+      "oa-competition.s04": "Other governments could compare requirements for reporting incidents even if model limits differ."
+    },
+    "dma-cloud-2026-12-08": {
+      "frontier-scope.s03": "Smaller developers can face costs moving between suppliers even if a safety law exempts them.",
+      "oa-competition.s06": "A choice of models can coexist with a much narrower choice of infrastructure."
+    },
+    "cma-whatsapp-access-2026-12-14": {
+      "oa-competition.s02": "A rival assistant needs a way to reach the customer as well as a capable model.",
+      "frontier-scope.s03": "A platform can change a developer’s costs by changing the price of each message."
+    },
+    "eu-hugging-face-2026-12-21": {
+      "oa-competition.s06": "Many developers may publish weights through a service controlled by one hardware supplier if the purchase goes ahead.",
+      "frontier-scope.s03": "Access to the place where customers find a model can matter as much as permission to release it."
+    },
+    "ny-data-centres-2026-12-23": {
+      "federal-floor.s03": "A state can control the local conditions for a new computing site even if the federal government sets model standards.",
+      "safety-thresholds.s01": "A permit limits where new power can come online. It does not measure what any model can do."
+    },
+    "nvidia-deduction-2026-12-23": {
+      "geopolitical-buffer.s02": "An incentive to sell abroad can pull in a different direction from an effort to limit access abroad.",
+      "oa-competition.s03": "The inquiry asks whether tax and trade policy point firms towards the same national goal."
+    },
+    "challenger-job-cuts-2026-12-03": {
+      "personal-motivation.s03": "A large change for workers could accompany a gain in productivity for a company.",
+      "oa-benefits.s01": "What happens to workers needs its own measure alongside business growth."
+    },
+    "stanford-jobs-2026-12-17": {
+      "personal-motivation.s03": "This comparison covers workers aged 22 to 25, many starting their working lives.",
+      "oa-competition.s02": "New tools and businesses need not create the same entry jobs that firms once filled."
+    },
+    "crs-hiring-2026-12-29": {
+      "risk-is-shaped.s02": "The evidence looks different depending on whether the measure counts people leaving jobs or people who never get hired.",
+      "oa-competition.s02": "Competition can produce new tools while the route into a profession narrows."
+    },
+    "glioma-readers-2026-12-10": {
+      "personal-motivation.s01": "A trial can tell us whether software helps a clinician read a scan, one step on the way to improving care.",
+      "oa-benefits.s01": "The measured benefit is faster and more accurate interpretation on this task."
+    },
+    "ecmwf-forecast-2026-12-04": {
+      "personal-motivation.s02": "Researchers can compare the energy and accuracy of two methods making the same forecast.",
+      "oa-benefits.s01": "A cheaper forecast can still carry a systematic error that matters to a user."
+    },
+    "hinton-abc-2026-12-27": {
+      "risk-is-shaped.s02": "Hinton asks who should have to demonstrate the balance of benefit and harm. Amodei asks how choices can alter that balance.",
+      "safety-thresholds.s01": "A benefit test and a capability ceiling could lead to different decisions about the same system."
+    },
+    "ftc-gemini-2026-12-16": {
+      "civil-liability.s01": "A regulator can seek both money and a change to the settings offered to families.",
+      "oa-benefits.s04": "A parent’s ability to choose depends on what the service turns on by default."
+    },
+    "cambodia-scam-compound-2026-12-31": {
+      "personal-motivation.s04": "Both the person exploiting workers and the person trying to escape could benefit from access to the same tool.",
+      "oa-benefits.s04": "A service can affect the freedom of the person at the keyboard as well as the people the operation targets."
+    },
+    "deceptive-recruitment-2026-12-15": {
+      "safety-levers.s02": "Understanding misuse required linking the apparent task to what happened outside the service.",
+      "oa-competition.s04": "Rival services had a common interest in identifying a campaign using several platforms."
+    },
+    "mercor-review-2026-12-17": {
+      "software-dependencies.s01": "An external supplier can interrupt research even if the lab’s own systems keep working.",
+      "fn-5.s01": "The supplier’s admission about a breach and denial about distillation concern different claims."
+    },
+    "averi-assessments-2026-12-21": {
+      "evaluator-access.s01": "A lab can grant access without giving the evaluator the right to tell the public what it saw.",
+      "embedded-evaluators.s02": "Who publishes an assessment matters to a reader trying to distinguish the evaluator’s findings from the lab’s summary."
+    },
+    "arc-astra-harness-2026-12-11": {
+      "capability-measurement.s01": "A threshold based on a test score needs to say which surrounding software the assessor must use.",
+      "oa-measurement.s02": "A change in how a model is run can move a benchmark score while the model stays the same."
+    },
+    "epoch-maths-swarms-2026-12-16": {
+      "personal-motivation.s02": "A formal checker lets researchers compare different ways of spending the same budget on a hard problem.",
+      "oa-reported-pause.s02": "The experiment gives a reason to run agents in parallel. It does not test OpenAI’s monitoring of those agents."
+    },
+    "epoch-laptop-gap-2026-12-22": {
+      "geopolitical-buffer.s05": "A smaller model may acquire a capability months after a larger one even without access to the larger model’s weights.",
+      "frontier-scope.s03": "A threshold based on model size alone can miss improving small models."
+    },
+    "minimax-m4-2026-12-04": {
+      "release-and-use-delays.s01": "An API launch and permission to run an independent copy can come at different times.",
+      "geopolitical-buffer.s01": "A Chinese developer gave a reason for making outside users wait for the weights."
+    },
+    "deepseek-december-2026-12-14": {
+      "geopolitical-buffer.s05": "Users outside China could run a Chinese model without depending on the developer’s own API.",
+      "oa-competition.s03": "The training hardware, model developer and service selling access need not be in the same country."
+    },
+    "mistral-five-release-2026-12-17": {
+      "frontier-scope.s03": "A smaller developer can reach customers through downloads while relying on a large partner for training.",
+      "oa-competition.s06": "More choice at the model level can coexist with a common hardware supplier."
+    },
+    "minimax-chip-design-2026-12-22": {
+      "recursive-speed-limit.s01": "Model assistance can enter the development of future computing hardware, with engineers still choosing the design.",
+      "oa-competition.s03": "A domestic design effort is a separate step from manufacturing the chip at scale."
+    },
+    "mistral-credit-2026-12-15": {
+      "oa-competition.s03": "Public support for a national developer can take the form of guaranteeing a loan.",
+      "frontier-scope.s03": "A guarantee can affect which developers can raise money to add capacity."
+    },
+    "nasdaq-100-inclusion-2026-12-21": {
+      "leadership-tension.s01": "The financial consequences of a change in the company’s fortunes extend to holders of funds that follow the index.",
+      "oa-competition.s02": "Index membership gives savers exposure to a frontier lab without a separate decision to buy its stock."
+    },
+    "nscale-construction-2026-12-09": {
+      "training-delay.s04": "A financing problem can delay access to computing power independently of a lab’s decision to wait for safety work.",
+      "leadership-tension.s04": "Payment terms affect who bears the cost while an unfinished facility stands idle."
+    },
+    "terawulf-closing-2026-12-28": {
+      "training-delay.s03": "Some costs of securing computing capacity can continue while the lab waits to use it.",
+      "leadership-tension.s04": "The price of waiting depends on which of these expenses change and whether the machines can do other work."
+    },
+    "oracle-abilene-2026-12-14": {
+      "oa-competition.s02": "A cloud provider can spend large sums to compete on how soon it can deliver capacity.",
+      "training-delay.s03": "The availability of a new cluster changes when training can begin. It does not tell us when a lab chose to start."
+    },
+    "openai-revenue-ft-2026-12-28": {
+      "oa-reported-pause.s01": "An internal choice about which jobs to run also determines what capacity is left to sell.",
+      "leadership-tension.s04": "Brockman’s reported message identifies a commercial use for spare computing time."
+    },
+    "openai-ads-2026-12-21": {
+      "oa-competition.s02": "A service that sells ads can set conditions for rivals trying to reach its users.",
+      "collective-action.s04": "The terms name a commercial consideration alongside rules protecting users."
+    },
+    "openai-work-usage-2026-12-15": {
+      "risk-is-shaped.s04": "The amount of text a product generates is a poor measure of how much responsibility a person hands over.",
+      "oa-benefits.s04": "An enterprise user can ask an agent for a draft and keep the decision."
     }
   },
   "moved": {

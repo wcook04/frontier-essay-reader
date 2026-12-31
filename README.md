@@ -27,6 +27,18 @@ While changing the interface, run `npm run dev` in [`web/`](web/package.json) af
 
 Press `/` to search both essays and their annotations, map claims, comparisons, timeline entries, full research notes, source titles and the places cited within each source. On the [Astra system card](https://wcook04.github.io/frontier-essay-reader/#/sources?s=openai-gpt-6-3-astra-system-card), try filtering the passages by “parentheses”. Follow the explanation to see what the monitor missed, or open the linked PDF page. **Where this source is used** takes you back to the same passage in Sources. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
 
+[Did SpaceX use Claude to train Grok?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=spacex-and-claude&answers=1)
+Trace [the two interruptions in access](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s02?q=7)
+and [what Anthropic stood to gain](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s01?q=9).
+Read the [contracts for computing capacity](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s04?q=11)
+alongside [Grok’s own rules for competitors](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s01?q=13).
+
+[What changed in December?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=december-2026&answers=1)
+Follow the [subscribers’ challenge to coordinated delays](https://wcook04.github.io/frontier-essay-reader/#/timeline?e=buist-opposition-2026-12-28),
+[China’s first reading of an AI bill](https://wcook04.github.io/frontier-essay-reader/#/timeline?e=china-ai-law-reading-2026-12-28)
+and [evidence on hiring](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/risk-is-shaped.s02?q=11).
+Each question opens at the sentence it helps explain, with the underlying evidence.
+
 [What did Claude check on your computer?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=claude-umber-finch&answers=1)
 Compare [hidden signals in Claude Code in June](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fn-5.s01?q=8)
 with [the December report from a Windows computer](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/race-to-the-top.s02?q=10).

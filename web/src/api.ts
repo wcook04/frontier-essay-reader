@@ -53,6 +53,7 @@ export interface Manifest {
   catalog: Catalog;
   sections: Record<EditionId, Record<string, Descriptor>>;
   context_index?: Descriptor;
+  inline_citations?: boolean;
   bibliography?: Descriptor;
   bibliographies?: Record<EditionId, Descriptor>;
   bibliography_pages?: Record<EditionId, Descriptor[]>;

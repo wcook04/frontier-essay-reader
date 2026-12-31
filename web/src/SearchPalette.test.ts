@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { contextCitation } from "./corpus";
 import { evidenceRoute, href, parse } from "./router";
 import type { CitedRow, DatedEvent, Graph, NoteRef, SearchRow, SourceRow } from "./api";
 import { buildSearchIndex, findMatches, words, marked, worthMarking } from "./SearchPalette";
@@ -40,6 +41,37 @@ describe("finding questions and their evidence", () => {
     expect(guide.flatMap((q) => q.refs.map((r) => r.url))).toEqual([post.url, post.url, post.url]);
     expect(passageUrl(post.id, post.url, "Principle 3")).toBe(post.url);
   });
+  it("uses the primary evidence to place an answer in a collection and keeps the exact URL", () => {
+    const primary = { ...source("spacex-grok-report"), notes: [
+      { ...interview.notes[1], id: "fn-5.s01?2", sentence_id: "fn-5.s01", url: "https://example.com/report" },
+    ] };
+    const reply = { ...source("musk-grok-reply"), notes: [
+      { ...interview.notes[0], id: "fn-5.s01?2.2", sentence_id: "fn-5.s01", url: "https://example.com/reply" },
+    ] };
+    const all = questionIndex([{ ...row, id: "fn-5.s01" }], [reply, primary]);
+    const found = guideIndex(all, "spacex-and-claude");
+    expect(found).toHaveLength(1);
+    expect(found[0].refs[0]).toMatchObject({ url: primary.notes[0].url, entry: { label: "NYT" } });
+    expect(guideIndex(all, "december-2026")).toHaveLength(0);
+  });
+
+  it("reads embedded question, supporting and phrase IDs while preferring catalogue overrides", () => {
+    const item = { id: "primary", url: "https://example.org/", date: "2026-12-30", title: "Report", publisher: "Publisher", party: "press" as const };
+    const context = {
+      id: "a", citation_links: { "a?1.3": { source: "alias" }, "a#1": { source: "note" } },
+      reading: {
+        kind: "fact" as const, other_essay: { relation: "does_not_mention" as const, sentence_ids: [], text: "" },
+        questions: [{ q: "Why?", a: "Because.", for: "" as const, locator: "", source: item,
+          also: [{ source: { ...item, id: "other" }, locator: "" }, { source: item, locator: "" }] }],
+        cites: [{ source: { ...item, id: "phrase" }, start: 0, end: 1, locator: "" }],
+      },
+    };
+    const lookup = (key: string) => contextCitation(context, key)?.source;
+    expect(["a?1", "a?1.2", "a?1.3", "a~1", "a#1"].map(lookup))
+      .toEqual(["primary", "other", "alias", "phrase", "note"]);
+    expect(["b?1", "a~1.1", "a?1.1", "a?1.4", "a?0"].map(lookup)).toEqual(Array(5).fill(undefined));
+  });
+
   it("separates the Desktop FAQ from the earlier Claude Code investigation", () => {
     const desktop = { ...source("claude-umber-finch"), notes: [
       { ...interview.notes[1], locator: "What this means for you, device settings" },

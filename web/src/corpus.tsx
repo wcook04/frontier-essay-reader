@@ -178,6 +178,19 @@ export const useGraph = (enabled = true) => {
 export const useSynthesis = () => useObject<Synthesis>(useCorpus().manifest.synthesis);
 interface SourceCatalog { sources: SourceRow[]; cited_in_notes: CitedRow[] }
 const byUse = new WeakMap<SourceCatalog, Map<string, { source: string; claims: SourceRow["notes"][number]["claims"] }>>();
+/** Explicit aliases and map links take precedence, including in earlier exports. */
+export function contextCitation(context: Pick<ReadingContext, "id" | "reading" | "citation_links">, use: string) {
+  const explicit = context.citation_links[use];
+  if (explicit) return explicit;
+  const ref = /^([^?#~]+)([?~])([1-9]\d*)(?:\.([1-9]\d*))?$/.exec(use);
+  if (!ref || ref[1] !== context.id) return;
+  const index = Number(ref[3]) - 1;
+  const answer = context.reading?.questions?.[index];
+  const source = ref[2] === "~" ? !ref[4] && context.reading?.cites?.[index]?.source
+    : ref[4] ? answer?.also?.[Number(ref[4]) - 2]?.source : answer?.source;
+  return source ? { source: source.id, claims: undefined } : undefined;
+}
+
 /** Index once, on demand. A timed video and the same video at another time share a record. */
 export function useCitationSource(use: string) {
   const corpus = useCorpus();
@@ -191,7 +204,7 @@ export function useCitationSource(use: string) {
   // Earlier exports had only the full catalogue. It also provides a
   // fallback if this individual file could not be retrieved.
   const catalog = useObject<SourceCatalog>(!descriptor || context.failed ? corpus.manifest.sources : null);
-  if (context.value) return context.value.citation_links[use];
+  if (context.value) return contextCitation(context.value, use);
   if (!catalog) return undefined;
   let index = byUse.get(catalog);
   if (!index) {

@@ -1186,6 +1186,23 @@ def check_recording(browser):
         page.locator('.qsp__clip a[href$="personal-motivation.s02?q=14"]').click()
         for end in (".pdf#page=8", ".pdf#page=19", "anthropic.com/conjectures"):
             answer.locator(f'a[href$="{end}"]').first.wait_for()
+        # Collections link each answer to its own primary document.
+        for slug, total, groups, phrase in (
+            ("spacex-and-claude", 18, 6, "How much was Anthropic prepared to pay SpaceX?"),
+            ("december-2026", 35, 7, "Could two models with the same test score"),
+        ):
+            page.goto(URL + "/#/questions?s=" + slug + "&answers=1")
+            item = page.locator(".qsp__clip").filter(has_text=phrase)
+            item.locator(".qsp__answer").wait_for()
+            assert page.locator(".qsp__part").count() == groups
+            links = page.locator(".qsp__clip .qsp__row").evaluate_all("els => els.map(a => a.href)")
+            assert len(links) == len(set(links)) == total
+            passage = item.locator("a.out").get_attribute("href")
+            assert ".pdf#page=" in passage
+            item.locator(".qsp__row").click()
+            answer.locator(f'a[href="{passage}"]').first.wait_for()
+            page.go_back()
+            item.wait_for()
         for source, fragment, phrase, groups in (
             ("claude-umber-finch", "h_51ea3572a2", "Why did people call Umber Finch spyware?", 7),
             ("openai-safety-cases-december", "pausing-experiments-with-large-teams-of-agents", "Why go from about 10,000 agents to 64?", 5),

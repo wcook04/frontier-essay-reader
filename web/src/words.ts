@@ -236,6 +236,9 @@ export interface ReadingGuide {
   title: string;
   intro?: string;
   parts?: [number, string][];
+  // Each collection follows the cited documents in editorial order. A sentence
+  // filter can place two uses of the same report in different parts.
+  collection?: [title: string, entries: [source: string, credit: string, sentence?: string][]][];
   // A numbered point can be cited even if the publisher gives the whole post one URL.
   sections?: [heading: string, fragment: string | null, question: string, number?: number | string][];
   post?: "principles" | "paragraphs";
@@ -324,6 +327,66 @@ const AGENT_REPORT = {
 } satisfies ReadingGuide;
 
 export const REPORTS: ReadingGuide[] = [
+  {
+    source: "spacex-and-claude",
+    title: "Did SpaceX use Claude to train Grok?",
+    intro: "SpaceX was Anthropic’s supplier, customer and rival. Compare the reporting on how Grok learned from Claude with Musk’s reply and the rules each lab sets for competitors.",
+    collection: [
+      ["What went into Grok", [
+        ["spacex-grok-report", "NYT", "fn-5.s01"], ["spacex-grok-report", "NYT", "competition-mechanism.s08"],
+        ["musk-grok-reply", "Musk"],
+      ]],
+      ["Who cut off access and who got it back", [
+        ["musk-xai-access", "Musk"], ["kay-grok-clarification", "Kay"],
+      ]],
+      ["What each lab lets a competitor do", [
+        ["anthropic-commercial-terms", "Terms", "collective-action.s04"], ["grok-use-policy", "Grok"], ["openai-training-policy", "Policy"],
+      ]],
+      ["What Anthropic stood to gain", [
+        ["spacex-grok-report", "NYT", "leadership-tension.s01"], ["anthropic-ipo-prospectus", "Filing"],
+        ["anthropic-commercial-terms", "Terms", "leadership-tension.s01"],
+      ]],
+      ["How the labs treated other customers", [
+        ["windsurf-access", "TC"], ["openai-claude-access", "TC"], ["openai-cursor-terms", "Deal"],
+      ]],
+      ["When cooperation itself faces a challenge", [
+        ["buist-dismissal", "Filing"], ["buist-record", "Court"],
+      ]],
+    ],
+  },
+  {
+    source: "december-2026",
+    title: "What changed in December?",
+    intro: "Who can stop a training run? Who pays when a data centre sits idle? Compare both essays with court filings, legislation and experiments from December 2026.",
+    collection: [
+      ["Who benefits when the labs slow down?", [
+        ["spacex-grok-report", "NYT", "leadership-tension.s01"], ["buist-dismissal", "Filing"], ["buist-record", "Court"],
+      ]],
+      ["How governments would decide when to intervene", [
+        ["china-ai-law-reading", "China"], ["hr11406", "US"], ["india-ai-paper", "India"],
+        ["s5953", "US"], ["california-bills-opening", "Calif."], ["hinton-abc", "ABC"],
+      ]],
+      ["Who pays for computing power", [
+        ["terawulf-closing", "Filing"], ["nscale-construction", "News"], ["openai-revenue-ft", "FT"],
+        ["nasdaq-100-inclusion", "Index"], ["nvidia-deduction", "Letter"],
+      ]],
+      ["How rivals reach customers", [
+        ["cma-whatsapp-access", "UK"], ["eu-hugging-face", "EU"], ["openai-ads", "Ads"],
+        ["mistral-five-release", "Docs"], ["minimax-m4", "M4"], ["deepseek-december", "Log"],
+      ]],
+      ["What an independent test can establish", [
+        ["averi-assessments", "AVERI"], ["arc-astra-harness", "ARC"], ["epoch-laptop-gap", "Epoch"],
+        ["epoch-maths-swarms", "Epoch"], ["minimax-chip-design", "Chips"],
+      ]],
+      ["What changed at work and in the clinic", [
+        ["crs-hiring", "CRS"], ["stanford-jobs", "Data"], ["challenger-job-cuts", "Jobs"], ["openai-work-usage", "Work"],
+        ["glioma-readers", "Study"], ["ecmwf-forecast", "Study"],
+      ]],
+      ["People affected by the choices companies make", [
+        ["cambodia-scam-compound", "AP"], ["deceptive-recruitment", "Lab"], ["ftc-gemini", "FTC"], ["mercor-review", "Memo"],
+      ]],
+    ],
+  },
   {
     source: "claude-umber-finch",
     title: "What did Claude check on your computer?",
@@ -572,6 +635,8 @@ export const QUESTIONS = {
   prompts: "Questions only",
   sourceLink: "All citations",
   play: "Watch the recording",
+  collectionHelp: "Use the link on the left to check the source. Select a question to see the answer and its evidence beside the essay.",
+  collectionGuide: "Related questions",
   guideHelp: "Select a time to listen or a question to see it beside the essay.",
   inOrder: "In recording order",
   mode: "Choose a set of questions",

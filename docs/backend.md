@@ -77,6 +77,8 @@ The build derives each Context record from its full statement. The record carrie
 
 The build resolves each entry in `citation_links` from the document that lists that occurrence in the source catalogue. For example, `oa-benefits.s02?6` and `oa-benefits.s02?6.2` both lead back to answer 6. Each `source` holds the public bookmark for its own study, which can differ from the ID in the research notes. Use the original occurrence ID as `from` in the Sources link. For notes used on the reasoning map, `claims` also gives their claim IDs and titles.
 
+With `inline_citations: true`, first look in `citation_links`. An explicit entry takes precedence. If absent, resolve `sid?i` from the source ID on the ith question, `sid?i.j` from entry `j - 2` of its zero-based `also` array, and `sid~i` from the source ID on the ith cited phrase. Both i and j count from one, so the first additional source is .2. The exporter omits an entry only when the complete target equals that embedded source ID alone. Aliases, links to claims and all note links stay explicit. The verifier derives this projection from the full statements and catalogue. Older manifests omit the flag and retain complete citation tables.
+
 The exported statement stores `event_positions.direct` and `event_positions.context` as zero-based positions in the same manifest’s `timeline.events`. Use the event ID for bookmarks and across builds. Context loads separately, so the reader can open the timeline using just the sentence ID. Each essay’s bibliography records the first use of each source as `first_sentence_id` and keeps the authors’ citation locations. The source catalogue retains the complete lists of uses.
 
 The browser loads the ordered bibliography pages in parallel and caches the combined list under

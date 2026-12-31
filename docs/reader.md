@@ -10,6 +10,19 @@ If the notes fail to arrive, **Try again** keeps the selected sentence and the q
 
 **Order of the compared points.** The points keep one order in the data and in the map’s list: where they want different things, where each gives its own answer, what only one essay proposes, where they agree, most important first inside each group. The order is `comparison_order` in `src/frontier_reader/data/editorial.json` and must name every point once. The picture on the Compare page keeps the four groups and puts the points inside each in the order Amodei’s essay reaches them, so fewer threads cross. On the map a blue line’s words give the stance and then what its two claims are compared on (“They differ: who must comply”); pointing at a card shows them, and they can be chosen once the card or its point is selected.
 
+## Reading across sources
+
+The SpaceX and December guides use the existing **Questions by source** list.
+They group answers from several documents. The short link on the left opens
+the primary source at its cited page when there is one. The question opens
+the full answer with supporting evidence at the original sentence.
+
+A collection in `web/src/words.ts` orders the documents under each heading.
+A sentence ID can distinguish two uses of the same document. Only the primary
+citation determines the group. A second source for an answer can therefore
+provide a contrary account without causing the answer to appear twice.
+The collection has no single article or recording to open.
+
 ## Following a question through the site
 
 On **Questions**, choose **What the evidence shows** to find a question by its wording,

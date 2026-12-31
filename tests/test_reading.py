@@ -1114,6 +1114,22 @@ class ReadingTests(unittest.TestCase):
                 overlay["timeline_lead"][field] = value
                 self._load_edition(overlay)
 
+    def test_grok_training_accounts_and_the_other_direction_of_trade(self):
+        timeline = self.reader.timeline()
+        events = {row["id"]: row for row in timeline["events"]}
+        january, november = "anthropic-xai-cutoff-2026-01", "spacex-claude-grok-2026-11"
+        self.assertEqual((events[january]["start"], events[january]["public"]), ("2026-01", "2026-01-15"))
+        self.assertEqual((events[november]["start"], events[november]["public"]), ("2026-11", "2026-12-30"))
+        self.assertEqual(timeline["followups"][january]["date"], "2026-12-30")
+        self.assertEqual(timeline["source_ids"][november][:3],
+                         ["spacex-grok-report", "musk-grok-reply", "kay-grok-clarification"])
+        self.assertIn("fn-5.s01", events[november]["sentences"])
+        self.assertIn("leadership-tension.s01", events[november]["sentences"])
+        self.assertEqual(events["spacexai-commitments-2026-11-18"]["sources"][0]["pdf_page"], 191)
+        self.assertIn("buist-opposition-2026-12-28", timeline["followups"])
+        self.assertEqual(timeline["followups"]["hinton-abc-2026-12-27"]["date"], "2026-12-30")
+        self.assertEqual(events["india-ai-paper-2026-12-24"]["sources"][0]["pdf_page"], 17)
+
     def test_which_claude_client_and_what_the_records_show(self):
         c = self.reader
         timeline = c.timeline()

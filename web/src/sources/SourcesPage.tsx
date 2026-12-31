@@ -453,7 +453,8 @@ function Row({ row, open, onToggle, corpus, synthesis }: { row: SourceRow | Cite
 
 function Detail({ row, corpus, synthesis }: { row: SourceRow; corpus: Corpus; synthesis: Synthesis }) {
   const report = REPORTS.find((guide) => guide.article === row.id || guide.supplement?.source === row.id
-    || (guide.sections && guide.source === row.id));
+    || (guide.sections && guide.source === row.id))
+    ?? REPORTS.find((guide) => guide.collection?.some(([, items]) => items.some(([id]) => id === row.id)));
   const findings = row.finding_ids.map((id) => synthesis.findings[id]).filter(Boolean);
   const copy = row.status ? COPY[row.status] : undefined;
   // One link per paragraph or note, Amodei's first, each to the first sentence it covers there.
@@ -477,7 +478,7 @@ function Detail({ row, corpus, synthesis }: { row: SourceRow; corpus: Corpus; sy
       <div className="sdetail__about">
         {report && (
           <a href={href({ view: "questions", source: report.source, answers: true })}>
-            {report.post ? QUESTIONS.postGuide : QUESTIONS.report}<span className="srcnotes__arrow" aria-hidden="true"> →</span>
+            {report.collection ? QUESTIONS.collectionGuide : report.post ? QUESTIONS.postGuide : QUESTIONS.report}<span className="srcnotes__arrow" aria-hidden="true"> →</span>
           </a>
         )}
         <PublishedArguments row={row} />
