@@ -1114,14 +1114,58 @@ class ReadingTests(unittest.TestCase):
                 overlay["timeline_lead"][field] = value
                 self._load_edition(overlay)
 
+    def test_security_post_keeps_the_original_proposals_and_later_evidence_separate(self):
+        c = self.reader
+        post = c.source("amodei-security")
+        self.assertEqual(post["url"], "https://x.com/DarioAmodei/status/2138418069097906601")
+        event, = post["event_ids"]
+        timeline = c.timeline()
+        self.assertEqual(timeline["lead"], {"event_id": event, "sentence_id": "safety-thresholds.s02",
+                                            "comparison_id": "safe-or-capped"})
+        self.assertEqual(timeline["followups"][event]["date"], "2026-12-30")
+        for sid in ("safety-thresholds.s02", "oa-competition.s03"):
+            self.assertIn(event, c.statement(sid)["events"]["direct"])
+        self.assertIn(event, c.statement("training-delay.s05")["events"]["context"])
+        citations = [n for n in post["notes"] if n["use"] == "question"]
+        self.assertEqual({n["locator"].split(",")[0] for n in citations}, {"Paragraph 1", "Paragraph 2"})
+        self.assertIn("safety-thresholds.s02?9", {n["id"] for n in citations})
+        self.assertIn("plain-cap-alternative", {claim["id"] for n in post["notes"] for claim in n.get("claims", [])})
+        point = next(r for r in c.comparison()["rows"] if r["id"] == "safe-or-capped")
+        self.assertTrue(any("plain-cap-alternative>oa-two-principles" in item.get("pair_ids", [])
+                            and item["url"] == post["url"] for item in point["elsewhere"]))
+        self.assertEqual(c.source("piper-weights")["date"], "2026-12-31")
+        self.assertEqual(timeline["followups"]["piper-security-2026-12-30"]["date"], "2026-12-31")
+
+    def test_december_disclosures_keep_occurrence_and_publication_dates_separate(self):
+        timeline = self.reader.timeline()
+        events = {event["id"]: event for event in timeline["events"]}
+        gemini = events["gemini-intrusion-2026-12-24"]
+        self.assertEqual((gemini["start"], gemini["end"], gemini["public"]),
+                         ("2026-12-24", "2026-12-25", "2026-12-29"))
+        self.assertEqual(set(timeline["source_ids"][gemini["id"]]), {"google-gemini-disclosure", "alphabet-gemini-8k"})
+        self.assertIn("whether", gemini["limit"])
+        self.assertIn("model weights", gemini["limit"])
+        pilot = events["model-8-wait-2026-12-03"]
+        self.assertEqual((pilot["start"], pilot["public"]), ("2026-12-03", "2026-12-21"))
+        self.assertEqual(timeline["followups"][pilot["id"]]["date"], pilot["public"])
+        self.assertIn(pilot["id"], timeline["key_events"])
+        reading = self.reader.statement("fourteen-day-experiment.s02")["reading"]
+        self.assertIn("Model 8", reading["check"]["a"])
+        self.assertIn("0.3%", reading["commentary"])
+        self.assertIn("12%", reading["commentary"])
+        # The December interviews and the completed trial remain reachable from the same question.
+        for source in ("amodei-cleo-abram-2026-12-17", "anthropic-model-8-pilot"):
+            self.assertTrue(any(n["id"].split("?")[-1].split(".")[0] == "9"
+                                and n["sentence_id"] == "fourteen-day-experiment.s02"
+                                for n in self.reader.source(source)["notes"] if n["use"] == "question"))
+
     def test_altman_proposal_is_later_evidence_for_the_november_essays(self):
         c = self.reader
         source = c.source("altman-federal-agency")
         self.assertEqual(source["url"], "https://x.com/sama/status/2135841878721589325")
         event_id, = source["event_ids"]
         timeline = c.timeline()
-        self.assertEqual(timeline["lead"], {"event_id": event_id, "sentence_id": "safety-thresholds.s04",
-                                            "comparison_id": "who-decides-the-limits"})
+        self.assertIn(event_id, timeline["key_events"])
         for sid in ("safety-thresholds.s04", "oa-measurement.s03"):
             self.assertEqual(timeline["sentence_readings"][sid]["event_id"], event_id)
             self.assertIn(event_id, c.statement(sid)["events"]["direct"])

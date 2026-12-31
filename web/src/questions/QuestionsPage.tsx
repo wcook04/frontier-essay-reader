@@ -222,7 +222,7 @@ export function QuestionsPage({ route }: { route: Route }) {
       <p className="page__lede">
         {source ? <>
           {guide?.intro && guide.intro + " "}
-          {guide?.post ? QUESTIONS.postHelp : guide?.sections ? QUESTIONS.sectionHelp : report ? QUESTIONS.reportHelp : QUESTIONS.guideHelp}
+          {guide?.post ? QUESTIONS.postHelp[guide.post] : guide?.sections ? QUESTIONS.sectionHelp : report ? QUESTIONS.reportHelp : QUESTIONS.guideHelp}
         </> : checks ? QUESTIONS.checkIntro : QUESTIONS.intro}
       </p>
 
@@ -319,7 +319,7 @@ function GuideQuestions({ guide, shown, answers, tokens }: {
         {items.map((each) => {
           const ref = passage(each);
           const supplement = ref.source === guide?.supplement?.source ? guide.supplement : undefined;
-          const label = ref.section ? (guide?.post ? QUESTIONS.point : QUESTIONS.section)(ref.section.number)
+          const label = ref.section ? (guide?.post === "principles" ? QUESTIONS.point : QUESTIONS.section)(ref.section.number)
             : supplement ? supplement.label : ref.page ? QUESTIONS.page(ref.page) : EVIDENCE.time(position(ref));
           const accessible = supplement || ref.section ? ref.text : ref.page ? EVIDENCE.page(ref.page) : EVIDENCE.playTime(label);
           const edition = corpus.editions[each.edition];

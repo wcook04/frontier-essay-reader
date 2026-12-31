@@ -110,7 +110,7 @@ Review staged notes and public source locators before editing the corpus. The ad
 
 ## Build measurements
 
-The tests measure each JSON file separately with gzip. The manifest plus each essay’s first section must fit in 25 KiB. A Context record must fit in 7 KiB, a full statement in 12 KiB and each essay’s bibliography in 24 KiB. Together the Context records must weigh less than half the full statements. These are file budgets. The website also loads the other sections and the glossary. `tools/reader_journey.py` checks which files the browser requests when opening a question, showing a graph and following a citation.
+The tests measure each JSON file separately with gzip. The manifest plus each essay’s first section must fit in 25 KiB. A Context record must fit in 7 KiB, a full statement in 12.5 KiB and each essay’s bibliography in 24 KiB. The mean size of a Context record must be below 4 KiB. The catalogue groups source URLs by sorting them before export so repeated addresses compress together. The reader orders the bibliography by first use. These are file budgets. The website also loads the other sections and the glossary. `tools/reader_journey.py` checks which files the browser requests when opening a question, showing a graph and following a citation.
 
 ## Round 8 returns
 
@@ -367,6 +367,25 @@ The interface uses the article ID and the heading at the start of the locator
 to open the relevant section from a note, comparison, event or source listing.
 The catalogue keeps one URL for the article. Links to a PDF page or a recording
 keep their own destinations.
+
+The 31 December update links [Amodei’s post](https://x.com/DarioAmodei/status/2138418069097906601)
+to the original alternatives in `safety-thresholds.s02`. Both paragraphs use the
+same URL. The questions identify each by its opening locator. The second
+paragraph records support for legislation. The illustrations of what a lab
+might earn by meeting a standard are this site’s examples.
+[Google’s account](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)
+and [Alphabet’s filing](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm)
+share one event with a 24 December start, a 25 December end and a 29 December
+public date. Both are accounts from the same company group.
+
+[Anthropic’s first waiting period](https://www.anthropic.com/news/piloting-a-speed-limit)
+starts on 3 December, the day the company began counting. Footnote 1 gives
+4 December as the effective date of the policy. The publication date of
+21 December sets the date for the later reading. METR’s assessments of
+[alignment](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/)
+and [controls](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
+have separate publication entries on 22 December. The first asks what agents
+did. The second asks what could stop a motivated agent.
 
 ### Map and comparison links
 

@@ -458,8 +458,8 @@ function Context({ edition, statement, focus, ask, onAsk, onSentence, onOther, o
       // the question visible and let the reader scroll through its sources.
       if (answer.top < frame.top || answer.bottom > frame.bottom) {
         const lead = context.current?.querySelector(".context__lead")?.getBoundingClientRect();
-        // When the explanation and the answer fit together, the explanation's first line stays in view.
-        const keep = lead && answer.bottom - lead.top <= frame.height ? lead.top - frame.top : Infinity;
+        // scrollTop rounds to pixels. Keep the first line when both fit to within a pixel.
+        const keep = lead && answer.bottom - lead.top <= frame.height + 1 ? Math.ceil(lead.top - frame.top) : Infinity;
         body.scrollTop += answer.top < frame.top || answer.height > frame.height - 20
           ? answer.top - frame.top
           : Math.min(answer.bottom - frame.bottom + 12, keep);

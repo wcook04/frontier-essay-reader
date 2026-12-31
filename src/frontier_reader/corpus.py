@@ -1678,6 +1678,9 @@ class Corpus:
             rows.append({**{k: v for k, v in source.items() if k not in ("cited_in_essay", "aliases")},
                          "essay_of": essays.get(key), "linked_by": linked_by,
                          "mentioned_in": self._mentions_by_source.get(key, [])})
+        # Neighbouring URLs share long prefixes within the gzip window of each essay’s
+        # bibliography. The page orders entries by first use, independent of wire order.
+        rows.sort(key=lambda row: row["url"])
         others = [{"id": key, **source} for key, source in self._additional_sources.items()]
         others.sort(key=lambda row: (_site(row["url"]), row["title"].casefold(), row["url"]))
         return {"sources": rows, "cited_in_notes": others}

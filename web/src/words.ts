@@ -238,7 +238,7 @@ export interface ReadingGuide {
   parts?: [number, string][];
   // A numbered point can be cited even if the publisher gives the whole post one URL.
   sections?: [heading: string, fragment: string | null, question: string, number?: number | string][];
-  post?: boolean;
+  post?: "principles" | "paragraphs";
   article?: string;
   appendix?: string;
   supplement?: { source: string; title: string; label: string };
@@ -325,10 +325,33 @@ const AGENT_REPORT = {
 
 export const REPORTS: ReadingGuide[] = [
   {
+    source: "amodei-security",
+    title: "Amodei on security and AI research",
+    intro: "Could a lab earn more computing power by protecting its work better? On 30 December 2026 Dario Amodei responded to Kelsey Piper’s doubts about the value of a lead in AI.",
+    post: "paragraphs",
+    sections: [
+      ["Paragraph 1", null, "What Anthropic says happened and what changes in January", "¶ 1"],
+      ["Paragraph 2", null, "What a lead is worth and how a security rule could work", "¶ 2"],
+    ],
+  },
+  {
+    source: "anthropic-model-8-pilot",
+    title: "Model 8 and the first 14-day wait",
+    intro: "Anthropic says the share of computing power used for the work it wanted to delay fell from 12% to 0.3%. What could its researchers still do?",
+    sections: [
+      ["Decision", "decision", "Why Model 8 qualified and when the clock started", 2],
+      ["Operationalizing the waiting period into an internal policy", "operationalizing-the-waiting-period-into-an-internal-policy", "What staff could use Model 8 for", 3],
+      ["Implementing the policy", "implementing-the-policy", "How Anthropic checked", 4],
+      ["Results from the pilot", "results-from-the-pilot", "What the two percentages measure", 5],
+      ["What we learned", "what-we-learned", "Where the results of permitted work went", 6],
+      ["Conclusion", "conclusion", "What might change next time", 7],
+    ],
+  },
+  {
     source: "altman-federal-agency",
     title: "Sam Altman’s proposed AI agency",
     intro: "How much smarter than people should AI be allowed to become? OpenAI’s essay leaves that choice to society. On 23 December 2026 Altman proposed that a US agency eventually set the limit.",
-    post: true,
+    post: "principles",
     sections: [
       ["Opening", null, "Why Altman wants the government involved", 0],
       ["Principle 1", null, "Which labs and models the rules would cover", 1],
@@ -502,7 +525,10 @@ export const QUESTIONS = {
   guide: "Reading guides",
   report: "Report guide",
   postGuide: "Questions about the post",
-  postHelp: "The numbers refer to the five principles in his post. Select a question to read it beside the essay.",
+  postHelp: {
+    principles: "The numbers refer to the five principles in his post. Select a question to read it beside the essay.",
+    paragraphs: "The numbers refer to the two paragraphs of his post. Select a question to read the answer and its sources beside either essay.",
+  },
   post: "Read the post",
   point: (n: number | string) => n === 0 ? "Intro" : `Pt. ${n}`,
   sectionHelp: "Select a section to open the article there, or a question to read the answer beside the essay.",

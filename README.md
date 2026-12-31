@@ -27,6 +27,19 @@ While changing the interface, run `npm run dev` in [`web/`](web/package.json) af
 
 Press `/` to search both essays and their annotations, map claims, comparisons, timeline entries, full research notes, source titles and the places cited within each source. On the [Astra system card](https://wcook04.github.io/frontier-essay-reader/#/sources?s=openai-gpt-6-3-astra-system-card), try filtering the passages by “parentheses”. Follow the explanation to see what the monitor missed, or open the linked PDF page. **Where this source is used** takes you back to the same passage in Sources. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
 
+[Could stronger security earn a lab more computing power?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=amodei-security&answers=1)
+Read [Amodei’s 30 December proposal](https://x.com/DarioAmodei/status/2138418069097906601)
+beside [the two options he set out in November](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s02?q=9).
+Compare [Kelsey Piper’s argument about keeping a lead](https://wcook04.github.io/frontier-essay-reader/#/read/openai/oa-competition.s03?q=8)
+with [what Google says the intruder copied](https://wcook04.github.io/frontier-essay-reader/#/timeline?later=1&e=gemini-intrusion-2026-12-24).
+[The reasoning map](https://wcook04.github.io/frontier-essay-reader/#/map?c=plain-cap-alternative&v=evidence&n=safety-thresholds.s02%23security-allowance)
+connects the proposed security condition to Amodei’s original discussion of a compute cap.
+
+[What happened during the first 14-day wait?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=anthropic-model-8-pilot&answers=1)
+See [why Anthropic chose Model 8](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s02?q=1),
+[what fell from 12% to 0.3%](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s06?q=6)
+and [which models METR examined](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/evaluator-access.s01?q=10).
+
 [Key events](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1) gives a short route through the timeline.
 Compare [the two accounts of OpenAI’s pause](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=e-2026-09-20-b)
 with [the work Anthropic’s wait covers](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=e-2026-11-30-g).
@@ -149,7 +162,7 @@ On the map, [the pauses](https://wcook04.github.io/frontier-essay-reader/#/map?r
 | [Edition corpus](src/frontier_reader/data/corpus.json) | Sentence anchors, topics, the argument graph and the comparisons |
 | [Commentary](src/frontier_reader/data/commentary.json) | The paragraph beside each sentence, the questions and answers, and links between sentences |
 | [Revision](src/frontier_reader/data/revision.json) and [how it is applied](src/frontier_reader/revision.py) | What the latest research round changed, laid over the files above when the corpus loads: revised paragraphs with a source for each cited phrase, questions, what each note tells you, new notes and events, the argument map, the comparison, the glossary and the background |
-| [Editorial updates](src/frontier_reader/data/editorial.json) | The December sentence review, recording timestamps, PDF pages, later events, claim evidence and links between the essays |
+| [Editorial updates](src/frontier_reader/data/editorial.json) | The December sentence review, recording timestamps, PDF pages, later events, claim evidence and links between the essays. [Question order](src/frontier_reader/data/leads.json) selects which answers appear first |
 | [Notes](src/frontier_reader/data/notes.json), [events](src/frontier_reader/data/events.json) and [research](src/frontier_reader/data/research.json) | Sourced notes, dated events, reference rows (names, numbers, precedents, terms) and the table of sources |
 | [Corpus queries](src/frontier_reader/corpus.py) and [bundle publisher](src/frontier_reader/bundle.py) | Validation, sentence queries, and the static JSON contract |
 | [Comparison evidence](web/src/compare/OutsideEvidence.tsx) | Dated sources shared by the comparison page, the reasoning map and the notes beside each essay |

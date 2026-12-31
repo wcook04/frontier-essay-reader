@@ -84,9 +84,9 @@
   5
  ],
  "race-to-the-top.s03": [
+  10,
   9,
-  4,
-  1
+  4
  ],
  "race-to-the-top.s04": [
   2,
@@ -321,9 +321,9 @@
   1
  ],
  "safety-thresholds.s02": [
+  9,
   1,
-  4,
-  5
+  4
  ],
  "safety-thresholds.s03": [
   5,
@@ -404,14 +404,14 @@
   4
  ],
  "geopolitical-buffer.s04": [
-  4,
-  1,
-  5
- ],
- "geopolitical-buffer.s05": [
-  2,
+  9,
   4,
   1
+ ],
+ "geopolitical-buffer.s05": [
+  10,
+  2,
+  4
  ],
  "geopolitical-buffer.s06": [
   2,
@@ -559,9 +559,9 @@
   1
  ],
  "evaluator-access.s01": [
+  10,
   5,
-  7,
-  4
+  7
  ],
  "evaluator-access.s02": [
   1,
@@ -574,13 +574,14 @@
   7
  ],
  "fourteen-day-experiment.s01": [
+  4,
   2,
   1
  ],
  "fourteen-day-experiment.s02": [
-  2,
-  4,
-  9
+  9,
+  1,
+  2
  ],
  "fourteen-day-experiment.s03": [
   1,
@@ -588,18 +589,18 @@
   3
  ],
  "fourteen-day-experiment.s04": [
+  6,
   1,
-  2,
-  5
+  2
  ],
  "fourteen-day-experiment.s05": [
   2,
   3
  ],
  "fourteen-day-experiment.s06": [
+  6,
   1,
-  4,
-  3
+  4
  ],
  "training-delay.s01": [
   4,
@@ -620,18 +621,18 @@
   2
  ],
  "training-delay.s05": [
+  6,
   2,
-  4,
-  3
+  4
  ],
  "training-delay.s06": [
   1,
   2
  ],
  "staffing-shift.s01": [
+  6,
   1,
-  3,
-  2
+  3
  ],
  "staffing-shift.s02": [
   1,
@@ -643,6 +644,7 @@
   1
  ],
  "restricted-computing.s02": [
+  4,
   3
  ],
  "restricted-computing.s03": [
@@ -651,9 +653,9 @@
   2
  ],
  "restricted-computing.s04": [
+  4,
   1,
-  2,
-  3
+  2
  ],
  "defensive-security-fixes.s01": [
   1,
@@ -714,6 +716,7 @@
   1
  ],
  "fn-7.s02": [
+  5,
   3,
   4
  ],
@@ -797,9 +800,9 @@
   5
  ],
  "oa-competition.s03": [
+  8,
   1,
-  3,
-  7
+  3
  ],
  "oa-competition.s04": [
   2,
@@ -837,9 +840,9 @@
   4
  ],
  "oa-safeguards.s01": [
+  14,
   12,
-  4,
-  6
+  4
  ],
  "oa-safeguards.s02": [
   2,
@@ -867,9 +870,9 @@
   2
  ],
  "oa-reported-pause.s01": [
+  12,
   2,
-  5,
-  7
+  5
  ],
  "oa-reported-pause.s02": [
   9,

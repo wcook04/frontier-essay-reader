@@ -40,6 +40,18 @@ describe("finding questions and their evidence", () => {
     expect(guide.flatMap((q) => q.refs.map((r) => r.url))).toEqual([post.url, post.url, post.url]);
     expect(passageUrl(post.id, post.url, "Principle 3")).toBe(post.url);
   });
+  it("uses paragraph numbers for Amodei and preserves the pilot’s own section links", () => {
+    const post = { ...source("amodei-security"), notes: [
+      { ...interview.notes[1], locator: "Paragraph 2, security milestones" },
+      { ...interview.notes[0], locator: "Paragraph 1, staff transfers" },
+      { ...interview.notes[1], id: "a?1", number: 1, locator: "Paragraph 1, the attacks" },
+    ] };
+    const guide = guideIndex(questionIndex([row], [post]), post.id);
+    expect(guide.map((q) => q.refs[0].section?.number)).toEqual(["¶ 1", "¶ 2"]);
+    expect(filterQuestions(guide, words("staff transfers"))[0].ref?.url).toBe(post.url);
+    expect(passageUrl("anthropic-model-8-pilot", post.url, "Results from the pilot, footnote 3"))
+      .toBe(post.url + "#results-from-the-pilot");
+  });
   it("links a named article section once per answer and keeps the second passage searchable", () => {
     const article = { ...source("anthropic-expanding-safeguards"), notes: [
       { ...interview.notes[0], locator: "Overview, exceptions" },

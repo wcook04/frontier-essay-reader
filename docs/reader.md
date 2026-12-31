@@ -193,6 +193,19 @@ compare **§ 1.8**, when the agents returned to chip work, with **§ 2.2.3**,
 where training a small model exposed a slowdown. Search for `53 selected`
 to find the replay test. **§ 2.5.1.3** opens the experiment itself.
 
+[Amodei on security and AI research](https://wcook04.github.io/frontier-essay-reader/#/questions?s=amodei-security&answers=1)
+groups questions under the two paragraphs of his 30 December post.
+Choose **¶ 2** to open the post or **What did Amodei add on 30 December?**
+to see his original options beside the answer. On **Timeline**, follow the
+highlighted entry to the eight sentences it bears on directly. Under
+**After the essays**, Google’s account appears on 29 December. **By event date**
+places the intrusion on 24–25 December.
+
+[Model 8 and the first 14-day wait](https://wcook04.github.io/frontier-essay-reader/#/questions?s=anthropic-model-8-pilot&answers=1)
+uses the section numbers of Anthropic’s report. Search for `0.3%` and choose
+**§ 5** to see how Anthropic counted compute. **§ 6** explains what happened
+to the results of science projects once the wait ended.
+
 Open **Questions by source**, the last row on **Questions**, for the list of guides. In [Sam Altman’s proposed AI agency](https://wcook04.github.io/frontier-essay-reader/#/questions?s=altman-federal-agency&answers=1), **Intro** and the five numbered points refer to parts of the same post. Each opens the whole post. Choose a question to see the answer beside the sentence in either essay.
 
 Choose **Staying in the loop** for the questions OpenAI put to its researchers, or **Claude’s research limits** to compare what Anthropic’s own staff and its customers can use. In these guides each section number opens the corresponding heading on the publisher’s page. The question beside it opens the answer in the essay. **Read the article** starts at the top. Both guides also open from **Sources**.

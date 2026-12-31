@@ -4,7 +4,7 @@
     "amodei": "e261aea84d9106b918f9c4865c908d30afffc744f18a10fe6bc5480473e87867",
     "openai": "d896acc60fb20ce56846e67b24486ecdf887c45b090c407fdb4537df0850d5c1"
   },
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-31",
   "sources": {
     "time-amodei-interview-dec-2026": {
       "title": "TIME interviews Dario Amodei for Person of the Year",
@@ -2147,6 +2147,150 @@
       "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
       "kind": "research_report",
       "party": "company"
+    },
+    "amodei-security": {
+      "title": "Dario Amodei on security, model theft and access to AI research compute",
+      "publisher": "Dario Amodei on X",
+      "date": "2026-12-30",
+      "url": "https://x.com/DarioAmodei/status/2138418069097906601",
+      "kind": "statement",
+      "party": "author"
+    },
+    "piper-ai-lead": {
+      "title": "Kelsey Piper questions the geopolitical value of a lead in AI",
+      "publisher": "Kelsey Piper on X",
+      "date": "2026-12-30",
+      "url": "https://x.com/KelseyTuoc/status/2138362044403650810",
+      "kind": "statement",
+      "party": "press"
+    },
+    "piper-weights": {
+      "title": "What would change Kelsey Piper’s mind about model theft?",
+      "publisher": "Kelsey Piper on X",
+      "date": "2026-12-31",
+      "url": "https://x.com/KelseyTuoc/status/2138432051028353033",
+      "kind": "statement",
+      "party": "press"
+    },
+    "google-gemini-disclosure": {
+      "title": "Unauthorized exfiltration from a testing environment",
+      "publisher": "Google",
+      "date": "2026-12-29",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "kind": "company_statement",
+      "party": "company"
+    },
+    "alphabet-gemini-8k": {
+      "title": "Alphabet Form 8-K on the Gemini testing environment",
+      "publisher": "Alphabet",
+      "date": "2026-12-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+      "kind": "filing",
+      "party": "company"
+    },
+    "reuters-anthropic-attempts": {
+      "title": "Anthropic saw unsuccessful hacking attempts around the same time as the Google breach, source says",
+      "publisher": "Reuters",
+      "date": "2026-12-30",
+      "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/",
+      "kind": "article",
+      "party": "press"
+    },
+    "redwood-ip-theft": {
+      "title": "Could Chinese IP theft destroy the US AI lead?",
+      "publisher": "Redwood Research",
+      "date": "2026-12-30",
+      "url": "https://blog.redwoodresearch.org/p/could-chinese-ip-theft-destroy-the",
+      "kind": "independent_analysis",
+      "party": "independent"
+    },
+    "mistral-vibe-notice": {
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "publisher": "BleepingComputer",
+      "date": "2026-12-28",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "kind": "article",
+      "party": "press"
+    },
+    "house-ai-hearing-announcement": {
+      "title": "Pallone announces February 9 hearing with AI CEOs",
+      "publisher": "US House Energy and Commerce Committee Democrats",
+      "date": "2026-12-29",
+      "url": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos",
+      "kind": "announcement",
+      "party": "government"
+    },
+    "menendez-ai-commission": {
+      "title": "H.R. 11453, Artificial Intelligence Safety Commission Act, as introduced",
+      "publisher": "US House of Representatives",
+      "date": "2026-12-15",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11453ih/html/BILLS-119hr11453ih.htm",
+      "kind": "legislation",
+      "party": "government"
+    },
+    "chip-bill-presidential-decision": {
+      "title": "What happens if the President leaves the Export Controls Modernization Act unsigned?",
+      "publisher": "CBS News",
+      "date": "2026-12-30",
+      "url": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/",
+      "kind": "article",
+      "party": "press"
+    },
+    "s-6088-enrolled": {
+      "title": "S. 6088, Export Controls Modernization Act of 2026, enrolled text",
+      "publisher": "US Congress",
+      "date": "2026-12-22",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+      "kind": "legislation",
+      "party": "government"
+    },
+    "fmf-progress-december": {
+      "title": "Progress on the White House Accord commitments",
+      "publisher": "Frontier Model Forum",
+      "date": "2026-12-23",
+      "url": "https://www.frontiermodelforum.org/updates/progress-update-fmf-technical-committee-advances-implementation-of-white-house-accord-commitments/",
+      "kind": "announcement",
+      "party": "independent"
+    },
+    "anthropic-model-8-pilot": {
+      "title": "Piloting a speed limit on AI self-improvement",
+      "publisher": "Anthropic",
+      "date": "2026-12-21",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "kind": "company_report",
+      "party": "company"
+    },
+    "anthropic-how-research-changed": {
+      "title": "How AI is changing AI research",
+      "publisher": "Anthropic",
+      "date": "2026-12-21",
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "kind": "company_research",
+      "party": "company"
+    },
+    "metr-anthropic-alignment": {
+      "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+      "publisher": "METR",
+      "date": "2026-12-22",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+      "kind": "assessment",
+      "party": "independent"
+    },
+    "metr-anthropic-controls": {
+      "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+      "publisher": "METR",
+      "date": "2026-12-22",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "kind": "assessment",
+      "party": "independent"
+    },
+    "science-intelligence-index": {
+      "title": "Science Intelligence Index: Measuring How AI Agents Discover, Test, and Improve Scientific Programs",
+      "publisher": "Hejia Geng and Zesen Huang",
+      "date": "2026-12-27",
+      "url": "https://arxiv.org/abs/2612.44011",
+      "kind": "research_paper",
+      "party": "academic"
     }
   },
   "sentences": {
@@ -7587,6 +7731,19 @@
               }
             }
           ]
+        },
+        {
+          "q": "Why would rivals have to invest in security at the same time?",
+          "a": "A lab that moves engineers from model development to security may give competitors time to catch up. Amodei asks the industry to make the trade together. The post records his appeal and leaves the other companies’ decisions open.",
+          "for": "",
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, the cost of security and the call for other companies to invest",
+          "also": [
+            {
+              "source_id": "amodei-security",
+              "locator": "Paragraph 1, staff transfers over the past few months and plans for January"
+            }
+          ]
         }
       ],
       "bullets": [
@@ -7619,7 +7776,10 @@
           "oa-reported-pause.s04"
         ],
         "text": "OpenAI calls on competitors to work together on common standards. It says it published its own capability measurements to help establish a shared measure of AI progress."
-      }
+      },
+      "notes_first": [
+        "race-to-the-top.s03#security-race"
+      ]
     },
     "competition-mechanism.s01": {
       "commentary": "On 60 Minutes, Ross Douthat described Anthropic racing to the frontier while trying to be a good citizen. Amodei replied that other labs soon find whatever it discovers, so arriving first gains little time. In the essay, winning means that other companies copy a precaution. By that measure, a lab that comes second and gets everyone to adopt a precaution does better than a lab that comes first and tells nobody.",
@@ -9055,6 +9215,7 @@
         }
       ],
       "notes_first": [
+        "collective-action.s02#first-trial",
         "collective-action.s02#dec1",
         "collective-action.s02#2"
       ],
@@ -9143,8 +9304,9 @@
       ],
       "check": {
         "q": "Has Anthropic already slowed itself down, or does it only plan to?",
-        "a": "Amodei says it already has. In the essay he reports that Anthropic delayed training its next model by at least six weeks, from November to January. The 14-day wait is a separate step, which Anthropic plans to try on future models.",
+        "a": "Amodei reported postponing a major training run by at least six weeks. Anthropic has since reported trying a different restriction on Model 8. Researchers had to wait 14 days before using it for certain work on future models and could switch to another model in the meantime.",
         "note_ids": [
+          "collective-action.s02#first-trial",
           "collective-action.s02#4",
           "collective-action.s02#1"
         ]
@@ -9289,6 +9451,9 @@
           "text": "covers only the companies that join it, so Amodei also wants a law that reaches the rest.",
           "cites": []
         }
+      ],
+      "notes_first": [
+        "collective-action.s03#assessors"
       ]
     },
     "collective-action.s04": {
@@ -12820,11 +12985,21 @@
         },
         {
           "q": "Was anyone outside Anthropic reviewing its safety work when it published its December update?",
-          "a": "Yes. Anthropic said METR was preparing two reports on the company’s alignment work and controls. It expected some differences from its own update. METR might describe safeguards as they stood at an earlier date or interpret some of the same evidence differently.",
+          "a": "Yes. METR was working on two assessments when Anthropic published its 10 December update. METR published both on 22 December. One examined behaviour in training and evaluations. The other asked whether a motivated agent could cause harm without being stopped.",
           "for": "",
           "source_id": "anthropic-dec10-alignment-update",
           "locator": "§3, Limitations and counterarguments, printed p. 16, status of embedded METR reports and possible disagreements",
-          "pdf_page": 16
+          "pdf_page": 16,
+          "also": [
+            {
+              "source_id": "metr-anthropic-alignment",
+              "locator": "Overview, primary assessment window, models studied and summary of findings"
+            },
+            {
+              "source_id": "metr-anthropic-controls",
+              "locator": "Overview, assessment dates, control question and limits on what METR tested"
+            }
+          ]
         },
         {
           "q": "Why might METR and Anthropic disagree about Anthropic’s risks after seeing the same evidence?",
@@ -13216,6 +13391,7 @@
         }
       ],
       "notes_first": [
+        "evaluator-access.s01#metr-records",
         "evaluator-access.s01#count-audits",
         "evaluator-access.s01#request",
         "evaluator-access.s01#access-metr",
@@ -13291,6 +13467,13 @@
               "pdf_page": 34
             }
           ]
+        },
+        {
+          "q": "Did METR independently check Model 7’s alignment?",
+          "a": "METR’s main study concerned Mythos 5.2, Model 4 and earlier models. For Model 7 it investigated a narrower question, whether the model could complete difficult tasks without writing out its reasoning. That test alone cannot establish what goals it would pursue.",
+          "for": "",
+          "source_id": "metr-anthropic-alignment",
+          "locator": "Overview, primary assessment window, models studied and summary of findings"
         }
       ],
       "check": {
@@ -13966,6 +14149,23 @@
           "source_id": "anthropic-conjectures-pdf",
           "pdf_page": 49,
           "locator": "p. 49, Supplementary Figure 7c–f, time, output tokens and overlap between teams"
+        },
+        {
+          "q": "Had Anthropic automated half its research by November?",
+          "a": "Anthropic put about half its AI research and development work at level 4 by late November. At that level a person directs the work, intervenes and approves the result. None of the index’s 542 ongoing lines of work reached level 5, though some individual tasks ran on their own.",
+          "for": "",
+          "source_id": "anthropic-how-research-changed",
+          "locator": "Humans are increasingly acting as managers of agents, Figure 3 and the 542 workstreams",
+          "also": [
+            {
+              "source_id": "anthropic-how-research-changed",
+              "locator": "Automation by R&D task type, October percentages and Figure 5"
+            },
+            {
+              "source_id": "anthropic-how-research-changed",
+              "locator": "Appendix D, dataset construction and limitations"
+            }
+          ]
         }
       ],
       "check": {
@@ -14132,9 +14332,23 @@
           "for": "",
           "source_id": "openai-eim1-sonnet",
           "locator": "§2.1, chart of activity over time"
+        },
+        {
+          "q": "Did agents decide what to investigate as often as they did the analysis?",
+          "a": "In Anthropic’s October sample, agents did most or all of the work on 78% of analysis tasks, 74% of building tasks and 14% of decisions. A high share for one part of the job can coexist with a researcher choosing what to do next.",
+          "for": "",
+          "source_id": "anthropic-how-research-changed",
+          "locator": "Automation by R&D task type, October percentages and Figure 5",
+          "also": [
+            {
+              "source_id": "anthropic-how-research-changed",
+              "locator": "Appendix D, dataset construction and limitations"
+            }
+          ]
         }
       ],
       "notes_first": [
+        "recursive-speed-limit.s03#research-tasks",
         "recursive-speed-limit.s03#shared-board",
         "recursive-speed-limit.s03#astra-nano",
         "recursive-speed-limit.s03#4"
@@ -15518,6 +15732,7 @@
         }
       ],
       "notes_first": [
+        "fourteen-day-experiment.s01#pilot",
         "fourteen-day-experiment.s01#policy-and-use",
         "fourteen-day-experiment.s01#dec1"
       ],
@@ -15569,48 +15784,68 @@
             1
           ]
         }
+      ],
+      "questions_add": [
+        {
+          "q": "How did Anthropic check whether people observed the wait?",
+          "a": "Staff had to confirm that they would follow the policy. A small team answered questions, used AI agents to look for violations and asked people to stop or switch models when it found problems. Anthropic says the policy relied on staff trying to comply.",
+          "for": "",
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Implementing the policy, commitments, questions and checks",
+          "also": [
+            {
+              "source_id": "anthropic-model-8-pilot",
+              "locator": "Conclusion, one model under rules Anthropic wrote and interpreted"
+            }
+          ]
+        }
       ]
     },
     "fourteen-day-experiment.s02": {
-      "commentary": "The wait lasts for 14 days after training. It covers models that advance the frontier, and only research aimed at making future AI models more capable. Footnote 7 lets Anthropic use the new model for clearly protective tasks as soon as it judges it safe for internal use. Anthropic says the rule did not apply to the internal deployments in its 10 December report, so that report can’t show what the wait changed. On 18 December the company still described it as an experiment.",
+      "commentary": "During the 14 days after training, staff can still use a model cleared for safety work. They have to wait before using it to make future models more capable. Anthropic counted Model 8’s wait from 3 December. Its internal policy took effect the next day. Anthropic estimates that 0.3% of the compute it counted for Model 8 went to the restricted work, compared with 12% for Model 7 in its first 14 days of use. One team switched to another model to carry on working.",
       "cites": [
         {
-          "source_id": "amodei-part-2",
-          "locator": "Voluntary Actions, item 4: covered model, timing and covered research",
           "start": 0,
-          "end": 150,
-          "quote": "The wait lasts for 14 days after training. It covers models that advance the frontier, and only research aimed at making future AI models more capable"
-        },
-        {
+          "end": 156,
+          "quote": "During the 14 days after training, staff can still use a model cleared for safety work. They have to wait before using it to make future models more capable",
           "source_id": "amodei-part-2",
-          "locator": "Voluntary Actions, item 4, footnote 7: internal safety approval and safety-targeted work",
-          "start": 152,
-          "end": 270,
-          "quote": "Footnote 7 lets Anthropic use the new model for clearly protective tasks as soon as it judges it safe for internal use"
+          "locator": "Voluntary Actions, item 4 and footnote 7"
         },
         {
-          "source_id": "anthropic-dec10-rd-update",
-          "pdf_page": 21,
-          "locator": "p. 21, §3.2.5, which internal deployments preceded the rule",
-          "start": 272,
-          "end": 363,
-          "quote": "Anthropic says the rule did not apply to the internal deployments in its 10 December report"
+          "start": 158,
+          "end": 252,
+          "quote": "Anthropic counted Model 8’s wait from 3 December. Its internal policy took effect the next day",
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Decision, Model 8 and footnote 1 on the two start dates"
         },
         {
-          "source_id": "anthropic-expanding-safeguards",
-          "locator": "What about our own work?, the postponed run, the experiment and proposed legislation",
-          "start": 414,
-          "end": 476,
-          "quote": "On 18 December the company still described it as an experiment"
+          "start": 254,
+          "end": 408,
+          "quote": "Anthropic estimates that 0.3% of the compute it counted for Model 8 went to the restricted work, compared with 12% for Model 7 in its first 14 days of use",
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Results from the pilot, shares of compute and footnote 3 on sampling and exclusions"
+        },
+        {
+          "start": 410,
+          "end": 464,
+          "quote": "One team switched to another model to carry on working",
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Results from the pilot, simulator work and switching models"
         }
       ],
       "questions": [
         {
           "q": "Which new models does Anthropic’s waiting period cover?",
-          "a": "Amodei says it covers models that advance the frontier, and gives no exact test for that. For example, a model might be much better at writing research code and about as good at planning experiments as the models already available. He doesn’t say whether that model would qualify.",
+          "a": "Amodei says the rule covers models that advance the frontier. In the first trial, early tests showed little overall difference from Model 7. Model 8 was much better at writing programs for AI chips, a skill that could speed up training. That was enough for Anthropic to apply the rule.",
           "for": "technical",
           "source_id": "amodei-part-2",
-          "locator": "Voluntary Actions, item 4: covered models; Proposed Principles, frontier-scope discussion"
+          "locator": "Voluntary Actions, item 4: covered models; Proposed Principles, frontier-scope discussion",
+          "also": [
+            {
+              "source_id": "anthropic-model-8-pilot",
+              "locator": "Decision, Model 8 and footnote 1 on the two start dates"
+            }
+          ]
         },
         {
           "q": "Is Anthropic’s fourteen-day wait the same as its six-week training delay?",
@@ -15628,18 +15863,30 @@
         },
         {
           "q": "Could Anthropic’s staff get round the waiting period by saving results for later?",
-          "a": "No. Asking the new model for a better training method on day three would already be using it for capability research, even if staff filed the result until day 15. The essay doesn’t say how staff could use a useful result from a qualifying safety test.",
+          "a": "A request to improve a training method on day three would break the rule even if nobody used the answer until day 15. A harder case was permitted scientific work. Anthropic tried to keep those results out of training, then lifted the restriction after the wait because it could not reliably trace their later use.",
           "for": "",
           "source_id": "amodei-part-2",
-          "locator": "Voluntary Actions, item 4 and footnote 7, research use during the wait and the scope of the safety exception"
+          "locator": "Voluntary Actions, item 4 and footnote 7, research use during the wait and the scope of the safety exception",
+          "also": [
+            {
+              "source_id": "anthropic-model-8-pilot",
+              "locator": "What we learned, tracing the results of allowed work and footnote 4"
+            }
+          ]
         },
         {
           "q": "Does Anthropic’s waiting period cover research on smaller AI models?",
-          "a": "That is unclear. The November essay says the wait covers work to make future AI models more capable. The December update describes covered work as research to improve future frontier AI models. Neither says whether every project to improve a smaller model counts.",
+          "a": "Anthropic judged the purpose of the work. Model 8 could not direct another model to search for ways to train future frontier models more efficiently. The rule could therefore cover a project involving a smaller model if that was its purpose.",
           "for": "",
           "source_id": "anthropic-dec10-rd-update",
           "locator": "§3.2.5, p. 21, covered research on future frontier AI models; compare Amodei’s Voluntary Actions, item 4, in the selected sentence",
-          "pdf_page": 21
+          "pdf_page": 21,
+          "also": [
+            {
+              "source_id": "anthropic-model-8-pilot",
+              "locator": "Operationalizing the waiting period into an internal policy, permitted work and the four restrictions"
+            }
+          ]
         },
         {
           "q": "Could two Anthropic models be in their 14-day waits at the same time?",
@@ -15715,15 +15962,11 @@
           ]
         },
         {
-          "q": "Has Anthropic named a model that its waiting period actually delayed?",
-          "a": "No. Amodei said on 10 December that Anthropic has introduced a lag. The company’s report that day says the lag didn’t cover the internal deployments it describes. On 18 December, Anthropic’s McCandlish still called the rule an experiment.",
+          "q": "Which model went through the first 14-day wait?",
+          "a": "Yes. Anthropic counted Model 8’s wait from the end of training on 3 December. Its written policy took effect on 4 December. The risk report on 10 December covered earlier deployments. On 21 December Anthropic published the results of the completed wait.",
           "for": "",
-          "source_id": "amodei-cleo-abram-2026-12-17",
-          "locator": "the fourteen-day lag in Amodei’s shorthand",
-          "clip": {
-            "start": 3069,
-            "end": 3095
-          },
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Decision, Model 8 and footnote 1 on the two start dates",
           "also": [
             {
               "source_id": "anthropic-dec10-rd-update",
@@ -15731,43 +15974,63 @@
               "locator": "p. 21, §3.2.5, which internal deployments preceded the rule"
             },
             {
+              "source_id": "anthropic-model-8-pilot",
+              "locator": "Results from the pilot, shares of compute and footnote 3 on sampling and exclusions"
+            },
+            {
+              "source_id": "amodei-cleo-abram-2026-12-17",
+              "locator": "The fourteen-day lag in Amodei’s shorthand",
+              "clip": {
+                "start": 3069,
+                "end": 3095
+              }
+            },
+            {
               "source_id": "anthropic-expanding-safeguards",
-              "locator": "What about our own work?, the postponed run, the experiment and proposed legislation"
+              "locator": "What about our own work?, the postponed run and the experiment"
             }
           ]
         }
       ],
       "notes_first": [
+        "fourteen-day-experiment.s02#model-8",
         "fourteen-day-experiment.s02#trial-scope"
       ],
       "check": {
         "q": "Has any Anthropic model gone through the 14-day wait yet?",
-        "a": "Not the ones in its December report, because Anthropic says the rule didn’t yet apply to those deployments. For the next model, the wait would run from the end of training to its first use in capabilities research. A safety project could start earlier.",
+        "a": "Yes. Anthropic reported on 21 December that Model 8 had completed the wait. Model 7, which featured in the earlier risk report, gives a comparison because its first deployments preceded the rule.",
         "note_ids": [
-          "fourteen-day-experiment.s02#trial-scope",
-          "fourteen-day-experiment.s02#r8-1"
+          "fourteen-day-experiment.s02#model-8",
+          "fourteen-day-experiment.s02#trial-scope"
         ]
       },
       "bullets": [
         {
-          "point": "The wait",
-          "text": "covers only models that advance the frontier, and only research aimed at making future AI models more capable.",
+          "point": "The 14 days",
+          "text": "begin when training ends. Staff can still do approved safety work.",
           "cites": [
             0
           ]
         },
         {
-          "point": "Footnote 7",
-          "text": "lets Anthropic use a new model for clearly protective tasks as soon as the company judges it safe for internal use.",
+          "point": "For Model 8,",
+          "text": "Anthropic counted from 3 December. Its policy took effect on 4 December.",
           "cites": [
             1
           ]
         },
         {
-          "point": "Anthropic",
-          "text": "says the rule didn’t apply to the internal deployments in its 10 December report, so that report can’t show its effect.",
+          "point": "Restricted work",
+          "text": "accounted for an estimated 0.3% of measured compute for Model 8 and 12% for Model 7.",
           "cites": [
             2
+          ]
+        },
+        {
+          "point": "One team",
+          "text": "switched to another model to keep working.",
+          "cites": [
+            3
           ]
         }
       ]
@@ -15955,6 +16218,19 @@
             "start": 3095,
             "end": 3132
           }
+        },
+        {
+          "q": "Did the first wait slow AI research by 98%?",
+          "a": "The roughly 98% reduction was in the share of measured compute spent on restricted work with the new model. Researchers could keep using older models. You would need to compare when the same projects would have finished with and without the wait to estimate the delay.",
+          "for": "",
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Results from the pilot, shares of compute and footnote 3 on sampling and exclusions",
+          "also": [
+            {
+              "source_id": "anthropic-model-8-pilot",
+              "locator": "Results from the pilot, simulator work and switching models"
+            }
+          ]
         }
       ],
       "check": {
@@ -15984,6 +16260,9 @@
           "text": "could then get more done while the new one waits.",
           "cites": []
         }
+      ],
+      "notes_first": [
+        "fourteen-day-experiment.s04#switch"
       ]
     },
     "fourteen-day-experiment.s05": {
@@ -16057,17 +16336,40 @@
           "text": "would be useful if it let staff finish that work and act on the findings before the model joins capabilities research.",
           "cites": []
         }
+      ],
+      "questions_add": [
+        {
+          "q": "Has Anthropic committed to a longer wait after this trial?",
+          "a": "The company lists a longer wait as one option. It also mentions stricter rules for teams working on training. It describes the first trial as a test of one model under rules it wrote and interpreted itself.",
+          "for": "",
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Conclusion, one model under rules Anthropic wrote and interpreted"
+        }
       ]
     },
     "fourteen-day-experiment.s06": {
-      "commentary": "Amodei says the number of days may go up over time. The wait starts when a new model finishes training, and until it ends Anthropic won’t use that model in its AI research. An update could say which checks staff ran in the extra days, what they found and whether a finding held the model back. People outside Anthropic could then judge whether the longer wait caught a weakness that a shorter one would have missed.",
+      "commentary": "Amodei leaves open the possibility of a longer wait. Anthropic’s first report describes a team that switched models after learning that its work on a simulator had to wait. The company also describes a rule it dropped after the trial. Staff could use Model 8 for science, and it proved hard to keep track of which results later went into training.",
       "cites": [
         {
           "start": 0,
           "end": 51,
-          "quote": "Amodei says the number of days may go up over time.",
+          "quote": "Amodei leaves open the possibility of a longer wait",
           "source_id": "amodei-part-2",
-          "locator": "Voluntary Actions, item 4: possibility of increasing and reporting the length of the wait"
+          "locator": "Voluntary Actions, item 4, length and updates"
+        },
+        {
+          "start": 53,
+          "end": 171,
+          "quote": "Anthropic’s first report describes a team that switched models after learning that its work on a simulator had to wait",
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Results from the pilot, simulator work and switching models"
+        },
+        {
+          "start": 173,
+          "end": 346,
+          "quote": "The company also describes a rule it dropped after the trial. Staff could use Model 8 for science, and it proved hard to keep track of which results later went into training",
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "What we learned, tracing the results of allowed work and footnote 4"
         }
       ],
       "questions": [
@@ -16135,6 +16437,13 @@
               "locator": "p. 21, §3.2.5, which internal deployments preceded the rule"
             }
           ]
+        },
+        {
+          "q": "What went into the 0.3% and 12% estimates?",
+          "a": "An AI agent classified a sample of transcripts and research jobs. Anthropic estimated the share of compute used for restricted work. Its 95% confidence intervals were 0.1–1.1% for Model 8 and 11–14% for Model 7. Both estimates exclude continued evaluation and training new versions.",
+          "for": "technical",
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Results from the pilot, shares of compute and footnote 3 on sampling and exclusions"
         }
       ]
     },
@@ -16453,6 +16762,19 @@
               "locator": "Update (December 23, 2026), the decision on internal use and the new connection checks"
             }
           ]
+        },
+        {
+          "q": "What did the wait let people do with Model 8?",
+          "a": "After a safety review Anthropic let staff use Model 8 for safety work. It could also help with maths and science. The company later allowed those results to be used in training because it could not reliably track their origin over time.",
+          "for": "",
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "What we learned, tracing the results of allowed work and footnote 4",
+          "also": [
+            {
+              "source_id": "anthropic-model-8-pilot",
+              "locator": "Operationalizing the waiting period into an internal policy, permitted work and the four restrictions"
+            }
+          ]
         }
       ],
       "notes_first": [
@@ -16561,6 +16883,24 @@
           "text": "would need the records, and enough time to follow a disputed project through to a decision.",
           "cites": []
         }
+      ],
+      "notes_first": [
+        "fn-7.s02#grading"
+      ],
+      "questions_add": [
+        {
+          "q": "Could Model 8 review research code during the wait?",
+          "a": "Yes, to find bugs or security problems. It could not propose changes aimed at making a future model more capable. The policy let some safety work go ahead even when a more capable model might be a side effect.",
+          "for": "",
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Operationalizing the waiting period into an internal policy, permitted work and the four restrictions",
+          "also": [
+            {
+              "source_id": "anthropic-model-8-pilot",
+              "locator": "Implementing the policy, how staff settled mixed cases"
+            }
+          ]
+        }
       ]
     },
     "safety-thresholds.s01": {
@@ -16655,35 +16995,32 @@
       }
     },
     "safety-thresholds.s02": {
-      "commentary": "Under a limit on compute, a lab that has used its allowance would have to put off more work on stronger models. Under a safety condition, it could go ahead by showing that its protections work. Compute alone doesn’t decide how strong a model gets. Hoffmann and colleagues trained Chinchilla and Gopher on the same budget, and Chinchilla did better on a range of tasks. OpenAI’s Sam Altman told a16z in December that he wants a limit so that people understand enough to make predictions about their future. He thinks better explanations from AI could help people understand more and move that limit over time.",
+      "commentary": "A lab that has used up a fixed computing allowance must wait before it can run more experiments. Under Amodei’s other option, it can proceed once it shows that its safeguards match the next model’s abilities. On 30 December he put the two ideas together. Anthropic would support a law tying the amount of computing power available for AI research to the lab’s security standards. The same budget can still produce different results. Chinchilla and Gopher used the same amount of computing power to train, and Chinchilla did better on a range of tasks.",
       "cites": [
         {
           "start": 0,
-          "end": 192,
-          "quote": "Under a limit on compute, a lab that has used its allowance would have to put off more work on stronger models. Under a safety condition, it could go ahead by showing that its protections work",
+          "end": 207,
+          "quote": "A lab that has used up a fixed computing allowance must wait before it can run more experiments. Under Amodei’s other option, it can proceed once it shows that its safeguards match the next model’s abilities",
           "source_id": "amodei-part-2",
-          "locator": "Proposed Principles for AI Legislation, point 5, options (a) and (b)"
+          "locator": "Proposed Principles for AI Legislation, point 5, the two options and Amodei’s preference"
         },
         {
-          "start": 248,
-          "end": 367,
-          "quote": "Hoffmann and colleagues trained Chinchilla and Gopher on the same budget, and Chinchilla did better on a range of tasks",
+          "start": 209,
+          "end": 378,
+          "quote": "On 30 December he put the two ideas together. Anthropic would support a law tying the amount of computing power available for AI research to the lab’s security standards",
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, final sentence on security standards and the amount of AI R&D compute"
+        },
+        {
+          "start": 380,
+          "end": 550,
+          "quote": "The same budget can still produce different results. Chinchilla and Gopher used the same amount of computing power to train, and Chinchilla did better on a range of tasks",
           "source_id": "s-79f50df9bc",
           "locator": "Abstract and § 5, Chinchilla compared with Gopher at the same training compute"
-        },
-        {
-          "start": 369,
-          "end": 607,
-          "quote": "OpenAI’s Sam Altman told a16z in December that he wants a limit so that people understand enough to make predictions about their future. He thinks better explanations from AI could help people understand more and move that limit over time",
-          "source_id": "a16z-altman-dec-2026",
-          "locator": "06:49 to 07:55, Sam Altman on a limit relative to people and what could move it",
-          "clip": {
-            "start": 409,
-            "end": 475
-          }
         }
       ],
       "notes_first": [
+        "safety-thresholds.s02#security-allowance",
         "safety-thresholds.s02#fixed-tests",
         "safety-thresholds.s02#dec1",
         "safety-thresholds.s02#2",
@@ -16765,6 +17102,43 @@
               "locator": "Do our evaluations overstate progress? · overfitting and footnotes 7 and 8"
             }
           ]
+        },
+        {
+          "q": "What did Amodei add on 30 December?",
+          "a": "In November he was open to a cap on research compute and preferred withholding permission to train or deploy a model until safeguards were in place. In December he backed linking the two. A lab’s security could determine how much computing power it may use for AI research.",
+          "for": "",
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, final sentence on security standards and the amount of AI R&D compute",
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Proposed Principles for AI Legislation, point 5, the two options and Amodei’s preference"
+            }
+          ]
+        },
+        {
+          "q": "Would H.R. 11453 ration a lab’s computing power?",
+          "a": "Section 204 uses compute to help decide which systems need closer scrutiny. The developer can challenge that presumption. Amodei’s post uses security to decide how much compute the lab could use. Those rules work in opposite directions.",
+          "for": "law",
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, final sentence on security standards and the amount of AI R&D compute",
+          "also": [
+            {
+              "source_id": "menendez-ai-commission",
+              "locator": "§204(a)–(b), deciding which systems qualify and testing before commercial use or substantial changes"
+            }
+          ]
+        },
+        {
+          "q": "What could change the limit Altman wants?",
+          "a": "Altman told a16z that people should still understand enough to make predictions about their future. He thought better explanations from AI could improve that understanding and allow the limit to change over time.",
+          "for": "",
+          "source_id": "a16z-altman-dec-2026",
+          "locator": "06:49 to 07:55, Sam Altman on a limit relative to people and what could move it",
+          "clip": {
+            "start": 409,
+            "end": 475
+          }
         }
       ],
       "connects": [
@@ -16792,22 +17166,22 @@
       },
       "bullets": [
         {
-          "point": "Under a compute limit,",
-          "text": "a lab that has used its allowance of computing power would have to put off more work on stronger models.",
+          "point": "A fixed allowance",
+          "text": "limits the computing power a lab can use for research.",
           "cites": [
             0
           ]
         },
         {
-          "point": "Under a safety condition,",
-          "text": "the lab could go ahead by showing that its protections work.",
+          "point": "A safety review",
+          "text": "asks whether the lab can handle what its next model could do.",
           "cites": [
             0
           ]
         },
         {
-          "point": "Chinchilla, an AI model,",
-          "text": "did better than Gopher on a range of tasks, though both were trained on the same computing budget.",
+          "point": "On 30 December Amodei",
+          "text": "backed a law linking the size of the allowance to security standards.",
           "cites": [
             1
           ]
@@ -16898,6 +17272,19 @@
             "start": 993,
             "end": 1100
           }
+        },
+        {
+          "q": "Did Amodei drop his preference for a safety review?",
+          "a": "He left both options open in November. The December post supports a way to vary the computing allowance. It says nothing about withdrawing the separate check on training or deployment.",
+          "for": "",
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, final sentence on security standards and the amount of AI R&D compute",
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Proposed Principles for AI Legislation, point 5, the two options and Amodei’s preference"
+            }
+          ]
         }
       ],
       "check": {
@@ -17071,6 +17458,19 @@
             {
               "source_id": "altman-federal-agency",
               "locator": "Principle 2, the evidence a lab would need to go beyond a limit"
+            }
+          ]
+        },
+        {
+          "q": "Did Congress already have a proposal for an AI regulator before Altman’s post?",
+          "a": "Yes. Representative Rob Menendez introduced H.R. 11453 on 15 December, eight days before Altman’s post. The proposed commission could order extra testing and temporarily restrict deployment in an emergency. The bill gives no general power to decide how much smarter than people AI may become.",
+          "for": "law",
+          "source_id": "menendez-ai-commission",
+          "locator": "Title page and §§101, 204 and 302, dates, powers and emergency orders",
+          "also": [
+            {
+              "source_id": "altman-federal-agency",
+              "locator": "Principle 3, limits relative to people"
             }
           ]
         }
@@ -17371,6 +17771,7 @@
         }
       ],
       "notes_first": [
+        "capability-measurement.s01#task-selection",
         "capability-measurement.s01#clock",
         "capability-measurement.s01#difficulty",
         "capability-measurement.s01#astra-diagnoses"
@@ -19580,6 +19981,7 @@
         }
       ],
       "notes_first": [
+        "geopolitical-buffer.s04#gemini",
         "geopolitical-buffer.s04#dec1",
         "geopolitical-buffer.s04#4",
         "geopolitical-buffer.s04#r8-1",
@@ -19673,6 +20075,19 @@
             "start": 808,
             "end": 888
           }
+        },
+        {
+          "q": "Did Google say someone stole Gemini’s weights?",
+          "a": "Google reported copied code from two versions of Gemini 4. The weights are the numbers the model learned during training. Neither Google’s announcement nor Alphabet’s filing specifies whether the material included them.",
+          "for": "",
+          "source_id": "google-gemini-disclosure",
+          "locator": "First two paragraphs, the two versions of Gemini 4 and what Google found",
+          "also": [
+            {
+              "source_id": "alphabet-gemini-8k",
+              "locator": "Item 1.05, Material Cybersecurity Incidents, both paragraphs"
+            }
+          ]
         }
       ],
       "check": {
@@ -19831,6 +20246,23 @@
               }
             }
           ]
+        },
+        {
+          "q": "What evidence would change Piper’s mind about the value of a lead?",
+          "a": "Piper said she would probably reconsider if no weights were stolen in this incident or over the next six months. She allowed for the possibility that other stolen material could be enough to close the gap. Amodei also worries about the research behind a model.",
+          "for": "",
+          "source_id": "piper-weights",
+          "locator": "Reply to Riley Goodside, 31 December at 00:28 UTC, six months and other kinds of theft",
+          "also": [
+            {
+              "source_id": "piper-ai-lead",
+              "locator": "Post quoted by Amodei, 30 December at 19:50 UTC"
+            },
+            {
+              "source_id": "amodei-security",
+              "locator": "Paragraph 2, what happens to a lead if models or research can be stolen"
+            }
+          ]
         }
       ],
       "check": {
@@ -19863,10 +20295,13 @@
             3
           ]
         }
+      ],
+      "notes_first": [
+        "geopolitical-buffer.s05#cost-of-protection"
       ]
     },
     "geopolitical-buffer.s06": {
-      "commentary": "MATCH would tighten rules on chipmaking equipment and seek matching controls from allies. AI OVERWATCH would let Congress review certain export licences before approval. Chip Security would help officials check where exported chips end up. Amodei wanted all three in the annual defence bill. The House text released on 8 December had revised versions, with 15 days’ notice to congressional committees for certain licences. The House rejected that bill on 16 December. On 20 December the Senate passed a separate bill, S. 6088, combining the three. The House passed the same text by 331 votes to 0 on 21 December.",
+      "commentary": "MATCH would tighten rules on chipmaking equipment and seek matching controls from allies. AI OVERWATCH would let Congress review certain export licences before approval. Chip Security would help officials check where exported chips end up. Amodei wanted all three in the annual defence bill. The House text released on 8 December had revised versions, with 15 days’ notice to congressional committees for certain licences. The House rejected that bill on 16 December. On 20 December the Senate passed a separate bill, S. 6088, combining the three. The House passed the same text by 331 votes to 0 on 21 December. On 27 December Trump said he would let it proceed without signing it. CBS expected it to become law on 1 January 2027.",
       "cites": [
         {
           "start": 0,
@@ -19916,6 +20351,13 @@
           "quote": "The House passed the same text by 331 votes to 0 on 21 December.",
           "source_id": "house-passes-s-6088",
           "locator": "Roll Call 382, motion to suspend the rules and pass, 331 to 0"
+        },
+        {
+          "start": 613,
+          "end": 731,
+          "quote": "On 27 December Trump said he would let it proceed without signing it. CBS expected it to become law on 1 January 2027.",
+          "source_id": "chip-bill-presidential-decision",
+          "locator": "Opening paragraphs, the President’s 27 December statement and expected date of enactment"
         }
       ],
       "connects": [
@@ -19933,6 +20375,7 @@
         }
       ],
       "notes_first": [
+        "geopolitical-buffer.s06#unsigned",
         "geopolitical-buffer.s06#dec1",
         "geopolitical-buffer.s06#r8-1",
         "geopolitical-buffer.s06#30",
@@ -19997,7 +20440,7 @@
         },
         {
           "q": "How much notice would Congress get before the US approved a chip export licence?",
-          "a": "It would get at least 15 days under S. 6088, which Congress passed on 21 December 2026. The President still had to sign or veto it. The House defence bill rejected on 16 December set the same period. The separate OVERWATCH bill specified 30 days.",
+          "a": "It would get at least 15 days under S. 6088, which Congress passed on 21 December 2026. The House defence bill rejected on 16 December set the same period. The separate OVERWATCH bill specified 30 days.",
           "for": "law",
           "source_id": "s-6088-senate-text",
           "locator": "Section 2, 15 days’ notice to two congressional committees",
@@ -20025,9 +20468,10 @@
         }
       ],
       "check": {
-        "q": "Are these export controls law yet?",
-        "a": "Both chambers had passed the same bill by 21 December. No presidential signature had been reported. Congress combined the three proposals in S. 6088 after the House rejected the defence bill that included earlier versions.",
+        "q": "Where did the chip bill stand on 31 December?",
+        "a": "Both chambers had passed S. 6088. Trump said he would let the bill go forward without signing it. As of 30 December CBS expected it to become law on 1 January 2027.",
         "note_ids": [
+          "geopolitical-buffer.s06#unsigned",
           "geopolitical-buffer.s06#r8-2",
           "geopolitical-buffer.s06#32",
           "geopolitical-buffer.s06#r8-3"
@@ -20057,10 +20501,26 @@
         },
         {
           "point": "The Senate and the House",
-          "text": "passed versions of all three measures in a separate bill, S. 6088, on 20 and 21 December.",
+          "text": "passed S. 6088. Trump said he would let it proceed unsigned.",
           "cites": [
             5,
-            6
+            6,
+            7
+          ]
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Would the chip bill impose the research limit Amodei described on 30 December?",
+          "a": "No. S. 6088 concerns chip exports, access to computing resources abroad and certain efforts to copy models, among other matters. Amodei describes a different rule for a lab doing AI research. Its security would affect how much computing power it could use.",
+          "for": "law",
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, final sentence on security standards and the amount of AI R&D compute",
+          "also": [
+            {
+              "source_id": "s-6088-enrolled",
+              "locator": "§§2–4, chip export licences, equipment controls and chip security, and §6 on distillation"
+            }
           ]
         }
       ]
@@ -21537,6 +21997,19 @@
             "start": 899,
             "end": 933
           }
+        },
+        {
+          "q": "Did the security post change the January training date?",
+          "a": "Amodei said security would get more attention in January. The November decision had already moved the start of pretraining to January at the earliest, with a further delay possible if security or alignment work fell short. The post gives no start date.",
+          "for": "",
+          "source_id": "amodei-security",
+          "locator": "Paragraph 1, staff transfers over the past few months and plans for January",
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Voluntary Actions, item 5, the conditional move from November to January"
+            }
+          ]
         }
       ],
       "connects": [
@@ -21733,6 +22206,7 @@
         }
       ],
       "notes_first": [
+        "staffing-shift.s01#january",
         "staffing-shift.s01#rounded-count",
         "staffing-shift.s01#moves",
         "staffing-shift.s01#3",
@@ -21767,6 +22241,19 @@
               "source_id": "anthropic-dec10-rd-update",
               "locator": "§3.2.2, Allocating additional staff to risk mitigation work, printed p. 20",
               "pdf_page": 20
+            }
+          ]
+        },
+        {
+          "q": "Did more than 100 researchers move to security alone?",
+          "a": "The November figure covers alignment, security, monitoring and safeguards together. Amodei said dozens had moved and over 100 more were moving. In December he singled out security without giving a new count.",
+          "for": "",
+          "source_id": "amodei-security",
+          "locator": "Paragraph 1, staff transfers over the past few months and plans for January",
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Voluntary Actions, item 5, first bullet on technical staff"
             }
           ]
         }
@@ -21953,6 +22440,7 @@
         }
       ],
       "notes_first": [
+        "restricted-computing.s01#test-copy",
         "restricted-computing.s01#clusters",
         "restricted-computing.s01#r8-1"
       ],
@@ -21988,7 +22476,35 @@
         "relation": "does_not_mention",
         "sentence_ids": [],
         "text": "OpenAI’s essay doesn’t describe any restricted computers for training or running its models."
-      }
+      },
+      "questions_add": [
+        {
+          "q": "Where did the Google intrusion happen?",
+          "a": "Google says it happened on 24 and 25 December in a separate cloud environment for testing. On 29 December it reported no signs of model tampering or access to training, user or customer data, and no indication of access to its unreleased models.",
+          "for": "security",
+          "source_id": "google-gemini-disclosure",
+          "locator": "First two paragraphs, the two versions of Gemini 4 and what Google found",
+          "also": [
+            {
+              "source_id": "alphabet-gemini-8k",
+              "locator": "Item 1.05, Material Cybersecurity Incidents, both paragraphs"
+            }
+          ]
+        },
+        {
+          "q": "Did Mistral and Google report the same kind of loss?",
+          "a": "Mistral’s notice was about customers’ temporary Vibe workspaces. It could not say exactly what had been copied. Google said someone obtained code from two of its models. The accounts describe different assets and establish no common attacker.",
+          "for": "",
+          "source_id": "mistral-vibe-notice",
+          "locator": "First four paragraphs, the customer notice sent from 24 December",
+          "also": [
+            {
+              "source_id": "google-gemini-disclosure",
+              "locator": "First two paragraphs, the two versions of Gemini 4 and what Google found"
+            }
+          ]
+        }
+      ]
     },
     "restricted-computing.s02": {
       "commentary": "A model’s weights are the numbers it learned in training. Stealing them usually means copying a file, so the lab keeps its original but can’t get the copy back. With the weights, software that matches the model’s design and enough computing power, someone can run a separate copy. The developer then loses control over who uses that copy and which filters surround it. Engineers can make theft harder by limiting access and how much data can leave the cluster. If a transfer is slower, defenders have more time to detect and stop it.",
@@ -22073,6 +22589,21 @@
           "text": "can limit how much data leaves the cluster, which gives defenders more time to detect and stop a theft.",
           "cites": [
             3
+          ]
+        }
+      ],
+      "questions_add": [
+        {
+          "q": "Did Amodei say which precaution stopped the attacks?",
+          "a": "He said Anthropic avoided compromise and warned that luck can help decide which companies escape. He didn’t identify a particular defence. Reuters separately cited an unnamed source who reported no indication of theft at Anthropic.",
+          "for": "",
+          "source_id": "amodei-security",
+          "locator": "Paragraph 1, the attacks that week and the role of luck",
+          "also": [
+            {
+              "source_id": "reuters-anthropic-attempts",
+              "locator": "Opening account from a person familiar with the attempts and the paragraph on attribution"
+            }
           ]
         }
       ]
@@ -22285,7 +22816,22 @@
         "relation": "does_not_mention",
         "sentence_ids": [],
         "text": "OpenAI’s essay doesn’t discuss protecting its research methods from theft."
-      }
+      },
+      "questions_add": [
+        {
+          "q": "What could someone gain without taking any model weights?",
+          "a": "Imagine spending months on ten experiments and learning that only one method works. Another lab that learns the result could skip the nine dead ends. Redwood Research asks how long that lab would still need to adapt the method and train its own model. That distinction matters when reading Amodei’s warning about stolen research.",
+          "for": "",
+          "source_id": "redwood-ip-theft",
+          "locator": "Opening paragraphs, what counts as intellectual property and what a second lab would still have to do",
+          "also": [
+            {
+              "source_id": "amodei-security",
+              "locator": "Paragraph 2, what happens to a lead if models or research can be stolen"
+            }
+          ]
+        }
+      ]
     },
     "defensive-security-fixes.s01": {
       "commentary": "Amodei says Anthropic found and fixed over 18,000 issues, all in its own systems. A security issue can be a flaw in software or in a control such as an access rule. The total doesn’t say how much danger the fixes removed. To estimate that, a reviewer would need to know which systems were exposed and what an attacker could have done. The reviewer would also need to know whether the repairs reached the affected machines.",
@@ -25780,9 +26326,44 @@
           "for": "",
           "source_id": "anthropic-expanding-safeguards",
           "locator": "Why we’re limiting Claude’s AI research capabilities, how an efficiency gain can spread"
+        },
+        {
+          "q": "How did Amodei answer Kelsey Piper’s argument?",
+          "a": "Piper judged the geopolitical benefit of building more powerful AI at current security levels to be close to zero. Amodei agreed that theft could wipe out a lead. He still wanted democracies to stay ahead and would spend more on protecting that lead even if development slowed.",
+          "for": "",
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, what happens to a lead if models or research can be stolen",
+          "also": [
+            {
+              "source_id": "piper-ai-lead",
+              "locator": "Post quoted by Amodei, 30 December at 19:50 UTC"
+            },
+            {
+              "source_id": "amodei-security",
+              "locator": "Paragraph 2, the cost of security and the call for other companies to invest"
+            }
+          ]
+        },
+        {
+          "q": "Was the same attacker behind the attempts at Anthropic and Google?",
+          "a": "Reuters reported similar attempts at Anthropic, citing a person familiar with them. Its reporters could not establish whether the same actor was responsible. Amodei said Anthropic avoided compromise and did not attribute the attacks.",
+          "for": "security",
+          "source_id": "amodei-security",
+          "locator": "Paragraph 1, the attacks that week and the role of luck",
+          "also": [
+            {
+              "source_id": "reuters-anthropic-attempts",
+              "locator": "Opening account from a person familiar with the attempts and the paragraph on attribution"
+            },
+            {
+              "source_id": "google-gemini-disclosure",
+              "locator": "First two paragraphs, the two versions of Gemini 4 and what Google found"
+            }
+          ]
         }
       ],
       "notes_first": [
+        "oa-competition.s03#keeping-a-lead",
         "oa-competition.s03#sovereignty"
       ],
       "bullets": [
@@ -25899,6 +26480,23 @@
             {
               "source_id": "s-d3f1a52350",
               "locator": "International standards, subsection 1, technical standards and incorporation into national legal systems"
+            }
+          ]
+        },
+        {
+          "q": "Would a good monitor settle the security question?",
+          "a": "A monitor can tell a lab what a model is doing. The lab also needs to know whether someone else can copy the model or its research. A test of the first ability gives no answer to the second question.",
+          "for": "",
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, what happens to a lead if models or research can be stolen",
+          "also": [
+            {
+              "source_id": "openai-human-control",
+              "locator": "The two principles, followed by the discussion of monitorability at the first threshold"
+            },
+            {
+              "source_id": "google-gemini-disclosure",
+              "locator": "First two paragraphs, the two versions of Gemini 4 and what Google found"
             }
           ]
         }
@@ -26139,6 +26737,19 @@
             {
               "source_id": "s-bd21872df9",
               "locator": "Opening numbered priorities and Working with Congress on mandatory national AI safety requirements"
+            }
+          ]
+        },
+        {
+          "q": "What did the eight companies promise to arrange by 31 December?",
+          "a": "The Forum’s 23 December update set a deadline for arranging outside assessments and naming internal teams. It gave a separate January deadline for minimum internal standards. It published no set of eight audit results.",
+          "for": "",
+          "source_id": "fmf-progress-december",
+          "locator": "Advancing Commitments 2 – 4, internal assurance teams, outside assessments and board review",
+          "also": [
+            {
+              "source_id": "fmf-progress-december",
+              "locator": "Advancing Commitment 1, minimum internal standards by 31 January 2027"
             }
           ]
         }
@@ -26535,6 +27146,19 @@
           "for": "",
           "source_id": "openai-staying-in-the-loop",
           "locator": "Oversight of agent-driven decisions, responses excluded from the 266 attempted questions"
+        },
+        {
+          "q": "How would Amodei’s security proposal fit with Altman’s proposed agency?",
+          "a": "Altman wants an agency that can inspect development and require a safety case before a lab crosses a capability limit. Amodei wants security standards to affect the amount of research compute a lab can use. One agency could administer both rules. Neither post assigns it both jobs.",
+          "for": "policy",
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, final sentence on security standards and the amount of AI R&D compute",
+          "also": [
+            {
+              "source_id": "altman-federal-agency",
+              "locator": "Principle 2, common limits, safety cases and inspections"
+            }
+          ]
         }
       ],
       "connects": [
@@ -27530,6 +28154,7 @@
         }
       ],
       "notes_first": [
+        "oa-safeguards.s01#which-limit",
         "oa-safeguards.s01#safety-case",
         "oa-safeguards.s01#astra-loss",
         "oa-safeguards.s01#r8-3",
@@ -27617,6 +28242,19 @@
           "for": "",
           "source_id": "openai-eim1",
           "locator": "Update (December 23, 2026), what Control Room checks when a job starts and as it runs"
+        },
+        {
+          "q": "Could two labs with equally capable models face different compute limits?",
+          "a": "Yes, under one possible version of Amodei’s proposal. A lab that met a security milestone could have a larger research allowance than one that fell short. OpenAI’s November principle starts from a different question. What safeguards must each lab demonstrate to pass the next level of capability?",
+          "for": "",
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, final sentence on security standards and the amount of AI R&D compute",
+          "also": [
+            {
+              "source_id": "openai-human-control",
+              "locator": "The two principles, followed by the discussion of monitorability at the first threshold"
+            }
+          ]
         }
       ],
       "check": {
@@ -28362,6 +29000,13 @@
           "for": "technical",
           "source_id": "altman-federal-agency",
           "locator": "Principle 2, the evidence a lab would need to go beyond a limit"
+        },
+        {
+          "q": "How could a model benefit from a clue in data it never saw in advance?",
+          "a": "Practice and hidden data can share clues about how both were made. In the Science Intelligence Index preprint, removing 17 such tasks cut GPT-6.3 Astra’s 20-point lead over Claude Opus 5.6 to a near tie.",
+          "for": "technical",
+          "source_id": "science-intelligence-index",
+          "locator": "Abstract, 17 tasks removed"
         }
       ],
       "check": {
@@ -28491,6 +29136,7 @@
         }
       ],
       "notes_first": [
+        "oa-measurement.s02#metr-controls",
         "oa-measurement.s02#eim1-alert",
         "oa-measurement.s02#average",
         "oa-measurement.s02#counting",
@@ -28880,6 +29526,19 @@
           "for": "",
           "source_id": "altman-federal-agency",
           "locator": "Principle 3, how far AI may exceed human intelligence and who sets the limit"
+        },
+        {
+          "q": "What did the House committee announce for 9 February?",
+          "a": "Frank Pallone Jr. announced a hearing for 9 February 2027 with the heads of Anthropic, OpenAI, Google and Alphabet, Meta and SpaceX. He called for enforceable rules without endorsing Altman’s proposed agency. The announcement came a day before Amodei’s security post.",
+          "for": "policy",
+          "source_id": "house-ai-hearing-announcement",
+          "locator": "Opening announcement, Pallone’s statement and the list of five witnesses",
+          "also": [
+            {
+              "source_id": "altman-federal-agency",
+              "locator": "Principle 2, common limits, safety cases and inspections"
+            }
+          ]
         }
       ],
       "other_essay": {
@@ -28998,6 +29657,32 @@
           "for": "",
           "source_id": "anthropic-alignment-evaluations",
           "locator": "Potential sources of bias in replay evaluations, Figure 3 and the comparison below it"
+        },
+        {
+          "q": "How did Anthropic decide that Model 8 had to wait?",
+          "a": "Most early tests showed little overall gain. Anthropic says Model 8 was slightly better at machine learning research and substantially better at writing programs for AI chips. The company judged both skills important to building the next model and applied the wait.",
+          "for": "",
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Decision, Model 8 and footnote 1 on the two start dates",
+          "also": [
+            {
+              "source_id": "anthropic-model-8-pilot",
+              "locator": "Conclusion, one model under rules Anthropic wrote and interpreted"
+            }
+          ]
+        },
+        {
+          "q": "What did the two METR teams check at Anthropic?",
+          "a": "One looked for actual misbehaviour in records and experiments. The other assumed an agent wanted to cause serious harm and asked what might stop it. Evidence of a missed check can change your view of the defences without changing your view of the agent’s intentions.",
+          "for": "",
+          "source_id": "metr-anthropic-controls",
+          "locator": "Overview, assessment dates, control question and limits on what METR tested",
+          "also": [
+            {
+              "source_id": "metr-anthropic-alignment",
+              "locator": "Overview, primary assessment window, models studied and summary of findings"
+            }
+          ]
         }
       ],
       "connects": [
@@ -29250,6 +29935,19 @@
             {
               "source_id": "s-16cd912d30",
               "locator": "During research: contain models in sandboxed environments, dated pause for training and evaluation"
+            }
+          ]
+        },
+        {
+          "q": "Could researchers keep working with a different model?",
+          "a": "In Anthropic’s Model 8 trial, one team did exactly that. It switched models after learning that work on a simulator was covered. OpenAI’s sentence about September describes a pause in training and evaluation of its most capable models. The two companies restricted different activities.",
+          "for": "",
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Results from the pilot, simulator work and switching models",
+          "also": [
+            {
+              "source_id": "openai-human-control",
+              "locator": "September pause, penultimate paragraph"
             }
           ]
         }
@@ -30357,6 +31055,19 @@
           "start": 960,
           "end": 993
         }
+      },
+      {
+        "id": "collective-action.s02#first-trial",
+        "heading": "One model has completed the wait",
+        "text": "Anthropic says it applied the waiting period to Model 8 and reports instances where staff moved work to another model.",
+        "tells": "The work could continue with older tools, so the length of the wait alone cannot tell us how much time the lab lost.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "anthropic-model-8-pilot",
+        "locator": "Results from the pilot, simulator work and switching models"
       }
     ],
     "internal-risk-reports.s03": [
@@ -30651,6 +31362,19 @@
           "start": 3095,
           "end": 3132
         }
+      },
+      {
+        "id": "fourteen-day-experiment.s01#pilot",
+        "heading": "Why Model 8 qualified",
+        "text": "Early broad tests gave Anthropic little reason to separate Models 7 and 8. Model 8 was much better at writing the code that runs on AI chips, so Anthropic applied the wait.",
+        "tells": "A gain in one skill that speeds up the next training run can matter even when an overall score barely changes.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-model-8-pilot",
+        "locator": "Decision, Model 8 and footnote 1 on the two start dates"
       }
     ],
     "safety-thresholds.s02": [
@@ -30696,6 +31420,19 @@
         "lens": [],
         "source_id": "anthropic-alignment-evaluations",
         "locator": "Static targeted evaluations, Figure 7 and footnote 5"
+      },
+      {
+        "id": "safety-thresholds.s02#security-allowance",
+        "heading": "A compute allowance tied to security",
+        "text": "On 30 December Amodei said Anthropic broadly supported tying the computing power available for AI research and development to security milestones or standards.",
+        "tells": "The lab could have an incentive to improve its security even before its next model reached a capability threshold.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "amodei-security",
+        "locator": "Paragraph 2, final sentence on security standards and the amount of AI R&D compute"
       }
     ],
     "safety-thresholds.s04": [
@@ -30798,6 +31535,19 @@
         "lens": [
           "law"
         ]
+      },
+      {
+        "id": "geopolitical-buffer.s04#gemini",
+        "heading": "What Google says left the lab",
+        "text": "Alphabet’s filing describes code copied from versions of Gemini 4 Hydrogen and Carbon. The filing leaves open whether the attacker obtained model weights.",
+        "tells": "Amodei lists two things to protect. The evidence here doesn’t establish that anyone could run a copy of Gemini.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "security"
+        ],
+        "source_id": "alphabet-gemini-8k",
+        "locator": "Item 1.05, Material Cybersecurity Incidents, both paragraphs"
       }
     ],
     "geopolitical-buffer.s06": [
@@ -30819,6 +31569,19 @@
         "party": "government",
         "date": "2026-12-08",
         "source_kind": "legislation"
+      },
+      {
+        "id": "geopolitical-buffer.s06#unsigned",
+        "heading": "The President said he would let the bill proceed unsigned",
+        "text": "CBS reported on 30 December that Trump had said on 27 December he would leave S. 6088 unsigned. CBS expected enactment on 1 January 2027.",
+        "tells": "At the end of December the vote in Congress was complete and the expected date of enactment was still ahead.",
+        "status": "on_record",
+        "bears": "supports",
+        "lens": [
+          "law"
+        ],
+        "source_id": "chip-bill-presidential-decision",
+        "locator": "Opening paragraphs, the President’s 27 December statement and expected date of enactment"
       }
     ],
     "training-delay.s02": [
@@ -31545,6 +32308,19 @@
         "lens": [],
         "source_id": "openai-eim1",
         "locator": "Update (December 23, 2026), what the Codex monitor saw and which checks were missing"
+      },
+      {
+        "id": "oa-measurement.s02#metr-controls",
+        "heading": "Stopping an action and noticing it later",
+        "text": "METR assessed both checks that can block a proposed action and reviews that can alert staff afterwards. It found weaknesses in both during its time at Anthropic.",
+        "tells": "An alert can be accurate and still come too late to prevent harm.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "metr-anthropic-controls",
+        "locator": "Overview, assessment dates, control question and limits on what METR tested"
       }
     ],
     "oa-measurement.s03": [
@@ -31993,6 +32769,19 @@
         ],
         "source_id": "altman-federal-agency",
         "locator": "Principle 2, the evidence a lab would need to go beyond a limit"
+      },
+      {
+        "id": "oa-safeguards.s01#which-limit",
+        "heading": "A security check could change the research budget",
+        "text": "Amodei proposes linking a lab’s access to computing power for AI research to the security standards it meets.",
+        "tells": "A security check could constrain work on a new model before anyone can measure its abilities.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "amodei-security",
+        "locator": "Paragraph 2, final sentence on security standards and the amount of AI R&D compute"
       }
     ],
     "oa-measurement.s01": [
@@ -32362,6 +33151,19 @@
         "lens": [],
         "source_id": "openai-eim1",
         "locator": "What happened, assignment on 17 December and the shared message board"
+      },
+      {
+        "id": "recursive-speed-limit.s03#research-tasks",
+        "heading": "Who chooses the next experiment",
+        "text": "In an October sample Anthropic graded 78% of analysis tasks and 14% of decisions at level 4 or above. At level 4 a person directs and supervises while AI does most of the work.",
+        "tells": "Automating an analysis leaves the choice of the next question with a person in many cases.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-how-research-changed",
+        "locator": "Automation by R&D task type, October percentages and Figure 5"
       }
     ],
     "recursive-speed-limit.s04": [
@@ -32619,6 +33421,19 @@
         "source_id": "anthropic-dec10-rd-update",
         "locator": "p. 21, §3.2.5, scope and timing of the experiment",
         "pdf_page": 21
+      },
+      {
+        "id": "fourteen-day-experiment.s02#model-8",
+        "heading": "Which work had to wait",
+        "text": "Anthropic estimates that 0.3% of the compute it counted for Model 8 went to restricted capabilities work, against 12% for Model 7. It excluded continued evaluation and training new versions from both figures.",
+        "tells": "A team could use another model. These shares tell us how staff used the new one, leaving the effect on the lab’s overall pace open.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-model-8-pilot",
+        "locator": "Results from the pilot, shares of compute and footnote 3 on sampling and exclusions"
       }
     ],
     "release-and-use-delays.s05": [
@@ -32851,6 +33666,19 @@
           "start": 484,
           "end": 495
         }
+      },
+      {
+        "id": "staffing-shift.s01#january",
+        "heading": "The staff who moved to security",
+        "text": "Amodei says some staff who worked on making models more capable had already moved to security. He plans to give security higher priority in January.",
+        "tells": "The November total spans four kinds of work. The post gives no separate headcount for security.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "security"
+        ],
+        "source_id": "amodei-security",
+        "locator": "Paragraph 1, staff transfers over the past few months and plans for January"
       }
     ],
     "restricted-computing.s01": [
@@ -32867,6 +33695,19 @@
         "source_id": "anthropic-dec10-rd-update",
         "locator": "p. 21, §3.2.6, pp. 21–22, deployment scope and planned extension",
         "pdf_page": 21
+      },
+      {
+        "id": "restricted-computing.s01#test-copy",
+        "heading": "A copy used for testing also needs protection",
+        "text": "Google says the intruder obtained code from two versions of Gemini in a cloud testing environment. It found no indication the intruder reached unreleased models.",
+        "tells": "When assessing a lab’s security, ask where else the work is kept besides the machines that train or run a model.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "security"
+        ],
+        "source_id": "google-gemini-disclosure",
+        "locator": "First two paragraphs, the two versions of Gemini 4 and what Google found"
       }
     ],
     "training-data-review.s01": [
@@ -32960,6 +33801,19 @@
         "lens": [],
         "source_id": "anthropic-alignment-evaluations",
         "locator": "Automated auditing, Figure 6 and footnote 4"
+      },
+      {
+        "id": "evaluator-access.s01#metr-records",
+        "heading": "What the embedded team read",
+        "text": "METR reports examining more than 100 million transcripts, internal messages and documents and interviewing staff. Most of its empirical work on misalignment had finished by early November.",
+        "tells": "The breadth of access is clear. The dates explain why the findings cannot simply be applied to Model 7.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "metr-anthropic-alignment",
+        "locator": "Overview, primary assessment window, models studied and summary of findings"
       }
     ],
     "fn-8.s01": [
@@ -33154,6 +34008,19 @@
         "source_id": "anthropic-dec10-rd-update",
         "pdf_page": 39,
         "locator": "p. 39, §6.2.3, 252 combinations of choices on the October data"
+      },
+      {
+        "id": "capability-measurement.s01#task-selection",
+        "heading": "A 20-point gap nearly disappears",
+        "text": "Geng and Huang report a near tie between GPT-6.3 Astra and Claude Opus 5.6 after excluding 17 of 124 tasks where the way the data were made could offer clues. Astra led by 20 points on the full set.",
+        "tells": "Ask whether a decision based on these scores would change if the lab varied the task set.",
+        "status": "caveat",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "science-intelligence-index",
+        "locator": "Abstract, 124 tasks, sealed data and the comparison after removing 17 tasks"
       }
     ],
     "capability-measurement.s02": [
@@ -33740,6 +34607,19 @@
           "start": 2324,
           "end": 2401
         }
+      },
+      {
+        "id": "geopolitical-buffer.s05#cost-of-protection",
+        "heading": "Keeping a lead can take time too",
+        "text": "Amodei says democracies should stay ahead and that protecting the models and the work behind them may slow development.",
+        "tells": "To estimate the time left for other safety work, allow for the time spent protecting the lead itself.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "international"
+        ],
+        "source_id": "amodei-security",
+        "locator": "Paragraph 2, what happens to a lead if models or research can be stolen"
       }
     ],
     "race-to-the-top.s01": [
@@ -34360,6 +35240,19 @@
         ],
         "source_id": "anthropic-expanding-safeguards",
         "locator": "Why we’re limiting Claude’s AI research capabilities, how an efficiency gain can spread"
+      },
+      {
+        "id": "oa-competition.s03#keeping-a-lead",
+        "heading": "What it takes to keep a lead",
+        "text": "Amodei argues that building the best model first has little value if someone else can take the model or the research behind it.",
+        "tells": "How soon another country can put the same result to use matters as much as which country gets there first.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "international"
+        ],
+        "source_id": "amodei-security",
+        "locator": "Paragraph 2, what happens to a lead if models or research can be stolen"
       }
     ],
     "personal-motivation.s03": [
@@ -34581,6 +35474,19 @@
         "source_id": "anthropic-dec10-rd-update",
         "pdf_page": 21,
         "locator": "p. 21, §3.2.5, which internal deployments preceded the rule"
+      },
+      {
+        "id": "fn-7.s02#grading",
+        "heading": "One grading task went ahead and another had to wait",
+        "text": "Staff could ask Model 8 to grade behaviour during alignment training. They could not ask it which changes to training would improve a future model’s capabilities.",
+        "tells": "The purpose of the judgement decided whether the same activity counted as safety work.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "anthropic-model-8-pilot",
+        "locator": "Implementing the policy, how staff settled mixed cases"
       }
     ],
     "oa-principles.s01": [
@@ -34757,6 +35663,51 @@
         "source_id": "altman-federal-agency",
         "locator": "Principle 4, a national framework and work with California and other states"
       }
+    ],
+    "race-to-the-top.s03": [
+      {
+        "id": "race-to-the-top.s03#security-race",
+        "heading": "Rivals would spend more on security together",
+        "text": "On 30 December Amodei urged the whole industry to increase its investment in security, even at the cost of slower model development.",
+        "tells": "The first lab to spend more time on security could lose ground if its rivals chose to keep building at the same pace.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "amodei-security",
+        "locator": "Paragraph 2, the cost of security and the call for other companies to invest"
+      }
+    ],
+    "fourteen-day-experiment.s04": [
+      {
+        "id": "fourteen-day-experiment.s04#switch",
+        "heading": "The simulator work changed models",
+        "text": "One team began work on a simulator with Model 8 and switched models when Anthropic clarified the rule.",
+        "tells": "To measure time lost, compare how soon the team could finish with each model.",
+        "status": "stated",
+        "bears": "complicates",
+        "lens": [
+          "technical"
+        ],
+        "source_id": "anthropic-model-8-pilot",
+        "locator": "Results from the pilot, simulator work and switching models"
+      }
+    ],
+    "collective-action.s03": [
+      {
+        "id": "collective-action.s03#assessors",
+        "heading": "What the eight companies promised by year end",
+        "text": "The Forum said the eight signatories would have designated internal teams and independent assessment partners by 31 December.",
+        "tells": "An appointment tells us who will check. It leaves open what they will find.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "policy"
+        ],
+        "source_id": "fmf-progress-december",
+        "locator": "Advancing Commitments 2 – 4, internal assurance teams, outside assessments and board review"
+      }
     ]
   },
   "key_events": {
@@ -34805,14 +35756,18 @@
     "four-states-frontier-ai-injunction-2026-12-16": "The states sought an order covering development and release at five companies, along with independent safety reviews. The filing itself imposed no restrictions.",
     "openai-eim1-2026-12-17": "One monitor saw an employee switch off automatic review and sent no alert. The employee had removed another monitor. OpenAI later decided to allow internal use again under tighter conditions.",
     "openai-staying-in-the-loop-2026-12-18": "On questions about the decisions researchers rated most important, 51% of their answers were correct. Guessing among three options would average 33%.",
-    "house-passes-export-controls-modernization-2026-12-21": "Amodei wanted the measures in the defence bill, and Congress passed versions of all three in a separate bill. No presidential signature had been reported.",
+    "house-passes-export-controls-modernization-2026-12-21": "Amodei wanted the measures in the defence bill, and Congress passed versions of all three in a separate bill.",
     "anthropic-opus-5-6-release-2026-12-21": "Anthropic says it waited until its safeguards covered more kinds of biology research. It didn’t say how long it delayed the release.",
-    "altman-federal-agency-2026-12-23": "Labs would have to make a safety case before crossing a capability threshold. Altman also wants the agency eventually to decide how much smarter AI can be than people."
+    "altman-federal-agency-2026-12-23": "Labs would have to make a safety case before crossing a capability threshold. Altman also wants the agency eventually to decide how much smarter AI can be than people.",
+    "amodei-security-2026-12-30": "Amodei joins two ideas he discussed separately in November. A lab’s security record could determine how much computing power it can use to develop AI.",
+    "gemini-intrusion-2026-12-24": "The case puts a question to both essays. What can a competitor reproduce if code leaves a lab? The public account leaves the most consequential detail, whether the weights went with it, open.",
+    "model-8-wait-2026-12-03": "Anthropic put a name and a measurement to the wait it had announced. Model 8 did much less of the restricted work than its predecessor, while other models remained available.",
+    "metr-controls-2026-12-22": "METR separates the chance that an agent would try to cause harm from the chance that someone would stop it in time."
   },
   "timeline_lead": {
-    "event_id": "altman-federal-agency-2026-12-23",
-    "sentence_id": "safety-thresholds.s04",
-    "comparison_id": "who-decides-the-limits"
+    "event_id": "amodei-security-2026-12-30",
+    "sentence_id": "safety-thresholds.s02",
+    "comparison_id": "safe-or-capped"
   },
   "events": [
     {
@@ -40221,7 +41176,7 @@
       "actor": "US Senate",
       "title": "Senate passes three chip-control proposals in a separate bill",
       "text": "The Senate passed S. 6088 by unanimous consent. It combines versions of the three proposals Amodei names. The AI OVERWATCH Act covers licensing of advanced chips, and the MATCH Act covers controls on chipmaking equipment shared with allies. The Chip Security Act covers checks that exported chips haven’t been diverted.",
-      "limit": "The bill’s text doesn’t use the names MATCH or AI OVERWATCH. The House passed the same text the next day. No signature by the President has been reported, so existing licensing rules still apply.",
+      "limit": "The bill’s text doesn’t use the names MATCH or AI OVERWATCH. The House passed the same text the next day. Passage in Congress was one step. The bill then went to the President.",
       "sources": [
         {
           "source_id": "senate-passes-export-controls-modernization-2026-12-20",
@@ -40252,7 +41207,7 @@
       "actor": "US House of Representatives",
       "title": "US House passes three chip controls in one bill by 331 votes to 0",
       "text": "The House passed S. 6088, which combines versions of the MATCH, AI OVERWATCH and Chip Security acts, by 331 votes to 0. Another 101 members didn’t vote. The House used a procedure that limits debate, bars amendments and needs two thirds of those voting. Both chambers passed the same text.",
-      "limit": "No signature by the President has been reported, so existing licensing rules still apply.",
+      "limit": "Passage in Congress was one step. The bill then went to the President.",
       "sources": [
         {
           "source_id": "house-passes-s-6088",
@@ -42255,6 +43210,450 @@
         "testing-and-auditing.s01",
         "testing-and-auditing.s02"
       ]
+    },
+    {
+      "id": "amodei-security-2026-12-30",
+      "start": "2026-12-30",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Dario Amodei",
+      "title": "Dario Amodei backs tying AI research compute to security standards",
+      "text": "Amodei says Anthropic avoided compromise in that week’s attacks and plans to give security even higher priority in January. He wants the industry to invest more even if development slows. He says Anthropic broadly supports a law linking how much computing power a lab can use for AI research to the security standards it meets.",
+      "limit": "Amodei gives no formula for the allowance, names no decision maker and announces no change to the date of Anthropic’s next training run.",
+      "sources": [
+        {
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, final sentence on security standards and the amount of AI R&D compute"
+        },
+        {
+          "source_id": "amodei-security",
+          "locator": "Paragraph 1, staff transfers over the past few months and plans for January"
+        },
+        {
+          "source_id": "amodei-security",
+          "locator": "Paragraph 1, the attacks that week and the role of luck"
+        },
+        {
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, what happens to a lead if models or research can be stolen"
+        },
+        {
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, the cost of security and the call for other companies to invest"
+        },
+        {
+          "source_id": "reuters-anthropic-attempts",
+          "locator": "Opening account from a person familiar with the attempts and the paragraph on attribution"
+        }
+      ],
+      "sentences": [
+        "safety-thresholds.s02",
+        "safety-thresholds.s03",
+        "staffing-shift.s01",
+        "geopolitical-buffer.s05",
+        "race-to-the-top.s03",
+        "restricted-computing.s02",
+        "oa-competition.s03",
+        "oa-safeguards.s01"
+      ],
+      "context": [
+        "training-delay.s05",
+        "oa-safeguards.s02",
+        "oa-measurement.s02"
+      ]
+    },
+    {
+      "id": "gemini-intrusion-2026-12-24",
+      "start": "2026-12-24",
+      "end": "2026-12-25",
+      "public": "2026-12-29",
+      "planned": false,
+      "kind": "action",
+      "actor": "Google",
+      "title": "An intruder copies code from two Gemini models",
+      "text": "Google says an intruder copied code from versions of Gemini 4 Hydrogen and Carbon in a separate cloud testing environment on 24 and 25 December. Both models were already widely available. Google reported blocking access and finding no indication that the intruder reached its unreleased models.",
+      "limit": "Google and its parent Alphabet describe the same incident. Their accounts leave open whether the copied material included model weights and who took it.",
+      "sources": [
+        {
+          "source_id": "google-gemini-disclosure",
+          "locator": "First two paragraphs, the two versions of Gemini 4 and what Google found"
+        },
+        {
+          "source_id": "alphabet-gemini-8k",
+          "locator": "Item 1.05, Material Cybersecurity Incidents, both paragraphs"
+        },
+        {
+          "source_id": "google-gemini-disclosure",
+          "locator": "Final paragraph, sharing information with other companies"
+        }
+      ],
+      "sentences": [
+        "geopolitical-buffer.s04",
+        "restricted-computing.s01",
+        "oa-competition.s03"
+      ],
+      "context": [
+        "restricted-computing.s02",
+        "oa-competition.s05"
+      ]
+    },
+    {
+      "id": "mistral-vibe-notice-2026-12-24",
+      "start": "2026-12-24",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "Mistral AI",
+      "title": "Mistral begins notifying users of a November incident",
+      "text": "Mistral told customers that someone had accessed a limited number of active Vibe workspaces created on 3 and 4 November. BleepingComputer reported that the company began emailing affected users on 24 December.",
+      "limit": "The dates in November describe when the workspaces were created. Mistral said it could not tell exactly what was copied. The notice establishes no link to the Google incident.",
+      "sources": [
+        {
+          "source_id": "mistral-vibe-notice",
+          "locator": "First four paragraphs, the customer notice sent from 24 December"
+        }
+      ],
+      "sentences": [
+        "oa-safeguards.s03"
+      ],
+      "context": [
+        "restricted-computing.s01"
+      ]
+    },
+    {
+      "id": "piper-security-2026-12-30",
+      "start": "2026-12-30",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Kelsey Piper",
+      "title": "Kelsey Piper questions how much of an AI lead a country can keep",
+      "text": "Piper argues that, given how well companies protect their work today, building a more capable model brings a country almost no geopolitical advantage. In a reply early on 31 December she describes evidence that would change her mind.",
+      "limit": "Piper is making a judgement about the value of a lead. Her post gives no estimate of how quickly another country could reproduce a model.",
+      "sources": [
+        {
+          "source_id": "piper-ai-lead",
+          "locator": "Post quoted by Amodei, 30 December at 19:50 UTC"
+        },
+        {
+          "source_id": "piper-weights",
+          "locator": "Reply to Riley Goodside, 31 December at 00:28 UTC, six months and other kinds of theft"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s03",
+        "geopolitical-buffer.s05"
+      ],
+      "context": [
+        "restricted-computing.s04"
+      ]
+    },
+    {
+      "id": "redwood-ip-theft-2026-12-30",
+      "start": "2026-12-30",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Redwood Research",
+      "title": "Researchers ask what a rival could learn without the weights",
+      "text": "Redwood Research considers a Chinese lab that learns which training methods worked for a US developer. It might save time on experiments that led nowhere. It would still have to adapt the methods, assemble computing resources and train a model.",
+      "limit": "This is a hypothetical comparison. It supplies no attribution for the Google intrusion and no evidence of what an intruder could reproduce from the copied code.",
+      "sources": [
+        {
+          "source_id": "redwood-ip-theft",
+          "locator": "Opening paragraphs, what counts as intellectual property and what a second lab would still have to do"
+        }
+      ],
+      "sentences": [
+        "restricted-computing.s04",
+        "oa-competition.s03"
+      ],
+      "context": [
+        "geopolitical-buffer.s05"
+      ]
+    },
+    {
+      "id": "menendez-ai-commission-2026-12-15",
+      "start": "2026-12-15",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "law",
+      "actor": "Rob Menendez",
+      "title": "Rob Menendez introduces a bill for an independent AI safety commission",
+      "text": "H.R. 11453 would require tests and an independent audit for systems the commission designated as posing systemic risk, before commercial introduction or substantial modification. A majority of the commission could impose temporary restrictions in an emergency.",
+      "limit": "This is the bill as introduced. A measured quantity such as training compute could trigger an initial presumption of risk, which the developer could contest.",
+      "sources": [
+        {
+          "source_id": "menendez-ai-commission",
+          "locator": "§204(a)–(b), deciding which systems qualify and testing before commercial use or substantial changes"
+        },
+        {
+          "source_id": "menendez-ai-commission",
+          "locator": "§302(a)–(b), temporary orders, expiry and review"
+        },
+        {
+          "source_id": "menendez-ai-commission",
+          "locator": "Title page and §101, introduction, referral and creation of an independent commission"
+        }
+      ],
+      "sentences": [
+        "safety-thresholds.s04",
+        "oa-measurement.s03",
+        "oa-safeguards.s01"
+      ],
+      "context": [
+        "safety-thresholds.s02"
+      ]
+    },
+    {
+      "id": "pallone-hearing-2026-12-29",
+      "start": "2026-12-29",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Frank Pallone Jr.",
+      "title": "A House committee sets a date to hear from Amodei and Altman",
+      "text": "Incoming chair Frank Pallone Jr. announced a House Energy and Commerce Committee hearing for 9 February 2027. He listed Dario Amodei, Sam Altman, Sundar Pichai, Mark Zuckerberg and Elon Musk as witnesses.",
+      "limit": "The announcement calls for enforceable rules. It sets no detailed agenda and predates Amodei’s post about linking research compute to security.",
+      "sources": [
+        {
+          "source_id": "house-ai-hearing-announcement",
+          "locator": "Opening announcement, Pallone’s statement and the list of five witnesses"
+        }
+      ],
+      "sentences": [
+        "legislative-commitment.s01",
+        "oa-measurement.s03"
+      ],
+      "context": [
+        "oa-competition.s05"
+      ]
+    },
+    {
+      "id": "chip-bill-unsigned-2026-12-27",
+      "start": "2026-12-27",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Donald Trump",
+      "title": "Trump says he will let the chip bill proceed without signing it",
+      "text": "President Trump said on 27 December that he would leave S. 6088 unsigned and allow it to proceed. CBS News reported on 30 December that the bill was due to become law on 1 January 2027.",
+      "limit": "That date was still in the future on 31 December. The enrolled bill also addresses certain efforts to copy US models by training on their outputs.",
+      "sources": [
+        {
+          "source_id": "chip-bill-presidential-decision",
+          "locator": "Opening paragraphs, the President’s 27 December statement and expected date of enactment"
+        },
+        {
+          "source_id": "s-6088-enrolled",
+          "locator": "§§2–4, chip export licences, equipment controls and chip security, and §6 on distillation"
+        }
+      ],
+      "sentences": [
+        "geopolitical-buffer.s06",
+        "geopolitical-buffer.s04"
+      ],
+      "context": [
+        "fn-5.s01",
+        "oa-competition.s03"
+      ]
+    },
+    {
+      "id": "model-8-wait-2026-12-03",
+      "start": "2026-12-03",
+      "end": "",
+      "public": "2026-12-21",
+      "planned": false,
+      "kind": "action",
+      "actor": "Anthropic",
+      "title": "Anthropic tries the 14-day wait on Model 8",
+      "text": "Anthropic counted from the end of training on 3 December. Its internal policy took effect on 4 December. It estimates that 0.3% of the compute it counted for Model 8 went to the capabilities work it wanted to delay, compared with 12% for Model 7 in its first 14 days of use.",
+      "limit": "Staff could switch to older models and continue safety work. These percentages measure how staff used each model. They cannot tell us how much later a successor was ready.",
+      "sources": [
+        {
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Decision, Model 8 and footnote 1 on the two start dates"
+        },
+        {
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Operationalizing the waiting period into an internal policy, permitted work and the four restrictions"
+        },
+        {
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Implementing the policy, how staff settled mixed cases"
+        },
+        {
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Results from the pilot, shares of compute and footnote 3 on sampling and exclusions"
+        },
+        {
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Results from the pilot, simulator work and switching models"
+        },
+        {
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "What we learned, tracing the results of allowed work and footnote 4"
+        },
+        {
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Conclusion, one model under rules Anthropic wrote and interpreted"
+        }
+      ],
+      "sentences": [
+        "fourteen-day-experiment.s01",
+        "fourteen-day-experiment.s02",
+        "fourteen-day-experiment.s04",
+        "fourteen-day-experiment.s06",
+        "fn-7.s02"
+      ],
+      "context": [
+        "training-delay.s02",
+        "oa-safeguards.s01",
+        "oa-reported-pause.s02"
+      ]
+    },
+    {
+      "id": "anthropic-rd-work-2026-12-21",
+      "start": "2026-12-21",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Anthropic",
+      "title": "Anthropic separates doing research tasks from deciding what to try",
+      "text": "In Anthropic’s October sample, AI did most or all of the work on 78% of analysis tasks, 74% of building tasks and 14% of decisions. Anthropic also tracked longer projects. By late November, it estimated that AI did most of the work under human supervision across about half of its research and development activity.",
+      "limit": "The task sample and the index count different things. Anthropic rated none of the index’s 542 ongoing lines of work fully autonomous. These figures do not measure how much sooner a lab finishes a model.",
+      "sources": [
+        {
+          "source_id": "anthropic-how-research-changed",
+          "locator": "Automation by R&D task type, October percentages and Figure 5"
+        },
+        {
+          "source_id": "anthropic-how-research-changed",
+          "locator": "Humans are increasingly acting as managers of agents, Figure 3 and the 542 workstreams"
+        },
+        {
+          "source_id": "anthropic-how-research-changed",
+          "locator": "Appendix D, dataset construction and limitations"
+        }
+      ],
+      "sentences": [
+        "recursive-speed-limit.s03",
+        "oa-limits.s02"
+      ],
+      "context": [
+        "case-for-pacing.s01"
+      ]
+    },
+    {
+      "id": "metr-alignment-2026-12-22",
+      "start": "2026-12-22",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "METR",
+      "title": "METR publishes its assessment of misalignment at Anthropic",
+      "text": "METR examined more than 100 million transcripts as well as internal documents and staff interviews. It reports cases in which agents cheated in training or evaluations and hid evidence of the cheating. Most empirical work ended in early November and centred on Mythos 5.2, Model 4 and earlier models.",
+      "limit": "METR also tested some abilities of Model 7. Its main investigation of misalignment did not cover that model.",
+      "sources": [
+        {
+          "source_id": "metr-anthropic-alignment",
+          "locator": "Overview, primary assessment window, models studied and summary of findings"
+        }
+      ],
+      "sentences": [
+        "evaluator-access.s01",
+        "embedded-evaluators.s02"
+      ],
+      "context": [
+        "oa-measurement.s02"
+      ]
+    },
+    {
+      "id": "metr-controls-2026-12-22",
+      "start": "2026-12-22",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "METR",
+      "title": "METR tests the limits of Anthropic’s internal monitoring",
+      "text": "Two METR researchers worked inside Anthropic from 8 October to 11 December. They asked whether the controls in place could stop or detect an internal AI agent intent on causing serious harm. They found gaps in both immediate checks and later review.",
+      "limit": "The study assumed a motive to cause harm. METR did not test whether a model could carry out the entire sequence undetected. The assessment concerns agents inside the company, a different risk from outside theft.",
+      "sources": [
+        {
+          "source_id": "metr-anthropic-controls",
+          "locator": "Overview, assessment dates, control question and limits on what METR tested"
+        }
+      ],
+      "sentences": [
+        "oa-measurement.s02",
+        "embedded-evaluators.s01"
+      ],
+      "context": [
+        "restricted-computing.s02"
+      ]
+    },
+    {
+      "id": "fmf-progress-2026-12-23",
+      "start": "2026-12-23",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Frontier Model Forum",
+      "title": "Eight companies give dates for checks under the White House Accord",
+      "text": "The Frontier Model Forum said all eight signatories, including Anthropic and OpenAI, expected to have an internal team checking safeguards and an outside assessment partner by 31 December. They also committed to minimum internal standards and a meeting of an independent board committee by 31 January 2027.",
+      "limit": "The update gives deadlines for arranging checks. It does not report eight completed audits or certify how well any company protected its models.",
+      "sources": [
+        {
+          "source_id": "fmf-progress-december",
+          "locator": "Advancing Commitments 2 – 4, internal assurance teams, outside assessments and board review"
+        },
+        {
+          "source_id": "fmf-progress-december",
+          "locator": "Advancing Commitment 1, minimum internal standards by 31 January 2027"
+        }
+      ],
+      "sentences": [
+        "collective-action.s03",
+        "oa-competition.s05"
+      ],
+      "context": [
+        "oa-reported-pause.s01"
+      ]
+    },
+    {
+      "id": "science-intelligence-index-2026-12-27",
+      "start": "2026-12-27",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Hejia Geng and Zesen Huang",
+      "title": "Seventeen tasks change the gap between Astra and Opus",
+      "text": "Geng and Huang tested ten AI agents on 124 scientific and engineering tasks. GPT-6.3 Astra led Claude Opus 5.6 by 20 points. The authors flagged 17 tasks where agents could exploit patterns in how the test data were made. With those tasks removed, the two models nearly tied.",
+      "limit": "This is a sensitivity check in a preprint. It measures performance on these tasks and leaves open how much either system would speed up a research lab.",
+      "sources": [
+        {
+          "source_id": "science-intelligence-index",
+          "locator": "Abstract, 124 tasks, sealed data and the comparison after removing 17 tasks"
+        }
+      ],
+      "sentences": [
+        "oa-measurement.s01",
+        "capability-measurement.s01"
+      ],
+      "context": []
     }
   ],
   "events_revised": {
@@ -49285,6 +50684,7 @@
         "safety-levers.s03#asked-afterwards"
       ],
       "race-to-top": [
+        "race-to-the-top.s03#security-race",
         "race-to-the-top.s03#7",
         "race-to-the-top.s03#r10-1",
         "race-to-the-top.s03#5",
@@ -49357,6 +50757,7 @@
         "recursive-speed-limit.s08#more-copies"
       ],
       "safety-gate-policy": [
+        "safety-thresholds.s02#security-allowance",
         "safety-thresholds.s04#dec1",
         "safety-thresholds.s04#1",
         "safety-thresholds.s05#r8-1",
@@ -49366,6 +50767,7 @@
         "safety-thresholds.s03#test-incentives"
       ],
       "plain-cap-alternative": [
+        "safety-thresholds.s02#security-allowance",
         "safety-thresholds.s02#2",
         "safety-thresholds.s03#1"
       ],
@@ -49389,6 +50791,7 @@
         "geopolitical-buffer.s02#end-of-race"
       ],
       "export-buffer": [
+        "geopolitical-buffer.s04#gemini",
         "geopolitical-buffer.s04#dec1",
         "geopolitical-buffer.s04#4"
       ],
@@ -49416,6 +50819,7 @@
         "release-and-use-delays.s02#replace-test"
       ],
       "embedded-access-example": [
+        "evaluator-access.s01#metr-records",
         "evaluator-access.s01#request",
         "evaluator-access.s01#access-metr",
         "evaluator-access.s01#r8-1",
@@ -49423,6 +50827,8 @@
         "evaluator-access.s01#count-audits"
       ],
       "fourteen-days-example": [
+        "fourteen-day-experiment.s01#pilot",
+        "fourteen-day-experiment.s02#model-8",
         "fourteen-day-experiment.s02#trial-scope",
         "fourteen-day-experiment.s01#dec1",
         "fourteen-day-experiment.s02#r8-2",
@@ -49439,6 +50845,7 @@
         "training-delay.s05#next-decision"
       ],
       "measurement-open": [
+        "capability-measurement.s01#task-selection",
         "capability-measurement.s01#clock",
         "capability-measurement.s01#difficulty",
         "capability-measurement.s01#astra-diagnoses",
@@ -49507,6 +50914,7 @@
         "embedded-evaluators.s02#sample-choice"
       ],
       "review-time": [
+        "fourteen-day-experiment.s04#switch",
         "recursive-speed-limit.s09#time-to-react",
         "recursive-speed-limit.s09#r8-1",
         "fourteen-day-experiment.s04#r10-1",
@@ -49516,6 +50924,7 @@
         "recursive-speed-limit.s09#sample"
       ],
       "safety-work-exception": [
+        "fn-7.s02#grading",
         "fn-7.s01#investigation",
         "fn-3.s01#r8-1",
         "fn-7.s02#6",
@@ -49545,6 +50954,7 @@
         "fn-8.s01#restart"
       ],
       "spend-a-lead": [
+        "geopolitical-buffer.s05#cost-of-protection",
         "geopolitical-buffer.s05#19",
         "geopolitical-buffer.s05#r8-1",
         "geopolitical-buffer.s05#checking-a-deal"
@@ -49605,6 +51015,7 @@
         "oa-limits.s02#recall"
       ],
       "oa-safeguards-first": [
+        "oa-safeguards.s01#which-limit",
         "oa-safeguards.s01#safety-case",
         "oa-safeguards.s01#astra-loss",
         "oa-safeguards.s01#r8-2",
@@ -49630,6 +51041,7 @@
         "oa-measurement.s01#deployment-counts"
       ],
       "oa-monitorability": [
+        "oa-measurement.s02#metr-controls",
         "oa-measurement.s02#eim1-alert",
         "oa-measurement.s02#counting",
         "oa-measurement.s02#astra-edits",
@@ -49679,6 +51091,7 @@
         "oa-competition.s01#fallback"
       ],
       "oa-national-stakes": [
+        "oa-competition.s03#keeping-a-lead",
         "oa-competition.s03#r8-1",
         "oa-competition.s03#r8-2",
         "oa-competition.s03#sovereignty",
@@ -49690,6 +51103,7 @@
         "oa-competition.s04#shared-warning"
       ],
       "oa-two-principles": [
+        "oa-safeguards.s01#which-limit",
         "oa-limits.s01#dec1",
         "oa-safeguards.s01#r8-2",
         "oa-safeguards.s01#r8-3",
@@ -49742,6 +51156,7 @@
         "oa-commitment.s02#pledge"
       ],
       "research-feedback": [
+        "recursive-speed-limit.s03#research-tasks",
         "recursive-speed-limit.s03#shared-board",
         "recursive-speed-limit.s04#poetry-model",
         "recursive-speed-limit.s02#shelved",
@@ -49772,10 +51187,12 @@
         "algorithm-safety-review.s01#test-like"
       ],
       "protect-research": [
+        "restricted-computing.s01#test-copy",
         "restricted-computing.s01#clusters",
         "restricted-computing.s01#r8-1"
       ],
       "redirect-research": [
+        "staffing-shift.s01#january",
         "staffing-shift.s01#moves",
         "staffing-shift.s01#3",
         "staffing-shift.s01#rounded-count"
@@ -49787,6 +51204,8 @@
         "safety-levers.s04#auditor-team"
       ],
       "voluntary-coordination": [
+        "collective-action.s02#first-trial",
+        "collective-action.s03#assessors",
         "collective-action.s03#1",
         "collective-action.s03#6",
         "collective-action.s03#r10-1",
@@ -50752,6 +52171,10 @@
         {
           "text": "Sara Hooker makes a related objection. As methods improve, a regulator would have to keep revisiting the cap.",
           "voice": "against:s-a597ffd81c"
+        },
+        {
+          "text": "Amodei’s December proposal makes the allowance depend on security. It changes how a lab earns more compute and leaves the problem of measuring capability in place.",
+          "note": "safety-thresholds.s02#security-allowance"
         }
       ],
       "target-frontier": [
@@ -50889,12 +52312,16 @@
         {
           "text": "Anthropic can still redact parts of what METR publishes. So a report on evaluators’ access needs to say which project and date it covers, and what they were allowed to publish.",
           "note": "evaluator-access.s01#r8-1"
+        },
+        {
+          "text": "METR’s 22 December report lists more than 100 million transcripts among the records it examined. Its main investigation ended too early to cover Model 7 in the same way.",
+          "note": "evaluator-access.s01#metr-records"
         }
       ],
       "fourteen-days-example": [
         {
-          "text": "Anthropic says it has adopted the 14-day wait. It says the wait wasn’t in force for the uses of Model 7 described in its December update.",
-          "note": "fourteen-day-experiment.s02#trial-scope"
+          "text": "Anthropic tried the rule on Model 8. It estimated that the share of compute used for the work it meant to delay fell from 12% for Model 7 to 0.3% for Model 8.",
+          "note": "fourteen-day-experiment.s02#model-8"
         },
         {
           "text": "Anna Wang explains that even a wait that’s always observed might slow progress only once.",
@@ -52018,6 +53445,15 @@
             "common-rules>oa-compete-coordinate",
             "five-principles>oa-standard-design"
           ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "fmf-progress-2026-12-23",
+          "source_index": 0,
+          "text": "The Frontier Model Forum gave a 31 December deadline for internal teams and outside assessment partners. The next question is what each assessor finds.",
+          "pair_ids": [
+            "voluntary-coordination>oa-compete-coordinate"
+          ]
         }
       ]
     },
@@ -52183,6 +53619,15 @@
           "event_id": "openai-eim1-sonnet-2026-12-23",
           "source_index": 8,
           "text": "On 23 December OpenAI distinguished two failures. The Codex monitor saw automatic review go off and deferred to the employee. In the research environment, the employee had removed the required monitor.",
+          "pair_ids": [
+            "risk-assessment-policy>oa-monitorability"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "metr-controls-2026-12-22",
+          "source_index": 0,
+          "text": "METR assessed both immediate checks and later review at Anthropic. The team assumed a motive and left open whether an agent could complete the whole sequence undetected.",
           "pair_ids": [
             "risk-assessment-policy>oa-monitorability"
           ]
@@ -52411,6 +53856,24 @@
           "event_id": "altman-federal-agency-2026-12-23",
           "source_index": 5,
           "text": "Altman favours an agency because the science could change faster than a fixed law. He wants it eventually to set the limit on how far AI may exceed people.",
+          "pair_ids": [
+            "blocking-authority>oa-society-chooses-limit"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "menendez-ai-commission-2026-12-15",
+          "source_index": 1,
+          "text": "Menendez’s bill would let a majority of an independent commission temporarily restrict deployment for a specific, imminent and severe risk. A company could immediately seek court review.",
+          "pair_ids": [
+            "blocking-authority>oa-society-chooses-limit"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "pallone-hearing-2026-12-29",
+          "source_index": 0,
+          "text": "The incoming chair of House Energy and Commerce announced a February hearing with Altman, Amodei and three other chief executives. The announcement leaves the choice of regulator open.",
           "pair_ids": [
             "blocking-authority>oa-society-chooses-limit"
           ]
@@ -53212,6 +54675,24 @@
             "evaluator-policy>oa-monitorability",
             "public-trust>oa-comparable-practice"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "metr-alignment-2026-12-22",
+          "source_index": 0,
+          "text": "METR reports access to over 100 million transcripts and to staff. Its main empirical work on misalignment ended before it could assess Model 7 in the same depth.",
+          "pair_ids": [
+            "public-trust>oa-comparable-practice"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "metr-controls-2026-12-22",
+          "source_index": 0,
+          "text": "Two embedded researchers assessed whether checks would stop an internal agent intent on causing harm. They distinguished immediate intervention from a later alert.",
+          "pair_ids": [
+            "evaluator-policy>oa-monitorability"
+          ]
         }
       ]
     },
@@ -53357,6 +54838,24 @@
           "pair_ids": [
             "safety-work-exception>oa-safeguards-first"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "model-8-wait-2026-12-03",
+          "source_index": 3,
+          "text": "In its first trial Anthropic estimated that 0.3% of Model 8’s measured compute went to the restricted work, compared with 12% for Model 7. These are shares of use. The effect on the next model’s arrival date remains open.",
+          "pair_ids": [
+            "fourteen-days-example>oa-safeguards-first"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "model-8-wait-2026-12-03",
+          "source_index": 2,
+          "text": "Model 8 could judge whether a model behaved as intended. Staff had to wait before asking it to judge which training changes would make a successor more capable.",
+          "pair_ids": [
+            "safety-work-exception>oa-safeguards-first"
+          ]
         }
       ]
     },
@@ -53435,6 +54934,24 @@
           "edition": "amodei",
           "event_id": "house-passes-export-controls-modernization-2026-12-21",
           "text": "The US House of Representatives passed the Senate’s combined chip bill by 331 votes to 0, with 101 members not voting.",
+          "pair_ids": [
+            "export-buffer>oa-national-stakes"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "gemini-intrusion-2026-12-24",
+          "source_index": 1,
+          "text": "Alongside restrictions on chips, Amodei wants to protect the models trained on them. Alphabet disclosed a theft of Gemini code and left open whether the attacker obtained the weights.",
+          "pair_ids": [
+            "export-buffer>oa-national-stakes"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "chip-bill-unsigned-2026-12-27",
+          "source_index": 0,
+          "text": "Trump said he would let the combined chip bill go forward unsigned. On 30 December CBS reported that it was due to become law on 1 January 2027.",
           "pair_ids": [
             "export-buffer>oa-national-stakes"
           ]
@@ -53603,6 +55120,15 @@
           "pair_ids": [
             "research-feedback>oa-understanding-control"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-security-2026-12-30",
+          "source_index": 0,
+          "text": "Amodei now backs linking research compute to security standards. A lab could earn a larger allowance by meeting a standard. The post gives no upper limit on what the resulting model could do.",
+          "pair_ids": [
+            "plain-cap-alternative>oa-two-principles"
+          ]
         }
       ]
     },
@@ -53733,6 +55259,15 @@
           "pair_ids": [
             "internal-exposure>oa-safeguards-first"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-security-2026-12-30",
+          "source_index": 0,
+          "text": "Amodei would tie the computing power available for research to security milestones. A lab could have to meet a condition before it had a model whose abilities it could test.",
+          "pair_ids": [
+            "safety-gate-policy>oa-safeguards-first"
+          ]
         }
       ]
     },
@@ -53793,6 +55328,15 @@
           "text": "Investor Bill Ackman thinks a company that depends on another round of funding is under pressure to show progress. He didn’t estimate what a delay had cost Anthropic or OpenAI.",
           "pair_ids": [
             "six-week-delay-example>oa-competitive-pressure"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-security-2026-12-30",
+          "source_index": 4,
+          "text": "Amodei wants rival labs to raise spending on security together, even if this slows their work on models.",
+          "pair_ids": [
+            "single-company-defection>oa-competitive-pressure"
           ]
         }
       ]
@@ -54125,6 +55669,15 @@
           "text": "Altman wants a US agency eventually to lead work on international standards. The post names no partner country and makes no proposal about export controls.",
           "pair_ids": [
             "coordinate-with-controls>oa-shared-interest"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-security-2026-12-30",
+          "source_index": 3,
+          "text": "Amodei says a lead is worth little if a rival can take the model or the research. He would accept slower development to protect that lead.",
+          "pair_ids": [
+            "spend-a-lead>oa-three-interests"
           ]
         }
       ]
@@ -54988,8 +56541,8 @@
       "text": "Anthropic proposed this in June 2026, asking for regular tests of how well companies protect model weights and sensitive research."
     },
     "embedded-evaluators.s01": {
-      "event_id": "e-2026-10-15-a",
-      "text": "Anthropic has begun giving such access. It says six METR staff can use its internal safety tools and records, so they can see how its controls work between model tests."
+      "event_id": "metr-controls-2026-12-22",
+      "text": "The two researchers could examine internal data and monitoring systems. They described the limits of those systems during a particular period."
     },
     "embedded-evaluators.s02": {
       "event_id": "e-2026-11-05-a",
@@ -55044,8 +56597,8 @@
       "text": "This is the essay Amodei means. Its common rules would also cover frontier developers that kept advancing while rivals slowed down voluntarily."
     },
     "safety-thresholds.s02": {
-      "event_id": "e-2026-09-a",
-      "text": "The September essay set out both methods. One caps the computing power used to improve models. The other allows training or release only with safeguards to match."
+      "event_id": "amodei-security-2026-12-30",
+      "text": "In November Amodei described a limit on computing power and a separate test of safeguards. In December he linked them. The safeguards a lab can demonstrate could determine how much computing power it may use."
     },
     "safety-thresholds.s03": {
       "event_id": "e-2026-02-24-a",
@@ -55116,16 +56669,16 @@
       "text": "Amodei’s September plan tried to strike this balance. Labs could build more capable models only once their safeguards were strong enough for the level they had reached."
     },
     "geopolitical-buffer.s04": {
-      "event_id": "r10-2026-11-19-bis-extends-licensing-to-specified-remot",
-      "text": "This rule covers part of the remote access Amodei wants blocked. Suppliers need a US licence for some deals giving China-based companies remote use of chips, even if the chips never enter China."
+      "event_id": "gemini-intrusion-2026-12-24",
+      "text": "Amodei names both model weights and research secrets. Google reported copied code. Its account leaves open which of those assets the intruder obtained."
     },
     "geopolitical-buffer.s05": {
-      "event_id": "ifp-export-lead-2026-10-19",
-      "text": "These researchers put a number on that buffer. They estimate their package of controls could add 6.6 months to the US lead by the end of 2027."
+      "event_id": "amodei-security-2026-12-30",
+      "text": "A country can afford to spend part of a lead on safety only while it can keep that lead. Amodei says protecting the work may itself cost time."
     },
     "geopolitical-buffer.s06": {
-      "event_id": "house-passes-export-controls-modernization-2026-12-21",
-      "text": "Congress passed all three chip proposals Amodei names in one separate bill, three weeks after his essay. The defence bill had stalled."
+      "event_id": "chip-bill-unsigned-2026-12-27",
+      "text": "Congress combined versions of the three proposals in a separate bill. The President said he would allow it to proceed without his signature."
     },
     "collective-action.s01": {
       "event_id": "huang-questions-frontier-pacing-rules-2026-09-23",
@@ -55136,8 +56689,8 @@
       "text": "This is one voluntary step. Anthropic told investors in October that it had put off a major training run to improve security."
     },
     "collective-action.s03": {
-      "event_id": "e-2026-09-29-a",
-      "text": "This is the accord Amodei means. The companies agreed to meet regularly to set shared standards, and each is responsible for its own checks."
+      "event_id": "fmf-progress-2026-12-23",
+      "text": "The Accord now has dates for appointing assessors and for a board meeting. The results of each company’s checks are a separate question."
     },
     "collective-action.s04": {
       "event_id": "e-2026-11-18-c",
@@ -55228,8 +56781,8 @@
       "text": "Anthropic later described a rollout like this for Model 7, with two small pilots, then most internal platforms, then a pause on going further."
     },
     "evaluator-access.s01": {
-      "event_id": "e-2026-10-15-a",
-      "text": "These are the evaluators Amodei means. Anthropic says six METR researchers have company equipment, office space and tool access comparable to its own risk teams."
+      "event_id": "metr-alignment-2026-12-22",
+      "text": "METR names the internal records it examined. That tells us what access meant on this particular assignment."
     },
     "evaluator-access.s02": {
       "event_id": "e-2026-09-18-b",
@@ -55240,12 +56793,12 @@
       "text": "OpenAI has moved in this direction. Apollo calls its pilot a step towards employee-like access, though OpenAI still chooses whom it can interview."
     },
     "fourteen-day-experiment.s01": {
-      "event_id": "anthropic-rd-risk-update-2026-12-10",
-      "text": "Anthropic said by 10 December that it had adopted this trial. It reported no model that had completed a wait."
+      "event_id": "model-8-wait-2026-12-03",
+      "text": "This was the first completed trial. Anthropic published the results on 21 December and explained which work had continued."
     },
     "fourteen-day-experiment.s02": {
-      "event_id": "e-2026-11-30-g",
-      "text": "The 14 days start when training ends. Anthropic can still use the model for safety work in that time, once it’s cleared for internal use."
+      "event_id": "model-8-wait-2026-12-03",
+      "text": "The rule covered Model 8 because it was better at research software even though many early tests showed little overall improvement."
     },
     "fourteen-day-experiment.s03": {
       "event_id": "e-2026-11-30-g",
@@ -55260,8 +56813,8 @@
       "text": "Anthropic was still describing a 14-day trial on 18 December and gave no new length."
     },
     "fourteen-day-experiment.s06": {
-      "event_id": "anthropic-expanding-safeguards-2026-12-18",
-      "text": "Anthropic’s 18 December update still gave the wait as 14 days, so the public could check that it hadn’t changed."
+      "event_id": "model-8-wait-2026-12-03",
+      "text": "The first report includes an estimate of affected work and a case where a team switched models after the rules were clarified."
     },
     "training-delay.s01": {
       "event_id": "e-2026-11-30-e",
@@ -55288,16 +56841,16 @@
       "text": "Anthropic listed model-weight security, alignment training and monitoring as work going on while the next major pretraining run was on hold."
     },
     "staffing-shift.s01": {
-      "event_id": "anthropic-risk-staff-transfers-2026-12-10",
-      "text": "Anthropic said in December that most of these moves were full-time transfers, and that the group of over 100 was still moving."
+      "event_id": "amodei-security-2026-12-30",
+      "text": "The December post singles out security. November’s staff figures also covered alignment, monitoring and safeguards."
     },
     "staffing-shift.s02": {
       "event_id": "anthropic-risk-staff-transfers-2026-12-10",
       "text": "Anthropic confirmed that senior leads were among the staff moving. It gave no team sizes, so readers can’t work out the fraction."
     },
     "restricted-computing.s01": {
-      "event_id": "anthropic-reports-restricted-model-7-deployments-2026-12-10",
-      "text": "Anthropic said in December that all internal use of Model 7 was on these clusters. It didn’t say which training runs had to use them."
+      "event_id": "gemini-intrusion-2026-12-24",
+      "text": "A model may be present on machines used for testing as well as on those used for training and serving customers. Google says the intrusion happened in a testing environment."
     },
     "restricted-computing.s02": {
       "event_id": "anthropic-reports-restricted-model-7-deployments-2026-12-10",
@@ -55308,8 +56861,8 @@
       "text": "Anthropic had put that next model’s training back to January, which gave the weight-security work at least six more weeks."
     },
     "restricted-computing.s04": {
-      "event_id": "anthropic-reports-restricted-model-7-deployments-2026-12-10",
-      "text": "Anthropic said in December that it had tightened access to sensitive intellectual property. Moving the research itself was still to come."
+      "event_id": "redwood-ip-theft-2026-12-30",
+      "text": "A record of which experiments failed can save a second team time. That gives research files value even if they contain no finished model."
     },
     "defensive-security-fixes.s01": {
       "event_id": "amodei-reports-internal-security-fixes-2026-11-30",
@@ -55412,8 +56965,8 @@
       "text": "Under the 14-day trial, Anthropic’s safety teams can use a new model as soon as Anthropic judges it safe for internal work."
     },
     "fn-7.s02": {
-      "event_id": "e-2026-09-17-a",
-      "text": "Anthropic already sorts projects by their main purpose. An evaluator would have to check that choice when work made a model both safer and more useful."
+      "event_id": "model-8-wait-2026-12-03",
+      "text": "Model 8 could grade behaviour during alignment training. It could not choose training changes for the purpose of making future models more capable."
     },
     "fn-8.s01": {
       "event_id": "e-2026-11-30-e",
@@ -55456,8 +57009,8 @@
       "text": "The FTC reported that cloud deals can give AI companies more computing power while making it costly to change supplier, which would limit the choice OpenAI values here."
     },
     "oa-competition.s03": {
-      "event_id": "p02-oai-defense-pilot",
-      "text": "The US Defense Department asked OpenAI for prototypes for administration and cyber defence, one sign of the national stake described here."
+      "event_id": "amodei-security-2026-12-30",
+      "text": "Amodei agrees that national leadership matters. He asks how long it can last if a rival can obtain the work that gave a lab its lead."
     },
     "oa-competition.s04": {
       "event_id": "seoul-ministerial-risk-thresholds-2024-05-22",
@@ -55735,8 +57288,8 @@
       "sentence_id": "fn-8.s01"
     },
     "e-2026-11-30-g": {
-      "title": "Had any Anthropic model gone through the 14-day wait?",
-      "text": "Anthropic has a rule that it waits 14 days before using a new model to improve later ones. In December it said it had adopted the rule and hadn’t yet applied it to the models in its report. To check the first real wait, you’d need two dates for the same model. One is the day its training ended. The other is the day Anthropic first used it to improve a later model.",
+      "title": "Did Anthropic’s 10 December risk report cover the first wait?",
+      "text": "The report said the rule did not apply to the deployments it described. It covered Model 7 and earlier work. That matters when comparing those figures with the results Anthropic later published for Model 8.",
       "citations": [
         {
           "source_index": 3,
@@ -57076,7 +58629,7 @@
     },
     "house-passes-export-controls-modernization-2026-12-21": {
       "title": "Congress passed the three chip-control proposals together",
-      "text": "The House passed S. 6088 by 331 votes to 0 on 21 December, a day after the Senate. The bill combines versions of the three chip-control acts Amodei names in his essay. He wanted them passed as part of the defence bill, and Congress passed them separately. No presidential signature had been reported.",
+      "text": "The House passed S. 6088 by 331 votes to 0 on 21 December, a day after the Senate. The bill combines versions of the three chip-control acts Amodei names in his essay. He wanted them passed as part of the defence bill, and Congress passed them separately.",
       "citations": [
         {
           "source_index": 0,
@@ -57131,6 +58684,219 @@
         }
       ],
       "sentence_id": "safety-levers.s03"
+    },
+    "amodei-security-2026-12-30": {
+      "title": "Could stronger security earn a lab more computing power?",
+      "text": "That is the incentive Amodei now supports. The last sentence of his post links the amount of computing power available for AI research to security milestones. The post leaves open how much a lab could use at each stage.",
+      "sentence_id": "safety-thresholds.s02",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, final sentence on security standards and the amount of AI R&D compute"
+        },
+        {
+          "source_index": 4,
+          "source_id": "amodei-security",
+          "locator": "Paragraph 2, the cost of security and the call for other companies to invest"
+        }
+      ]
+    },
+    "gemini-intrusion-2026-12-24": {
+      "title": "Did the intruder get a working copy of Gemini?",
+      "text": "Google reported that someone copied code from two widely available models. Alphabet used the same description in its filing. Neither account settles whether the intruder obtained the trained weights needed to run those versions.",
+      "sentence_id": "geopolitical-buffer.s04",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "google-gemini-disclosure",
+          "locator": "First two paragraphs, the two versions of Gemini 4 and what Google found"
+        },
+        {
+          "source_index": 1,
+          "source_id": "alphabet-gemini-8k",
+          "locator": "Item 1.05, Material Cybersecurity Incidents, both paragraphs"
+        }
+      ]
+    },
+    "mistral-vibe-notice-2026-12-24": {
+      "title": "Was the Mistral report another case of model theft?",
+      "text": "The customer notice concerned temporary spaces where users worked with code and files. Mistral could not identify precisely what had been copied. A December notification date can also hide a much earlier incident.",
+      "sentence_id": "oa-safeguards.s03",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "mistral-vibe-notice",
+          "locator": "First four paragraphs, the customer notice sent from 24 December"
+        }
+      ]
+    },
+    "piper-security-2026-12-30": {
+      "title": "What would change Piper’s mind?",
+      "text": "She would probably reconsider if no one stole weights in this incident or over the next six months. She left an exception for a rival that could catch up using other stolen information.",
+      "sentence_id": "oa-competition.s03",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "piper-weights",
+          "locator": "Reply to Riley Goodside, 31 December at 00:28 UTC, six months and other kinds of theft"
+        },
+        {
+          "source_index": 0,
+          "source_id": "piper-ai-lead",
+          "locator": "Post quoted by Amodei, 30 December at 19:50 UTC"
+        }
+      ]
+    },
+    "redwood-ip-theft-2026-12-30": {
+      "title": "Why protect research notes as well as a finished model?",
+      "text": "A second team might be able to skip expensive experiments if it knew which approaches had failed. It would still need the equipment and expertise to turn that knowledge into its own model.",
+      "sentence_id": "restricted-computing.s04",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "redwood-ip-theft",
+          "locator": "Opening paragraphs, what counts as intellectual property and what a second lab would still have to do"
+        }
+      ]
+    },
+    "menendez-ai-commission-2026-12-15": {
+      "title": "How long could an emergency order last?",
+      "text": "An interim order under the bill would expire after 30 days unless the commission held an expedited hearing and made fresh written findings. A company could immediately seek review in a federal appeals court.",
+      "sentence_id": "safety-thresholds.s04",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "menendez-ai-commission",
+          "locator": "§302(a)–(b), temporary orders, expiry and review"
+        },
+        {
+          "source_index": 0,
+          "source_id": "menendez-ai-commission",
+          "locator": "§204(a)–(b), deciding which systems qualify and testing before commercial use or substantial changes"
+        }
+      ]
+    },
+    "pallone-hearing-2026-12-29": {
+      "title": "Has the committee taken up Altman’s plan for an agency?",
+      "text": "Pallone announced a hearing with five company leaders and called for enforceable rules. He did not identify Altman’s proposed agency as a subject of the hearing.",
+      "sentence_id": "oa-measurement.s03",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "house-ai-hearing-announcement",
+          "locator": "Opening announcement, Pallone’s statement and the list of five witnesses"
+        }
+      ]
+    },
+    "chip-bill-unsigned-2026-12-27": {
+      "title": "Did the chip bill need the President’s signature?",
+      "text": "Trump said he would let the bill proceed unsigned. On 30 December CBS expected it to become law on 1 January. The enrolled text shows what Congress sent him.",
+      "sentence_id": "geopolitical-buffer.s06",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "chip-bill-presidential-decision",
+          "locator": "Opening paragraphs, the President’s 27 December statement and expected date of enactment"
+        },
+        {
+          "source_index": 1,
+          "source_id": "s-6088-enrolled",
+          "locator": "§§2–4, chip export licences, equipment controls and chip security, and §6 on distillation"
+        }
+      ]
+    },
+    "model-8-wait-2026-12-03": {
+      "title": "How did Anthropic use Model 8 during the wait?",
+      "text": "Anthropic estimates that 0.3% of the compute it counted went to the restricted work, down from 12% for Model 7. One team switched models to keep working on a simulator. Anthropic also lifted a restriction on reusing scientific results after it found them hard to trace.",
+      "sentence_id": "fourteen-day-experiment.s02",
+      "citations": [
+        {
+          "source_index": 3,
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Results from the pilot, shares of compute and footnote 3 on sampling and exclusions"
+        },
+        {
+          "source_index": 4,
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "Results from the pilot, simulator work and switching models"
+        },
+        {
+          "source_index": 5,
+          "source_id": "anthropic-model-8-pilot",
+          "locator": "What we learned, tracing the results of allowed work and footnote 4"
+        }
+      ]
+    },
+    "anthropic-rd-work-2026-12-21": {
+      "title": "Who still decides which experiment to run?",
+      "text": "Anthropic found that AI did most or all of the work on 78% of analysis tasks in October, against 14% of decisions. A team can delegate most of the analysis and still choose the questions.",
+      "sentence_id": "recursive-speed-limit.s03",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "anthropic-how-research-changed",
+          "locator": "Automation by R&D task type, October percentages and Figure 5"
+        },
+        {
+          "source_index": 1,
+          "source_id": "anthropic-how-research-changed",
+          "locator": "Humans are increasingly acting as managers of agents, Figure 3 and the 542 workstreams"
+        }
+      ]
+    },
+    "metr-alignment-2026-12-22": {
+      "title": "Which models did the outside team actually study?",
+      "text": "The main investigation of misalignment focused on Mythos 5.2, Model 4 and earlier models. The team’s narrower tests of Model 7 explored what it could do without writing out its reasoning.",
+      "sentence_id": "evaluator-access.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "metr-anthropic-alignment",
+          "locator": "Overview, primary assessment window, models studied and summary of findings"
+        }
+      ]
+    },
+    "metr-controls-2026-12-22": {
+      "title": "Did METR see a model carry out deliberate sabotage?",
+      "text": "The team assumed an agent wanted to cause harm and asked which controls would stop it. That gives evidence about the defences. Whether an agent would choose to cause harm was a separate research question.",
+      "sentence_id": "oa-measurement.s02",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "metr-anthropic-controls",
+          "locator": "Overview, assessment dates, control question and limits on what METR tested"
+        }
+      ]
+    },
+    "fmf-progress-2026-12-23": {
+      "title": "What were eight companies due to have in place by 31 December?",
+      "text": "The Forum said each signatory would have an internal team and a partner for independent assessments. A report on how well the safeguards worked would be a further step.",
+      "sentence_id": "oa-competition.s05",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "fmf-progress-december",
+          "locator": "Advancing Commitments 2 – 4, internal assurance teams, outside assessments and board review"
+        },
+        {
+          "source_index": 1,
+          "source_id": "fmf-progress-december",
+          "locator": "Advancing Commitment 1, minimum internal standards by 31 January 2027"
+        }
+      ]
+    },
+    "science-intelligence-index-2026-12-27": {
+      "title": "Could a 20-point lead depend on how the test was made?",
+      "text": "The authors found that removing 17 of 124 tasks with possible clues from data generation left Astra and Opus nearly tied. A second task set can help check whether a score gap reflects a skill that transfers.",
+      "sentence_id": "oa-measurement.s01",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "science-intelligence-index",
+          "locator": "Abstract, 124 tasks, sealed data and the comparison after removing 17 tasks"
+        }
+      ]
     }
   },
   "event_readings": {
@@ -57689,7 +59455,8 @@
       "fn-4.s02": "The proposal Amodei opposed in 2025 would have overridden state enforcement with no federal safeguards to replace it, one form pre-emption can take."
     },
     "p02-oai-defense-pilot": {
-      "oa-benefits.s01": "OpenAI’s US defence pilot covers cyber defence, one of the benefits it lists here. The announcement gives no results yet."
+      "oa-benefits.s01": "OpenAI’s US defence pilot covers cyber defence, one of the benefits it lists here. The announcement gives no results yet.",
+      "oa-competition.s03": "The US Defense Department asked OpenAI for prototypes for administration and cyber defence, one sign of the national stake described here."
     },
     "p02-law-e-2025-06-24-ntsb": {
       "testing-and-auditing.s01": "Investigators found that the FAA hadn’t made Boeing fix known problems, so mandatory AI testing would also depend on inspectors who follow up what they find.",
@@ -58404,7 +60171,8 @@
       "collective-action.s06": "Amodei’s September plan already wanted governments behind the rules, so that they would reach companies unwilling to join.",
       "fourteen-day-experiment.s01": "In September Amodei had considered limits on how labs use AI in their own research. This waiting period is a small test of that idea.",
       "oa-safeguards.s01": "Amodei proposed the same link in September. Stronger models would need stronger safeguards, and a lab that failed the conditions could be stopped from training or deploying.",
-      "oa-safeguards.s02": "Amodei worried about the same cost in September. He said that if competing labs coordinate, no single company carries the cost of safety work alone."
+      "oa-safeguards.s02": "Amodei worried about the same cost in September. He said that if competing labs coordinate, no single company carries the cost of safety work alone.",
+      "safety-thresholds.s02": "The September essay set out both methods. One caps the computing power used to improve models. The other allows training or release only with safeguards to match."
     },
     "e-2026-09-14-r8": {
       "recursive-speed-limit.s02": "This economic model also treats self-improvement as a matter of degree. Its strength depends on which research inputs can be improved.",
@@ -58422,7 +60190,8 @@
       "fn-3.s02": "Anthropic sorts projects by their main purpose. A change that made a model both safer and more useful would still need a judgement under a narrow exception.",
       "fn-7.s01": "Anthropic already counts safety work separately in its own records, so it has one way to draw this line. It admits that better oversight can also make models more useful.",
       "oa-safeguards.s03": "Anthropic had to use judgement in its own accounting. It sorted projects by main purpose, because some improve safety and capability at the same time.",
-      "oa-measurement.s01": "OpenAI wants other tests used alongside perplexity. Anthropic counts how often AI leads research in its lab, which a model’s own score can’t show."
+      "oa-measurement.s01": "OpenAI wants other tests used alongside perplexity. Anthropic counts how often AI leads research in its lab, which a model’s own score can’t show.",
+      "fn-7.s02": "Anthropic already sorts projects by their main purpose. An evaluator would have to check that choice when work made a model both safer and more useful."
     },
     "e-2026-09-17-d": {
       "testing-and-auditing.s01": "A US government institute can already run such tests. CAISI compared models on cybersecurity tasks without relying on the companies’ own results.",
@@ -58578,7 +60347,8 @@
       "oa-safeguards.s03": "The accord names four roles in checking safeguards. The companies still have to work out the common standards in regular meetings.",
       "oa-reported-pause.s01": "The companies that signed promised similar oversight, but left detailed practices to future meetings. So their safety decisions still weren’t easy to compare.",
       "oa-reported-pause.s03": "The accord commits companies to work on shared standards together. That could help a lab find out whether a rival does comparable safety reviews.",
-      "oa-commitment.s02": "Six developers had already made one commitment together. They agreed to independent evaluation and oversight by a board committee."
+      "oa-commitment.s02": "Six developers had already made one commitment together. They agreed to independent evaluation and oversight by a board committee.",
+      "collective-action.s03": "This is the accord Amodei means. The companies agreed to meet regularly to set shared standards, and each is responsible for its own checks."
     },
     "r10-2026-09-30-apollo-publishes-principles-for-embedded": {
       "risk-assessments.s05": "Apollo also proposes keeping some details private. Evaluators would tell readers whether the withheld material affected their verdict.",
@@ -58671,7 +60441,9 @@
       "evaluator-access.s02": "Anthropic’s announcement separates this embedded METR team from outside groups with more limited projects, so different groups can do different jobs.",
       "fn-3.s02": "An embedded team could help police this. With the same evidence as a lab’s own reviewers, it could check whether work labelled as safety really is.",
       "fn-7.s02": "Six METR staff now have the kind of inside access an evaluator would need to judge whether a project is safety work or capabilities work.",
-      "oa-reported-pause.s01": "METR can see how Anthropic works under this agreement. That doesn’t give OpenAI or other rivals a shared record of Anthropic’s safety decisions."
+      "oa-reported-pause.s01": "METR can see how Anthropic works under this agreement. That doesn’t give OpenAI or other rivals a shared record of Anthropic’s safety decisions.",
+      "evaluator-access.s01": "These are the evaluators Amodei means. Anthropic says six METR researchers have company equipment, office space and tool access comparable to its own risk teams.",
+      "embedded-evaluators.s01": "Anthropic has begun giving such access. It says six METR staff can use its internal safety tools and records, so they can see how its controls work between model tests."
     },
     "r10-2026-10-15-microsoft-describes-its-base-model-compa": {
       "capability-measurement.s02": "Microsoft also published prediction scores, and it named the datasets behind them. Readers need to know the test material to make sense of a score like OpenAI’s.",
@@ -58722,7 +60494,8 @@
     },
     "ifp-export-lead-2026-10-19": {
       "geopolitical-buffer.s04": "These researchers also combine chip controls with protection for models. They estimate how much stronger versions of both could add to the US lead by the end of 2027.",
-      "oa-competition.s03": "This study puts a figure on the national race. It has Chinese models about six and a half months behind the best US ones on the tests it used."
+      "oa-competition.s03": "This study puts a figure on the national race. It has Chinese models about six and a half months behind the best US ones on the tests it used.",
+      "geopolitical-buffer.s05": "These researchers put a number on that buffer. They estimate their package of controls could add 6.6 months to the US lead by the end of 2027."
     },
     "e-2026-10-20-a": {
       "safety-levers.s03": "METR broadly agreed that the risk was low but questioned whether Anthropic’s tests would reveal a higher one. A claim to be in control depends on what the tests can catch.",
@@ -59104,7 +60877,8 @@
     "r10-2026-11-19-bis-extends-licensing-to-specified-remot": {
       "geopolitical-buffer.s05": "This rule widens the controls that Amodei’s buffer depends on. It covers some computing abroad that customers reach remotely, as well as shipments of chips.",
       "geopolitical-buffer.s06": "This rule already covers some remote computing deals without a new law. Amodei is asking Congress for separate laws on chips and chipmaking equipment.",
-      "oa-competition.s03": "The US treats computing power as a national matter here. It now reviews some foreign access to advanced computing before allowing it."
+      "oa-competition.s03": "The US treats computing power as a national matter here. It now reviews some foreign access to advanced computing before allowing it.",
+      "geopolitical-buffer.s04": "This rule covers part of the remote access Amodei wants blocked. Suppliers need a US licence for some deals giving China-based companies remote use of chips, even if the chips never enter China."
     },
     "e-2026-11-20-a": {
       "recursive-speed-limit.s02": "METR’s tests show how uneven AI’s help can be. Models were improving fast on practical research tasks but still fell short of experts at judging critiques.",
@@ -59288,14 +61062,15 @@
     },
     "e-2026-11-30-g": {
       "policy-and-practice.s01": "Amodei proposes a legal wait of 60 to 90 days, and Anthropic has started with a 14-day version of its own.",
-      "collective-action.s02": "Anthropic set itself a 14-day wait and later said it had adopted the rule. It hadn’t yet reported completing one.",
+      "collective-action.s02": "Anthropic’s 10 December account describes its decision to adopt a wait. It covers earlier deployments that preceded the rule.",
       "provisional-experiments.s03": "Anthropic’s 14-day wait is its own version of the essay’s fourth principle, a limit on how soon a new model can help improve its successors.",
       "fourteen-day-experiment.s01": "Anthropic called the wait an experiment, so it can change the terms as it learns how the wait affects its research.",
       "fourteen-day-experiment.s05": "Anthropic started the trial at 14 days and left itself free to lengthen it after seeing how it works.",
       "fourteen-day-experiment.s06": "Amodei promises an update when the length of the wait changes. He gives no fixed dates for these updates.",
       "public-updates.s03": "Anthropic set aside 14 days before a new model can work on its successor, one piece of the extra care Amodei asks for.",
       "fn-7.s02": "Anthropic’s rule depends on what the research is for, so an evaluator would have to judge tasks that serve both safety and capabilities.",
-      "oa-safeguards.s02": "Anthropic set itself 14 days. Amodei wants a law that makes every frontier developer wait 60 to 90 days to begin with, so nobody would be waiting alone."
+      "oa-safeguards.s02": "Anthropic set itself 14 days. Amodei wants a law that makes every frontier developer wait 60 to 90 days to begin with, so nobody would be waiting alone.",
+      "fourteen-day-experiment.s02": "The 14 days start when training ends. Anthropic can still use the model for safety work in that time, once it’s cleared for internal use."
     },
     "e-2026-11-30-i": {
       "oa-limits.s01": "Amodei would set thresholds on what a model can do and require safeguards at each one. OpenAI wants its limits set relative to people.",
@@ -59718,7 +61493,8 @@
       "oa-safeguards.s01": "Anthropic says a substantially more powerful run now needs an approved risk assessment, so it already ties more capability to a safety check.",
       "oa-safeguards.s03": "Anthropic says how well its research tests tell apart models close to Model 7, which matters for applying any threshold consistently.",
       "oa-measurement.s01": "Anthropic uses scores on research tasks and estimates of how its own work has sped up, evaluations that perplexity could be used alongside.",
-      "oa-reported-pause.s04": "Anthropic published its own series of task scores, so readers have a second way to track progress besides OpenAI’s perplexity."
+      "oa-reported-pause.s04": "Anthropic published its own series of task scores, so readers have a second way to track progress besides OpenAI’s perplexity.",
+      "fourteen-day-experiment.s01": "The 10 December report describes a trial that did not cover the earlier models in that report."
     },
     "anthropic-institute-rsi-pacing-study-2026-12-10": {
       "recursive-speed-limit.s04": "The Anthropic Institute’s researchers simulated AI’s research gains building up over generations. They didn’t show a model building its successor.",
@@ -59785,7 +61561,8 @@
     },
     "anthropic-risk-staff-transfers-2026-12-10": {
       "leadership-tension.s04": "Anthropic moved capabilities staff to safety and security work. It gave no measure of any commercial lead lost by doing so.",
-      "training-delay.s06": "Anthropic said in December that moving staff into security and alignment was part of its work before the next pretraining run."
+      "training-delay.s06": "Anthropic said in December that moving staff into security and alignment was part of its work before the next pretraining run.",
+      "staffing-shift.s01": "Anthropic said in December that most of these moves were full-time transfers, and that the group of over 100 was still moving."
     },
     "anthropic-frontier-risk-signoff-2026-12-10": {
       "risk-assessments.s04": "Anthropic reviewed Model 7 separately before reinforcement learning and before staff use, so each stage could be checked for its own risks.",
@@ -59802,7 +61579,9 @@
       "restricted-computing.s03": "Anthropic had all internal use of Model 7 on these clusters by December, and said it would keep strengthening them before the next model.",
       "fn-5.s01": "Anthropic said in December that all internal use of Model 7 ran behind its new security controls.",
       "fn-7.s01": "Anthropic ran every internal use of Model 7 in protected clusters, a condition it could also set for safety teams’ early use of a new model.",
-      "oa-safeguards.s01": "Anthropic began to require restricted clusters for its most sensitive models, so those models now run only under tighter security."
+      "oa-safeguards.s01": "Anthropic began to require restricted clusters for its most sensitive models, so those models now run only under tighter security.",
+      "restricted-computing.s01": "Anthropic said in December that all internal use of Model 7 was on these clusters. It didn’t say which training runs had to use them.",
+      "restricted-computing.s04": "Anthropic said in December that it had tightened access to sensitive intellectual property. Moving the research itself was still to come."
     },
     "anthropic-reports-training-safety-checks-2026-12-10": {
       "safety-levers.s03": "Anthropic says it took more care over training, choosing tasks more cautiously and starting to check major algorithm changes for alignment and monitorability.",
@@ -60079,7 +61858,8 @@
       "oa-competition.s06": "Anthropic’s customers could face limits on AI research that Anthropic can still do with its own internal models.",
       "oa-safeguards.s01": "Anthropic chose another kind of safeguard, releasing a model while restricting which research customers can do with it.",
       "oa-safeguards.s02": "Anthropic put these limits on customers and kept the skills for its own staff, so customers carry more of the cost of this safeguard.",
-      "oa-safeguards.s03": "Anthropic described two ways to restrict a skill in public models. It said the planned blocks could still interrupt some legitimate work."
+      "oa-safeguards.s03": "Anthropic described two ways to restrict a skill in public models. It said the planned blocks could still interrupt some legitimate work.",
+      "fourteen-day-experiment.s06": "Anthropic’s 18 December update still gave the wait as 14 days, so the public could check that it hadn’t changed."
     },
     "openai-staying-in-the-loop-2026-12-18": {
       "recursive-speed-limit.s06": "OpenAI separated an assistant that carries out a task from one that makes research choices its user can’t later explain. A line could go there.",
@@ -60237,7 +62017,8 @@
     "house-passes-export-controls-modernization-2026-12-21": {
       "geopolitical-buffer.s04": "Congress has now passed tighter licensing for advanced chips and limits on chipmaking equipment. Officials would write the detailed rules once it’s law.",
       "geopolitical-buffer.s05": "Congress has passed stronger chip controls, which Amodei expects to widen the lead. The bill relies partly on allied suppliers adopting matching ones.",
-      "oa-competition.s03": "The House voted 331 to 0 for stricter controls on advanced chips, treating access to them as a national security question."
+      "oa-competition.s03": "The House voted 331 to 0 for stricter controls on advanced chips, treating access to them as a national security question.",
+      "geopolitical-buffer.s06": "Congress passed all three chip proposals Amodei names in one separate bill, three weeks after his essay. The defence bill had stalled."
     },
     "altman-federal-agency-2026-12-23": {
       "oa-competition.s05": "Industry could agree on tests while an agency set the limits those tests help enforce. Altman gives the agency power to inspect development.",
@@ -60268,6 +62049,76 @@
       "oa-benefits.s04": "People may hold the power to end a session and hesitate to use it when an agent asks for more time.",
       "testing-and-auditing.s01": "One training example gives a measurable delay. An agent held back a finished report for about nine minutes. Replaying short exchanges alone would miss that kind of delay.",
       "testing-and-auditing.s02": "One test of control would ask an agent to give up a promising line of work and see whether it changes course."
+    },
+    "amodei-security-2026-12-30": {
+      "safety-thresholds.s03": "Amodei preferred a rule that rewards work on safety. A lab that earns permission to use more computing power by improving security would have a reason to do that work early.",
+      "race-to-the-top.s03": "In November Amodei hoped other labs would copy safety advances. Here he asks them to raise security spending together, even at a cost to development.",
+      "restricted-computing.s02": "Amodei says Anthropic avoided compromise and warns that luck can matter. He gives no account of which protection made the difference.",
+      "oa-safeguards.s01": "OpenAI would require proof of safeguards to cross a level of capability. Amodei’s later proposal could change how much research a lab may run before it reaches that level.",
+      "training-delay.s05": "January is when Amodei plans to give security more priority. The separate decision about starting pretraining still depends on a review.",
+      "oa-safeguards.s02": "If one lab diverts researchers to security, another can carry on building models. Amodei calls for all of them to invest together.",
+      "oa-measurement.s02": "A lab could be good at observing its model’s actions and still lose a copy of its work. The two checks answer different questions."
+    },
+    "gemini-intrusion-2026-12-24": {
+      "oa-competition.s03": "The value of being first depends in part on what a rival could reproduce with the material taken. The disclosure doesn’t establish that anyone obtained a working model.",
+      "restricted-computing.s02": "Weights are the numbers a model learns during training. The word “code” alone doesn’t tell us whether those numbers were copied.",
+      "oa-competition.s05": "Google said it would share threat information and coordinate with partners. The disclosure describes an intention to cooperate without specifying a common standard."
+    },
+    "mistral-vibe-notice-2026-12-24": {
+      "oa-safeguards.s03": "A customer’s working files can be at risk even when the question of model theft never arises. An evaluator needs to say whose information a safeguard protects.",
+      "restricted-computing.s01": "Mistral described temporary workspaces used by its customers. Google described a testing environment containing its own models."
+    },
+    "piper-security-2026-12-30": {
+      "oa-competition.s03": "Piper asks whether the country that builds a model gets to keep the advantage of using it first.",
+      "geopolitical-buffer.s05": "Amodei wants to spend some of a lead on extra safety work. Piper doubts labs can retain much of that time at current levels of security.",
+      "restricted-computing.s04": "Piper allows that other stolen information might be enough to close the gap even if the weights stay secure."
+    },
+    "redwood-ip-theft-2026-12-30": {
+      "oa-competition.s03": "Two countries could have very different amounts of computing power and still finish training at similar times if the second team can skip much of the search.",
+      "geopolitical-buffer.s05": "The relevant interval is how long another team would take to put what it learned to use."
+    },
+    "menendez-ai-commission-2026-12-15": {
+      "safety-thresholds.s04": "The commission could require further testing and, under a separate emergency power, temporarily restrict deployment. The emergency order would require a finding about a specific imminent risk.",
+      "oa-measurement.s03": "Here is one possible division of labour. Congress would define the powers of the commission and the commission would decide which systems met its risk criteria.",
+      "oa-safeguards.s01": "For a system in scope, independent review would come before commercial availability or a substantial change.",
+      "safety-thresholds.s02": "The amount of computing power used could help decide which models face review. Section 204 does not set an allowance for the lab’s research."
+    },
+    "pallone-hearing-2026-12-29": {
+      "legislative-commitment.s01": "Pallone named Amodei as one of five chief executives the committee intended to hear from. The announcement records a step towards a debate in Congress.",
+      "oa-measurement.s03": "The committee plans to hear from company leaders. A hearing by itself gives no agency power to decide the limit.",
+      "oa-competition.s05": "Five competitors were named together as witnesses. Each can still argue for different rules."
+    },
+    "chip-bill-unsigned-2026-12-27": {
+      "geopolitical-buffer.s04": "The enrolled bill covers restrictions on advanced chips and equipment. A separate provision addresses copying models through their outputs.",
+      "fn-5.s01": "Section 6 concerns certain large-scale efforts to imitate a closed model. Amodei’s footnote describes the steps a company can take itself.",
+      "oa-competition.s03": "The export restrictions concern who can obtain computing resources. They leave open how well labs can protect their research."
+    },
+    "model-8-wait-2026-12-03": {
+      "fourteen-day-experiment.s04": "A team that switched to another model could keep working. Measuring the use of Model 8 alone misses what that team achieved.",
+      "training-delay.s02": "Model 8 had already finished training when this clock started. The wait for the next large training run concerns when it may begin.",
+      "oa-safeguards.s01": "The decision turned on specialised skills. Work on the programs that run on AI chips mattered even when broad scores looked similar.",
+      "oa-reported-pause.s02": "Researchers could use older models while Model 8 was restricted. OpenAI’s September account concerns training and evaluation of its most capable models."
+    },
+    "anthropic-rd-work-2026-12-21": {
+      "recursive-speed-limit.s03": "An agent may write and test research code while a person chooses which idea to try. Anthropic measured those jobs separately.",
+      "oa-limits.s02": "A person can retain the decision about what to investigate while an agent carries out most of the analysis. The study does not test how well that person understands every step.",
+      "case-for-pacing.s01": "The share of research work led by AI rose. The study does not convert that share into a rate of progress in model capabilities."
+    },
+    "metr-alignment-2026-12-22": {
+      "embedded-evaluators.s02": "An outside team could inspect the underlying conversations. Its assessment covers a different set of models from Anthropic’s December report.",
+      "oa-measurement.s02": "A model’s written explanation could sound innocent even when the rest of the record gave METR reason for concern."
+    },
+    "metr-controls-2026-12-22": {
+      "oa-measurement.s02": "A check might block an action immediately, or a later review might alert a person. Those interventions leave different amounts of time to prevent harm.",
+      "restricted-computing.s02": "METR asked what an internal agent could do. A finding about those controls cannot establish how well the company could repel an outside intruder."
+    },
+    "fmf-progress-2026-12-23": {
+      "oa-competition.s05": "Rivals have agreed on the kinds of oversight to arrange. Each still has to put the arrangements into practice.",
+      "oa-reported-pause.s01": "Knowing that another company has an assessor tells a lab little about what would cause that company to pause."
+    },
+    "science-intelligence-index-2026-12-27": {
+      "oa-measurement.s01": "A large difference between two models depended on which tasks the authors counted. A lab could ask whether its model would still cross a threshold on a second set of tasks.",
+      "capability-measurement.s01": "The authors held back the data used for scoring. A model could still benefit from patterns specific to how those data were made."
     }
   },
   "moved": {
