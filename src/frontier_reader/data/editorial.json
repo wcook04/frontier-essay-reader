@@ -46435,7 +46435,7 @@
       "actor": "SpaceX, Tesla and Anthropic",
       "title": "SpaceX suspends Claude access amid a dispute over training Grok",
       "text": "The New York Times reports that SpaceX staff used Claude answers to train Grok, sometimes feeding answers directly into the model. It says Anthropic complained and SpaceX leadership suspended access. Tesla engineers lost access too. Musk says he ordered the pause in a dispute over rights to work that AI tools had touched.",
-      "limit": "The Times cites internal messages for the suspension and unnamed people for the training. Musk played down the number of coding examples. The training records, private contracts and any measured effect on Grok remain unavailable.",
+      "limit": "The Times cites internal messages for the suspension and unnamed people for training. It discloses its own copyright suits involving OpenAI and SpaceX’s AI unit. Anthropic declined comment. The private agreements and any measured effect on Grok remain unavailable.",
       "sources": [
         {
           "source_id": "spacex-grok-report",
@@ -46465,6 +46465,10 @@
         {
           "source_id": "spacex-grok-original",
           "locator": "Original publication of the same reporting"
+        },
+        {
+          "source_id": "spacex-grok-report",
+          "locator": "Disclosure of the newspaper’s litigation and responses sought before publication"
         }
       ],
       "sentences": [
@@ -47517,6 +47521,34 @@
       ],
       "context": [
         "oa-benefits.s04"
+      ]
+    },
+    {
+      "id": "spacex-staff-access-2026-12",
+      "start": "2026-12",
+      "end": "",
+      "public": "2026-12-30",
+      "planned": false,
+      "kind": "policy",
+      "actor": "SpaceX",
+      "title": "SpaceX reportedly limits its own staff’s use of OpenAI models",
+      "text": "The New York Times reports that SpaceX barred most employees from using OpenAI models in December. Two people said staff were warned of possible discipline for using outside tools from either OpenAI or Anthropic. During the same month OpenAI announced continued supply to users of Grok Build.",
+      "limit": "The newspaper gives no precise start date or list of exceptions. The separate agreement about a customer product does not establish what SpaceX employees could use at work.",
+      "sources": [
+        {
+          "source_id": "spacex-grok-report",
+          "locator": "December restrictions at SpaceX, attributed to two people familiar with the changes"
+        },
+        {
+          "source_id": "openai-cursor-terms",
+          "locator": "28 August notice and updates of 12 November and 2 December"
+        }
+      ],
+      "sentences": [
+        "oa-competition.s06"
+      ],
+      "context": [
+        "leadership-tension.s02"
       ]
     }
   ],
@@ -63762,6 +63794,23 @@
           "locator": "Agentic adoption and the product classification used in the sample"
         }
       ]
+    },
+    "spacex-staff-access-2026-12": {
+      "title": "Did the December agreement cover staff too?",
+      "text": "OpenAI’s announcement concerns developers using Grok Build. The Times describes internal staff rules. Neither gives permission to reuse the results to train a rival.",
+      "sentence_id": "oa-competition.s06",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "spacex-grok-report",
+          "locator": "December restrictions at SpaceX, attributed to two people familiar with the changes"
+        },
+        {
+          "source_index": 1,
+          "source_id": "openai-cursor-terms",
+          "locator": "28 August notice and updates of 12 November and 2 December"
+        }
+      ]
     }
   },
   "event_readings": {
@@ -67252,6 +67301,10 @@
     "openai-work-usage-2026-12-15": {
       "risk-is-shaped.s04": "The amount of text a product generates is a poor measure of how much responsibility a person hands over.",
       "oa-benefits.s04": "An enterprise user can ask an agent for a draft and keep the decision."
+    },
+    "spacex-staff-access-2026-12": {
+      "oa-competition.s06": "The models a company offers to its customers can differ from those it lets its own engineers use.",
+      "leadership-tension.s02": "A company can distribute a rival’s models and restrict its own staff’s access at the same time."
     }
   },
   "moved": {
