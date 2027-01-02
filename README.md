@@ -79,6 +79,11 @@ and [whether AI doubled the pace of research](https://wcook04.github.io/frontier
 Anthropic also counted [which tasks and decisions researchers handed over](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=anthropic-rd-work-2026-12-21).
 Choose **All events** to keep the same filters and search the wider record.
 
+[SpaceX reports 11 days of training for Grok 5](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=spacex-grok-5-beta-2026-12-31).
+Anthropic’s [14-day wait](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/fourteen-day-experiment.s02?q=10) starts when training ends.
+[Could Grok and GPT go on the same chart?](https://wcook04.github.io/frontier-essay-reader/#/map?r=perplexity-as-input&pair=measurement-open%3Eoa-perplexity-plus&test=1)
+See what each lab asked its model to predict.
+
 [What would Sam Altman’s proposed AI agency do?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=altman-federal-agency&answers=1)
 Open [Altman’s 23 December proposal on the timeline](https://wcook04.github.io/frontier-essay-reader/#/timeline?e=altman-federal-agency-2026-12-23)
 beside [Amodei’s proposal to block a training run](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/safety-thresholds.s04?v=timeline).

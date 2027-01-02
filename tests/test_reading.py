@@ -1126,6 +1126,34 @@ class ReadingTests(unittest.TestCase):
                 overlay["timeline_lead"][field] = value
                 self._load_edition(overlay)
 
+    def test_training_time_and_the_wait_after_training_have_distinct_evidence(self):
+        timeline = self.reader.timeline()
+        grok = "spacex-grok-5-beta-2026-12-31"
+        self.assertIn(grok, timeline["key_events"])
+        self.assertIn(grok, self.reader.statement("oa-measurement.s01")["events"]["direct"])
+        wait = self.reader.statement("fourteen-day-experiment.s02")
+        self.assertIn(grok, wait["events"]["context"])
+        self.assertIn("aa-grok-5", timeline["source_ids"][grok])
+        self.assertEqual(timeline["source_ids"][grok][0], "spacex-grok-5")
+        nist = "nist-migration-2026-12-30"
+        self.assertIn(nist, timeline["key_events"])
+        self.assertEqual(timeline["source_ids"][nist][0], "nist-transition-update")
+        self.assertIn("dec-5-anthropic-openai-cryptography", timeline["source_ids"][nist])
+
+    def test_new_year_reports_keep_their_own_sources_and_dates(self):
+        timeline = self.reader.timeline()
+        sources = timeline["source_ids"]
+        codex = "codex-analytics-2026-12-31"
+        self.assertEqual(timeline["followups"][codex]["date"], "2027-01-01")
+        self.assertEqual(set(sources[codex]), {"axios-data-checks", "mooth-local-edits"})
+        self.assertEqual(sources["claude-sift-2027-01-01"][0], "claude-sift-disclosure")
+        self.assertIn("claude-covered-models", sources["anthropic-opus-5-6-release-2026-12-21"])
+        maths = "openai-maths-2026-12-31"
+        certificate = "alpoge-buckmaster-certificate-2026-12-31"
+        self.assertIn("buckmaster-certificate", sources[certificate])
+        self.assertIn("openai-maths-merge", sources[maths])
+        self.assertTrue(set(sources[maths]).isdisjoint(sources[certificate]))
+
     def test_grok_training_accounts_and_the_other_direction_of_trade(self):
         timeline = self.reader.timeline()
         events = {row["id"]: row for row in timeline["events"]}

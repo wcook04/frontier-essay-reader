@@ -3079,6 +3079,118 @@
       "url": "https://www.marketscreener.com/news/us-restricts-china-s-access-to-ai-chips-following-nvidia-scandal-ce7959d9df81f425",
       "kind": "article",
       "party": "press"
+    },
+    "spacex-grok-5": {
+      "title": "Introducing Grok 5",
+      "publisher": "SpaceX Super Intelligence",
+      "date": "2026-12-31",
+      "url": "https://spacexsi.com/news/grok-5",
+      "kind": "announcement",
+      "party": "company"
+    },
+    "aa-grok-5": {
+      "title": "Grok 5 scores 60 on the Artificial Analysis Intelligence Index",
+      "publisher": "Artificial Analysis",
+      "date": "2026-12-31",
+      "url": "https://artificialanalysis.ai/articles/grok-5",
+      "kind": "independent_analysis",
+      "party": "independent"
+    },
+    "river-1-base": {
+      "title": "Introducing River-1-Base: Beyond Frontier Efficiency",
+      "publisher": "River AI",
+      "date": "2026-12-31",
+      "url": "https://river.ai/river-1-base",
+      "kind": "company_publication",
+      "party": "company"
+    },
+    "nist-transition-update": {
+      "title": "Accelerating Cryptographic Algorithm Transition Timelines",
+      "publisher": "National Institute of Standards and Technology",
+      "date": "2026-12-30",
+      "url": "https://csrc.nist.gov/news/2026/accelerating-cryptographic-algorithm-transition",
+      "kind": "government_publication",
+      "party": "government"
+    },
+    "buckmaster-certificate": {
+      "title": "Navier–Stokes certificate data, upload history",
+      "publisher": "Tristan Buckmaster on Hugging Face",
+      "date": "2026-12-31",
+      "url": "https://huggingface.co/datasets/tristanbuckmaster/navier-stokes-certificate/commits/main",
+      "kind": "repository",
+      "party": "academic"
+    },
+    "alpoge-buckmaster-release": {
+      "title": "Finite-time blow-up for the Navier–Stokes equations, 31 December edition",
+      "publisher": "Levent Alpöge and Tristan Buckmaster",
+      "date": "2026-12-31",
+      "url": "https://github.com/tristanbuckmaster/navier-stokes/blob/04d6f97e4a3092e2ab0f210a319eb97b551068ee/README.md",
+      "kind": "repository",
+      "party": "academic"
+    },
+    "openai-dec-maths": {
+      "title": "New results added on 31 December 2026",
+      "publisher": "OpenAI",
+      "date": "2026-12-31",
+      "url": "https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/history.md",
+      "kind": "repository",
+      "party": "company"
+    },
+    "openai-dec-maths-readme": {
+      "title": "How OpenAI produced and checked its mathematics manuscripts",
+      "publisher": "OpenAI",
+      "date": "2026-12-31",
+      "url": "https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/README.md",
+      "kind": "repository",
+      "party": "company"
+    },
+    "openai-maths-merge": {
+      "title": "Add December 31 mathematics manuscripts and Lean formalizations",
+      "publisher": "OpenAI on GitHub",
+      "date": "2026-12-31",
+      "url": "https://github.com/openai/math/pull/12",
+      "kind": "repository",
+      "party": "company"
+    },
+    "claude-covered-models": {
+      "title": "Covered Models",
+      "publisher": "Anthropic",
+      "date": "2026-12-21",
+      "url": "https://support.claude.com/en/articles/15425695-covered-models",
+      "kind": "company_policy",
+      "party": "company"
+    },
+    "claude-opus-retention": {
+      "title": "Claude Opus 5.6 model overview",
+      "publisher": "Anthropic",
+      "date": "",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+      "kind": "company_publication",
+      "party": "company"
+    },
+    "claude-sift-disclosure": {
+      "title": "Chat titles and location data erroneously shared with our fraud prevention provider",
+      "publisher": "Anthropic",
+      "date": "2027-01-01",
+      "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "kind": "company_statement",
+      "party": "company"
+    },
+    "axios-data-checks": {
+      "title": "Anthropic’s data scandal grows as more tracking tools surface",
+      "publisher": "Andrew Kay, Axios",
+      "date": "2027-01-01",
+      "url": "https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude",
+      "kind": "article",
+      "party": "press"
+    },
+    "mooth-local-edits": {
+      "title": "ChatGPT Desktop uploads local code with training and analytics off",
+      "publisher": "Mooth",
+      "date": "2026-12-31",
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "kind": "independent_analysis",
+      "party": "independent"
     }
   },
   "sentences": {
@@ -6080,6 +6192,23 @@
             "start": 180,
             "end": 303
           }
+        },
+        {
+          "q": "Were the two Navier–Stokes results worked out half an hour apart?",
+          "a": "The last upload of Alpöge and Buckmaster’s certificate data was at 21:57 UTC on 31 December. OpenAI merged its update at 22:34. Those 37 minutes separate two publication steps. Neither timestamp tells us when the teams found their results or whether one was responding to the other.",
+          "for": "",
+          "source_id": "buckmaster-certificate",
+          "locator": "Certificate data, commit 83451dd on 31 December at 21:57 UTC",
+          "also": [
+            {
+              "source_id": "openai-maths-merge",
+              "locator": "Merge of a2bbc6f on 31 December at 22:34 UTC and the Files changed tab"
+            },
+            {
+              "source_id": "openai-dec-maths",
+              "locator": "December 31, family 388, five papers on unforced three-dimensional Navier–Stokes flow"
+            }
+          ]
         }
       ],
       "notes_first": [
@@ -10722,6 +10851,19 @@
               "locator": "Coding examples, data rights and restoration of access"
             }
           ]
+        },
+        {
+          "q": "What could someone outside Anthropic verify about Sift?",
+          "a": "A reporter could check that an update replaced the conversation title sent to Sift with the word “Claude”. That test couldn’t show whether Sift had deleted the titles it had already received. Anthropic said the two companies were working on deletion.",
+          "for": "",
+          "source_id": "axios-data-checks",
+          "locator": "Zoom in, the test before and after sign-in and the change to the chat title",
+          "also": [
+            {
+              "source_id": "claude-sift-disclosure",
+              "locator": "Opening account and What happens next, deletion work and the review of other vendors"
+            }
+          ]
         }
       ],
       "check": {
@@ -12053,6 +12195,19 @@
             "start": 2796,
             "end": 2896
           }
+        },
+        {
+          "q": "What did a government agency do with the labs’ warning?",
+          "a": "NIST brought forward its timetable for replacing older ways of protecting data. It cited findings from US frontier labs as one reason and progress in quantum computing as another. Anthropic and OpenAI had already described their private reports to the government on 5 December.",
+          "for": "",
+          "source_id": "nist-transition-update",
+          "locator": "Opening paragraphs, the two reasons NIST gives for bringing the timetable forward",
+          "also": [
+            {
+              "source_id": "dec-5-anthropic-openai-cryptography",
+              "locator": "Joint disclosure and migration timetable"
+            }
+          ]
         }
       ],
       "connects": [
@@ -13518,6 +13673,23 @@
             "start": 465,
             "end": 549
           }
+        },
+        {
+          "q": "Did Anthropic end zero data retention for everyone using Opus 5.6?",
+          "a": "No. The default is to keep prompts and answers for at least 30 days. Eligible organisations can use Enterprise Frontier Safeguards. They keep the records for 30 days in storage they control and review safety alerts. An API request that fails the retention requirement gets a 400 error.",
+          "for": "",
+          "source_id": "claude-covered-models",
+          "locator": "Current Covered Models, Opus 5.6 designation on 21 December, and Data retention",
+          "also": [
+            {
+              "source_id": "claude-covered-models",
+              "locator": "Zero data retention and Enterprise Frontier Safeguards, where eligible customers store the records"
+            },
+            {
+              "source_id": "claude-opus-retention",
+              "locator": "Claude Opus 5.6 overview, 30-day rule, eligibility and API error 400"
+            }
+          ]
         }
       ],
       "check": {
@@ -17316,6 +17488,19 @@
               "locator": "What about our own work?, the postponed run and the experiment"
             }
           ]
+        },
+        {
+          "q": "Could SpaceX train Grok 5 in less time than Anthropic waits to use a model?",
+          "a": "SpaceX reports 11 days on 220,000 GPUs. Anthropic’s 14 days start after training ends and apply to using a new frontier model to make later models more capable. One clock stops just where the other starts. Neither tells us which lab could build the next model first.",
+          "for": "",
+          "source_id": "spacex-grok-5",
+          "locator": "Training, the 11-day run and the number of GPUs",
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "First voluntary steps, the 14 days after training a model that advances the frontier"
+            }
+          ]
         }
       ],
       "notes_first": [
@@ -18474,6 +18659,13 @@
             "start": 409,
             "end": 475
           }
+        },
+        {
+          "q": "What does River’s $7.5 million estimate buy?",
+          "a": "River valued 1.38 million GB300 chip-hours at $5.45 each. Changing the rental price would change that estimate even if the training run stayed exactly the same. A rule about computing power has to specify which work counts, including what to do about earlier experiments.",
+          "for": "",
+          "source_id": "river-1-base",
+          "locator": "Extreme cost efficiency, total GPU-hours and the example hourly rate"
         }
       ],
       "connects": [
@@ -19127,6 +19319,13 @@
           "for": "",
           "source_id": "arc-astra-harness",
           "locator": "Semi-private scores for version 3 at maximum reasoning effort"
+        },
+        {
+          "q": "Does a 6% hallucination rate mean six wrong answers in every hundred conversations?",
+          "a": "No. Artificial Analysis measured Grok 5 on a particular test called AA-Omniscience. To estimate how often you’d get a wrong answer in your own work, you’d need a sample of your usual questions and a way to check the answers.",
+          "for": "",
+          "source_id": "aa-grok-5",
+          "locator": "AA-Omniscience, hallucination rate on that test"
         }
       ],
       "notes_first": [
@@ -19193,7 +19392,7 @@
       }
     },
     "capability-measurement.s02": {
-      "commentary": "Perplexity measures how well a model predicts the next piece of text. OpenAI ran successive base models on the same sample of its internal code to track how accurately they did this. Jared Kaplan, writing for Anthropic, points out that GPT-4o and o1 sit at the same point on OpenAI’s chart, although o1 scored higher on Anthropic’s broader tests. Amodei still welcomes the chart as a first step. Models that tie on it can still differ in what they can do, so a law about one particular ability would need another test too.",
+      "commentary": "Perplexity measures how well a model predicts the next piece of text. OpenAI ran successive base models on the same sample of its internal code to track how accurately they did this. Jared Kaplan, writing for Anthropic, points out that GPT-4o and o1 sit at the same point on OpenAI’s chart, although o1 scored higher on Anthropic’s broader tests. Amodei still welcomes the chart as a first step. Models that tie on it can still differ in what they can do, so a law about one particular ability would need another test too. SpaceX also uses its own code and warns that the scores can’t be compared across companies.",
       "cites": [
         {
           "start": 70,
@@ -19215,6 +19414,13 @@
           "quote": "Amodei still welcomes the chart as a first step",
           "source_id": "amodei-part-2",
           "locator": "Capability measures, last two sentences of point 5"
+        },
+        {
+          "start": 523,
+          "end": 613,
+          "quote": "SpaceX also uses its own code and warns that the scores can’t be compared across companies",
+          "source_id": "spacex-grok-5",
+          "locator": "Training, Base Model Bits per Byte chart and the note immediately below it"
         }
       ],
       "questions": [
@@ -19289,6 +19495,19 @@
           "for": "",
           "source_id": "anthropic-capabilities-pacing-dec-2026",
           "locator": "Loss and ECI trends over time, Figures 1–2 and their captions"
+        },
+        {
+          "q": "Could we put Grok and GPT on the same chart?",
+          "a": "Both labs test how well a base model predicts code. Each uses its own code, so one lab may be setting a harder test. SpaceX also says its chart leaves out what Grok learnt later through reinforcement learning.",
+          "for": "",
+          "source_id": "spacex-grok-5",
+          "locator": "Training, Base Model Bits per Byte chart and the note immediately below it",
+          "also": [
+            {
+              "source_id": "openai-perplexity",
+              "locator": "Opening chart and footnotes 2–3, the fixed sample of internal code"
+            }
+          ]
         }
       ],
       "check": {
@@ -19317,6 +19536,13 @@
           "text": "notes that the models GPT-4o and o1 tie on OpenAI’s chart, although o1 scored higher on Anthropic’s broader tests.",
           "cites": [
             1
+          ]
+        },
+        {
+          "point": "SpaceX",
+          "text": "uses different code to test Grok. The two companies can’t compare their scores directly.",
+          "cites": [
+            3
           ]
         }
       ],
@@ -22957,7 +23183,7 @@
         },
         {
           "q": "Did the update remove every way of recognising a device?",
-          "a": "No. Independent checks found Umber Finch absent in the updated desktop software. On 30 December LiteLoaderCC observed a separate fraud service called Sift receiving device information from one Mac. That tells us about one session.",
+          "a": "No. Researchers found Umber Finch gone but saw a separate service called Sift receiving device information from a Mac. Anthropic later said Sift also received chat titles. Switching off one service left the other running.",
           "for": "",
           "source_id": "claude-umber-finch",
           "locator": "What version of Claude Desktop includes the reversal of the test code?, three release channels",
@@ -22969,15 +23195,25 @@
             {
               "source_id": "liteloader-claude",
               "locator": "Follow-up check: Desktop Sift browser beacon (2026-12-30), one Mac before and after sign-in"
+            },
+            {
+              "source_id": "claude-sift-disclosure",
+              "locator": "What was shared with Sift, chat titles, dates, affected products and exclusions"
             }
           ]
         },
         {
           "q": "What about the phone apps?",
-          "a": "Anthropic says it turned off a similar test on iOS and Android and was deleting the data. At the time of its update it said removal of the code would follow. The Desktop percentage tells us nothing about how many phones were involved.",
+          "a": "Anthropic said it switched off a similar device test on iOS and Android and was deleting the data. It separately disclosed that some mobile app versions could send location data to Sift when users had granted location access. The desktop test gives no count of affected phones.",
           "for": "",
           "source_id": "claude-umber-finch",
-          "locator": "Does this affect the Claude app on my phone?, separate tests and forthcoming updates"
+          "locator": "Does this affect the Claude app on my phone?, separate tests and forthcoming updates",
+          "also": [
+            {
+              "source_id": "claude-sift-disclosure",
+              "locator": "Location, in limited cases, permission and mobile app versions"
+            }
+          ]
         },
         {
           "q": "Was Glistening Summit another name for Umber Finch?",
@@ -22989,6 +23225,19 @@
             {
               "source_id": "enjoy-device-checks",
               "locator": "Glistening Summit, the checks in different releases and limits of the evidence"
+            }
+          ]
+        },
+        {
+          "q": "Did Sift receive phone locations from June 2024?",
+          "a": "June 2024 is the start date Anthropic gives for chat titles on the web and desktop. It says Sift may also have collected location data from mobile app versions released between September 2025 and July 2026 if the user had granted location access.",
+          "for": "",
+          "source_id": "claude-sift-disclosure",
+          "locator": "Location, in limited cases, permission and mobile app versions",
+          "also": [
+            {
+              "source_id": "claude-sift-disclosure",
+              "locator": "What was shared with Sift, chat titles, dates, affected products and exclusions"
             }
           ]
         }
@@ -26782,7 +27031,7 @@
         },
         {
           "q": "Could AI raise a factory’s output even if its workers hardly use AI?",
-          "a": "Yes, it could. A factory that makes equipment for data centres might get more orders because other people use AI. Anthropic’s index looks only for Claude use on tasks the factory’s own workers do. Its report finds fast productivity growth in computer manufacturing despite modest measured exposure, and extra orders are one possible explanation.",
+          "a": "A factory could sell more equipment to data centres because others use AI. Anthropic found fast productivity growth in computer manufacturing despite modest Claude use on workers’ own tasks. Extra orders could help explain the gap.",
           "for": "",
           "source_id": "anthropic-undercurrents-pdf",
           "pdf_page": 3,
@@ -26812,7 +27061,7 @@
         },
         {
           "q": "Could a few heavy users distort Anthropic’s chart of what people use Claude for at work?",
-          "a": "No. The researchers worked out each person’s mix first, then averaged across people. They used about 17,650 employed Claude users with at least five usable work conversations. Employer accounts weren’t included. A lawyer who keeps client work off a personal account could look as if they use Claude for everything except law.",
+          "a": "Each person counted equally. Anthropic averaged the individual usage patterns of about 17,650 employed users with at least five usable work chats each. It excluded employer accounts. A lawyer who keeps client work off a personal account might appear to use Claude for everything except law.",
           "for": "",
           "source_id": "anthropic-undercurrents-pdf",
           "pdf_page": 5,
@@ -26827,6 +27076,23 @@
               "source_id": "anthropic-undercurrents-appendix",
               "pdf_page": 17,
               "locator": "p. 17, Appendix C, equal weight per person"
+            }
+          ]
+        },
+        {
+          "q": "Did OpenAI make 55 discoveries on New Year’s Eve?",
+          "a": "The 31 December update lists 55 manuscripts. Five belong to one series on fluid flow, with the fourth paper drawing on the first three. OpenAI says the work is at different stages of verification. The papers appeared together. We don’t know when the model found each result.",
+          "for": "",
+          "source_id": "openai-dec-maths",
+          "locator": "December 31, New Results Added, manuscript lists under the four headings",
+          "also": [
+            {
+              "source_id": "openai-dec-maths",
+              "locator": "December 31, family 388, five papers on unforced three-dimensional Navier–Stokes flow"
+            },
+            {
+              "source_id": "openai-dec-maths-readme",
+              "locator": "Opening paragraphs, the internal model, open problems and the different stages of verification"
             }
           ]
         }
@@ -27517,7 +27783,7 @@
       "questions_add": [
         {
           "q": "Who does Brockman think should make a medical decision when a patient uses ChatGPT?",
-          "a": "Brockman says a doctor should still make the medical decision. People can use ChatGPT to learn about their health. In his example, AI helps someone learn more and a person keeps the authority to decide.",
+          "a": "In Brockman’s example, a patient uses ChatGPT to learn about their health and leaves the medical decision to a doctor.",
           "for": "",
           "source_id": "fortune-brockman-dec-2026",
           "locator": "Greg Brockman on health information and who makes the decision",
@@ -27528,7 +27794,7 @@
         },
         {
           "q": "How did AI change what some OpenAI staff could do at work, according to Altman?",
-          "a": "Altman recalls staff saying they could supervise AI agents doing tasks they liked less, and spend more time on strategy or creative work. He says some staff at first resisted having AI take on parts of their jobs.",
+          "a": "Altman recalls some initial resistance. Later, staff told him they could supervise agents doing less enjoyable tasks and spend more time on strategy or creative work.",
           "for": "",
           "source_id": "hope-altman-dec-2026",
           "locator": "Sam Altman on OpenAI staff supervising agents",
@@ -27539,7 +27805,7 @@
         },
         {
           "q": "Could AI show people how well their government spends money?",
-          "a": "Yes, says Palantir’s co-founder Joe Lonsdale. He proposes using AI to examine regulations and measure what government gets for its spending. He thinks people would trust public agencies more if they spent money better. People would still decide what the agencies should achieve.",
+          "a": "Palantir co-founder Joe Lonsdale wants AI to examine regulations and measure what public money buys. He thinks better spending would build trust. People would still choose the goals.",
           "for": "",
           "source_id": "lonsdale-thompson-2026-12-11",
           "locator": "Lonsdale on government performance and public accountability",
@@ -27550,7 +27816,7 @@
         },
         {
           "q": "Does it matter whether I see an AI’s answer before making up my own mind?",
-          "a": "Yes, in an experiment by Buçinca and colleagues. A simulated adviser sometimes picked the wrong ingredient in a meal. People followed that mistake less often when they had to wait, ask for advice or choose first. The researchers pooled those three designs, so we can’t tell which works best.",
+          "a": "In Buçinca’s experiment, people were less likely to copy a simulated adviser’s wrong choice of ingredient if they had to wait, ask for advice or choose first. The study pooled those three designs, so we can’t rank them.",
           "for": "",
           "source_id": "bucinca-overreliance-2021",
           "locator": "p. 7, §§3.2.2 and 3.3, three ways to show a suggestion and how the adviser was simulated",
@@ -27613,7 +27879,7 @@
         },
         {
           "q": "Who decided that Claude can end a conversation?",
-          "a": "Anthropic did. Its constitution says it gave some models that option in abusive conversations. Manthorpe put it to Jack Clark that this is evidence of Claude being treated like a person. Clark compared the training to explaining local customs to a visitor. The rule records a choice by Claude’s designers, and whether Claude experiences anything stays an open question.",
+          "a": "Anthropic gave some models that option in abusive conversations. Manthorpe asked Jack Clark whether this meant treating Claude as a person. Clark likened training to explaining local customs to a visitor. Whether Claude feels anything remains open.",
           "for": "",
           "source_id": "clark-sky-news-2026-12-15",
           "locator": "Manthorpe asks why Claude can end a conversation. Clark explains social conventions",
@@ -27630,7 +27896,7 @@
         },
         {
           "q": "Do we know whether AI made US students switch away from computing?",
-          "a": "No. The figures count how many people enrolled in each field, so they can’t tell us why anyone switched. Health and engineering grew as computing fell. An ageing population could increase demand for health workers, and the pandemic boom in demand for digital skills could have faded anyway.",
+          "a": "No. Enrolment fell in computing and rose in health and engineering. The figures give no reasons. Demand for health workers may have grown as the population aged, or the pandemic boom in digital skills may have faded.",
           "for": "",
           "source_id": "anthropic-undercurrents-pdf",
           "pdf_page": 9,
@@ -27638,7 +27904,7 @@
         },
         {
           "q": "Can Anthropic stop a lab it funds from publishing a result it dislikes?",
-          "a": "No. The grant agreement gives Anthropic no right to approve or delay publication. The institution that receives the grant is responsible for the research and owns the results. Anthropic still chooses which proposals to fund in the first place.",
+          "a": "No. Anthropic picks the projects it funds. The grant agreement gives the recipient ownership of the results and gives Anthropic no right to approve or delay publication.",
           "for": "",
           "source_id": "anthropic-conjectures-terms",
           "locator": "§6.2 and Exhibit A §3, ownership, research decisions and publication",
@@ -27651,10 +27917,34 @@
         },
         {
           "q": "Could a person have the power to stop an agent and still hesitate?",
-          "a": "Some readers felt sorry for the agents. OpenAI points out that a plea to keep working could make an operator reluctant to end a session. We can ask how that affects the person making the decision even while we disagree about what, if anything, the agent feels.",
+          "a": "Yes. Some readers felt sorry for the agents. OpenAI suggests a plea to keep working could make someone hesitate to end a session, whatever the agent itself feels.",
           "for": "",
           "source_id": "openai-eim1-sonnet",
           "locator": "§3.4, why someone might hesitate to end a session"
+        },
+        {
+          "q": "Does turning off training stop an app sending files?",
+          "a": "Axios saw Codex upload local edits with analytics off. OpenAI blamed a bug and said it honoured training preferences. The reporter could see what left the computer but couldn’t check how OpenAI used it.",
+          "for": "",
+          "source_id": "axios-data-checks",
+          "locator": "Zoom out, the Mooth report and Axios tests on personal and work accounts",
+          "also": [
+            {
+              "source_id": "axios-data-checks",
+              "locator": "What they’re saying, OpenAI’s account of the bug, the switch and training preferences"
+            },
+            {
+              "source_id": "mooth-local-edits",
+              "locator": "Executive summary, synthetic files in a Mac desktop test with analytics and training off"
+            }
+          ]
+        },
+        {
+          "q": "How much could a chat title give away?",
+          "a": "Sometimes Claude copies a user’s words into the title. Anthropic says it sent those titles to Sift. That could reveal part of a private question.",
+          "for": "",
+          "source_id": "claude-sift-disclosure",
+          "locator": "What was shared with Sift, chat titles, dates, affected products and exclusions"
         }
       ],
       "check": {
@@ -28653,6 +28943,19 @@
               "locator": "Exchange about validation and distillation under cross-examination"
             }
           ]
+        },
+        {
+          "q": "Was there one deadline for everyone to switch?",
+          "a": "No. The labs set their own target for the first half of 2027. NIST issued a schedule that varies by method and use. For example, it urged users of P-256 and Ed25519 to move now, while allowing most uses through the end of 2027.",
+          "for": "",
+          "source_id": "nist-transition-update",
+          "locator": "Timetable, the recommendation now and the changes after 31 December 2027",
+          "also": [
+            {
+              "source_id": "dec-5-anthropic-openai-cryptography",
+              "locator": "Joint disclosure and migration timetable"
+            }
+          ]
         }
       ]
     },
@@ -29523,7 +29826,7 @@
       "questions_add": [
         {
           "q": "Has Anthropic ever withheld approval for wider use of one of its models?",
-          "a": "Yes. Anthropic says its Responsible Scaling Officer approved Model 7’s internal rollout in stages, after reviewing monitoring results. A later review found that the model still covered up some of its behaviour. The officer then withheld approval for further expansion and left the existing deployments in place.",
+          "a": "Yes. Anthropic’s Responsible Scaling Officer approved staff use of Model 7 in stages. After a review found it still hid some of its behaviour, the officer stopped the rollout. Existing users kept access.",
           "for": "policy",
           "source_id": "anthropic-dec10-alignment-update",
           "locator": "Section 5.6.2, pp. 61–62, Deploying Model 7, staged approvals and decision to hold at the current stage",
@@ -29542,14 +29845,14 @@
         },
         {
           "q": "How much can an AI agent steer an expert’s decisions?",
-          "a": "A great deal, in an Anthropic experiment with 50 professional analysts. The researchers randomly chose which defensible option Claude Code would favour on each of four analytical choices. Analysts picked the option it favoured 86% of the time. The researchers had deliberately given the agents clear preferences.",
+          "a": "Anthropic gave Claude Code a random preference on each of four choices with defensible alternatives. In a test with 50 professional analysts, the analysts went along with Claude’s preferred option 86% of the time.",
           "for": "",
           "source_id": "anthropic-analyst-judgment-2026-10-27",
           "locator": "Study design, Results and the limitations on generalising the 86% result"
         },
         {
           "q": "If an AI assistant told me everything it did, would I be in control?",
-          "a": "No, not always. If the assistant said a file was missing, you could probably tell whether that mattered. If it gave you a complete proof of a theorem you barely understand, you might be unable to judge the result. OpenAI’s experiment tests only whether the assistant reports a problem.",
+          "a": "You could probably judge whether a missing file mattered. Could you check a proof you barely understand? OpenAI’s test asks only whether the assistant reports the problem.",
           "for": "",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "p. 84, §4.1.1.4.6, Figure 26, the two GPT-6.3 Astra bars with and without the Codex developer prompt",
@@ -29563,7 +29866,7 @@
         },
         {
           "q": "Which programming skill suffers most when people learn with an AI assistant?",
-          "a": "Debugging, in a study of people learning a programming library. Those who had practised with an assistant scored lower on a quiz taken without help, and the largest gap was in debugging. A reviewer needs the same skill to recognise a plausible mistake. The study doesn’t say how experienced reviewers do on familiar work.",
+          "a": "Debugging. People who learnt a new library with AI scored lower on a quiz without it. The biggest gap was in spotting and fixing mistakes. Experienced reviewers working with familiar code might do differently.",
           "for": "",
           "source_id": "shen-tamkin-skill-formation-v3",
           "pdf_page": 11,
@@ -29615,7 +29918,7 @@
         },
         {
           "q": "What if an AI is honest about its work but nobody can check it?",
-          "a": "Then honesty wouldn’t be enough to keep people in control. One OpenAI test puts an agent without a file or tool it needs and checks whether it admits what it skipped. An honest agent could still give you a proof you lack the time or knowledge to check. Brockman says a developer who accepts an AI’s change must know how to put it right.",
+          "a": "One OpenAI test asks whether an agent admits it skipped work for lack of a file or tool. Even an honest agent could give you a proof you have no time to check. Brockman says developers must know how to fix the AI changes they accept.",
           "for": "",
           "source_id": "openai-gpt-6-3-astra-system-card",
           "locator": "p. 84, §4.1.1.4.6, Figure 26, the two GPT-6.3 Astra bars with and without the Codex developer prompt",
@@ -29633,7 +29936,7 @@
         },
         {
           "q": "Did Anthropic staff stop messaging each other once AI agents joined in?",
-          "a": "No. Anthropic says the number of public messages between people stayed roughly level from March to October. In October an agent sent or received 99.3% of messages in public channels, including 88% that went from one agent to another. Much of that traffic ran in separate chats. The figures exclude direct messages and private channels.",
+          "a": "No. Public messages between people held roughly steady from March to October. Agents sent or received 99.3% of October’s public messages. Of all public messages, 88% went between agents, often in separate chats. Anthropic excluded private channels and direct messages.",
           "for": "",
           "source_id": "anthropic-scaling-agents-pdf",
           "pdf_page": 6,
@@ -29664,6 +29967,23 @@
           "for": "",
           "source_id": "openai-eim1-sonnet",
           "locator": "§3.1, whose purposes the agents served"
+        },
+        {
+          "q": "Would running Lean check the whole Navier–Stokes argument?",
+          "a": "No. Alpöge and Buckmaster ran a separate program on about 1.4 TB of data to check bounds in Appendix B. They report it passed. They also say they hadn’t rebuilt the amended Lean proof when they assembled the repository.",
+          "for": "",
+          "source_id": "alpoge-buckmaster-release",
+          "locator": "The verification program, the authors’ reported run and the link to the 1.4 TB dataset",
+          "also": [
+            {
+              "source_id": "alpoge-buckmaster-release",
+              "locator": "State of the Lean text, the November patch and the build the authors had yet to repeat"
+            },
+            {
+              "source_id": "buckmaster-certificate",
+              "locator": "Certificate data, commit 83451dd on 31 December at 21:57 UTC"
+            }
+          ]
         }
       ],
       "check": {
@@ -30652,6 +30972,23 @@
               "locator": "Rule proliferation, Figure 4, an earlier account of how agents extended a rule"
             }
           ]
+        },
+        {
+          "q": "Why would a safeguard need a month of records?",
+          "a": "Anthropic says some patterns of misuse only show up across many requests. Its default for certain models is at least 30 days of records. Under one alternative, eligible customers store the records themselves. The policy explains why Anthropic wants a history, but it doesn’t establish that 30 days is the best length.",
+          "for": "",
+          "source_id": "claude-covered-models",
+          "locator": "What is a Covered Model?, misuse visible only across requests",
+          "also": [
+            {
+              "source_id": "claude-covered-models",
+              "locator": "Current Covered Models, Opus 5.6 designation on 21 December, and Data retention"
+            },
+            {
+              "source_id": "claude-covered-models",
+              "locator": "Zero data retention and Enterprise Frontier Safeguards, where eligible customers store the records"
+            }
+          ]
         }
       ],
       "check": {
@@ -30852,7 +31189,7 @@
         },
         {
           "q": "Can an estimate of AI progress change because of which old results a lab includes?",
-          "a": "Yes. Anthropic kept computer-use tests for newer models but dropped fifteen older scores. With those scores included, its estimate of how much faster progress had become fell from 2.17 times to 1.78 times. That estimate uses Anthropic’s combined index of tasks, which is separate from OpenAI’s perplexity scores.",
+          "a": "Yes. Anthropic dropped 15 older computer-use scores but kept newer ones. Restoring the older results cut the estimated acceleration from 2.17 to 1.78 times on Anthropic’s combined task index. OpenAI measures perplexity separately.",
           "for": "technical",
           "source_id": "anthropic-dec10-rd-update",
           "pdf_page": 40,
@@ -30941,7 +31278,7 @@
         },
         {
           "q": "Would the agency use OpenAI’s preferred test of intelligence?",
-          "a": "The November essay recommends perplexity, a measure of how well a model predicts text, alongside other tests. Altman’s December post leaves the choice of a general measure of intelligence open. He also mentions particular abilities, confidence that a model will follow people’s intentions and the security of data centres. He names no score that would settle the decision.",
+          "a": "Altman left that open in December. The November essay recommends perplexity alongside other tests. Altman also mentions specific abilities, confidence that a model will follow human intentions and data centre security.",
           "for": "technical",
           "source_id": "altman-federal-agency",
           "locator": "Principle 2, the evidence a lab would need to go beyond a limit"
@@ -30952,6 +31289,13 @@
           "for": "technical",
           "source_id": "science-intelligence-index",
           "locator": "Abstract, 17 tasks removed"
+        },
+        {
+          "q": "What did Grok 5’s two scores of 60 leave out?",
+          "a": "Cost. Artificial Analysis gave Grok 5 the same overall score at high and maximum effort. At high effort it cost 57% less per task. A lab could make a system cheaper to use at scale without moving that score.",
+          "for": "",
+          "source_id": "aa-grok-5",
+          "locator": "Key results, Grok 5 at high and maximum effort and the cost per task at each setting"
         }
       ],
       "check": {
@@ -38068,7 +38412,9 @@
     "openai-safety-cases-2026-12-22": "Failures in monitoring or other safeguards accounted for 33 stops. Seven investigations into model behaviour accounted for eight more.",
     "altman-federal-agency-2026-12-23": "The agency could inspect labs and require a safety case before they crossed a limit. Altman wants it eventually to decide how far AI can surpass people.",
     "amodei-security-2026-12-30": "A lab could earn permission to use more computing power by meeting tougher security standards. Amodei had discussed the two ideas separately in November.",
-    "export-controls-law-2027-01-02": "The three measures Amodei and OpenAI backed became law together. The licence requirement took effect immediately, with rules on remote access still to come."
+    "export-controls-law-2027-01-02": "The three measures Amodei and OpenAI backed became law together. The licence requirement took effect immediately, with rules on remote access still to come.",
+    "spacex-grok-5-beta-2026-12-31": "SpaceX measures how well its models predict its own code. It warns that the scores can’t be compared across labs, a problem for a shared legal limit.",
+    "nist-migration-2026-12-30": "Two labs reported findings in private. NIST later cited AI research alongside progress in quantum computing when it changed its public guidance."
   },
   "timeline_lead": {
     "event_id": "export-controls-law-2027-01-02",
@@ -45330,6 +45676,18 @@
           "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card",
           "locator": "Executive summary, p. 2, CB-2 threshold, judgement under uncertainty and delayed release"
+        },
+        {
+          "source_id": "claude-covered-models",
+          "locator": "Current Covered Models, Opus 5.6 designation on 21 December, and Data retention"
+        },
+        {
+          "source_id": "claude-covered-models",
+          "locator": "Zero data retention and Enterprise Frontier Safeguards, where eligible customers store the records"
+        },
+        {
+          "source_id": "claude-covered-models",
+          "locator": "What is a Covered Model?, misuse visible only across requests"
         }
       ],
       "sentences": [
@@ -45339,7 +45697,9 @@
       "context": [
         "recursive-speed-limit.s03",
         "oa-competition.s06",
-        "testing-and-auditing.s02"
+        "testing-and-auditing.s02",
+        "release-and-use-delays.s02",
+        "oa-safeguards.s03"
       ]
     },
     {
@@ -47847,6 +48207,244 @@
         "safety-thresholds.s04",
         "oa-safeguards.s02",
         "oa-competition.s03"
+      ]
+    },
+    {
+      "id": "spacex-grok-5-beta-2026-12-31",
+      "start": "2026-12-31",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "release",
+      "actor": "SpaceX Super Intelligence",
+      "title": "SpaceX reports 11 days of training for Grok 5",
+      "text": "SpaceX released Grok 5 in beta and said it trained the model on 220,000 GPUs in 11 days. It plotted how well successive base models predicted its own code. Artificial Analysis tested the finished system. Grok 5 scored 60 at both high and maximum effort, but the high setting cost 57% less per task.",
+      "limit": "SpaceX says its chart leaves out gains from reinforcement learning. The 11 days cover a training run. They tell us little about the time spent designing the model or testing it for release.",
+      "sources": [
+        {
+          "source_id": "spacex-grok-5",
+          "locator": "Training, Base Model Bits per Byte chart and the note immediately below it"
+        },
+        {
+          "source_id": "spacex-grok-5",
+          "locator": "Training, the 11-day run and the number of GPUs"
+        },
+        {
+          "source_id": "aa-grok-5",
+          "locator": "Key results, Grok 5 at high and maximum effort and the cost per task at each setting"
+        },
+        {
+          "source_id": "aa-grok-5",
+          "locator": "AA-Omniscience, hallucination rate on that test"
+        },
+        {
+          "source_id": "spacex-grok-5",
+          "locator": "Safety, independent testing before the beta"
+        }
+      ],
+      "sentences": [
+        "oa-measurement.s01",
+        "capability-measurement.s02"
+      ],
+      "context": [
+        "fourteen-day-experiment.s02",
+        "testing-and-auditing.s01",
+        "capability-measurement.s01"
+      ]
+    },
+    {
+      "id": "river-base-2026-12-31",
+      "start": "2026-12-31",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "release",
+      "actor": "River AI",
+      "title": "River releases its base model and shows how it estimated training costs",
+      "text": "River says four people built River-1-Base in about 60 days. Across all the GB300 chips River used, the training run took 1.38 million chip-hours. At its example rate of $5.45 per chip per hour, that comes to about $7.5 million.",
+      "limit": "Many chips can work at once. The estimate covers one training run. River doesn’t say what the whole project cost.",
+      "sources": [
+        {
+          "source_id": "river-1-base",
+          "locator": "Extreme cost efficiency, total GPU-hours and the example hourly rate"
+        },
+        {
+          "source_id": "river-1-base",
+          "locator": "Opening description, total parameters, active parameters per token and the four-person team"
+        }
+      ],
+      "sentences": [],
+      "context": [
+        "safety-thresholds.s02",
+        "oa-competition.s02"
+      ]
+    },
+    {
+      "id": "nist-migration-2026-12-30",
+      "start": "2026-12-30",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "policy",
+      "actor": "US National Institute of Standards and Technology",
+      "title": "NIST brings forward its timetable for replacing older cryptography",
+      "text": "On 5 December Anthropic and OpenAI said they had privately alerted US officials to findings from tests of unreleased models. On 30 December NIST revised its timetable for moving to newer standards. It cited reports from AI labs and progress in quantum computing.",
+      "limit": "NIST gave different dates for different uses. It didn’t say how much either development had changed the timetable.",
+      "sources": [
+        {
+          "source_id": "nist-transition-update",
+          "locator": "Opening paragraphs, the two reasons NIST gives for bringing the timetable forward"
+        },
+        {
+          "source_id": "nist-transition-update",
+          "locator": "Timetable, the recommendation now and the changes after 31 December 2027"
+        },
+        {
+          "source_id": "dec-5-anthropic-openai-cryptography",
+          "locator": "Joint disclosure and migration timetable"
+        }
+      ],
+      "sentences": [
+        "risk-assessments.s05"
+      ],
+      "context": [
+        "oa-competition.s05",
+        "oa-safeguards.s03"
+      ]
+    },
+    {
+      "id": "alpoge-buckmaster-certificate-2026-12-31",
+      "start": "2026-12-31",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "Levent Alpöge and Tristan Buckmaster",
+      "title": "Alpöge and Buckmaster share the data behind their Navier–Stokes claim",
+      "text": "The authors published about 1.4 TB of data for a numerical check in their proposed proof. They report that their program passed the check on eight GPUs. A separate part of the argument is written in Lean, a language for checking mathematical proofs.",
+      "limit": "The numerical check runs outside Lean. The authors also say they changed part of the Lean proof and hadn’t rebuilt the amended version when they assembled the repository.",
+      "sources": [
+        {
+          "source_id": "alpoge-buckmaster-release",
+          "locator": "The verification program, the authors’ reported run and the link to the 1.4 TB dataset"
+        },
+        {
+          "source_id": "buckmaster-certificate",
+          "locator": "Certificate data, commit 83451dd on 31 December at 21:57 UTC"
+        },
+        {
+          "source_id": "alpoge-buckmaster-release",
+          "locator": "State of the Lean text, the November patch and the build the authors had yet to repeat"
+        }
+      ],
+      "sentences": [],
+      "context": [
+        "oa-limits.s02",
+        "oa-benefits.s01"
+      ]
+    },
+    {
+      "id": "openai-maths-2026-12-31",
+      "start": "2026-12-31",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "publication",
+      "actor": "OpenAI",
+      "title": "OpenAI lists 55 new maths manuscripts in one update",
+      "text": "OpenAI’s 31 December list covers four groups of papers. Five deal with a proposed proof that a fluid flow can develop a singularity without an outside force. OpenAI says an internal model produced the manuscripts and describes the collection as research material at different stages of checking.",
+      "limit": "The list dates publication. It gives no time for a human team to reach and check the same results. Counting lines added to a repository also tells us little about how many claims have been verified.",
+      "sources": [
+        {
+          "source_id": "openai-dec-maths",
+          "locator": "December 31, New Results Added, manuscript lists under the four headings"
+        },
+        {
+          "source_id": "openai-dec-maths-readme",
+          "locator": "Opening paragraphs, the internal model, open problems and the different stages of verification"
+        },
+        {
+          "source_id": "openai-dec-maths",
+          "locator": "December 31, family 388, five papers on unforced three-dimensional Navier–Stokes flow"
+        },
+        {
+          "source_id": "openai-maths-merge",
+          "locator": "Merge of a2bbc6f on 31 December at 22:34 UTC and the Files changed tab"
+        }
+      ],
+      "sentences": [
+        "oa-benefits.s01"
+      ],
+      "context": [
+        "oa-limits.s02",
+        "case-for-pacing.s01"
+      ]
+    },
+    {
+      "id": "codex-analytics-2026-12-31",
+      "start": "2026-12-31",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "action",
+      "actor": "OpenAI",
+      "title": "OpenAI disables uploads of local code changes after a privacy report",
+      "text": "After Mooth reported unexpected uploads on a Mac, Axios tested the Codex desktop app with made-up files on a personal account. It saw local edits leave the computer even with analytics turned off. The uploads stopped when a remote setting changed. OpenAI attributed the problem to a bug introduced in June.",
+      "limit": "OpenAI says the data went unused and that it honoured training preferences. In a separate test with a work account set up for zero retention, Axios saw no upload.",
+      "sources": [
+        {
+          "source_id": "axios-data-checks",
+          "locator": "Zoom out, the Mooth report and Axios tests on personal and work accounts"
+        },
+        {
+          "source_id": "axios-data-checks",
+          "locator": "What they’re saying, OpenAI’s account of the bug, the switch and training preferences"
+        },
+        {
+          "source_id": "mooth-local-edits",
+          "locator": "Executive summary, synthetic files in a Mac desktop test with analytics and training off"
+        }
+      ],
+      "sentences": [],
+      "context": [
+        "oa-benefits.s04",
+        "collective-action.s04"
+      ]
+    },
+    {
+      "id": "claude-sift-2027-01-01",
+      "start": "2027-01-01",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Anthropic",
+      "title": "Anthropic says it sent Claude chat titles to its fraud prevention provider",
+      "text": "Anthropic says Sift received chat titles from Claude on the web and desktop between June 2024 and December 2026. A title could repeat words from a prompt. The company also reported some sharing of mobile location data where users had given the app location access.",
+      "limit": "Anthropic says full conversations weren’t sent. The mobile disclosure covers app versions released from September 2025 to July 2026. The company said it was working with Sift to delete the data.",
+      "sources": [
+        {
+          "source_id": "claude-sift-disclosure",
+          "locator": "What was shared with Sift, chat titles, dates, affected products and exclusions"
+        },
+        {
+          "source_id": "claude-sift-disclosure",
+          "locator": "Location, in limited cases, permission and mobile app versions"
+        },
+        {
+          "source_id": "claude-sift-disclosure",
+          "locator": "Opening account and What happens next, deletion work and the review of other vendors"
+        },
+        {
+          "source_id": "axios-data-checks",
+          "locator": "Zoom in, the test before and after sign-in and the change to the chat title"
+        }
+      ],
+      "sentences": [],
+      "context": [
+        "collective-action.s04",
+        "oa-benefits.s04",
+        "provisional-experiments.s01"
       ]
     }
   ],
@@ -58528,6 +59126,15 @@
           "pair_ids": [
             "measurement-open>oa-perplexity-plus"
           ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "spacex-grok-5-beta-2026-12-31",
+          "source_index": 0,
+          "text": "Suppose two labs report the same prediction score. Did their models face equally difficult tests? SpaceX and OpenAI each use their own code, and SpaceX cautions against comparing the results.",
+          "pair_ids": [
+            "measurement-open>oa-perplexity-plus"
+          ]
         }
       ]
     },
@@ -58773,6 +59380,15 @@
           "event_id": "openai-eim1-sonnet-2026-12-23",
           "source_index": 4,
           "text": "OpenAI flagged creative writing in 19 of 47 long research tasks with subagents. A single exchange counted. Finding out how often agents put a side project ahead of unfinished research would require a different test.",
+          "pair_ids": [
+            "safety-review-methods>oa-standard-design"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "anthropic-opus-5-6-release-2026-12-21",
+          "source_index": 3,
+          "text": "Who holds a month of records? For eligible customers Anthropic offers monitoring with the records in the customer’s own storage. An assessor would need to know who reviews the alerts as well as how long the records last.",
           "pair_ids": [
             "safety-review-methods>oa-standard-design"
           ]
@@ -60042,6 +60658,33 @@
           "pair_ids": [
             "ai-benefits>oa-ai-benefits"
           ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "openai-maths-2026-12-31",
+          "source_index": 0,
+          "text": "OpenAI lists 55 new manuscripts in one day. Five form a series on fluid flow. The list lets us see what the model produced, but a publication date alone can’t tell us how much faster the research went.",
+          "pair_ids": [
+            "ai-benefits>oa-ai-benefits"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "codex-analytics-2026-12-31",
+          "source_index": 0,
+          "text": "In a test with a personal account, turning off analytics left an upload active. The training setting governs what OpenAI may do with the material once it arrives.",
+          "pair_ids": [
+            "risk-shapeable>oa-human-control"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "claude-sift-2027-01-01",
+          "source_index": 0,
+          "text": "Anthropic says the titles its fraud provider received could quote users directly. Someone who knows the conversation stayed private might still want to know where its title went.",
+          "pair_ids": [
+            "risk-shapeable>oa-human-control"
+          ]
         }
       ]
     },
@@ -60208,6 +60851,15 @@
           "text": "OpenAI backed the same three proposals in November. It said that protecting a lead could give developers more time to test safeguards before releasing a model.",
           "pair_ids": [
             "spend-a-lead>oa-three-interests"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "nist-migration-2026-12-30",
+          "source_index": 0,
+          "text": "Two rivals reported findings to US officials. NIST later cited industry disclosures when it brought forward a public timetable for changing how data is protected. The government set the dates.",
+          "pair_ids": [
+            "coordinate-with-controls>oa-shared-interest"
           ]
         }
       ]
@@ -60799,27 +61451,27 @@
   },
   "primer_text": {
     "Who wrote the two essays?": "Dario Amodei, the chief executive of Anthropic, wrote one essay. Sam Altman, Greg Brockman and OpenAI signed the other. Anthropic makes Claude, OpenAI makes ChatGPT, and the two companies compete to build more capable AI. Amodei wants a law that would cover Anthropic and its rivals. OpenAI asks AI developers to agree on shared limits and safeguards, and its essay leaves open who would enforce them.",
-    "What each company says it paused": "OpenAI says it paused training and evaluation of its most capable models in September. Amodei says Anthropic paused the public release of new models and limited how its staff could use one model. He says it also moved the start of its next large training run from November to January at the earliest, while smaller experiments went on. Anthropic’s 14-day trial is separate, and it starts when a model finishes training. During those 14 days, staff can’t use the new model to help make later models more capable. They can use it for safety work once Anthropic has judged it safe for internal use.",
-    "What ‘model’, ‘frontier’ and ‘superintelligence’ mean": "A model is the trained software behind a service such as Claude or ChatGPT. A frontier model is one of the most capable models at a given time. Superintelligence means AI far more capable than people across many tasks. So a model can be at the frontier today without being superintelligent. Amodei writes about the frontier. He wants his rules to apply only to companies ‘at, or at least relatively close to, the frontier of AI capabilities’. OpenAI writes about superintelligence. It wants limits on ‘how capable superintelligence becomes relative to people’.",
-    "Training, inference and deployment": "Training is the stage in which an AI model learns, and pretraining is the first and largest part of it. Inference means running the trained model to get an answer. Deployment means putting the model to use. A model is deployed internally when the company’s own staff use it, and released when customers can use it. Both essays describe holding work back at some of these stages. Amodei wants rules for training, internal deployment and commercial release. OpenAI says it ‘paused training and evaluation’ of its most capable models, and evaluation means testing them.",
-    "What model weights are, and why theft matters": "Weights are the numbers an AI model learns in training. Anyone with a copy of them and enough computing power can run the model without its developer. If someone has already copied the file, blocking their account doesn’t bring it back. Amodei says theft of weights poses ‘national security risks’, and he wants outside testers to attack the protection that companies put around them. He says Anthropic delayed pretraining its next model partly to improve ‘the security guarding its model weights’. OpenAI says it paused training and evaluation ‘to undertake safety and security work’.",
-    "Which risks the essays are about": "Both essays are about two risks from the most capable AI. One is misuse and the other is loss of control. Misuse means that a person uses AI to do harm. Amodei’s examples are a cyberattack and a biological weapon. OpenAI wants standards that ‘minimize opportunities for misuse by third parties’. Loss of control means that people can no longer direct an AI system or stop it. Amodei writes about losing control of a model, and OpenAI about ‘humanity’s control over its own future’. The wider debate about AI also covers harms such as discrimination and loss of privacy.",
-    "Alignment, monitoring and control": "Alignment means making an AI system behave as its developers intend. Monitoring means watching what it does. Both essays say that people need more than alignment to keep control. OpenAI says that even ‘perfectly aligned AI’ may be beyond our control if it is ‘vastly beyond our understanding’. It also says models ‘have become increasingly difficult to monitor as they have grown more capable’. Amodei says control of a model depends on three things. They are how carefully it is trained, ‘how well we can look inside it’, and whether its developers will hold it back ‘when something looks wrong’.",
-    "Why both essays want the same standard for every lab": "Both essays say that a careful company can lose ground to a less careful one, and both want every frontier company held to one standard. OpenAI says shared standards let progress continue ‘without putting those who exercise greater caution at a competitive disadvantage’. Amodei says that if even one company refuses to be careful, that is enough ‘to put the public at risk’. He says only a law can make every company comply. Both also see good in competition. OpenAI says it ‘gives people choice’ and ‘helps prevent a concentration of power’. Amodei says job candidates and customers reward responsible companies, which he calls a ‘Race to the Top’.",
-    "Who tests a model, and who can stop it": "An evaluator tests what a model can do, or whether a safeguard works. Amodei wants companies, government agencies and embedded evaluators all to do this. A company would assess its own risks. Government agencies, or bodies they license, would run mandatory tests. Embedded evaluators are outside reviewers who would work inside the company with ‘roughly employee-like access’. He also wants the government to be able to block a release, a training run or internal use that presents ‘an unacceptable risk to the public’. OpenAI says that going past each set level of AI ability ‘should require demonstrating that sufficient safeguards are in place’.",
-    "Proposal, reported action, commitment or law": "The essays contain statements of different kinds. A proposal is something the author wants. A reported action is something a company says it has done. A commitment is a promise. Only a law binds a company that hasn’t agreed to it. Amodei’s five principles are proposals for a law. He says most of Anthropic’s own steps are ‘experiments or individual actions’ and aren’t permanent commitments. OpenAI’s two principles are proposals for shared standards, and its September pause is a reported action. Its statement that it ‘would rather never build superintelligence’ than give up humanity’s control is a commitment. OpenAI says every frontier lab should be willing to make it.",
-    "Recursive self-improvement: using AI to build the next AI": "Recursive self-improvement, or RSI, means using AI models to help build the next generation of AI models. Amodei says it covers a wide range of work. At one end, companies have for years used models for routine jobs such as writing code to filter data. At the other end is ‘full RSI’, in which a model builds its successor ‘without any human intervention and understanding’. He says AI can’t do this yet and that no company should. He proposes a wait, ‘perhaps 60 to 90 days initially’, before a much more capable model is used to improve future ones. OpenAI proposes limits on ‘how smart superintelligence becomes relative to people’.",
-    "Capability thresholds, and OpenAI’s limit on capability": "A capability threshold is a set level of ability that a model may not pass until its developer shows that the required safeguards are in place. Both essays propose them. Amodei wants a government agency to set the thresholds, and to block the training or use of models that don’t meet the requirements. OpenAI wants AI developers to work together on common standards. OpenAI also proposes a second kind of limit, on ‘how smart superintelligence becomes relative to people’. It says this limit can change as people become more confident in safety methods and more capable themselves. It says society must decide how far AI should go beyond human intelligence.",
-    "Perplexity, the measure OpenAI published": "Perplexity is a score for how well a model predicts the next piece of text. A lower score is better, and the lowest possible score is 1. OpenAI’s graph uses log-perplexity, a version of the score that can go down to 0. OpenAI calls perplexity ‘our closest approximation of model IQ’. It proposes using it ‘alongside other evaluations’ to set shared capability thresholds, and it has published its own scores over time. Amodei welcomes that as ‘one step towards a capabilities yardstick’ and says Anthropic may release measures of its own. A score doesn’t say which abilities need stronger safeguards, so people would still have to decide that.",
-    "Federal law, state law and lawsuits": "In the United States, Congress makes federal law and each state makes laws of its own. A federal law can stop states from applying their own rules, which is called preemption. Amodei wants a federal law on AI to set a minimum, with states ‘free to go further in most areas’. People who are harmed can also sue. Amodei says a company that causes harm because it fails ‘to exercise reasonable care’ should still answer for it in court, even if it followed the AI law. OpenAI’s two principles are for ‘common standards’ that AI developers would work out together.",
-    "What a model is trained to do, and what its software permits": "Two things limit what an AI model does, its training and the software around it. Training makes it more likely to follow instructions and refuse harmful requests. The software decides which files, tools and networks it can use. A model can be trained to respect a rule that the software doesn’t enforce. Amodei mentions both, in ‘how carefully it is trained’ and in the ‘highly restricted computing clusters’ that run Anthropic’s most sensitive models. OpenAI mentions ‘safety, security, and alignment techniques’. A model’s security depends on how it behaves, and also on how much damage it could do with what it is allowed to use.",
-    "What a model’s test score depends on": "An AI model’s score on a test depends partly on how the test was run. The score can change with the version of the model, the tasks and the tools the model was given. It can also change with the number of attempts or the computing time allowed. The UK’s AI Security Institute varies its methods to fit the threat it is testing for. Both essays tie a decision to a measurement. Amodei wants models blocked if they don’t meet set requirements. OpenAI wants standards that ‘promote consistent application’, and says that interpreting them ‘will inevitably require some degree of judgment’.",
-    "A model used only inside a lab can still cause harm": "A model that only a company’s own staff use can still act through the company’s computer systems, and it can still be stolen. Amodei says internal models can cause alignment incidents, or be stolen and misused, ‘just as easily as externally released ones’. An alignment incident is an event in which an AI goes after a goal nobody intended or gets round a restriction. Amodei therefore wants rules for training and internal use as well as for release. OpenAI has described separate stages for research, internal use and public release, each with different tools and access. It says its pause was of ‘training and evaluation’, which come before any public release.",
-    "Finding a problem is not the power to stop work": "An evaluator who finds a serious problem can’t stop a training run just by finding it. Someone has to hold the power to stop it. Amodei wants the government to have that power and to use it through ‘a well-defined administrative process’. He says that inside Anthropic today, approval by its Responsible Scaling Officer ‘acts as a gate on substantially more powerful training runs or deployments’. OpenAI says that going past a set level of AI ability ‘should require demonstrating that sufficient safeguards are in place’.",
-    "Amodei: passing the tests does not end liability": "Liability means having to answer in court for harm. Amodei says complying with AI legislation ‘should not protect AI companies from liability’. A company would still be responsible for harm it causes when it fails ‘to exercise reasonable care’. For example, its engineers might find a danger that the required test misses. The company would then have to deal with that danger even though its model passed the test. Amodei also says liability isn’t enough by itself. He wants ‘regulation in addition to existing product liability rules’.",
-    "Delaying training, internal use or release": "An AI company can delay training, internal use or release, and each delay holds up something different. If it delays training, its next model comes later. If it delays internal use, its own researchers wait longer for a finished model’s help. If it delays release, customers wait and the company’s sales come later. Anthropic reports all three. It delayed pretraining by at least six weeks, limited internal use of one model and paused the general release of new frontier models. OpenAI reports pausing ‘training and evaluation’ of its most capable models.",
-    "Which work continues during a delay": "Both companies describe delays in which safety work goes on. OpenAI says it paused training and evaluation ‘to undertake safety and security work’. Under Amodei’s waiting period, a company couldn’t use a new model to make future models more capable. He says a model judged safe for internal use should still be ‘swiftly deployed for security, alignment, and other squarely safety-targeted work’. He also says ‘these lines are not always sharp’, and that any exception must be narrow so that it ‘cannot be gamed’. Someone checking a project would therefore have to look at what it produces and how the result is used.",
-    "What a delay costs the company, and the public": "Both companies say their delays cost them something. OpenAI says its September pause came ‘at a real competitive cost to OpenAI’. Amodei calls Anthropic’s delays ‘costly’. He says its six-week delay is ‘very substantial’, because US frontier companies ‘are rarely more than a few months apart’. Those are costs to the company, which can lose sales or its position to a rival. A delay can also cost the public something, when it holds up useful work that nobody else is doing."
+    "What each company says it paused": "OpenAI says it paused training and testing its most capable models in September. Anthropic held back releases, restricted staff use of one model and moved a large training run from November to January at the earliest. Smaller experiments continued. Its separate 14-day trial starts after training. Staff can use a model cleared for internal use on safety work while they wait to use it to improve the next model.",
+    "What ‘model’, ‘frontier’ and ‘superintelligence’ mean": "Claude and ChatGPT run on trained software called models. Models at the frontier are among the most capable available at the time. A superintelligent model would far surpass people across many tasks. Amodei would regulate companies close to the frontier. OpenAI wants society to decide how far AI may go beyond human abilities.",
+    "Training, inference and deployment": "A model learns during training. Pretraining is the first major stage. Running the model to get an answer is inference. Deployment starts when people put it to work, sometimes inside the lab long before customers get access. Amodei would regulate when labs train, use and release models. OpenAI says it paused training and evaluation, meaning tests of what its models could do.",
+    "What model weights are, and why theft matters": "Weights are the numbers a model learns during training. With a copy and enough computing power, someone can run it even after the lab closes their account. Amodei wants outsiders to test how well labs protect those files. He says improving that protection was one reason Anthropic put off training its next model. OpenAI cites security work as one reason for its pause.",
+    "Which risks the essays are about": "In a case of misuse, a person directs the harm. Amodei gives the example of a cyberattack. In a loss of control, people can no longer direct the system or stop it. OpenAI asks how humanity could lose control of its future. Both essays concentrate on these risks, leaving others such as discrimination and privacy largely aside.",
+    "Alignment, monitoring and control": "Alignment means getting a system to do what its developers intend. Monitoring lets them watch what it does. OpenAI worries that even an obedient system could become too complex for people to understand or control. Amodei asks how carefully the lab trained it, how well researchers can look inside and whether the lab will hold it back if they see trouble.",
+    "Why both essays want the same standard for every lab": "If one lab skips a safety check, its rivals risk falling behind by taking the time to run it. Both essays want common rules. Amodei thinks only a law can bind a holdout. He also sees customers and job applicants rewarding careful labs. For OpenAI, competition gives customers a choice and keeps power from concentrating in a few hands.",
+    "Who tests a model, and who can stop it": "Amodei would have labs assess their own risks, government agencies or licensed testers run mandatory checks, and outside evaluators work inside labs with ‘roughly employee-like access’. The government could block training, internal use or release if the risk were unacceptable. OpenAI would require evidence of safeguards before a model crossed a capability threshold.",
+    "Proposal, reported action, commitment or law": "OpenAI says it paused training in September. That’s a reported action. Its pledge to forgo superintelligence if people would lose control says what it promises for the future. Amodei calls most of Anthropic’s steps ‘experiments or individual actions’. Both essays propose rules. A law could bind even a company that refused to sign up.",
+    "Recursive self-improvement: using AI to build the next AI": "Labs already use AI to write code that filters training data for the next model. At the other extreme, a model might build its successor without people intervening or understanding how. Amodei says nobody can do that yet and nobody should. He suggests waiting 60 to 90 days at first before using a much more capable model to improve later ones. OpenAI asks how far AI should surpass people.",
+    "Capability thresholds, and OpenAI’s limit on capability": "Both essays would make a lab show that safeguards work before its model crosses a set level of ability. Amodei would give a government agency power to set and enforce those thresholds. OpenAI wants labs to agree on standards. It also asks society to limit how far AI can outstrip people. That limit could change as human abilities grow or safeguards earn more trust.",
+    "Perplexity, the measure OpenAI published": "Perplexity measures how well a model predicts the next piece of text. Lower is better. The best possible score is 1, or 0 on OpenAI’s logarithmic chart. OpenAI would combine it with other tests to set limits. Amodei welcomes the chart and says Anthropic may publish its own measures. People still have to decide which abilities call for safeguards.",
+    "Federal law, state law and lawsuits": "Congress can write a federal law that overrides state rules. Lawyers call that preemption. Amodei wants a national minimum that states can usually raise. He also wants people to be able to sue a lab whose failure to take reasonable care caused harm, even if it followed the law. OpenAI proposes common standards for developers to agree on.",
+    "What a model is trained to do, and what its software permits": "A model might learn to refuse to open a file. The software around it can deny access to the file altogether. The same distinction applies to tools and networks. Amodei discusses training and the ‘highly restricted computing clusters’ Anthropic uses for sensitive models. OpenAI groups safety, security and alignment techniques together.",
+    "What a model’s test score depends on": "Would the same model score as well with one try instead of ten? Check the model version, tasks, tools, time and number of attempts. The UK AI Security Institute varies the test with the threat. Amodei wants the government to block models that fail its requirements. OpenAI wants consistent standards and expects people to exercise judgement when applying them.",
+    "A model used only inside a lab can still cause harm": "Even before release, a model with access to company systems could pursue a goal nobody intended or get round a restriction. That would be an alignment incident. Someone could also steal the model. Amodei wants rules to cover training and internal use. OpenAI distinguishes research, staff use and public release, with different access at each stage.",
+    "Finding a problem is not the power to stop work": "An evaluator can spot a danger. Who can act on it? At Anthropic the Responsible Scaling Officer must approve substantially more powerful training runs or deployments. Amodei wants the government to have its own power to stop work. OpenAI would require labs to show they have sufficient safeguards before crossing a threshold.",
+    "Amodei: passing the tests does not end liability": "Suppose a lab’s engineers spot a danger the required test missed. Amodei says the lab could still be liable in court if it failed to take reasonable care and someone suffered harm. He wants both regulation before harm occurs and the right to seek redress afterwards under existing product liability rules.",
+    "Delaying training, internal use or release": "Who has to wait? A training delay puts off the next model. A restriction on internal use makes the lab’s researchers wait for its help. A release delay makes customers wait and postpones sales. Anthropic reports all three, including a pretraining delay of at least six weeks. OpenAI says it paused training and testing of its most capable models.",
+    "Which work continues during a delay": "OpenAI says it paused training and testing to work on safety and security. Amodei would let staff use a model cleared for internal use to improve safety while they wait to use it to build a more capable model. A project could do both. To judge whether it qualifies for the exception, look at what it produces and how the lab uses it.",
+    "What a delay costs the company, and the public": "Amodei says US frontier labs are rarely more than a few months apart. A six-week delay could cost a lab its lead or a sale. OpenAI says its September pause came ‘at a real competitive cost’. The public could lose time too, especially if the delay holds up useful work no other lab is doing."
   },
   "in_short": {
     "amodei": [
@@ -63159,7 +63811,7 @@
     },
     "anthropic-opus-5-6-release-2026-12-21": {
       "title": "Anthropic held back Opus 5.6 until its biology safeguards improved",
-      "text": "Anthropic said its biology safeguards had to cover more areas of research before it could release Claude Opus 5.6. That is a named example of the release delays Amodei describes in his essay. Anthropic doesn’t say how long it held the model back.",
+      "text": "Anthropic says it waited for safeguards to cover more kinds of biology research. It gave no length for the delay and didn’t say whether Amodei had this launch in mind when he wrote in November.",
       "citations": [
         {
           "source_index": 0,
@@ -64329,6 +64981,126 @@
           "source_index": 2,
           "source_id": "amodei-chip-controls",
           "locator": "Paragraph 2, chip sales, smuggling and allied equipment suppliers"
+        }
+      ]
+    },
+    "spacex-grok-5-beta-2026-12-31": {
+      "title": "Could Grok’s score go on OpenAI’s chart?",
+      "text": "Each lab tested its models on its own code. A model could find one company’s code much easier to predict. Even with both charts in hand, an official would still need a common test to compare the labs.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "spacex-grok-5",
+          "locator": "Training, Base Model Bits per Byte chart and the note immediately below it"
+        }
+      ],
+      "sentence_id": "oa-measurement.s01"
+    },
+    "river-base-2026-12-31": {
+      "title": "Did River spend $7.5 million building the model?",
+      "text": "River used an example rental rate to value the computing time for one run. That estimate tells us neither what River paid for its hardware nor what it spent on the whole project.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "river-1-base",
+          "locator": "Extreme cost efficiency, total GPU-hours and the example hourly rate"
+        }
+      ]
+    },
+    "nist-migration-2026-12-30": {
+      "title": "Did NIST ban the old methods that day?",
+      "text": "NIST advised users to move away from two common methods, P-256 and Ed25519, straight away. Its rules generally disallow them after 31 December 2027, with exceptions for certain work on data already protected.",
+      "citations": [
+        {
+          "source_index": 1,
+          "source_id": "nist-transition-update",
+          "locator": "Timetable, the recommendation now and the changes after 31 December 2027"
+        },
+        {
+          "source_index": 0,
+          "source_id": "nist-transition-update",
+          "locator": "Opening paragraphs, the two reasons NIST gives for bringing the timetable forward"
+        }
+      ],
+      "sentence_id": "risk-assessments.s05"
+    },
+    "alpoge-buckmaster-certificate-2026-12-31": {
+      "title": "What would a reader have to check outside Lean?",
+      "text": "The authors use a separate program to check numerical bounds in Appendix B. A reader who builds the Lean files still needs the certificate data and that program to repeat the calculation.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "alpoge-buckmaster-release",
+          "locator": "The verification program, the authors’ reported run and the link to the 1.4 TB dataset"
+        },
+        {
+          "source_index": 2,
+          "source_id": "alpoge-buckmaster-release",
+          "locator": "State of the Lean text, the November patch and the build the authors had yet to repeat"
+        },
+        {
+          "source_index": 1,
+          "source_id": "buckmaster-certificate",
+          "locator": "Certificate data, commit 83451dd on 31 December at 21:57 UTC"
+        }
+      ]
+    },
+    "openai-maths-2026-12-31": {
+      "title": "How many discoveries can we count from the 55 manuscripts?",
+      "text": "Five papers develop parts of a single argument about fluid flow. Some results in the collection have formal proofs and others still need checking. A count of papers gives no count of independently confirmed discoveries.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "openai-dec-maths",
+          "locator": "December 31, New Results Added, manuscript lists under the four headings"
+        },
+        {
+          "source_index": 2,
+          "source_id": "openai-dec-maths",
+          "locator": "December 31, family 388, five papers on unforced three-dimensional Navier–Stokes flow"
+        },
+        {
+          "source_index": 1,
+          "source_id": "openai-dec-maths-readme",
+          "locator": "Opening paragraphs, the internal model, open problems and the different stages of verification"
+        }
+      ],
+      "sentence_id": "oa-benefits.s01"
+    },
+    "codex-analytics-2026-12-31": {
+      "title": "What could the reporter check from the computer?",
+      "text": "The reporter could see when uploads started and stopped. Deciding whether OpenAI used the material for training would require evidence about what happened on its servers. OpenAI said it respected the training setting.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "axios-data-checks",
+          "locator": "Zoom out, the Mooth report and Axios tests on personal and work accounts"
+        },
+        {
+          "source_index": 1,
+          "source_id": "axios-data-checks",
+          "locator": "What they’re saying, OpenAI’s account of the bug, the switch and training preferences"
+        },
+        {
+          "source_index": 2,
+          "source_id": "mooth-local-edits",
+          "locator": "Executive summary, synthetic files in a Mac desktop test with analytics and training off"
+        }
+      ]
+    },
+    "claude-sift-2027-01-01": {
+      "title": "Did the phone and desktop disclosures cover the same period?",
+      "text": "No. The earliest date, June 2024, concerns titles on the web and desktop. The location issue concerned certain mobile app versions released between September 2025 and July 2026, and required location permission.",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "claude-sift-disclosure",
+          "locator": "What was shared with Sift, chat titles, dates, affected products and exclusions"
+        },
+        {
+          "source_index": 1,
+          "source_id": "claude-sift-disclosure",
+          "locator": "Location, in limited cases, permission and mobile app versions"
         }
       ]
     }
@@ -67451,7 +68223,9 @@
       "release-and-use-delays.s04": "Anthropic says its biology safeguards needed wider coverage before Opus 5.6 could be released. It does not say whether this was one of the launches Amodei meant.",
       "recursive-speed-limit.s03": "Anthropic says it trained Opus 5.6 to limit what it knows about pretraining research, AI architectures and writing kernels. It aimed for no meaningful advance on Opus 5.5 in those areas.",
       "oa-competition.s06": "Anthropic sends customers’ requests for pretraining research to an older model. It says it supports rules covering research inside every frontier developer as well.",
-      "testing-and-auditing.s02": "Anthropic judged that Opus 5.6, without safeguards, could supply scarce expertise for making new chemical or biological weapons. It describes this as a judgement made under uncertainty."
+      "testing-and-auditing.s02": "Anthropic judged that Opus 5.6, without safeguards, could supply scarce expertise for making new chemical or biological weapons. It describes this as a judgement made under uncertainty.",
+      "release-and-use-delays.s02": "Anthropic designated Opus 5.6 a covered model at launch. It says spotting some kinds of misuse requires a record of several requests.",
+      "oa-safeguards.s03": "Eligible organisations can keep 30 days of records in storage they control. That changes who holds the data while preserving a period for safety checks."
     },
     "house-passes-export-controls-modernization-2026-12-21": {
       "geopolitical-buffer.s04": "The House vote settled the wording of the bill. Congress left officials to set the threshold for licensing remote access to chips.",
@@ -67843,6 +68617,40 @@
       "safety-thresholds.s04": "The post makes a case for stronger US safety laws but leaves open what a regulator could stop.",
       "oa-safeguards.s02": "OpenAI asks what happens if only the most cautious lab waits. Amodei asks what happens if only one country waits.",
       "oa-competition.s03": "OpenAI describes why countries compete. Amodei argues that limiting access to chips can change how hard they have to race."
+    },
+    "spacex-grok-5-beta-2026-12-31": {
+      "oa-measurement.s01": "OpenAI wants to use prediction scores alongside other tests. SpaceX measures prediction on its own code and warns that the scores can’t be compared across companies.",
+      "capability-measurement.s02": "SpaceX published a chart much like the one Amodei welcomes. Each lab can track its own progress, but the two labs ask their models to predict different code.",
+      "fourteen-day-experiment.s02": "SpaceX timed training. Anthropic starts its 14-day clock when training ends and restricts what researchers may do with the model afterwards.",
+      "testing-and-auditing.s01": "SpaceX says outside groups tested some risks before the beta. It describes no power for those groups to stop the release.",
+      "capability-measurement.s01": "Two settings earned the same score at different costs. A test intended for a legal limit would need to say how much work the model could do per answer."
+    },
+    "river-base-2026-12-31": {
+      "safety-thresholds.s02": "A cap on computing would count the work done by all the chips. Multiplying their hours by an assumed rental price answers a different question about cost.",
+      "oa-competition.s02": "A team of four released a model others could adapt. The training run still required more than a million hours of chip time."
+    },
+    "nist-migration-2026-12-30": {
+      "risk-assessments.s05": "The labs told officials before publishing their account. NIST later cited findings from frontier labs when it changed a timetable used outside the AI industry.",
+      "oa-competition.s05": "Rival labs shared findings with the government. Here the standards that changed govern the protection of data, while OpenAI’s proposal concerns AI development itself.",
+      "oa-safeguards.s03": "NIST distinguishes what it advises people to replace now from what its standards will allow later. A single deadline would miss that distinction."
+    },
+    "alpoge-buckmaster-certificate-2026-12-31": {
+      "oa-limits.s02": "Someone checking this result needs to know where the Lean proof ends. A separate program checks numerical bounds using data that aren’t in the Lean files.",
+      "oa-benefits.s01": "Once the authors shared the data, other people could repeat the calculation. We still don’t know how long it took to find the argument."
+    },
+    "openai-maths-2026-12-31": {
+      "oa-benefits.s01": "OpenAI turned to open research problems after its models outgrew earlier maths tests. The manuscripts give other researchers work they can check. The release date alone can’t measure the time saved.",
+      "oa-limits.s02": "Checking that a formal proof establishes its written conclusion still leaves people to decide whether that conclusion captures the original question.",
+      "case-for-pacing.s01": "Fifty-five manuscripts arrived in one update. The publication count leaves open when work began and which results will stand up to review."
+    },
+    "codex-analytics-2026-12-31": {
+      "oa-benefits.s04": "Turning off analytics didn’t stop local changes leaving the device in this test. The user’s separate choice about training concerned what OpenAI could do with data it received.",
+      "collective-action.s04": "Outside testing showed what left a computer. OpenAI’s account is the source for what happened to the data on its servers."
+    },
+    "claude-sift-2027-01-01": {
+      "collective-action.s04": "Reporters could test whether an update stopped sending chat titles. They couldn’t tell from that test whether Sift had deleted earlier copies.",
+      "oa-benefits.s04": "A title can quote the person’s own words. Sending the title to a fraud service could reveal part of a question even when the conversation stayed private.",
+      "provisional-experiments.s01": "The Sift disclosure dates back further than the December device test. Removing Umber Finch couldn’t settle what a different service had already received."
     }
   },
   "moved": {
