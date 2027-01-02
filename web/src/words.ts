@@ -417,6 +417,18 @@ export const REPORTS: ReadingGuide[] = [
     ],
   },
   {
+    source: "amodei-chip-controls",
+    title: "Amodei on chip controls and the pace of AI",
+    intro: "On 2 January 2027, three measures Amodei asked Congress to pass became law. Why does he think rules about selling chips abroad could change how fast labs build AI at home?",
+    post: "paragraphs",
+    sections: [
+      ["Paragraph 1", null, "How the three measures became law", "¶ 1"],
+      ["Paragraph 2", null, "What the law can stop and how Epoch counted smuggled chips", "¶ 2"],
+      ["Paragraph 3", null, "How much time could the US gain?", "¶ 3"],
+      ["Paragraph 4", null, "Which safety rules could the US afford?", "¶ 4"],
+    ],
+  },
+  {
     source: "amodei-security",
     title: "Amodei on security and AI research",
     intro: "Could a lab earn more computing power by protecting its work better? On 30 December 2026 Dario Amodei responded to Kelsey Piper’s doubts about the value of a lead in AI.",
@@ -619,7 +631,7 @@ export const QUESTIONS = {
   postGuide: "Questions about the post",
   postHelp: {
     principles: "The numbers refer to the five principles in his post. Select a question to read it beside the essay.",
-    paragraphs: "The numbers refer to the two paragraphs of his post. Select a question to read the answer and its sources beside either essay.",
+    paragraphs: "Each ¶ number tells you which paragraph to read in the post. Select a question to read the answer and its sources beside either essay.",
   },
   post: "Read the post",
   point: (n: number | string) => n === 0 ? "Intro" : `Pt. ${n}`,

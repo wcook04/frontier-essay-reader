@@ -1149,7 +1149,6 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(timeline["source_ids"][complaint][:3], ["boswell-complaint"] * 3)
         self.assertEqual([ref["pdf_page"] for ref in events[complaint]["sources"][:3]], [2, 34, 55])
         self.assertEqual(events[complaint]["start"], "2026-12-30")
-        self.assertEqual(timeline["lead"]["event_id"], "amodei-security-2026-12-30")
         for source, key in (("claude-code-markers", "fn-5.s01?8"),
                             ("claude-umber-finch", "collective-action.s04?7"),
                             ("claude-windows-capture", "race-to-the-top.s02?10.2")):
@@ -1172,14 +1171,41 @@ class ReadingTests(unittest.TestCase):
         self.assertIn("33", question["a"])
         self.assertEqual(question["source"]["id"], "openai-safety-cases-december")
 
+    def test_chip_law_and_amodeis_case_for_pacing_are_separate(self):
+        c = self.reader
+        t = c.timeline()
+        events = {e["id"]: e for e in t["events"]}
+        law = "export-controls-law-2027-01-02"
+        post = c.source("amodei-chip-controls")
+        statement, = post["event_ids"]
+        self.assertEqual(post["url"], "https://x.com/DarioAmodei/status/2139400228939702675")
+        self.assertEqual(t["lead"], {"event_id": law, "sentence_id": "geopolitical-buffer.s06",
+                                     "comparison_id": "national-and-shared"})
+        for key, kind in ((law, "law"), (statement, "statement")):
+            self.assertEqual((events[key]["start"], events[key]["kind"]), ("2027-01-02", kind))
+            self.assertEqual(t["followups"][key]["date"], "2027-01-02")
+        self.assertIn(law, t["key_events"])
+        for key in (statement, "house-passes-export-controls-modernization-2026-12-21",
+                    "chip-bill-unsigned-2026-12-27"):
+            self.assertIn(key, events)
+            self.assertNotIn(key, t["key_events"])
+        self.assertIn("s-6088-enrolled", t["source_ids"][law])
+        self.assertNotIn("amodei-chip-controls", t["source_ids"][law])
+        self.assertIn(statement, c.statement("geopolitical-buffer.s05")["events"]["direct"])
+        self.assertIn(statement, c.statement("oa-safeguards.s02")["events"]["context"])
+        questions = [n for n in post["notes"] if n["use"] == "question"]
+        self.assertEqual({n["locator"].split(",")[0] for n in questions},
+                         {f"Paragraph {i}" for i in range(1, 5)})
+        self.assertIn("geopolitical-buffer.s04?10", {n["id"] for n in questions})
+        self.assertIn("spend-a-lead", {claim["id"] for n in post["notes"] for claim in n.get("claims", [])})
+
     def test_security_post_keeps_the_original_proposals_and_later_evidence_separate(self):
         c = self.reader
         post = c.source("amodei-security")
         self.assertEqual(post["url"], "https://x.com/DarioAmodei/status/2138418069097906601")
         event, = post["event_ids"]
         timeline = c.timeline()
-        self.assertEqual(timeline["lead"], {"event_id": event, "sentence_id": "safety-thresholds.s02",
-                                            "comparison_id": "safe-or-capped"})
+        self.assertIn(event, timeline["key_events"])
         self.assertEqual(timeline["followups"][event]["date"], "2026-12-30")
         for sid in ("safety-thresholds.s02", "oa-competition.s03"):
             self.assertIn(event, c.statement(sid)["events"]["direct"])

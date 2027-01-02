@@ -1229,6 +1229,15 @@ def check_recording(browser):
                 answer.locator('a[href$=".pdf#page=34"]').wait_for()
             page.go_back()
             item.wait_for()
+        page.goto(URL + "/#/sources?s=amodei-chip-controls")
+        page.get_by_role("link", name="Questions about the post", exact=True).click()
+        item = page.locator(".qsp__clip").filter(has_text="Were 660,000 chips smuggled into China?")
+        item.locator(".qsp__answer").wait_for()
+        assert page.locator(".qsp__part").count() == 4
+        assert "466,000" in item.inner_text() and "¶ 2" in item.locator("a.out").inner_text()
+        item.locator(".qsp__row").press("Enter")
+        answer.locator('a[href="https://epoch.ai/publications/chip-smuggling"]').first.wait_for()
+        assert "geopolitical-buffer.s04?q=10" in page.url
         page.goto(URL + "/#/sources?s=amodei-security")
         page.get_by_role("link", name="Questions about the post", exact=True).click()
         item = page.locator(".qsp__clip").filter(has_text="What did Amodei add on 30 December?")
@@ -1285,10 +1294,10 @@ def check_timeline_lead(browser):
         page.goto(URL + "/#/timeline")
         title = page.locator(".tlp__headline")
         title.wait_for()
-        assert title.bounding_box()["y"] < 812 and "Dario Amodei" in title.inner_text()
-        assert title.locator("time").inner_text() == "A key event · 30 December 2026"
+        assert title.bounding_box()["y"] < 812 and "chip controls" in title.inner_text()
+        assert title.locator("time").inner_text() == "A key event · 2 January 2027"
         assert "the key event" not in page.locator(".tlp").inner_text().lower()
-        assert page.locator(".tlp__lead .comparison-link").get_attribute("href") == "#/compare?r=safe-or-capped"
+        assert page.locator(".tlp__lead .comparison-link").get_attribute("href") == "#/compare?r=national-and-shared"
         if phone:
             assert not page.locator(".tlp .ev").count()
             title.tap()
@@ -1297,12 +1306,12 @@ def check_timeline_lead(browser):
             page.wait_for_function("""() => document.querySelector(".tpic__thread")?.getAttribute("d")?.includes("M")""")
             threads = page.locator(".tpic__thread").get_attribute("d").count("M")
             title.press("Enter")
-        entry = page.locator("#ev-amodei-security-2026-12-30[data-open]")
+        entry = page.locator("#ev-export-controls-law-2027-01-02[data-open]")
         entry.wait_for()
         assert 0 <= entry.bounding_box()["y"] < 812
         if not phone:
-            assert threads == 8
-        for sid in ("safety-thresholds.s02", "oa-competition.s03"):
+            assert threads == 2
+        for sid in ("geopolitical-buffer.s06", "geopolitical-buffer.s04"):
             assert entry.locator(f'.ev__sentences a[href*="{sid}"]').count()
         page.locator(".tlp__filter").fill("Astra")
         page.locator(".tlp__lead").wait_for(state="detached")

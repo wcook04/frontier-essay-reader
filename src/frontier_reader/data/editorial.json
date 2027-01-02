@@ -4,7 +4,7 @@
     "amodei": "e261aea84d9106b918f9c4865c908d30afffc744f18a10fe6bc5480473e87867",
     "openai": "d896acc60fb20ce56846e67b24486ecdf887c45b090c407fdb4537df0850d5c1"
   },
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-02",
   "sources": {
     "time-amodei-interview-dec-2026": {
       "title": "TIME interviews Dario Amodei for Person of the Year",
@@ -3053,6 +3053,30 @@
       "publisher": "ABC News",
       "date": "2026-12-30",
       "url": "https://abcnews.com/Politics/week-transcript-12-27-26-geoffrey-hinton-sen/story?id=139074509",
+      "kind": "article",
+      "party": "press"
+    },
+    "amodei-chip-controls": {
+      "title": "Dario Amodei on chip controls and the case for pacing AI",
+      "publisher": "Dario Amodei on X",
+      "date": "2027-01-02",
+      "url": "https://x.com/DarioAmodei/status/2139400228939702675",
+      "kind": "statement",
+      "party": "author"
+    },
+    "schumer-chip-law": {
+      "title": "Chuck Schumer on the export controls becoming law without Trump’s signature",
+      "publisher": "Senate Democratic Caucus",
+      "date": "2027-01-02",
+      "url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-statement-on-export-control-legislation-finally-becoming-law",
+      "kind": "statement",
+      "party": "government"
+    },
+    "reuters-chip-law": {
+      "title": "US restricts China’s access to AI chips following Nvidia scandal",
+      "publisher": "Reuters via MarketScreener",
+      "date": "2027-01-02",
+      "url": "https://www.marketscreener.com/news/us-restricts-china-s-access-to-ai-chips-following-nvidia-scandal-ce7959d9df81f425",
       "kind": "article",
       "party": "press"
     }
@@ -18688,35 +18712,35 @@
       "questions": [
         {
           "q": "What is CAISSI?",
-          "a": "CAISSI is the Center for Advancing Innovation and Standards for Super Intelligence, part of the US National Institute of Standards and Technology. It says its mission includes evaluating advanced models, researching security risks and developing voluntary standards with industry. Amodei suggests an agency with this technical background.",
+          "a": "The Center for Advancing Innovation and Standards for Super Intelligence, part of the US National Institute of Standards and Technology. It evaluates models, studies security risks and develops voluntary standards with industry.",
           "for": "",
           "source_id": "nist-caissi",
           "locator": "About CAISSI: mission, evaluations, collaborative research and voluntary standards"
         },
         {
           "q": "Who could order a company to stop training or using a model under Amodei’s proposal?",
-          "a": "An agency authorised by Congress. Amodei suggests CAISSI as an example of the technical expertise it would need. Under his proposal, government or licensed evaluators would test the model, and the agency would act on the evidence under the law.",
+          "a": "An agency authorised by Congress. Amodei suggests CAISSI. Government or licensed evaluators would test the model and the agency could act on their findings.",
           "for": "law",
           "source_id": "amodei-part-2",
           "locator": "Proposed Principles for AI Legislation, points 2, 3 and 5, testing by agencies or licensees and new stop authority"
         },
         {
           "q": "Should governments or AI companies decide how much AI risk is acceptable?",
-          "a": "Governments, according to Koessler and colleagues, because acceptable risk is a public judgement and governments have greater legitimacy to make it. Technical staff can estimate abilities and test protections. Officials can use capability tests to turn those choices into decisions developers can carry out.",
+          "a": "Koessler and colleagues favour governments. They see acceptable risk as a public judgement. Technical staff can test a model against the limits officials choose.",
           "for": "policy",
           "source_id": "s-b38e6cebfe",
           "locator": "Summary: distinguishing risk thresholds from capability thresholds and the role of regulators"
         },
         {
           "q": "Can an AI law let its technical thresholds change over time?",
-          "a": "Yes. The EU AI Act directs the European Commission to revise its classification thresholds when technological changes make that necessary. Article 51 gives examples such as more efficient algorithms and hardware.",
+          "a": "Yes. Article 51 of the EU AI Act tells the Commission to revise thresholds when needed, for instance as chips and algorithms improve.",
           "for": "law",
           "source_id": "s-5d2e2f1be4",
           "locator": "Article 51(3), delegated acts to amend thresholds and supplement benchmarks and indicators"
         },
         {
           "q": "Under the draft FRONTIER Act 2.0, how could an AI developer fight a stop-work order?",
-          "a": "It could go to federal court at any time after receiving an emergency order. It could also ask the Secretary of Commerce to withdraw the order and get an answer within 14 days. Lori Trahan’s draft bill of 16 December 2026 would normally end a first order after 45 days. A longer one would need a judge’s approval, with proof of an imminent risk.",
+          "a": "Under Lori Trahan’s draft a developer could go straight to federal court or ask Commerce to lift the order and get a reply within 14 days. Extending an initial order beyond 45 days normally requires a judge and evidence of imminent risk.",
           "for": "law",
           "source_id": "trahan-releases-frontier-2-full-draft-2026-12-16-2",
           "locator": "§15(e)–(g) and (j)–(k), printed pp. 121–130"
@@ -18725,7 +18749,7 @@
       "questions_add": [
         {
           "q": "Who approved Model 7 for internal use at Anthropic?",
-          "a": "Anthropic’s Responsible Scaling Officer, according to the company. The officer approved a first rollout in settings the company could monitor closely, and reviewed the monitoring findings before approving further uses. After the third stage, the officer withheld approval for a wider rollout while testing was incomplete. That authority came from the company’s internal process.",
+          "a": "Anthropic says its Responsible Scaling Officer approved a closely monitored trial, then reviewed the findings at each stage. After stage three the officer withheld wider access pending more tests.",
           "for": "policy",
           "source_id": "anthropic-dec10-alignment-update",
           "locator": "§ 5.6, p. 58, internal approval required, and § 5.6.2, pp. 60–62, approval for each stage and withholding approval after Stage 3",
@@ -18733,7 +18757,7 @@
         },
         {
           "q": "Would a model that replaced one excellent researcher meet Anthropic’s threshold?",
-          "a": "No. One of Anthropic’s tests asks whether models could replace its entire staff of research scientists and engineers at a cost within a factor of five. A separate test concerns acceleration. Neither tells us how many people have already been replaced.",
+          "a": "No. One test asks if models could replace the whole research and engineering staff within a factor of five of its cost. A separate test measures acceleration.",
           "for": "",
           "source_id": "anthropic-dec10-rd-update",
           "pdf_page": 30,
@@ -18748,7 +18772,7 @@
         },
         {
           "q": "Why can one failed safety test stop an AI release when a pass can’t prove it’s safe?",
-          "a": "One convincing example can disprove a claim that a model always respects a limit. A thousand clean attempts can still miss the one setting where it breaks the rule. Anthropic treats poor results as evidence of a problem and weighs good results alongside other evidence. In Amodei’s proposal, an agency would decide whether to block a release.",
+          "a": "One counterexample can disprove a claim that a model always obeys a rule. A thousand successful checks could miss that case. Anthropic weighs good results alongside other evidence.",
           "for": "",
           "source_id": "anthropic-alignment-evaluations",
           "locator": "Conclusion, how Anthropic weighs strong and weak results",
@@ -18761,7 +18785,7 @@
         },
         {
           "q": "Could Altman’s agency order a lab to stop training?",
-          "a": "Altman would let the agency set limits, inspect the work and require a lab to show why going further would be safe. If an inspector disagreed and the lab carried on, the post leaves open who could order it to stop. Amodei explicitly wants the agency to have that power.",
+          "a": "Altman would let it set limits, inspect work and require safety evidence. He leaves enforcement open if a lab carries on over an objection. Amodei expressly gives the agency power to stop it.",
           "for": "law",
           "source_id": "altman-federal-agency",
           "locator": "Principle 2, inspections and safeguards for evaluators",
@@ -18774,7 +18798,7 @@
         },
         {
           "q": "Did Congress already have a proposal for an AI regulator before Altman’s post?",
-          "a": "Yes. Representative Rob Menendez introduced H.R. 11453 on 15 December, eight days before Altman’s post. The proposed commission could order extra testing and temporarily restrict deployment in an emergency. The bill gives no general power to decide how much smarter than people AI may become.",
+          "a": "Yes. Rob Menendez introduced H.R. 11453 on 15 December. His commission could require extra tests and temporarily restrict deployment in emergencies. It has no general power to cap AI intelligence relative to humans.",
           "for": "law",
           "source_id": "menendez-ai-commission",
           "locator": "Title page and §§101, 204 and 302, dates, powers and emergency orders",
@@ -18782,6 +18806,23 @@
             {
               "source_id": "altman-federal-agency",
               "locator": "Principle 3, limits relative to people"
+            }
+          ]
+        },
+        {
+          "q": "Which US safety bills did Amodei back on 2 January?",
+          "a": "He named none. In November he suggested giving an agency power to stop training or deployment if a lab failed safety tests. The chip law leaves that question open.",
+          "for": "law",
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 4, the case for stronger safety laws at home",
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Proposed Principles for AI Legislation, agency enforcement of capability thresholds"
+            },
+            {
+              "source_id": "s-6088-enrolled",
+              "locator": "§§2–4, chip licences, equipment and checks for diversion"
             }
           ]
         }
@@ -20964,21 +21005,21 @@
       "questions": [
         {
           "q": "Which of Amodei’s proposed rules could make AI development take longer?",
-          "a": "His safety conditions and his waiting period could. A regulator could stop a lab from training or using a model until its protections are strong enough. Labs would also wait before using a stronger model to improve its successor. In either case, a rival outside the rules could carry on with the same work.",
+          "a": "A lab might have to improve its safeguards before training or wait before using a stronger model to build its successor. A rival abroad could keep working.",
           "for": "",
           "source_id": "amodei-part-2",
           "locator": "Proposed Principles for AI Legislation, points 2, 4 and 5"
         },
         {
           "q": "Does China also regulate AI?",
-          "a": "Yes. China’s 2023 measures apply to generative AI services offered to the public in China. They set requirements for providers’ training data and generated content. They don’t cover research, or uses that supply no public service. Amodei proposes safeguards for internal frontier training as well.",
+          "a": "Yes. China’s 2023 rules cover training data and content for public generative AI services. They exempt research and other work that supplies no public service.",
           "for": "international",
           "source_id": "ref-c-1690898327029107-htm-4d0c17a97a",
           "locator": "Articles 2, 4 and 7, scope of the measures and duties of public service providers"
         },
         {
           "q": "Why does Amodei treat China differently from the US in his plan to slow AI development?",
-          "a": "Amodei told TIME that the US and other democracies could coordinate their companies through legislation, and described China as a separate jurisdiction. His essay therefore pairs domestic safeguards with export controls and talks with China about common risks.",
+          "a": "He told TIME that democracies can coordinate through legislation. US law can’t bind Chinese labs in the same way, so he also proposes export controls and talks with China.",
           "for": "international",
           "source_id": "time-amodei-interview-dec-2026",
           "locator": "domestic coordination and China as a separate jurisdiction",
@@ -20989,7 +21030,7 @@
         },
         {
           "q": "How did Amodei answer the worry that his policy might make China race faster on AI?",
-          "a": "He said a US lead would let democracies set terms for using powerful AI, even if the technology were shared widely. TIME had asked how Beijing might respond if it saw his policy as a threat. Amodei said his aim was to prevent severe repression. He gave no forecast of how Beijing would respond.",
+          "a": "He gave no forecast. He told TIME he wanted democracies to set terms for sharing powerful AI so they could prevent severe repression.",
           "for": "international",
           "source_id": "time-amodei-interview-dec-2026",
           "locator": "TIME asks about Beijing’s incentives and Amodei explains why he wants democracies to set terms",
@@ -21040,10 +21081,23 @@
       "questions_add": [
         {
           "q": "Is China proposing rules for developing models as well as offering them?",
-          "a": "Yes. The first-reading account describes risk management throughout development and use. How the special rules would apply to internal training at a frontier lab remains open.",
+          "a": "Yes. The first reading covers risks throughout development and use. How the rules would apply to internal training remains open.",
           "for": "",
           "source_id": "china-ai-law-reading",
           "locator": "First reading, scope of the six chapters and liability"
+        },
+        {
+          "q": "Why would a law about exports change the debate over US safety rules?",
+          "a": "A month of extra testing in the US gives a Chinese lab a month to catch up. Amodei thinks restricting its access to chips could buy that month back.",
+          "for": "international",
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 3, the dilemma for democracies",
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "General points, fourth point on the cost of domestic rules"
+            }
+          ]
         }
       ],
       "notes_first": [
@@ -21273,7 +21327,7 @@
       "questions": [
         {
           "q": "Why does Amodei want better security at Anthropic before it trains a stronger Claude?",
-          "a": "Amodei says a stronger Claude would be more valuable to someone who stole it, and could also help Anthropic defend its systems. He wants Anthropic to improve security with its current models, then train a stronger model and use it to improve security again.",
+          "a": "A stronger Claude could help secure the lab, but it would also be worth more to a thief. Amodei wants to improve security with today’s models first.",
           "for": "security",
           "source_id": "time-amodei-interview-dec-2026",
           "locator": "Amodei explains how greater capability improves defence and makes the next model more valuable to steal",
@@ -21284,14 +21338,14 @@
         },
         {
           "q": "Has a Chinese AI developer given up some capability for safety?",
-          "a": "Yes, Moonshot says it has. It removed cybersecurity-related training data from Kimi K3.1 Pro for safety. It reported a lower score on its own cyber test after removing the data.",
+          "a": "Moonshot says it removed some cyber training data from Kimi K3.1 Pro for safety. Its score on an internal cyber test fell.",
           "for": "",
           "source_id": "s-a414001e9e",
           "locator": "Cybersecurity section, filtered and unfiltered xdev-bench-hard comparison"
         },
         {
           "q": "Under Amodei’s plan, how would an AI lab know when it could go ahead with a model?",
-          "a": "It could begin training or deployment once it met the requirements that apply to that model. Amodei would have a regulator set those protection requirements for different levels of model ability.",
+          "a": "The regulator would set requirements for each level of ability. A lab could train or deploy once it met them.",
           "for": "policy",
           "source_id": "amodei-part-2",
           "locator": "Proposed Principles for AI Legislation, points 4 and 5"
@@ -21322,7 +21376,7 @@
       "questions_add": [
         {
           "q": "How many militaries does Anthropic supply?",
-          "a": "Amodei gave no number when TIME asked. He said Anthropic generally sells to democracies and excludes authoritarian governments. He said the company also considers how its technology would be used, including in the US.",
+          "a": "Amodei gave TIME no number. He said Anthropic generally supplies democracies, excludes authoritarian governments and considers the intended use even in the US.",
           "for": "",
           "source_id": "time-amodei-interview-dec-2026",
           "locator": "TIME asks about military customers; Amodei describes Anthropic’s sales and use policy",
@@ -21333,11 +21387,24 @@
         },
         {
           "q": "Who could use Model 7 when Anthropic published its December risk update?",
-          "a": "Only some Anthropic staff could. The company said it had no plans to release Model 7 publicly. Its report treats misuse through a product as an extra concern for models that customers can use. It still considers whether someone could gain access to the internal model or its weights.",
+          "a": "Only selected staff. Anthropic planned no public release. That limits misuse by customers, though someone could still try to steal the model.",
           "for": "security",
           "source_id": "anthropic-dec10-rd-update",
           "locator": "§3.1, p. 18 and footnote 9, product access; §6.1.2, pp. 34–35, internal deployment and release plans",
           "pdf_page": 18
+        },
+        {
+          "q": "What does Amodei want to do with the time he hopes to gain?",
+          "a": "He wants to build more carefully and negotiate with China from a stronger position. On 2 January he also urged sceptics to reconsider US safety laws.",
+          "for": "policy",
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 4, the case for stronger safety laws at home",
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "General points, fourth point, safety and negotiating uses of a lead"
+            }
+          ]
         }
       ],
       "check": {
@@ -21435,42 +21502,42 @@
       "questions": [
         {
           "q": "Why does the US restrict China’s remote use of AI chips in other countries?",
-          "a": "A company can rent computing abroad without importing the chips. A November US rule requires licences for certain chip exports or transfers. It applies when the supplier knows the computing will exceed a specified threshold and benefit a company based in a covered destination, including China. Companies whose ultimate parent is based there are covered too.",
+          "a": "Buyers can rent chips abroad. A November rule covers certain transfers if the supplier knows the computing will exceed a threshold and benefit a firm based in a covered country such as China, or a firm whose ultimate parent is based there.",
           "for": "",
           "source_id": "ref-2026-23529-htm-c57d4b0448",
           "locator": "91 FR 74969, §744.24(a)(1), (c) and (e), licensing and authorisation for qualifying data-centre use"
         },
         {
           "q": "What does distilling an AI model copy?",
-          "a": "It copies some of what the model can do. A second model learns from the first model’s answers or explanations. Anthropic distinguishes permitted training from unauthorised access.",
+          "a": "A second model learns abilities from the first model’s answers. Anthropic distinguishes permitted training from unauthorised access.",
           "for": "technical",
           "source_id": "s-8adad4823a",
           "locator": "Opening paragraphs, definitions of legitimate distillation and unauthorised campaigns"
         },
         {
           "q": "Why protect a finished AI model from theft if the thief still needs chips to run it?",
-          "a": "Running the copy can take far less computing than training a model from scratch, and the original provider’s account restrictions no longer apply. Someone with a copy would still need suitable computers and the model design.",
+          "a": "Running a copy can be far cheaper than training it. A thief with the right computers and model design could bypass the provider’s account restrictions.",
           "for": "security",
           "source_id": "s-3d7800e659",
           "locator": "Chapter 2, Scope, printed p. 5: prerequisites for using stolen weights"
         },
         {
           "q": "Can better AI algorithms make chip restrictions irrelevant?",
-          "a": "Not by themselves, on Amodei’s account. A better method can reduce the computing needed for a task. If both labs adopt it, the lab with more chips can also train stronger models. Which lab benefits more depends in part on whether it can substitute other hardware.",
+          "a": "Amodei doubts it. If both labs learn to do more with each chip, having more chips still helps. Much depends on what other hardware each lab can use.",
           "for": "technical",
           "source_id": "s-7deb803c5f",
           "locator": "Three Dynamics of AI Development, Shifting the curve. Export Controls"
         },
         {
-          "q": "Do US export controls allow any AI chip sales to China?",
-          "a": "Yes, some can go ahead with a licence. In January 2026 the US Commerce Department moved qualifying applications to export certain chips, including Nvidia H200s, to China or Macau to case-by-case review. Applicants had to satisfy conditions on matters including US supply, the recipient’s security and independent chip testing.",
+          "q": "Does the new law ban every sale of US AI chips to China?",
+          "a": "No. The US must refuse licences for restricted chips going to an entity in China. Other sales can qualify, depending on US supply, the buyer and its parent company.",
           "for": "law",
-          "source_id": "s-c78a7a7f49",
-          "locator": "91 FR 1684, §742.6(b)(10)(iii)(A)(1) and supplement 2 to part 748, paragraph (dd)"
+          "source_id": "s-6088-enrolled",
+          "locator": "§2, new §1758A(a)–(b) and (d)–(g), licences, notice and restrictions"
         },
         {
           "q": "What does NVIDIA’s Jensen Huang want from US policy on AI chips?",
-          "a": "Huang wants the US to get the most advanced chips first and have more of them than any other country. He also wants US technology in AI infrastructure worldwide. He said NVIDIA must follow US policy.",
+          "a": "He wants the US to get the best chips first and have more than any rival. He also wants companies worldwide to build on US technology.",
           "for": "international",
           "source_id": "cnn-huang-hearing-dec-2026",
           "clip": {
@@ -21481,7 +21548,7 @@
         },
         {
           "q": "What does Jensen Huang say NVIDIA does to prevent illegal chip exports?",
-          "a": "Huang told senators that NVIDIA reviews sales and set up a board committee on national security and export controls. He said it would share information with US officials, and that industry and government must cooperate to prevent illegal diversion.",
+          "a": "Huang told senators NVIDIA reviews sales, set up a board committee on export controls and would share information with US officials.",
           "for": "policy",
           "source_id": "cnn-huang-hearing-dec-2026",
           "locator": "opening statement, trade compliance, board oversight and government cooperation",
@@ -21502,7 +21569,7 @@
         },
         {
           "sentence_id": "geopolitical-buffer.s06",
-          "how": "Amodei names three bills in Congress that would strengthen the controls on chips and chipmaking equipment in his plan."
+          "how": "The three proposals Amodei names here became law together on 2 January 2027."
         },
         {
           "sentence_id": "oa-competition.s03",
@@ -21512,7 +21579,7 @@
       "questions_add": [
         {
           "q": "How did Amodei justify doing business with NVIDIA while calling for tighter chip controls?",
-          "a": "Amodei said companies can trade even when they disagree about policy or conduct. When TIME pointed to Anthropic’s rules for its own customers, he said those rules target harmful uses of its AI products.",
+          "a": "He told TIME that companies can trade while disagreeing on policy. He said Anthropic restricts what customers can do with its AI to prevent harmful uses.",
           "for": "international",
           "source_id": "time-amodei-interview-dec-2026",
           "locator": "NVIDIA investment, business relationships and restrictions on use",
@@ -21523,7 +21590,7 @@
         },
         {
           "q": "Did Google say someone stole Gemini’s weights?",
-          "a": "Google reported copied code from two versions of Gemini 4. The weights are the numbers the model learned during training. Neither Google’s announcement nor Alphabet’s filing specifies whether the material included them.",
+          "a": "Google reported copied code from two versions of Gemini 4. Neither Google nor Alphabet said whether that included the weights, the numbers the model learned in training.",
           "for": "",
           "source_id": "google-gemini-disclosure",
           "locator": "First two paragraphs, the two versions of Gemini 4 and what Google found",
@@ -21533,11 +21600,24 @@
               "locator": "Item 1.05, Material Cybersecurity Incidents, both paragraphs"
             }
           ]
+        },
+        {
+          "q": "Were 660,000 chips smuggled into China?",
+          "a": "Epoch AI estimates about 466,000 chips of different kinds through 2025. Together they had the computing power of 660,000 H100s, roughly a third of China’s estimated total for AI.",
+          "for": "technical",
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 2, chip sales, smuggling and allied equipment suppliers",
+          "also": [
+            {
+              "source_id": "s-a91e092b10",
+              "locator": "Key takeaways and comparison with CNAS and ChinaTalk, Chip count table, cumulative row"
+            }
+          ]
         }
       ],
       "check": {
         "q": "Why block remote access to data centres as well as chip exports?",
-        "a": "Because a company can use chips in a data centre abroad without importing any. A limit on shipping hardware wouldn’t stop that. Amodei wants both blocked, along with better security for model weights and research methods, and a crackdown on distillation.",
+        "a": "A company can rent computing power without importing a single chip. Amodei wants to block both routes.",
         "note_ids": [
           "geopolitical-buffer.s04#dec1",
           "geopolitical-buffer.s04#r8-2"
@@ -21576,33 +21656,33 @@
       ]
     },
     "geopolitical-buffer.s05": {
-      "commentary": "The buffer is the time between comparable capabilities appearing in US and rival models. Amodei expects stronger controls and security to lengthen it. He wants labs to spend part of it testing and protecting their models. He thinks a wider lead could also give the US more leverage in safety talks with China. The time gained would depend on enforcement and on how rivals respond. The Institute for Progress projected 6.6 extra months by the end of 2027 under its own measures. Those include restricting remote computing and countering the unauthorised copying of US models from their outputs.",
+      "commentary": "The buffer is the time it takes a rival to match a US model’s capabilities. Amodei wants labs to use part of a longer lead to test and protect their models. He also thinks it would give the US more leverage in safety talks with China. On 2 January he made the case to people worried about losing that lead. If the chip controls work, he argued, the US can afford stricter safety laws at home. The Institute for Progress projected a gain of 6.6 months by the end of 2027 under its own set of policies.",
       "cites": [
         {
           "start": 0,
-          "end": 88,
-          "quote": "The buffer is the time between comparable capabilities appearing in US and rival models.",
+          "end": 75,
+          "quote": "The buffer is the time it takes a rival to match a US model’s capabilities.",
           "source_id": "s-25993d15da",
           "locator": "Appendix 1, method for estimating the capability lag with released models"
         },
         {
-          "start": 89,
-          "end": 309,
-          "quote": "Amodei expects stronger controls and security to lengthen it. He wants labs to spend part of it testing and protecting their models. He thinks a wider lead could also give the US more leverage in safety talks with China.",
+          "start": 76,
+          "end": 234,
+          "quote": "Amodei wants labs to use part of a longer lead to test and protect their models. He also thinks it would give the US more leverage in safety talks with China.",
           "source_id": "amodei-part-2",
           "locator": "General points, fourth point, safety and negotiating uses of a lead"
         },
         {
-          "start": 361,
-          "end": 380,
-          "quote": "how rivals respond.",
-          "source_id": "s-76712ee985",
-          "locator": "Abstract and Introduction, firms’ response to prior US export controls"
+          "start": 235,
+          "end": 392,
+          "quote": "On 2 January he made the case to people worried about losing that lead. If the chip controls work, he argued, the US can afford stricter safety laws at home.",
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 4, the case for stronger safety laws at home"
         },
         {
-          "start": 381,
-          "end": 593,
-          "quote": "The Institute for Progress projected 6.6 extra months by the end of 2027 under its own measures. Those include restricting remote computing and countering the unauthorised copying of US models from their outputs.",
+          "start": 393,
+          "end": 500,
+          "quote": "The Institute for Progress projected a gain of 6.6 months by the end of 2027 under its own set of policies.",
           "source_id": "s-25993d15da",
           "locator": "Executive summary, policy package and 2027 estimate, and Appendix 2, assumptions"
         }
@@ -21610,49 +21690,55 @@
       "questions": [
         {
           "q": "How do researchers measure the US lead over China in AI?",
-          "a": "The Institute for Progress compared when US and Chinese developers released models with similar test scores. It counts the gap in months. The estimate changes with the tests and models included.",
+          "a": "The Institute for Progress counts the months between US and Chinese releases with similar scores. The answer depends on the tests and models chosen.",
           "for": "",
           "source_id": "s-25993d15da",
           "locator": "How big is the US-China AI capabilities gap?. Appendix 1"
         },
         {
           "q": "Can US export controls push Chinese firms to innovate more?",
-          "a": "Yes, one study found that they did. Liu and coauthors studied Chinese industrial firms affected by US controls in 2007, comparing them with firms importing products excluded from the restrictions. Affected firms imported less controlled technology and filed more patents.",
+          "a": "Liu and colleagues compared Chinese firms affected by US controls in 2007 with firms importing exempt products. The affected firms imported less controlled technology and filed more patents.",
           "for": "economics",
           "source_id": "s-76712ee985",
           "locator": "Section 4, Tables 1–2. Section 4.1, matched-sample checks"
         },
         {
           "q": "How much could the Institute for Progress’s policies add to the US lead over China in AI?",
-          "a": "They could add about 6.6 months by the end of 2027, the institute estimates. Its authors assume the controls work as modelled. They also assume that US and Chinese developers can get the same results from the same algorithms and amount of computing.",
+          "a": "About 6.6 months by the end of 2027, assuming the controls work as expected and both sides use computing power equally efficiently.",
           "for": "policy",
           "source_id": "s-25993d15da",
           "locator": "Executive summary, policy estimate. Appendix 2, assumptions and distillation calibration"
         },
         {
           "q": "Why would China negotiate on AI while it is behind the US?",
-          "a": "It would need its own reason to accept the terms. Amodei hopes a US lead would strengthen the US position in talks. Both governments would also need a way to judge whether the other was following a deal. His September essay raises the risk of each suspecting the other of developing models in secret.",
+          "a": "A US lead might help Washington set terms. China would still need a reason to agree. Amodei worries that each side could suspect the other of training in secret.",
           "for": "international",
           "source_id": "pace-frontier-part-1",
           "locator": "Pacing Within Democracies, final paragraph. Global Pacing, opening discussion of reciprocal verification"
         },
         {
           "q": "Who loses money when the US blocks technology exports to China?",
-          "a": "Some US suppliers do, according to one study. Crosignani and colleagues found that suppliers affected by earlier controls struggled to replace Chinese buyers. Profitability and employment fell at those suppliers. The study doesn’t measure the value of any security gains.",
+          "a": "Crosignani and colleagues found US suppliers struggled to replace Chinese customers. Profitability and employment fell. The study didn’t value any security gains.",
           "for": "business",
           "source_id": "s-f2307f9657",
           "locator": "Abstract and introduction. Firm outcomes and customer replacement analysis"
         },
         {
-          "q": "Does the forecast of a 6.6-month gain in the US AI lead cover the bills Amodei supports?",
-          "a": "No. The Institute for Progress modelled its own package, which included limits on remote access to computing and measures against unauthorised distillation. Its 6.6-month figure is the projected effect of that whole package. Amodei asks Congress to pass three bills on chips and chipmaking equipment.",
+          "q": "Will the chip law add 6.6 months to the US lead?",
+          "a": "That October forecast covered the Institute for Progress’s own proposals. Some overlap with S. 6088, including limits on rented computing power. The authors didn’t model the law Congress passed.",
           "for": "policy",
           "source_id": "s-25993d15da",
-          "locator": "Executive summary, proposed policy package and 6.6 months of additional lead; Appendix 2, model assumptions"
+          "locator": "Executive summary, proposed policy package and 6.6 months of additional lead; Appendix 2, model assumptions",
+          "also": [
+            {
+              "source_id": "s-6088-enrolled",
+              "locator": "§2, new §1758A(f), and §6, remote access and distillation"
+            }
+          ]
         },
         {
           "q": "Does Amodei want to keep powerful AI away from China for good?",
-          "a": "No, he says everyone should ultimately benefit from powerful AI. In his account, a lead would let democracies choose whether to share the technology and attach conditions on its use. He raised blocking access for authoritarian governments if circumstances warranted it, and said elected representatives should decide.",
+          "a": "No. He wants everyone to benefit eventually. He’d let elected officials decide when to share AI, what terms to set and whether to exclude authoritarian governments.",
           "for": "",
           "source_id": "time-amodei-interview-dec-2026",
           "locator": "what a lead might let democracies decide, and who should decide it",
@@ -21665,7 +21751,7 @@
       "questions_add": [
         {
           "q": "Why didn’t Model 7 trigger Anthropic’s pledge to delay a highly capable model?",
-          "a": "The pledge also requires clear evidence that no rival will soon have a model at that level, and Anthropic said it lacked that evidence. It could not check its estimate of what other labs had in private. Anthropic did classify Model 7 as highly capable under its Responsible Scaling Policy.",
+          "a": "Model 7 qualified as highly capable. The pledge also requires clear evidence that no rival will soon match it. Anthropic couldn’t verify what rivals had in private.",
           "for": "policy",
           "source_id": "anthropic-dec10-rd-update",
           "locator": "§6.1, p. 33, Model 7 classification; §6.1.1.2, p. 34, scenario ‘Anthropic in the lead’ and the company’s judgment",
@@ -21673,7 +21759,7 @@
         },
         {
           "q": "How could the US and China check that each was keeping to a limit on AI?",
-          "a": "Amodei asks whether countries could use satellites to check a limit on the size of new data centres. He describes the work as preliminary. Even if observers could measure a building, they would still have to establish what computing went on inside.",
+          "a": "Amodei suggests measuring new data centres from orbit. He calls the work preliminary. A building’s size alone won’t reveal what runs inside.",
           "for": "",
           "source_id": "amodei-60-minutes-extended",
           "locator": "Amodei explains why he wants a lead before negotiating with China",
@@ -21694,7 +21780,7 @@
         },
         {
           "q": "What evidence would change Piper’s mind about the value of a lead?",
-          "a": "Piper said she would probably reconsider if no weights were stolen in this incident or over the next six months. She allowed for the possibility that other stolen material could be enough to close the gap. Amodei also worries about the research behind a model.",
+          "a": "Piper said she’d probably reconsider if no weights were stolen in this incident or over the next six months. Other stolen research might still close the gap.",
           "for": "",
           "source_id": "piper-weights",
           "locator": "Reply to Riley Goodside, 31 December at 00:28 UTC, six months and other kinds of theft",
@@ -21711,14 +21797,14 @@
         },
         {
           "q": "Are laptop models eleven months behind today?",
-          "a": "That is a historical average. Epoch’s fitted gap for December was 16.2 months on its index. The numbers do not date the arrival of any one skill.",
+          "a": "Eleven months was the historical average. Epoch estimated 16.2 months in December across its index. Individual skills vary.",
           "for": "",
           "source_id": "epoch-laptop-gap",
           "locator": "Trend estimates, under 40 billion parameters, average and December gaps"
         },
         {
           "q": "Was the new DeepSeek model trained entirely on Chinese hardware?",
-          "a": "DeepSeek says the V4.1 Flash line used both NVIDIA chips and Ascend 950DT processors. It gives no breakdown. The December update also became available through Cloudflare.",
+          "a": "DeepSeek reports using both NVIDIA chips and Ascend 950DT processors for V4.1 Flash. It gives no breakdown.",
           "for": "",
           "source_id": "deepseek-december",
           "locator": "14 December entry, joint training and update",
@@ -21728,11 +21814,28 @@
               "locator": "Availability and 28 December change of default"
             }
           ]
+        },
+        {
+          "q": "How would we know whether the law bought time?",
+          "a": "Could a lab rent chips abroad or use other hardware? The test is how much later it matches a US model than it would have without the controls. Sales alone can’t tell us.",
+          "for": "technical",
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 3, the risk of losing a lead while taking more time for safety",
+          "also": [
+            {
+              "source_id": "s-6088-enrolled",
+              "locator": "§2, new §1758A(f)(1)–(2), licensing rules for access over a network"
+            },
+            {
+              "source_id": "s-25993d15da",
+              "locator": "Appendix 1, method for estimating the capability lag with released models"
+            }
+          ]
         }
       ],
       "check": {
         "q": "Is 6.6 months the size of the US lead?",
-        "a": "No. It’s the extra time the Institute for Progress projected that its own measures would add by the end of 2027, compared with going without them. The lead the US already has must be estimated separately.",
+        "a": "No. It’s how much longer the Institute for Progress thinks its policies could make the lead by the end of 2027.",
         "note_ids": [
           "geopolitical-buffer.s05#19",
           "geopolitical-buffer.s05#3"
@@ -21754,6 +21857,13 @@
           ]
         },
         {
+          "point": "Amodei argues",
+          "text": "the new controls give the US room for stronger safety laws at home.",
+          "cites": [
+            2
+          ]
+        },
+        {
           "point": "The Institute for Progress",
           "text": "projected a buffer 6.6 months longer by the end of 2027 under its own set of policies.",
           "cites": [
@@ -21762,84 +21872,79 @@
         }
       ],
       "notes_first": [
+        "geopolitical-buffer.s05#safety-laws",
         "geopolitical-buffer.s05#cost-of-protection"
       ]
     },
     "geopolitical-buffer.s06": {
-      "commentary": "MATCH would tighten rules on chipmaking equipment and seek matching controls from allies. AI OVERWATCH would let Congress review certain export licences before approval. Chip Security would help officials check where exported chips end up. Amodei wanted all three in the annual defence bill. The House text released on 8 December had revised versions, with 15 days’ notice to congressional committees for certain licences. The House rejected that bill on 16 December. On 20 December the Senate passed a separate bill, S. 6088, combining the three. The House passed the same text by 331 votes to 0 on 21 December. On 27 December Trump said he would let it proceed without signing it. CBS expected it to become law on 1 January 2027.",
+      "commentary": "The House rejected the defence bill that carried versions of all three proposals. The Senate then combined them in a separate bill, S. 6088. The House passed it by 331 votes to 0 on 21 December. It became law on 2 January 2027 without Trump’s signature. Under AI OVERWATCH, the US must refuse licences for the most restricted chips if the buyer is in China. For other covered chips, two congressional committees get at least 15 days’ notice before approval. MATCH directs US officials to seek similar limits from allies on selling and servicing chipmaking equipment. Chip Security gives the Commerce Department a year to require feasible checks for smuggling on covered exports.",
       "cites": [
         {
           "start": 0,
-          "end": 89,
-          "quote": "MATCH would tighten rules on chipmaking equipment and seek matching controls from allies.",
-          "source_id": "ref-bills-1198170ansih-u1-pdf-ff92827a3e",
-          "locator": "House committee substitute, section 2(6) and section 3(e)–(g)"
-        },
-        {
-          "start": 90,
-          "end": 169,
-          "quote": "AI OVERWATCH would let Congress review certain export licences before approval.",
-          "source_id": "ref-bills-119-6875-m001199-amdt-106-u5-pdf-40a80df450",
-          "locator": "House committee substitute, section 2, proposed §1758A(c)"
-        },
-        {
-          "start": 170,
-          "end": 239,
-          "quote": "Chip Security would help officials check where exported chips end up.",
-          "source_id": "ref-bills-1193447ansih-u2-pdf-9f15f52374",
-          "locator": "House committee substitute, sections 3(2), 4 and 6"
-        },
-        {
-          "start": 292,
-          "end": 422,
-          "quote": "The House text released on 8 December had revised versions, with 15 days’ notice to congressional committees for certain licences.",
-          "source_id": "house-ndaa-dec-8-text",
-          "locator": "Title CIII §§10306, 10321 and 10323, especially §10321, proposed §1758A(b), printed p. 3844"
-        },
-        {
-          "start": 423,
-          "end": 467,
-          "quote": "The House rejected that bill on 16 December.",
+          "end": 81,
+          "quote": "The House rejected the defence bill that carried versions of all three proposals.",
           "source_id": "house-rejects-ndaa-passage",
           "locator": "Roll Call 366, motion to suspend the rules and pass, 205 to 216"
         },
         {
-          "start": 468,
-          "end": 547,
-          "quote": "On 20 December the Senate passed a separate bill, S. 6088, combining the three.",
+          "start": 82,
+          "end": 140,
+          "quote": "The Senate then combined them in a separate bill, S. 6088.",
           "source_id": "senate-passes-export-controls-modernization-2026-12-20",
           "locator": "Passage of S. 6088, Export Controls Modernization Act of 2026"
         },
         {
-          "start": 548,
-          "end": 612,
-          "quote": "The House passed the same text by 331 votes to 0 on 21 December.",
+          "start": 141,
+          "end": 194,
+          "quote": "The House passed it by 331 votes to 0 on 21 December.",
           "source_id": "house-passes-s-6088",
           "locator": "Roll Call 382, motion to suspend the rules and pass, 331 to 0"
         },
         {
-          "start": 613,
-          "end": 731,
-          "quote": "On 27 December Trump said he would let it proceed without signing it. CBS expected it to become law on 1 January 2027.",
-          "source_id": "chip-bill-presidential-decision",
-          "locator": "Opening paragraphs, the President’s 27 December statement and expected date of enactment"
+          "start": 195,
+          "end": 253,
+          "quote": "It became law on 2 January 2027 without Trump’s signature.",
+          "source_id": "reuters-chip-law",
+          "locator": "First two paragraphs, the 1 January deadline and enactment on Saturday"
+        },
+        {
+          "start": 254,
+          "end": 457,
+          "quote": "Under AI OVERWATCH, the US must refuse licences for the most restricted chips if the buyer is in China. For other covered chips, two congressional committees get at least 15 days’ notice before approval.",
+          "source_id": "s-6088-enrolled",
+          "locator": "§2, new §1758A(a)–(b) and (d)–(g), licences, notice and restrictions"
+        },
+        {
+          "start": 458,
+          "end": 566,
+          "quote": "MATCH directs US officials to seek similar limits from allies on selling and servicing chipmaking equipment.",
+          "source_id": "s-6088-enrolled",
+          "locator": "§3(b)–(c), coordination with allied suppliers and controls on equipment and servicing"
+        },
+        {
+          "start": 567,
+          "end": 678,
+          "quote": "Chip Security gives the Commerce Department a year to require feasible checks for smuggling on covered exports.",
+          "source_id": "s-6088-enrolled",
+          "locator": "§4(c)–(e), limits on requirements, assessment and deadlines for rules"
         }
       ],
       "connects": [
         {
           "sentence_id": "geopolitical-buffer.s04",
-          "how": "These three bills would put into law part of the plan Amodei sets out, the limits on chips and chipmaking equipment."
+          "how": "Even if a lab can’t import chips, it might rent them abroad. Amodei wants to close both routes."
         },
         {
           "sentence_id": "geopolitical-buffer.s05",
-          "how": "Amodei says what he wants the controls to achieve, a longer US lead that labs can partly spend on building more carefully."
+          "how": "Amodei wants to use part of a longer lead to build AI more carefully."
         },
         {
           "sentence_id": "oa-competition.s05",
-          "how": "OpenAI calls for competition alongside common standards, and on 20 November it endorsed these three bills in a separate statement."
+          "how": "OpenAI backed all three bills on 20 November, ten days before its essay."
         }
       ],
       "notes_first": [
+        "geopolitical-buffer.s06#enacted",
         "geopolitical-buffer.s06#unsigned",
         "geopolitical-buffer.s06#dec1",
         "geopolitical-buffer.s06#r8-1",
@@ -21848,43 +21953,49 @@
       ],
       "questions": [
         {
-          "q": "Why does the MATCH bill on chipmaking equipment need cooperation from US allies?",
-          "a": "Without it, buyers can turn to toolmakers in another country that sell comparable equipment. Under the standalone House bill, the US would seek matching rules from allied governments. If they fail to agree, it would extend US restrictions to specified foreign tools.",
+          "q": "Why does MATCH cover servicing a machine that a factory already owns?",
+          "a": "Servicing can keep old machines running for years. Section 3 directs US officials to ask allies to require licences for work on certain machines at specified factories.",
           "for": "international",
-          "source_id": "ref-bills-1198170ansih-u1-pdf-ff92827a3e",
-          "locator": "House committee substitute, section 2(6) and section 3(e)–(g)"
+          "source_id": "s-6088-enrolled",
+          "locator": "§3(b)–(c), coordination with allied suppliers and controls on equipment and servicing"
         },
         {
           "q": "Why does the Dutch prime minister object to US limits on chipmaking equipment?",
-          "a": "Rob Jetten supports coordinated controls and objects to US law reaching directly into European companies. He says wider restrictions could leave the Dutch toolmaker ASML with less money to develop better machines. They could also give Chinese buyers more reason to find substitutes.",
+          "a": "Rob Jetten favours joint controls. He fears US rules imposed on European firms could leave ASML less to invest and encourage Chinese buyers to seek substitutes.",
           "for": "international",
           "source_id": "ref-letterlijke-tekst-persconferentie-na-ministerra-e87cd8faf4",
           "locator": "27 November press conference, opening ASML exchange and discussion of innovation"
         },
         {
-          "q": "Could Congress block a chip export under the AI OVERWATCH bill?",
-          "a": "Yes, under the House committee’s standalone text. Congress could enact a joint resolution to block a covered transfer. The Commerce Department would normally send the application and proposed licence to the designated committees at least 30 days before approval.",
+          "q": "Does AI OVERWATCH give Congress a veto over individual sales?",
+          "a": "No. The House proposal let Congress block a sale by joint resolution. The law kept advance notice but dropped that procedure.",
           "for": "law",
-          "source_id": "ref-bills-119-6875-m001199-amdt-106-u5-pdf-40a80df450",
-          "locator": "H.R. 6875, House committee substitute, section 2, proposed §1758A(c)(1)–(3), printed pp. 9–14"
+          "source_id": "s-6088-enrolled",
+          "locator": "§2, new §1758A(a)–(b) and (d)–(g), licences, notice and restrictions",
+          "also": [
+            {
+              "source_id": "ref-bills-119-6875-m001199-amdt-106-u5-pdf-40a80df450",
+              "locator": "H.R. 6875, House committee substitute, section 2, proposed §1758A(c)(1)–(3), printed pp. 9–14"
+            }
+          ]
         },
         {
-          "q": "Would the Chip Security bill put a remote kill switch in AI chips?",
-          "a": "No. The standalone House bill does not require kill switches, measures that impair the chips, or location checks that need physical changes to the hardware. It would allow inspections, inventories and technical checks.",
+          "q": "Does Chip Security require a remote kill switch?",
+          "a": "No. Section 4 doesn’t direct officials to require anything that impairs a chip or a location check that needs hardware changes.",
           "for": "technical",
-          "source_id": "ref-bills-1193447ansih-u2-pdf-9f15f52374",
-          "locator": "House committee substitute, section 3(2) and section 4(1)–(2)"
+          "source_id": "s-6088-enrolled",
+          "locator": "§4(c)–(e), limits on requirements, assessment and deadlines for rules"
         },
         {
           "q": "Does OpenAI also support the MATCH, AI OVERWATCH and Chip Security bills?",
-          "a": "Yes. OpenAI endorsed all three in a policy statement on 20 November. It argued that a lead could give developers more time to test safeguards before release.",
+          "a": "Yes. On 20 November OpenAI argued that a lead could give labs time to test safeguards before release.",
           "for": "",
           "source_id": "s-bab9b9b98c",
           "locator": "The national security implications of adversarial distillation, final two paragraphs"
         },
         {
           "q": "What did the December House defence bill propose for chipmaking equipment?",
-          "a": "It would have required licences for some servicing of covered equipment already installed at specified factories, after first seeking coordination with allies. The House rejected the bill on 16 December 2026. Another bill, S. 6088, also covers servicing equipment at such factories. Congress passed it on 21 December.",
+          "a": "It sought allied agreement on licences for servicing some machines already in use. The House rejected that bill on 16 December. Section 3 of S. 6088 also covers servicing.",
           "source_id": "house-ndaa-dec-8-text",
           "locator": "H.R. 11244, § 10323(b)–(c), covered servicing and coordination with allies",
           "for": "law",
@@ -21896,88 +22007,76 @@
             {
               "source_id": "s-6088-senate-text",
               "locator": "Section 3, servicing of covered equipment"
-            },
-            {
-              "source_id": "house-passes-s-6088",
-              "locator": "Roll Call 382, motion to suspend the rules and pass, 331 to 0"
             }
           ]
         },
         {
-          "q": "How much notice would Congress get before the US approved a chip export licence?",
-          "a": "It would get at least 15 days under S. 6088, which Congress passed on 21 December 2026. The House defence bill rejected on 16 December set the same period. The separate OVERWATCH bill specified 30 days.",
+          "q": "Who sees a proposed chip licence before the US approves it?",
+          "a": "House Foreign Affairs and Senate Banking must get the application and proposed licence at least 15 days before approval for covered sales. The earlier proposal generally allowed 30 days.",
           "for": "law",
-          "source_id": "s-6088-senate-text",
-          "locator": "Section 2, 15 days’ notice to two congressional committees",
+          "source_id": "s-6088-enrolled",
+          "locator": "§2, new §1758A(a)–(b) and (d)–(g), licences, notice and restrictions",
           "also": [
             {
-              "source_id": "house-passes-s-6088",
-              "locator": "Roll Call 382, motion to suspend the rules and pass, 331 to 0"
-            },
-            {
-              "source_id": "house-ndaa-dec-8-text",
-              "locator": "H.R. 11244, § 10321, congressional notification"
-            },
-            {
-              "source_id": "house-rejects-ndaa-passage",
-              "locator": "Roll Call 366, motion to suspend the rules and pass, 205 to 216"
+              "source_id": "ref-bills-119-6875-m001199-amdt-106-u5-pdf-40a80df450",
+              "locator": "H.R. 6875, House committee substitute, section 2, proposed §1758A(c)(1)–(3), printed pp. 9–14"
             }
           ]
         },
         {
           "q": "Why did the Dutch House object to US controls on servicing chipmaking machines?",
-          "a": "The Dutch House said restrictions imposed by the US alone could limit what Dutch suppliers can sell or service. Its committee said the two countries shared the security concern and called for coordination.",
+          "a": "Dutch MPs wanted joint action. They shared the US concern but feared Washington alone would decide what Dutch firms could sell or service.",
           "source_id": "dutch-house-match-letter-2026-12-02",
           "locator": "Committee letter, PDF pp. 1–2, and motion adopted December 1, PDF p. 3",
           "for": "law"
         }
       ],
       "check": {
-        "q": "Where did the chip bill stand on 31 December?",
-        "a": "Both chambers had passed S. 6088. Trump said he would let the bill go forward without signing it. As of 30 December CBS expected it to become law on 1 January 2027.",
+        "q": "Did Congress pass the three measures the way Amodei asked?",
+        "a": "He got versions of all three measures in a separate law. Congress took that route after the House rejected the defence bill.",
         "note_ids": [
-          "geopolitical-buffer.s06#unsigned",
-          "geopolitical-buffer.s06#r8-2",
-          "geopolitical-buffer.s06#32",
-          "geopolitical-buffer.s06#r8-3"
+          "geopolitical-buffer.s06#enacted",
+          "geopolitical-buffer.s06#dec1",
+          "geopolitical-buffer.s06#unsigned"
         ]
       },
       "bullets": [
         {
-          "point": "MATCH",
-          "text": "would tighten rules on chipmaking equipment and seek matching controls from allies.",
+          "point": "The three proposals",
+          "text": "became law together on 2 January 2027 in a separate bill, S. 6088.",
           "cites": [
-            0
+            0,
+            1,
+            2,
+            3
           ]
         },
         {
           "point": "AI OVERWATCH",
-          "text": "would let Congress review certain export licences before approval.",
+          "text": "bars some chip sales to China and gives Congress advance notice of others.",
           "cites": [
-            1
+            4
+          ]
+        },
+        {
+          "point": "MATCH",
+          "text": "asks allies to restrict sales and servicing of chipmaking equipment too.",
+          "cites": [
+            5
           ]
         },
         {
           "point": "Chip Security",
-          "text": "would help officials check where exported chips end up.",
+          "text": "gives US officials a year to require feasible checks for smuggling.",
           "cites": [
-            2
-          ]
-        },
-        {
-          "point": "The Senate and the House",
-          "text": "passed S. 6088. Trump said he would let it proceed unsigned.",
-          "cites": [
-            5,
-            6,
-            7
+            6
           ]
         }
       ],
       "questions_add": [
         {
-          "q": "Would the chip bill impose the research limit Amodei described on 30 December?",
-          "a": "No. S. 6088 concerns chip exports, access to computing resources abroad and certain efforts to copy models, among other matters. Amodei describes a different rule for a lab doing AI research. Its security would affect how much computing power it could use.",
+          "q": "Does the chip law impose the research limit Amodei proposed on 30 December?",
+          "a": "No. His proposal would tie a lab’s computing allowance to how well it protects its research. S. 6088 sets no such test.",
           "for": "law",
           "source_id": "amodei-security",
           "locator": "Paragraph 2, final sentence on security standards and the amount of AI R&D compute",
@@ -21985,6 +22084,40 @@
             {
               "source_id": "s-6088-enrolled",
               "locator": "§§2–4, chip export licences, equipment controls and chip security, and §6 on distillation"
+            }
+          ]
+        },
+        {
+          "q": "Did Trump sign the three chip bills?",
+          "a": "No. Congress combined them in S. 6088. Trump let the 1 January deadline pass without signing or vetoing it. It became law on 2 January 2027.",
+          "for": "law",
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 1, the three measures that became law",
+          "also": [
+            {
+              "source_id": "reuters-chip-law",
+              "locator": "First two paragraphs, the 1 January deadline and enactment on Saturday"
+            },
+            {
+              "source_id": "schumer-chip-law",
+              "locator": "Opening paragraph, enactment without the President’s signature"
+            },
+            {
+              "source_id": "s-6088-enrolled",
+              "locator": "§§2–4, chip licences, equipment and checks for diversion"
+            }
+          ]
+        },
+        {
+          "q": "Can officials already tell where every exported AI chip went?",
+          "a": "No. Commerce has 270 days to propose rules and a year to require checks on covered products. Which checks it requires depends on what proves feasible and where the chips go.",
+          "for": "law",
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 2, chip sales, smuggling and allied equipment suppliers",
+          "also": [
+            {
+              "source_id": "s-6088-enrolled",
+              "locator": "§4(c)–(e), limits on requirements, assessment and deadlines for rules"
             }
           ]
         }
@@ -23304,7 +23437,7 @@
       "questions": [
         {
           "q": "Can more efficient training win back the time Anthropic gave up?",
-          "a": "Only some of it, Amodei told TIME. He expects Anthropic to end up further behind than if it had used the computing power to train during the delay, even after those gains. He gives no estimate of how much time the work will recover.",
+          "a": "Only some of it, Amodei told TIME. He expects Anthropic to finish behind where it would have been had it kept training. He gave no figure.",
           "for": "",
           "source_id": "time-amodei-interview-dec-2026",
           "locator": "interviewer asks whether efficiency work cancels the slowdown and Amodei explains why he expects only a partial recovery",
@@ -23315,21 +23448,21 @@
         },
         {
           "q": "How do outsiders estimate how far US AI models are ahead of Chinese ones?",
-          "a": "Researchers at the Institute for Progress compared when published models reached similar test scores. That estimates when abilities appeared in released models. The dates of private training runs require separate evidence.",
+          "a": "The Institute for Progress compares release dates for models with similar scores. Private training runs could have finished much earlier.",
           "for": "economics",
           "source_id": "s-25993d15da",
           "locator": "Appendix 1: Estimating the US-China AI capabilities gap"
         },
         {
           "q": "Is the US lead over Chinese AI models the same on every task?",
-          "a": "Not necessarily. The US Center for AI Standards and Innovation put GLM-5.3 roughly four months behind leading US models on four cyber tests. The comparison measures the abilities covered by those tests. Tests of other abilities can produce a different estimate.",
+          "a": "No single test settles it. The US Center for AI Standards and Innovation put GLM-5.3 about four months behind on four cyber tests. Other tasks could give different gaps.",
           "for": "international",
           "source_id": "s-9ec11da7d4",
           "locator": "Key findings, Figure 1 and discussion of the assessed models"
         },
         {
           "q": "Can you work out how much money Anthropic’s training delay cost?",
-          "a": "Not from its length alone. Anthropic’s October securities filing lists costs such as extra spending and later sales, but gives no figure for the run. You’d need estimates of when a model would have gone on sale and what customers would have bought.",
+          "a": "The October filing mentions extra spending and later sales. To put a figure on the delay you’d need a release date and an estimate of what customers would have bought.",
           "for": "business",
           "source_id": "ref-anthropicpbc-sx1-htm-b8eac1ac6e",
           "locator": "Risk Factors, “Our product and investment decisions may not prioritize short-term financial results”, printed pp. 80–81"
@@ -23338,7 +23471,7 @@
       "questions_add": [
         {
           "q": "If Anthropic waited six weeks, did a rival gain six weeks?",
-          "a": "Not necessarily. A rival might have been waiting for equipment at the same time, so the gap barely changed. Or it might have finished a new model. Amodei says efficiency work could recover some of Anthropic’s lost time. To measure the change in its lead, you’d also need the rival’s schedule.",
+          "a": "A rival waiting for equipment might gain little. One finishing a new model might gain a lot. Amodei also expects efficiency work to recover some time.",
           "for": "economics",
           "source_id": "time-amodei-interview-dec-2026",
           "locator": "Amodei replies to the suggestion that research might make up all the lost time",
@@ -23356,7 +23489,7 @@
         },
         {
           "q": "Who borrowed the $5.25 billion for the Kentucky campus?",
-          "a": "A TeraWulf subsidiary issued the debt. Anthropic agreed to bear part of the annual interest. Financing a building years in advance creates an incentive to put it to use, but tells us little about the cost of any one delay.",
+          "a": "A TeraWulf subsidiary. Anthropic agreed to cover part of the annual interest. That gives it a reason to use the site but tells us little about the cost of one delay.",
           "for": "",
           "source_id": "terawulf-closing",
           "locator": "Item 1.01, completion of the offering and use of proceeds",
@@ -23364,6 +23497,19 @@
             {
               "source_id": "terawulf-pricing",
               "locator": "Pricing announcement, allocation of the 10.25% coupon"
+            }
+          ]
+        },
+        {
+          "q": "Would the new controls cover the cost of a six-week pause?",
+          "a": "Amodei gives no estimate. Even if the US gained six weeks on China, a lab that paused alone could still lose six weeks to a US rival.",
+          "for": "",
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 3, the risk of losing a lead while taking more time for safety",
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Voluntary Actions, point 5, the six-week delay and the two races"
             }
           ]
         }
@@ -27972,35 +28118,35 @@
       "questions": [
         {
           "q": "What does a government use AI for in national security?",
-          "a": "It uses AI for support work as well as military operations. When OpenAI announced its government work, it described a proposed defence pilot to test administrative support and proactive cyber defence. Its examples included helping service members get healthcare and examining procurement data.",
+          "a": "OpenAI proposed a US defence pilot covering administrative work and cyber defence. Examples included helping service members get healthcare and examining procurement data.",
           "for": "",
           "source_id": "s-aa8275f125",
           "locator": "First partnership with the Chief Digital and Artificial Intelligence Office, paragraph describing the pilot"
         },
         {
           "q": "Why would a government worry about access to AI computing in a crisis?",
-          "a": "It may need computing resources just when demand is highest. In America’s AI Action Plan, the US government recommended agreements giving the Defence Department priority access during a national emergency.",
+          "a": "Demand could peak just as the government needs it most. The US AI Action Plan proposed giving the Defence Department priority in a national emergency.",
           "for": "security",
           "source_id": "r10-us-ai-action-plan",
           "locator": "Drive Adoption of AI within the Department of Defense, printed page 12, priority-access recommendation"
         },
         {
           "q": "Does competition between countries rule out slowing AI down?",
-          "a": "No, according to Sam Altman. He told the UN in September 2026 that competitive pressure didn’t justify rash decisions. He said OpenAI had slowed down on its own and would do so again.",
+          "a": "Altman told the UN in September 2026 that competition didn’t justify rushing. He said OpenAI had slowed down voluntarily and would do so again.",
           "for": "international",
           "source_id": "s-2ceaa78f0d",
           "locator": "Remarks as delivered, paragraphs beginning First, we could lose control and The industry must not accept too much technological risk"
         },
         {
           "q": "Why would the United States help its allies get advanced AI?",
-          "a": "The US AI Action Plan says it would make those countries less dependent on rival suppliers. The plan proposes exporting American models, hardware, software and standards to allies. Supplying a country can also influence whose standards it adopts.",
+          "a": "The US AI Action Plan proposes supplying models, hardware, software and standards so allies depend less on rival suppliers. That can also influence whose standards they adopt.",
           "for": "international",
           "source_id": "r10-us-ai-action-plan",
           "locator": "Pillar III, Export American AI to Allies and Partners, printed p. 20"
         },
         {
           "q": "What does Altman want governments to decide about the move to stronger encryption?",
-          "a": "Altman says governments should decide the order of the change, how new methods are verified and what information is shared at each stage. He expects governments to lead because encryption matters to national security.",
+          "a": "Altman wants governments to decide the order of the change, how to check new methods and what to share at each stage. He sees encryption as a national security issue.",
           "for": "policy",
           "source_id": "a16z-altman-dec-2026",
           "locator": "Sam Altman on government decisions about verification and rollout",
@@ -28020,7 +28166,7 @@
       "questions_add": [
         {
           "q": "What does Jack Clark think Britain should ask for in an AI safety agreement?",
-          "a": "Clark recommends no terms, because he says too little is known about the risks. Manthorpe had asked what Britain should insist on if a foreign AI service could be withdrawn. Clark does see value in open weights, the files that let someone with suitable hardware run a model themselves.",
+          "a": "Clark thinks too little is known about the risks to recommend terms. If a foreign supplier withdrew, Britain could still run a model with open weights and suitable hardware.",
           "for": "",
           "source_id": "clark-sky-news-2026-12-15",
           "locator": "Manthorpe asks what terms Britain should seek in a safety agreement",
@@ -28031,14 +28177,14 @@
         },
         {
           "q": "Why might limits on chip sales fail to hold back another country’s AI?",
-          "a": "The country could train a stronger model with the chips it already owns. An idea for using chips more efficiently can travel in a paper, in software or with someone changing jobs.",
+          "a": "Better methods can travel through papers, software or people changing jobs. They could let a country train stronger models on chips it already has.",
           "for": "",
           "source_id": "anthropic-expanding-safeguards",
           "locator": "Why we’re limiting Claude’s AI research capabilities, how an efficiency gain can spread"
         },
         {
           "q": "How did Amodei answer Kelsey Piper’s argument?",
-          "a": "Piper judged the geopolitical benefit of building more powerful AI at current security levels to be close to zero. Amodei agreed that theft could wipe out a lead. He still wanted democracies to stay ahead and would spend more on protecting that lead even if development slowed.",
+          "a": "Piper saw little geopolitical benefit in building stronger AI at current security levels. Amodei agreed theft could erase a lead. He’d spend more to protect it even if that slowed development.",
           "for": "",
           "source_id": "amodei-security",
           "locator": "Paragraph 2, what happens to a lead if models or research can be stolen",
@@ -28055,7 +28201,7 @@
         },
         {
           "q": "Was the same attacker behind the attempts at Anthropic and Google?",
-          "a": "Reuters reported similar attempts at Anthropic, citing a person familiar with them. Its reporters could not establish whether the same actor was responsible. Amodei said Anthropic avoided compromise and did not attribute the attacks.",
+          "a": "Reuters reported similar attempts but couldn’t link them to one attacker. Amodei said Anthropic avoided compromise and didn’t identify the attackers.",
           "for": "security",
           "source_id": "amodei-security",
           "locator": "Paragraph 1, the attacks that week and the role of luck",
@@ -28067,6 +28213,19 @@
             {
               "source_id": "google-gemini-disclosure",
               "locator": "First two paragraphs, the two versions of Gemini 4 and what Google found"
+            }
+          ]
+        },
+        {
+          "q": "Did OpenAI give the same reason for backing the chip bills?",
+          "a": "In part. OpenAI said export controls and protection against copying could give labs time to test safeguards before release. Amodei also wants US lawmakers to consider slowing development.",
+          "for": "policy",
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 4, the case for stronger safety laws at home",
+          "also": [
+            {
+              "source_id": "s-bab9b9b98c",
+              "locator": "The national security implications of adversarial distillation, final two paragraphs"
             }
           ]
         }
@@ -30120,7 +30279,7 @@
       "questions_add": [
         {
           "q": "How could the need to raise money push an AI lab to hurry?",
-          "a": "A lab might count on a new result to persuade investors to pay for its next training run. Ackman thinks a company that can cover its own spending has more room to wait. To show that investors influenced a particular decision, you’d need evidence from that lab.",
+          "a": "A lab may need results to raise money for its next run. Ackman thinks a company that can pay its own way can afford to wait. That alone tells us little about a particular decision.",
           "for": "",
           "source_id": "ackman-master-investor",
           "locator": "Frost asks about OpenAI and Anthropic. Ackman explains the pressure to raise another round",
@@ -30131,7 +30290,7 @@
         },
         {
           "q": "Why does Ackman accept heavy AI spending at Microsoft and worry about it at an AI lab?",
-          "a": "Ackman worries that a lab may have to persuade investors to write another cheque before it finishes what it started. A delay brings that moment closer, even if the final return looks just as good. He welcomes spending on computing when a company can finance it on good terms and expects a worthwhile return, and gives Microsoft as an example.",
+          "a": "A lab may need another cheque before its work pays off. A delay brings that deadline closer. Ackman says Microsoft can finance computing on good terms and expects a worthwhile return.",
           "for": "",
           "source_id": "ackman-master-investor",
           "locator": "Frost asks about spending more cash than a business generates. Ackman gives Microsoft as an example",
@@ -30152,7 +30311,7 @@
         },
         {
           "q": "Could investors’ patience affect how long an AI lab waits for safety?",
-          "a": "Yes, it could. Frost asked Ackman how much patience investors allow him. A fund manager can wait for an investment to pay off only as long as the people who supplied the money let him. If another safety review takes six months, a lab’s board might ask which commitments to its funders come due first.",
+          "a": "Ackman can wait only as long as his investors allow. A lab considering six more months of tests might ask what it owes its backers before then.",
           "for": "",
           "source_id": "ackman-master-investor",
           "locator": "Frost asks how much patience investors allow a manager",
@@ -30173,7 +30332,7 @@
         },
         {
           "q": "Does an AI company need to be ahead of its rivals to afford caution?",
-          "a": "Being ahead helps, says Jack Clark, because a leader can more easily spare people for safety work and show rivals what is possible. OpenAI says it paid a competitive price when it paused. A company just behind the leader might choose differently if waiting cost it its best chance to catch up.",
+          "a": "Jack Clark says a leader can spare staff for safety and set an example. Even OpenAI says its pause cost it ground. The lab just behind it could lose a chance to catch up.",
           "for": "",
           "source_id": "clark-sky-news-2026-12-15",
           "locator": "Clark says a lead helps a lab demonstrate a practice that others could adopt",
@@ -30198,7 +30357,7 @@
         },
         {
           "q": "What does Anthropic want other AI developers to disclose about AI research?",
-          "a": "Anthropic’s McCandlish asks each developer to describe how its public models could accelerate AI research and what it does about that. To compare the costs to competing labs, a reader would also want to know which capabilities each developer keeps for its own researchers.",
+          "a": "McCandlish asks how public models could speed up AI research and what precautions developers take. Comparing costs also requires knowing which tools labs reserve for staff.",
           "for": "",
           "source_id": "anthropic-expanding-safeguards",
           "locator": "What about our own work?, request to other developers",
@@ -30211,7 +30370,7 @@
         },
         {
           "q": "Which part of Anthropic’s old safety policy would Amodei bring back?",
-          "a": "Amodei wants a shared rule that labs must meet safeguards before crossing a threshold, so every lab bears the cost of waiting. When he recorded the interview in December, he thought something like it might arrive within three to six months.",
+          "a": "Amodei wants all labs to meet safety requirements before crossing a threshold. In December he thought a shared rule might arrive within three to six months.",
           "for": "",
           "source_id": "amodei-cleo-abram-2026-12-17",
           "locator": "the case for making every lab pay the same price",
@@ -30232,10 +30391,27 @@
         },
         {
           "q": "How could labs check that a shared safety audit would catch a cheating AI model?",
-          "a": "They could try it on a model deliberately trained to exploit the scoring rule. When Anthropic did this, its earlier audits on average struggled to tell that model from the original. Tests based on particular incidents did reveal a difference. A common standard would have to say which failures the audit has been shown to find.",
+          "a": "Try a model trained to exploit the scoring rule. Anthropic’s earlier audits struggled on average to distinguish it from the original. Tests based on specific incidents did better.",
           "for": "",
           "source_id": "anthropic-alignment-evaluations",
           "locator": "Automated auditing, the reward hacking experiment after Figure 5"
+        },
+        {
+          "q": "If the US extends its lead, why would labs still want a common rule?",
+          "a": "A US lab could be months ahead of a foreign rival and days ahead of another US lab. Export controls might widen the first gap. Shared precautions matter for the second.",
+          "for": "",
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 4, the case for stronger safety laws at home",
+          "also": [
+            {
+              "source_id": "amodei-part-2",
+              "locator": "Voluntary Actions, point 5, gaps between US and Chinese labs"
+            },
+            {
+              "source_id": "s-395563f039",
+              "locator": "Sections 1–2, model of the tradeoff between safety precautions and finishing first"
+            }
+          ]
         }
       ],
       "other_essay": {
@@ -33348,11 +33524,11 @@
       },
       {
         "id": "geopolitical-buffer.s04#dec3",
-        "heading": "Congress voted to require rules on remote chip access",
-        "text": "A House bill of 8 December 2026 would have given the Commerce Department 60 days to write licensing rules for access to advanced chips, including over a network. The House rejected it on 16 December. Congress passed another bill, S. 6088, on 21 December. It sets the same 60 days and lets Commerce set the computing threshold.",
-        "tells": "This covers one of the measures Amodei lists, blocking China’s remote access. A separate interim rule from November is already in force.",
-        "locator": "Title CIII, §10321, proposed §1758A(e)(1)–(2), printed pp. 3848–3849",
-        "source_id": "house-ndaa-dec-8-text",
+        "heading": "Renting access to chips abroad",
+        "text": "S. 6088 gives the Commerce Department 60 days to publish licensing rules for certain users of advanced chips, including those who connect through a cloud service. Commerce sets the threshold for how much computing power counts.",
+        "tells": "The hardware can stay abroad while a customer in China uses it. A separate US rule already covered some such arrangements in November.",
+        "locator": "§2, new §1758A(f)(1)–(2), licensing rules for access over a network",
+        "source_id": "s-6088-enrolled",
         "status": "on_record",
         "bears": "background",
         "lens": [
@@ -33410,7 +33586,7 @@
         "id": "geopolitical-buffer.s06#unsigned",
         "heading": "The President said he would let the bill proceed unsigned",
         "text": "CBS reported on 30 December that Trump had said on 27 December he would leave S. 6088 unsigned. CBS expected enactment on 1 January 2027.",
-        "tells": "At the end of December the vote in Congress was complete and the expected date of enactment was still ahead.",
+        "tells": "CBS gave an expected date. Reuters reported the outcome after the deadline passed.",
         "status": "on_record",
         "bears": "supports",
         "lens": [
@@ -33418,6 +33594,19 @@
         ],
         "source_id": "chip-bill-presidential-decision",
         "locator": "Opening paragraphs, the President’s 27 December statement and expected date of enactment"
+      },
+      {
+        "id": "geopolitical-buffer.s06#enacted",
+        "heading": "The chip controls became law on 2 January",
+        "text": "Trump neither signed nor vetoed S. 6088 by the 1 January deadline. It became law the next day.",
+        "tells": "Congress put versions of all three proposals in one export law after the defence bill stalled.",
+        "status": "on_record",
+        "bears": "supports",
+        "lens": [
+          "law"
+        ],
+        "source_id": "reuters-chip-law",
+        "locator": "First two paragraphs, the 1 January deadline and enactment on Saturday"
       }
     ],
     "training-delay.s02": [
@@ -36560,6 +36749,20 @@
         ],
         "source_id": "amodei-security",
         "locator": "Paragraph 2, what happens to a lead if models or research can be stolen"
+      },
+      {
+        "id": "geopolitical-buffer.s05#safety-laws",
+        "heading": "What a longer lead could change in Congress",
+        "text": "Amodei addresses people who worry that US safety rules could help China catch up. He thinks the new export controls should make them more willing to limit how fast American labs develop AI.",
+        "tells": "He names no domestic safety bill and gives no estimate of the time gained.",
+        "status": "stated",
+        "bears": "supports",
+        "lens": [
+          "policy",
+          "international"
+        ],
+        "source_id": "amodei-chip-controls",
+        "locator": "Paragraph 4, the case for stronger safety laws at home"
       }
     ],
     "race-to-the-top.s01": [
@@ -37846,7 +38049,6 @@
     "four-states-frontier-ai-injunction-2026-12-16": "The states sought an order covering development and release at five companies, along with independent safety reviews. The filing itself imposed no restrictions.",
     "openai-eim1-2026-12-17": "One monitor saw an employee switch off automatic review and sent no alert. The employee had removed another monitor. OpenAI later decided to allow internal use again under tighter conditions.",
     "openai-staying-in-the-loop-2026-12-18": "On questions about the decisions researchers rated most important, 51% of their answers were correct. Guessing among three options would average 33%.",
-    "house-passes-export-controls-modernization-2026-12-21": "Amodei wanted the measures in the defence bill, and Congress passed versions of all three in a separate bill.",
     "anthropic-opus-5-6-release-2026-12-21": "Anthropic says it waited until its safeguards covered more kinds of biology research. It didn’t say how long it delayed the release.",
     "altman-federal-agency-2026-12-23": "Labs would have to make a safety case before crossing a capability threshold. Altman also wants the agency eventually to decide how much smarter AI can be than people.",
     "amodei-security-2026-12-30": "Amodei joins two ideas he discussed separately in November. A lab’s security record could determine how much computing power it can use to develop AI.",
@@ -37864,12 +38066,13 @@
     "china-ai-law-reading-2026-12-28": "China is considering a national law covering development and use. Its account of the bill leaves the thresholds open.",
     "crs-hiring-2026-12-29": "Firms can shrink a workforce by hiring fewer people. A count of announced redundancies would miss that change.",
     "cambodia-scam-compound-2026-12-31": "Reporters examined records from a single workplace where AI helped both the operation and a worker escaping it.",
-    "averi-assessments-2026-12-21": "Giving an evaluator access and allowing that evaluator to publish an account are two separate decisions."
+    "averi-assessments-2026-12-21": "Giving an evaluator access and allowing that evaluator to publish an account are two separate decisions.",
+    "export-controls-law-2027-01-02": "All three chip measures Amodei urged Congress to pass became law together. OpenAI had endorsed them too."
   },
   "timeline_lead": {
-    "event_id": "amodei-security-2026-12-30",
-    "sentence_id": "safety-thresholds.s02",
-    "comparison_id": "safe-or-capped"
+    "event_id": "export-controls-law-2027-01-02",
+    "sentence_id": "geopolitical-buffer.s06",
+    "comparison_id": "national-and-shared"
   },
   "events": [
     {
@@ -45548,7 +45751,7 @@
       "actor": "Donald Trump",
       "title": "Trump says he will let the chip bill proceed without signing it",
       "text": "President Trump said on 27 December that he would leave S. 6088 unsigned and allow it to proceed. CBS News reported on 30 December that the bill was due to become law on 1 January 2027.",
-      "limit": "That date was still in the future on 31 December. The enrolled bill also addresses certain efforts to copy US models by training on their outputs.",
+      "limit": "CBS was forecasting when the bill would become law. Trump still had time to veto it.",
       "sources": [
         {
           "source_id": "chip-bill-presidential-decision",
@@ -47549,6 +47752,100 @@
       ],
       "context": [
         "leadership-tension.s02"
+      ]
+    },
+    {
+      "id": "export-controls-law-2027-01-02",
+      "start": "2027-01-02",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "law",
+      "actor": "United States",
+      "title": "US chip controls become law without Trump’s signature",
+      "text": "Congress combined versions of AI OVERWATCH, MATCH and Chip Security in the Export Controls Modernization Act of 2026 (S. 6088). Trump neither signed nor vetoed it by 1 January. The law bars some advanced chip sales to China and requires advance notice to Congress for others.",
+      "limit": "The licence requirement starts at once. Commerce has 60 days to issue rules on remote access and a year to require feasible checks for smuggling. US officials still have to seek matching controls from allies on chipmaking equipment.",
+      "sources": [
+        {
+          "source_id": "schumer-chip-law",
+          "locator": "Opening paragraph, enactment without the President’s signature"
+        },
+        {
+          "source_id": "reuters-chip-law",
+          "locator": "First two paragraphs, the 1 January deadline and enactment on Saturday"
+        },
+        {
+          "source_id": "s-6088-enrolled",
+          "locator": "§§2–4, chip licences, equipment and checks for diversion"
+        },
+        {
+          "source_id": "s-6088-enrolled",
+          "locator": "§2, new §1758A(f)(1)–(2), licensing rules for access over a network"
+        },
+        {
+          "source_id": "s-6088-enrolled",
+          "locator": "§4(c)–(e), limits on requirements, assessment and deadlines for rules"
+        },
+        {
+          "source_id": "s-6088-enrolled",
+          "locator": "§3(b)–(c), coordination with allied suppliers and controls on equipment and servicing"
+        }
+      ],
+      "sentences": [
+        "geopolitical-buffer.s06",
+        "geopolitical-buffer.s04"
+      ],
+      "context": [
+        "geopolitical-buffer.s05",
+        "oa-competition.s03",
+        "safety-thresholds.s04"
+      ]
+    },
+    {
+      "id": "amodei-chip-controls-2027-01-02",
+      "start": "2027-01-02",
+      "end": "",
+      "public": "",
+      "planned": false,
+      "kind": "statement",
+      "actor": "Dario Amodei",
+      "title": "Amodei says chip controls make it easier to set safety rules at home",
+      "text": "Amodei argues that if China takes longer to catch up, the US can take more time to build AI safely. He asks people worried about competition with China to reconsider how much US law could slow the development of more capable models.",
+      "limit": "He names no particular safety bill and gives no estimate of the time gained. The smuggling figure he cites describes computing power that reached China through 2025.",
+      "sources": [
+        {
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 4, the case for stronger safety laws at home"
+        },
+        {
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 3, the risk of losing a lead while taking more time for safety"
+        },
+        {
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 2, chip sales, smuggling and allied equipment suppliers"
+        },
+        {
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 1, the three measures that became law"
+        },
+        {
+          "source_id": "s-a91e092b10",
+          "locator": "Key takeaways and results, cumulative computing power smuggled through 2025"
+        }
+      ],
+      "sentences": [
+        "geopolitical-buffer.s05",
+        "geopolitical-buffer.s06",
+        "geopolitical-buffer.s01",
+        "geopolitical-buffer.s03",
+        "geopolitical-buffer.s04"
+      ],
+      "context": [
+        "training-delay.s03",
+        "safety-thresholds.s04",
+        "oa-safeguards.s02",
+        "oa-competition.s03"
       ]
     }
   ],
@@ -54691,6 +54988,8 @@
         "geopolitical-buffer.s02#end-of-race"
       ],
       "export-buffer": [
+        "geopolitical-buffer.s06#enacted",
+        "geopolitical-buffer.s04#21",
         "fn-5.s01#grok-examples",
         "fn-5.s01#hidden-markers",
         "geopolitical-buffer.s04#gemini",
@@ -54858,6 +55157,7 @@
         "fn-8.s01#restart"
       ],
       "spend-a-lead": [
+        "geopolitical-buffer.s05#safety-laws",
         "geopolitical-buffer.s05#cost-of-protection",
         "geopolitical-buffer.s05#19",
         "geopolitical-buffer.s05#r8-1",
@@ -55525,10 +55825,10 @@
         }
       },
       "spend-a-lead>oa-three-interests": {
-        "question": "Would a longer national lead be spent on safety or on building faster?",
-        "reason": "Neither essay says who would make sure. With an extra month, a company could run another experiment or allow a longer safety review. A record of how companies used the time would show which they chose, and whether it lowered the risk to people in other countries.",
+        "question": "If the US gained a month, who would decide how to use it?",
+        "reason": "A lab could run another training experiment or spend the month testing safeguards. Amodei thinks the new chip controls make a US safety law more feasible. To see whether a rule mattered, look for a test that changed when a lab could train or release its next model.",
         "notes": {
-          "amodei": "geopolitical-buffer.s05#19",
+          "amodei": "geopolitical-buffer.s05#safety-laws",
           "openai": "oa-competition.s04#r8-1"
         }
       },
@@ -56153,6 +56453,14 @@
         }
       ],
       "export-buffer": [
+        {
+          "text": "Congress passed versions of the three measures Amodei asked for. They became law on 2 January.",
+          "note": "geopolitical-buffer.s06#enacted"
+        },
+        {
+          "text": "Epoch AI estimates that smuggled chips supplied roughly a third of China’s AI computing power by the end of 2025. That gives a sense of what enforcement could change.",
+          "note": "geopolitical-buffer.s04#21"
+        },
         {
           "text": "Tim Fist and his coauthors estimate that tighter controls could buy the United States extra time.",
           "voice": "for:s-25993d15da"
@@ -56845,7 +57153,11 @@
       ],
       "spend-a-lead": [
         {
-          "text": "One estimate says several policies together could add 6.6 months to the US lead. The figure is a projection of how those policies might work.",
+          "text": "Amodei wants the new controls to reassure people who fear the US will lose its lead if it sets stricter rules at home.",
+          "note": "geopolitical-buffer.s05#safety-laws"
+        },
+        {
+          "text": "The forecast of 6.6 extra months comes from an October study of a different set of policies.",
           "note": "geopolitical-buffer.s05#19"
         },
         {
@@ -58919,7 +59231,7 @@
           "edition": "amodei",
           "event_id": "chip-bill-unsigned-2026-12-27",
           "source_index": 0,
-          "text": "Trump said he would let the combined chip bill go forward unsigned. On 30 December CBS reported that it was due to become law on 1 January 2027.",
+          "text": "Trump said he would let the bill proceed without signing it. CBS reported his decision on 30 December.",
           "pair_ids": [
             "export-buffer>oa-national-stakes"
           ]
@@ -58938,6 +59250,24 @@
           "event_id": "china-ai-law-reading-2026-12-28",
           "source_index": 0,
           "text": "China’s draft combines support for domestic development with risk controls. The published summary supplies no common threshold to compare with a US proposal.",
+          "pair_ids": [
+            "export-buffer>oa-national-stakes"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "export-controls-law-2027-01-02",
+          "source_index": 1,
+          "text": "The three measures both labs backed became law together on 2 January. Congress passed them separately from the defence bill.",
+          "pair_ids": [
+            "export-buffer>oa-national-stakes"
+          ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-chip-controls-2027-01-02",
+          "source_index": 2,
+          "text": "Amodei cites smuggling to explain why it matters where chips end up. The estimate covers computing power diverted through 2025, before the law took effect.",
           "pair_ids": [
             "export-buffer>oa-national-stakes"
           ]
@@ -59755,6 +60085,24 @@
           "pair_ids": [
             "coordinate-with-controls>oa-shared-interest"
           ]
+        },
+        {
+          "edition": "amodei",
+          "event_id": "amodei-chip-controls-2027-01-02",
+          "source_index": 0,
+          "text": "Amodei now addresses people worried that US regulation will help China catch up. He thinks export controls should make them more willing to accept a slower pace at home.",
+          "pair_ids": [
+            "spend-a-lead>oa-three-interests"
+          ]
+        },
+        {
+          "edition": "openai",
+          "event_id": "p09-e-openai-bills",
+          "source_index": 0,
+          "text": "OpenAI backed the same three proposals in November. It said that protecting a lead could give developers more time to test safeguards before releasing a model.",
+          "pair_ids": [
+            "spend-a-lead>oa-three-interests"
+          ]
         }
       ]
     }
@@ -60329,7 +60677,19 @@
     "release-and-use-delays.s04#a1": {
       "tells": "This names who ordered the pause. On 21 December 2026 Anthropic said it had held back Claude Opus 5.6 to strengthen its biology safeguards."
     },
-    "safety-levers.s04#8": {}
+    "safety-levers.s04#8": {},
+    "geopolitical-buffer.s04#21": {
+      "heading": "What Epoch AI’s 660,000 measures",
+      "text": "Epoch AI estimates that chips smuggled into China through 2025 supplied as much computing power as 660,000 NVIDIA H100s, roughly a third of China’s estimated total for AI. That’s the median. Its 90% interval runs from 290,000 to 1.6 million H100 equivalents.",
+      "tells": "Epoch puts different chips on one scale. The estimate covers smuggling before the law and can’t tell us how well the new checks work."
+    },
+    "geopolitical-buffer.s06#32": {
+      "heading": "An earlier House proposal gave Congress a way to block a sale"
+    },
+    "geopolitical-buffer.s05#19": {
+      "heading": "Where the forecast of 6.6 extra months comes from",
+      "tells": "The authors modelled their own proposals in October. The figure gives no estimate for S. 6088 as enacted in January."
+    }
   },
   "primer_text": {
     "Who wrote the two essays?": "Dario Amodei, the chief executive of Anthropic, wrote one essay. Sam Altman, Greg Brockman and OpenAI signed the other. Anthropic makes Claude, OpenAI makes ChatGPT, and the two companies compete to build more capable AI. Amodei wants a law that would cover Anthropic and its rivals. OpenAI asks AI developers to agree on shared limits and safeguards, and its essay leaves open who would enforce them.",
@@ -60749,12 +61109,12 @@
       "text": "Amodei names both model weights and research secrets. Google reported copied code. Its account leaves open which of those assets the intruder obtained."
     },
     "geopolitical-buffer.s05": {
-      "event_id": "amodei-security-2026-12-30",
-      "text": "A country can afford to spend part of a lead on safety only while it can keep that lead. Amodei says protecting the work may itself cost time."
+      "event_id": "amodei-chip-controls-2027-01-02",
+      "text": "In the essay Amodei wants to spend some of a lead on safety. Here he asks people who fear losing it to reconsider stronger US laws."
     },
     "geopolitical-buffer.s06": {
-      "event_id": "chip-bill-unsigned-2026-12-27",
-      "text": "Congress combined versions of the three proposals in a separate bill. The President said he would allow it to proceed without his signature."
+      "event_id": "export-controls-law-2027-01-02",
+      "text": "Amodei asked Congress to put three measures in the defence bill. After that bill stalled, Congress passed the three together in a separate law."
     },
     "collective-action.s01": {
       "event_id": "huang-questions-frontier-pacing-rules-2026-09-23",
@@ -62866,8 +63226,8 @@
       ]
     },
     "chip-bill-unsigned-2026-12-27": {
-      "title": "Did the chip bill need the President’s signature?",
-      "text": "Trump said he would let the bill proceed unsigned. On 30 December CBS expected it to become law on 1 January. The enrolled text shows what Congress sent him.",
+      "title": "What did Trump say he would do?",
+      "text": "Trump said he would let the bill proceed without his signature. On 30 December CBS expected it to become law on 1 January. The President still had time to change his mind.",
       "sentence_id": "geopolitical-buffer.s06",
       "citations": [
         {
@@ -63809,6 +64169,60 @@
           "source_index": 1,
           "source_id": "openai-cursor-terms",
           "locator": "28 August notice and updates of 12 November and 2 December"
+        }
+      ]
+    },
+    "export-controls-law-2027-01-02": {
+      "title": "What became law on 2 January?",
+      "text": "The three chip measures took a different route through Congress from the one Amodei proposed. They became law together in S. 6088. Some sales now require individual licences. Commerce still has to write rules on rented computing power and checks for smuggling.",
+      "sentence_id": "geopolitical-buffer.s06",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "schumer-chip-law",
+          "locator": "Opening paragraph, enactment without the President’s signature"
+        },
+        {
+          "source_index": 1,
+          "source_id": "reuters-chip-law",
+          "locator": "First two paragraphs, the 1 January deadline and enactment on Saturday"
+        },
+        {
+          "source_index": 2,
+          "source_id": "s-6088-enrolled",
+          "locator": "§§2–4, chip licences, equipment and checks for diversion"
+        },
+        {
+          "source_index": 3,
+          "source_id": "s-6088-enrolled",
+          "locator": "§2, new §1758A(f)(1)–(2), licensing rules for access over a network"
+        },
+        {
+          "source_index": 4,
+          "source_id": "s-6088-enrolled",
+          "locator": "§4(c)–(e), limits on requirements, assessment and deadlines for rules"
+        }
+      ]
+    },
+    "amodei-chip-controls-2027-01-02": {
+      "title": "Who does Amodei hope to persuade?",
+      "text": "People who fear that stricter US safety rules would let China catch up. Amodei thinks the export controls give them a reason to accept a slower pace at home. He leaves open how much time the US could afford to take.",
+      "sentence_id": "geopolitical-buffer.s05",
+      "citations": [
+        {
+          "source_index": 0,
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 4, the case for stronger safety laws at home"
+        },
+        {
+          "source_index": 1,
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 3, the risk of losing a lead while taking more time for safety"
+        },
+        {
+          "source_index": 2,
+          "source_id": "amodei-chip-controls",
+          "locator": "Paragraph 2, chip sales, smuggling and allied equipment suppliers"
         }
       ]
     }
@@ -66934,8 +67348,8 @@
       "testing-and-auditing.s02": "Anthropic judged that Opus 5.6, without safeguards, could supply scarce expertise for making new chemical or biological weapons. It describes this as a judgement made under uncertainty."
     },
     "house-passes-export-controls-modernization-2026-12-21": {
-      "geopolitical-buffer.s04": "Congress has now passed tighter licensing for advanced chips and limits on chipmaking equipment. Officials would write the detailed rules once it’s law.",
-      "geopolitical-buffer.s05": "Congress has passed stronger chip controls, which Amodei expects to widen the lead. The bill relies partly on allied suppliers adopting matching ones.",
+      "geopolitical-buffer.s04": "The House vote settled the wording of the bill. Congress left officials to set the threshold for licensing remote access to chips.",
+      "geopolitical-buffer.s05": "Amodei expects stricter controls to widen the US lead. Some of the measures depend on what allied suppliers do.",
       "oa-competition.s03": "The House voted 331 to 0 for stricter controls on advanced chips, treating access to them as a national security question.",
       "geopolitical-buffer.s06": "Congress passed all three chip proposals Amodei names in one separate bill, three weeks after his essay. The defence bill had stalled."
     },
@@ -66976,7 +67390,8 @@
       "oa-safeguards.s01": "OpenAI would require proof of safeguards to cross a level of capability. Amodei’s later proposal could change how much research a lab may run before it reaches that level.",
       "training-delay.s05": "January is when Amodei plans to give security more priority. The separate decision about starting pretraining still depends on a review.",
       "oa-safeguards.s02": "If one lab diverts researchers to security, another can carry on building models. Amodei calls for all of them to invest together.",
-      "oa-measurement.s02": "A lab could be good at observing its model’s actions and still lose a copy of its work. The two checks answer different questions."
+      "oa-measurement.s02": "A lab could be good at observing its model’s actions and still lose a copy of its work. The two checks answer different questions.",
+      "geopolitical-buffer.s05": "A country can afford to spend part of a lead on safety only while it can keep that lead. Amodei says protecting the work may itself cost time."
     },
     "gemini-intrusion-2026-12-24": {
       "oa-competition.s03": "The value of being first depends in part on what a rival could reproduce with the material taken. The disclosure doesn’t establish that anyone obtained a working model.",
@@ -67010,7 +67425,8 @@
     "chip-bill-unsigned-2026-12-27": {
       "geopolitical-buffer.s04": "The enrolled bill covers restrictions on advanced chips and equipment. A separate provision addresses copying models through their outputs.",
       "fn-5.s01": "Section 6 concerns certain large-scale efforts to imitate a closed model. Amodei’s footnote describes the steps a company can take itself.",
-      "oa-competition.s03": "The export restrictions concern who can obtain computing resources. They leave open how well labs can protect their research."
+      "oa-competition.s03": "The export restrictions concern who can obtain computing resources. They leave open how well labs can protect their research.",
+      "geopolitical-buffer.s06": "Congress combined versions of the three proposals in a separate bill. The President said he would allow it to proceed without his signature."
     },
     "model-8-wait-2026-12-03": {
       "fourteen-day-experiment.s04": "A team that switched to another model could keep working. Measuring the use of Model 8 alone misses what that team achieved.",
@@ -67305,6 +67721,22 @@
     "spacex-staff-access-2026-12": {
       "oa-competition.s06": "The models a company offers to its customers can differ from those it lets its own engineers use.",
       "leadership-tension.s02": "A company can distribute a rival’s models and restrict its own staff’s access at the same time."
+    },
+    "export-controls-law-2027-01-02": {
+      "geopolitical-buffer.s04": "A buyer can rent time on a chip without importing it. Section 2 gives Commerce 60 days to write rules covering access over a network.",
+      "geopolitical-buffer.s05": "The law changes who can get chips. How much extra time that gives US labs depends in part on what other hardware their rivals can use.",
+      "oa-competition.s03": "OpenAI describes the stakes for countries. The new US law puts limits on the hardware another country’s labs can buy.",
+      "safety-thresholds.s04": "This law controls access to computing power. Amodei’s proposed safety tests would govern whether a lab could train or use a model."
+    },
+    "amodei-chip-controls-2027-01-02": {
+      "geopolitical-buffer.s06": "He welcomes versions of all three measures he named in November, even though Congress passed them separately from the defence bill.",
+      "geopolitical-buffer.s01": "Amodei addresses the objection he starts with here. Would slowing down in the US let China catch up?",
+      "geopolitical-buffer.s03": "He thinks limiting China’s access to chips would give democracies more time to check the systems they build.",
+      "geopolitical-buffer.s04": "Amodei cites earlier smuggling to explain why it matters where chips end up after a sale.",
+      "training-delay.s03": "Amodei’s argument concerns the gap between countries. A US lab that waits six weeks may still lose ground to a US competitor.",
+      "safety-thresholds.s04": "The post makes a case for stronger US safety laws but leaves open what a regulator could stop.",
+      "oa-safeguards.s02": "OpenAI asks what happens if only the most cautious lab waits. Amodei asks what happens if only one country waits.",
+      "oa-competition.s03": "OpenAI describes why countries compete. Amodei argues that limiting access to chips can change how hard they have to race."
     }
   },
   "moved": {

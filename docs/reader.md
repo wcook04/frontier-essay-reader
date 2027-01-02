@@ -218,11 +218,19 @@ compare **§ 1.8**, when the agents returned to chip work, with **§ 2.2.3**,
 where training a small model exposed a slowdown. Search for `53 selected`
 to find the replay test. **§ 2.5.1.3** opens the experiment itself.
 
+[Amodei on chip controls and the pace of AI](https://wcook04.github.io/frontier-essay-reader/#/questions?s=amodei-chip-controls&answers=1)
+follows his post of 2 January 2027. In **¶ 2**, open the question about
+660,000 chips to see how Epoch AI compares different kinds of hardware.
+The [new law](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=export-controls-law-2027-01-02)
+appears in **Key events**. The full timeline also includes
+[Amodei’s argument for stronger safety rules](https://wcook04.github.io/frontier-essay-reader/#/timeline?e=amodei-chip-controls-2027-01-02).
+
 [Amodei on security and AI research](https://wcook04.github.io/frontier-essay-reader/#/questions?s=amodei-security&answers=1)
 groups questions under the two paragraphs of his 30 December post.
 Choose **¶ 2** to open the post or **What did Amodei add on 30 December?**
-to see his original options beside the answer. On **Timeline**, follow the
-highlighted entry to the eight sentences it bears on directly. Under
+to see his original options beside the answer. On **Timeline**, follow
+[his post](https://wcook04.github.io/frontier-essay-reader/#/timeline?e=amodei-security-2026-12-30)
+to the eight sentences it bears on directly. Under
 **After the essays**, Google’s account appears on 29 December. **By event date**
 places the intrusion on 24–25 December.
 

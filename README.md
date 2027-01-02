@@ -27,6 +27,11 @@ While changing the interface, run `npm run dev` in [`web/`](web/package.json) af
 
 Press `/` to search both essays and their annotations, map claims, comparisons, timeline entries, full research notes, source titles and the places cited within each source. On the [Astra system card](https://wcook04.github.io/frontier-essay-reader/#/sources?s=openai-gpt-6-3-astra-system-card), try filtering the passages by “parentheses”. Follow the explanation to see what the monitor missed, or open the linked PDF page. **Where this source is used** takes you back to the same passage in Sources. On the map, **Claims** lists each essay’s claims by name. Open a blue comparison to read why the two claims belong together.
 
+[Why would chip controls give US labs more time to test a model?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=amodei-chip-controls&answers=1)
+See [which controls became law on 2 January](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=export-controls-law-2027-01-02)
+and [what the figure of 660,000 measures](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/geopolitical-buffer.s04?q=10).
+On the map, ask [who would decide how to spend an extra month](https://wcook04.github.io/frontier-essay-reader/#/map?r=compete-and-coordinate&pair=spend-a-lead%3Eoa-three-interests&test=1).
+
 [Did SpaceX use Claude to train Grok?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=spacex-and-claude&answers=1)
 Trace [the two interruptions in access](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s02?q=7)
 and [what Anthropic stood to gain](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/leadership-tension.s01?q=9).
