@@ -1091,6 +1091,18 @@ class ReadingTests(unittest.TestCase):
         self.assertIn("e-2026-09-20-b", reasons)
         self.assertIn("openai-eim1-2026-12-17", reasons)
         self.assertTrue(all(note.strip() for note in reasons.values()))
+        self.assertEqual(len(set(reasons.values())), len(reasons))
+        for event in selected:
+            self.assertNotIn(reasons[event["id"]], (event["title"], event["text"]), event["id"])
+
+    def test_timeline_distinguishes_stopping_a_test_from_proposing_a_stop_power(self):
+        timeline = self.reader.timeline()
+        events = {event["id"]: event for event in timeline["events"]}
+        for key, kind in (("p01-r8-aisi-cyber-test", "test"), ("s5953-2026-12-14", "policy")):
+            self.assertIn(key, timeline["key_events"])
+            self.assertEqual(events[key]["kind"], kind)
+        self.assertEqual(events["menendez-ai-commission-2026-12-15"]["kind"], "policy")
+        self.assertEqual(events["p08-2025-10-13-ab316"]["kind"], "law")
 
     def test_key_event_selection_rejects_unknown_events_plans_and_missing_reasons(self):
         timeline = self.reader.timeline()

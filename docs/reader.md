@@ -53,9 +53,14 @@ On **Timeline**, select the headline under **A key event** to read the dated rec
 The comparison beside it takes you back to the passages in both essays.
 
 **Key events** shows a shorter chronology with a reason for each choice.
-It includes the limits people proposed, occasions when a lab stopped or
-changed its work, and findings that help us judge whether the limits could
-work. Open a row for the account, its caveats and its sources. **All events**
+We look for changes in who can stop work, times someone actually did,
+and evidence that helps us judge whether a limit could work.
+For example, the UK’s AI Security Institute
+[stopped its own test](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=p01-r8-aisi-cyber-test).
+Its director later [explained to MPs](https://wcook04.github.io/frontier-essay-reader/#/timeline?e=p04-uk-aisi-remit)
+that the institute had no power to approve a model’s release.
+The first entry appears in the selection. The full timeline has both.
+Open a row for the account, its caveats and its sources. **All events**
 restores the other rows without clearing your filters. Both counts follow the search, kind and date view
 you’ve chosen. You can share the selection with `#/timeline?key=1`.
 

@@ -70,10 +70,13 @@ See [why Anthropic chose Model 8](https://wcook04.github.io/frontier-essay-reade
 and [which models METR examined](https://wcook04.github.io/frontier-essay-reader/#/read/amodei/evaluator-access.s01?q=10).
 
 [Key events](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1) gives a short route through the timeline.
-Compare [the two accounts of OpenAI’s pause](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=e-2026-09-20-b)
-with [the work Anthropic’s wait covers](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=e-2026-11-30-g).
-Compare [how fast Anthropic’s test scores improved](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=e-2026-11-05-a)
-with [whether AI doubled the pace of its research](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=p03-e-metr-rd-review).
+What stopped? Compare [the test UK researchers halted](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=p01-r8-aisi-cyber-test),
+[the two accounts of OpenAI’s training pause](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=e-2026-09-20-b)
+and [the work that continued during Anthropic’s wait](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=model-8-wait-2026-12-03).
+How much did AI speed up research? METR asked both
+[how fast Anthropic’s test scores improved](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=e-2026-11-05-a)
+and [whether AI doubled the pace of research](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=p03-e-metr-rd-review).
+Anthropic also counted [which tasks and decisions researchers handed over](https://wcook04.github.io/frontier-essay-reader/#/timeline?key=1&e=anthropic-rd-work-2026-12-21).
 Choose **All events** to keep the same filters and search the wider record.
 
 [What would Sam Altman’s proposed AI agency do?](https://wcook04.github.io/frontier-essay-reader/#/questions?s=altman-federal-agency&answers=1)
